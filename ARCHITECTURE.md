@@ -244,10 +244,10 @@ The MCP and dashboard write resolutions to per-issue keys in `COMMENTS_KV`, and 
 | Private agent conversations                 | `conversations.sqlite` in that directory          | Student's local companion; excluded from notebook export |
 | Shared learning inquiries and offers        | Course record/history store                       | Existing `COURSE_DB`; source-scoped paginated reads      |
 
-The [backup runbook](docs/backups.md) covers production feedback and the historical exercise store, the book source, and the owner's default local project data.
+The [backup runbook](docs/backups.md) covers the course database and its referenced attachments, production feedback, the historical exercise store, the book source, and the owner's default local project data.
 Snapshots are verified locally and copied to a private EU R2 bucket with a checksum manifest.
 
-The course bindings remain commented configuration examples in `wrangler.jsonc`; repository support does not establish that production resources have been provisioned.
+The production Worker binds the dedicated EU course D1 database and private EU R2 attachment bucket in `wrangler.jsonc`.
 The book can run without course storage.
 Inquiry records use the existing course identity and allocation authority, with record revision checks and an atomic course revision guard.
 The ordinary course response excludes inquiry records; their dedicated API owns audience projection and initial-work gating.
@@ -263,7 +263,7 @@ The course domain also supports institutional roster identities and course-scope
 Auth tokens, sessions, rate counters and access activity use dedicated tables in the course database, outside submission records and grade history.
 Local development and teacher simulation use explicit mock mail; production uses a gated native Cloudflare binding.
 Domain setup, incoming forwarding and instructor-controlled live sign-in delivery were verified in [ADR-006](docs/adrs/implemented/ADR-006-use-cloudflare-for-course-email.md).
-Live course login remains disabled pending production course storage and institutional rollout.
+Production sends sign-in links for active enrollments using the configured course sender.
 Existing GitHub-keyed student records retain their keys during migration to preserve historical ownership.
 Course staff permissions are separate from reader-feedback moderation permissions.
 Development-only local identities and explicitly enabled browser-test headers are not deployed authentication methods.

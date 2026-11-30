@@ -24,6 +24,11 @@ import {
   feedbackResolutionPrefix,
 } from "../shared/feedback-resolution.ts";
 import { parseJsonc } from "./lib/text.ts";
+import {
+  captureCourseBackup,
+  courseSql,
+  verifyCourseBackup,
+} from "./lib/course-backup.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const local = path.join(root, ".local");
@@ -67,6 +72,8 @@ type Binding = {
   namespace_id?: string;
   id?: string;
   database_id?: string;
+  bucket_name?: string;
+  jurisdiction?: string;
 };
 type KvKey = { name: string; metadata?: object; expiration?: number };
 type KvRecord = { key: string; value: string; metadata?: object };
@@ -162,12 +169,12 @@ async function captureProduction(destination: string, scratch: string) {
       type,
     ),
   );
-  if (
-    stores
-      .map(({ name }) => name)
-      .sort()
-      .join(",") !== "COMMENTS_KV,LEARNING_DB"
-  ) {
+  const names = stores
+    .map(({ name }) => name)
+    .sort()
+    .join(",");
+  const hasCourse = names === "COMMENTS_KV,COURSE_DB,COURSE_FILES,LEARNING_DB";
+  if (!hasCourse && names !== "COMMENTS_KV,LEARNING_DB") {
     throw new Error(
       "The deployed data bindings changed. Update the backup coverage before taking a new snapshot.",
     );
@@ -184,6 +191,11 @@ async function captureProduction(destination: string, scratch: string) {
     await readFile(path.join(root, "wrangler.jsonc"), "utf8"),
   ) as {
     d1_databases?: { binding: string; database_id: string }[];
+    r2_buckets?: {
+      binding: string;
+      bucket_name: string;
+      jurisdiction?: string;
+    }[];
   };
   if (
     !config.d1_databases?.some(
@@ -194,6 +206,37 @@ async function captureProduction(destination: string, scratch: string) {
     throw new Error(
       "The local exercise binding points to a different database than the live Worker.",
     );
+  }
+  let course;
+  if (hasCourse) {
+    const db = stores.find(
+      ({ name, type }) => name === "COURSE_DB" && type === "d1",
+    );
+    const database = db?.database_id ?? db?.id;
+    const files = stores.find(
+      ({ name, type }) => name === "COURSE_FILES" && type === "r2_bucket",
+    );
+    if (
+      !database ||
+      database === learningId ||
+      !files?.bucket_name ||
+      files.bucket_name === bucket ||
+      files.jurisdiction !== jurisdiction ||
+      !config.d1_databases?.some(
+        (binding) =>
+          binding.binding === "COURSE_DB" && binding.database_id === database,
+      ) ||
+      !config.r2_buckets?.some(
+        (binding) =>
+          binding.binding === "COURSE_FILES" &&
+          binding.bucket_name === files.bucket_name &&
+          binding.jurisdiction === jurisdiction,
+      )
+    )
+      throw new Error(
+        "The live course database and EU file bucket must match the local production bindings.",
+      );
+    course = { database, bucket: files.bucket_name, jurisdiction };
   }
 
   const keys = (
@@ -244,6 +287,22 @@ async function captureProduction(destination: string, scratch: string) {
   ) as { bookmark?: string };
   if (!recovery.bookmark)
     throw new Error("D1 did not provide a recovery bookmark.");
+  let courseBookmark;
+  if (course) {
+    const recovery = parseSnapshotJson<{ bookmark?: string }>(
+      await cloud(["d1", "time-travel", "info", "COURSE_DB", "--json"]),
+      "course recovery bookmark",
+    );
+    if (!recovery.bookmark)
+      throw new Error("D1 did not provide a course recovery bookmark.");
+    courseBookmark = recovery.bookmark;
+    await captureCourseBackup(
+      destination,
+      course.bucket,
+      course.jurisdiction,
+      cloud,
+    );
+  }
 
   return {
     deployment: deployment.id,
@@ -251,6 +310,7 @@ async function captureProduction(destination: string, scratch: string) {
     feedbackNamespace: feedback.namespace_id,
     learningDatabase: learningId,
     learningBookmark: recovery.bookmark,
+    ...(course ? { course: { ...course, bookmark: courseBookmark } } : {}),
     secretNames: bindings
       .filter(({ type }) => type === "secret_text")
       .map(({ name }) => name)
@@ -480,7 +540,10 @@ async function catalog(directory: string): Promise<Artifacts> {
 }
 
 async function checkedCatalog(source: string) {
-  const manifest = parseSnapshotJson<{ artifacts: Artifacts }>(
+  const manifest = parseSnapshotJson<{
+    artifacts: Artifacts;
+    production?: { course?: object };
+  }>(
     await readFile(path.join(source, artifactManifest), "utf8"),
     "backup manifest",
   );
@@ -488,6 +551,10 @@ async function checkedCatalog(source: string) {
   if (JSON.stringify(manifest.artifacts) !== JSON.stringify(actual)) {
     throw new Error("The snapshot does not match its checksum manifest.");
   }
+  if (Boolean(manifest.production?.course) !== Object.hasOwn(actual, courseSql))
+    throw new Error(
+      "The snapshot's course coverage does not match its manifest.",
+    );
   return actual;
 }
 
@@ -682,6 +749,7 @@ async function verify(
     }
   }
   return {
+    ...(await verifyCourseBackup(directory, artifacts)),
     feedbackKeys: feedback.length,
     comments,
     resolutions,

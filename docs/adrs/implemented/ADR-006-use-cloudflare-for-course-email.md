@@ -111,7 +111,7 @@ D1 recorded one successful student sign-in and consumption of the login link; no
 The regular Worker configuration was restored after verification, with login delivery disabled and no verification database binding.
 The temporary D1 database and local verification enrollment records were removed.
 Incoming forwarding remains active.
-Production course storage and enabling institutional delivery remain separate rollout steps; the controlled mail check does not establish a production course or its data-retention arrangements.
+On November 30, 2026, the production Worker gained a dedicated course database and private attachment bucket and enabled sign-in email for rostered students. [Production configuration](../../course-system.md#production-configuration)
 This ADR is Implemented because the integration, external setup and controlled live delivery checks are complete.
 The [course-system operating guide](../../course-system.md#course-mail-setup) owns secret configuration, DNS prerequisites, controlled delivery and the support workflow.
 

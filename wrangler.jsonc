@@ -5,27 +5,28 @@
   "preview_urls": true,
   "compatibility_date": "2026-05-02",
   "compatibility_flags": ["nodejs_compat"],
-  // Provision COURSE_DB and COURSE_FILES using docs/course-system.md before enabling.
-  // Add course storage to d1_databases alongside the historical backup binding:
-  // { "binding": "COURSE_DB", "database_name": "scalability-book-course",
-  //   "database_id": "<created-database-id>", "migrations_dir": "course-migrations" }
-  // "r2_buckets": [{ "binding": "COURSE_FILES", "bucket_name": "scalability-book-course-files" }],
   // COURSE_ADMIN_GITHUB_LOGINS grants course administration separately from book moderation.
   // Course sender and incoming forwarding destination stay in Worker secrets:
   // COURSE_EMAIL_FROM and COURSE_EMAIL_FORWARD_TO. The Email Routing rule
   // matches the configured course inbox and sends to this Worker.
-  // Email Sending is onboarded; requests cannot override the secret sender.
-  // Merge COURSE_EMAIL_ENABLED: "true" into vars only after the mail setup in
-  // docs/course-system.md. A binding alone does not enable login delivery.
   // Teacher simulation requires separate COURSE_SIMULATION_DB and
   // COURSE_SIMULATION_FILES resources and COURSE_SIMULATION_ID. Initialize
   // their matching markers with docs/course-system.md; never alias live bindings.
   // Simulation always uses mock mail, regardless of COURSE_EMAIL_ENABLED.
   "send_email": [{ "name": "COURSE_MAIL" }],
-  "vars": { "COURSE_EMAIL_ENABLED": "false" },
+  "vars": {
+    "COURSE_ADMIN_GITHUB_LOGINS": "bebraw",
+    "COURSE_EMAIL_ENABLED": "true",
+  },
   // The backup job verifies the historical exercise database against the active
   // deployment. Keep this binding for backup coverage after retiring the answer API.
   "d1_databases": [
+    {
+      "binding": "COURSE_DB",
+      "database_name": "scalability-book-course",
+      "database_id": "6557a375-2cea-4ddf-9a39-678693ecb7be",
+      "migrations_dir": "course-migrations",
+    },
     {
       "binding": "LEARNING_DB",
       "database_name": "scalability-book-learning",
@@ -33,6 +34,14 @@
       "migrations_dir": "migrations",
     },
   ],
+  "r2_buckets": [
+    {
+      "binding": "COURSE_FILES",
+      "bucket_name": "scalability-book-course-files",
+      "jurisdiction": "eu",
+    },
+  ],
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   "build": {
     "command": "npm run worker:build",
   },

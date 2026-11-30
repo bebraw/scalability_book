@@ -13,13 +13,14 @@ The directory is owner-only, outside Git, and outside the generated site.
 Each run publishes a new timestamped directory after the files pass verification.
 The manifest includes the active Worker version, storage IDs, D1 recovery bookmark, secret names, aggregate record counts, and SHA-256 checksums.
 
-| Data                              | Snapshot contents                                                                                                    |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Reader feedback                   | Original `comments:` values and `feedback-resolution:` metadata in a Wrangler bulk import file                       |
-| Historical chapter answers        | SQL snapshot from one read of `LEARNING_DB`, with a separate Cloudflare Time Travel recovery bookmark                |
-| Book source and private reference | Full Git bundles, plus retained private course preparation evidence, audit packages, probes, and reference databases |
-| Local course and learning data    | SQLite backups and available attachment archives from the default development and simulation directories             |
-| Owner's companion                 | SQLite backups, settings, and available Codex session files from the two default macOS/repository locations          |
+| Data                              | Snapshot contents                                                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Reader feedback                   | Original `comments:` values and `feedback-resolution:` metadata in a Wrangler bulk import file                                    |
+| Historical chapter answers        | SQL snapshot from one read of `LEARNING_DB`, with a separate Cloudflare Time Travel recovery bookmark                             |
+| Course workspace                  | Full `COURSE_DB` SQL export including record history, paired with the original bytes of every committed `COURSE_FILES` attachment |
+| Book source and private reference | Full Git bundles, plus retained private course preparation evidence, audit packages, probes, and reference databases              |
+| Local course and learning data    | SQLite backups and available attachment archives from the default development and simulation directories                          |
+| Owner's companion                 | SQLite backups, settings, and available Codex session files from the two default macOS/repository locations                       |
 
 The backup job still reads the `scalability-book-learning` database through `LEARNING_DB` and checks its ID against the active deployment.
 Chapter practice now runs in the browser.
@@ -30,8 +31,11 @@ List or document additional companion directories before relying on the snapshot
 Cloudflare and local data are captured across the time window in the manifest.
 For a coordinated local recovery point, stop writers to the course attachments or companion profile before running the snapshot.
 SQLite copies use the database backup API.
-The production command checks the active Worker bindings and stops if a new supported storage binding appears.
-Before enabling production course submissions, extend the backup to preserve [the course D1 and R2 stores together](course-system.md#production-configuration).
+The production command checks the active Worker bindings against its coverage and verifies the course database ID, bucket name and EU jurisdiction against the local configuration.
+It takes the course Time Travel bookmark immediately before the SQL export.
+Wrangler's full D1 export can temporarily block queries to the course workspace, so run manual hosted snapshots during a quiet period. [D1 export](https://developers.cloudflare.com/d1/wrangler-commands/#d1-export)
+The export determines which immutable R2 uploads belong to this recovery point, including uploaded files students have yet to attach to a submission.
+Uploads committed later belong to the next snapshot.
 
 ## Verify and restore
 
@@ -42,6 +46,7 @@ npm run backup:book -- --verify "/absolute/path/to/snapshot"
 ```
 
 Verification matches the checksums, restores the exercise SQL into a fresh in-memory SQLite database, checks the archived SQLite files, opens each included Git bundle as a new repository, and reads the compressed archives.
+For snapshots with course storage, it restores the course SQL into SQLite and verifies each attachment's length and SHA-256 against its original D1 file record.
 It validates feedback records, preserves their resolution metadata, and reports resolutions without a source comment for review.
 
 Restore into separate private targets first.
@@ -49,6 +54,9 @@ Restore into separate private targets first.
 - Clone a Git bundle into a new directory, then inspect its branches and revision before switching a working checkout.
 - Import `production-learning.sql` into an empty recovery D1 database.
   For a recent incident, check the [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) bookmark and restore instructions.
+- Import `production-course.sql` into an empty recovery D1 database using `wrangler d1 execute <recovery-database> --remote --file production-course.sql`.
+  For every `production-course-file-<uuid>` artifact, upload its bytes under the original UUID with `wrangler r2 object put <private-recovery-bucket>/<uuid> --remote --jurisdiction eu --file production-course-file-<uuid>`.
+  Connect an isolated Worker to both recovery resources and check that a saved submission and its matching attachment open together.
 - Import `production-feedback.kv.json` with `wrangler kv bulk put` into a new private namespace.
   Connect an isolated Worker to verify that it reads comment bodies, replies, and resolutions.
 - Restore local SQLite files and matching attachment archives together.

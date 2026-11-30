@@ -15,7 +15,7 @@ Late arrivals have recorded catch-up plans and review tasks.
 Submission forms include versioned common/phase checklists and staged technical evidence.
 Teacher simulation has isolated storage, manual controls and preparation/grading-review presets in both runtimes, plus a verified browser walkthrough of all three teaching phases.
 Withdrawals retain history, create group-review tasks and receive no final grade.
-[External mail verification is complete](#course-mail-setup), including a controlled sign-in check; production login delivery remains disabled pending production course storage and institutional rollout.
+The production course workspace supports email sign-in for explicitly enrolled students and GitHub sign-in for course administration. [Course mail setup](#course-mail-setup)
 Incoming email uses server-only forwarding configuration.
 Use the ADRs for the intended design and this guide for commands and workflows that work today.
 Update this guide as each decision is implemented.
@@ -438,17 +438,20 @@ There is no institutional grade-system integration yet.
 ## Production configuration
 
 Course storage is configured separately from the book and incoming email.
-The book can still deploy without course bindings, in which case the course API reports that storage is unavailable.
+The production Worker uses the EU D1 database `scalability-book-course` and the private EU R2 bucket `scalability-book-course-files`.
+At [account status](https://scalableweb.dev/api/account/status), `course.available` reports the database binding and `course.emailAvailable` reports the configured email transport.
+To start a course, sign in with the allowlisted GitHub account at [the course workspace](https://scalableweb.dev/course/), create a run and enroll its students.
+A student can request a sign-in link for their enrolled address and course.
 
-1. Create a dedicated D1 database and private R2 bucket:
+1. When provisioning a replacement environment, create a dedicated D1 database and private R2 bucket:
 
    ```bash
-   npx wrangler d1 create scalability-book-course
-   npx wrangler r2 bucket create scalability-book-course-files
+   npx wrangler d1 create scalability-book-course --jurisdiction eu
+   npx wrangler r2 bucket create scalability-book-course-files --jurisdiction eu
    ```
 
 2. Add `COURSE_DB` to `d1_databases` in `wrangler.jsonc`, using the returned database ID and `migrations_dir: "course-migrations"`.
-   Add the `COURSE_FILES` R2 binding using that bucket name.
+   Add the `COURSE_FILES` R2 binding using that bucket name and `jurisdiction: "eu"`.
    Retain `LEARNING_DB` for backups of historical exercise answers. [Backup and recovery](backups.md)
    Do not use `wrangler.course.jsonc` for production: its database ID is an isolated local placeholder and it omits the book's routes and feedback bindings.
 3. Apply the course migration:
@@ -461,7 +464,8 @@ The book can still deploy without course bindings, in which case the course API 
    Configure `COURSE_ADMIN_GITHUB_LOGINS` separately from `ADMIN_GITHUB_LOGINS`, using only course administrators' GitHub usernames.
    This bootstrap allowlist grants access to all course runs; per-course staff use stable numeric IDs.
    Remove a bootstrap login if it changes or is no longer an administrator.
-5. Enable Worker observability in the production config and deploy through the existing `npm run deploy` command.
+5. Deploy the checked-in Worker configuration through the main-branch build.
+   The Worker enables observability with per-request invocation logs disabled.
    Create a run and verify its roster with a real student account before collecting assessed submissions.
 
 Keep R2 public access disabled.
@@ -480,14 +484,14 @@ Cloudflare still holds the exact incoming address in its routing rule and the ve
 
 On 2026-10-06, both address secrets were configured on the production Worker, the Fastmail destination was verified, and the exact incoming rule was activated with catch-all routing disabled.
 Cloudflare reports Email Routing ready and Email Sending enabled for the course domain.
-Production configuration includes `COURSE_MAIL` with login delivery explicitly disabled.
+The October setup included `COURSE_MAIL` with login delivery initially disabled.
 Later that day, public DNS resolution confirmed the required sending records, and the instructor confirmed Workers Paid eligibility and inbox arrival for independent incoming mail and the Cloudflare sending-to-course-inbox check.
 The normal sign-in form was verified with one instructor-controlled enrollment in a temporary isolated D1 database and the sending binding restricted to the instructor's verified destination.
 The instructor confirmed the configured sender and reply-to, inbox delivery, successful explicit confirmation and rejection of link reuse; D1 recorded successful access and consumption of the link.
 No raw credential or full magic-link URL was retained in the verification record.
 The regular Worker configuration was restored with login delivery disabled and no verification database binding.
 The temporary D1 database and local verification enrollment records were removed.
-This check establishes mail readiness; production course storage and institutional delivery still require the rollout steps below.
+The November 30 deployment enabled login delivery through `COURSE_MAIL` for active course enrollments using the dedicated production database.
 
 `worker/course-mail.ts` uses native Cloudflare Email Sending through `COURSE_MAIL`.
 It accepts a configured sender on the course domain and sign-in links for `https://scalableweb.dev/course/`.
