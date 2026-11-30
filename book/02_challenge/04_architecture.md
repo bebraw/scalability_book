@@ -138,6 +138,19 @@ On the ownership card, name the code each team owns and the decisions they need 
 Who may change the contract?
 How do they check compatibility, and how will consumers learn when they need to migrate?
 
+### When two teams say closed
+
+**Optional discussion.** Two teams publish activity feeds.
+Both have an item numbered `42`, and both record it as `closed`.
+Including the source team in the identifier distinguishes the items.
+Then you learn that one team closes an item when the work is complete, while the other closes it when it is archived, even if unfinished.
+
+You have been asked how many items were completed.
+What can you count from the two feeds today?
+What would you need to ask the teams before counting completions?
+In _First Principles of the Web_, two organizations describe the same turbine under different names.
+Consider who would notice if they agreed on an incorrect mapping. [Optional reading on the cost of alignment](https://firstprinciplesoftheweb.org/ch19-building-up.html#the-cost-of-alignment)
+
 ## Rendering moves work across time and place
 
 Cloud and edge platforms expanded where code can execute, while build tooling and capable browsers expanded when a representation can be created.
@@ -169,6 +182,19 @@ Run the trace and inspect the artifact and ownership path; the draft-restoration
 These authored paths expose responsibility; they do not measure framework performance or establish browser state preservation in your project.
 As optional transfer, inspect one actual navigation or form submission in your implementation: preserve the network response, observe the draft, and name the code that restores or discards it.
 Document the resulting contract rather than inferring it from an architectural label.
+
+### What does a feed link reproduce?
+
+Imagine bookmarking the tracker's feed with the work-item creation filter selected.
+A teammate opens the bookmark tomorrow, after someone has created another item.
+Even if the URL preserves the filter, the new event belongs in the result.
+To reproduce yesterday's rows, what else would the tracker need to preserve?
+Try this with two browser sessions in the Lecture 4 note. [Course diary starter](/diary/) · [The dashboard example in _First Principles of the Web_](https://firstprinciplesoftheweb.org/ch04-the-factorization.html#the-four-timelines)
+
+The author uses XSLT, a language for transforming XML, to turn selected data into a document.
+Chrome 158 disables its built-in XSLT processor by default, with temporary exceptions.
+A server can still run the stylesheet and send the resulting HTML to the browser.
+Which work moves to the server, and which work does the browser still do? [The author's discussion of browser support](https://firstprinciplesoftheweb.org/ch09-the-mismatches.html#mismatch-three-the-abandoned-seam) · [Chrome's migration guide](https://developer.chrome.com/docs/web-platform/deprecating-xslt)
 
 ### Activation is a separate architectural decision
 
