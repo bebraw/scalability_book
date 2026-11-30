@@ -4,12 +4,15 @@ import {
   layoutLabeledOverview,
   layoutConnection,
   routeConnection,
+  scaleOverviewRoute,
+  type GraphLayout,
   labeledOverviewScale,
   type RoutePoint,
   neighborhood,
 } from "../../shared/concept-graph.ts";
 import { ConceptViewport, type ViewportState } from "./concept-viewport.ts";
 import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
+import { bindTopicConnections } from "./concept-topic-connections.ts";
 
 (() => {
   const agentUrl = document.querySelector<HTMLInputElement>(
@@ -135,6 +138,12 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
     );
     if (expand) expand.hidden = false;
     const nodes = [...map.querySelectorAll<SVGAElement>("[data-concept-node]")];
+    const relationRows = [
+      ...map.querySelectorAll<HTMLElement>("[data-concept-relation]"),
+    ];
+    const resetTopicConnections = complete
+      ? bindTopicConnections(map, relationRows)
+      : null;
     const edges = [...map.querySelectorAll<SVGGElement>("[data-concept-edge]")];
     const captions = [
       ...map.querySelectorAll<SVGGElement>("[data-concept-edge-label]"),
@@ -146,9 +155,9 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
         target: target!,
         direction: edge.dataset.direction!,
         label: captions[index]!.dataset.label!,
-        ...(edge.dataset.route
-          ? { route: JSON.parse(edge.dataset.route) as RoutePoint[] }
-          : {}),
+        route: edge.dataset.route
+          ? (JSON.parse(edge.dataset.route) as RoutePoint[])
+          : undefined,
       };
     });
     const status = map.querySelector<HTMLElement>("[data-concept-map-status]")!;
@@ -196,23 +205,39 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
 
     function previewConnections() {
       if (!complete) return;
-      for (const node of nodes)
-        node.classList.toggle(
-          "is-selected",
-          node.dataset.conceptNode === selectedNode,
-        );
       const id = focusedNode || hoveredNode || selectedNode;
-      const incident =
-        labels.checked || practice.open
-          ? []
-          : activeRelationships.filter(
-              (relation) => relation.source === id || relation.target === id,
-            );
+      const incident = practice.open
+        ? []
+        : activeRelationships.filter(
+            (relation) => relation.source === id || relation.target === id,
+          );
       const shown = new Set(
         incident.map((relation) => `${relation.source} ${relation.target}`),
       );
-      if (incident.length)
-        placeCaptions(layoutEdgeLabels(graphPoints, incident, bounds));
+      const neighbors = new Set(
+        incident.map(({ source, target }) => (source === id ? target : source)),
+      );
+      graphic.classList.toggle("is-tracing-connections", incident.length > 0);
+      for (const node of nodes) {
+        const nodeId = node.dataset.conceptNode!;
+        node.classList.toggle("is-selected", nodeId === selectedNode);
+        node.classList.toggle("is-trace-neighbor", neighbors.has(nodeId));
+      }
+      if (incident.length && !labels.checked)
+        placeCaptions(
+          layoutEdgeLabels(
+            graphPoints,
+            incident,
+            bounds,
+            select?.value || fixedFocus,
+            {
+              headings: overviewVisible
+                ? semantic?.headingBounds(1)
+                : undefined,
+              preview: id,
+            },
+          ),
+        );
       for (const [index, edge] of edges.entries()) {
         const previewed = shown.has(edge.dataset.conceptEdge!);
         edge.classList.toggle("is-previewed", previewed);
@@ -341,6 +366,7 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
       viewport?.render();
     });
     function update(preserveViewport = false) {
+      resetTopicConnections?.();
       if (complete) {
         for (const tab of viewTabs) {
           const active = tab.dataset.conceptView === presentation;
@@ -445,7 +471,7 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
       practiceLabels.textContent = labels.checked
         ? "Hide labels to try"
         : "Compare with the labels";
-      const layout = overviewVisible
+      const layout: GraphLayout | null = overviewVisible
         ? labeledOverview
           ? layoutLabeledOverview(
               nodes.map((node) => ({
@@ -457,7 +483,7 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
               Number(svg.dataset.height),
             )
           : null
-        : layoutNeighborhood([...visible], focus, labels.checked);
+        : layoutNeighborhood([...(focused ?? visible)], focus, labels.checked);
       const points = new Map(
         layout?.points.map((point) => [point.id, point]) || [],
       );
@@ -522,32 +548,24 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
             x: Number(b.dataset.x),
             y: Number(b.dataset.y),
           };
-        const connection = layoutConnection(start, end);
-        let arrow = connection;
-        if (complete) {
-          if (overviewVisible) {
-            const factor = labeledOverview ? labeledOverviewScale : 1;
-            relation.route = (
-              JSON.parse(edge.dataset.route!) as RoutePoint[]
-            ).map((point) => ({ x: point.x * factor, y: point.y * factor }));
-            const route = routeConnection(relation.route);
-            line.setAttribute("d", route.path);
-            arrow = { ...connection, ...route };
-          } else {
-            delete relation.route;
-            line.setAttribute(
-              "d",
-              `M ${connection.x1} ${connection.y1} L ${connection.x2} ${connection.y2}`,
-            );
-          }
-        } else
-          for (const key of ["x1", "y1", "x2", "y2"] as const)
-            line.setAttribute(key, String(connection[key]));
+        if (overviewVisible) {
+          const factor = labeledOverview ? labeledOverviewScale : 1;
+          relation.route = scaleOverviewRoute(
+            JSON.parse(edge.dataset.route!) as RoutePoint[],
+            factor,
+            start,
+            end,
+          );
+        } else relation.route = layout?.routeFor?.(relation);
+        const connection = relation.route
+          ? routeConnection(relation.route)
+          : layoutConnection(start, end);
+        line.setAttribute("d", connection.path);
         edge
           .querySelector("[data-concept-arrow]")
           ?.setAttribute(
             "transform",
-            `translate(${arrow.x2} ${arrow.y2}) rotate(${arrow.angle})`,
+            `translate(${connection.x2} ${connection.y2}) rotate(${connection.angle})`,
           );
       }
       graphPoints = visibleNodes.map(
@@ -568,12 +586,15 @@ import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
               height: Number(svg.dataset.height),
             },
             focus,
+            {
+              headings: overviewVisible
+                ? semantic?.headingBounds(labeledOverviewScale)
+                : undefined,
+            },
           ),
         );
       }
-      for (const row of map.querySelectorAll<HTMLElement>(
-        "[data-concept-relation]",
-      )) {
+      for (const row of relationRows) {
         const ids = row.dataset.conceptRelation!.split(" ");
         row.hidden =
           !ids.every((id) => visible.has(id)) ||
