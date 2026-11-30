@@ -37,9 +37,10 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 
 ## Proposed
 
-| ADR                                     | Summary                                    |
-| --------------------------------------- | ------------------------------------------ |
-| [ADR-000](proposed/ADR-000-template.md) | Reusable template; not a product decision. |
+| ADR                                                                | Summary                                                                                         |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| [ADR-000](proposed/ADR-000-template.md)                            | Reusable template; not a product decision.                                                      |
+| [ADR-070](proposed/ADR-070-use-mycourses-for-aalto-submissions.md) | Use MyCourses for Aalto submissions, peer review and grading, with student-owned working notes. |
 
 ## Accepted
 

@@ -53,6 +53,8 @@ A Moodle link can take students to it.
 Automatic transfer of enrollment, groups, submissions or grades would require separate integration work.
 Record the chosen destinations, responsible staff, formation dates and access fallback in the [course environment sheet](../specifications/course_environment.md#publish-the-course-workflow) so students hear one set of instructions.
 
+For the Aalto run, the proposed MyCourses workflow covers private portfolio Assignments, group archives, reviewer access and the handoff of final results to Sisu. [MyCourses implementation notes and rehearsal](adrs/proposed/ADR-070-use-mycourses-for-aalto-submissions.md)
+
 ## First run locally
 
 ```bash
@@ -480,17 +482,14 @@ For an Aalto course, use synthetic records in this workspace until the responsib
 The backup job keeps a database copy on the operator’s computer, including grades once entered.
 Aalto instructs teachers to keep grading data off their own computers and to delete local grading files after transfer to MyCourses or Sisu. [Secure processing of personal data](https://www.aalto.fi/en/services/general-instructions-for-secure-processing-of-personal-data) · [Grading guidance](https://www.aalto.fi/en/services/mycourses-grading)
 
-| Record                                                         | Aalto guidance for the course                                                                    |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Submitted portfolio, project, or recording used for assessment | Keep the assessed version available for at least six months **from publication of the results**. |
-
-Students can inspect and obtain a copy of their own work.
-Check applicable records rules and any open rectification case before disposal. [Aalto teaching regulations, §§ 30–32 and 44](https://www.aalto.fi/en/applications-instructions-and-guidelines/aalto-university-general-regulations-on-teaching-and-studying-in-force-from-1-august-2021) · [Universities Act, § 44](https://www.finlex.fi/fi/lainsaadanto/2009/558) |
-| Grades and credits | Record component grades, including externally assessed activities, in MyCourses Grades.
-Enter final results in Sisu promptly.
-Aalto retains the official attainment and grade entries permanently. [Assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university) · [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students) |
-| Course and examination registrations | Aalto retains registration records for at least two years.
-Confirm which system holds the official roster and when to remove any duplicate imported here. [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students) |
+- **Submitted portfolio, project, or recording used for assessment.** Keep the assessed version available for at least six months **from publication of the results**.
+  Students can inspect and obtain a copy of their own work.
+  Check applicable records rules and any open rectification case before disposal. [Aalto teaching regulations, §§ 30–32 and 44](https://www.aalto.fi/en/applications-instructions-and-guidelines/aalto-university-general-regulations-on-teaching-and-studying-in-force-from-1-august-2021) · [Universities Act, § 44](https://www.finlex.fi/fi/lainsaadanto/2009/558)
+- **Grades and credits.** Record component grades, including externally assessed activities, in MyCourses Grades.
+  Enter final results in Sisu promptly.
+  Aalto retains the official attainment and grade entries permanently. [Assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university) · [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students)
+- **Course and examination registrations.** Aalto retains registration records for at least two years.
+  Confirm which system holds the official roster and when to remove any duplicate imported here. [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students)
 
 Aalto’s student privacy notice gives a broader category of other study-process data a period until graduation or, alternatively, at least five years. [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students)
 The public guidance does not individually classify this workspace’s unsubmitted drafts, revision history, or ungraded peer posts.
