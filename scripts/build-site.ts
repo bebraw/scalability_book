@@ -106,7 +106,8 @@ const templates = await loadTemplates({
   projectPage: "layouts/projectPage.html",
   siteIndex: "layouts/siteIndex.html",
 });
-const commonBookScripts = ["/book-nav.js", "/toc-highlight.js", "/comments.js"];
+const navigationScripts = ["/book-nav.js", "/toc-highlight.js"];
+const commonBookScripts = [...navigationScripts, "/comments.js"];
 const demoStylesheet = "/styles/demos.css";
 const editorScripts = ["/vendor/easymde/easymde.min.js", "/editor.js"];
 const developmentScripts = includeEditor ? ["/dev-reload.js"] : [];
@@ -613,7 +614,7 @@ for (let index = 0; index < projectSpecifications.length; index++) {
       description: specification.summary,
       currentUrl: specification.url,
       stylesheets: ["/styles/project.css"],
-      scripts: ["/toc-highlight.js", "/concepts.js", ...developmentScripts],
+      scripts: [...navigationScripts, "/concepts.js", ...developmentScripts],
       children: renderProjectPage({
         content: rendered.content,
         next,
@@ -650,7 +651,7 @@ for (const edition of archivedRequirements) {
         description: `Archived course requirements ${edition.version}.`,
         currentUrl: specification.url,
         stylesheets: ["/styles/project.css"],
-        scripts: ["/toc-highlight.js"],
+        scripts: navigationScripts,
         children: renderProjectPage({
           content: rendered.content,
           specification,
@@ -697,7 +698,7 @@ for (const caseStudy of caseStudies) {
       description: caseStudy.summary,
       currentUrl: caseStudy.url,
       stylesheets: ["/styles/case-studies.css"],
-      scripts: ["/toc-highlight.js", "/concepts.js", ...developmentScripts],
+      scripts: [...navigationScripts, "/concepts.js", ...developmentScripts],
       children: renderCaseStudyPage(caseStudy, rendered),
     }),
   );
@@ -1036,13 +1037,18 @@ function renderProjectPage({
     downloadUrl: specification.downloadUrl,
     nextLink: renderProjectPaginationLink(next, "Next brief"),
     phase: specification.phase,
-    projectNavigation: renderProjectNavigation(specification, navigation),
+    navigation: renderer.renderNavigation({
+      label: "Project navigation",
+      contentsHeading: "Project briefs",
+      contentsClass: "project-index",
+      contents: renderProjectNavigation(specification, navigation),
+      outlineHeading: "In this brief",
+      tableOfContents,
+    }),
     projectStatus: status,
-    projectHomeUrl: navigation[0]?.url ?? "/project/introduction/",
     projectSequence: specification.sequence,
     projectSummary: specification.summary,
     projectTitle: specification.label,
-    projectToc: renderProjectToc(tableOfContents),
     previousLink: renderProjectPaginationLink(previous, "Previous brief"),
   });
 }
@@ -1065,9 +1071,16 @@ function renderCaseStudyIndex(caseStudyEntries) {
 
 function renderCaseStudyPage(caseStudy, rendered) {
   return renderHtmlisp(templates.caseStudyPage, {
-    caseStudyToc: renderProjectToc(rendered.tableOfContents),
+    navigation: renderer.renderNavigation({
+      label: "Case study navigation",
+      contentsHeading: "Case study",
+      contentsClass: "case-study-context",
+      contents: `<a href="/case-studies/">All case studies</a>
+        <a href="${escapeAttribute(caseStudy.repositoryUrl)}">View source project</a>`,
+      outlineHeading: "In this case",
+      tableOfContents: rendered.tableOfContents,
+    }),
     content: rendered.content,
-    repositoryUrl: caseStudy.repositoryUrl,
   });
 }
 
@@ -1075,7 +1088,7 @@ function renderProjectNavigation(
   current,
   specifications = projectSpecifications,
 ) {
-  return specifications
+  const links = specifications
     .map((specification) => {
       const ariaCurrent =
         specification.url === current.url ? ' aria-current="page"' : "";
@@ -1083,23 +1096,10 @@ function renderProjectNavigation(
       return `<li><a href="${escapeAttribute(specification.url)}"${ariaCurrent}>
   <span>${escapeHtml(specification.sequence)}</span>
   <strong>${escapeHtml(specification.label)}</strong>
-  <small>${escapeHtml(specification.summary)}</small>
 </a></li>`;
     })
     .join("\n");
-}
-
-function renderProjectToc(tableOfContents) {
-  const headings = tableOfContents.filter(
-    (item) => item.level > 1 && item.level < 4,
-  );
-
-  return headings
-    .map(
-      (item) =>
-        `<li><a class="toc-level-${item.level}" href="#${escapeAttribute(item.slug)}">${escapeHtml(item.text)}</a></li>`,
-    )
-    .join("\n");
+  return `<ol>${links}</ol>`;
 }
 
 function renderProjectPaginationLink(specification, direction) {

@@ -21,7 +21,7 @@ The book also owns interactive demos, peer inquiry and the teaching assistant.
 
 ### Account and teaching assistant
 
-**Account → Account & connections** shows website sign-in, course access and the private TA connection.
+**Account & settings** provides the theme picker, website sign-in, course access and the private TA connection.
 GitHub and course email sign-in retain separate sessions; enrolled students can request email links directly from this view without leaving their reading or unfinished writing.
 If email opens in another tab, confirm it there and return to the original tab to keep its drafts; **Check sign-in again** refreshes the account explicitly.
 The email link returns to the initiating passage/activity after confirmation.
@@ -42,7 +42,7 @@ An unfinished assistant message is protected by the existing replacement confirm
 The source and prepared message survive companion connection recovery and book navigation in tab state.
 
 The local companion stores private conversations and earlier Notebook records.
-The reading header's **Diary** link opens the getting-started guide.
+The **Course diary guide** link in the footer and the **Obsidian course starter** link in the project introduction open the getting-started guide.
 Selecting a passage on a reading offers **Copy highlight**, which copies a Markdown quote and its public source link.
 Readers paste it where they want it in their open lecture note or other editor.
 This also works in Obsidian’s Restricted Mode.

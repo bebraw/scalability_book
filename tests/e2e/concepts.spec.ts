@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { test, expect, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { conceptPages } from "../../shared/concept-pages.ts";
@@ -36,7 +37,7 @@ test("the entry page offers lookup with the explorer and agent guide closed", as
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -327,7 +328,7 @@ test("the graph expands into the display without changing the exploration", asyn
 }) => {
   await page.setViewportSize({ width: 2560, height: 1440 });
   await page.goto("/concepts/?theme=Development");
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   const map = page.locator("#concept-graph [data-concept-map]");
   const graphic = map.locator(".concept-map-graphic");
   const labels = map.getByRole("checkbox", { name: "Show connection labels" });
@@ -541,7 +542,7 @@ test("group highlighting and isolation are accessible on mobile", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/concepts/?theme=Architecture");
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   const map = page.locator("#concept-graph");
   const topic = map.getByRole("button", {
     name: "Zoom to Architecture, 9 concepts",
@@ -717,8 +718,10 @@ test("arrows express qualified relationships and focus reveals labels without ch
   await pane.locator(".concept-map-graphic").screenshot({
     path: test.info().outputPath("directional-connections-desktop.png"),
   });
+  await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
+  await map.getByRole("link", { name: "Explore Latency", exact: true }).click();
   await pane.locator(".concept-map-graphic").evaluate((element) => {
     element.scrollIntoView({ block: "center", behavior: "instant" });
   });
@@ -935,7 +938,7 @@ test("connection labels stay local while following concepts across graph views",
   await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/chapters/friction/");
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   const index = page.getByRole("navigation", {
     name: "Concepts in this reading",
   });
@@ -981,7 +984,7 @@ test("graph labels keep contrast during hover and keyboard focus in every theme"
   }[] = [];
   for (const theme of ["light", "dark", "sepia", "contrast", "calm"]) {
     await page.goto("/concepts/?topic=authority");
-    await page.locator("[data-theme-picker]").selectOption(theme);
+    await selectBookTheme(page, theme);
     const measure = async (node: Locator, context: string, state: string) => {
       const colors = await node.evaluate((element) => {
         const foreground = getComputedStyle(
@@ -1129,7 +1132,7 @@ test("graph labels have breathing room in both themes and viewport sizes", async
     await page.setViewportSize(viewport);
     for (const theme of ["light", "dark"]) {
       await page.goto("/concepts/?view=all");
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
       await page
         .getByRole("button", { name: "Use readable graph size" })
         .click();
@@ -1231,7 +1234,7 @@ test("the compact directory opens concepts without losing the browsing position"
   ).toEqual([]);
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   await summary.scrollIntoViewIfNeeded();
   await page.screenshot({
     path: test.info().outputPath("concept-directory-mobile.png"),
@@ -1522,7 +1525,7 @@ test("mobile graph, relationships, focus, and reference work in dark mode", asyn
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/concepts/?view=all");
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   const map = page.locator("#concept-graph");
   await map.getByText("Filters", { exact: true }).click();
   await map.getByLabel("Focus on").selectOption("queue");

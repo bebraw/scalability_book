@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("project specification", () => {
@@ -317,7 +318,7 @@ test.describe("project specification", () => {
     page,
   }) => {
     await page.goto("/project/");
-    await page.locator("[data-theme-picker]").selectOption("dark");
+    await selectBookTheme(page, "dark");
 
     const sourceLink = page.getByRole("link", { name: /Download Markdown/ });
     await expect(sourceLink).toBeVisible();

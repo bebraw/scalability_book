@@ -63,7 +63,6 @@ const requestedSection = search.has("inquiry")
     : undefined;
 if (assistant) {
   assistant.hidden = false;
-  assistant.closest<HTMLElement>(".learning-launchers")!.hidden = false;
   assistant.addEventListener("click", () => void openAssistant());
   if (!legacyRecovery) {
     if (requestedSection) void openAssistant(false, requestedSection);

@@ -29,6 +29,9 @@
     <Raw &html="(resolve stylesheetTags)"></Raw>
     <noscript>
       <style>
+        @view-transition {
+          navigation: none;
+        }
         html:has(#book-navigation) {
           scroll-behavior: auto;
         }
@@ -37,7 +40,7 @@
     <script &src="(resolve themeScriptUrl)" defer></script>
     <Raw &html="(resolve scriptTags)"></Raw>
   </head>
-  <body>
+  <body id="site-top">
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="/" &title="(resolve siteTitle)">
@@ -50,72 +53,41 @@
       </a>
       <div class="header-actions">
         <nav aria-label="Primary">
-          <a href="/">Contents</a>
+          <a href="/#contents-heading">Contents</a>
           <a href="/project/introduction/">Project</a>
           <a href="/case-studies/">Cases</a>
           <a href="/demos/">Demos</a>
           <a href="/concepts/">Concepts</a>
         </nav>
         <div class="header-controls">
-          <div
-            class="learning-launchers"
-            role="group"
-            aria-label="Learning tools"
+          <button
+            type="button"
+            class="learning-toggle"
+            data-learning-toggle="assistant"
+            aria-label="Teaching assistant"
+            aria-controls="learning-assistant"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+            title="Teaching assistant"
             hidden
           >
-            <a
-              href="/diary/"
-              class="learning-toggle"
-              data-diary-guide
-              aria-label="Learning diary"
-              title="Learning diary"
+            <svg
+              class="learning-launcher-icon"
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
             >
-              <svg
-                class="learning-launcher-icon"
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-              >
-                <path
-                  d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Z"
-                ></path>
-                <path
-                  d="M8 3.5v17M2.5 7H6M2.5 12H6M2.5 17H6M11 8h5M11 12h5"
-                ></path>
-              </svg>
-              <span class="learning-launcher-label">Diary</span>
-            </a>
-            <button
-              type="button"
-              class="learning-toggle"
-              data-learning-toggle="assistant"
-              aria-label="Teaching assistant"
-              aria-controls="learning-assistant"
-              aria-expanded="false"
-              aria-haspopup="dialog"
-              title="Teaching assistant"
-              hidden
-            >
-              <svg
-                class="learning-launcher-icon"
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-              >
-                <path
-                  d="M7 4.5h10a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-6l-5 3v-3A3.5 3.5 0 0 1 3.5 14V8A3.5 3.5 0 0 1 7 4.5Z"
-                ></path>
-                <path
-                  d="M9.75 9a2.25 2.25 0 1 1 3.5 1.87c-.9.56-1.25.9-1.25 1.63M12 14.5h.01"
-                ></path>
-              </svg>
-              <span class="learning-launcher-label">Assistant</span>
-            </button>
-          </div>
+              <path
+                d="M7 4.5h10a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-6l-5 3v-3A3.5 3.5 0 0 1 3.5 14V8A3.5 3.5 0 0 1 7 4.5Z"
+              ></path>
+              <path
+                d="M9.75 9a2.25 2.25 0 1 1 3.5 1.87c-.9.56-1.25.9-1.25 1.63M12 14.5h.01"
+              ></path>
+            </svg>
+            <span>Assistant</span>
+          </button>
           <button
             type="button"
             class="account-toggle"
@@ -125,35 +97,8 @@
             aria-haspopup="dialog"
             hidden
           >
-            Account
+            Account & settings
           </button>
-          <label class="theme-picker">
-            <span class="visually-hidden">Theme</span>
-            <svg
-              class="theme-picker-icon"
-              aria-hidden="true"
-              viewBox="0 0 20 20"
-              width="20"
-              height="20"
-              focusable="false"
-            >
-              <circle
-                cx="10"
-                cy="10"
-                r="6.5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              ></circle>
-              <path d="M10 3.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"></path>
-            </svg>
-            <select data-theme-picker &foreach="(resolve themes)">
-              <option
-                &value="(resolve id)"
-                &children="(resolve label)"
-              ></option>
-            </select>
-          </label>
           <button
             class="tools-toggle"
             type="button"
@@ -162,7 +107,7 @@
             aria-expanded="false"
             hidden
           >
-            <span>Tools</span>
+            <span>Editorial tools</span>
             <svg
               class="tools-toggle-chevron"
               aria-hidden="true"
@@ -174,66 +119,106 @@
               <path d="m1 1 5 5 5-5"></path>
             </svg>
           </button>
-        </div>
-        <div
-          class="site-tools-panel"
-          id="site-tools-panel"
-          data-tools-panel
-          role="group"
-          aria-label="Book tools"
-        >
-          <a
-            class="feedback-overview-link"
-            href="/admin/feedback/"
-            data-feedback-admin-link
-            hidden
+          <div
+            class="site-tools-panel"
+            id="site-tools-panel"
+            data-tools-panel
+            role="group"
+            aria-label="Editorial tools"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              focusable="false"
+            <a
+              class="edit-toggle"
+              href="/admin/feedback/"
+              data-feedback-admin-link
+              hidden
             >
-              <path d="M5 5.5h14v10H9l-4 3v-13Z"></path>
-              <path d="M8.5 9h7M8.5 12h5"></path>
-            </svg>
-            <span>
-              <strong>Feedback overview</strong>
-              <small>Review comments from across the book</small>
-            </span>
-          </a>
-          <button class="edit-toggle" type="button" data-editor-toggle hidden>
-            Edit
-          </button>
-          <div class="feedback-controls" data-comments-controls hidden>
-            <span data-comments-status role="status" aria-live="polite"></span>
-            <label data-comments-view-control hidden>
-              <span class="visually-hidden">Feedback view</span>
-              <select data-comments-view>
-                <option value="admin">Admin view</option>
-                <option value="student">Student view</option>
-                <option value="public">Public view</option>
-              </select>
-            </label>
-            <button type="button" data-comments-export hidden>Export</button>
-            <button type="button" data-comments-login hidden>Sign in</button>
-            <button type="button" data-comments-logout hidden>Sign out</button>
+              Feedback overview
+            </a>
+            <button class="edit-toggle" type="button" data-editor-toggle hidden>
+              Edit page
+            </button>
+            <div class="feedback-controls" data-comments-controls hidden>
+              <span
+                data-comments-status
+                role="status"
+                aria-live="polite"
+              ></span>
+              <label data-comments-view-control hidden>
+                <span class="visually-hidden">Feedback view</span>
+                <select data-comments-view>
+                  <option value="admin">Admin view</option>
+                  <option value="student">Student view</option>
+                  <option value="public">Public view</option>
+                </select>
+              </label>
+              <button type="button" data-comments-export hidden>Export</button>
+            </div>
           </div>
         </div>
       </div>
     </header>
+    <dialog
+      id="site-account"
+      class="account-panel"
+      aria-labelledby="site-account-title"
+    >
+      <div class="account-heading">
+        <h2 id="site-account-title">Account & settings</h2>
+        <button
+          type="button"
+          data-account-close
+          aria-label="Close account and settings"
+        >
+          ×
+        </button>
+      </div>
+      <label class="account-theme">
+        Theme
+        <select data-theme-picker &foreach="(resolve themes)">
+          <option &value="(resolve id)" &children="(resolve label)"></option>
+        </select>
+      </label>
+      <p role="status" data-account-status></p>
+      <div data-account-body></div>
+    </dialog>
     <Raw &html="(resolve children)"></Raw>
-    <footer class="site-footer">
-      <p>
-        <span &children="(resolve siteTitle)"></span> by
-        <a
-          &href="(resolve authorUrl)"
-          rel="author"
-          &children="(resolve authorName)"
-        ></a
-        >.
-      </p>
+    <footer class="site-footer" id="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-credit">
+          <p class="site-footer-title" &children="(resolve siteTitle)"></p>
+          <p>
+            By
+            <a
+              &href="(resolve authorUrl)"
+              rel="author"
+              &children="(resolve authorName)"
+            ></a>
+          </p>
+          <a class="site-footer-top" href="#site-top"
+            >Back to top <span aria-hidden="true">↑</span></a
+          >
+        </div>
+        <nav aria-label="Footer">
+          <div>
+            <h2>Book</h2>
+            <ul>
+              <li><a href="/#contents-heading">Book contents</a></li>
+              <li><a href="/case-studies/">Case studies</a></li>
+              <li><a href="/demos/">Demos and exercises</a></li>
+              <li><a href="/concepts/">Concept explorer</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Course</h2>
+            <ul>
+              <li><a href="/project/introduction/">Project briefs</a></li>
+              <li><a href="/slides/">Lecture slides</a></li>
+              <li><a href="/diary/">Course diary guide</a></li>
+              <li><a href="/course/">Course workspace</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>

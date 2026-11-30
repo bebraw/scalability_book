@@ -103,6 +103,77 @@ for (const [width, height] of [
   });
 }
 
+test("a tablet reader can navigate within the published project edition", async ({
+  page,
+}) => {
+  const edition = "/project/requirements/2026-10-v2/";
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await page.goto(edition + "establish/");
+  const workspace = page.getByRole("link", { name: "Submissions & grades" });
+  await expect(workspace).toBeInViewport({ ratio: 1 });
+  await expect(workspace).toHaveAttribute("href", "/course/");
+  const navigation = page.getByRole("complementary", {
+    name: "Project navigation",
+  });
+  const section = navigation.getByRole("link", {
+    name: "Purpose",
+    exact: true,
+  });
+  await expect(section).toBeHidden();
+  await navigation.locator("summary").click();
+  await section.click();
+  await expect(page).toHaveURL(edition + "establish/#purpose");
+  await expect(section).toBeHidden();
+  await expect(page.locator("h2:target")).toBeFocused();
+  await expectUncoveredHeading(page.locator("h2:target"));
+  await navigation.locator("summary").click();
+  await navigation.getByRole("link", { name: /Challenge/ }).click();
+  await expect(page).toHaveURL(edition + "challenge/");
+});
+
+test("a phone reader can use the outline and leave a case from inside the article", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/case-studies/slideotter/#what-slideotter-teaches");
+  const navigation = page.getByRole("complementary", {
+    name: "Case study navigation",
+  });
+  const toggle = navigation.locator("summary");
+  await expect(toggle).toBeInViewport({ ratio: 1 });
+  await toggle.press("Enter");
+  const section = navigation.getByRole("link", { name: "Case at a glance" });
+  await section.press("Escape");
+  await expect(toggle).toBeFocused();
+  await toggle.press("Enter");
+  await section.press("Enter");
+  await expect(page).toHaveURL("/case-studies/slideotter/#case-at-a-glance");
+  await expect(page.locator("h2:target")).toBeFocused();
+  await expectUncoveredHeading(page.locator("h2:target"));
+  await toggle.click();
+  await navigation.getByRole("link", { name: "All case studies" }).click();
+  await expect(page).toHaveURL("/case-studies/");
+});
+
+test.describe("project navigation without JavaScript", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test("a student can open a section from the native disclosure", async ({
+    page,
+  }) => {
+    await page.goto("/project/establish/#solo-route");
+    const navigation = page.getByRole("complementary", {
+      name: "Project navigation",
+    });
+    await navigation.locator("summary").press("Enter");
+    await navigation
+      .getByRole("link", { name: "What to do and submit" })
+      .press("Enter");
+    await expect(page).toHaveURL("/project/establish/#what-to-do-and-submit");
+    await expectUncoveredHeading(page.locator("h2:target"));
+  });
+});
+
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   test.describe(`without JavaScript, motion preference ${reducedMotion}`, () => {
     test.use({
@@ -145,7 +216,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 
 async function openAssistant(page: Page) {
   await page
-    .getByRole("group", { name: "Learning tools" })
+    .getByRole("banner")
     .getByRole("button", { name: "Teaching assistant", exact: true })
     .click();
   const notebook = page.locator("#learning-assistant");

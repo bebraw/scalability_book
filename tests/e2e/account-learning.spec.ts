@@ -1,5 +1,5 @@
 import { openStandaloneConnection } from "./learning-workspace.helpers.ts";
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -11,9 +11,15 @@ test.setTimeout(90_000);
 const chapter = "/chapters/benchmarking/";
 const exerciseId = "exercise-measurement-boundary";
 
-test("signing out of GitHub updates feedback and selects the separate course account", async ({
-  page,
-}) => {
+for (const route of [chapter, "/"]) {
+  test(`signing out of GitHub on ${route} hides feedback tools and selects the separate course account`, async ({
+    page,
+  }) => {
+    await checkAccountSignOut(page, route);
+  });
+}
+
+async function checkAccountSignOut(page: Page, route: string) {
   let signedIn = true;
   const github = { id: 17, login: "reader" };
   const student = {
@@ -40,7 +46,7 @@ test("signing out of GitHub updates feedback and selects the separate course acc
       json: {
         available: true,
         authenticated: signedIn,
-        admin: false,
+        admin: signedIn,
         user: signedIn ? github : null,
         loginUrl: "/api/auth/github/start",
       },
@@ -50,6 +56,9 @@ test("signing out of GitHub updates feedback and selects the separate course acc
     signedIn = false;
     return route.fulfill({ json: { ok: true } });
   });
+  await page.route("**/api/editor/status", (route) =>
+    route.fulfill({ status: 404 }),
+  );
   await page.route("**/api/comments?*", (route) => route.fulfill({ json: [] }));
   await page.route("**/api/courses", (route) =>
     route.fulfill({
@@ -59,13 +68,16 @@ test("signing out of GitHub updates feedback and selects the separate course acc
       },
     }),
   );
-  await page.goto(chapter);
-  await expect(page.locator("[data-comments-status]")).toHaveText(
-    "Feedback: reader",
+  await page.goto(route);
+  const tools = page.locator(
+    route === chapter ? "[data-tools-toggle]" : "[data-feedback-admin-link]",
   );
-  await page.getByRole("button", { name: "Account", exact: true }).click();
+  await expect(tools).toBeVisible();
+  await page
+    .getByRole("button", { name: "Account & settings", exact: true })
+    .click();
   const account = page.getByRole("dialog", {
-    name: "Account & connections",
+    name: "Account & settings",
     exact: true,
   });
   await expect(account).toContainText("Signed in as reader");
@@ -74,15 +86,17 @@ test("signing out of GitHub updates feedback and selects the separate course acc
     .getByRole("button", { name: "Sign out of GitHub", exact: true })
     .click();
   await expect(account).toContainText("Signed in as Synthetic Student");
-  await expect(page.locator("[data-comments-status]")).toHaveText("Feedback");
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-comments-ready",
-    "false",
-  );
+  await expect(tools).toBeHidden();
+  if (route === chapter) {
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-comments-ready",
+      "false",
+    );
+  }
   await expect(
     account.getByRole("link", { name: "Sign in with GitHub", exact: true }),
   ).toBeVisible();
-});
+}
 
 test("enrolled email sign-in returns to the reading and keeps the original page open without GitHub", async ({
   browser,
@@ -131,9 +145,11 @@ test("enrolled email sign-in returns to the reading and keeps the original page 
     await exercise
       .getByRole("button", { name: "Check answer", exact: true })
       .click();
-    await page.getByRole("button", { name: "Account", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Account & settings", exact: true })
+      .click();
     const account = page.getByRole("dialog", {
-      name: "Account & connections",
+      name: "Account & settings",
       exact: true,
     });
     await expect(account).toBeVisible();
@@ -176,12 +192,14 @@ test("enrolled email sign-in returns to the reading and keeps the original page 
     await expect(account).toContainText("Signed in as Synthetic Learner");
     await account
       .getByRole("button", {
-        name: "Close account and connections",
+        name: "Close account and settings",
         exact: true,
       })
       .click();
     await expect(exercise.locator("input[type=number]")).toHaveValue("25");
-    await page.getByRole("button", { name: "Account", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Account & settings", exact: true })
+      .click();
     await account
       .getByRole("button", { name: "Sign out of course", exact: true })
       .click();
@@ -254,9 +272,11 @@ test("exercise discussion retains the reviewed question through account and comp
         modelRequests++;
     });
     await page.goto(chapter + `#${exerciseId}`);
-    await page.getByRole("button", { name: "Account", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Account & settings", exact: true })
+      .click();
     const account = page.getByRole("dialog", {
-      name: "Account & connections",
+      name: "Account & settings",
       exact: true,
     });
     await account
@@ -302,12 +322,14 @@ test("exercise discussion retains the reviewed question through account and comp
       .getByLabel("Message to the teaching assistant")
       .inputValue();
     expect(modelRequests).toBe(0);
-    await page.getByRole("button", { name: "Account", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Account & settings", exact: true })
+      .click();
     await expect(account).toContainText("Companion connected");
     await expect(account).toContainText("Assistant provider is not enabled");
     await account
       .getByRole("button", {
-        name: "Close account and connections",
+        name: "Close account and settings",
         exact: true,
       })
       .click();

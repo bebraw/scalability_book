@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { concepts } from "../../shared/concepts.ts";
@@ -192,7 +193,7 @@ test("shared search and view switching remain usable on mobile", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/concepts/?view=list&q=retry");
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   const list = page.getByRole("tab", { name: "List", exact: true });
   const graph = page.getByRole("tab", { name: "Graph", exact: true });
   await expect(page.getByLabel("Find a concept")).toHaveValue("retry");

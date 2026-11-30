@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 import { expectedDemoCount } from "./demo-fixtures.ts";
 import { exercises } from "../../shared/exercises.ts";
@@ -125,7 +126,7 @@ test.describe("demo showcase", () => {
     }
 
     for (const theme of ["light", "dark", "sepia", "contrast", "calm"]) {
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
       const styles = await demos.evaluateAll((elements) =>
         elements.map((element) => {
           const title = getComputedStyle(element.querySelector("h3")!);
@@ -279,7 +280,7 @@ test.describe("demo showcase", () => {
     const lightSurface = await gallery.evaluate(
       (element) => getComputedStyle(element).backgroundImage,
     );
-    await page.locator("[data-theme-picker]").selectOption("dark");
+    await selectBookTheme(page, "dark");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     const darkSurface = await gallery.evaluate(
       (element) => getComputedStyle(element).backgroundImage,
@@ -352,7 +353,7 @@ test.describe("demo showcase", () => {
     );
     expect(lightBackground).toContain("linear-gradient");
 
-    await page.locator("[data-theme-picker]").selectOption("dark");
+    await selectBookTheme(page, "dark");
     const darkBackground = await demo.evaluate(
       (element) => getComputedStyle(element).backgroundImage,
     );

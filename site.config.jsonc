@@ -125,7 +125,7 @@
     },
   ],
 
-  // Theme choices shown in the site header.
+  // Theme choices shown in Account & settings.
   "themes": [
     {
       "id": "light",

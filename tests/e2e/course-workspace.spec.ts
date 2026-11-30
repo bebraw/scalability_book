@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("instructor manages a run; student submits privately; rubric grading and release stay transparent", async ({
@@ -354,11 +355,9 @@ test("instructor manages a run; student submits privately; rubric grading and re
   await expect(
     student.getByRole("heading", { name: "My course progress" }),
   ).toBeVisible();
-  const releasedPhase = student
-    .getByRole("row")
-    .filter({
-      has: student.getByRole("rowheader", { name: "Establish", exact: true }),
-    });
+  const releasedPhase = student.getByRole("row").filter({
+    has: student.getByRole("rowheader", { name: "Establish", exact: true }),
+  });
   await expect(releasedPhase.getByRole("cell")).toHaveText([
     "30",
     "6",
@@ -441,7 +440,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
     (await new AxeBuilder({ page: student }).include(".course-shell").analyze())
       .violations,
   ).toEqual([]);
-  await page.locator("[data-theme-picker]").selectOption("dark");
+  await selectBookTheme(page, "dark");
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({
     path: "test-results/course-admin-dark.png",

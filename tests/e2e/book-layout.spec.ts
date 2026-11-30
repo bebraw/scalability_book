@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("book reading layout", () => {
@@ -260,7 +261,7 @@ test.describe("book reading layout", () => {
 
     const themePalettes = new Set<string>();
     for (const theme of ["light", "dark", "sepia", "contrast", "calm"]) {
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
       const palette = await code.evaluate((element) => {

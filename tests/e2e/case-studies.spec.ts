@@ -20,17 +20,15 @@ test.describe("case studies", () => {
     page,
   }) => {
     await page.goto("/");
+    const preview = page.getByRole("region", { name: "Case studies" });
+    await expect(preview.getByRole("link")).toHaveCount(2);
     await expect(
-      page.getByRole("heading", { name: "Case studies" }),
-    ).toBeVisible();
-    await expect(page.locator(".home-case-study-list > li")).toHaveCount(6);
-    await expect(
-      page.getByRole("link", {
+      preview.getByRole("link", {
         name: /Slideotter – Learning faster than the product converged/,
       }),
     ).toHaveAttribute("href", "/case-studies/slideotter/");
     await expect(
-      page.getByRole("link", { name: "Browse the collection" }),
+      preview.getByRole("link", { name: "All case studies" }),
     ).toHaveAttribute("href", "/case-studies/");
 
     await page.goto("/chapters/scalable-development/");

@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("browser performance workbench", () => {
@@ -57,7 +58,7 @@ test.describe("browser performance workbench", () => {
     const themes = ["light", "dark", "sepia", "contrast", "calm"];
 
     for (const theme of themes) {
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
       const colorsMatchTokens = await demo.evaluate((element) => {

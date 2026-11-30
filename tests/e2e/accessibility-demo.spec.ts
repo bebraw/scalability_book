@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { expectedDemoCount } from "./demo-fixtures.ts";
@@ -40,7 +41,7 @@ test.describe("demo accessibility", () => {
     });
 
     for (const theme of themes) {
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
 
       for (const demoId of demoIds) {
         const results = await new AxeBuilder({ page })

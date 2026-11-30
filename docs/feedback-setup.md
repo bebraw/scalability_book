@@ -142,7 +142,7 @@ Long words, URLs and author names wrap within feedback cards and their replies, 
 Each chapter also has reflection prompts for unclear points, missing examples, and learned trade-offs.
 Readers can revisit their chapter-wide reflections under **Chapter feedback** below the prompts.
 
-Admins can use the feedback view selector in the navigation header to preview three modes:
+On a chapter, admins can open **Editorial tools** and use the feedback view selector to preview three modes.
 
 - `Admin view`: all comments and moderation controls
 - `Student view`: the comments visible to the logged-in account as a regular student
@@ -150,7 +150,7 @@ Admins can use the feedback view selector in the navigation header to preview th
 
 In `Admin view`, moderation controls are available in paragraph feedback threads.
 The `Export` button downloads a Markdown summary for the current chapter.
-The `Review all` link opens `/admin/feedback/`, where admins can see, search, and filter feedback across every chapter before opening a comment's exact passage.
+The **Feedback overview** link opens `/admin/feedback/`, where admins can see, search, and filter feedback across every chapter before opening a comment's exact passage.
 
 In local editing mode, admins can promote a featured note into the chapter Markdown as a clarification block.
 Promotion appends the clarification to the chapter source and uses the local editor API, so it is not available on the deployed read-only site.

@@ -34,7 +34,7 @@ test.describe("paragraph feedback", () => {
   test("shows authenticated admin controls without the old page feedback panel", async ({
     page,
   }) => {
-    const toolsButton = page.getByRole("button", { name: "Tools" });
+    const toolsButton = page.getByRole("button", { name: "Editorial tools" });
     const toolsPanel = page.locator("[data-tools-panel]");
 
     await expect(toolsButton).toBeVisible();
@@ -55,6 +55,10 @@ test.describe("paragraph feedback", () => {
     await expect(page.locator(".comment-thread")).toHaveCount(0);
     await expect(page.locator("[data-stuck-button]")).toHaveCount(0);
     await expect(page.getByRole("button", { name: /stuck/i })).toHaveCount(0);
+    await page.getByRole("button", { name: "Export", exact: true }).focus();
+    await page.keyboard.press("Escape");
+    await expect(toolsPanel).toBeHidden();
+    await expect(toolsButton).toBeFocused();
   });
 
   test("opens the side comment form and posts feedback for a paragraph", async ({
@@ -367,6 +371,19 @@ test("offers class discussion when feedback sign-in is unavailable", async ({
     "false",
   );
   await expect(page.locator("[data-reflection-prompts]")).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Editorial tools" }),
+  ).toBeHidden();
+  const edit = page.getByRole("button", { name: "Edit page", exact: true });
+  await edit.click();
+  await expect(
+    page.getByRole("heading", { name: "Edit book page Markdown" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Hide editor" }),
+  ).toHaveAttribute("aria-expanded", "true");
+  await page.locator("[data-editor-cancel]").click();
+  await expect(edit).toBeFocused();
   await expect(page.locator("[data-feedback-admin-link]")).toBeHidden();
   const paragraph = page.locator("[data-comment-target]").nth(3);
   await paragraph.click({ position: { x: 12, y: 12 } });
@@ -383,6 +400,9 @@ for (const width of [1440, 390]) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     const loginUrl = "/api/auth/github/start";
+    await context.route("**/api/editor/status", (route) =>
+      route.fulfill({ status: 404 }),
+    );
     // Model the Web viewer and regular browser with independent sign-in state.
     let browserSignedIn = false;
     const userFor = (route: Route) =>
@@ -425,6 +445,9 @@ for (const width of [1440, 390]) {
       "data-comments-ready",
       "false",
     );
+    await expect(
+      page.getByRole("button", { name: "Editorial tools", exact: true }),
+    ).toBeHidden();
     const paragraphId = await page
       .locator("[data-comment-button]")
       .first()
@@ -467,7 +490,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator("[data-comment-form]")).toHaveCount(0);
     const account = (reader: Page) =>
       reader.getByRole("dialog", {
-        name: "Account & connections",
+        name: "Account & settings",
         exact: true,
       });
     await expect(account(page)).not.toBeVisible();
@@ -514,6 +537,7 @@ for (const width of [1440, 390]) {
       "data-comment-form",
       paragraphId!,
     );
+    await expect(browser.locator("[data-tools-toggle]")).toBeHidden();
     await expect(account(browser)).not.toBeVisible();
     await browser.close();
 

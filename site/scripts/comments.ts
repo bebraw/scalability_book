@@ -78,14 +78,6 @@ if (commentsRoot) {
     document.querySelector<HTMLElement>("[data-comments-status]"),
     "comments status",
   );
-  const loginButton = requireElement(
-    document.querySelector<HTMLButtonElement>("[data-comments-login]"),
-    "login button",
-  );
-  const logoutButton = requireElement(
-    document.querySelector<HTMLButtonElement>("[data-comments-logout]"),
-    "logout button",
-  );
   const exportButton = document.querySelector<HTMLButtonElement>(
     "[data-comments-export]",
   );
@@ -132,9 +124,6 @@ if (commentsRoot) {
       const next = await fetchJson<FeedbackAuth>("/api/auth/status");
       if (own !== authRevision) return;
       auth = next;
-      if (commentsControls) {
-        commentsControls.hidden = false;
-      }
       if (reflectionPrompts) {
         reflectionPrompts.hidden = !auth.authenticated;
       }
@@ -187,27 +176,16 @@ if (commentsRoot) {
   });
 
   function updateAuthControls() {
-    if (auth.authenticated) {
-      const name = auth.user?.login || "GitHub";
-      setStatus(`Feedback: ${name}`);
-      status.title = auth.admin
-        ? auth.local
-          ? `Signed in as ${name}. Local resolution mode is available.`
-          : `Signed in as ${name}. Resolution controls are available.`
-        : `Signed in as ${name}. Select a paragraph to comment.`;
-      loginButton.hidden = true;
-      logoutButton.hidden = false;
+    if (commentsControls) commentsControls.hidden = !auth.admin;
+    if (!auth.admin) {
+      setStatus("");
       return;
     }
-
-    status.title = "";
-    setStatus(
-      auth.available === false
-        ? "Feedback login is not configured yet."
-        : "Feedback",
-    );
-    loginButton.hidden = auth.available === false || !auth.loginUrl;
-    logoutButton.hidden = true;
+    const name = auth.user?.login || "GitHub";
+    setStatus(`Feedback: ${name}`);
+    status.title = auth.local
+      ? `Signed in as ${name}. Local resolution mode is available.`
+      : `Signed in as ${name}. Resolution controls are available.`;
   }
 
   function updateViewControl() {
@@ -243,17 +221,6 @@ if (commentsRoot) {
     if (activeFeedbackParagraphId) {
       renderParagraphFeedbackPanel(activeFeedbackParagraphId);
     }
-  });
-
-  loginButton.addEventListener("click", () => {
-    if (auth.loginUrl) {
-      openAccount();
-    }
-  });
-
-  logoutButton.addEventListener("click", async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    location.reload();
   });
 
   exportButton?.addEventListener("click", () => {
@@ -452,6 +419,9 @@ if (commentsRoot) {
       </div>
     `;
     form.prepend(renderParagraphContext(paragraph, paragraphId));
+    const formError = document.createElement("span");
+    formError.setAttribute("role", "alert");
+    form.append(formError);
     requireElement(
       form.querySelector<HTMLElement>("[data-comment-alternatives]"),
       "comment alternatives",
@@ -489,16 +459,21 @@ if (commentsRoot) {
             body,
           }),
         });
-        form.remove();
-        await loadComments();
-        const confirmation =
-          "Feedback sent to the book’s feedback team. You can read their replies here.";
-        showParagraphFeedbackPanel(paragraphId, confirmation);
-        setStatus(confirmation);
       } catch (error) {
-        setStatus(errorMessage(error));
+        formError.textContent = errorMessage(error);
         submit.disabled = false;
+        return;
       }
+      form.remove();
+      let confirmation =
+        "Feedback sent to the book’s feedback team. You can read their replies here.";
+      try {
+        await loadComments();
+      } catch {
+        confirmation =
+          "Feedback sent. Reload the page to see the updated discussion.";
+      }
+      showParagraphFeedbackPanel(paragraphId, confirmation);
     });
 
     requireElement(
@@ -751,13 +726,14 @@ if (commentsRoot) {
   }
 
   function wireReflectionButtons() {
+    if (!reflectionPrompts) return;
+    const result = document.createElement("span");
+    result.setAttribute("role", "status");
+    reflectionPrompts.append(result);
     for (const button of reflectionButtons) {
       button.addEventListener("click", async () => {
         if (!auth.authenticated && !auth.admin) {
-          (commentsControls || feedbackRoot).scrollIntoView({
-            block: "start",
-          });
-          setStatus("Sign in with GitHub before adding a reflection.");
+          openAccount();
           return;
         }
 
@@ -768,18 +744,27 @@ if (commentsRoot) {
           return;
         }
 
-        await fetchJson("/api/comments", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chapter: chapterSlug,
-            paragraphId: chapterReflectionId,
-            category: "reflection",
-            body,
-          }),
-        });
-        await loadComments();
-        setStatus("Reflection posted.");
+        try {
+          await fetchJson("/api/comments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chapter: chapterSlug,
+              paragraphId: chapterReflectionId,
+              category: "reflection",
+              body,
+            }),
+          });
+        } catch (error) {
+          result.textContent = errorMessage(error);
+          return;
+        }
+        result.textContent = "Reflection posted.";
+        try {
+          await loadComments();
+        } catch {
+          result.textContent = "Reflection posted. Reload the page to see it.";
+        }
       });
     }
   }

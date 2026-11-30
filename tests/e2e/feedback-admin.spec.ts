@@ -5,9 +5,9 @@ test("links an authenticated admin to the feedback overview", async ({
 }) => {
   await page.goto("/");
 
-  const toolsButton = page.getByRole("button", { name: "Tools" });
-  await expect(toolsButton).toBeVisible();
-  await toolsButton.click();
+  await expect(
+    page.getByRole("button", { name: "Editorial tools" }),
+  ).toBeHidden();
 
   const overviewLink = page.getByRole("link", { name: /feedback overview/i });
   await expect(overviewLink).toHaveAttribute("href", "/admin/feedback/");
@@ -175,7 +175,7 @@ test("archives acknowledged feedback while keeping it at the passage for its aut
   await expect(card.getByText("Acknowledged", { exact: true })).toBeVisible();
 
   await page.goto(chapterPath);
-  await page.getByRole("button", { name: "Tools" }).click();
+  await page.getByRole("button", { name: "Editorial tools" }).click();
   await page.locator("[data-comments-view]").selectOption("student");
   const badge = page.locator(`[data-comment-button="${paragraphId}"]`);
   await expect(badge).toHaveAttribute("data-comment-count", "1");
@@ -214,7 +214,9 @@ test("keeps private feedback hidden from non-admin readers", async ({
   await page.goto("/admin/feedback/");
 
   await expect(page.locator("[data-feedback-admin-link]")).toBeHidden();
-  await expect(page.getByRole("button", { name: "Tools" })).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Editorial tools" }),
+  ).toBeHidden();
   await expect(
     page.getByRole("heading", { name: "Administrator access required" }),
   ).toBeVisible();

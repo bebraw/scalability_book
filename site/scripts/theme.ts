@@ -24,7 +24,6 @@ if (picker) {
 }
 
 if (toolsPanel && toolsToggle) {
-  const headerActions = toolsToggle.closest<HTMLElement>(".header-actions");
   const toolControls = Array.from(
     toolsPanel.querySelectorAll<HTMLElement>(
       "[data-editor-toggle], [data-comments-controls], [data-feedback-admin-link]",
@@ -37,12 +36,16 @@ if (toolsPanel && toolsToggle) {
   };
 
   const updateToolsAvailability = () => {
-    const hasTools = toolControls.some((control) => !control.hidden);
-    toolsToggle.hidden = !hasTools;
-    root.dataset.toolsAvailable = hasTools ? "true" : "false";
-
-    if (!hasTools) {
+    const available = toolControls.filter((control) => !control.hidden);
+    const wasSingle = toolsPanel.hasAttribute("data-single-tool");
+    const toggleFocused = document.activeElement === toolsToggle;
+    toolsPanel.toggleAttribute("data-single-tool", available.length === 1);
+    toolsToggle.hidden = available.length < 2;
+    if (toolsToggle.hidden) {
       setToolsOpen(false);
+      if (toggleFocused) available[0]?.focus();
+    } else if (wasSingle && toolsPanel.contains(document.activeElement)) {
+      setToolsOpen(true);
     }
   };
 
@@ -57,16 +60,18 @@ if (toolsPanel && toolsToggle) {
     }
   });
 
-  document.addEventListener("click", (event) => {
+  const closeOnOutside = (event: Event) => {
     if (
       root.dataset.toolsOpen === "true" &&
-      headerActions &&
       event.target instanceof Node &&
-      !headerActions.contains(event.target)
+      !toolsToggle.contains(event.target) &&
+      !toolsPanel.contains(event.target)
     ) {
       setToolsOpen(false);
     }
-  });
+  };
+  document.addEventListener("click", closeOnOutside);
+  document.addEventListener("focusin", closeOnOutside);
 
   const observer = new MutationObserver(updateToolsAvailability);
   for (const control of toolControls) {
@@ -79,23 +84,46 @@ if (toolsPanel && toolsToggle) {
   updateToolsAvailability();
 }
 
-if (feedbackAdminLink) {
-  void revealFeedbackAdminLink(feedbackAdminLink);
+// Chapters update this link alongside their other feedback controls.
+if (feedbackAdminLink && !document.querySelector("[data-comments-root]")) {
+  enableFeedbackAdminLink(feedbackAdminLink);
 }
 
-async function revealFeedbackAdminLink(link: HTMLAnchorElement): Promise<void> {
-  try {
-    const response = await fetch("/api/auth/status", {
-      headers: { Accept: "application/json" },
-    });
-
-    if (!response.ok) {
-      return;
+function enableFeedbackAdminLink(link: HTMLAnchorElement): void {
+  let revision = 0;
+  let login: string | undefined;
+  async function refresh() {
+    const own = ++revision;
+    try {
+      const response = await fetch("/api/auth/status", {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      });
+      if (!response.ok) return;
+      const auth = (await response.json()) as {
+        admin?: boolean;
+        user?: { login: string };
+      };
+      if (own === revision) {
+        login = auth.user?.login;
+        link.hidden = !auth.admin;
+      }
+    } catch {
+      // The public reading experience should not depend on admin discovery.
     }
-
-    const auth = (await response.json()) as { admin?: boolean };
-    link.hidden = !auth.admin;
-  } catch {
-    // The public reading experience should not depend on admin discovery.
   }
+  document.addEventListener("book-account-changed", (event) => {
+    const account = (
+      event as CustomEvent<import("../../shared/site-account.ts").SiteAccount>
+    ).detail;
+    if (!account.github.user) {
+      revision++;
+      login = undefined;
+      link.hidden = true;
+    } else {
+      if (account.github.user.login !== login) link.hidden = true;
+      void refresh();
+    }
+  });
+  void refresh();
 }

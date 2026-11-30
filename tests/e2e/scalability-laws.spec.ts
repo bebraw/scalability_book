@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("scalability law labs", () => {
@@ -88,7 +89,7 @@ test.describe("scalability law labs", () => {
     const demo = page.locator("[data-usl-demo]");
 
     for (const theme of ["light", "dark", "sepia", "contrast", "calm"]) {
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
       const usesThemeAccent = await demo.evaluate((element) => {
         const probe = document.createElement("span");
         probe.style.color = "var(--accent-strong)";

@@ -30,15 +30,8 @@
 .account-heading {
   display: flex;
   justify-content: space-between;
-  align-items: start;
+  align-items: center;
   gap: 1rem;
-}
-.account-eyebrow {
-  color: var(--accent-strong);
-  font: 0.72rem var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin: 0 0 0.5rem;
 }
 .account-panel h2 {
   font-size: 1.3rem;
@@ -68,6 +61,15 @@
 .account-panel label {
   font-size: 0.82rem;
   margin-block: 0.6rem;
+}
+.account-panel .account-theme {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
+  font-weight: 600;
+  grid-template-columns: 1fr auto;
+  margin: 0;
+  padding-block: 1rem;
 }
 .account-panel input,
 .account-panel select {

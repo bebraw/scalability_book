@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -336,7 +337,7 @@ test.describe("statechart boundary demo", () => {
     const button = page.locator("[data-statechart-demo-event='PLAN_APPROVED']");
 
     for (const theme of themes) {
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
       const ratio = await button.evaluate((element) => {
         const styles = getComputedStyle(element);
         const parseRgb = (value: string) =>
@@ -374,7 +375,7 @@ test.describe("statechart boundary demo", () => {
     await page.locator(".statechart-demo-definition > summary").click();
 
     for (const theme of themes) {
-      await page.locator("[data-theme-picker]").selectOption(theme);
+      await selectBookTheme(page, theme);
       const results = await new AxeBuilder({ page })
         .include("[data-statechart-demo]")
         .withRules(["color-contrast"])

@@ -800,9 +800,9 @@ test("whole-book entry points keep learning tools lazy and exclude administrativ
     await page.goto(route);
     await expect(
       page
-        .locator(".site-header")
-        .getByRole("link", { name: "Learning diary", exact: true }),
-    ).toBeVisible();
+        .getByRole("contentinfo")
+        .getByRole("link", { name: "Course diary guide" }),
+    ).toHaveAttribute("href", "/diary/");
     await expect(
       page
         .locator(".site-header")
@@ -1026,7 +1026,9 @@ test("only the explicit recovery route exposes notebook exports", async ({
   await page.goto("/chapters/introduction/?legacy=1");
   await expect(recovery).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: "Learning diary", exact: true }),
+    page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Course diary guide" }),
   ).toHaveAttribute("href", "/diary/");
   await page.goto("/chapters/introduction/?assistant=1");
   await expect(assistantPanel(page)).toBeVisible();

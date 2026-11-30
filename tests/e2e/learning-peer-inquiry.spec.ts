@@ -214,7 +214,7 @@ test("course email in a second tab returns to the reading while the original tab
   );
   const panel = assistantPanel(page);
   await panel.getByRole("link", { name: "Course sign-in" }).click();
-  const account = page.getByRole("dialog", { name: "Account & connections" });
+  const account = page.getByRole("dialog", { name: "Account & settings" });
   await account
     .getByLabel("Course run ID from your instructor")
     .fill(course.id);
@@ -254,7 +254,7 @@ test("course email in a second tab returns to the reading while the original tab
   await account.getByRole("button", { name: "Check sign-in again" }).click();
   await expect(account).toContainText("Signed in as Synthetic Reader");
   await account
-    .getByRole("button", { name: "Close account and connections" })
+    .getByRole("button", { name: "Close account and settings" })
     .click();
   await panel.getByRole("button", { name: "Reveal peer inquiry" }).click();
   await expect(
@@ -443,16 +443,16 @@ test("students save private initial work before group replies, reflect individua
     ).toBeVisible();
     await alice.panel.getByLabel("Inquiry activity").selectOption("prediction");
     await alice.page
-      .getByRole("button", { name: "Account", exact: true })
+      .getByRole("button", { name: "Account & settings", exact: true })
       .click();
     const account = alice.page.getByRole("dialog", {
-      name: "Account & connections",
+      name: "Account & settings",
       exact: true,
     });
     await expect(account.getByLabel("My courses")).toHaveValue(course.id);
     await account
       .getByRole("button", {
-        name: "Close account and connections",
+        name: "Close account and settings",
         exact: true,
       })
       .click();
@@ -548,7 +548,7 @@ test("students save private initial work before group replies, reflect individua
     await expect(signIn).toHaveJSProperty("href", signInURL.href);
     await signIn.click();
     await expect(
-      outsider.page.getByRole("dialog", { name: "Account & connections" }),
+      outsider.page.getByRole("dialog", { name: "Account & settings" }),
     ).toBeVisible();
     await bob.panel
       .getByLabel("Course for this inquiry")

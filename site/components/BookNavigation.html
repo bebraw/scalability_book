@@ -1,7 +1,7 @@
 <aside
   class="book-navigation"
   id="book-navigation"
-  aria-label="Book navigation"
+  &aria-label="(resolve label)"
 >
   <details data-book-navigation>
     <summary>
@@ -13,16 +13,18 @@
     </summary>
     <div class="book-navigation-lists">
       <nav
-        class="book-navigation-panel book-sidebar"
+        &class="(resolve contentsPanelClass)"
         id="book-contents-panel"
         aria-labelledby="book-contents-heading"
         data-book-navigation-panel="book"
       >
-        <h2 id="book-contents-heading" class="book-navigation-heading">
-          Book contents
-        </h2>
+        <h2
+          id="book-contents-heading"
+          class="book-navigation-heading"
+          &children="(resolve contentsHeading)"
+        ></h2>
         <div class="book-navigation-links">
-          <Raw &html="(resolve bookContents)"></Raw>
+          <Raw &html="(resolve contents)"></Raw>
         </div>
       </nav>
       <nav
@@ -31,9 +33,11 @@
         aria-labelledby="page-outline-heading"
         data-book-navigation-panel="page"
       >
-        <h2 id="page-outline-heading" class="book-navigation-heading">
-          On this page
-        </h2>
+        <h2
+          id="page-outline-heading"
+          class="book-navigation-heading"
+          &children="(resolve outlineHeading)"
+        ></h2>
         <ol class="book-navigation-links" &foreach="(resolve headings)">
           <li &class="(resolve className)">
             <a &href="(resolve href)" &children="(resolve text)"></a>

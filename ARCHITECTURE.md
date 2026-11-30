@@ -154,7 +154,9 @@ New course capabilities should preserve this direction and use the same domain r
 
 Course sign-in enters through `/api/course-auth/` in both adapters.
 The shared [website account contract](shared/site-account.ts) projects verified GitHub and course sessions through `/api/account/status` in both adapters.
-[account.ts](site/scripts/account.ts) owns the website-wide Account & connections dialog and in-place email-link requests; [account-client.ts](site/scripts/account-client.ts) owns its status requests and tab-scoped course preference.
+[account.ts](site/scripts/account.ts) owns the **Account & settings** dialog behavior and in-place email-link requests.
+[account-client.ts](site/scripts/account-client.ts) owns its status requests and tab-scoped course preference.
+The [shared layout](site/layouts/BaseLayout.html) renders the theme picker in the dialog, and [theme.ts](site/scripts/theme.ts) applies the browser’s preference independently of account status.
 The account projection does not link identities or grant course permissions.
 The [formative checker](shared/exercises.ts) runs in the book.
 Students can use [Copy exercise template](site/scripts/exercise-template.ts) to paste the blank question into a lecture note and record their own answer and finding there.

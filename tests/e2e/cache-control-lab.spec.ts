@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("cache control lab", () => {
@@ -148,7 +149,7 @@ test.describe("cache control lab", () => {
     const lightColor = await badge.evaluate(
       (element) => getComputedStyle(element).color,
     );
-    await page.locator("[data-theme-picker]").selectOption("dark");
+    await selectBookTheme(page, "dark");
     const darkColor = await badge.evaluate(
       (element) => getComputedStyle(element).color,
     );

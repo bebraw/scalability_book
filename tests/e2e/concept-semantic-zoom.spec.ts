@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { concepts } from "../../shared/concepts.ts";
@@ -302,7 +303,7 @@ test("compact group navigation and role colors remain accessible in every theme"
   const map = page.locator("#concept-graph");
   const graphic = map.locator(".concept-map-graphic");
   for (const theme of ["light", "dark", "sepia", "contrast", "calm"]) {
-    await page.locator("[data-theme-picker]").selectOption(theme);
+    await selectBookTheme(page, theme);
     expect(
       (await new AxeBuilder({ page }).include("#concept-graph").analyze())
         .violations,

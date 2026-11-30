@@ -202,7 +202,7 @@ With a server running, use `node scripts/check-public-mcp.ts http://127.0.0.1:87
 This check makes no model calls and does not evaluate an external agent's teaching behavior.
 See [the public tool contract](agent-learning-resources.md#public-mcp-server) and [student setup](external-agent-setup.md).
 
-`npm run dev` serves the site locally at `http://127.0.0.1:3000` with an Edit button on book pages.
+`npm run dev` serves the site locally at `http://127.0.0.1:3000` with **Edit page** available on book pages.
 In this mode, all Markdown files referenced by `parts` are shown regardless of the `chapters` list in `site.config.jsonc`, so drafts are easy to edit locally.
 
 Development output is kept in `.local/dev-build/<port>/site/`, separate from the production `build/` directory.
@@ -232,7 +232,11 @@ The deployed site remains read-only because the editing API exists only in the l
 
 ### Chapter navigation
 
-The [chapter navigation](../site/components/BookNavigation.html) contains the chapter list and the current page's outline in one native disclosure.
+The [shared reading navigation](../site/components/BookNavigation.html) puts the chapter list and the current chapter's outline in one native disclosure.
+Project briefs use the same control for the brief list and section outline.
+Their headings link to **Submissions & grades**.
+Briefs from an archived requirements edition link to the other briefs in that edition.
+Case studies use it for the collection, source project and case outline.
 On wide screens both lists scroll independently in the sidebar.
 Folding the sidebar gives figures and demos more room.
 The [navigation script](../site/scripts/book-nav.ts) remembers the reader's desktop fold choice across chapters.
@@ -242,7 +246,7 @@ Opening navigation keeps the learning tool available after a section is selected
 Following a section link closes the panel and moves keyboard focus to its heading.
 Escape returns focus to **Navigation**.
 With JavaScript disabled, the native disclosure and both sets of links still work.
-The [shared layout](../site/layouts/BaseLayout.html) disables smooth scrolling on pages with book navigation when JavaScript is disabled.
+The [shared layout](../site/layouts/BaseLayout.html) disables smooth scrolling on pages with reading navigation when JavaScript is disabled.
 This lets a reader follow a second section link immediately, even after opening a deep link near the end of a chapter.
 The [outline](../site/scripts/toc-highlight.ts) marks the current section as the reader scrolls.
 Any scrolling needed to reveal the active link belongs to its own list.
@@ -306,16 +310,32 @@ Run `npx playwright test tests/e2e/setup-guide-navigation.spec.ts` to follow the
 ### Compact site header
 
 The header uses the book’s favicon as its home link, with the full book title as the image’s accessible name and the link’s tooltip.
+**Contents** goes directly to the homepage’s **Book contents** heading.
 At 48rem and below, the smaller logo and primary navigation share a row when there is room.
-The next row groups Diary, Teaching assistant, Account, Theme and any available Tools in keyboard order.
+The next row contains **Assistant** on learning pages and **Account & settings** across the site, followed by any available editorial actions.
 The controls can wrap and their labels stay visible.
+The theme picker is at the top of **Account & settings** and works while signed out or while account status is loading.
+Feedback sign-in is available from the same dialog and from a paragraph’s feedback control.
+A lone **Edit page** action or **Feedback overview** link appears directly in the header.
+When several actions are available, **Editorial tools** groups them.
 The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the single-row chapter header at 1104 pixels, the 390-pixel homepage height budget, keyboard access and theme selection.
+
+### Site footer
+
+The [shared layout](../site/layouts/BaseLayout.html) ends with author credit, **Back to top**, and two groups of links.
+**Book** leads to the contents, cases, demos and concepts.
+**Course** leads to the project briefs, lecture slides, diary guide and course workspace.
+These links work without JavaScript.
+The shared layout turns off cross-document view transitions when JavaScript is disabled so a transition cannot intercept the reader’s next click.
+Run `npx playwright test tests/e2e/site-navigation.spec.ts` to check the chapter-list and footer journeys across phone, tablet and desktop widths.
 
 ### Homepage project cards
 
 The two [homepage cards](../site/layouts/siteIndex.html) stack the heading, description and link at widths up to 48rem.
 Above that width, the heading and description share the space left by the link so its label and arrow fit inside the card.
 Run `npx playwright test tests/e2e/book-layout.spec.ts --grep 'homepage project links'` to check both sides of the layout change.
+
+The homepage features the first case study listed in `site.config.jsonc` and links to the complete collection at `/case-studies/`.
 
 ### Theme initialization
 
@@ -419,7 +439,7 @@ Run `npx playwright test tests/e2e/course-simulation-walkthrough.spec.ts --proje
 
 ## Learning companion
 
-The website's Account dialog uses `/api/account/status`, with the same verified-session projection in local development and the Worker.
+The website's **Account & settings** dialog uses `/api/account/status`, with the same verified-session projection in local development and the Worker.
 `shared/site-account.ts` distinguishes the GitHub feedback identity and the enrolled course identity.
 Chapter exercise checking runs in the browser before sign-in.
 Copying the question produces a blank Markdown template even after checking an attempt.
@@ -584,10 +604,10 @@ The deployed Worker supports private paragraph-level feedback when `COMMENTS_KV`
 The paragraph comment control carries a signed-out reader to the same passage in a browser tab for GitHub sign-in.
 The browser uses its own session and reopens the paragraph’s feedback form after sign-in.
 Reader feedback uses its GitHub identity independently of a course email session. [Student feedback flow](feedback-setup.md#5-student-feedback-flow)
-Signing out through Account clears feedback controls and refreshes their GitHub status in place.
+Signing out through **Account & settings** clears feedback controls and refreshes their GitHub status in place.
 Students see only their own comments and admin replies to those comments.
 Admin users listed in `ADMIN_GITHUB_LOGINS` can see all comments, reply to comments, resolve comments, hide comments that should not be shown back to students, and feature curated reader notes publicly.
-Admins can open `/admin/feedback/` (or choose `Review all` from a chapter's feedback controls) to search and filter feedback from across the whole book.
+Admins can choose **Feedback overview** from a chapter's **Editorial tools** to open `/admin/feedback/` and search feedback across the book.
 
 The [private feedback MCP](feedback-setup.md#private-feedback-mcp) gives the configured book owner access from Codex, with issue resolution enabled explicitly on the credential.
 Run `node --test tests/feedback-mcp.test.ts tests/public-mcp.test.ts` to check private authorization, issue retrieval and resolution, and the independent public endpoint with synthetic records.

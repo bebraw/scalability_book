@@ -230,7 +230,7 @@ export function createLearningPane(services: LearningPaneServices) {
       container.append(
         node(
           "p",
-          "Return to the tab you opened from Obsidian and choose Check sign-in again in Account. Your selected writing stays in your diary. If you closed the original tab, select it again in Obsidian and run Use as my initial thinking.",
+          "Return to the tab you opened from Obsidian, open Account & settings, and choose Check sign-in again. Your selected writing stays in your diary. If you closed the original tab, select it again in Obsidian and run Use as my initial thinking.",
         ),
       );
       return;

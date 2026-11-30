@@ -11,15 +11,10 @@ import { requestLearning } from "./learning-actions.ts";
 const toggle = document.querySelector<HTMLButtonElement>(
   "[data-account-toggle]",
 );
-if (toggle) initialize(toggle);
+const dialog = document.querySelector<HTMLDialogElement>("#site-account");
+if (toggle && dialog) initialize(toggle, dialog);
 
-function initialize(toggle: HTMLButtonElement) {
-  const dialog = document.createElement("dialog");
-  dialog.className = "account-panel";
-  dialog.id = "site-account";
-  dialog.setAttribute("aria-labelledby", "site-account-title");
-  dialog.innerHTML = `<div class="account-heading"><div><p class="account-eyebrow">Your study tools</p><h2 id="site-account-title">Account & connections</h2></div><button type="button" data-account-close aria-label="Close account and connections">×</button></div><p role="status" aria-live="polite" data-account-status></p><div data-account-body></div>`;
-  document.body.append(dialog);
+function initialize(toggle: HTMLButtonElement, dialog: HTMLDialogElement) {
   const body = dialog.querySelector<HTMLDivElement>("[data-account-body]")!;
   const status = dialog.querySelector<HTMLElement>("[data-account-status]")!;
   let course = currentCourse();

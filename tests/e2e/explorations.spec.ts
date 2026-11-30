@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { explorations } from "../../shared/explorations.ts";
@@ -112,7 +113,7 @@ test("an activity gives one starting URL and reveals the exercise on demand", as
   await expect(discussion).toContainText("60%");
   await page.setViewportSize({ width: 390, height: 844 });
   for (const theme of ["light", "dark", "sepia"]) {
-    await page.locator("[data-theme-picker]").selectOption(theme);
+    await selectBookTheme(page, theme);
     const layout = await page.evaluate(() => ({
       width: innerWidth,
       scroll: document.documentElement.scrollWidth,

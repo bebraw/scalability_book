@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const bookTitle = "Elements of Scalable Web Development";
 
 for (const width of [390, 320]) {
-  test(`compact homepage header keeps navigation, learning actions, Account and Theme usable at ${width}px`, async ({
+  test(`public header and settings are keyboard accessible at ${width}px`, async ({
     page,
     browserName,
   }) => {
@@ -12,6 +12,19 @@ for (const width of [390, 320]) {
     await page.route("**/api/auth/status", (route) =>
       route.fulfill({
         json: { available: true, authenticated: false, admin: false },
+      }),
+    );
+    await page.route("**/api/account/status", (route) =>
+      route.fulfill({
+        json: {
+          local: false,
+          github: {
+            available: true,
+            user: null,
+            loginUrl: "/api/auth/github/start",
+          },
+          course: { available: true, emailAvailable: true, user: null },
+        },
       }),
     );
     await page.goto("/");
@@ -24,15 +37,20 @@ for (const width of [390, 320]) {
     const links = ["Contents", "Project", "Cases", "Demos", "Concepts"].map(
       (name) => nav.getByRole("link", { name, exact: true }),
     );
-    const buttons = ["Learning diary", "Teaching assistant", "Account"].map(
-      (name) =>
-        header.getByRole(name === "Learning diary" ? "link" : "button", {
-          name,
-          exact: true,
-        }),
+    const assistant = header.getByRole("button", {
+      name: "Teaching assistant",
+      exact: true,
+    });
+    const settingsButton = header.getByRole("button", {
+      name: "Account & settings",
+      exact: true,
+    });
+    await expect(header.getByRole("link", { name: /diary/i })).toHaveCount(0);
+    await expect(header.getByRole("combobox", { name: "Theme" })).toHaveCount(
+      0,
     );
-    const picker = header.getByRole("combobox", { name: "Theme" });
-    for (const button of buttons) await expect(button).toBeVisible();
+    await expect(assistant).toBeVisible();
+    await expect(settingsButton).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const headerBox = (await header.boundingBox())!;
     if (width === 390) expect(headerBox.height).toBeLessThan(96);
@@ -51,7 +69,7 @@ for (const width of [390, 320]) {
         : "Tab";
     await page.getByRole("link", { name: "Skip to content" }).focus();
     const boxes = [];
-    for (const control of [brand, ...links, ...buttons, picker]) {
+    for (const control of [brand, ...links, assistant, settingsButton]) {
       await page.keyboard.press(tab);
       await expect(control).toBeFocused();
       await control.click({ trial: true, timeout: 5_000 });
@@ -77,14 +95,44 @@ for (const width of [390, 320]) {
         }
       }
     }
-    expect((await picker.boundingBox())!.width).toBeLessThanOrEqual(44);
+    await page.keyboard.press("Enter");
+    const settings = page.getByRole("dialog", {
+      name: "Account & settings",
+      exact: true,
+    });
+    await expect(
+      settings.getByRole("link", { name: "Sign in with GitHub" }),
+    ).toBeVisible();
+    await expect(
+      settings.getByRole("button", { name: "Email me a sign-in link" }),
+    ).toBeVisible();
+    const picker = settings.getByRole("combobox", {
+      name: "Theme",
+      exact: true,
+    });
+    // Tab through the dialog's opening controls to the theme picker.
+    for (
+      let i = 0;
+      i < 3 && !(await picker.evaluate((el) => el === document.activeElement));
+      i++
+    ) {
+      await page.keyboard.press(tab);
+    }
+    await expect(picker).toBeFocused();
     await page.keyboard.press("d");
     await expect(picker).toHaveValue("dark");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.keyboard.press("Escape");
+    await expect(settings).toBeHidden();
+    await expect(settingsButton).toBeFocused();
+    await assistant.click();
+    await expect(
+      page.getByRole("dialog", { name: "Teaching assistant" }),
+    ).toBeVisible();
   });
 }
 
-test("the home logo and chapter tools fit on one row at 1104px", async ({
+test("the home logo and editorial chapter tools fit on one row at 1104px", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1104, height: 800 });
@@ -95,11 +143,9 @@ test("the home logo and chapter tools fit on one row at 1104px", async ({
   const controls = [
     home,
     header.getByRole("navigation", { name: "Primary" }),
-    header.getByRole("link", { name: "Learning diary" }),
     header.getByRole("button", { name: "Teaching assistant" }),
-    header.getByRole("button", { name: "Account" }),
-    header.getByRole("combobox", { name: "Theme" }),
-    header.getByRole("button", { name: "Tools", exact: true }),
+    header.getByRole("button", { name: "Account & settings" }),
+    header.getByRole("button", { name: "Editorial tools", exact: true }),
   ];
   for (const control of controls) {
     await expect(control).toBeInViewport({ ratio: 1 });
@@ -113,6 +159,41 @@ test("the home logo and chapter tools fit on one row at 1104px", async ({
     Math.min(...boxes.map((box) => box.y + box.height)),
   );
   expect((await header.boundingBox())!.height).toBeLessThan(96);
+});
+
+test("theme changes work while account status is pending and after it fails", async ({
+  page,
+}) => {
+  let failRequest!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    failRequest = resolve;
+  });
+  await page.route("**/api/account/status", async (route) => {
+    await pending;
+    await route.fulfill({ status: 503 });
+  });
+  try {
+    await page.goto("/");
+    const requested = page.waitForRequest("**/api/account/status");
+    await page.getByRole("button", { name: "Account & settings" }).click();
+    await requested;
+    const settings = page.getByRole("dialog", { name: "Account & settings" });
+    const picker = settings.getByRole("combobox", { name: "Theme" });
+    await picker.selectOption("sepia");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");
+    failRequest();
+    await expect(settings.getByRole("status")).toContainText(
+      /could not|unavailable/i,
+    );
+    await expect(picker).toHaveValue("sepia");
+    await picker.selectOption("contrast");
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-theme",
+      "contrast",
+    );
+  } finally {
+    failRequest();
+  }
 });
 
 type ThemeFrame = { theme?: string; scheme: string; background: string };
@@ -261,7 +342,12 @@ for (const scenario of scenarios) {
       release();
       await page.waitForLoadState("domcontentloaded");
     }
-    const picker = page.getByRole("combobox", { name: "Theme", exact: true });
+    await page
+      .getByRole("button", { name: "Account & settings", exact: true })
+      .click();
+    const picker = page
+      .getByRole("dialog", { name: "Account & settings" })
+      .getByRole("combobox", { name: "Theme", exact: true });
     await expect(picker).toHaveValue(scenario.theme);
     await picker.selectOption("sepia");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");

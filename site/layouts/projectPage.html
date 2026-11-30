@@ -1,13 +1,5 @@
-<div class="project-shell" &data-project-phase="(resolve phase)">
-  <aside class="project-index" aria-label="Project specifications">
-    <div class="project-index-heading">
-      <p>Course file</p>
-      <a &href="(resolve projectHomeUrl)">Work Activity Tracker</a>
-    </div>
-    <ol>
-      <Raw &html="(resolve projectNavigation)"></Raw>
-    </ol>
-  </aside>
+<div class="reading-shell project-shell" &data-project-phase="(resolve phase)">
+  <Raw &html="(resolve navigation)"></Raw>
 
   <main class="project-main" id="content">
     <header class="project-document-header">
@@ -16,6 +8,7 @@
           Specification <span &children="(resolve projectSequence)"></span>
         </p>
         <strong &children="(resolve projectTitle)"></strong>
+        <a href="/course/">Submissions & grades</a>
       </div>
       <dl>
         <div>
@@ -37,15 +30,22 @@
       &children="(resolve projectSummary)"
     ></p>
 
-    <a
-      class="project-source-link"
-      href="/downloads/project/project-starter.zip"
-      download
-    >
-      <span>Optional starting point</span>
-      <strong>Download project starter</strong>
-      <b aria-hidden="true">↓</b>
-    </a>
+    <div class="project-downloads">
+      <a
+        class="project-source-link"
+        href="/downloads/project/project-starter.zip"
+        download
+      >
+        <span>Optional starting point</span>
+        <strong>Download project starter</strong>
+        <b aria-hidden="true">↓</b>
+      </a>
+      <a class="project-source-link" &href="(resolve downloadUrl)" download>
+        <span>Source file</span>
+        <strong>Download Markdown</strong>
+        <b aria-hidden="true">↓</b>
+      </a>
+    </div>
 
     <p &visibleIf="(equals (resolve phase) compare)">
       <a href="/appendices/hosting/">Optional hosting guide</a>
@@ -60,23 +60,4 @@
       <Raw &html="(resolve nextLink)"></Raw>
     </nav>
   </main>
-
-  <aside class="project-page-tools">
-    <a class="project-source-link" href="/course/">
-      <span>Course workspace</span>
-      <strong>Submissions & grades</strong>
-      <b aria-hidden="true">→</b>
-    </a>
-    <a class="project-source-link" &href="(resolve downloadUrl)" download>
-      <span>Source file</span>
-      <strong>Download Markdown</strong>
-      <b aria-hidden="true">↓</b>
-    </a>
-    <nav class="local-toc" aria-label="On this page">
-      <p>In this brief</p>
-      <ol>
-        <Raw &html="(resolve projectToc)"></Raw>
-      </ol>
-    </nav>
-  </aside>
 </div>

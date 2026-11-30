@@ -30,6 +30,9 @@ if (editor && toggle) {
   }
   const sourceTextarea = textarea;
   const statusElement = status;
+  editor.id = "book-page-editor";
+  toggle.setAttribute("aria-controls", editor.id);
+  toggle.setAttribute("aria-expanded", "false");
 
   fetch("/api/editor/status")
     .then((response) => {
@@ -49,20 +52,27 @@ if (editor && toggle) {
       await loadSource();
       editor.hidden = false;
       toggle.textContent = "Hide editor";
+      toggle.setAttribute("aria-expanded", "true");
       getEditor().codemirror.focus();
       return;
     }
 
-    editor.hidden = true;
-    toggle.textContent = "Edit";
+    closeEditor();
   });
 
   cancel.addEventListener("click", () => {
     setEditorValue(originalSource);
-    editor.hidden = true;
-    toggle.textContent = "Edit";
+    closeEditor();
+    if (toggle.getClientRects().length) toggle.focus();
+    else document.querySelector<HTMLElement>("[data-tools-toggle]")?.focus();
     setStatus("Changes discarded.");
   });
+
+  const closeEditor = () => {
+    editor.hidden = true;
+    toggle.textContent = "Edit page";
+    toggle.setAttribute("aria-expanded", "false");
+  };
 
   save.addEventListener("click", async () => {
     setStatus("Saving...");

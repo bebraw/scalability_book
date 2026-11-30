@@ -110,6 +110,7 @@ export function createSiteRenderer({
     renderBookPage,
     renderHome,
     renderLayout,
+    renderNavigation,
   };
 
   function renderHome(): string {
@@ -120,7 +121,7 @@ export function createSiteRenderer({
 
     return renderHtmlisp(templates.siteIndex, {
       bookContents: renderHomeContents(),
-      caseStudyContents: renderHomeCaseStudies(),
+      featuredCase: caseStudies[0] ?? null,
       coverAlt: `Cover of ${config.title}`,
       coverImageUrl: "/assets/book-cover.svg",
       title: config.title,
@@ -137,7 +138,14 @@ export function createSiteRenderer({
     next,
   }: RenderBookPageOptions): string {
     return renderHtmlisp(templates.bookPage, {
-      bookNavigation: renderBookNavigation(page, rendered.tableOfContents),
+      bookNavigation: renderNavigation({
+        label: "Book navigation",
+        contentsHeading: "Book contents",
+        contentsClass: "book-sidebar",
+        contents: renderSidebarContents(page),
+        outlineHeading: "On this page",
+        tableOfContents: rendered.tableOfContents,
+      }),
       chapterFile: page.file,
       chapterLabel: page.label,
       chapterSlug: page.slug,
@@ -213,16 +221,31 @@ export function createSiteRenderer({
     });
   }
 
-  function renderBookNavigation(
-    currentChapter: BookPage,
-    tableOfContents: TableOfContentsItem[],
-  ): string {
+  function renderNavigation({
+    label,
+    contentsHeading,
+    contentsClass,
+    contents,
+    outlineHeading,
+    tableOfContents,
+  }: {
+    label: string;
+    contentsHeading: string;
+    contentsClass: string;
+    contents: string;
+    outlineHeading: string;
+    tableOfContents: TableOfContentsItem[];
+  }): string {
     const headings = tableOfContents.filter(
       (item) => item.level > 1 && item.level < 4,
     );
 
     return renderHtmlisp(templates.bookNavigation, {
-      bookContents: renderSidebarContents(currentChapter),
+      label,
+      contentsHeading,
+      contentsPanelClass: `book-navigation-panel ${contentsClass}`,
+      contents,
+      outlineHeading,
       headings: headings.map((item) => ({
         ...item,
         className: `toc-level-${item.level}`,
@@ -237,21 +260,6 @@ export function createSiteRenderer({
       currentChapter: null,
       mode: "home",
     });
-  }
-
-  function renderHomeCaseStudies(): string {
-    return caseStudies
-      .map(
-        (caseStudy, index) => `<li>
-  <a href="${escapeAttribute(caseStudy.url)}">
-    <span class="home-case-study-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-    <strong>${escapeHtml(caseStudy.title)}</strong>
-    <small>${escapeHtml(caseStudy.summary)}</small>
-    <span class="home-case-study-arrow" aria-hidden="true">→</span>
-  </a>
-</li>`,
-      )
-      .join("\n");
   }
 
   function renderSidebarContents(currentChapter: BookPage): string {

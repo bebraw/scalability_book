@@ -1,3 +1,4 @@
+import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("orchestration control-loop demo", () => {
@@ -127,11 +128,10 @@ test.describe("orchestration control-loop demo", () => {
 
   test("inherits the active book theme", async ({ page }) => {
     const demo = page.locator("[data-orchestration-lab]");
-    const picker = page.locator("[data-theme-picker]");
 
     const colors: string[] = [];
     for (const theme of ["light", "dark", "sepia", "calm", "contrast"]) {
-      await picker.selectOption(theme);
+      await selectBookTheme(page, theme);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       colors.push(
         await demo.evaluate((element) => {
