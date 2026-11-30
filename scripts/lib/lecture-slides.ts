@@ -140,7 +140,7 @@ export async function readLectureSlidePages(
     }),
   );
   const groups = phases.map(
-    (phase) =>
+    ({ name: phase }) =>
       `<h2>${phase}</h2><ul>${decks
         .filter((deck) => deck.phase === phase)
         .map(

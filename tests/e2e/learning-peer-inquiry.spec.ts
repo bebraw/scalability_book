@@ -1,4 +1,5 @@
 import {
+  openStandaloneConnection,
   assistantPanel,
   downloadedMarkdown,
   chooseAssistantTool,
@@ -273,7 +274,11 @@ test("a diary return to an already open reading accepts only real source anchors
   const panel = assistantPanel(page);
   const heading = await page.locator("main h2[id]").first().getAttribute("id");
   expect(heading).toBeTruthy();
-  await expect(panel.getByLabel("Companion address")).toBeVisible();
+  await expect(
+    panel.getByText(
+      /select your saved words and choose Use as my initial thinking/,
+    ),
+  ).toBeVisible();
   const handoff = "&diaryAttempt=" + randomUUID() + "." + randomUUID();
   // These navigations reuse the current document and dialog.
   await page.evaluate((hash) => {
@@ -295,12 +300,20 @@ test("a diary return to an already open reading accepts only real source anchors
       exact: false,
     }),
   ).toBeVisible();
-  await expect(panel.getByLabel("Companion address")).toBeVisible();
+  await expect(
+    panel.getByText(
+      /select your saved words and choose Use as my initial thinking/,
+    ),
+  ).toBeVisible();
   await page.goto(path + "&inquiryActivity=evidence#" + heading + handoff);
   await expect(page).toHaveURL(
     `${baseURL}${path}&inquiryActivity=evidence#${heading}`,
   );
-  await expect(panel.getByLabel("Companion address")).toBeVisible();
+  await expect(
+    panel.getByText(
+      /select your saved words and choose Use as my initial thinking/,
+    ),
+  ).toBeVisible();
 });
 
 test("students save private initial work before group replies, reflect individually and deliberately offer public text for editorial review", async ({
@@ -398,6 +411,7 @@ test("students save private initial work before group replies, reflect individua
     await expect(page).toHaveURL(`${reading.url()}?inquiry=1#${paragraphId}`);
     await expect(form.getByLabel("Comment text")).toHaveValue(feedbackDraft);
     const panel = assistantPanel(page);
+    await openStandaloneConnection(panel);
     await panel
       .getByLabel("Companion address")
       .fill(`http://127.0.0.1:${port}`);
@@ -435,7 +449,7 @@ test("students save private initial work before group replies, reflect individua
       name: "Account & connections",
       exact: true,
     });
-    await expect(account).toContainText("Exercise answers belong to");
+    await expect(account.getByLabel("My courses")).toHaveValue(course.id);
     await account
       .getByRole("button", {
         name: "Close account and connections",
@@ -732,22 +746,6 @@ test("students save private initial work before group replies, reflect individua
     expect(bobPrompt).not.toMatch(
       /Private Alice initial thinking|Private Bob initial thinking/,
     );
-    await bob.panel
-      .getByRole("button", { name: "Reflect in the learning cockpit" })
-      .click();
-    const cockpit = bob.page.locator("#learning-cockpit");
-    await expect(
-      cockpit.getByLabel("My takeaway", { exact: true }),
-    ).toBeVisible();
-    await expect(cockpit.getByLabel("What I noticed")).toHaveValue(
-      /Student-operated browser model/,
-    );
-    await expect(cockpit.getByLabel("What I noticed")).not.toHaveValue(
-      /Private Alice initial thinking|Alice private takeaway/,
-    );
-    await expect(
-      cockpit.getByRole("button", { name: "Explain directly", exact: true }),
-    ).toBeDisabled();
     alice.page.on(
       "dialog",
       (dialog) =>

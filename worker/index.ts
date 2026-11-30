@@ -1,6 +1,4 @@
-import type { D1Database, ExecutionContext } from "@cloudflare/workers-types";
-import { handleLearning, d1AnswerStore } from "./learning.ts";
-import { safeReturnTo } from "../shared/exercises.ts";
+import type { ExecutionContext } from "@cloudflare/workers-types";
 import { assetManifest } from "./generated/asset-manifest.ts";
 import { studyHeaders } from "../shared/study-headers.ts";
 import { agentResourceHeaders } from "../shared/agent-resource-headers.ts";
@@ -15,7 +13,7 @@ import {
   type FeedbackResolution,
   type FeedbackResolutionReason,
 } from "../shared/feedback-resolution.ts";
-import { siteAccount } from "../shared/site-account.ts";
+import { safeReturnTo, siteAccount } from "../shared/site-account.ts";
 import { handleCourses } from "./courses.ts";
 import { courseSessionUser, handleCourseAuth } from "./course-auth.ts";
 import { d1CourseAuthStore } from "./course-auth-store.ts";
@@ -68,7 +66,6 @@ type KVNamespace<Key extends string = string> = {
 
 type Env = {
   ASSETS: Fetcher;
-  LEARNING_DB?: D1Database;
   COMMENTS_KV?: KVNamespace;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
@@ -174,10 +171,7 @@ export default {
       });
     }
 
-    if (
-      url.pathname === "/api/account/status" ||
-      url.pathname.startsWith("/api/learning/")
-    ) {
+    if (url.pathname === "/api/account/status") {
       try {
         const github = await getSessionUser(request, env);
         const storage = env.COURSE_DB
@@ -209,15 +203,9 @@ export default {
             ),
           ),
         });
-        if (url.pathname === "/api/account/status")
-          return request.method === "GET"
-            ? json(account)
-            : json({ message: "Method not allowed." }, { status: 405 });
-        return handleLearning(
-          request,
-          account.answers?.userId ?? null,
-          env.LEARNING_DB ? d1AnswerStore(env.LEARNING_DB) : undefined,
-        );
+        return request.method === "GET"
+          ? json(account)
+          : json({ message: "Method not allowed." }, { status: 405 });
       } catch {
         return json(
           { message: "Account access is temporarily unavailable." },

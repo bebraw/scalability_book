@@ -84,7 +84,7 @@ Forms and navigation controls pause during a save or course refresh, preventing 
 Selecting the current phase preserves the open form and its unsaved values.
 The local instructor identity is `github:1` / `local-editor`.
 Data persists in `.local/course.sqlite` and `.local/course-files/`; restarting the server preserves it.
-These records are separate from chapter exercise answers and reader feedback.
+The course workspace stores its records separately from reader feedback.
 For legacy GitHub testing, start a second server with `PORT=3001 COURSE_LOCAL_USER_ID=2 npm run dev` and enroll numeric ID `2`.
 For an anonymous browser that exercises email sign-in, use `PORT=3001 COURSE_LOCAL_USER_ID=0 npm run dev` against the same local data directory.
 The development server is restricted to loopback; its local identities are not an authentication method for deployment.
@@ -125,9 +125,6 @@ Requests from the ordinary course workspace retain its existing overview behavio
 When email opens another tab, unfinished assistant and exercise writing remains in the original tab; return there and choose **Check sign-in again** if necessary.
 GitHub and course sessions can be signed out independently through Account.
 
-Verified email students can also save private chapter exercise answers under their course run and stable student identity.
-Existing GitHub answers keep their original ownership; when both sessions are active, the account view identifies GitHub as the selected exercise owner.
-Signing out of GitHub selects the email enrollment's separate answers after an explicit in-place load; records are never merged by email or profile name.
 Email access does not grant feedback moderation or staff permissions, and does not move notebook records or provider credentials to course storage.
 
 Give students the course workspace URL shown in **Students**.
@@ -452,7 +449,7 @@ The book can still deploy without course bindings, in which case the course API 
 
 2. Add `COURSE_DB` to `d1_databases` in `wrangler.jsonc`, using the returned database ID and `migrations_dir: "course-migrations"`.
    Add the `COURSE_FILES` R2 binding using that bucket name.
-   If chapter exercise storage is enabled, retain its separate `LEARNING_DB` binding and migration directory.
+   Retain `LEARNING_DB` for backups of historical exercise answers. [Backup and recovery](backups.md)
    Do not use `wrangler.course.jsonc` for production: its database ID is an isolated local placeholder and it omits the book's routes and feedback bindings.
 3. Apply the course migration:
 

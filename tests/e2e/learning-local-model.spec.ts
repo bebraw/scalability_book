@@ -10,6 +10,7 @@ import {
   localCall,
 } from "../fixtures/learning-local-server.ts";
 import {
+  openStandaloneConnection,
   chooseAssistantTool,
   openAssistantSettings,
 } from "./learning-workspace.helpers.ts";
@@ -94,6 +95,7 @@ for (const native of [false, true])
         .locator('.site-header [data-learning-toggle="assistant"]')
         .click();
       const assistant = page.locator("#learning-assistant");
+      await openStandaloneConnection(assistant);
       await assistant
         .getByLabel("Companion address")
         .fill("http://127.0.0.1:18886");
@@ -124,7 +126,7 @@ for (const native of [false, true])
       await openAssistantSettings(assistant);
       if (!native)
         await expect(
-          assistant.getByText(/Discussion-only local model. It cannot inspect/),
+          assistant.getByText(/This provider discusses the material you share/),
         ).toBeVisible();
       await assistant
         .getByLabel("Message to the teaching assistant")

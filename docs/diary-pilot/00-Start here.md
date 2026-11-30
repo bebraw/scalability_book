@@ -3,19 +3,23 @@
 Obsidian calls this **Course diary** folder a _vault_.
 Each lecture note is a text file you can edit. [First-time setup with screenshots](https://scalableweb.dev/diary/#start-with-the-first-lecture)
 
-After the first lecture, open [Lecture 1](Establish/Lecture%201.md) and write your own response to the cache question on a new line below the prompt.
+On desktop, choosing **Trust author and enable plugins** when opening this course starter enables the **Course diary** commands.
+
+After the first lecture, open [Lecture 1 - Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md) and write your own response to the cache question on a new line below the prompt.
 Obsidian saves as you type.
-Next time, open **Establish → Lecture 1** in the file list to find your prediction again.
+Next time, expand **01 - Establish** in the file list and open **Lecture 1 - Scalability** to find your prediction again.
+Paste a screenshot or drop a recording into the lecture note beside the observation it supports.
+Obsidian keeps the file in that phase’s **Attachments** folder and creates the folder on first use.
 
 Start with something you noticed, questioned or tried.
-Each lecture has a question you can use if the page feels blank.
+If the page feels blank, use the lecture question or replace the bracketed words in a sentence starter with your own.
 A few sentences in your own words, or a reference to an audio or video entry, can capture the idea.
 
-| Phase                                  | Lecture notes                                                                                                         | Project                           |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| [Establish](Establish/01-Establish.md) | [Lecture 1](Establish/Lecture%201.md) · [Lecture 2](Establish/Lecture%202.md) · [Lecture 3](Establish/Lecture%203.md) | Build and measure A               |
-| [Challenge](Challenge/02-Challenge.md) | [Lecture 4](Challenge/Lecture%204.md) · [Lecture 5](Challenge/Lecture%205.md) · [Lecture 6](Challenge/Lecture%206.md) | Build B and examine an assumption |
-| [Compare](Compare/03-Compare.md)       | [Lecture 7](Compare/Lecture%207.md) · [Lecture 8](Compare/Lecture%208.md) · [Lecture 9](Compare/Lecture%209.md)       | Build C and defend a decision     |
+| Phase                                                   | Lecture notes                                                                                                                                                                                                                                                                              | Project                           |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| [Establish](01%20-%20Establish/Establish%20Overview.md) | [1 · Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md) · [2 · Agent-supported development](01%20-%20Establish/Lecture%202%20-%20Agent-supported%20development.md) · [3 · Measurement and evidence](01%20-%20Establish/Lecture%203%20-%20Measurement%20and%20evidence.md)   | Build and measure A               |
+| [Challenge](02%20-%20Challenge/Challenge%20Overview.md) | [4 · Web architecture](02%20-%20Challenge/Lecture%204%20-%20Web%20architecture.md) · [5 · Development friction](02%20-%20Challenge/Lecture%205%20-%20Development%20friction.md) · [6 · Assumptions under pressure](02%20-%20Challenge/Lecture%206%20-%20Assumptions%20under%20pressure.md) | Build B and examine an assumption |
+| [Compare](03%20-%20Compare/Compare%20Overview.md)       | [7 · Agent fleets](03%20-%20Compare/Lecture%207%20-%20Agent%20fleets.md) · [8 · Scaling responses](03%20-%20Compare/Lecture%208%20-%20Scaling%20responses.md) · [9 · Engineering judgment](03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md)                                   | Build C and defend a decision     |
 
 ## Before and after class
 
@@ -23,6 +27,13 @@ Each lecture note links to its draft slides and an optional self-study activity.
 For later lectures, skim the slides before class and jot down one question you want to bring.
 After class, revisit your question and add one observation from a demonstration, a team presentation or your project that helped you answer it.
 Reopen the same slide link to see revisions as the course progresses. [All lecture slides](https://scalableweb.dev/slides/)
+
+## Keep an optional exercise
+
+Choose **Copy exercise template** on the question in the book and paste it into the lecture note.
+For a longer answer, create a note in the same phase folder and link to it from the lecture note.
+With the new note open, choose **Templates: Insert template** in the command palette, select **Exercise note** and paste the question under **My working**.
+Open [My exercise notes](My%20exercise%20notes.base) to find it again by its name, folder or finding. [Exercise note walkthrough](https://scalableweb.dev/diary/#try-a-chapter-exercise-in-your-diary)
 
 ## An example diary entry
 
@@ -39,7 +50,7 @@ It works in Restricted Mode.
 
 1. Open **Settings → Core plugins** and turn on **Web viewer**.
 2. In the Settings sidebar, choose **Web viewer** and turn on **Open external links**.
-3. Open [Lecture 1](Establish/Lecture%201.md).
+3. Open [Lecture 1 - Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md).
    Right-click the note’s tab and choose **Split right** to keep your diary visible on the left.
 4. In the right pane, follow **Reading** in the lecture note.
    The chapter should open beside your note. [Obsidian Web viewer](https://obsidian.md/help/plugins/web-viewer)
@@ -66,9 +77,9 @@ The course accepts written, audio and video diaries. [Diary and participation cr
 When you want a hint or a check on your reasoning, select the part of your entry you want to discuss.
 With the course plugin, right-click the selection, choose **Discuss with the course TA** and review your question.
 For example, “What observation would challenge my explanation?”
-Choose **Use Obsidian TA** if you want to use your OpenAI API account from this computer.
-You can also open the book with an existing companion.
-In the book, review the excerpt and choose **Send message** when you are ready. [TA setup and other providers](https://scalableweb.dev/diary/#discuss-a-question-with-the-ta)
+Choose **Open course TA**.
+The first time, enter your OpenAI model ID and API key to use the assistant with your account.
+In the book, paste the reviewed excerpt and choose **Send message** when you are ready. [TA setup](https://scalableweb.dev/diary/#discuss-a-question-with-the-ta)
 
 Back in your diary, add what you now think or what you still want to check.
 If you keep wording from the assistant, identify it as such.

@@ -1,6 +1,6 @@
 # ADR-044: Generalize the learning loop through a contextual cockpit
 
-**Status:** Implemented
+**Status:** Superseded by [ADR-069](ADR-069-use-the-lecture-vault-for-study-records.md)
 
 **Date:** 2026-10-09
 
@@ -66,16 +66,16 @@ The cockpit uses explicit handoffs and manual course-page writing without a new 
 ## Implementation and verification
 
 - Shared activity/source/version and bounded observation validation live in [reading-investigation.ts](../../../shared/reading-investigation.ts).
-- [Cockpit composition](../../../site/scripts/learning-cockpit.ts), [loop presentation](../../../site/scripts/learning-investigation.ts) and [tab/observation adapter](../../../site/scripts/learning-investigation-session.ts) separate responsibilities.
+- [Cockpit composition](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/site/scripts/learning-cockpit.ts), [loop presentation](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/site/scripts/learning-investigation.ts) and [tab/observation adapter](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/site/scripts/learning-investigation-session.ts) separate responsibilities.
 - [Unit checks](../../../tests/reading-investigation.test.ts) cover all authored demo contracts, source restrictions, reported evidence/next checks and provider/public retrieval agreement.
-- [Browser checks](../../../tests/e2e/learning-cockpit.spec.ts) exercise every demo's actual snapshot and reading/reflection/revisit, checked exercise, selected-note and lazy-entry journeys using isolated synthetic records and a real companion with a synthetic model.
-- Existing [queue checks](../../../tests/e2e/reading-investigation.spec.ts) retain discussion/native-tool, control restoration, reviewed saving and connection-recovery coverage.
+- [Browser checks](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/tests/e2e/learning-cockpit.spec.ts) exercise every demo's actual snapshot and reading/reflection/revisit, checked exercise, selected-note and lazy-entry journeys using isolated synthetic records and a real companion with a synthetic model.
+- Existing [queue checks](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/tests/e2e/reading-investigation.spec.ts) retain discussion/native-tool, control restoration, reviewed saving and connection-recovery coverage.
 - A manual two-turn Codex check used an isolated synthetic notebook and a hypothetical deployment inventory.
   The reply distinguished reported image versions, an unknown deployment and untested behavior, then proposed a concrete independent check.
   Reflection and next-check writing remained editable beside the reply.
   This checks a real provider path, not general teaching effectiveness.
 - Verification passed: 182 unit tests, 44 affected Chromium/WebKit journeys, types and 73-page build/HTML validation, clean packed-companion installation/runtime checks, and local public MCP acceptance through both protocol eras.
-- Current operating limits and verification commands live in [the workspace guide](../../learning-workspace.md#explore-an-idea-in-the-reading) and [development guide](../../development.md#learning-cockpit-and-reading-investigations).
+- Current operating limits and verification commands live in [the workspace guide](../../learning-workspace.md#capture-a-demo-result) and [development guide](../../development.md).
 
 ## References
 

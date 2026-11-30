@@ -5,6 +5,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
+  openStandaloneConnection,
   assistantPanel,
   chooseAssistantTool,
   openAssistantSettings,
@@ -83,6 +84,7 @@ test("an HTTPS reading connects to the HTTP companion with local-network permiss
       })),
     ).toEqual({ origin: website, secure: true });
     const panel = assistantPanel(page);
+    await openStandaloneConnection(panel);
     await panel.getByLabel("Companion address").fill(companion);
     const connected = page.waitForResponse(`${companion}/connect`);
     await panel
@@ -112,6 +114,7 @@ test("an HTTPS reading connects to the HTTP companion with local-network permiss
       .click();
     await expect(panel.getByRole("status")).toContainText("Disconnected");
     await page.reload();
+    await openStandaloneConnection(panel);
     await panel.getByLabel("Companion address").fill(companion);
     await panel
       .getByRole("button", { name: "Connect companion", exact: true })

@@ -4,6 +4,9 @@
 
 **Date:** 2026-11-26
 
+**Updated by [ADR-069](ADR-069-use-the-lecture-vault-for-study-records.md).** The plugin opens the optional course TA in the default browser.
+Standalone providers and recovery are documented separately.
+
 ## Context
 
 Students can record a prediction in Obsidian before discussing a reading.

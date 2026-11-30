@@ -63,8 +63,7 @@
   padding: 0 1rem;
   border-bottom: 1px solid var(--border);
 }
-.learning-tab-primary,
-.learning-tools-menu {
+.learning-tab-primary {
   display: flex;
   gap: 0.3rem;
   overflow-x: auto;
@@ -80,14 +79,6 @@
 .learning-workspace .learning-tabs button[aria-current="true"] {
   border-color: var(--accent);
   color: var(--accent-strong);
-}
-.learning-tools > summary {
-  padding: 0.25rem 0;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-.learning-tools-menu {
-  flex-wrap: wrap;
 }
 .learning-status {
   padding: 0 1.4rem;
@@ -176,12 +167,6 @@
 .learning-hint {
   color: var(--muted);
   font-size: 0.8rem;
-}
-.learning-setup-choices {
-  padding-left: 1.25rem;
-}
-.learning-setup-choices li + li {
-  margin-top: 0.45rem;
 }
 .learning-setup-command {
   white-space: pre-wrap;

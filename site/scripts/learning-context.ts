@@ -7,7 +7,7 @@ import type { ReadingSelection } from "./learning-selection.ts";
 function textOf(element: Element): string {
   const clone = element.cloneNode(true) as Element;
   for (const control of clone.querySelectorAll(
-    "button, input, select, textarea, form, script, style, .reading-investigation, .paragraph-feedback-actions, [data-paragraph-feedback-panel], a[aria-label^='Link to']",
+    "button, input, select, textarea, form, script, style, [data-learning-capture], .paragraph-feedback-actions, [data-paragraph-feedback-panel], a[aria-label^='Link to']",
   ))
     control.remove();
   return (clone.textContent ?? "").replace(/\s+/g, " ").trim();

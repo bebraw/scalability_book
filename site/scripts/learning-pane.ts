@@ -25,7 +25,6 @@ import {
   type CompanionStatus,
 } from "../../shared/learning-connection.ts";
 import { prepareLearningHelp } from "./learning-agent-ui.ts";
-import { requestLearning } from "./learning-actions.ts";
 import type {
   NotebookEntry,
   AssistantHandoff,
@@ -204,11 +203,7 @@ export function createLearningPane(services: LearningPaneServices) {
     result.href = href;
     return result;
   }
-  function navigate(next: AssistantView | "guide") {
-    if (next === "guide") {
-      requestLearning({ kind: "investigate", activityId: "learning-loop" });
-      return;
-    }
+  function navigate(next: AssistantView) {
     if (next !== "connect") assistantView = next;
     view = next;
     if (next === "peers" && connected && !hasDiaryAttempt())
@@ -226,24 +221,6 @@ export function createLearningPane(services: LearningPaneServices) {
     persist();
     mountLearningNavigation(panel, view, navigate);
     container.replaceChildren();
-    container.append(
-      button("Open learning cockpit", () =>
-        requestLearning({
-          kind: "investigate",
-          activityId: "learning-loop",
-          ...(assistantView === "peers" && inquirySource
-            ? { source: inquirySource }
-            : assistant
-              ? {
-                  draft: {
-                    source: assistant.source,
-                    question: assistant.question,
-                  },
-                }
-              : {}),
-        }),
-      ),
-    );
     updateAssistantRecords = undefined;
     if (
       (view === "peers" || (view === "connect" && assistantView === "peers")) &&
@@ -259,25 +236,11 @@ export function createLearningPane(services: LearningPaneServices) {
       return;
     }
     if (
-      !connected &&
-      view !== "connect" &&
-      !(view === "peers" && hasDiaryAttempt())
+      view === "connect" ||
+      (!connected && !(view === "peers" && hasDiaryAttempt()))
     ) {
-      container.append(
-        node(
-          "p",
-          "Connect your local companion and choose a provider to discuss this reading.",
-        ),
-        button(
-          "Connect companion",
-          () => navigate("connect"),
-          "learning-primary",
-        ),
-      );
-      return;
-    }
-    if (view === "connect") renderConnection();
-    else {
+      renderConnection();
+    } else {
       const activeDraft = assistant ?? prepareLearningHelp(pageSource(), "");
       updateAssistantRecords = mountLearningAssistant(container, view, {
         client,
@@ -327,7 +290,10 @@ export function createLearningPane(services: LearningPaneServices) {
       });
     }
   }
-  function renderCompanionCommand(action: "setup" | "start") {
+  function renderCompanionCommand(
+    parent: HTMLElement,
+    action: "setup" | "start",
+  ) {
     const command = node("pre", "", "learning-setup-command");
     // Pin the verified npm release independently of future source versions.
     const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
@@ -337,7 +303,7 @@ export function createLearningPane(services: LearningPaneServices) {
       : "";
     const text = `npx --yes @scalableweb/companion@0.4.0 ${action} --origin ${quote(location.origin)}${retained}`;
     command.append(node("code", text));
-    container.append(
+    parent.append(
       command,
       button(
         action === "setup" ? "Copy setup command" : "Copy start command",
@@ -358,173 +324,77 @@ export function createLearningPane(services: LearningPaneServices) {
       ),
     );
   }
+  let standaloneOpen = false;
   function renderConnection() {
-    const viaObsidian =
-      assistantView === "agent" &&
-      new URLSearchParams(location.search).get("diaryTA") === "1";
-    if (viaObsidian && !connected) {
-      container.append(
-        node(
-          "p",
-          "Keep your vault open and use this reading in Chrome on the same computer. Connect to Obsidian and allow local network access if asked. Then paste your reviewed question and choose Send message.",
-        ),
-        button(
-          "Connect to Obsidian",
-          () => connect(obsidianCompanionAddress),
-          "learning-primary",
-        ),
-      );
-      return;
-    }
-    const forPeers = assistantView === "peers";
-    const needsSetup = !connected || (!forPeers && !companionStatus?.provider);
-    container.append(
-      node(
-        "p",
-        connected
-          ? "Your teaching assistant companion is connected."
-          : forPeers
-            ? "Connect your local companion to save your private initial thinking for this passage."
-            : "Connect your local companion to use the teaching assistant. Choose a provider during setup.",
-      ),
-    );
-    if (!connected && location.protocol === "https:") {
-      const browsers = node(
-        "p",
-        "For this website's local companion connection, use current Chrome on the same computer and allow local-network access when prompted. Safari can block this connection. ",
-        "learning-hint",
-      );
-      browsers.append(
-        link(
-          "Browser connection help",
-          "/notebook/setup/#browser-connection-support",
-        ),
-      );
-      container.append(browsers);
-    }
-    if (needsSetup) {
-      container.append(
-        node(
-          "h3",
-          connected ? "Enable assistant replies" : "1. Choose your setup",
-        ),
-        node(
-          "p",
-          connected
-            ? "Stop the current companion, then run setup in its terminal. Your message draft stays here."
-            : forPeers
-              ? "Run setup in your terminal and choose Notebook only for peer discussion. Already set up? Go to step 2."
-              : "Run setup in your terminal and choose how you want to work. Already set up? Go to step 2.",
-        ),
-      );
-      if (forPeers && !connected)
+    const obsidian = client.base === obsidianCompanionAddress;
+    if (!connected) {
+      if (assistantView === "peers") {
         container.append(
           node(
             "p",
-            "Already wrote about this reading in Obsidian? Select your saved words in your diary and run Use as my initial thinking to open peer discussion.",
+            "In your Obsidian lecture note, select your saved words and choose Use as my initial thinking. Then return to the book to reveal the discussion.",
           ),
         );
-      if (!forPeers) {
-        const choices = node("ul", "", "learning-setup-choices");
-        for (const [label, href, detail] of [
-          [
-            "Codex",
-            "/notebook/setup/#connect-your-agent",
-            " — use ChatGPT sign-in or an OpenAI API key.",
-          ],
-          [
-            "API key",
-            "/notebook/setup/#use-an-api-key",
-            " — OpenAI, Claude, Gemini, OpenRouter or a compatible service; no Codex needed.",
-          ],
-          [
-            "Local model",
-            "/notebook/setup/#use-a-local-model",
-            " — use a model loaded on your computer.",
-          ],
-        ] as const) {
-          const choice = node("li");
-          choice.append(link(label, href), document.createTextNode(detail));
-          choices.append(choice);
-        }
+      } else {
         container.append(
-          choices,
           node(
             "p",
-            "Enter API keys only in the terminal. API usage is billed by your provider.",
-            "learning-hint",
+            "In your course vault, choose Discuss with the course TA. Keep Obsidian open and connect here in Chrome on the same computer. Allow local network access if Chrome asks.",
+          ),
+          button(
+            "Connect to Obsidian",
+            () => connect(obsidianCompanionAddress),
+            "learning-primary",
           ),
         );
       }
-      renderCompanionCommand("setup");
       container.append(
-        node(
-          "h3",
-          connected ? "Restart and reconnect" : "2. Start the companion",
-        ),
-        node(
-          "p",
-          connected
-            ? "After setup, start the companion again with this command. Choose Check connection and reconnect if asked."
-            : "Keep this command running while you use the companion.",
-        ),
-      );
-    }
-    renderCompanionCommand("start");
-    container.append(link("Companion setup guide", "/notebook/setup/"));
-    if (!connected) {
-      container.append(node("h3", "3. Connect in the book"));
-      const address = node("input");
-      address.value = client.base;
-      address.type = "url";
-      container.append(
-        field("Companion address", address),
-        button(
-          "Connect companion",
-          () => connect(address.value),
-          "learning-primary",
+        link(
+          "Course diary guide",
+          assistantView === "peers"
+            ? "/diary/"
+            : "/diary/#discuss-a-question-with-the-ta",
         ),
       );
     } else {
-      if (companionStatus) {
+      container.append(
+        node(
+          "p",
+          obsidian
+            ? "Connected to your course vault."
+            : "Your teaching assistant companion is connected.",
+        ),
+      );
+      if (companionStatus?.teaching) {
+        const { policy, provider } = companionStatus.teaching;
         container.append(
           node(
             "p",
-            `Companion ${companionStatus.release?.version ?? "legacy"}; protocol ${companionStatus.version}; ${companionStatus.provider ? `${companionStatus.provider} enabled` : "no assistant provider"}.`,
+            `Teaching policy ${policy.id} v${policy.version}; ${provider.name} ${provider.version ?? "version not reported"}${provider.model ? ` · ${provider.model}` : ""}.`,
             "learning-hint",
           ),
         );
-        if (companionStatus.teaching)
-          container.append(
-            node(
-              "p",
-              `Teaching policy ${companionStatus.teaching.policy.id} v${companionStatus.teaching.policy.version}; ${companionStatus.teaching.provider.name} ${companionStatus.teaching.provider.version ?? "version not reported"}${companionStatus.teaching.provider.model ? ` · ${companionStatus.teaching.provider.model}` : ""}.`,
-              "learning-hint",
-            ),
-          );
-        else if (companionStatus.provider) {
-          container.append(
-            node(
-              "p",
-              "This installed companion does not report a teaching policy. It keeps its existing instructions.",
-              "learning-hint",
-            ),
-          );
-          const setup = node("a", "Companion setup and release availability");
-          setup.href = "/notebook/setup/";
-          container.append(setup);
-        }
+      } else if (companionStatus?.provider) {
+        container.append(
+          node(
+            "p",
+            `Assistant provider: ${companionStatus.provider}. This installed companion does not report a teaching policy.`,
+            "learning-hint",
+          ),
+        );
+      } else if (obsidian) {
+        container.append(
+          link(
+            "Set up the course TA in Obsidian",
+            "/diary/#discuss-a-question-with-the-ta",
+          ),
+        );
       }
       container.append(
         button("Check connection", async () => {
           await services.refresh();
-          status.textContent =
-            "Connection and protocol are available. Local prerequisite checks are available through doctor in your terminal.";
-          render();
+          status.textContent = "Connection and protocol are available.";
         }),
-        button("Explore this reading", () => navigate("guide")),
-      );
-      container.append(
         button("Disconnect", async () => {
           await client.disconnect();
           setConnected(false);
@@ -534,11 +404,42 @@ export function createLearningPane(services: LearningPaneServices) {
         }),
       );
     }
+    if (connected && obsidian) return;
+    const standalone = node("details");
+    standalone.open = standaloneOpen || connected;
+    standalone.append(node("summary", "Use a standalone companion"));
+    standalone.addEventListener("toggle", () => {
+      standaloneOpen = standalone.open;
+    });
+    standalone.append(
+      link("Companion setup guide", "/notebook/setup/#start-on-your-computer"),
+    );
+    standalone.append(
+      node(
+        "p",
+        "Run setup in a terminal to choose a provider, then leave the start command running while you use the book.",
+      ),
+    );
+    renderCompanionCommand(standalone, "setup");
+    renderCompanionCommand(standalone, "start");
+    if (!connected) {
+      const address = node("input");
+      address.type = "url";
+      address.value = obsidian ? "http://127.0.0.1:8788" : client.base;
+      standalone.append(
+        field("Companion address", address),
+        button("Connect companion", () => connect(address.value)),
+      );
+    }
+    container.append(standalone);
   }
   async function connect(address: string) {
     await client.connect(address);
     await services.refresh(assistantView === "peers");
-    status.textContent = "Connected to your local companion.";
+    status.textContent =
+      client.base === obsidianCompanionAddress
+        ? "Connected to Obsidian. Review your question before sending."
+        : "Connected to your local companion.";
   }
   function close() {
     services.close();

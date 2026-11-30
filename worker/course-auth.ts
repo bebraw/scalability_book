@@ -5,7 +5,7 @@ import { staffAllowed, type CourseUser } from "./courses.ts";
 import type { CourseAuthStore } from "./course-auth-store.ts";
 import type { MockMailStore } from "./course-mock-mail.ts";
 import { boundedJson, sameOrigin } from "./course-http.ts";
-import { safeReturnTo } from "../shared/exercises.ts";
+import { safeReturnTo } from "../shared/site-account.ts";
 import {
   institutionalEmail,
   Problem,

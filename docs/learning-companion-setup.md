@@ -2,14 +2,8 @@
 
 ::label[set-up-your-notebook-and-assistant]
 
-For lecture notes, start with the [course diary in Obsidian](/diary/).
-You can keep a diary and save linked highlights using the book and the starter files alone.
-Use this page to connect the optional book teaching assistant, launch a course coding project or [recover notes from the earlier Notebook](/notebook/setup/?legacy=1).
-
-With the desktop **Course diary** plugin and an OpenAI API key, you can also [start the TA from your diary](/diary/#discuss-a-question-with-the-ta).
-This option runs inside a current Obsidian desktop installation with built-in SQLite and secret storage.
-Keep Obsidian open while using the TA.
-Its conversations are separate from an existing standalone companion’s history.
+Students normally keep lecture notes and open the optional teaching assistant from their [course diary in Obsidian](/diary/).
+Use this standalone companion guide to connect a different study provider, [launch a course coding project](#start-a-course-coding-project) or [recover earlier Notebook records](#keep-your-work-portable).
 
 ## Start on your computer
 
@@ -32,14 +26,13 @@ npx --yes @scalableweb/companion@0.4.0 start
 
 Choose the option for your provider:
 
-| Choice                        | What you need                                                                                         |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Notebook only                 | For recovering older notes.                                                                           |
-| Replies can be enabled later. |
-| Codex with ChatGPT            | Codex CLI and a ChatGPT account with Codex access.                                                    |
-| Codex with an OpenAI API key  | Codex CLI and your OpenAI API key.                                                                    |
-| API key directly              | An OpenAI, Anthropic (Claude), Gemini, OpenRouter or compatible service's key; no Codex installation. |
-| Local model                   | LM Studio running a model you have loaded.                                                            |
+| Choice                       | What you need                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Notebook only                | For recovering older notes or keeping private attempts without a model.                               |
+| Codex with ChatGPT           | Codex CLI and a ChatGPT account with Codex access.                                                    |
+| Codex with an OpenAI API key | Codex CLI and your OpenAI API key.                                                                    |
+| API key directly             | An OpenAI, Anthropic (Claude), Gemini, OpenRouter or compatible service's key; no Codex installation. |
+| Local model                  | LM Studio running a model you have loaded.                                                            |
 
 Setup guides sign-in or key entry, checks your selected configuration and prints the exact command to start the companion.
 API keys are entered in a hidden terminal prompt; do not paste them into the book website.
@@ -51,7 +44,7 @@ For recovery without a provider, use `npx --yes @scalableweb/companion@0.4.0 set
 
 Keep the start command running while you use the assistant or recover your old notes.
 It prints a local address and the websites it allows.
-In the book, choose **Teaching assistant → More learning tools → Connect**, enter the address if needed, and choose **Connect companion**.
+In the book, choose **Teaching assistant → Connect → Use a standalone companion**, enter the address if needed, and choose **Connect companion**.
 The published 0.4.0 terminal may call this **Notebook → Connect**.
 On the book website, use the **Teaching assistant** menu.
 The connection instructions offer **Copy setup command** and **Copy start command** with this website's exact origin.
@@ -98,35 +91,10 @@ Saved notes remain in that companion's notebook; you do not need another install
 Copy any unsaved writing before changing browsers because drafts belong to the original browser tab.
 Keep normal browser security settings enabled.
 
-### Try the learning tutorial
-
-On a reading, choose **Cockpit → Tutorial**, or [open the tutorial](/notebook/setup/#try-the-learning-tutorial).
-Predict what happens when requests slow down, try the example and download your takeaway as Markdown.
-You can try the tutorial without a model or companion.
-
-### Optional first investigation
-
-Open [the cache lab](/demos/#demo-cache-decision-lab) and choose **Explore this idea**.
-Predict what a change will do to the result, adjust a control and compare the new reading with your prediction.
-Write what you would check next.
-Choose **Download takeaway as Markdown** to keep the observation in your diary.
-
-## Capture and revisit your thinking
-
-Use [the course diary guide](/diary/#bring-a-passage-into-your-diary) to keep a passage from the book and your response together.
-You can follow the source link when you revisit the entry.
-
-To recover earlier writing, start the companion with the directory that holds your notes and [open Notebook recovery](/notebook/setup/?legacy=1).
-Enter the address printed by the companion and choose **Connect companion**.
-Choose **Download previous notes as Markdown** and move the file into your vault.
-It contains the latest text of every entry, its dates and source link.
-Choose **Export notebook backup** for the complete private JSON archive, including earlier revisions and concept judgments.
-
 ### Prepare material for your portfolio
 
-The [course diary's portfolio walkthrough](/diary/#prepare-material-for-your-portfolio) explains how to choose evidence, attach written, audio or video files, and submit your individual phase portfolio.
-
-If you recovered earlier notes, open the downloaded Markdown file in your vault and copy the excerpts you want to use into your portfolio draft.
+Choose the excerpts you want to share and submit them through **My portfolio** in the course workspace.
+The [course diary walkthrough](/diary/#prepare-material-for-your-portfolio) shows where to put each excerpt, attach files and check the submission status.
 
 ## Start a course coding project
 
@@ -290,7 +258,7 @@ The provider may charge for that first question and later messages.
 Only your sent message, selected source/context and retained conversation context are supplied to it.
 
 Direct API mode defaults to **discussion-only** with an estimated context budget of 16,384 tokens and an output allowance of 4,096 tokens.
-It cannot inspect a live demo in this mode; share a saved observation or use Chapter guide.
+It cannot inspect a live demo in this mode; use **Capture demo result** beside the demo and choose **Discuss this result**.
 Earlier completed turns may be omitted with a notice to keep within the budget; oversized current selections are rejected while retaining your work.
 Change the budget with `--api-context <tokens>` within the selected model's supported context.
 Use `--api-output <tokens>` to change the output allowance; models that spend output tokens on reasoning may need more room before they produce a visible answer.
@@ -353,7 +321,7 @@ Keep inference local by choosing locally loaded weights, rather than a runner's 
 A loopback address by itself does not establish where inference runs.
 
 Local models default to **discussion-only**.
-The panel explains that they cannot inspect live pages or demos; supply a saved demo result or use **Chapter guide** for an actual observation.
+The panel explains that they cannot inspect live pages or demos; choose **Capture demo result** beside a demo to bring its displayed output into the discussion.
 The current source, your message and the teaching instructions go to the configured model.
 Earlier context is retained privately across restarts, including the original text of notes that you later edit.
 **About this reply** records the model identifier; separate notices show when old completed or interrupted turns were omitted from the model's context.
@@ -399,7 +367,7 @@ Course staff review offers, and book editors decide what to publish through the 
 Optional session prompts support your existing operator/challenger/validator practice; arrange meetings yourselves.
 For another check, change responsibilities and ask someone other than the operator to explain why the result should be accepted.
 Record your own conclusion in the diary, including where you disagree.
-Solo learners can continue the Chapter guide and the existing independent human review route; peer replies are not a prerequisite.
+Solo learners can record a prediction and an observation in their lecture note and use the course’s independent human review route.
 
 ## Diagnose a connection
 

@@ -406,7 +406,6 @@ for (const width of [1440, 390]) {
           local: false,
           github: { available: true, user: userFor(route), loginUrl },
           course: { available: false, emailAvailable: false, user: null },
-          answers: null,
         },
       }),
     );

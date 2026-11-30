@@ -28,7 +28,7 @@ In your Downloads folder, double-click the ZIP on macOS or right-click it and ch
 On Linux, use your file manager’s extract action. [Download the course diary (.zip)](/downloads/course-diary.zip)
 
 Move the extracted **Course diary** folder somewhere you can find again, such as **Documents**.
-Open it in your file manager and look for **00-Start here** and the **Establish**, **Challenge** and **Compare** folders.
+Open it in your file manager and look for **00-Start here** and the **01 - Establish**, **02 - Challenge** and **03 - Compare** folders.
 This is the folder you’ll select in Obsidian.
 Keep it outside your group’s project repository.
 
@@ -40,33 +40,42 @@ Select the **Course diary** folder you just checked and confirm.
 
 [![Obsidian’s welcome screen with the Open button beside Open folder as vault.](/assets/obsidian-setup/open-vault-1-15-1.png)](/assets/obsidian-setup/open-vault-1-15-1.png)
 
-If Obsidian asks **Do you trust the author of this vault?**, choose **Browse vault in Restricted Mode**.
-You can write, follow links and save your first entry in this mode.
+For the starter you downloaded from this course, choose **Trust author and enable plugins** when Obsidian asks **Do you trust the author of this vault?**
+The included **Course diary** plugin lets you discuss a saved passage and prepare an excerpt for your portfolio.
 
-[![The first-open trust dialog with Browse vault in Restricted Mode at the lower left.](/assets/obsidian-setup/restricted-mode-1-15-1.png)](/assets/obsidian-setup/restricted-mode-1-15-1.png)
+[![Obsidian’s first-open dialog with Trust author and enable plugins at the lower right.](/assets/obsidian-setup/restricted-mode-1-15-1.png)](/assets/obsidian-setup/restricted-mode-1-15-1.png)
 
+The starter has **Course diary** selected, so trusting the vault enables its commands.
+If you chose Restricted Mode, you can still write and copy passages.
+To turn the course commands on later, open **Settings → Community plugins**, choose **Exit Restricted mode** and turn on **Course diary** under **Installed plugins**.
+
+[![The Course diary plugin in Installed plugins, with its switch on at the right.](/assets/obsidian-setup/course-plugin-0-5-0.png)](/assets/obsidian-setup/course-plugin-0-5-0.png)
+
+If Obsidian opens the Community plugins settings after you trust the vault, close Settings to return to the diary.
 You should see **00-Start here** in the left sidebar.
 If Obsidian opened an empty vault or a different folder, click the vault name at the bottom left, choose **Manage vaults**, then repeat **Open folder as vault**. [Manage vaults](https://obsidian.md/help/manage-vaults)
 
 ### 3. Write a prediction and find it again
 
-Click **00-Start here**, then follow **Lecture 1**.
-You can also expand **Establish** in the left sidebar and click **Lecture 1**.
+Click **00-Start here**, then follow **Lecture 1 - Scalability**.
+You can also find it in the left sidebar under **01 - Establish → Lecture 1 - Scalability**.
 
 A team says its cached summary loads twice as fast.
 What would you measure before deciding to keep the cache?
 If you see a pencil at the top right of the note, click it to edit.
-Place your cursor on a new line below the **Reading** link and write one sentence in your own words.
+Use the writing prompt in the lecture note to record your first prediction.
 
-[![The file list shows Establish expanded and Lecture 1 selected. The editor shows where to write a prediction below the Reading link.](/assets/obsidian-setup/first-prediction-1-15-1.png)](/assets/obsidian-setup/first-prediction-1-15-1.png)
+[![The file list shows three lecture notes directly under 01 - Establish, with Lecture 1 - Scalability selected. A student’s first prediction is visible in the note.](/assets/obsidian-setup/phase-lecture-notes-1-15-1.png)](/assets/obsidian-setup/phase-lecture-notes-1-15-1.png)
 
 Obsidian saves as you type.
-Click **00-Start here**, then reopen **Establish → Lecture 1**.
+Click **00-Start here**, then follow **Lecture 1 - Scalability** again.
 When you see your sentence again, your diary is ready.
 
 Keep this first answer for Lecture 9. If a later observation changes your advice, add a dated note below it.
 You can also edit these files in a plain text editor.
-For an audio or video diary, add the recording or a link beside the prompt.
+Paste a screenshot beside the observation it supports.
+Obsidian embeds it in the note and creates an **Attachments** folder in that phase the first time it needs one.
+You can also drag an audio or video recording from your computer into your lecture note.
 Keep a backup of your folder and recordings. [Diary and participation criteria](/project/grading/#participation-and-learning-diary-3-points-per-lecture)
 
 ### Use the slides before and after class
@@ -82,7 +91,7 @@ The slides are drafts.
 Reopening the same link brings up the latest published version.
 To save a particular slide on desktop, point at its heading, right-click the **#** that appears and copy the link.
 Paste it beside your question in the diary.
-If your vault predates these links, choose your lecture from the index and paste its address into your existing note. [All lecture slides](/slides/)
+You can also choose a lecture from the slide index. [All lecture slides](/slides/)
 
 ### Read the chapter beside your note (optional)
 
@@ -100,7 +109,7 @@ Turn on **Open external links** and close Settings.
 
 [![The Open external links switch turned on in Web viewer settings.](/assets/obsidian-setup/external-links-1-15-1.png)](/assets/obsidian-setup/external-links-1-15-1.png)
 
-Right-click the **Lecture 1** tab and choose **Split right**.
+Right-click the **Lecture 1 - Scalability** tab and choose **Split right**.
 In the right-hand copy, click **Reading**.
 You should see the chapter on the right and your prediction on the left. [Obsidian Web viewer](https://obsidian.md/help/plugins/web-viewer)
 You can open **Lecture slides (draft)** beside your note the same way.
@@ -113,73 +122,59 @@ The quote includes a link back to the passage.
 This works while signed out and in Obsidian’s Restricted Mode.
 Under the quote, add why you kept it or what you plan to check.
 
-If you already wrote your initial thinking in Obsidian, select those words in your saved note, right-click and choose **Use as my initial thinking**.
+## Discuss your thinking with classmates
+
+Select your own words in a saved diary note, right-click and choose **Use as my initial thinking**.
 Review the book passage and choose **Open class discussion**.
 Only the reference to your saved attempt travels with you.
-If you start from the book, open the comment control beside the paragraph, choose **Discuss with classmates** and save your initial thinking with the standalone companion.
-In either case, sign in to your course and choose **Reveal peer inquiry** to see threads for that reading.
+Sign in to your course and choose **Reveal peer inquiry** to see threads for that reading.
 You can reply or start a thread for your group or the course cohort.
 
-To send feedback privately to the book team, use the same paragraph control.
+To send feedback privately to the book team, use the comment control beside the paragraph in the book.
 When sign-in is needed, Obsidian’s desktop Web viewer opens the same paragraph in your default browser.
 Sign in with GitHub there, write your feedback and choose **Post comment**.
 
-To see your highlights again when you return to the original web page, you can turn on the Highlighter in Obsidian's optional Web Clipper browser extension.
-The extension remembers highlighted passages in your browser and lets you save them to a note. [Web Clipper Highlighter](https://obsidian.md/help/web-clipper/highlight)
+## Try a chapter exercise in your diary
 
-## Use the optional course plugin
+On a chapter question marked **Optional practice**, choose **Copy exercise template** and paste it into your open lecture note.
+You can do this before answering or signing in.
+If the browser blocks copying, copy the displayed Markdown yourself and paste it into the note.
 
-The starter includes the **Course diary** plugin for desktop Obsidian.
-To use it, open **Settings → Community plugins**, choose **Exit Restricted mode** (called **Turn on community plugins** in earlier versions), then enable **Course diary** under **Installed plugins**.
+The template includes the prompt, each question with its choices or a space for your answer, and a link back to the exercise.
+For example, in the measurement exercise you can write out the calculation and explain which conclusion it supports.
+Follow the source link when you want to check your answer in the book. [Try the measurement exercise](/chapters/benchmarking/#exercise-measurement-boundary)
 
-[![The Course diary plugin in Installed plugins, with its switch on at the right.](/assets/obsidian-setup/course-plugin-1-15-1.png)](/assets/obsidian-setup/course-plugin-1-15-1.png)
+When an exercise needs more room, link to a separate note from the lecture.
+For example, open **Lecture 3 - Measurement and evidence** and follow **open my mean and tail latency note**.
+The first time you follow it, Obsidian creates **Mean and tail latency** beside the lecture note in **01 - Establish**.
+In the new note, open the command palette, choose **Templates: Insert template**, and select **Exercise note**.
+Paste the copied question under **My working**.
+Add the calculation or observation that supports your answer.
+The template fills in the date.
+Add a one-sentence **finding** if you want it to appear in **My exercise notes** alongside the note’s name and folder.
+Both features work in Restricted Mode. [Obsidian Templates](https://obsidian.md/help/plugins/templates) · [Obsidian Bases](https://obsidian.md/help/bases)
 
-To find the commands inside Obsidian, open the command palette with **Ctrl+P** or **Cmd+P** and search for **Course diary**. [Obsidian's community plugin settings](https://obsidian.md/help/community-plugins)
+## Keep a demo result
 
-| Command                    | When to use it                                                                                                               |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Open lecture diary         | Jump to the lecture you are studying.                                                                                        |
-| Add book highlight         | After copying a highlight in the book, choose its lecture, review the quote and confirm.                                     |
-| Discuss with the course TA | Review the excerpt or question you want to bring to the reading's assistant.                                                 |
-| Use as my initial thinking | Use a saved selection for the initial step in a class discussion.                                                            |
-| Prepare portfolio excerpt  | Select text in a lecture note and review what will go into that phase’s private draft, such as **Portfolio - Establish.md**. |
-
-### Use the lecture folders in an existing vault
-
-Unzip the course diary outside your vault.
-Copy **Establish**, **Challenge** and **Compare** into your vault root, keeping any files you already have with the same name.
-Copy **00-Start here** and **04-Portfolio** to the vault root for direct links to all nine lectures.
-
-To enable the course commands for the first time, copy the starter’s `.obsidian/plugins/scalableweb-course-diary/` folder into the same location in your vault.
-Show hidden files if needed, reopen the vault and enable **Course diary**.
-If you already use the plugin, [update it](#update-the-course-plugin-in-an-existing-vault) to use its commands with the new lecture folders.
-
-### Update the course plugin in an existing vault
-
-[Download Course diary plugin 0.4.2 (.zip)](/downloads/course-diary-plugin-0.4.2.zip) and unzip it outside your vault.
-Close Obsidian.
-In your vault’s `.obsidian/plugins/scalableweb-course-diary/` folder, replace just `main.js` and `manifest.json` with the two files from the download.
-Reopen the vault and check the version of **Course diary** under **Settings → Community plugins**.
+In the simulated benchmark lab, change the share of slow requests and run the demo.
+Choose **Capture demo result**, review the settings and values, then choose **Copy demo result** and paste it into **Lecture 3 - Measurement and evidence**.
+Below the result, explain what the displayed p95 tells you about those requests. [Open the simulated benchmark lab](/chapters/benchmarking/#simulated-benchmark-lab)
 
 ## Discuss a question with the TA
 
 With the desktop plugin, select a few lines of your diary, right-click and choose **Discuss with the course TA**.
 Review the excerpt and add your question, for example, “Would my measurement catch slow cache misses?”
-Choose **Use Obsidian TA** to run the assistant on this computer while the vault is open.
+Choose **Open course TA**.
+Keep this vault open while you use the assistant.
 The first time, enter the ID of a Chat Completions model available to your account and your OpenAI API key.
 The plugin uses Obsidian’s secret storage for the key.
 Review the reading address and choose **Start TA and open reading**.
 Use that reading in Chrome on the same computer.
 Choose **Connect to Obsidian** and allow local network access if asked.
 Paste the reviewed text and choose **Send message** when ready.
-Your provider bills API usage.
+OpenAI receives the context you choose to send and bills your API account for usage.
 You can choose **Stop Obsidian TA** in the command palette when finished.
 The same vault and book website reopen their previous TA conversations on this computer.
-Moving the vault or switching between a preview and the published site opens a separate conversation history.
-
-If you use another editor, prefer another provider or want to reopen conversations saved with the standalone companion, use [the standalone setup](/notebook/setup/#start-on-your-computer).
-Open the reading in Chrome on the companion’s computer and choose **Teaching assistant → Discuss**.
-The plugin’s **Copy and open beside diary** and **Copy and open in default browser** actions also work with your existing companion.
 
 Back in your lecture entry, record which part of your explanation changed and what you will try next.
 Identify any assistant wording you keep.
@@ -189,6 +184,9 @@ Identify any assistant wording you keep.
 1. Open **04-Portfolio** and choose a phase.
    Its table maps each phase’s three portfolio entries to the course lecture numbers shown in the workspace.
    Select a passage or recording from each entry you want to include.
+   To collect passages as you go, select text in a lecture note or its linked exercise note, open the command palette with **Ctrl+P** or **Cmd+P**, and choose **Course diary: Prepare portfolio excerpt**.
+   If the plugin cannot identify a single lecture, choose one when prompted.
+   Review the selected text and choose **Add to private draft** to keep it in a file such as **Portfolio - Establish** in your vault.
    Check what the phase requires for participation, self-assessment, feedback and a decision you influenced. [Assessment rubric](/project/grading/)
 2. Sign in to the [course workspace](/course/), select your course and phase, then open **My portfolio**.
    Paste your chosen excerpts into the matching fields.
@@ -211,12 +209,9 @@ During an engineering session, record what the team tested and decided in its de
 Link that record from the current phase’s evidence index so a teammate can pull the changes and repeat the check.
 Keep your individual reflections and peer assessments in your personal diary. [Shared engineering sessions](/project/#shared-engineering-sessions)
 
-## Bring over an existing Notebook
+## Update the course plugin
 
-If you wrote in the book's earlier Notebook, open [Notebook recovery](/notebook/setup/?legacy=1) in Chrome with your original companion running.
-Choose **Connect companion** and then **Download previous notes as Markdown**.
-Move the file into your vault.
-It contains the latest text of every entry and its source link.
-You can copy passages from that file into the matching lecture notes.
-
-For a private backup with earlier revisions and concept judgments, choose **Export notebook backup** and keep the JSON file. [Companion backup and transfer](/notebook/setup/#keep-your-work-portable)
+[Download Course diary plugin 0.5.0 (.zip)](/downloads/course-diary-plugin-0.5.0.zip) and unzip it outside your vault.
+Close Obsidian.
+In your vault’s `.obsidian/plugins/scalableweb-course-diary/` folder, replace just `main.js` and `manifest.json` with the two files from the download.
+Reopen the vault and check the version of **Course diary** under **Settings → Community plugins**.

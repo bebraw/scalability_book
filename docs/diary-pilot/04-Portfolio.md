@@ -4,11 +4,11 @@ Open **My portfolio** in the course workspace and select your phase.
 Use this page to pick material, or copy it to make a private working draft.
 Take only the passages and attachments you want course staff to see. [Course workspace](https://scalableweb.dev/course/)
 
-| Selected phase                         | Portfolio Lecture 1                          | Portfolio Lecture 2                          | Portfolio Lecture 3                          |
-| -------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| [Establish](Establish/01-Establish.md) | [Course lecture 1](Establish/Lecture%201.md) | [Course lecture 2](Establish/Lecture%202.md) | [Course lecture 3](Establish/Lecture%203.md) |
-| [Challenge](Challenge/02-Challenge.md) | [Course lecture 4](Challenge/Lecture%204.md) | [Course lecture 5](Challenge/Lecture%205.md) | [Course lecture 6](Challenge/Lecture%206.md) |
-| [Compare](Compare/03-Compare.md)       | [Course lecture 7](Compare/Lecture%207.md)   | [Course lecture 8](Compare/Lecture%208.md)   | [Course lecture 9](Compare/Lecture%209.md)   |
+| Selected phase                                          | Portfolio Lecture 1                                                            | Portfolio Lecture 2                                                                       | Portfolio Lecture 3                                                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [Establish](01%20-%20Establish/Establish%20Overview.md) | [Course lecture 1](01%20-%20Establish/Lecture%201%20-%20Scalability.md)        | [Course lecture 2](01%20-%20Establish/Lecture%202%20-%20Agent-supported%20development.md) | [Course lecture 3](01%20-%20Establish/Lecture%203%20-%20Measurement%20and%20evidence.md)   |
+| [Challenge](02%20-%20Challenge/Challenge%20Overview.md) | [Course lecture 4](02%20-%20Challenge/Lecture%204%20-%20Web%20architecture.md) | [Course lecture 5](02%20-%20Challenge/Lecture%205%20-%20Development%20friction.md)        | [Course lecture 6](02%20-%20Challenge/Lecture%206%20-%20Assumptions%20under%20pressure.md) |
+| [Compare](03%20-%20Compare/Compare%20Overview.md)       | [Course lecture 7](03%20-%20Compare/Lecture%207%20-%20Agent%20fleets.md)       | [Course lecture 8](03%20-%20Compare/Lecture%208%20-%20Scaling%20responses.md)             | [Course lecture 9](03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md)           |
 
 ## Select a lecture entry
 

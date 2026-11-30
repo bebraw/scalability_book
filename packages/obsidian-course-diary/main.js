@@ -42,85 +42,13 @@ function publicSource(value) {
     if (isBookOrigin(url) && !url.search && readingPath(url.pathname))
       return url;
   } catch {
-    // Clipboard contents can be arbitrary prose.
+    // Notes can contain malformed links.
   }
   return null;
 }
 
-function isWebViewerHighlight(event) {
-  if (
-    !event.isMainFrame ||
-    event.target.tagName !== "WEBVIEW" ||
-    !event.url?.endsWith("#scalableweb-course-diary-add-highlight")
-  )
-    return false;
-  try {
-    const url = new URL(event.url);
-    const current = new URL(event.target.getURL());
-    return (
-      isBookOrigin(url) &&
-      readingPath(url.pathname) &&
-      url.hash === "#scalableweb-course-diary-add-highlight" &&
-      url.origin === current.origin &&
-      url.pathname === current.pathname &&
-      url.search === current.search
-    );
-  } catch {
-    // A Web viewer can be detached or navigated while the event is in flight.
-    return false;
-  }
-}
-
 function markdownUrl(url) {
   return url.href.replaceAll("(", "%28").replaceAll(")", "%29");
-}
-
-async function clipboardText() {
-  try {
-    return await navigator.clipboard.readText();
-  } catch {
-    return null;
-  }
-}
-
-function readHighlight(clipboard) {
-  if (clipboard === null)
-    throw new Error(
-      "Clipboard access is unavailable. Paste the copied Markdown into your lecture note.",
-    );
-  const lines = clipboard.trim().split(/\r?\n/);
-  const footer = lines.pop()?.match(/^\[Book source\]\(([^\s)]+)\)$/);
-  const source = footer && publicSource(footer[1]);
-  while (lines.at(-1) === "") lines.pop();
-  if (
-    source?.origin !== "https://scalableweb.dev" ||
-    !lines.length ||
-    !lines.every((line) => /^>(?: |$)/.test(line))
-  )
-    throw new Error(
-      "Select a passage in the course book and choose Copy highlight.",
-    );
-  // The book escapes Markdown punctuation before putting text on the clipboard.
-  const quote = lines
-    .map((line) =>
-      line.replace(/^> ?/, "").replace(/\\([!-\/:-@\[-`{-~])/g, "$1"),
-    )
-    .join("\n");
-  if (!quote.trim())
-    throw new Error("Select some words in the course book first.");
-  const literal = quote.replace(/[\\`*_{}\[\]()<>#+.!|~=$-]/g, "\\$&");
-  return {
-    source,
-    quote,
-    markdown:
-      literal
-        .split("\n")
-        .map((line) => "> " + line)
-        .join("\n") +
-      "\n\n[Book source](" +
-      markdownUrl(source) +
-      ")",
-  };
 }
 
 // Offsets delimit real Markdown sections, including after a student adds code
@@ -174,6 +102,27 @@ function selectedReading(editor, validate = publicSource) {
   return null;
 }
 
+function readingAt(editor, validate = publicSource) {
+  const selected = selectedReading(editor, validate);
+  if (selected) return selected;
+  const text = editor.getValue();
+  const start = editor.posToOffset(editor.getCursor("from"));
+  const headings = sections(text);
+  const section = headings.findLast((part) => part.start <= start);
+  const from = section?.start ?? 0;
+  const end = section?.end ?? headings[0]?.start ?? text.length;
+
+  // A student often writes their response immediately below a saved highlight.
+  let precedingSource = null;
+  for (const match of text
+    .slice(from, start)
+    .matchAll(/^\[Book source\]\((https?:\/\/[^\s)]+)\)\s*$/gm)) {
+    const candidate = validate(match[1]);
+    if (candidate) precedingSource = candidate;
+  }
+  return precedingSource ?? readingIn(text.slice(from, end), validate);
+}
+
 function peerSource(value) {
   let url;
   try {
@@ -191,13 +140,15 @@ function peerSource(value) {
   return url;
 }
 
-async function markerFor(kind, parts) {
-  const bytes = new TextEncoder().encode(JSON.stringify(parts));
+async function excerptMarker(lectureNumber, selected) {
+  const bytes = new TextEncoder().encode(
+    JSON.stringify([lectureNumber, selected]),
+  );
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   const hash = Array.from(digest, (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
-  return `<!-- scalableweb-${kind}:${hash} -->`;
+  return `<!-- scalableweb-excerpt:${hash} -->`;
 }
 
 function appendText(text, marker, markdown) {
@@ -225,7 +176,7 @@ class LecturePicker extends FuzzySuggestModal {
     return lectures;
   }
   getItemText(item) {
-    return `Lecture ${item.number} · ${item.phase}`;
+    return `Lecture ${item.number} - ${item.topic} · ${item.phase}`;
   }
   onChooseItem(item) {
     return this.select(item);
@@ -285,22 +236,6 @@ class CourseDiary extends Plugin {
       },
     });
     this.addCommand({
-      id: "open-lecture",
-      name: "Open lecture diary",
-      callback: () => this.choose((lecture) => this.openLecture(lecture)),
-    });
-    const addHighlight = () => this.run(() => this.addHighlight());
-    this.registerObsidianProtocolHandler(
-      "scalableweb-course-diary-add-highlight",
-      addHighlight,
-    );
-    this.watchWebViewerHighlights(addHighlight);
-    this.addCommand({
-      id: "add-highlight",
-      name: "Add book highlight",
-      callback: addHighlight,
-    });
-    this.addCommand({
       id: "discuss",
       name: "Discuss with the course TA",
       editorCallback: (editor, view) =>
@@ -337,34 +272,6 @@ class CourseDiary extends Plugin {
         this.run(() => this.prepare(editor, view)),
     });
   }
-  watchWebViewerHighlights(addHighlight) {
-    const workspace = this.app.workspace;
-    const onNavigation = (event) => {
-      if (isWebViewerHighlight(event)) return addHighlight();
-    };
-    // Capturing on each Web viewer catches its guest's navigation event even
-    // when the view replaces the guest element, including in pop-out windows.
-    const eventName = "did-navigate-in-page";
-    let containers = [];
-    const watch = (next) => {
-      for (const container of containers)
-        if (!next.includes(container))
-          container.removeEventListener(eventName, onNavigation, true);
-      for (const container of next)
-        if (!containers.includes(container))
-          container.addEventListener(eventName, onNavigation, true);
-      containers = next;
-    };
-    const refresh = () =>
-      watch(
-        workspace
-          .getLeavesOfType("webviewer")
-          .map((leaf) => leaf.view.containerEl),
-      );
-    this.registerEvent(workspace.on("layout-change", refresh));
-    this.register(() => watch([]));
-    refresh();
-  }
   async run(action) {
     try {
       await action();
@@ -376,6 +283,17 @@ class CourseDiary extends Plugin {
     new LecturePicker(this.app, (lecture) =>
       this.run(() => action(lecture)),
     ).open();
+  }
+  lectureFor(file) {
+    if (!file) return;
+    const own = lectures.find((lecture) => lecture.path === file.path);
+    if (own) return own;
+    const links = this.app.metadataCache.resolvedLinks;
+    const related = lectures.filter(
+      (lecture) =>
+        links[file.path]?.[lecture.path] || links[lecture.path]?.[file.path],
+    );
+    if (related.length === 1) return related[0];
   }
   lectureFile(lecture) {
     const file = this.app.vault.getAbstractFileByPath(lecture.path);
@@ -397,9 +315,13 @@ class CourseDiary extends Plugin {
       .getLeavesOfType("markdown")
       .find((leaf) => editable(leaf.view))?.view.editor;
   }
-  async openLecture(lecture) {
+  async lectureReading(lecture, validate = publicSource) {
+    if (!lecture) return null;
     const file = this.lectureFile(lecture);
-    await this.app.workspace.openLinkText(file.path, file.path);
+    return readingIn(
+      this.editorFor(file)?.getValue() ?? (await this.app.vault.read(file)),
+      validate,
+    );
   }
   async append(file, marker, markdown) {
     // Preserve unsaved editor text and undo history. For inactive notes
@@ -420,134 +342,76 @@ class CourseDiary extends Plugin {
     });
     return inserted;
   }
-  async addHighlight() {
-    const clipboard = await clipboardText();
-    const copied = clipboard === null ? null : readHighlight(clipboard);
-    this.choose(async (lecture) => {
-      // The protocol can arrive before Obsidian has focus. Choosing a lecture
-      // gives its window focus so it can retry a denied clipboard read.
-      const highlight = copied ?? readHighlight(await clipboardText());
-      const file = this.lectureFile(lecture);
-      const marker = await markerFor("highlight", [
-        highlight.source.href,
-        highlight.quote,
-      ]);
-      new Review(
-        this.app,
-        `Add highlight to Lecture ${lecture.number}`,
-        (el, modal) => {
-          el.createEl("blockquote", { text: highlight.quote });
-          el.createEl("p", { text: highlight.source.href });
-          el.createEl("p", { text: `Save in ${file.path}` });
-          modal.action("Save highlight", async () => {
-            if (this.lectureFile(lecture) !== file)
-              throw new Error(
-                "The lecture note changed. Choose the lecture again.",
-              );
-            const inserted = await this.append(
-              file,
-              marker,
-              highlight.markdown,
-            );
-            new Notice(
-              inserted
-                ? `Saved to ${file.path}.`
-                : "This highlight is already in that lecture.",
-            );
-          });
-        },
-      ).open();
-    });
-  }
   async discuss(editor, view) {
     const selected = editor.getSelection();
-    const lecture = lectures.find((item) => item.path === view.file?.path);
-    const reading = lecture ? selectedReading(editor) : readingIn(selected);
+    const lecture = this.lectureFor(view.file);
+    const reading =
+      selectedReading(editor) ??
+      (view.file?.path !== lecture?.path ? readingIn(editor.getValue()) : null);
     const launch = async (lecture) => {
-      const file = this.lectureFile(lecture);
-      const url = lectureSource(
-        reading,
-        readingIn(
-          this.editorFor(file)?.getValue() ?? (await this.app.vault.read(file)),
-        ),
-      );
+      const url = lectureSource(reading, await this.lectureReading(lecture));
       if (!url)
         throw new Error(
           "Add a public course reading link to the lecture to open its TA.",
         );
       url.searchParams.set("assistant", "1");
       new Review(this.app, "Discuss with the course TA", (el, modal) => {
-        el.createEl("p", { text: `Lecture ${lecture.number} · ${url.href}` });
+        el.createEl("p", {
+          text: lecture ? `Lecture ${lecture.number} · ${url.href}` : url.href,
+        });
         const label = el.createEl("label", {
           text: "Review your excerpt and add a question",
         });
         const writing = label.createEl("textarea", { attr: { rows: "6" } });
         writing.value = selected ? selected + "\n\n" : "";
         el.createEl("p", {
-          text: "Use Obsidian TA to run the assistant with your OpenAI API account, or open the reading with a separately configured companion. Paste your reviewed text into the book and choose Send message.",
+          text: "Open the reading in your browser and paste the reviewed text. Choose Send message in the book when you are ready.",
         });
-        modal.action("Use Obsidian TA", async () => {
+        modal.action("Open course TA", async () => {
           const { DiaryAssistant } = require("./assistant-ui.js");
           this.diaryAssistant ??= new DiaryAssistant(this, Review);
-          await this.diaryAssistant.review(url, async (destination) => {
-            await this.copyDraft(writing);
-            if (!this.taUnloaded && this.diaryAssistant.running)
-              await require("electron").shell.openExternal(destination.href);
-          });
-        });
-        modal.action("Copy and open beside diary", async () => {
-          await this.copyDraft(writing);
-          await this.openBeside(url.href);
-        });
-        modal.action("Copy and open in default browser", async () => {
-          await this.copyDraft(writing);
-          await require("electron").shell.openExternal(url.href);
+          const draft = writing.value;
+          await this.diaryAssistant.review(url, (destination) =>
+            this.openAssistantReading(destination, draft),
+          );
         });
       }).open();
     };
-    if (lecture) await launch(lecture);
+    if (lecture || reading) await launch(lecture);
     else this.choose(launch);
   }
-  async copyDraft(writing) {
-    if (!writing.value.trim()) return;
-    try {
-      await navigator.clipboard.writeText(writing.value);
-    } catch {
-      writing.focus();
-      writing.select();
-      throw new Error(
-        "Copy the selected draft manually, then open the displayed reading in Chrome.",
-      );
+  async openAssistantReading(destination, draft) {
+    const session = this.diaryAssistant.running;
+    const open = async () => {
+      if (
+        !this.taUnloaded &&
+        session &&
+        this.diaryAssistant.running === session
+      )
+        await require("electron").shell.openExternal(destination.href);
+    };
+    if (draft.trim()) {
+      try {
+        await navigator.clipboard.writeText(draft);
+      } catch {
+        new Review(this.app, "Copy your reviewed question", (el, modal) => {
+          const label = el.createEl("label", {
+            text: "Copy this text manually, then open the reading and paste it into the assistant.",
+          });
+          const field = label.createEl("textarea", {
+            attr: { rows: "6", readonly: true },
+          });
+          field.value = draft;
+          field.focus();
+          field.select();
+          modal.action("Open reading", open);
+        }).open();
+        return;
+      }
     }
+    await open();
   }
-  async openBeside(url) {
-    const workspace = this.app.workspace;
-    if (
-      this.readerLeaf &&
-      workspace.getLeavesOfType("webviewer").includes(this.readerLeaf) &&
-      this.readerLeaf.getViewState().state?.url === url
-    ) {
-      await workspace.revealLeaf(this.readerLeaf);
-      return;
-    }
-    const leaf = workspace.getLeaf("split", "vertical");
-    try {
-      await leaf.setViewState({
-        type: "webviewer",
-        active: true,
-        state: { url, navigate: true },
-      });
-      await workspace.revealLeaf(leaf);
-      if (leaf.view.getViewType() !== "webviewer") throw new Error();
-      this.readerLeaf = leaf;
-    } catch {
-      leaf.detach();
-      throw new Error(
-        "Enable Web viewer under Core plugins or choose the default browser.",
-      );
-    }
-  }
-  peerAttempt(editor, view) {
+  async peerAttempt(editor, view) {
     const selected = editor.getSelection();
     const file = view.file;
     if (
@@ -557,29 +421,12 @@ class CourseDiary extends Plugin {
     )
       throw new Error("Select your own initial thinking in a Markdown note.");
     const text = editor.getValue();
-    const start = editor.posToOffset(editor.getCursor("from"));
-    const section = sections(text).find(
-      (part) => part.start <= start && start < part.end,
-    );
-    // A student often writes their response immediately below a saved highlight.
-    const preceding = text.slice(section?.start ?? 0, start);
-    let precedingSource = null;
-    for (const match of preceding.matchAll(
-      /^\[Book source\]\((https?:\/\/[^\s)]+)\)\s*$/gm,
-    )) {
-      const candidate = peerSource(match[1]);
-      if (candidate) precedingSource = candidate;
-    }
+    const lecture = this.lectureFor(file);
     const source = lectureSource(
-      selectedReading(editor, peerSource) ??
-        precedingSource ??
-        readingIn(
-          text.slice(section?.start ?? 0, section?.end ?? text.length),
-          peerSource,
-        ),
-      lectures.some((lecture) => lecture.path === file.path)
+      readingAt(editor, peerSource),
+      lecture?.path === file.path
         ? readingIn(text, peerSource)
-        : null,
+        : await this.lectureReading(lecture, peerSource),
     );
 
     new Review(this.app, "Use as my initial thinking", (el, modal) => {
@@ -619,12 +466,23 @@ class CourseDiary extends Plugin {
   }
   async prepare(editor, view) {
     const selected = editor.getSelection();
-    const lecture = lectures.find((item) => item.path === view.file?.path);
-    if (!selected.trim() || !lecture)
-      throw new Error("Select a passage in a course lecture note.");
-    const source = selectedReading(editor) ?? readingIn(editor.getValue());
+    if (!view.file || !selected.trim())
+      throw new Error(
+        "Select the passage you want to add to a private portfolio draft.",
+      );
+    const lecture = this.lectureFor(view.file);
+    const reading = lecture
+      ? (selectedReading(editor) ?? readingIn(editor.getValue()))
+      : readingAt(editor);
+    const review = (lecture) =>
+      this.reviewPortfolio(lecture, selected, reading);
+    if (lecture) await review(lecture);
+    else this.choose(review);
+  }
+  async reviewPortfolio(lecture, selected, reading) {
+    const source = reading ?? (await this.lectureReading(lecture));
     const destination = `Portfolio - ${lecture.phase}.md`;
-    const marker = await markerFor("excerpt", [lecture.number, selected]);
+    const marker = await excerptMarker(lecture.number, selected);
     const markdown =
       `## Course lecture ${lecture.number} · Portfolio lecture ${lecture.slot}\n\n${selected}` +
       (source

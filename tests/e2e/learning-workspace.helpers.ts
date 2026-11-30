@@ -8,14 +8,23 @@ export async function openAssistantSettings(panel: Locator) {
   if (!(await settings.evaluate((element) => element.hasAttribute("open"))))
     await settings.locator("summary").first().click();
 }
+export async function openStandaloneConnection(panel: Locator) {
+  const summary = panel.getByText("Use a standalone companion", {
+    exact: true,
+  });
+  if (
+    !(await summary.evaluate((element) =>
+      element.parentElement!.hasAttribute("open"),
+    ))
+  )
+    await summary.click();
+}
 export async function chooseAssistantTool(
   panel: Locator,
   name: "Connect" | "Discuss" | "Peer discussion",
 ) {
   await expect(panel).toBeVisible();
   const button = panel.getByRole("button", { name, exact: true });
-  if (!(await button.isVisible()))
-    await panel.getByText("More learning tools", { exact: true }).click();
   await button.click();
   if (name === "Discuss") await openAssistantSettings(panel);
 }

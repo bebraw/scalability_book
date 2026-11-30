@@ -7,13 +7,21 @@ The demos and explanatory prose remain in their original chapter locations.
 The lecture plan links the two cumulative questions for short discussions.
 The earlier standalone modules are retained for comparison while this direction is reviewed; the homepage now points into the chapter.
 
-Each question is labeled **Optional practice** and explains the starting sequence: attempt the question, check the answer or compare with the worked answer, and optionally save a private result.
-The guidance states that no account or assistant is needed and links to the course brief for required submissions.
+Each question is labeled **Optional practice**.
+Readers can attempt the question, check their answer or compare it with the worked answer.
+The course brief defines required submissions.
 It remains visible without JavaScript; the existing fallback explains how to work on paper and reveal the worked answer.
 Question titles, prompts and adjacent prose name the specific reasoning to practice.
-Saving or completing these formative questions does not submit project evidence.
 The [course specifications](../specifications/README.md#how-chapter-artifacts-become-submissions) retain authority over required work, including any optional activity explicitly assigned before a phase begins.
-These presentation instructions do not change question versions or saved-answer ownership.
+
+## Copy an exercise to a note
+
+Each interactive **Optional practice** question offers **Copy exercise template** before the reader enters or checks an answer.
+It copies Markdown containing the exercise prompt, the field labels, the available choices or space to enter an answer, and a public link to that exercise in the book.
+The template starts blank even if the reader has already attempted the exercise.
+Readers paste it into their own notes and can use the source link to return to the checker.
+Copying works while signed out.
+If clipboard access is blocked, the widget displays the Markdown for manual copying.
 
 ## Content and versions
 
@@ -22,7 +30,6 @@ Insert an exercise in a chapter with `{{ import "exercise:measurement-boundary" 
 The same renderer supplies static reading and interactive markup; no second slide explanation is maintained for this pilot.
 Separate prediction, setup, and calculation instructions with a blank line in the canonical prompt to render them as distinct paragraphs.
 Increment the version when changing what the question asks, and keep its stable ID.
-Earlier saved versions retain their original prompt and answer and appear in a disclosure below the current exercise.
 
 ## Optional follow-ups in chapter prose
 
@@ -42,27 +49,13 @@ The website shows only the title until the reader opens it, including when JavaS
 The book PDF expands disclosures for reading on paper.
 Put the closing `:::` on its own line before returning to the main explanation or giving project instructions.
 
-## Private answers
+## Check and discuss an answer
 
-Reading, discussion reveals, and experiments require no account.
-Check answer runs deterministic checks and shows feedback for each part.
-Save result persists the structured response; the server independently calculates completion.
-An incorrect attempt can be saved and retried.
-There is no self-reported completion checkbox or free-text grading.
-The UI distinguishes unsaved, saved, restored, failed, and conflicting changes.
-When loading saved answers fails, editing, checking and restoring a tab draft retain that failure explanation and keep Save disabled.
-A signed-in learner is not prompted to sign in again merely because answer storage is unavailable; automatic checking remains usable.
-The answer API exposes only the verified session owner's records; it has no teacher/admin listing and does not publish answers as feedback.
-GitHub numeric user IDs provide account identity independently of username changes.
-Verified enrolled-student email sessions can also save answers, keyed by course run and stable internal student identity.
-The website's **Account** view offers both sign-in methods and names the selected exercise owner.
-Existing GitHub answers stay selected while GitHub is signed in, even if a course email session is also active; signing out of GitHub selects that enrollment's separate answer collection.
-Names, matching emails and optional profile fields never merge collections.
-After an account change, saves are disabled until **Load this account’s saved answers** explicitly loads the chosen collection in place, preserving an unfinished attempt for review.
-The server rejects saves from a browser that still expects a different answer owner.
-Sessions created before this identity field was added need a fresh sign-in.
-Authentication returns to the chapter and exercise; per-exercise session-storage drafts retain unfinished fields in the original tab, including incomplete answers.
-Email links can be requested in place from Account; when confirmation opens another tab, the original tab retains the unfinished attempt.
+**Check answer** evaluates the current fields in the browser and shows feedback for each part.
+Readers can edit any field and check again.
+Switching between Explore and Practice keeps the current inputs.
+A new visit starts with a blank exercise.
+Students can keep their calculations and findings in their diary.
 
 After checking a complete answer, **Discuss my answer** prepares an editable assistant message.
 The adjacent preview shows the canonical exercise prompt, ID/version, selected attempt and field-specific checker feedback.
@@ -70,52 +63,20 @@ The worked answer and notebook notes are excluded from this handoff.
 Preparing it requires neither GitHub nor course sign-in and sends no model request or notebook save.
 The existing companion connection and explicit assistant Send action are still required for a reply.
 
-Answers use a separate `LEARNING_DB` D1 binding, not `COMMENTS_KV`.
-Writes are awaited, bounded to 4000 serialized characters and validated against the exercise fields, same-origin, and conditionally applied against the revision the reader loaded.
-A stale tab cannot silently overwrite a newer save.
-Reads and writes return private/no-store responses.
-Saved answers and completion are keyed by user, exercise ID, and question version.
-This is formative work, not an individual test or a grading system.
-
 ## Local review
 
 Run `rtk npm run dev` and open `/chapters/benchmarking/#demo-tail-latency-simulator`.
-The existing local-editor identity is explicitly labeled in the save status.
-Answers persist in `LOCAL_DATA_DIR/learning.sqlite` (default `.local/learning.sqlite`), using the same migration and SQL as production.
-Opening another browser context or restarting the dev server retains them.
-Local review does not execute GitHub OAuth or contact a production answer database.
+Open Practice, enter an answer, and check the field feedback.
+Open the same exercise in a fresh tab to start another attempt.
+In the gallery, copy a template and follow its source link back to the chapter question.
 
-## Production storage and deployment
-
-The dedicated `scalability-book-learning` D1 database was provisioned in the EU jurisdiction on 2026-10-09.
-`wrangler.jsonc` binds it as `LEARNING_DB`; `migrations/0001_learning_answers.sql` has been applied to the production database.
-This database is separate from course records, reader feedback and the local companion's private notebook.
-Wrangler previews use local D1 storage by default; the binding does not enable remote development access.
-
-Apply pending migrations before deploying a change that needs a new schema:
-
-```sh
-npx wrangler d1 migrations list LEARNING_DB --remote
-npx wrangler d1 migrations apply LEARNING_DB --remote
-```
-
-For an isolated local Worker preview, apply the same migrations with `--local` in place of `--remote`.
-On a separate Cloudflare account, create a dedicated database and replace this binding's database ID before applying migrations or deploying.
-Use the existing GitHub OAuth secrets and session secret.
-Email-only exercise access also needs the existing course database/auth migrations and enabled course-mail configuration from [the course guide](course-system.md#institutional-enrollment-and-sign-in).
-No new exercise or course schema migration is required for these identities and return destinations.
-After deployment, verify that a signed-in learner can save an answer and restore it in a fresh tab, independently of the original tab draft.
-Without the binding, the API returns 503 and the UI never claims a save succeeded.
-Rolling back the Worker or removing its binding does not roll back the database; retain the database and its saved answers when reverting application code.
-
-The query adapter follows the [D1 prepared-statement API](https://developers.cloudflare.com/d1/worker-api/prepared-statements/).
-Tests cover identity isolation, email session revocation, existing GitHub ownership, disk persistence, conflicting writes, version retention, input/origin validation, mobile layout, save failures, reviewed assistant context, and anonymous/no-JavaScript reading.
+The retired answer service used the `scalability-book-learning` D1 database and `LOCAL_DATA_DIR/learning.sqlite` in local development.
+The backup job retains coverage of historical answers through the original `LEARNING_DB` binding. [Backup and recovery](backups.md)
 
 Version 2 of the three measurement exercises replaces the original free-text pilot.
 Exercises introduced in the other chapters start at version 1.
 Version 2 of `fleets-amdahl` turns the ideal-speedup calculation into a feature-and-review scenario: learners predict the effect of a larger fleet, calculate isolated completion time and ongoing rates, then interpret accepted throughput and backlog growth.
 Version 2 of `pressure-retries` asks learners to inspect both the work-item status and its promised activity event before assessing idempotency and selecting a retry mechanism.
-Earlier version-1 responses remain readable and do not count as completing the revised questions.
 Numeric fields accept finite decimal/scientific notation with exact expected values; the questions specify units and the percentile convention.
 
 ## Explore and Practice tabs
@@ -124,7 +85,7 @@ Demo/exercise pairs are progressively enhanced into accessible tabs, using the o
 Place each exercise beside that demo in its chapter.
 Exercises without a demo association remain inline.
 When removing a demo, remove or update its exercise associations; the site build rejects references to unavailable demos.
-Tabs move existing DOM nodes, retaining demo settings and unsaved responses.
+Tabs move existing DOM nodes, retaining demo settings and responses on the page.
 Arrow keys and Home/End switch tabs; chapter hashes and browser history reveal the referenced panel.
 Explore opens by default; direct links to exercises open Practice.
 Each exercise gets its own tab rather than an exercise count.
@@ -133,11 +94,10 @@ Without JavaScript and when printing, both demo and exercise remain in the readi
 
 The `/demos/` showcase renders every defined exercise exactly once, either beside its associated demo or as standalone practice.
 The browser regression checks complete exercise coverage independently of demo associations.
-Stable exercise IDs share saved progress with the chapter versions.
 Links return to each exercise in its chapter.
 The gallery's **More practice** section has its own full-width exercise cards, a direct `#more-practice` link and an index of the standalone questions.
 Answer fields use two columns on wider screens and one on narrow screens; these cards remain outside the demos' sidebar/content frame.
-Checking, private saves, stable IDs and chapter progress use the same exercise definitions and controls.
+Both locations use the same exercise definitions and checks.
 
 ## Concepts across the book
 
@@ -257,7 +217,7 @@ The registry tests check published-page coverage, relationship integrity, role c
 `tests/e2e/concept-subgroups.spec.ts` covers subcategory entry, exact filtered membership, Graph/List parity, shared URLs, parent changes and reset behavior.
 Browser checks verify every curated teaching anchor, agent resources and retrieval, search and navigation, local label toggles, contrast in all themes, mobile overflow, accessibility, keyboard dismissal, and the static fallback.
 
-The `measurement-transfer` and `scaling-model-choice` exercises reuse the existing checking and private-save system.
+The `measurement-transfer` and `scaling-model-choice` exercises use the same in-browser checks.
 Their adjacent explanation prompts are ungraded: a correct calculation is not evidence that the learner can justify a boundary or choose an intervention.
 The matching self-study modules link to the canonical questions.
 

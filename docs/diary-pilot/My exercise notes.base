@@ -1,0 +1,22 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.hasTag("course-exercise")
+    - '!file.inFolder("Templates")'
+properties:
+  file.name:
+    displayName: Exercise note
+  file.folder:
+    displayName: Folder
+  note.recorded:
+    displayName: Date
+  note.finding:
+    displayName: What I found
+views:
+  - type: table
+    name: My exercises
+    order:
+      - file.name
+      - note.finding
+      - file.folder
+      - note.recorded

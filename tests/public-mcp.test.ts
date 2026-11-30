@@ -186,7 +186,7 @@ test("search finds a qualified source and passage reads are bounded and allowlis
   );
   for (const url of [
     "https://example.com/",
-    "/api/learning/answers",
+    "/api/account/status",
     "/chapters/benchmarking/?secret=1",
     "https://scalableweb.dev@evil.example/",
   ]) {
@@ -288,7 +288,7 @@ for (const era of ["modern", "legacy"] as const)
       );
       const unavailable = await client.callTool({
         name: "read_passage",
-        arguments: { url: "/api/learning/answers" },
+        arguments: { url: "/api/account/status" },
       });
       assert.equal(unavailable.isError, true);
       const unknown = await client.callTool({

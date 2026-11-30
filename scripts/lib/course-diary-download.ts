@@ -50,10 +50,14 @@ export async function writeCourseDiaryDownloads(
   directory: string,
   bookOrigin = canonicalBookOrigin,
 ) {
-  const notes = [
+  const vaultFiles = [
     "00-Start here.md",
     "04-Portfolio.md",
-    ...phases.map((phase, index) => `${phase}/0${index + 1}-${phase}.md`),
+    "Templates/Exercise note.md",
+    "My exercise notes.base",
+    ".obsidian/app.json",
+    ".obsidian/templates.json",
+    ...phases.map((phase) => phase.overview),
     ...lectures.map((lecture) => lecture.path),
   ];
   const repository = await realpath(root);
@@ -65,17 +69,19 @@ export async function writeCourseDiaryDownloads(
       );
     return readFile(file);
   }
-  const [manifest, code, noteEntries] = await Promise.all([
+  const [manifest, code, vaultEntries] = await Promise.all([
     readSource("packages/obsidian-course-diary/manifest.json"),
     buildCourseDiaryPlugin(repository),
     Promise.all(
-      notes.map(async (note) => ({
-        name: `Course diary/${note}`,
-        data: localizeBookLinks(
-          await readSource(`docs/diary-pilot/${note}`),
-          bookOrigin,
-        ),
-      })),
+      vaultFiles.map(async (name) => {
+        const data = await readSource(`docs/diary-pilot/${name}`);
+        return {
+          name: `Course diary/${name}`,
+          data: name.endsWith(".md")
+            ? localizeBookLinks(data, bookOrigin)
+            : data,
+        };
+      }),
     ),
   ]);
   const { id, version } = JSON.parse(manifest.toString("utf8"));
@@ -92,7 +98,11 @@ export async function writeCourseDiaryDownloads(
     writeFile(
       path.join(directory, "course-diary.zip"),
       createStoredZip([
-        ...noteEntries,
+        ...vaultEntries,
+        {
+          name: "Course diary/.obsidian/community-plugins.json",
+          data: Buffer.from(JSON.stringify([id])),
+        },
         ...plugin.map(({ name, data }) => ({
           name: `Course diary/.obsidian/plugins/${id}/${name}`,
           data,

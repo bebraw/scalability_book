@@ -1,3 +1,4 @@
+import { openStandaloneConnection } from "./learning-workspace.helpers.ts";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { spawn } from "node:child_process";
@@ -9,66 +10,6 @@ import path from "node:path";
 test.setTimeout(90_000);
 const chapter = "/chapters/benchmarking/";
 const exerciseId = "exercise-measurement-boundary";
-
-test("signed-in learners retain the answer storage failure after editing, checking and reload", async ({
-  page,
-}) => {
-  await page.route("**/api/account/status", (route) =>
-    route.fulfill({
-      json: {
-        local: false,
-        github: {
-          available: true,
-          user: { id: 17, login: "reader" },
-          loginUrl: "/api/auth/github/start",
-        },
-        course: { available: false, emailAvailable: false, user: null },
-        answers: { userId: "github:17", label: "@reader" },
-      },
-    }),
-  );
-  const failure =
-    "Answer storage is not available yet. Your text has not been saved.";
-  await page.route("**/api/learning/*", (route) =>
-    route.fulfill({ status: 503, json: { message: failure } }),
-  );
-  await page.goto(`${chapter}#${exerciseId}`);
-  const exercise = page.locator(`#${exerciseId}`);
-  await expect(exercise.locator(".exercise-privacy")).toContainText("@reader");
-  await expect(exercise.locator(".exercise-status")).toHaveText(failure);
-  await exercise
-    .getByLabel("Calculated work in progress (operations)")
-    .fill("10");
-  await exercise
-    .getByLabel("What follows from the mismatch?")
-    .selectOption("check");
-  await expect(exercise.locator(".exercise-status")).toContainText(failure);
-  await exercise
-    .getByRole("button", { name: "Check answer", exact: true })
-    .click();
-  await expect(exercise.locator(".exercise-status")).toHaveText(
-    `Checked in this browser. ${failure}`,
-  );
-  await expect(
-    exercise.getByRole("button", { name: "Save result", exact: true }),
-  ).toBeDisabled();
-  await expect(
-    exercise.getByRole("link", { name: "Sign in to save", exact: true }),
-  ).toBeHidden();
-  await page.reload();
-  await expect(
-    exercise.getByLabel("Calculated work in progress (operations)"),
-  ).toHaveValue("10");
-  await expect(exercise.locator(".exercise-status")).toHaveText(
-    `Unfinished answers restored in this tab. ${failure}`,
-  );
-  await exercise
-    .getByRole("button", { name: "Check answer", exact: true })
-    .click();
-  await expect(exercise.locator(".exercise-status")).toHaveText(
-    `Checked in this browser. ${failure}`,
-  );
-});
 
 test("signing out of GitHub updates feedback and selects the separate course account", async ({
   page,
@@ -91,12 +32,6 @@ test("signing out of GitHub updates feedback and selects the separate course acc
           loginUrl: "/api/auth/github/start",
         },
         course: { available: true, emailAvailable: true, user: student },
-        answers: signedIn
-          ? { userId: "github:17", label: "@reader" }
-          : {
-              userId: "course:synthetic-run:student:stable",
-              label: "Synthetic Student · synthetic-run",
-            },
       },
     }),
   );
@@ -124,14 +59,6 @@ test("signing out of GitHub updates feedback and selects the separate course acc
       },
     }),
   );
-  await page.route("**/api/learning/*", (route) =>
-    route.fulfill({
-      json: {
-        userId: signedIn ? "github:17" : "course:synthetic-run:student:stable",
-        answers: [],
-      },
-    }),
-  );
   await page.goto(chapter);
   await expect(page.locator("[data-comments-status]")).toHaveText(
     "Feedback: reader",
@@ -141,16 +68,11 @@ test("signing out of GitHub updates feedback and selects the separate course acc
     name: "Account & connections",
     exact: true,
   });
-  await expect(account).toContainText("Exercise answers belong to @reader");
-  await expect(account).toContainText(
-    "Your existing GitHub answers stay selected",
-  );
+  await expect(account).toContainText("Signed in as reader");
+  await expect(account.getByText("Saved exercises")).toHaveCount(0);
   await account
     .getByRole("button", { name: "Sign out of GitHub", exact: true })
     .click();
-  await expect(account).toContainText(
-    "Exercise answers belong to Synthetic Student",
-  );
   await expect(account).toContainText("Signed in as Synthetic Student");
   await expect(page.locator("[data-comments-status]")).toHaveText("Feedback");
   await expect(page.locator("html")).toHaveAttribute(
@@ -162,7 +84,7 @@ test("signing out of GitHub updates feedback and selects the separate course acc
   ).toBeVisible();
 });
 
-test("enrolled email sign-in returns to the exercise, saves private answers and works without GitHub", async ({
+test("enrolled email sign-in returns to the reading and keeps the original page open without GitHub", async ({
   browser,
   request,
   baseURL,
@@ -209,17 +131,7 @@ test("enrolled email sign-in returns to the exercise, saves private answers and 
     await exercise
       .getByRole("button", { name: "Check answer", exact: true })
       .click();
-    const otherDraft = page
-      .locator("#exercise-measurement-prediction input")
-      .first();
-    await page
-      .locator('[data-exercise-tabs="measurement-prediction"]')
-      .getByRole("tab", { name: "Practice", exact: true })
-      .click();
-    await otherDraft.fill("73");
-    await exercise
-      .getByRole("link", { name: "Sign in to save", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Account", exact: true }).click();
     const account = page.getByRole("dialog", {
       name: "Account & connections",
       exact: true,
@@ -262,9 +174,6 @@ test("enrolled email sign-in returns to the exercise, saves private answers and 
       .getByRole("button", { name: "Check sign-in again", exact: true })
       .click();
     await expect(account).toContainText("Signed in as Synthetic Learner");
-    await expect(account).toContainText(
-      "Exercise answers belong to Synthetic Learner",
-    );
     await account
       .getByRole("button", {
         name: "Close account and connections",
@@ -272,66 +181,15 @@ test("enrolled email sign-in returns to the exercise, saves private answers and 
       })
       .click();
     await expect(exercise.locator("input[type=number]")).toHaveValue("25");
-    await expect(otherDraft).toHaveValue("73");
-    await exercise
-      .getByRole("button", {
-        name: "Load this account’s saved answers",
-        exact: true,
-      })
-      .click();
-    await expect(exercise.locator(".exercise-status")).toContainText(
-      "Account answers loaded",
-    );
-    await expect(exercise.locator("input[type=number]")).toHaveValue("25");
-    await expect(otherDraft).toHaveValue("73");
-    await exercise.locator("input[type=number]").fill("10");
-    await exercise
-      .getByLabel("What follows from the mismatch?")
-      .selectOption("check");
-    await exercise
-      .getByRole("button", { name: "Check answer", exact: true })
-      .click();
-    await exercise
-      .getByRole("button", { name: "Save result", exact: true })
-      .click();
-    await expect(exercise.locator(".exercise-status")).toContainText(
-      "Saved to the local preview server",
-    );
-    const emailAnswers = await (
-      await context.request.get("/api/learning/measurement-boundary")
-    ).json();
-    expect(emailAnswers.answers).toHaveLength(1);
-    const studentId = (
-      await (await context.request.get("/api/account/status")).json()
-    ).answers.userId;
-    expect(studentId).toMatch(/^course:/);
-    const status = await context.request.get("/api/account/status", {
-      headers: { "x-course-test-user": "1" },
-    });
-    expect((await status.json()).answers.userId).toBe("local-editor");
-    const copy = await browser.newContext({
-      extraHTTPHeaders: { "x-course-test-user": "anonymous" },
-    });
-    try {
-      await copy.addCookies(await context.cookies());
-      const restored = await copy.newPage();
-      await restored.goto(target);
-      await expect(
-        restored.locator(`#${exerciseId} input[type=number]`),
-      ).toHaveValue("10");
-    } finally {
-      await copy.close();
-    }
     await page.getByRole("button", { name: "Account", exact: true }).click();
     await account
       .getByRole("button", { name: "Sign out of course", exact: true })
       .click();
-    await expect(account).toContainText("Check answers freely");
+    await expect(account.getByLabel("Institutional email")).toBeVisible();
     expect(
-      (
-        await context.request.get("/api/learning/measurement-boundary")
-      ).status(),
-    ).toBe(401);
+      (await (await context.request.get("/api/account/status")).json()).course
+        .user,
+    ).toBeNull();
     await page.setViewportSize({ width: 390, height: 844 });
     expect(
       (await new AxeBuilder({ page }).include("#site-account").analyze())
@@ -405,6 +263,7 @@ test("exercise discussion retains the reviewed question through account and comp
       .getByRole("button", { name: "Open connection settings", exact: true })
       .click();
     const assistant = page.locator("#learning-assistant");
+    await openStandaloneConnection(assistant);
     await assistant
       .getByLabel("Companion address")
       .fill("http://127.0.0.1:18896");

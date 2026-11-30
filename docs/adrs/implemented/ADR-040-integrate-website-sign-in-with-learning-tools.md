@@ -4,6 +4,8 @@
 
 **Date:** 2026-10-09
 
+**Updated by [ADR-069](ADR-069-use-the-lecture-vault-for-study-records.md).** The account view no longer projects ownership of exercise answers.
+
 ## Context
 
 GitHub sign-in serves reader feedback, saved exercises and course staff access.

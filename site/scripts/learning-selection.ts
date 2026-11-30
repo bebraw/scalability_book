@@ -18,7 +18,7 @@ export function readingSelection(
     return null;
   const fragment = range.cloneContents();
   for (const control of fragment.querySelectorAll(
-    "button, input, select, textarea, form, script, style, .paragraph-feedback-actions, [data-paragraph-feedback-panel], .reading-investigation, [data-demo-anchor]",
+    "button, input, select, textarea, form, script, style, .paragraph-feedback-actions, [data-paragraph-feedback-panel], [data-learning-capture], [data-demo-anchor]",
   ))
     control.remove();
   const start =

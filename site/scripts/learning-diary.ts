@@ -5,7 +5,7 @@ export const legacyRecovery =
   location.pathname === "/notebook/setup/" &&
   new URLSearchParams(location.search).get("legacy") === "1";
 
-function sourceLink(path: string, anchor: string) {
+export function bookSourceLink(path: string, anchor: string) {
   const url = new URL(
     new URL(path, location.href).pathname,
     "https://scalableweb.dev",
@@ -23,7 +23,7 @@ function quote(text: string) {
 }
 
 export function highlightMarkdown(selection: ReadingSelection) {
-  return `${quote(selection.text)}\n\n${sourceLink(location.href, selection.anchor)}\n`;
+  return `${quote(selection.text)}\n\n${bookSourceLink(location.href, selection.anchor)}\n`;
 }
 
 export function downloadFile(filename: string, body: string, type: string) {
@@ -53,7 +53,7 @@ export function downloadMarkdown(title: string, markdown: string) {
 export function downloadTakeaway(draft: DiaryTakeaway) {
   const parts = [`# ${draft.title}`, draft.body];
   if (draft.source.excerpt) parts.push(quote(draft.source.excerpt));
-  parts.push(sourceLink(draft.source.url, draft.source.anchor));
+  parts.push(bookSourceLink(draft.source.url, draft.source.anchor));
   if (draft.assistance) parts.push(`Assistance: ${draft.assistance}`);
   downloadMarkdown(draft.title, parts.join("\n\n") + "\n");
 }

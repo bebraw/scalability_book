@@ -32,7 +32,6 @@ test.describe("demo showcase", () => {
             loginUrl: "/api/auth/github/start",
           },
           course: { available: false, emailAvailable: false, user: null },
-          answers: null,
         },
       }),
     );
@@ -97,7 +96,7 @@ test.describe("demo showcase", () => {
     );
     await expect(
       exercise.getByRole("button", { name: "Save result", exact: true }),
-    ).toBeDisabled();
+    ).toHaveCount(0);
     await exercise.getByText("Show worked answer", { exact: true }).click();
     await expect(exercise.locator(".exercise-discussion")).toHaveAttribute(
       "open",

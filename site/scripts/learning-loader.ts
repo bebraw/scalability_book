@@ -71,85 +71,31 @@ if (assistant) {
   }
 }
 
-const cockpit = document.querySelector<HTMLButtonElement>(
-  "[data-learning-cockpit]",
-);
-if (cockpit) {
-  cockpit.hidden = false;
-  cockpit.addEventListener("click", () => {
-    const selection = readingSelection();
-    document.dispatchEvent(
-      new CustomEvent("book-learning-request", {
-        detail: { kind: "investigate", selection },
-      }),
-    );
-  });
-}
-// Small launchers activate the same cockpit beside any authored demo. No model,
-// notebook read or companion connection occurs until the reader chooses it.
 for (const demo of document.querySelectorAll<HTMLElement>(
   "[data-demo-anchor]",
 )) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "learning-loop-launch";
-  button.dataset.investigateDemo = demo.id;
-  button.textContent = "Explore this idea";
+  const controls = document.createElement("div");
+  controls.className = "demo-result";
+  controls.dataset.learningCapture = "";
+  controls.append(button);
+  button.textContent = "Capture demo result";
   button.addEventListener("click", () =>
     document.dispatchEvent(
       new CustomEvent("book-learning-request", {
-        detail: { kind: "investigate", demoId: demo.id },
+        detail: { kind: "capture-demo", demoId: demo.id },
       }),
     ),
   );
-  demo.after(button);
+  demo.append(controls);
 }
-const tutorialLink = (url: URL) =>
-  url.origin === location.origin &&
-  url.pathname === "/notebook/setup/" &&
-  url.hash === "#try-the-learning-tutorial";
-const openTutorial = () =>
-  document.dispatchEvent(
-    new CustomEvent("book-learning-request", {
-      detail: { kind: "investigate", tutorial: true },
-    }),
-  );
-document.addEventListener("click", (event) => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const link =
-    event.target instanceof Element ? event.target.closest("a") : null;
-  if (
-    link?.href &&
-    (!link.target || link.target === "_self") &&
-    tutorialLink(new URL(link.href)) &&
-    location.pathname === "/notebook/setup/"
-  ) {
-    event.preventDefault();
-    openTutorial();
-  }
-});
 window.addEventListener("hashchange", () => {
   const url = new URL(location.href);
-  if (tutorialLink(url)) openTutorial();
-  else if (
+  if (
     assistant &&
     url.searchParams.get("inquiry") === "1" &&
     url.hash.includes(diaryAttemptMarker)
   )
     void openAssistant(false, "peers");
 });
-if (tutorialLink(new URL(location.href))) openTutorial();
-else if (!requestedSection && !legacyRecovery)
-  try {
-    const saved = JSON.parse(
-      sessionStorage.getItem("book-learning-cockpit-active") ?? "null",
-    );
-    if (saved?.open && new URL(saved.source.url).pathname === location.pathname)
-      document.dispatchEvent(
-        new CustomEvent("book-learning-request", {
-          detail: { kind: "investigate", resume: true },
-        }),
-      );
-  } catch {
-    /* Learning works without tab storage. */
-  }

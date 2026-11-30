@@ -36,7 +36,7 @@ export function mountHighlightCapture() {
         element &&
         prose?.contains(element) &&
         !element.closest(
-          "button, input, select, textarea, form, [data-demo-anchor], .paragraph-feedback-actions, [data-paragraph-feedback-panel], .reading-investigation",
+          "button, input, select, textarea, form, [data-demo-anchor], .paragraph-feedback-actions, [data-paragraph-feedback-panel], [data-learning-capture]",
         )
       );
     };

@@ -133,9 +133,9 @@ test("export-only recovery downloads all Markdown and a complete notebook archiv
       if (url.origin === companion)
         requests.push(`${request.method()} ${url.pathname}`);
     });
-    await page.goto("/diary/");
+    await page.goto("/notebook/setup/");
     await page
-      .getByRole("link", { name: "Notebook recovery", exact: true })
+      .getByRole("link", { name: "recovery page", exact: true })
       .click();
     const panel = page.getByRole("region", { name: "Notebook recovery" });
     const connect = async () => {

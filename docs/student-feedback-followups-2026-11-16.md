@@ -128,7 +128,7 @@ Record that outcome separately from the automated checks.
 The empty Write view did not explain how to attach a passage; **Use selected text** appeared only after selection.
 
 [Notebook presentation](../site/scripts/learning-pane.ts) now states that no assistant or model account is needed, explains passage capture before that control appears, and points to closing/reopening the panel when it covers the reading.
-The [setup guide](learning-companion-setup.md#capture-and-revisit-your-thinking) gives a four-step capture/preview/write/save walkthrough and distinguishes the optional assistant-reply handoff.
+The [setup guide](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/docs/learning-companion-setup.md#capture-and-revisit-your-thinking) gives a four-step capture/preview/write/save walkthrough and distinguishes the optional assistant-reply handoff.
 The [workspace contract](learning-workspace.md) records the guidance; selection and saving behavior are unchanged.
 
 All eight rehearsal cases passed before and after the wording change: select before opening/connecting Notebook or select while it is open, at 1440 px and 390 px in Chromium and WebKit.
@@ -367,7 +367,7 @@ The preview counts the complete body including labels and blocks an over-limit h
 [Preview presentation](../site/scripts/learning-note-preview.ts) owns the selected exchange; the existing tab session preserves its edits independently of polling, navigation and the active discussion.
 Closing and reopening the same preview retains the edits, and selecting another exchange asks before replacement.
 The existing Notebook replacement guard preserves both drafts when cancelled.
-The [workspace contract](learning-workspace.md) and [setup guide](learning-companion-setup.md#capture-and-revisit-your-thinking) document the flow within ADR-034's selected-evidence boundary; no companion release or provider change is required.
+The [workspace contract](learning-workspace.md) and [setup guide](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/docs/learning-companion-setup.md#capture-and-revisit-your-thinking) document the flow within ADR-034's selected-evidence boundary; no companion release or provider change is required.
 
 Nine unit checks passed for session continuity, literal text, selected speakers, legacy replies, exact assistance-history boundaries and explicit shortening of oversized metadata while retaining message identities.
 Eight focused Chromium/WebKit browser checks passed, including polling/reload continuity, replacement cancellation, full source/context retention, actual save/export and the exact 16,000/16,001-character boundary.

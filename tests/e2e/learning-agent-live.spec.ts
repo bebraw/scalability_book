@@ -1,4 +1,5 @@
 import {
+  openStandaloneConnection,
   assistantPanel,
   chooseAssistantTool,
   downloadedMarkdown,
@@ -65,6 +66,7 @@ test("real Codex observes and changes the browser demo, resumes and exports a st
       .getByRole("button", { name: "Teaching assistant", exact: true })
       .click();
     const panel = assistantPanel(page);
+    await openStandaloneConnection(panel);
     await panel.getByLabel("Companion address").fill("http://127.0.0.1:18889");
     await panel
       .getByRole("button", { name: "Connect companion", exact: true })

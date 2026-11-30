@@ -1,4 +1,4 @@
-import { safeReturnTo } from "../../shared/exercises.ts";
+import { safeReturnTo } from "../../shared/site-account.ts";
 import type { SiteAccount } from "../../shared/site-account.ts";
 import { LearningClient } from "./learning-client.ts";
 import {
@@ -98,7 +98,7 @@ function initialize(toggle: HTMLButtonElement) {
         "p",
         account.github.user
           ? `${account.local ? "Local preview: " : "Signed in as "}${account.github.user.login}`
-          : "Use GitHub for reader feedback and saved exercise answers.",
+          : "Use GitHub for reader feedback.",
       ),
     );
     if (account.github.user && !account.local)
@@ -235,7 +235,6 @@ function initialize(toggle: HTMLButtonElement) {
             });
             const link = node("a", "Open course workspace");
             link.href = `/course/?course=${encodeURIComponent(course)}`;
-            link.dataset.accountNavigation = "true";
             courses.append(field("My courses", picker), link);
           })
           .catch(() => {
@@ -245,29 +244,13 @@ function initialize(toggle: HTMLButtonElement) {
       }
     } else
       enrollment.append(node("p", "Course access is not configured here yet."));
-    const answers = section("Saved exercises");
-    answers.append(
-      node(
-        "p",
-        account.answers
-          ? `Exercise answers belong to ${account.answers.label}.`
-          : "Check answers freely. Sign in with GitHub or an enrolled course email to save them.",
-      ),
-    );
-    if (account.github.user && account.course.user?.provider === "email")
-      answers.append(
-        node(
-          "p",
-          "Your existing GitHub answers stay selected while GitHub is signed in. Sign out of GitHub to use this course enrollment’s separate answers.",
-        ),
-      );
     body.append(button("Check sign-in again", refresh));
   }
   async function renderConnections(own: number) {
     const connections = section("Teaching assistant");
     const description = node(
       "p",
-      "The local companion connects the book to your chosen assistant provider.",
+      "To discuss a question, open your course vault in Obsidian and choose Discuss with the course TA.",
     );
     connections.append(description);
     const client = new LearningClient();
@@ -290,13 +273,7 @@ function initialize(toggle: HTMLButtonElement) {
         description.textContent =
           error instanceof Error ? error.message : "Reconnect the companion.";
       }
-    } else
-      connections.append(
-        node(
-          "p",
-          "Connect the companion in this tab to use the teaching assistant.",
-        ),
-      );
+    }
     if (own !== revision) return;
     if (
       document.querySelector('[data-learning-toggle="assistant"]:not([hidden])')
@@ -310,8 +287,8 @@ function initialize(toggle: HTMLButtonElement) {
           });
         }),
       );
-    const setup = node("a", "Companion setup and provider configuration");
-    setup.href = "/notebook/setup/";
+    const setup = node("a", "Course diary TA setup");
+    setup.href = "/diary/#discuss-a-question-with-the-ta";
     connections.append(setup);
   }
   async function open() {

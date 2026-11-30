@@ -14,14 +14,13 @@ import {
 import type { ReadingSelection } from "./learning-selection.ts";
 import type { LearningAction } from "./learning-actions.ts";
 import type { SiteAccount } from "../../shared/site-account.ts";
-import { createLearningCockpit } from "./learning-cockpit.ts";
+import { showDemoResult } from "./demo-result.ts";
 export {
   observeLearningDemo,
   changeLearningDemo,
   availableLearningDemos,
 } from "./learning-demos.ts";
 
-// The assistant and cockpit share a connection to the local companion.
 const client = new LearningClient();
 const session = readLearningSession();
 let snapshot: LearningSnapshot = {
@@ -97,26 +96,6 @@ const services: LearningPaneServices = {
 };
 const assistant = createLearningPane(services);
 let accountIdentity: string | null = null;
-const cockpit = createLearningCockpit({
-  client,
-  settings: async () => {
-    if (client.token) {
-      try {
-        await refresh();
-      } catch {
-        services.connection(false);
-      }
-    }
-    assistant.navigate("connect");
-  },
-  write: downloadTakeaway,
-  disconnected: () => services.connection(false),
-  diary: () => location.assign("/diary/"),
-  assistant: () => {
-    setOpen(true);
-    void assistant.open(null, false);
-  },
-});
 document.addEventListener("book-account-changed", (event) => {
   const account = (event as CustomEvent<SiteAccount>).detail;
   const identity = JSON.stringify([
@@ -131,9 +110,8 @@ document.addEventListener("book-account-changed", (event) => {
 });
 document.addEventListener("book-learning-action", (event) => {
   const action = (event as CustomEvent<LearningAction>).detail;
-  if (action.kind === "investigate") {
-    if (!action.resume) setOpen(false);
-    cockpit.open(action);
+  if (action.kind === "capture-demo") {
+    showDemoResult(action.demoId);
     return;
   }
   void (async () => {
@@ -207,7 +185,7 @@ window.addEventListener("pageshow", () => {
 window.addEventListener("pagehide", () => saveLearningSession(session));
 window.addEventListener("beforeunload", (event) => {
   saveLearningSession(session);
-  if ((assistant.hasDraft() || cockpit.hasDraft()) && !followingBookLink) {
+  if (assistant.hasDraft() && !followingBookLink) {
     event.preventDefault();
     event.returnValue = "";
   }

@@ -9,7 +9,7 @@ import {
   arrangementSummary,
 } from "./course-assessment.ts";
 import { courseSignIn } from "./course-signin.ts";
-import { safeReturnTo } from "../../shared/exercises.ts";
+import { safeReturnTo } from "../../shared/site-account.ts";
 import { rememberCourse } from "./account-client.ts";
 import {
   courseApiUrl,

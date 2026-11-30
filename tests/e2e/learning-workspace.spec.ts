@@ -1,4 +1,5 @@
 import {
+  openStandaloneConnection,
   assistantPanel,
   openAssistantSettings,
   selectReading,
@@ -143,6 +144,7 @@ for (const width of [1440, 390]) {
       .getByRole("button", { name: "Teaching assistant", exact: true })
       .click();
     const panel = assistantPanel(page);
+    await openStandaloneConnection(panel);
     await panel.getByLabel("Companion address").fill(companionAddress);
     await panel
       .getByRole("button", { name: "Connect companion", exact: true })
@@ -270,6 +272,7 @@ async function connectSyntheticDiscussion(
     .getByRole("button", { name: "Teaching assistant", exact: true })
     .click();
   const panel = assistantPanel(page);
+  await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);
   await panel
     .getByRole("button", { name: "Connect companion", exact: true })
@@ -575,6 +578,7 @@ test("the conversation picker immediately follows new discussions and retains a 
     .getByRole("button", { name: "Teaching assistant", exact: true })
     .click();
   const panel = assistantPanel(page);
+  await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);
   await panel.getByRole("button", { name: "Connect companion" }).click();
   await openAssistantSettings(panel);
@@ -626,7 +630,7 @@ test("the conversation picker immediately follows new discussions and retains a 
   );
 });
 
-test("first connection offers guided provider setup without sending a model request", async ({
+test("first connection offers Obsidian, with terminal setup available on request", async ({
   page,
   baseURL,
 }) => {
@@ -646,30 +650,17 @@ test("first connection offers guided provider setup without sending a model requ
     .click();
   const panel = assistantPanel(page);
   await expect(
-    panel.getByRole("heading", { name: "1. Choose your setup" }),
+    panel.getByRole("button", { name: "Connect to Obsidian" }),
   ).toBeVisible();
+  await expect(panel.getByLabel("Companion address")).toBeHidden();
   await expect(
-    panel.getByRole("button", { name: "Export notebook backup" }),
-  ).toHaveCount(0);
+    panel.getByRole("button", { name: "Copy setup command" }),
+  ).toBeHidden();
   await expect(
-    panel.getByRole("link", { name: "Codex", exact: true }),
-  ).toHaveAttribute("href", "/notebook/setup/#connect-your-agent");
-  await expect(
-    panel.getByRole("link", { name: "API key", exact: true }),
-  ).toHaveAttribute("href", "/notebook/setup/#use-an-api-key");
-  await expect(
-    panel.locator(".learning-setup-choices li").filter({
-      has: page.getByRole("link", { name: "API key", exact: true }),
-    }),
-  ).toContainText("OpenAI, Claude, Gemini, OpenRouter");
-  await expect(
-    panel.getByRole("link", { name: "Local model", exact: true }),
-  ).toHaveAttribute("href", "/notebook/setup/#use-a-local-model");
-  await expect(
-    panel.getByText(
-      "Enter API keys only in the terminal. API usage is billed by your provider.",
-    ),
-  ).toBeVisible();
+    panel.getByRole("link", { name: "Course diary guide" }),
+  ).toHaveAttribute("href", "/diary/#discuss-a-question-with-the-ta");
+  await openStandaloneConnection(panel);
+  await expect(panel.getByLabel("Companion address")).toBeVisible();
   const setup = `npx --yes @scalableweb/companion@0.4.0 setup --origin '${new URL(baseURL!).origin}'`;
   await expect(
     panel.locator("code").filter({ hasText: " setup --origin " }),
@@ -741,6 +732,7 @@ test("notebook-only connections explain setup before sending and retain the ques
     .getByRole("button", { name: "Teaching assistant", exact: true })
     .click();
   const panel = assistantPanel(page);
+  await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);
   await panel
     .getByRole("button", { name: "Connect companion", exact: true })
@@ -757,7 +749,7 @@ test("notebook-only connections explain setup before sending and retain the ques
   ).toContainText("No assistant provider is connected");
   await panel.getByRole("button", { name: "Set up assistant replies" }).click();
   await expect(
-    panel.getByRole("heading", { name: "Enable assistant replies" }),
+    panel.getByText("Use a standalone companion", { exact: true }),
   ).toBeVisible();
   for (const action of ["setup", "start"]) {
     await expect(
@@ -770,8 +762,8 @@ test("notebook-only connections explain setup before sending and retain the ques
     panel.getByRole("button", { name: "Copy setup command", exact: true }),
   ).toBeVisible();
   await expect(
-    panel.getByRole("link", { name: "API key", exact: true }),
-  ).toHaveAttribute("href", "/notebook/setup/#use-an-api-key");
+    panel.getByRole("link", { name: "Companion setup guide", exact: true }),
+  ).toHaveAttribute("href", "/notebook/setup/#start-on-your-computer");
   await advertiseProvider(page);
   await panel
     .getByRole("button", { name: "Check connection", exact: true })
@@ -816,7 +808,6 @@ test("whole-book entry points keep learning tools lazy and exclude administrativ
         .locator(".site-header")
         .getByRole("button", { name: "Teaching assistant", exact: true }),
     ).toBeVisible();
-    await expect(page.locator("[data-learning-cockpit]")).toBeVisible();
     await expect(page.locator(".learning-workspace")).toHaveCount(0);
     await expect(page.locator(".paragraph-notebook-button")).toHaveCount(0);
     expect(
@@ -840,6 +831,7 @@ test("students choose task support and direct explanations without a saved initi
     .getByRole("button", { name: "Teaching assistant", exact: true })
     .click();
   const panel = assistantPanel(page);
+  await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);
   await panel
     .getByRole("button", { name: "Connect companion", exact: true })
@@ -1046,11 +1038,28 @@ test("the diary assistant link opens the requested passage and preserves an unfi
 }) => {
   const path = "/chapters/introduction/";
   const assistant = page.locator("#learning-assistant");
-  await page.goto(path + "?assistant=1#first-passage");
-  await assistant.getByLabel("Companion address").fill(companionAddress);
-  await assistant
-    .getByRole("button", { name: "Connect companion", exact: true })
-    .click();
+  const requests: string[] = [];
+  await page.route("http://127.0.0.1:17888/**", async (route) => {
+    const req = route.request();
+    const endpoint = new URL(req.url()).pathname;
+    requests.push(req.method() + " " + endpoint);
+    if (endpoint === "/connect")
+      return route.fulfill({ json: { token: "a".repeat(43), version: 2 } });
+    if (endpoint === "/status")
+      return route.fulfill({
+        json: { connected: true, version: 2, provider: "Synthetic course TA" },
+      });
+    if (endpoint === "/agent/conversations" && req.method() === "GET")
+      return route.fulfill({ json: [] });
+    await route.abort();
+  });
+  await page.goto(path + "?assistant=1&diaryTA=1#first-passage");
+  const connect = assistant.getByRole("button", {
+    name: "Connect to Obsidian",
+  });
+  await expect(connect).toBeVisible();
+  expect(requests).toEqual([]);
+  await connect.click();
   const source = assistant
     .getByRole("region", { name: "Assistant context" })
     .getByRole("link")
@@ -1070,6 +1079,9 @@ test("the diary assistant link opens the requested passage and preserves an unfi
   await page.goto(path + "?assistant=1#second-passage");
   await expect(source).toHaveAttribute("href", /#second-passage$/);
   await expect(message).toHaveValue("");
+  expect(requests.filter((value) => value.startsWith("POST "))).toEqual([
+    "POST /connect",
+  ]);
 });
 
 test("a reviewed assistant exchange downloads only the chosen writing with provenance", async ({

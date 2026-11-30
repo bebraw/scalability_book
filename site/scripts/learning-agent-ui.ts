@@ -143,7 +143,7 @@ export function mountLearningAgent(container: HTMLElement, options: Options) {
       element(
         "p",
         options.toolMode === "none"
-          ? "Discussion-only local model. It cannot inspect live book pages or demos. Supply a saved demo result or use Chapter guide for an actual observation."
+          ? "This provider discusses the material you share. Choose Capture demo result on a demo to discuss its current settings and output."
           : "Automated study support through your chosen provider.",
       ),
       { className: "learning-hint" },

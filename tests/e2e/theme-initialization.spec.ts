@@ -24,16 +24,12 @@ for (const width of [390, 320]) {
     const links = ["Contents", "Project", "Cases", "Demos", "Concepts"].map(
       (name) => nav.getByRole("link", { name, exact: true }),
     );
-    const buttons = [
-      "Learning cockpit",
-      "Learning diary",
-      "Teaching assistant",
-      "Account",
-    ].map((name) =>
-      header.getByRole(name === "Learning diary" ? "link" : "button", {
-        name,
-        exact: true,
-      }),
+    const buttons = ["Learning diary", "Teaching assistant", "Account"].map(
+      (name) =>
+        header.getByRole(name === "Learning diary" ? "link" : "button", {
+          name,
+          exact: true,
+        }),
     );
     const picker = header.getByRole("combobox", { name: "Theme" });
     for (const button of buttons) await expect(button).toBeVisible();
@@ -99,7 +95,6 @@ test("the home logo and chapter tools fit on one row at 1104px", async ({
   const controls = [
     home,
     header.getByRole("navigation", { name: "Primary" }),
-    header.getByRole("button", { name: "Learning cockpit" }),
     header.getByRole("link", { name: "Learning diary" }),
     header.getByRole("button", { name: "Teaching assistant" }),
     header.getByRole("button", { name: "Account" }),

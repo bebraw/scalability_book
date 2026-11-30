@@ -43,7 +43,7 @@ This is a connection to a public server, not an entry in the public plugin direc
   Make a prediction before opening it, change one control, then explain the observation.
 
 The tools provide concepts, assumptions, common mistakes, passages, activities, graphics and demo instructions.
-The server cannot see your open tab, private notebook, saved exercise answers or conversations, and cannot operate a demo.
+The server cannot see your open tab, private notebook, your exercise inputs or conversations, and cannot operate a demo.
 Use the [local companion](/notebook/setup/) for the website's Notebook and Teaching assistant with explicitly shared context and browser tools.
 
 Interactive explanations depend on your agent's client.

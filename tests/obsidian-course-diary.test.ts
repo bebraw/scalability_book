@@ -89,7 +89,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   const reading = "/chapters/benchmarking/";
   h.webViewer(previewOrigin + reading);
   h.select(
-    "Challenge/Lecture 6.md",
+    "02 - Challenge/Lecture 6 - Assumptions under pressure.md",
     question,
     "> " +
       question +
@@ -98,9 +98,18 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
       "#which-requests-counted)\n\n" +
       privateText,
   );
-  await h.run("discuss");
-  h.ui.get("textarea").value = question;
-  await h.click("Use Obsidian TA");
+  const menu = h.editorMenu();
+  assert.deepEqual([...h.commands.keys()].sort(), [
+    "discuss",
+    "initial-thinking",
+    "portfolio",
+    "stop-obsidian-ta",
+  ]);
+  await menu.get("Discuss with the course TA")!();
+  assert.equal(h.ui.get("textarea").value.trim(), question);
+  const reviewed = question + " How would I check them?";
+  h.ui.get("textarea").value = reviewed;
+  await h.click("Open course TA");
   h.inputs.get("OpenAI model")!.value = model;
   h.inputs.get("OpenAI API key")!.value = key;
   await h.click("Start TA and open reading");
@@ -109,7 +118,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
     [previewOrigin + reading + "?assistant=1&diaryTA=1#which-requests-counted"],
     h.notices.join("\n"),
   );
-  assert.equal(h.clipboard, question);
+  assert.equal(h.clipboard, reviewed);
   assert.deepEqual(Object.entries(h.settings), [["taModel", model]]);
   assert.deepEqual([...h.secrets.values()], [key]);
   assert.deepEqual(
@@ -201,13 +210,29 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   assert.ok(calls[1]!.body.includes("Distinguish authored claims"));
   for (const text of [key, privateText])
     assert.ok(!calls[1]!.body.includes(text));
+  // A running TA opens the reading directly. A blocked clipboard leaves the reviewed
+  // question available for manual copy before the browser opens.
+  h.blockClipboard();
+  await h.run("discuss");
+  h.ui.get("textarea").value = "A second, reviewed question.";
+  await h.click("Open course TA");
+  assert.equal(h.ui.get("title"), "Copy your reviewed question");
+  assert.equal(h.ui.get("textarea").value, "A second, reviewed question.");
+  assert.equal(h.external.length, 1);
+  await h.click("Open reading");
+  assert.equal(h.external.at(1), h.external[0]);
+  assert.equal(
+    calls.filter((call) => call.url === "/v1/chat/completions").length,
+    1,
+  );
   await stop();
   assert.equal(h.run("stop-obsidian-ta"), false);
   await h.run("discuss");
-  await h.click("Use Obsidian TA");
+  await h.click("Open course TA");
   assert.equal(h.inputs.get("OpenAI model")!.value, model);
   h.inputs.get("OpenAI API key")!.value = "";
   await h.click("Start TA and open reading");
+  await h.click("Open reading");
   token = (await (await call("/connect", {})).json()).token;
   assert.equal(
     (await (await call(endpoint)).json()).messages.at(-1).text,
@@ -218,7 +243,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   // Unloading while the provider is still checking this account must release
   // the lock, discard pending settings and leave the reading closed.
   await h.run("discuss");
-  await h.click("Use Obsidian TA");
+  await h.click("Open course TA");
   h.inputs.get("OpenAI model")!.value = "pending-model";
   h.inputs.get("OpenAI API key")!.value = "pending-key";
   const discovering = new Promise<void>((resolve) => {
@@ -228,7 +253,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   await discovering;
   h.unload();
   await opening;
-  assert.equal(h.external.length, 2);
+  assert.equal(h.external.length, 3);
   assert.deepEqual(Object.entries(h.settings), [["taModel", model]]);
   assert.deepEqual([...h.secrets.values()], [key]);
   assert.equal(h.run("stop-obsidian-ta"), false);
@@ -237,27 +262,18 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
 // Obsidian supplies its CommonJS API at runtime. Run its shipping entry point
 // against an in-memory vault so these tests cannot touch someone's notes.
 function diary({
-  deniedClipboardReads = 0,
   desktop = undefined,
 }: {
-  deniedClipboardReads?: number;
   desktop?: { home: string; provider: URL };
 } = {}) {
   const notices: string[] = [];
-  const links: string[] = [];
   const external: string[] = [];
-  const splits: string[] = [];
   const files = new Map<string, TFile>();
   const commands = new Map();
-  const layoutChanges = new Set<() => void>();
   const editorMenus = new Set<
     (menu: unknown, editor: Editor, view: MarkdownView) => void
   >();
   const cleanups: (() => void)[] = [];
-  const protocols = new Map<
-    string,
-    (params: Record<string, string>) => Promise<void>
-  >();
   const ui = new Map();
   const inputs = new Map<string, { value?: string }>();
   const secrets = new Map<string, string>();
@@ -266,7 +282,8 @@ function diary({
   let modal: Modal;
   let active: MarkdownView;
   let clipboard = "";
-  let readerEnabled = true;
+  let clipboardWritable = true;
+  const paragraphs: string[] = [];
 
   class Modal {
     declare onOpen?: () => void;
@@ -274,7 +291,10 @@ function diary({
     titleEl = { setText: (title: string) => ui.set("title", title) };
     contentEl = {
       createEl: (tag: string, options: { text?: string } = {}) => {
+        if (tag === "p" && options.text) paragraphs.push(options.text);
         const node = {
+          focus() {},
+          select() {},
           ...options,
           createEl: (child: string, attributes?: { text?: string }) => {
             const result = this.contentEl.createEl(child, attributes);
@@ -294,6 +314,7 @@ function diary({
     };
     open() {
       modal = this;
+      paragraphs.length = 0;
       ui.clear();
       this.onOpen?.();
     }
@@ -303,6 +324,7 @@ function diary({
   }
   class FuzzySuggestModal extends Modal {
     declare getItems: () => { number: number }[];
+    declare getItemText: (item: { number: number }) => string;
     declare onChooseItem: (item: { number: number }) => Promise<void>;
     setPlaceholder() {}
   }
@@ -328,12 +350,6 @@ function diary({
     }
     addCommand(command: { id: string }) {
       commands.set(command.id, command);
-    }
-    registerObsidianProtocolHandler(
-      action: string,
-      handler: (params: Record<string, string>) => Promise<void>,
-    ) {
-      protocols.set(action, handler);
     }
   }
   class TFile {
@@ -365,6 +381,9 @@ function diary({
   }
   const leaves: object[] = [];
   const app = {
+    metadataCache: {
+      resolvedLinks: {} as Record<string, Record<string, number>>,
+    },
     secretStorage: {
       getSecret: (key: string) => secrets.get(key),
       setSecret: (key: string, value: string) => secrets.set(key, value),
@@ -390,41 +409,12 @@ function diary({
     },
     workspace: {
       on: (event: string, handle: () => void) => {
-        if (event === "editor-menu") {
-          editorMenus.add(handle);
-          return () => editorMenus.delete(handle);
-        }
-        assert.equal(event, "layout-change");
-        layoutChanges.add(handle);
-        return () => layoutChanges.delete(handle);
+        assert.equal(event, "editor-menu");
+        editorMenus.add(handle);
+        return () => editorMenus.delete(handle);
       },
       getActiveViewOfType: () => active,
-      openLinkText: async (link: string) => {
-        links.push(link);
-      },
       getLeavesOfType: (type: string) => (type === "webviewer" ? leaves : []),
-      getLeaf: (type: string, direction: string) => {
-        assert.equal(type, "split");
-        assert.equal(direction, "vertical");
-        const leaf = {
-          view: { getViewType: () => (readerEnabled ? "webviewer" : "empty") },
-          getViewState: () => ({ state: { url: splits.at(-1) } }),
-          setViewState: async ({
-            type,
-            state,
-          }: {
-            type: string;
-            state: { url: string };
-          }) => {
-            assert.equal(type, "webviewer");
-            if (readerEnabled) splits.push(state.url);
-          },
-          detach: () => leaves.splice(leaves.indexOf(leaf), 1),
-        };
-        leaves.push(leaf);
-        return leaf;
-      },
-      revealLeaf: async () => {},
     },
   };
   const obsidian = {
@@ -516,14 +506,8 @@ function diary({
     },
     navigator: {
       clipboard: {
-        readText: async () => {
-          if (deniedClipboardReads > 0) {
-            deniedClipboardReads--;
-            throw new Error("Document is not focused");
-          }
-          return clipboard;
-        },
         writeText: async (text: string) => {
+          if (!clipboardWritable) throw new Error("Clipboard blocked");
           clipboard = text;
         },
       },
@@ -549,6 +533,7 @@ function diary({
   return {
     files,
     addNote,
+    resolvedLinks: app.metadataCache.resolvedLinks,
     get port() {
       return port;
     },
@@ -558,9 +543,12 @@ function diary({
       return settings;
     },
     notices,
-    links,
     external,
-    splits,
+    commands,
+    paragraphs,
+    blockClipboard() {
+      clipboardWritable = false;
+    },
     ui,
     get clipboard() {
       return clipboard;
@@ -568,55 +556,19 @@ function diary({
     set clipboard(text: string) {
       clipboard = text;
     },
-    disableReader() {
-      readerEnabled = false;
-    },
-    openHighlight(params: Record<string, string> = {}) {
-      const handler = protocols.get("scalableweb-course-diary-add-highlight");
-      assert.ok(handler);
-      return handler(params);
-    },
     unload() {
       cleanups.forEach((cleanup) => cleanup());
     },
     webViewer(current: string) {
-      type Navigation = {
-        url: string;
-        isMainFrame: boolean;
-        target: { tagName: string; getURL: () => string };
-      };
-      let listener: ((event: Navigation) => Promise<void> | void) | undefined;
       const containerEl = {
         querySelector: (tag: string) =>
           tag === "webview" ? { getURL: () => current } : null,
-        addEventListener(
-          name: string,
-          handle: typeof listener,
-          capture: boolean,
-        ) {
-          assert.equal(name, "did-navigate-in-page");
-          assert.ok(capture);
-          listener = handle;
-        },
-        removeEventListener(_name: string, handle: typeof listener) {
-          assert.equal(handle, listener);
-          listener = undefined;
-        },
       };
       const leaf = { view: { containerEl } };
       leaves.push(leaf);
-      layoutChanges.forEach((handler) => handler());
       return {
-        navigate(url: string, isMainFrame = true, tagName = "WEBVIEW") {
-          return listener?.({
-            url,
-            isMainFrame,
-            target: { tagName, getURL: () => current },
-          });
-        },
         close() {
           leaves.splice(leaves.indexOf(leaf), 1);
-          layoutChanges.forEach((handler) => handler());
         },
       };
     },
@@ -650,13 +602,14 @@ function diary({
       editorMenus.forEach((handler) => handler(menu, active.editor, active));
       return actions;
     },
-    selectLecture: (number: number) => {
-      assert.ok(modal instanceof FuzzySuggestModal);
-      const item = modal
+    selectLecture: (label: string) => {
+      const picker = modal;
+      assert.ok(picker instanceof FuzzySuggestModal);
+      const item = picker
         .getItems()
-        .find((lecture) => lecture.number === number);
-      assert.ok(item);
-      return modal.onChooseItem(item);
+        .find((lecture) => picker.getItemText(lecture) === label);
+      assert.ok(item, `Missing lecture choice: ${label}`);
+      return picker.onChooseItem(item);
     },
     click: (label: string) => ui.get(label)(),
     select(path: string, selection: string, extra = "") {
@@ -680,213 +633,11 @@ function diary({
   };
 }
 
-test("choose a lecture from the starter, preview a highlight and save it once into the latest editor text", async () => {
-  const h = diary();
-  const file = h.files.get("Establish/Lecture 2.md")!;
-  const section = "# Lecture 2 · Checking an agent’s work";
-  h.run("open-lecture");
-  await h.selectLecture(2);
-  assert.equal(h.links[0], file.path);
-  h.clipboard =
-    "> A \\*literal\\*\n> second line\\.\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/#requests)\n";
-  await h.openHighlight({
-    content: "Other text from a URI",
-    lecture: "9",
-  });
-  const quoted = h.clipboard;
-  h.clipboard = "Clipboard changed while the lecture picker was open.";
-  await h.selectLecture(2);
-  assert.equal(h.ui.get("blockquote").text, "A *literal*\nsecond line.");
-  assert.ok(!file.text.includes("second line"));
-  const editor = h.select(file.path, section);
-  const offset = editor.getValue().indexOf(section) + section.length;
-  editor.replaceRange(
-    "\n\nMy unsaved thought.\n\n```text\n## Lecture 2\n```",
-    offset,
-  );
-  await h.click("Save highlight");
-  const saved = editor.getValue();
-  assert.ok(saved.includes("My unsaved thought."));
-  assert.ok(saved.indexOf("second line") > saved.indexOf(section));
-  assert.ok(
-    !h.files.get("Establish/Lecture 3.md")!.text.includes("[Book source]"),
-  );
-  assert.match(saved, /> A \\\*literal\\\*\n> second line\\\./);
-  assert.ok(!file.text.includes("[Book source]"));
-  h.clipboard = quoted;
-  await h.run("add-highlight");
-  await h.selectLecture(2);
-  await h.click("Save highlight");
-  assert.equal(editor.getValue(), saved);
-  assert.match(h.notices.at(-1) ?? "", /already in that lecture/);
-});
-
-test("the book handoff can read the highlight after the lecture picker receives focus", async () => {
-  const h = diary({ deniedClipboardReads: 1 });
-  const file = h.files.get("Challenge/Lecture 5.md")!;
-  const original = file.text;
-  h.clipboard =
-    "> The cache missed.\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/#requests)";
-  await h.openHighlight();
-  await h.selectLecture(5);
-  assert.equal(h.ui.get("blockquote").text, "The cache missed.");
-  assert.equal(file.text, original);
-  await h.click("Save highlight");
-  assert.ok(file.text.startsWith(original));
-  assert.match(file.text, /> The cache missed/);
-
-  const denied = diary({ deniedClipboardReads: 2 });
-  await denied.openHighlight();
-  await denied.selectLecture(5);
-  assert.match(denied.notices.at(-1) ?? "", /Paste the copied Markdown/);
-  assert.equal(denied.files.get(file.path)!.text, original);
-});
-
-test("a reviewed highlight stays with the displayed lecture when switching notes and rechecks a replaced file", async () => {
-  const h = diary();
-  const file = h.files.get("Establish/Lecture 2.md")!;
-  const other = h.files.get("Establish/Lecture 3.md")!;
-  const initial = other.text;
-  h.clipboard =
-    "> Check timeouts.\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/)";
-  await h.openHighlight();
-  await h.selectLecture(2);
-  assert.equal(h.ui.get("p").text, "Save in Establish/Lecture 2.md");
-  const editor = h.select(other.path, "Lecture 3");
-  await h.click("Save highlight");
-  assert.match(file.text, /> Check timeouts/);
-  assert.equal(editor.getValue(), initial);
-  assert.equal(other.text, initial);
-
-  h.clipboard =
-    "> A second observation.\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/)";
-  await h.openHighlight();
-  await h.selectLecture(2);
-  const previous = file.text;
-  const replacement = h.addNote(file.path, "A new lecture note.");
-  await h.click("Save highlight");
-  assert.match(h.notices.at(-1)!, /Choose the lecture again/);
-  assert.equal(replacement.text, "A new lecture note.");
-  assert.equal(file.text, previous);
-});
-
-test("a phase overview is never used as the missing lecture's destination", async () => {
-  const h = diary();
-  h.files.delete("Establish/Lecture 1.md");
-  const overview = h.files.get("Establish/01-Establish.md")!;
-  const initial = overview.text;
-  h.clipboard =
-    "> A second worker.\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/)";
-  await h.openHighlight();
-  await h.selectLecture(1);
-  assert.match(h.notices.at(-1)!, /Establish\/Lecture 1\.md/);
-  assert.equal(overview.text, initial);
-});
-
-test("a book page in a Web viewer can request a reviewed highlight in its own vault", async () => {
-  const path = "/chapters/benchmarking/";
-  const marker = "#scalableweb-course-diary-add-highlight";
-  for (const origin of ["https://scalableweb.dev", "http://127.0.0.1:3000"]) {
-    const h = diary();
-    const viewer = h.webViewer(origin + path + "#requests");
-    const file = h.files.get("Challenge/Lecture 4.md")!;
-    const original = file.text;
-    h.clipboard =
-      "> Measure cold reads.\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/#requests)";
-    await viewer.navigate(origin + path + marker);
-    await h.selectLecture(4);
-    assert.equal(h.ui.get("blockquote").text, "Measure cold reads.");
-    assert.equal(file.text, original);
-    await h.click("Save highlight");
-    assert.ok(file.text.startsWith(original));
-    assert.match(file.text, /> Measure cold reads/);
-  }
-});
-
-test("only a current course reading in the Web viewer main frame can start a handoff", async () => {
-  const h = diary();
-  // A clipboard read would surface a validation notice.
-  h.clipboard = "Unrelated clipboard";
-  const reading = "https://scalableweb.dev/chapters/benchmarking/";
-  const marker = "#scalableweb-course-diary-add-highlight";
-  const view = h.webViewer(reading);
-  await view.navigate(reading + "#requests");
-  await view.navigate(reading + marker, false);
-  await view.navigate(reading + marker, true, "IFRAME");
-  await view.navigate("https://scalableweb.dev/chapters/other/" + marker);
-  await view.navigate("http://localhost:3000/chapters/benchmarking/" + marker);
-  for (const url of [
-    "https://scalableweb.dev.example/chapters/benchmarking/",
-    "http://example.test/chapters/benchmarking/",
-    "https://scalableweb.dev/course/",
-    "http://localhost:3000/admin/",
-  ]) {
-    const other = h.webViewer(url);
-    await other.navigate(url + marker);
-    other.close();
-  }
-  view.close();
-  await view.navigate(reading + marker);
-  const last = h.webViewer(reading);
-  h.unload();
-  await last.navigate(reading + marker);
-  assert.deepEqual(h.notices, []);
-});
-
-test("malformed source links leave student writing alone", async () => {
-  const h = diary();
-  const file = h.files.get("Establish/Lecture 2.md")!;
-  const original = file.text;
-  for (const url of [
-    "https://scalableweb.dev.other.test/chapters/",
-    "https://scalableweb.dev/chapters/?private=draft",
-    "https://scalableweb.dev/course/private-assessment/",
-  ]) {
-    h.clipboard = "> text\n\n[Book source](" + url + ")";
-    await h.openHighlight();
-    assert.match(h.notices.at(-1) ?? "", /Copy highlight/);
-  }
-  assert.equal(file.text, original);
-});
-
-test("TA handoff copies only the reviewed selection and opens a public reading in the split or default browser", async () => {
-  const h = diary();
-  const selection = "The cache missed on cold requests.";
-  h.select(
-    "Challenge/Lecture 6.md",
-    selection,
-    "Confidential peer feedback.\n\n## Later reflection\n" + selection,
-  );
-  h.clipboard = "existing clipboard";
-  const discuss = h.editorMenu().get("Discuss with the course TA");
-  assert.ok(discuss);
-  await discuss();
-  assert.equal(h.clipboard, "existing clipboard");
-  assert.equal(h.ui.get("textarea").value.trim(), selection);
-  h.ui.get("textarea").value = "Which measurements cover cold requests?";
-  await h.click("Copy and open beside diary");
-  assert.equal(h.clipboard, "Which measurements cover cold requests?");
-  const url =
-    "https://scalableweb.dev/chapters/reality/?assistant=1#what-documented-web-incidents-reveal";
-  assert.deepEqual(h.splits, [url]);
-  assert.deepEqual(h.external, []);
-
-  const other = diary();
-  other.select("Challenge/Lecture 6.md", selection, selection);
-  other.disableReader();
-  await other.run("discuss");
-  await other.click("Copy and open beside diary");
-  assert.match(other.notices.at(-1) ?? "", /Enable Web viewer/);
-  await other.click("Copy and open in default browser");
-  assert.deepEqual(other.external, [url]);
-  assert.equal(other.clipboard.trim(), selection);
-});
-
 test("a phase portfolio draft receives only the approved selection and survives a repeated export", async () => {
   const h = diary();
   const selection = "We measured cold reads before setting the TTL.";
   h.select(
-    "Compare/Lecture 9.md",
+    "03 - Compare/Lecture 9 - Engineering judgment.md",
     selection,
     "Private meeting notes.\n\n## Later reflection\n" + selection,
   );
@@ -905,19 +656,123 @@ test("a phase portfolio draft receives only the approved selection and survives 
   assert.equal(draft.text, original);
 });
 
+test("a linked exercise uses its lecture for TA, peer and portfolio review", async () => {
+  const h = diary();
+  const thought = "I would count the abandoned requests.";
+  const practice = h.addNote(
+    "01 - Establish/Mean and tail latency.md",
+    thought,
+  );
+  const measurement = "01 - Establish/Lecture 3 - Measurement and evidence.md";
+  h.resolvedLinks[measurement] = { [practice.path]: 1 };
+  h.select(practice.path, thought);
+  await h.run("discuss");
+  assert.ok(
+    h.paragraphs.includes(
+      "Lecture 3 · https://scalableweb.dev/chapters/benchmarking/?assistant=1#which-requests-counted",
+    ),
+  );
+  await h.run("initial-thinking");
+  assert.equal(
+    h.ui.get("input").value,
+    "https://scalableweb.dev/chapters/benchmarking/#which-requests-counted",
+  );
+  await h.run("portfolio");
+  assert.match(h.ui.get("pre").text, /Course lecture 3 · Portfolio lecture 3/);
+  assert.ok(!h.files.has("Portfolio - Establish.md"));
+
+  // A student can also link from their exercise note to the lecture.
+  delete h.resolvedLinks[measurement];
+  h.resolvedLinks[practice.path] = { [measurement]: 1 };
+  practice.text +=
+    "\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/#exercise-measurement-prediction)";
+  h.select(practice.path, thought);
+  await h.run("discuss");
+  assert.ok(
+    h.paragraphs.includes(
+      "Lecture 3 · https://scalableweb.dev/chapters/benchmarking/?assistant=1#exercise-measurement-prediction",
+    ),
+  );
+  await h.run("initial-thinking");
+  assert.equal(
+    h.ui.get("input").value,
+    "https://scalableweb.dev/chapters/benchmarking/#exercise-measurement-prediction",
+  );
+});
+
+test("an unlinked or ambiguously linked phase note keeps a source or gets an explicit lecture choice", async () => {
+  const h = diary();
+  const thought = "I would count the abandoned requests.";
+  const loose = h.addNote("01 - Establish/Scratch.md", thought);
+  h.select(loose.path, thought);
+  await h.run("discuss");
+  await h.selectLecture("Lecture 4 - Web architecture · Challenge");
+  assert.ok(
+    h.paragraphs.includes(
+      "Lecture 4 · https://scalableweb.dev/chapters/architecture/?assistant=1",
+    ),
+  );
+  h.resolvedLinks["01 - Establish/Lecture 1 - Scalability.md"] = {
+    [loose.path]: 1,
+  };
+  h.resolvedLinks["01 - Establish/Lecture 3 - Measurement and evidence.md"] = {
+    [loose.path]: 1,
+  };
+  await h.run("initial-thinking");
+  assert.equal(h.ui.get("input").value, "");
+  await h.run("portfolio");
+  await h.selectLecture("Lecture 3 - Measurement and evidence · Establish");
+  assert.ok(!h.files.has("Portfolio - Establish.md"));
+  assert.match(h.ui.get("pre").text, /Course lecture 3 · Portfolio lecture 3/);
+  await h.click("Add to private draft");
+  assert.match(
+    h.files.get("Portfolio - Establish.md")!.text,
+    /Course lecture 3 · Portfolio lecture 3/,
+  );
+
+  loose.text +=
+    "\n\n[Book source](https://scalableweb.dev/chapters/scaling/#recovery)";
+  h.select(loose.path, thought);
+  await h.run("discuss");
+  assert.ok(
+    h.paragraphs.includes(
+      "https://scalableweb.dev/chapters/scaling/?assistant=1#recovery",
+    ),
+  );
+  assert.equal(h.ui.get("textarea").value.trim(), thought);
+  assert.deepEqual(h.external, []);
+  loose.text +=
+    "\n\n## A different investigation\n\nWhat would happen with no cache?";
+  h.select(loose.path, "What would happen with no cache?");
+  await h.run("initial-thinking");
+  assert.equal(
+    h.ui.get("input").value,
+    "",
+    "A URL in a different section does not supply the peer discussion for this selection.",
+  );
+  await h.run("portfolio");
+  await h.selectLecture("Lecture 4 - Web architecture · Challenge");
+  assert.match(
+    h.ui.get("pre").text,
+    /https:\/\/scalableweb.dev\/chapters\/architecture\//,
+  );
+  assert.doesNotMatch(h.ui.get("pre").text, /scaling\/#recovery/);
+});
+
 test("a fresh preview or local lecture keeps discussions on its book and portfolio links shareable", async () => {
   const reading = "/chapters/what-is-scalability/";
   const highlighted = "/chapters/benchmarking/#which-requests-counted";
   for (const origin of [previewOrigin, "http://127.0.0.1:3000"]) {
     const h = diary();
-    const file = h.files.get("Establish/Lecture 1.md")!;
+    const file = h.files.get("01 - Establish/Lecture 1 - Scalability.md")!;
     file.text = file.text.replace("https://scalableweb.dev", origin);
     const reflection = "I would measure the first request.";
     file.text += "\n\n" + reflection;
     h.select(file.path, reflection);
     await h.run("discuss");
-    await h.click("Copy and open beside diary");
-    assert.deepEqual(h.splits, [origin + reading + "?assistant=1"]);
+    assert.ok(
+      h.paragraphs.includes("Lecture 1 · " + origin + reading + "?assistant=1"),
+    );
     await h.run("portfolio");
     await h.click("Add to private draft");
     assert.ok(
@@ -936,10 +791,11 @@ test("a fresh preview or local lecture keeps discussions on its book and portfol
       ")";
     h.select(file.path, quote);
     await h.run("discuss");
-    await h.click("Copy and open in default browser");
-    assert.deepEqual(h.external, [
-      origin + highlighted.replace("#", "?assistant=1#"),
-    ]);
+    assert.ok(
+      h.paragraphs.includes(
+        "Lecture 1 · " + origin + highlighted.replace("#", "?assistant=1#"),
+      ),
+    );
     await h.run("initial-thinking");
     assert.equal(h.ui.get("input").value, origin + highlighted);
   }
@@ -947,7 +803,7 @@ test("a fresh preview or local lecture keeps discussions on its book and portfol
 
 test("another branch's reading cannot start the TA or become portfolio attribution", async () => {
   const h = diary();
-  const file = h.files.get("Establish/Lecture 1.md")!;
+  const file = h.files.get("01 - Establish/Lecture 1 - Scalability.md")!;
   file.text = file.text.replace(
     "https://scalableweb.dev",
     "https://other-scalability-book.survivejs.workers.dev",
@@ -963,25 +819,11 @@ test("another branch's reading cannot start the TA or become portfolio attributi
   );
 });
 
-test("discussing words inside a pasted book quote opens that passage's source", async () => {
-  const h = diary();
-  const selection = "Measure requests";
-  h.select(
-    "Compare/Lecture 7.md",
-    selection,
-    "> Measure requests at the edge.\n\n[Book source](https://scalableweb.dev/chapters/benchmarking/#which-requests-counted)\n",
-  );
-  await h.run("discuss");
-  assert.equal(h.ui.get("textarea").value.trim(), selection);
-  await h.click("Copy and open beside diary");
-  assert.deepEqual(h.splits, [
-    "https://scalableweb.dev/chapters/benchmarking/?assistant=1#which-requests-counted",
-  ]);
-});
-
 test("a saved diary selection opens the reviewed paragraph with only opaque attempt references", async () => {
   const h = diary();
-  const file = h.files.get("Challenge/Lecture 5.md")!;
+  const file = h.files.get(
+    "02 - Challenge/Lecture 5 - Development friction.md",
+  )!;
   const thought = "I expect the queue to drain more slowly.";
   const paragraph =
     "https://scalableweb.dev/chapters/benchmarking/#p-count-all-requests";
@@ -1026,7 +868,7 @@ test("a saved diary selection opens the reviewed paragraph with only opaque atte
 
 test("a student's own reflection heading can start peer discussion for that lecture's reading", async () => {
   const h = diary();
-  const file = h.files.get("Establish/Lecture 1.md")!;
+  const file = h.files.get("01 - Establish/Lecture 1 - Scalability.md")!;
   const thought = "The cached case took longer on the first request.";
   const editor = h.select(
     file.path,
@@ -1043,7 +885,7 @@ test("a student's own reflection heading can start peer discussion for that lect
 
 test("peer handoff validates the edited source and rechecks the saved passage at confirmation", async () => {
   const h = diary();
-  const file = h.files.get("Establish/Lecture 1.md")!;
+  const file = h.files.get("01 - Establish/Lecture 1 - Scalability.md")!;
   const thought = "I counted requests that timed out.";
   const editor = h.select(file.path, thought, thought);
   file.text = editor.getValue();
@@ -1073,7 +915,7 @@ test("peer handoff validates the edited source and rechecks the saved passage at
 
 test("the peer handoff accepts reviewed page links and paragraph links on course previews", async () => {
   const h = diary();
-  const file = h.files.get("Compare/Lecture 8.md")!;
+  const file = h.files.get("03 - Compare/Lecture 8 - Scaling responses.md")!;
   const thought = "Cold starts might change this result.";
   for (const source of [
     "http://localhost:3000/chapters/scaling/",
@@ -1099,7 +941,7 @@ test("the peer handoff accepts reviewed page links and paragraph links on course
 
 test("the diary suggests the open book's origin only for an unambiguous matching reading", async () => {
   const h = diary();
-  const file = h.files.get("Establish/Lecture 1.md")!;
+  const file = h.files.get("01 - Establish/Lecture 1 - Scalability.md")!;
   const thought = "An offered request can time out.";
   const reading = "/chapters/benchmarking/";
   const anchor = "#p-requests";

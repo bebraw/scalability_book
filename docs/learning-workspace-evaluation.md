@@ -79,31 +79,28 @@ Record where each needed help and how long they spent setting up before reasonin
 ### First visit and return
 
 1. Begin on a chapter and find **Diary**.
-   Download the starter, unzip it, open its folder as a vault and follow the first lecture link with community plugins disabled.
+   Download the starter, unzip it, open its folder as a vault and choose **Trust author and enable plugins**, then follow the first lecture link.
    Ask the learner what they would measure before accepting the cache claim.
    Can they find where to write?
 2. Select a passage in the book, copy the highlight and paste it below the prediction.
    Ask the learner to close the reading and reopen the same section from the note.
-   If they expect the passage to stay marked on the website, try the optional Web Clipper Highlighter and ask which behavior they want. [Web Clipper Highlighter](https://obsidian.md/help/web-clipper/highlight)
+   Can they explain where their quote was saved?
 3. On the return visit, present the [benchmarking prompts](#return-visit-for-a-learner-who-chose-benchmarking) before the learner rereads their answer.
    Can they reopen the lecture by name, find their prediction and saved passage together, and add a dated revision naming what changed their judgment?
 4. In Lecture 5, ask learners to revisit an expectation from Establish and compare it with an audit or demonstration.
    Does the prompt elicit a concrete observation?
    Can they preserve their earlier wording while revising their conclusion?
 
-### Test the optional commands
-
-Enable the bundled **Course diary** plugin in the disposable desktop vault.
-Try **Open lecture diary** after writing under a lecture.
-Copy a passage with **Copy highlight** on the book page and see whether the learner can find **Add book highlight** in Obsidian’s command palette.
-Choose a lecture, review the quote and save it, then repeat with the same passage and lecture.
-Check where it lands, what the source link opens and whether the second attempt adds unwanted text.
+### Try discussion and portfolio preparation
 
 Select a question beside an unrelated private remark and choose **Discuss with the course TA**.
-Review the draft, open the reading beside the diary and paste the question in the book's assistant.
-Does the learner know which words will reach the configured provider when they send?
-Can they return to the same note and keep their own conclusion distinct from the reply?
-Try Chrome on the companion's computer if its connection is unavailable inside the desktop Web viewer. [TA setup and browser support](learning-companion-setup.md#browser-connection-support)
+Review the excerpt, add a question and choose **Open course TA**.
+Can the learner start the assistant from the vault, find the matching reading in Chrome and explain what the provider will receive if they paste their question and send it?
+Ask them to return to the same lecture and record their own conclusion. [Diary and TA setup](course-diary.md#discuss-a-question-with-the-ta)
+
+With an enrolled test account, save a reflection in the diary and choose **Use as my initial thinking**.
+Check that the passage belongs to the intended reading and ask what becomes visible after **Reveal peer inquiry**.
+Can the learner choose their audience and write a contribution while keeping their saved diary entry private?
 
 Select one passage from Lecture 6 for **Prepare portfolio excerpt** and leave the adjacent passage behind.
 Check the Challenge draft contains the selection and identifies it as the third lecture of that phase.
@@ -112,13 +109,13 @@ Use a synthetic course for any upload.
 Observe repeated copying, unfamiliar commands and information lost on transfer.
 Compare the time and clarity with ordinary copy and paste. [Portfolio walkthrough](course-diary.md#prepare-material-for-your-portfolio)
 
-### Existing Notebook users
+### Capture an exercise or demo
 
-With two synthetic entries in a disposable companion, use the [recovery route](course-diary.md#bring-over-an-existing-notebook).
-Revise one entry in the fixture before connecting.
-Download the JSON backup and the Markdown file.
-Find both entries and their source links in Obsidian.
-Check that the revised entry shows its current text and that its earlier text is present in the JSON history.
+Ask the learner to choose **Copy exercise template** on a chapter question, paste it into a note and return to the checker using its source link.
+Try a demo with two settings.
+After each run, capture the result and decide whether to copy it into the same note or discuss it with the TA.
+Can the learner tell which settings and displayed values each result records?
+Ask which observed change supports their explanation.
 
 ## Evidence to collect deliberately
 

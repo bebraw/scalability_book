@@ -20,6 +20,26 @@
   color: var(--muted);
   font: 0.85rem/1.5 var(--font-ui);
 }
+.exercise-template button {
+  padding: 0.45rem 0.75rem;
+  background: var(--panel);
+  color: var(--accent-strong);
+  border: 1px solid currentColor;
+  font: 600 0.9rem var(--font-ui);
+  cursor: pointer;
+}
+.exercise-template [role="status"] {
+  font: 0.85rem/1.5 var(--font-ui);
+}
+.exercise-template textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  margin-block: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+}
 .exercise-field > label {
   display: block;
   margin-block: 1rem 0.5rem;
@@ -44,14 +64,6 @@
 }
 .exercise-result {
   font-weight: 600;
-}
-.exercise-work .exercise-privacy,
-.exercise-work .exercise-status {
-  font: 0.85rem/1.5 var(--font-ui);
-  color: var(--muted);
-}
-.exercise-work .exercise-completion {
-  font: 0.9rem/1.5 var(--font-ui);
 }
 .exercise-actions {
   display: flex;
@@ -96,9 +108,6 @@
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
-.exercise-old-answer {
-  white-space: pre-wrap;
-}
 [data-assistant-preview] {
   margin-top: 1rem;
   font: 0.85rem/1.5 var(--font-ui);
@@ -110,10 +119,8 @@
   overflow: auto;
 }
 @media print {
-  .exercise-actions,
-  .exercise-status,
-  .exercise-privacy,
-  .exercise-completion {
+  .exercise-template,
+  .exercise-actions {
     display: none;
   }
 }

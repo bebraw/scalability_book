@@ -23,43 +23,44 @@ async function cookie(user: unknown, exp = Date.now() + 60000) {
   ).toString("base64url");
   return `scalableweb_session=${payload}.${signature}`;
 }
-test("answer route requires a verified, unexpired session with stable numeric identity", async () => {
-  const url = "https://book.test/api/learning/measurement-boundary";
-  const request = (value: string) =>
-    new Request(url, { headers: { Cookie: value } });
+test("account status exposes only a verified, unexpired GitHub identity", async () => {
+  const account = async (cookie: string) => {
+    const result = await worker.fetch(
+      new Request("https://book.test/api/account/status", {
+        headers: { Cookie: cookie },
+      }),
+      env,
+    );
+    assert.equal(result.status, 200);
+    return (await result.json()).github.user;
+  };
+  for (const invalid of [
+    "scalableweb_session=forged.invalid",
+    "scalableweb_session=%zz",
+    await cookie({ id: 123, login: "reader" }, 1),
+    await cookie({ login: "old-session" }),
+  ])
+    assert.equal(await account(invalid), null);
   assert.equal(
-    (await worker.fetch(request("scalableweb_session=forged.invalid"), env))
-      .status,
-    401,
+    (await account(await cookie({ id: 123, login: "reader" }))).id,
+    123,
   );
-  assert.equal(
-    (await worker.fetch(request("scalableweb_session=%zz"), env)).status,
-    401,
-  );
-  assert.equal(
-    (
-      await worker.fetch(
-        request(await cookie({ id: 123, login: "reader" }, 1)),
-        env,
-      )
-    ).status,
-    401,
-  );
-  assert.equal(
-    (await worker.fetch(request(await cookie({ login: "old-session" })), env))
-      .status,
-    401,
-  );
-  // A verified identity reaches the storage availability check, rather than a public asset.
-  assert.equal(
-    (
-      await worker.fetch(
-        request(await cookie({ id: 123, login: "reader" })),
-        env,
-      )
-    ).status,
-    503,
-  );
+});
+
+test("the Worker exposes no read or write endpoint for historical exercise answers", async () => {
+  const headers = { Cookie: await cookie({ id: 123, login: "reader" }) };
+  const archive = "https://book.test/api/learning/measurement-boundary";
+  const retired = {
+    ...env,
+    ASSETS: { fetch: async () => new Response(null, { status: 404 }) },
+  };
+  for (const method of ["GET", "PUT"]) {
+    const response = await worker.fetch(
+      new Request(archive, { method, headers }),
+      retired,
+    );
+    assert.equal(response.status, 404);
+  }
 });
 
 test("OAuth preserves an internal exercise destination and signs the numeric user ID", async () => {

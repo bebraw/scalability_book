@@ -19,7 +19,7 @@ const controls = (root: HTMLElement) =>
       !control.closest("[hidden]") &&
       !control.disabled &&
       control.getAttribute("aria-disabled") !== "true" &&
-      !control.hasAttribute("data-learning-capture") &&
+      !control.closest("[data-learning-capture]") &&
       (control instanceof HTMLSelectElement ||
         control instanceof HTMLTextAreaElement ||
         (control instanceof HTMLButtonElement &&
@@ -115,24 +115,47 @@ function demoRoot(id: string) {
 }
 export function observeLearningDemo(id: string) {
   const { root, resource } = demoRoot(id);
-  const clone = root.cloneNode(true) as HTMLElement;
-  for (const element of clone.querySelectorAll(
-    "script,style,input,select,textarea,button,[hidden],.reading-investigation",
-  ))
-    element.remove();
+  const text = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  const parts: string[] = [];
+  let length = 0;
+  for (
+    let node = text.nextNode();
+    node && length < 24_000;
+    node = text.nextNode()
+  ) {
+    const parent = node.parentElement;
+    const value = node.textContent?.trim();
+    if (
+      !value ||
+      !parent ||
+      parent.closest(
+        "script,style,input,select,textarea,button,canvas,[hidden],[data-learning-capture]",
+      )
+    )
+      continue;
+    // A detached clone exposes CSS-hidden panels and closed disclosure bodies.
+    // Only text with a rendered range belongs to the current observation.
+    range.selectNodeContents(node);
+    if (
+      !range.getClientRects().length ||
+      getComputedStyle(parent).visibility !== "visible"
+    )
+      continue;
+    parts.push(value);
+    length += value.length + 1;
+  }
   return {
     version: 1,
     demoId: id,
     observedAt: new Date().toISOString(),
     url: `${location.origin}${location.pathname}#${id}`,
     title: resource.title,
+    conceptIds: resource.conceptIds,
     assumptions: resource.assumptions,
     exercise: resource.experiment,
     controls: controls(root).map(descriptor),
-    visibleText: (clone.textContent ?? "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 24_000),
+    visibleText: parts.join(" ").replace(/\s+/g, " ").slice(0, 24_000),
     limitation:
       "This observation reports live DOM controls and textual outputs; canvas pixels and real project measurements are not inferred.",
   };

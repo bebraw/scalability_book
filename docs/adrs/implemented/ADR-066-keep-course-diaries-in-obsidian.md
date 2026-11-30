@@ -4,6 +4,10 @@
 
 **Date:** 2026-11-24
 
+**Updated by [ADR-069](ADR-069-use-the-lecture-vault-for-study-records.md).** Each numbered phase contains three notes named by lecture number and topic.
+The starter preselects the bundled course plugin when the student trusts the vault.
+Readers paste copied highlights directly into the open note.
+
 ## Context
 
 The book's Notebook required students to start a local service before writing and to export their work to use another editor.

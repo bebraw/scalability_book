@@ -212,7 +212,7 @@ On the next rebuild after an interrupted swap, the server restores the previous 
 Set `BUILD_DIR` to override the served directory; its `.next` and `.previous` companions follow the same cleanup rules.
 You can therefore build or preview the published site without removing draft chapter routes from a running development server.
 To clear all default development output, stop the dev servers and remove only `.local/dev-build/`.
-Local feedback and saved exercise answers live elsewhere in `.local/` and should be retained.
+Local feedback and course records live elsewhere in `.local/` and should be retained.
 
 The development server watches `book/`, `explorations/`, `site/`, `shared/`, `specifications/`, `requirements/`, the site build helpers, `bibliography.bib`, and `site.config.jsonc`.
 Saving CSS hot-swaps the generated stylesheets without losing page state.
@@ -253,29 +253,38 @@ The native keyboard check opens the chapter at **Summary**, selects **Four press
 
 To evaluate a change, run `npm run dev` and open `/diary/`.
 Download the ZIP and open its extracted **Course diary** folder as a fresh Obsidian vault.
+Choose **Trust author and enable plugins** and open **01 - Establish → Lecture 3 - Measurement and evidence**.
+Paste a synthetic screenshot into the note and check that Obsidian creates **01 - Establish → Attachments** for the image.
+Follow the mean and tail latency link and check that the new exercise note appears alongside Lecture 3 in **01 - Establish**.
+Reopening the link should return to the same note.
+Insert **Exercise note** into the new note using the Templates command, then paste the Markdown from **Copy exercise template** in the chapter.
+Open **My exercise notes** and check that the new note appears in the table and opens with your writing and exercise link intact.
+The template itself should stay out of the table.
 In both Chrome and Obsidian’s Web viewer, select a passage and choose **Copy highlight**.
 Paste into the open lecture note and follow the source link back to the passage.
-To test the optional plugin, enable **Course diary** and copy the passage again.
-Run **Add book highlight** from Obsidian’s command palette.
-Check that the command offers a lecture, previews the quote and saves it to the chosen lecture file only after confirmation.
-Use synthetic writing.
-Check that the selected passage reopens its book section and that the portfolio draft contains only the chosen excerpt.
+Select synthetic writing alongside an unrelated private sentence.
+Open **Discuss with the course TA**, review the selection and choose **Open course TA**.
+Check that the plugin offers model setup on first use and routes a running TA to the selected reading.
+Use **Use as my initial thinking** with a saved selection and review its passage.
+Choose **Prepare portfolio excerpt** twice for the same text.
+Confirm that the local draft contains only one copy of the approved excerpt.
 The [student guide](course-diary.md) describes each action.
 Its first-use screenshots live in `site/assets/obsidian-setup/`.
 Capture updates in an isolated desktop profile using the downloaded starter and synthetic writing.
 Use a new filename for a changed image, then check that the guide’s linked thumbnail opens the full-size capture.
-The build packages the start and portfolio guides plus an overview and three lecture notes per phase from `docs/diary-pilot/`.
+The build packages the start and portfolio guides, three phase overviews, nine lecture notes, the exercise template and Base, and the attachment and Templates settings from `docs/diary-pilot/`.
+It selects the bundled course plugin for trusted use.
 It bundles `packages/obsidian-course-diary/main.js` and its local dependencies as one CommonJS entry point.
 It puts identical plugin files into the starter and the versioned plugin-only ZIP linked from the diary guide.
 To rehearse an update, install the two files from the plugin ZIP into the existing plugin folder of a synthetic vault.
 Check that the lecture notes, plugin settings and TA history are available after reload.
 Book links in the downloadable diary and project starter use the branch’s Cloudflare alias for a PR preview, the local book address for an editable build and the published book address on `main`.
-When testing a preview, follow the illustrated tutorial link from the extracted starter, then open the reading, slide deck and self-study module from **Establish → Lecture 1**.
+When testing a preview, follow the illustrated setup guide link from the extracted starter, then open the reading, slide deck and self-study module from **01 - Establish → Lecture 1 - Scalability**.
 Open the separate welcome presentation in that note as well.
 All five links should open on the same preview.
 To check slide revisions locally, open a lecture from `/slides/`, edit its [Markdown deck](../slides/README.md) and reload the numbered page after the development build completes.
 The book review URL appears in the plugin before the local TA starts.
-Download contents and plugin behavior have focused tests in the unit suite. [ADR-066](adrs/implemented/ADR-066-keep-course-diaries-in-obsidian.md) records diary ownership and recovery, and [ADR-067](adrs/implemented/ADR-067-use-the-diary-plugin-for-course-discussion.md) covers the optional plugin runtime and peer handoff.
+Download contents and plugin behavior have focused tests in the unit suite. [ADR-066](adrs/implemented/ADR-066-keep-course-diaries-in-obsidian.md) records diary ownership, and [ADR-067](adrs/implemented/ADR-067-use-the-diary-plugin-for-course-discussion.md) covers the desktop plugin runtime and peer handoff.
 
 ### Setup guide layout
 
@@ -297,7 +306,7 @@ Run `npx playwright test tests/e2e/setup-guide-navigation.spec.ts` to follow the
 
 The header uses the book’s favicon as its home link, with the full book title as the image’s accessible name and the link’s tooltip.
 At 48rem and below, the smaller logo and primary navigation share a row when there is room.
-The next row groups Cockpit, Diary, Teaching assistant, Account, Theme and any available Tools in keyboard order.
+The next row groups Diary, Teaching assistant, Account, Theme and any available Tools in keyboard order.
 The controls can wrap and their labels stay visible.
 The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the single-row chapter header at 1104 pixels, the 390-pixel homepage height budget, keyboard access and theme selection.
 
@@ -410,10 +419,11 @@ Run `npx playwright test tests/e2e/course-simulation-walkthrough.spec.ts --proje
 ## Learning companion
 
 The website's Account dialog uses `/api/account/status`, with the same verified-session projection in local development and the Worker.
-`shared/site-account.ts` owns exercise identity selection; keep existing GitHub/local keys and email course namespaces consistent between adapters.
-Development honors explicit test identity overrides for both account status and exercise routes; those headers remain unavailable in the Worker.
+`shared/site-account.ts` distinguishes the GitHub feedback identity and the enrolled course identity.
+Chapter exercise checking runs in the browser before sign-in.
+Copying the question produces a blank Markdown template even after checking an attempt.
 Run `node --test tests/site-account.test.ts tests/learning-auth.test.ts tests/course-auth.test.ts tests/course-mail.test.ts` for account/return-context boundaries, and `npx playwright test tests/e2e/account-learning.spec.ts tests/e2e/chapter-exercises.spec.ts tests/e2e/course-email-signin.spec.ts` for the connected browser journeys.
-The new account journey runs in Chromium and WebKit, including an actual companion, cross-tab email confirmation and reviewed exercise context.
+The account journey runs in Chromium and WebKit, including an actual companion, cross-tab email confirmation and reviewed exercise context.
 Use a fresh `E2E_LOCAL_DATA_DIR` when testing synthetic enrollments; retained simulation directories must not be relabeled or deleted to bypass isolation checks.
 
 Run `npm run companion -- --origin http://127.0.0.1:3000` for the optional teaching assistant or Notebook recovery service beside the development website.
@@ -470,16 +480,15 @@ For a live Aalto check, use synthetic inputs, the assigned model, a disposable w
 Do not claim real-model, platform or package verification from a printed plan alone.
 The [student guide](learning-companion-setup.md#start-a-course-coding-project) starts with the published 0.4.0 command and includes checkout usage.
 
-### Learning cockpit and reading investigations
+### Demo results and chapter exercises
 
-For shared learning loops, run `node --test tests/reading-investigation.test.ts` and `npx playwright test tests/e2e/reading-investigation.spec.ts tests/e2e/learning-cockpit.spec.ts --project=chromium --project=webkit`.
-The cockpit checks exercise every authored demo snapshot, source-scoped reading/reflect/revisit continuity, reviewed diary downloads and checked-exercise handoffs, lazy entry points, accessibility and compact dark presentation.
-Run `npx playwright test tests/e2e/learning-tutorial.spec.ts --project=chromium --project=webkit` for skippable/replayable first-use guidance, independent drafts, unavailable storage, compact dark accessibility and a local Markdown download.
-The tutorial's example reply is authored; these checks assert no model calls and distinguish preparing a draft from saving a note.
-Use a fresh `E2E_LOCAL_DATA_DIR` for synthetic browser records.
-The browser check runs an actual companion and synthetic local model, checking submitted activity context rather than model teaching quality.
-Manually test with an enabled provider before reporting an actual generated explanation; restart an older companion so authenticated status advertises `learning-loop` and every demo activity version.
-See [the inline activity contract](learning-workspace.md#explore-an-idea-in-the-reading) for the state and observation boundaries.
+Run `npx playwright test tests/e2e/demo-result.spec.ts tests/e2e/learning-demo-bridge.spec.ts tests/e2e/chapter-exercises.spec.ts --project=chromium --project=webkit`.
+In a demo, change a setting and choose **Capture demo result**.
+Compare its settings, assumptions and displayed values with the run you just completed.
+Use **Copy demo result** to paste the snapshot into a diary note, or **Discuss this result** to inspect the prepared TA question before sending.
+Change a control, capture again and check that the two snapshots distinguish the runs.
+For an exercise, compare the blank template with the canonical fields and choices and open its source link.
+Try the deterministic checker both signed out and signed in.
 
 ### Build and release the standalone package
 
@@ -568,7 +577,7 @@ Staged publishing is a separate optional npm feature; this release command uses 
 
 ## Feedback Review
 
-The [book backup and recovery runbook](backups.md) covers production feedback, exercise answers, and local-only project data.
+The [book backup and recovery runbook](backups.md) covers production feedback and local-only project data.
 
 The deployed Worker supports private paragraph-level feedback when `COMMENTS_KV` and GitHub OAuth are configured.
 The paragraph comment control carries a signed-out reader to the same passage in a browser tab for GitHub sign-in.

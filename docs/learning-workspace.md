@@ -12,23 +12,26 @@ Implemented status identifies verified software behavior; production rollout and
 ## Diary, assistant and existing Notebook records
 
 [ADR-066](adrs/implemented/ADR-066-keep-course-diaries-in-obsidian.md) moves the recommended diary into a local Obsidian vault.
-The [student guide](course-diary.md) covers the phase folders and lecture notes, linked highlights, optional desktop commands, discussion beside the note, portfolio preparation and Notebook recovery.
+The [student guide](course-diary.md) covers the phase folders and lecture notes, linked highlights, the desktop plugin, optional TA discussion and portfolio preparation.
 The book and plugin exchange public reading links and Markdown.
 Students control which writing enters a question or course portfolio.
-The book continues to own exercises, interactive demos, peer inquiry and the teaching assistant.
+The book checks exercises and shows worked answers. **Copy exercise template** gives students a blank question and source link to paste into their lecture note.
+Students write their answer and supporting evidence there.
+The book also owns interactive demos, peer inquiry and the teaching assistant.
 
 ### Account and teaching assistant
 
-**Account → Account & connections** shows website sign-in, course access, the exercise-answer owner and private companion/provider connection together.
+**Account → Account & connections** shows website sign-in, course access and the private TA connection.
 GitHub and course email sign-in retain separate sessions; enrolled students can request email links directly from this view without leaving their reading or unfinished writing.
 If email opens in another tab, confirm it there and return to the original tab to keep its drafts; **Check sign-in again** refreshes the account explicitly.
 The email link returns to the initiating passage/activity after confirmation.
 A student can write in the local vault and discuss a reading with their companion without a website account.
 Only an existing companion session is checked when opening the account view; no notebook contents or model replies are requested.
-**Open connection settings** opens the teaching assistant’s Connect section on pages that provide learning tools; other pages link to companion setup.
+**Open connection settings** opens the teaching assistant’s Connect section on pages that provide learning tools; other pages link to the course diary’s TA instructions.
 Provider status reports configuration and connection, while an actual assistant reply establishes provider availability.
 Discuss shows this status beside the message composer.
-A notebook-only connection disables Send and offers **Set up assistant replies**; Connect provides guided setup/start commands and links for Codex, direct API keys and local models.
+**Connect to Obsidian** opens a session with the course plugin.
+A separate **Use a standalone companion** disclosure contains terminal setup, launch commands and the address field for other providers.
 Both commands retain the connected companion's port and reported notebook directory, quoting filesystem paths for the shell.
 Checking the connection after enabling a provider retains the unsent question.
 
@@ -43,15 +46,14 @@ The reading header's **Diary** link opens the getting-started guide.
 Selecting a passage on a reading offers **Copy highlight**, which copies a Markdown quote and its public source link.
 Readers paste it where they want it in their open lecture note or other editor.
 This also works in Obsidian’s Restricted Mode.
-The book's tutorial and learning loop can also download a takeaway.
 The **Teaching assistant** launcher opens discussion in the book.
 A public reading URL with `?assistant=1` opens the same panel without sending a question or reading the vault.
 The student chooses a source and provider context before sending.
-The plugin can open this page in Obsidian's desktop Web viewer or in the default browser.
-Chrome on the companion's computer is the supported route when the embedded connection is unavailable.
+The plugin opens the reviewed question’s public reading in the default browser.
+The supported connection uses Chrome on the same computer.
 The assistant retains the chosen reading and unsent draft across navigation in the same tab.
 Reviewing a selected exchange keeps attribution and lets the student edit the excerpt for the diary.
-The [recovery page](course-diary.md#bring-over-an-existing-notebook) downloads earlier work from the local companion as JSON or Markdown.
+The [recovery page](learning-companion-setup.md#keep-your-work-portable) downloads earlier work from the local companion as JSON or Markdown.
 
 Assistant replies display a supported Markdown subset with readable links, lists, tables, code and equations.
 Long code lines scroll within their code block; each block is a named keyboard focus target with a visible focus indicator, so arrow keys can reveal the complete text and Tab can leave the block.
@@ -76,7 +78,7 @@ Before posting, the interface identifies the course account and selected audienc
 Unsent contributions/replies, their kind, selected audience and provenance survive remounting/reload in bounded tab storage scoped to course, source, activity, member and thread.
 At most 20 such drafts are retained; they are cleared after successful sharing and are not notebook backups or submitted course records.
 An account change clears the displayed inquiry and reloads authorization before showing contributions again.
-The standalone `@scalableweb/companion` package adds guided setup, a stable per-user default, local diagnosis, copy migration and an optional first investigation.
+The standalone `@scalableweb/companion` package adds guided setup, a stable per-user default, local diagnosis, and directory migration.
 Registry publication and the declared platform/provider evidence are recorded in ADR-030; a built package does not by itself establish registry availability.
 Production availability of peer inquiry depends on the existing course storage and authentication rollout.
 
@@ -86,84 +88,15 @@ The shared contract is [learning-workspace.ts](../shared/learning-workspace.ts).
 These modules do not depend on course storage or a provider SDK.
 The website/Worker never owns this private notebook or provider credentials.
 
-## Explore an idea in the reading
+## Capture a demo result
 
-### Learn the tools by trying them
-
-The first cockpit opening offers **Try the tutorial**, with **Not now** leaving the learning loop available immediately.
-**Cockpit → Tutorial** reopens it at any time; the [setup guide's tutorial link](/notebook/setup/#try-the-learning-tutorial) also opens it directly.
-Five optional steps rehearse a prediction, a bounded queue illustration, an explicitly authored example reply, personal reflection and a preview of a Markdown takeaway.
-The tutorial works without a companion, makes no model calls and does not change real demo controls or actual learning-loop writing.
-It explains source/evidence boundaries, selected assistant context, explicit saving, independent next checks, recent loops, peer sharing and the separation of website sign-in from companion connection.
-
-The browser owns tutorial progress and bounded writing in its tab session, independently of loop drafts, Notebook records and course state.
-A browser-local preference remembers dismissing or finishing the invitation; it contains no tutorial writing and is independent of sign-in.
-Exiting retains the current step for replay across book navigation; finishing starts replay from the beginning while retaining the rehearsal writing in the tab.
-Unavailable browser storage falls back to the mounted rehearsal's memory.
-The final download includes the learner’s writing and tutorial source.
-It works before connecting a companion.
-
-### Your own learning loop
-
-**Learning cockpit** is the common learning loop across readings, appendices, part introductions, concepts, explorations, case studies, project briefs, the demo gallery, Notebook setup and the student course workspace.
-The header's **Cockpit** launcher opens a source-scoped workspace in the reading flow; an explicit passage selection becomes its bounded source context.
-Every authored demo offers **Explore this idea**, opening the same cockpit beside that activity.
-**Working on** switches between the reading and demos present on the page, retaining independent writing and conversations.
-Administrative pages have no learning launchers.
-On the student course page, the cockpit captures the public page title and the student's own writing, without scraping course records, submissions or grades.
-
-The loop is **Predict → Experiment → Reflect**: state an explanation, prediction or uncertainty; perform one check; write a personal takeaway and **My next independent check**.
-Readings use the authored reading question; concepts and explorations supply their authored definition or scenario.
-Demo activities reuse their existing prediction, operation, observation and reflection prompts and assumptions.
-A check can mean revisiting a passage, comparing a hypothetical case, applying an idea to a project or operating a demo.
-**My check and evidence** is explicitly a student report, never an assertion that a browser or project test ran.
-**Explain directly** works without a prediction, and the phases remain available independently.
-The latest generated explanation stays beside the work, with source links, provider/policy metadata and conversation history.
-The authored passage and simulator remain the reference.
-
-The cockpit uses the teaching assistant’s local companion connection.
-Authenticated status advertises the supported ID/version of the general `learning-loop` and every demo activity in `readingActivities`.
-An older running companion displays a restart instruction and retains writing; restart from the updated checkout, reconnect and check again.
-Students can write reflections and download Markdown before connecting. **Connection settings** offers provider setup for students who want replies.
-An actual response, rather than configuration status, establishes provider availability.
-
-Activation, connection, focus changes and demo controls never start a model reply or load notebook entries.
-An explicit cockpit send shares the previewed source, current writing and current demo snapshot when available.
-**Shared context** shows the source excerpt before sending.
-Checked exercises offer **Explore and reflect on this attempt**, using the existing editable attempt/checker handoff without worked answers.
-Independent practice offers **Explore this case in the learning cockpit** with a reviewed copy of the current thinking (up to 4,000 characters).
-The teaching assistant offers **Open learning cockpit** with the current source and question.
-Peer inquiry offers **Reflect in the learning cockpit**, copying only explicitly selected contributions into a private draft and retaining the discussion reference; this does not post or change the inquiry's audience.
-These entry points prepare context, never save or send automatically.
-Opening the cockpit closes the assistant panel and retains its unfinished writing.
-
-Demo sends read actual visible controls and text from the existing observation bridge, not an independently simulated result.
-All demos use a dated `browser-demo-snapshot` with at most 60 named values (text values shortened to 1,024 characters) and 8,000 characters of displayed text.
-The preview is bounded; canvas pixels, hidden output and real project measurements are never inferred.
-Current values and the last sent snapshot are labelled separately.
-If Practice hides a demo, reopen Explore before sending a result; direct explanation remains available without a new observation.
-During an explicitly started reply, the existing origin/session/browser-bound broker services observations of the selected demo only.
-The cockpit declines other demos and control changes; the ordinary assistant retains its existing saved-initial-thinking and approval boundary for changes.
-The companion validates the activity/source/version, phase, text/observation bounds before storing a turn or calling the provider.
-Browser reports are not independently attested measurements and never grant action permissions.
-Submitted activity turns remain additive JSON in the companion's existing conversation store; notebook and protocol schemas are unchanged.
-The public graph/MCP exposes the same authored loop and all demo contracts without learner state, execution or private access.
-
-The browser owns source-scoped unsent writing, phase, last sent snapshot and conversation/browser identity.
-Up to 30 loops are kept in tab storage; the ten most recent appear in **Recent learning loops in this tab** and can be resumed across book navigation.
-Each tab record is bounded to 256,000 serialized characters; oversized demo snapshots are omitted before the student's writing and conversation identity.
-The next explicit send takes a fresh browser observation.
-Selected source excerpts distinguish different passages/attempt contexts rather than overwriting one page-wide draft.
-Reload resumes the active loop on its source page; other readers retain lazy loading with no companion request.
-Demos retain dated snapshots without replaying controls or actions or claiming that their prior output has been restored.
-Tab continuity is not durable storage or a notebook backup.
-**Pause this exploration** stops browser polling and retains the draft; **Stop reply** interrupts a running provider response.
-Pausing or switching focus alone does not cancel the provider's turn.
-Connection failures retain writing; **Start a new conversation** retains writing and leaves the prior conversation in companion history.
-
-In Reflect, students can download their takeaway, evidence and next check as Markdown.
-The tab retains the unfinished learning loop for a return visit. **Start my next check** opens a separate draft based on the student's own writing.
-[ADR-044](adrs/implemented/ADR-044-generalize-the-learning-loop-through-a-contextual-cockpit.md) generalizes the first queue slice recorded in [ADR-043](adrs/implemented/ADR-043-activate-reading-through-shared-investigation-sessions.md).
+**Capture demo result** reads the visible demo at the time of the click.
+The preview includes its assumptions, current settings, displayed result, capture time and public source link.
+After changing a setting, capture again to record the new run.
+**Copy demo result** copies that snapshot as Markdown for the open lecture note.
+When the browser blocks the clipboard, it selects the same text for manual copying.
+**Discuss this result** opens an editable TA draft with the captured context.
+The student chooses when to send it. [Browser capture](../site/scripts/demo-result.ts) · [Demo observations](../site/scripts/learning-demos.ts)
 
 ## Start the companion
 
@@ -181,7 +114,7 @@ The process binds to `127.0.0.1:8788` and prints its address and allowed website
 The deployed HTTPS site's companion connection currently uses Chrome on that same computer, with local-network permission when requested.
 Safari can block this HTTP loopback transport; [browser connection support](learning-companion-setup.md#browser-connection-support) owns the student recovery path and [the development guide](development.md#browser-to-companion-connection) records verification limits.
 Changing browsers reconnects to the same stored notebook, but unsaved drafts remain in their original browser tab.
-In either panel's **Connect** section, enter that address if different from the default and choose **Connect companion**.
+Under **Teaching assistant → Connect → Use a standalone companion**, enter that address if different from the default and choose **Connect companion**.
 No pairing code is generated or entered.
 The only default allowed website is `https://scalableweb.dev`; specify an exact origin for every development address.
 Repeated `--origin` options replace the default allowlist, rather than adding to it:
@@ -278,7 +211,7 @@ The student guide owns the concrete recovery steps and limits.
 
 ## Notebook and portability
 
-The [recovery page](course-diary.md#bring-over-an-existing-notebook) connects to the original local companion.
+The [recovery page](learning-companion-setup.md#keep-your-work-portable) connects to the original local companion.
 Students can download all entries as a single Markdown file or keep the complete version 1 JSON archive.
 Markdown includes each entry’s current text, source link and dates.
 The archive also preserves earlier revisions, assistance provenance and the history of concept judgments.
@@ -327,7 +260,7 @@ Extend those resources from actual learner difficulties rather than generating a
 Under [ADR-031](adrs/implemented/ADR-031-adapt-learning-support-to-the-students-current-task.md), students can optionally identify getting started, a prerequisite, an unexpected result, demo operation or readiness for less help.
 The agent uses the actual response, selected context and authored concept references for tentative task-specific guidance; it asks a focused question when evidence is insufficient and explains directly when requested.
 Support increases or fades with the student's work, with no ability profile, turn quota, automatic concept judgment or explanation gate.
-The learning cockpit retains the reading or demo source with a draft.
+The teaching assistant retains the reading or captured demo source with the unsent question.
 Students choose whether to send their question.
 Student messages retain optional goal/help-mode/support-need metadata and the supplied note identities in existing conversation JSON; older requests default to unspecified and older turns remain valid.
 The chosen support need also appears in the sent message so earlier companions receive the student's request even without structured support metadata.
@@ -372,7 +305,7 @@ Other compatibility runners are potential targets, not verified support claims.
 ### Direct API providers and onboarding
 
 The terminal's guided `setup` adds OpenAI, Anthropic, Gemini and OpenRouter API keys without requiring Codex.
-The browser shows one setup command, the next start command and explicit connection; it contains no key input and preserves an unsent assistant draft while students configure a provider.
+The standalone connection disclosure shows setup and start commands for the current origin; it contains no key input and preserves an unsent assistant draft while students configure a provider.
 Settings retain exact trusted origins and the port across restarts; explicit command options override them for that invocation.
 Codex users can choose ChatGPT authentication or `login --with-api-key` in their dedicated profile.
 
@@ -461,7 +394,7 @@ The student reviews and uses the existing share action; there is no automatic su
 Students can include contributions they have explicitly selected.
 The link does not grant later thread access and does not retrieve peers for an agent.
 **Try a related case privately** offers the same authored independent application in a thread-specific tab draft, without copying peer replies or requiring a group decision.
-It saves a separate linked notebook entry; students can request help, keep different conclusions, or continue the Chapter guide and existing independent human review route when working solo.
+It saves a separate linked notebook entry; students can request help, keep different conclusions, or continue their lecture note and the course’s independent human review route when working solo.
 No shared outcome updates a member's concept judgment, private reflection, course credit or submission.
 
 The scope combines the course run, source URL path/anchor and one activity key: reading, prediction, evidence or session.
