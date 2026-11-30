@@ -656,6 +656,40 @@ test("a phase portfolio draft receives only the approved selection and survives 
   assert.equal(draft.text, original);
 });
 
+for (const kind of ["highlight", "exercise"]) {
+  test(`TA and portfolio use the second copied ${kind} for the student's observation`, async () => {
+    const h = diary();
+    const file = h.files.get("01 - Establish/Lecture 1 - Scalability.md")!;
+    const first = "https://scalableweb.dev/chapters/scaling/#recovery";
+    const second =
+      "https://scalableweb.dev/chapters/benchmarking/#which-requests-counted";
+    const passage = (title: string, source: string) =>
+      kind === "highlight"
+        ? `> ${title}\n\n[Book source](${source})`
+        : `### ${title}\n\nExercise version 1 · [Book source](${source})`;
+    const thought = "I would include the requests that timed out.";
+    h.select(
+      file.path,
+      thought,
+      [
+        passage("Recovery time", first),
+        "I measured time to recover.",
+        passage("Request counts", second),
+        thought,
+      ].join("\n\n"),
+    );
+
+    await h.run("discuss");
+    const destination = new URL(second);
+    destination.search = "?assistant=1";
+    assert.ok(h.paragraphs.includes(`Lecture 1 · ${destination.href}`));
+    await h.run("portfolio");
+    await h.click("Add to private draft");
+    const draft = h.files.get("Portfolio - Establish.md")!.text;
+    assert.ok(draft.includes(`${thought}\n\n[Lecture reading](${second})`));
+  });
+}
+
 test("a linked exercise uses its lecture for TA, peer and portfolio review", async () => {
   const h = diary();
   const thought = "I would count the abandoned requests.";

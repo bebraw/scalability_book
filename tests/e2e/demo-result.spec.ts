@@ -1,9 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { demoResources } from "../../shared/learning-resources.ts";
 
-test("each authored demo can capture its own run", async ({ page }) => {
+const benchmarkId = "demo-tail-latency-simulator";
+const workbenchId = "demo-browser-performance-workbench";
+
+test("each live demo can capture its displayed result", async ({ page }) => {
   await page.goto("/demos/");
   for (const demo of demoResources) {
+    if (demo.id === benchmarkId || demo.id === workbenchId) continue;
     const root = page.locator("#" + demo.id);
     const capture = root.getByRole("button", { name: "Capture demo result" });
     await capture.click();
@@ -14,6 +18,72 @@ test("each authored demo can capture its own run", async ({ page }) => {
     expect(text).toContain(demo.assumptions);
     expect(text).not.toContain("Capture demo result");
   }
+});
+
+test("benchmark capture requires a measurement of the selected workload", async ({
+  page,
+}) => {
+  await page.goto("/demos/#" + benchmarkId);
+  const demo = page.locator("#" + benchmarkId);
+  const capture = demo.getByRole("button", { name: "Capture demo result" });
+  const preview = demo.getByLabel("Captured demo result");
+  await capture.click();
+  await expect(
+    demo.getByText(/complete a run with the current settings/i),
+  ).toBeVisible();
+  await expect(preview).toHaveCount(0);
+
+  await demo.getByText("Average passes; p95 fails", { exact: true }).click();
+  await demo.locator(".benchmark-demo-run").click();
+  await capture.click();
+  await expect(preview).toHaveValue(/217 ms/);
+
+  await demo
+    .getByLabel("Requests taking the slow storage path")
+    .selectOption("0");
+  await capture.click();
+  await expect(
+    demo.getByText(/complete a run with the current settings/i),
+  ).toBeVisible();
+  await expect(preview).toHaveCount(0);
+  await demo.getByText("Average and p95 pass", { exact: true }).click();
+  await demo.locator(".benchmark-demo-run").click();
+  await capture.click();
+  await expect(preview).toHaveValue(/34 ms/);
+  await expect(preview).not.toHaveValue(/217 ms/);
+});
+
+test("workbench capture waits for five trials with the selected settings", async ({
+  page,
+}) => {
+  await page.goto("/demos/#" + workbenchId);
+  const demo = page.locator("#" + workbenchId);
+  const capture = demo.getByRole("button", { name: "Capture demo result" });
+  const preview = demo.getByLabel("Captured demo result");
+  const run = demo.getByRole("button", { name: "Run five trials" });
+  const events = demo.getByLabel("Rendered events");
+  const pending = demo.getByText(/complete a run with the current settings/i);
+  await capture.click();
+  await expect(pending).toBeVisible();
+  await expect(preview).toHaveCount(0);
+
+  await events.selectOption("2500");
+  await demo.getByLabel(/Yield between batches/).check();
+  await run.click();
+  await capture.click();
+  await expect(pending).toBeVisible();
+  await expect(preview).toHaveCount(0);
+
+  await events.selectOption("250");
+  await expect(run).toBeEnabled({ timeout: 15_000 });
+  await capture.click();
+  await expect(pending).toBeVisible();
+  await expect(preview).toHaveCount(0);
+  await run.click();
+  await expect(run).toBeEnabled({ timeout: 15_000 });
+  await capture.click();
+  await expect(preview).toHaveValue(/250 events produced/);
+  await expect(preview).not.toHaveValue(/2,500 events produced/);
 });
 
 test("a changed cache run can be copied and discussed without sending automatically", async ({

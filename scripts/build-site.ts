@@ -93,7 +93,9 @@ const siteUrl = includeEditor
   ? `http://127.0.0.1:${Number(process.env.PORT || 3000)}/`
   : `https://${config.domain}/`;
 const starterBookOrigin =
-  (!includeEditor && branchPreviewOrigin(root)) || new URL(siteUrl).origin;
+  process.env.STARTER_BOOK_ORIGIN ||
+  (!includeEditor && branchPreviewOrigin(root)) ||
+  new URL(siteUrl).origin;
 const templates = await loadTemplates({
   baseLayout: "layouts/BaseLayout.html",
   bookNavigation: "components/BookNavigation.html",

@@ -23,6 +23,10 @@ export function showDemoResult(demoId: string) {
   try {
     if (demo.closest("[hidden]") || !demo.getClientRects().length)
       throw new Error("Open the demo to capture its current result.");
+    if (demo.hasAttribute("data-demo-result-pending"))
+      throw new Error(
+        "Complete a run with the current settings, then capture its result.",
+      );
     observation = observeLearningDemo(demoId);
   } catch (error) {
     status.textContent =

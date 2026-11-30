@@ -279,6 +279,7 @@ It puts identical plugin files into the starter and the versioned plugin-only ZI
 To rehearse an update, install the two files from the plugin ZIP into the existing plugin folder of a synthetic vault.
 Check that the lecture notes, plugin settings and TA history are available after reload.
 Book links in the downloadable diary and project starter use the branch’s Cloudflare alias for a PR preview, the local book address for an editable build and the published book address on `main`.
+The **Published links** workflow sets `STARTER_BOOK_ORIGIN` to `http://127.0.0.1:3000` for pull requests so its downloadable **course-diary** artifact works with `npm run dev` on the same checkout, including when Cloudflare Version URLs are disabled.
 When testing a preview, follow the illustrated setup guide link from the extracted starter, then open the reading, slide deck and self-study module from **01 - Establish → Lecture 1 - Scalability**.
 Open the separate welcome presentation in that note as well.
 All five links should open on the same preview.
@@ -483,7 +484,7 @@ The [student guide](learning-companion-setup.md#start-a-course-coding-project) s
 ### Demo results and chapter exercises
 
 Run `npx playwright test tests/e2e/demo-result.spec.ts tests/e2e/learning-demo-bridge.spec.ts tests/e2e/chapter-exercises.spec.ts --project=chromium --project=webkit`.
-In a demo, change a setting and choose **Capture demo result**.
+In a demo, change a setting, complete any measurement it requires and choose **Capture demo result**.
 Compare its settings, assumptions and displayed values with the run you just completed.
 Use **Copy demo result** to paste the snapshot into a diary note, or **Discuss this result** to inspect the prepared TA question before sending.
 Change a control, capture again and check that the two snapshots distinguish the runs.
@@ -622,8 +623,12 @@ npm run deploy
 
 `worker:build` generates the static site and a small asset manifest for the Worker. `preview:worker` runs that production-style Worker locally through Wrangler; unlike `dev`, it does not provide the local Markdown editor. `deploy` publishes [worker/index.ts](../worker/index.ts) using [wrangler.jsonc](../wrangler.jsonc).
 
-To review a pull request online, open its successful **Workers Builds** check and find the Worker Version ID.
-The first eight characters identify the build at `https://<first-eight>-scalability-book.survivejs.workers.dev`.
+To review a pull request online, open its **Workers Builds** check and find the Worker Version ID.
+When Version URLs are enabled, the first eight characters identify the uploaded version at `https://<first-eight>-scalability-book.survivejs.workers.dev`.
 Append the page path you want to test.
-Opening that URL serves the uploaded version with its configured bindings, including shared feedback storage.
-Use the local test server for checks that write synthetic records. [Cloudflare Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
+This version uses the Worker's configured bindings, including shared feedback storage.
+Use the local test server for checks that write synthetic records.
+
+If the upload succeeds but both the version URL and branch alias return HTTP 404, check **Workers & Pages → scalability-book → Settings → Domains & Routes → Version URLs** in Cloudflare.
+A pull request build uploads a version and leaves the Worker's routing settings in place.
+When Version URLs are disabled, use `npm run dev` to review the change locally and download a starter whose book links point to that server. [Cloudflare Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)

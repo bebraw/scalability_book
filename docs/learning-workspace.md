@@ -92,7 +92,8 @@ The website/Worker never owns this private notebook or provider credentials.
 
 **Capture demo result** reads the visible demo at the time of the click.
 The preview includes its assumptions, current settings, displayed result, capture time and public source link.
-After changing a setting, capture again to record the new run.
+In the tail latency simulator and browser performance workbench, finish a run with the current settings before capturing.
+After changing the workload, run it again to capture the new measurements.
 **Copy demo result** copies that snapshot as Markdown for the open lecture note.
 When the browser blocks the clipboard, it selects the same text for manual copying.
 **Discuss this result** opens an editable TA draft with the captured context.

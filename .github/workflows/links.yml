@@ -25,6 +25,8 @@ jobs:
       - run: node --test tests/course-diary-download.test.ts tests/obsidian-course-diary.test.ts
       - run: npm run test:benchmark
       - run: npm run worker:build
+        env:
+          STARTER_BOOK_ORIGIN: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:3000' || '' }}
       - name: Extract the student vault for pull request review
         if: github.event_name == 'pull_request'
         run: unzip -q build/downloads/course-diary.zip -d .local/diary-review

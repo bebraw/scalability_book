@@ -63,7 +63,7 @@ function sections(text) {
     if (boundary) {
       if (!fence) fence = boundary[1];
       else if (boundary[1].startsWith(fence) && !boundary[2].trim()) fence = "";
-    } else if (!fence && /^ {0,3}#{1,2}(?:\s|$)/.test(line)) {
+    } else if (!fence && /^ {0,3}#{1,6}(?:\s|$)/.test(line)) {
       if (sections.length) sections.at(-1).end = offset;
       sections.push({ start: offset, end: text.length });
     }
@@ -112,11 +112,11 @@ function readingAt(editor, validate = publicSource) {
   const from = section?.start ?? 0;
   const end = section?.end ?? headings[0]?.start ?? text.length;
 
-  // A student often writes their response immediately below a saved highlight.
+  // Students write below a cited highlight or inside a copied exercise.
   let precedingSource = null;
   for (const match of text
     .slice(from, start)
-    .matchAll(/^\[Book source\]\((https?:\/\/[^\s)]+)\)\s*$/gm)) {
+    .matchAll(/\[Book source\]\((https?:\/\/[^\s)]+)\)/g)) {
     const candidate = validate(match[1]);
     if (candidate) precedingSource = candidate;
   }
@@ -346,7 +346,7 @@ class CourseDiary extends Plugin {
     const selected = editor.getSelection();
     const lecture = this.lectureFor(view.file);
     const reading =
-      selectedReading(editor) ??
+      readingAt(editor) ??
       (view.file?.path !== lecture?.path ? readingIn(editor.getValue()) : null);
     const launch = async (lecture) => {
       const url = lectureSource(reading, await this.lectureReading(lecture));
@@ -471,9 +471,8 @@ class CourseDiary extends Plugin {
         "Select the passage you want to add to a private portfolio draft.",
       );
     const lecture = this.lectureFor(view.file);
-    const reading = lecture
-      ? (selectedReading(editor) ?? readingIn(editor.getValue()))
-      : readingAt(editor);
+    const reading =
+      readingAt(editor) ?? (lecture ? readingIn(editor.getValue()) : null);
     const review = (lecture) =>
       this.reviewPortfolio(lecture, selected, reading);
     if (lecture) await review(lecture);
