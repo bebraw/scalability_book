@@ -144,6 +144,11 @@ const groups = [
         "appendices/durable-workflows",
         "build/appendices/durable-workflows/index.html",
       ),
+      entry(
+        "G. Hosting the tracker",
+        "appendices/hosting",
+        "build/appendices/hosting/index.html",
+      ),
     ],
   },
   {

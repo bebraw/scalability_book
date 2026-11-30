@@ -304,14 +304,18 @@ test.describe("book reading layout", () => {
     expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
   });
 
-  test("lays out the six appendices as two rows of three", async ({ page }) => {
+  test("lays out the appendices in three columns", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/");
 
     const cards = page.locator(
       '.book-part[aria-labelledby="appendices-heading"] .chapter-grid > li',
     );
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(7);
+    await expect(cards.last().getByRole("link")).toHaveAttribute(
+      "href",
+      "/appendices/hosting/",
+    );
 
     const rowCounts = await cards.evaluateAll((items) => {
       const rows = new Map<number, number>();
@@ -322,7 +326,7 @@ test.describe("book reading layout", () => {
       return [...rows.values()];
     });
 
-    expect(rowCounts).toEqual([3, 3]);
+    expect(rowCounts).toEqual([3, 3, 1]);
   });
 
   test("renders scientific citations and the chapter bibliography", async ({

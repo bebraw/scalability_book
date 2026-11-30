@@ -12,6 +12,7 @@ Use them selectively:
 - [**Agent-system security**](/appendices/agent-system-security/) develops control planes, enforcement, traceability, imported capabilities, cross-run state, external contribution policies, and optional exercises on memory, contract completeness, and human review gates.
 - [**Scalability models**](/appendices/scalability-models/) gives a deeper treatment of workflow reliability and contention models.
 - [**Durable workflows**](/appendices/durable-workflows/) examines retry-safe external effects and recovery across process failure.
+- [**Hosting the tracker**](/appendices/hosting/) helps you choose a free host, deploy the tracker, and check that its events survive a restart.
 
 Each appendix states the question it helps answer and links its method back to the relevant chapter or project decision.
 The [case studies](/case-studies/) provide further optional readings, including [Temper's approach to executable behavioral contracts](/case-studies/temper/).

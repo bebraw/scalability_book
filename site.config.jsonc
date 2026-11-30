@@ -28,6 +28,7 @@
     "book/04_appendices/D_agent_system_security.md",
     "book/04_appendices/E_scalability_models.md",
     "book/04_appendices/F_durable_workflows.md",
+    "book/04_appendices/G_hosting.md",
   ],
 
   // Case studies support the chapters without interrupting their main argument.
@@ -119,6 +120,7 @@
         "book/04_appendices/D_agent_system_security.md",
         "book/04_appendices/E_scalability_models.md",
         "book/04_appendices/F_durable_workflows.md",
+        "book/04_appendices/G_hosting.md",
       ],
     },
   ],
