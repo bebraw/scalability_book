@@ -106,7 +106,7 @@ for (const era of ["modern", "legacy"] as const) {
     const starter = await call("get_demo", { id: starterId });
     assert.ok(guideContent.text.includes(starter.demo.url));
     assert.equal(starter.nextActions[0].action, "ask_prediction");
-    for (const url of ["/api/learning/answers", "https://example.com/"]) {
+    for (const url of ["/api/account/status", "https://example.com/"]) {
       const result = await client.callTool({
         name: "read_passage",
         arguments: { url },

@@ -18,13 +18,6 @@ import { exportConceptGraph } from "../scripts/lib/concept-export.ts";
 import { getBookDemo } from "../shared/book-retrieval.ts";
 import { demoResources } from "../shared/learning-resources.ts";
 import { buildLearningProviderContext } from "../scripts/lib/learning-provider-context.ts";
-import {
-  readInvestigationDraft,
-  saveInvestigationDraft,
-  investigationKey,
-  cockpitBookmark,
-} from "../site/scripts/learning-investigation-session.ts";
-
 const cacheInvestigation = readingActivities.find(
   ({ demoId }) => demoId === "demo-cache-decision-lab",
 )!;
@@ -98,7 +91,7 @@ test("MCP publishes the same activity contract without learner state or executio
   assert.equal("turn" in demo, false);
 });
 
-test("every authored demo shares its prompts, assumptions and bounded snapshot with the cockpit and public retrieval", () => {
+test("every authored demo shares its prompts, assumptions and bounded snapshot with public retrieval", () => {
   const graph = exportConceptGraph("https://scalableweb.dev", "Book");
   assert.equal(
     new Set(readingActivities.map(({ id }) => id)).size,
@@ -190,83 +183,6 @@ test("non-demo loops preserve reported evidence and next checks without inventin
     turn: input,
   });
   assert.deepEqual(context.selectedNotes, []);
-});
-
-test("large valid demo snapshots never discard a learner's tab reflection", (t) => {
-  const records = new Map<string, string>();
-  const original = Object.getOwnPropertyDescriptor(
-    globalThis,
-    "sessionStorage",
-  );
-  Object.defineProperty(globalThis, "sessionStorage", {
-    configurable: true,
-    value: {
-      getItem: (key: string) => records.get(key) ?? null,
-      setItem: (key: string, value: string) => records.set(key, value),
-    },
-  });
-  t.after(() => {
-    if (original) Object.defineProperty(globalThis, "sessionStorage", original);
-    else Reflect.deleteProperty(globalThis, "sessionStorage");
-  });
-  const activity = readingActivities.find(({ demoId }) => Boolean(demoId))!;
-  const selected = {
-    ...source,
-    anchor: activity.demoId!,
-    conceptIds: [...activity.conceptIds],
-  };
-  for (const value of ["x", "\u0001"]) {
-    const snapshot = parseInvestigationTurn(
-      {
-        activityId: activity.id,
-        version: activity.version,
-        phase: "reflect",
-        observation: {
-          kind: "browser-demo-snapshot",
-          demoId: activity.demoId,
-          observedAt: observation.observedAt,
-          controls: Array.from({ length: 60 }, (_, index) => ({
-            label: `Control ${index}`,
-            type: "text",
-            value: value.repeat(1024),
-          })),
-          visibleText: "Actual displayed text",
-        },
-      },
-      selected,
-    ).observation!;
-    const draft = readInvestigationDraft(selected, activity);
-    Object.assign(draft, {
-      phase: "reflect",
-      takeaway: "I need a second observation before generalizing.",
-      nextCheck: "Repeat with a different input.",
-      current: snapshot,
-      lastSent: snapshot,
-    });
-    assert.ok(JSON.stringify(draft).length > 80_000);
-    saveInvestigationDraft(draft, activity);
-    assert.ok(
-      records.get(investigationKey(selected, activity))!.length <= 256_000,
-    );
-    const restored = readInvestigationDraft(selected, activity);
-    assert.equal(restored.phase, "reflect");
-    assert.equal(restored.takeaway, draft.takeaway);
-    assert.equal(restored.nextCheck, draft.nextCheck);
-    if (value === "x") assert.deepEqual(restored.current, snapshot);
-    else assert.equal(restored.current, undefined);
-  }
-  const activeBookmark = records.get(cockpitBookmark);
-  const inactive = readInvestigationDraft(
-    { ...selected, kind: "page", anchor: "another-reading" },
-    learningLoop,
-  );
-  inactive.takeaway = "A reply completed after I changed focus.";
-  saveInvestigationDraft(inactive, learningLoop, false);
-  assert.equal(records.get(cockpitBookmark), activeBookmark);
-  assert.equal(
-    readInvestigationDraft(inactive.source, learningLoop).takeaway,
-    inactive.takeaway,
-  );
 });
 
 test("validated activity context reaches providers and survives restart without selecting notes or granting demo changes", async () => {

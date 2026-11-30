@@ -1,4 +1,4 @@
-import { safeReturnTo } from "../../shared/exercises.ts";
+import { safeReturnTo } from "../../shared/site-account.ts";
 import type { SiteAccount } from "../../shared/site-account.ts";
 import { LearningClient } from "./learning-client.ts";
 import {
@@ -98,7 +98,7 @@ function initialize(toggle: HTMLButtonElement) {
         "p",
         account.github.user
           ? `${account.local ? "Local preview: " : "Signed in as "}${account.github.user.login}`
-          : "Use GitHub for reader feedback and saved exercise answers.",
+          : "Use GitHub for reader feedback.",
       ),
     );
     if (account.github.user && !account.local)
@@ -235,7 +235,6 @@ function initialize(toggle: HTMLButtonElement) {
             });
             const link = node("a", "Open course workspace");
             link.href = `/course/?course=${encodeURIComponent(course)}`;
-            link.dataset.accountNavigation = "true";
             courses.append(field("My courses", picker), link);
           })
           .catch(() => {
@@ -245,29 +244,13 @@ function initialize(toggle: HTMLButtonElement) {
       }
     } else
       enrollment.append(node("p", "Course access is not configured here yet."));
-    const answers = section("Saved exercises");
-    answers.append(
-      node(
-        "p",
-        account.answers
-          ? `Exercise answers belong to ${account.answers.label}.`
-          : "Check answers freely. Sign in with GitHub or an enrolled course email to save them.",
-      ),
-    );
-    if (account.github.user && account.course.user?.provider === "email")
-      answers.append(
-        node(
-          "p",
-          "Your existing GitHub answers stay selected while GitHub is signed in. Sign out of GitHub to use this course enrollment’s separate answers.",
-        ),
-      );
     body.append(button("Check sign-in again", refresh));
   }
   async function renderConnections(own: number) {
-    const connections = section("Private notebook & assistant");
+    const connections = section("Teaching assistant");
     const description = node(
       "p",
-      "The companion connects your private notebook and chosen assistant provider on this computer. Website sign-in is optional for these tools.",
+      "To discuss a question, open your course vault in Obsidian and choose Discuss with the course TA.",
     );
     connections.append(description);
     const client = new LearningClient();
@@ -276,13 +259,13 @@ function initialize(toggle: HTMLButtonElement) {
       try {
         const result = await client.status();
         if (own !== revision) return;
-        description.textContent = `Notebook connected${result.storage ? ` · ${result.storage}` : ""}.`;
+        description.textContent = "Companion connected.";
         connections.append(
           node(
             "p",
             result.provider
               ? `Assistant provider: ${result.teaching?.provider.name ?? result.provider}${result.teaching?.provider.model ? ` · ${result.teaching.provider.model}` : ""}. Connection checked; a reply confirms provider availability.`
-              : "Assistant provider is not enabled. Notebook writing is available.",
+              : "Assistant provider is not enabled. Choose a provider in companion setup to start a discussion.",
           ),
         );
       } catch (error) {
@@ -290,29 +273,22 @@ function initialize(toggle: HTMLButtonElement) {
         description.textContent =
           error instanceof Error ? error.message : "Reconnect the companion.";
       }
-    } else
-      connections.append(
-        node(
-          "p",
-          "Notebook is not connected in this tab. Connect the companion to begin.",
-        ),
-      );
+    }
     if (own !== revision) return;
     if (
-      document.querySelector('[data-learning-toggle="notebook"]:not([hidden])')
+      document.querySelector('[data-learning-toggle="assistant"]:not([hidden])')
     )
       connections.append(
         button("Open connection settings", () => {
           close();
           requestLearning({
             kind: "navigate",
-            experience: "notebook",
             view: "connect",
           });
         }),
       );
-    const setup = node("a", "Companion setup and provider configuration");
-    setup.href = "/notebook/setup/";
+    const setup = node("a", "Course diary TA setup");
+    setup.href = "/diary/#discuss-a-question-with-the-ta";
     connections.append(setup);
   }
   async function open() {

@@ -75,7 +75,7 @@ function initializeBenchmarkSimulation(root: HTMLElement) {
         : "Choose a claim before measuring";
     }
 
-    updateRunButton(root, runButton, previousResult, hasPendingChanges);
+    updateRunControls(root, runButton, previousResult, hasPendingChanges);
   });
 
   form.addEventListener("change", (event) => {
@@ -90,7 +90,7 @@ function initializeBenchmarkSimulation(root: HTMLElement) {
         : "Choose a claim before measuring";
     }
 
-    updateRunButton(root, runButton, previousResult, hasPendingChanges);
+    updateRunControls(root, runButton, previousResult, hasPendingChanges);
   });
 
   form.addEventListener("submit", (event) => {
@@ -113,7 +113,7 @@ function initializeBenchmarkSimulation(root: HTMLElement) {
     previousResult = result;
     hasPendingChanges = false;
     clearPrediction(root);
-    updateRunButton(root, runButton, previousResult, hasPendingChanges);
+    updateRunControls(root, runButton, previousResult, hasPendingChanges);
   });
 }
 
@@ -184,7 +184,7 @@ function clearPrediction(root: HTMLElement) {
   }
 }
 
-function updateRunButton(
+function updateRunControls(
   root: HTMLElement,
   button: HTMLButtonElement,
   previousResult: BenchmarkResult | null,
@@ -192,6 +192,10 @@ function updateRunButton(
 ) {
   const hasPrediction = Boolean(readPrediction(root));
   button.disabled = !hasPrediction;
+  root.toggleAttribute(
+    "data-demo-result-pending",
+    !previousResult || hasPendingChanges,
+  );
 
   if (hasPrediction && previousResult) {
     button.textContent = hasPendingChanges

@@ -16,11 +16,16 @@ The manifest includes the active Worker version, storage IDs, D1 recovery bookma
 | Data                              | Snapshot contents                                                                                                    |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | Reader feedback                   | Original `comments:` values and `feedback-resolution:` metadata in a Wrangler bulk import file                       |
-| Chapter exercise answers          | SQL snapshot from one read of `LEARNING_DB`, with a separate Cloudflare Time Travel recovery bookmark                |
+| Historical chapter answers        | SQL snapshot from one read of `LEARNING_DB`, with a separate Cloudflare Time Travel recovery bookmark                |
 | Book source and private reference | Full Git bundles, plus retained private course preparation evidence, audit packages, probes, and reference databases |
 | Local course and learning data    | SQLite backups and available attachment archives from the default development and simulation directories             |
 | Owner's companion                 | SQLite backups, settings, and available Codex session files from the two default macOS/repository locations          |
 
+The backup job still reads the `scalability-book-learning` database through `LEARNING_DB` and checks its ID against the active deployment.
+Chapter practice now runs in the browser.
+Keep the binding and historical migrations for recovery.
+A full snapshot includes the historical `.local/learning.sqlite` file when present.
+If earlier development used a custom `LOCAL_DATA_DIR`, back up its SQLite file separately before cleaning that directory.
 List or document additional companion directories before relying on the snapshot for them.
 Cloudflare and local data are captured across the time window in the manifest.
 For a coordinated local recovery point, stop writers to the course attachments or companion profile before running the snapshot.
@@ -36,7 +41,7 @@ Verify after copying a snapshot, and before a restore:
 npm run backup:book -- --verify "/absolute/path/to/snapshot"
 ```
 
-Verification matches the checksums, restores the exercise SQL into a fresh in-memory SQLite database, checks the archived SQLite files, opens both Git bundles as new repositories, and reads the compressed archives.
+Verification matches the checksums, restores the exercise SQL into a fresh in-memory SQLite database, checks the archived SQLite files, opens each included Git bundle as a new repository, and reads the compressed archives.
 It validates feedback records, preserves their resolution metadata, and reports resolutions without a source comment for review.
 
 Restore into separate private targets first.
@@ -81,7 +86,9 @@ The job uses the owner's existing Wrangler login and runs while the Mac is logge
 Run `npm run backup:book -- --hosted` to take and publish a fresh production-only snapshot on demand.
 The files `backup.stdout.log` and `backup.stderr.log` in the local backup root show its last activity and errors.
 Check the receipts after the Mac has been offline or after Wrangler reauthentication.
-Local snapshots remain available for review even when R2 expires a copy.
+The backup command removes its temporary verification and staging directories.
+Completed local snapshots remain after the 90-day R2 lifecycle expires their off-device copies.
+A development build cleanup can remove generated site output while preserving the historical SQLite file and verified snapshots.
 
 D1 Time Travel provides a recent recovery window in Cloudflare.
 The local snapshot provides a separate recovery copy if Cloudflare account access is lost.

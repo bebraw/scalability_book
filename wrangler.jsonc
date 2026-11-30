@@ -2,11 +2,11 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "scalability-book",
   "main": "worker/index.ts",
+  "preview_urls": true,
   "compatibility_date": "2026-05-02",
   "compatibility_flags": ["nodejs_compat"],
-  // Course portal bindings are separate from private chapter exercises.
   // Provision COURSE_DB and COURSE_FILES using docs/course-system.md before enabling.
-  // Add COURSE_DB to the d1_databases array below rather than replacing LEARNING_DB:
+  // Add course storage to d1_databases alongside the historical backup binding:
   // { "binding": "COURSE_DB", "database_name": "scalability-book-course",
   //   "database_id": "<created-database-id>", "migrations_dir": "course-migrations" }
   // "r2_buckets": [{ "binding": "COURSE_FILES", "bucket_name": "scalability-book-course-files" }],
@@ -23,8 +23,8 @@
   // Simulation always uses mock mail, regardless of COURSE_EMAIL_ENABLED.
   "send_email": [{ "name": "COURSE_MAIL" }],
   "vars": { "COURSE_EMAIL_ENABLED": "false" },
-  // Private exercise answers use a dedicated production database, separate from
-  // course records and feedback. Apply migrations before deploying; see docs/chapter-exercises.md.
+  // The backup job verifies the historical exercise database against the active
+  // deployment. Keep this binding for backup coverage after retiring the answer API.
   "d1_databases": [
     {
       "binding": "LEARNING_DB",

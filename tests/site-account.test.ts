@@ -14,60 +14,21 @@ const defaults = {
   courseAvailable: true,
   emailAvailable: true,
 };
-test("email answer ownership is scoped to the verified enrollment and independent of names", () => {
-  const email = {
+test("account status presents verified GitHub and course identities independently", () => {
+  const github = { id: 12, login: "reader" };
+  const course = {
     id: "student:stable",
     login: "Student",
     provider: "email" as const,
     courseId: "run-a",
   };
-  const account = siteAccount({ ...defaults, course: email });
-  assert.equal(account.answers?.userId, "course:run-a:student:stable");
+  const account = siteAccount({ ...defaults, github, course });
+  assert.deepEqual(account.github.user, github);
+  assert.deepEqual(account.course.user, course);
+  assert.equal(Object.hasOwn(account, "answers"), false);
   assert.equal(
-    siteAccount({ ...defaults, course: { ...email, login: "Corrected name" } })
-      .answers?.userId,
-    account.answers?.userId,
-  );
-  assert.notEqual(
-    siteAccount({ ...defaults, course: { ...email, courseId: "run-b" } })
-      .answers?.userId,
-    account.answers?.userId,
-  );
-  assert.equal(
-    siteAccount({ ...defaults, course: { id: email.id, login: email.login } })
-      .answers,
-    null,
-  );
-  assert.equal(siteAccount(defaults).answers, null);
-});
-test("existing GitHub and local answers keep their owners when an email session is also active", () => {
-  const input = {
-    ...defaults,
-    github: { id: 12, login: "reader" },
-    course: {
-      id: "github:12",
-      login: "Student",
-      provider: "email" as const,
-      courseId: "run-a",
-    },
-  };
-  assert.equal(siteAccount(input).answers?.userId, "github:12");
-  assert.equal(
-    siteAccount({ ...input, github: { id: 12, login: "renamed" } }).answers
-      ?.userId,
-    "github:12",
-  );
-  assert.equal(
-    siteAccount({
-      ...input,
-      github: { id: 1, login: "local-editor" },
-      local: true,
-    }).answers?.userId,
-    "local-editor",
-  );
-  assert.equal(
-    siteAccount({ ...defaults, github: { id: Number.NaN, login: "forged" } })
-      .answers,
+    siteAccount({ ...defaults, github: { id: NaN, login: "invalid" } }).github
+      .user,
     null,
   );
 });

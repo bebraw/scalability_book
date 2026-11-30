@@ -68,7 +68,7 @@ export function createChatProvider(
     options.kind,
   );
   const modelKind = options.kind === "local" ? "local" : "API";
-  const discussionNotice = `Discussion-only ${modelKind} model: no live book or demo tools. Supply a saved demo result or use Chapter guide for an actual observation.`;
+  const discussionNotice = `Discussion-only ${modelKind} model: no live book or demo tools. Use Capture demo result on a demo and choose Discuss this result to share its settings and output.`;
   const replyFormat = options.replyFormat;
   const instructions =
     learningAgentInstructions +

@@ -1,5 +1,3 @@
-import { safeReturnTo } from "./exercises.ts";
-
 export interface GitHubAccount {
   id: number;
   login: string;
@@ -24,7 +22,6 @@ export interface SiteAccount {
     emailAvailable: boolean;
     user: CourseAccount | null;
   };
-  answers: { userId: string; label: string } | null;
 }
 
 /** Inputs must come from verified sessions, never request bodies or profile matches. */
@@ -42,10 +39,6 @@ export function siteAccount(options: {
     options.github.id > 0
       ? options.github
       : null;
-  const email =
-    options.course?.provider === "email" && options.course.courseId
-      ? options.course
-      : null;
   return {
     local: Boolean(options.local),
     github: {
@@ -61,23 +54,20 @@ export function siteAccount(options: {
       emailAvailable: options.emailAvailable,
       user: options.course,
     },
-    // Keep existing GitHub ownership when both sessions are active. Local editor
-    // answers also retain their historical key. Email enrollments never merge.
-    answers: github
-      ? {
-          userId:
-            options.local && github.id === 1
-              ? "local-editor"
-              : `github:${github.id}`,
-          label: options.local ? github.login : `@${github.login}`,
-        }
-      : email
-        ? {
-            userId: `course:${email.courseId}:${email.id}`,
-            label: `${email.login} · ${email.courseId}`,
-          }
-        : null,
   };
+}
+
+export function safeReturnTo(value: string | null): string {
+  if (
+    !value?.startsWith("/") ||
+    value.startsWith("//") ||
+    /[\\\r\n]/.test(value)
+  )
+    return "/";
+  const url = new URL(value, "https://book.invalid");
+  return url.origin === "https://book.invalid"
+    ? url.pathname + url.search + url.hash
+    : "/";
 }
 
 export function courseSignInDestination(course: string, returnTo: string) {

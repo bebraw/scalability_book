@@ -4,6 +4,10 @@
 
 **Date:** 2026-10-09
 
+**Updated by [ADR-069](ADR-069-use-the-lecture-vault-for-study-records.md).** The book now captures a demo result inline and offers an editable TA handoff.
+
+**Superseded in part:** [ADR-066](ADR-066-keep-course-diaries-in-obsidian.md) moves everyday diary writing and the book’s takeaway handoff to student-owned Markdown.
+
 ## Context
 
 Public retrieval gives an agent authored material and affordances, but does not connect its explanation to the learner's current reading, prediction or actual demo result.
@@ -61,13 +65,13 @@ The first slice uses the authored queue model and restricted reply renderer, ret
 
 ## Implementation and verification
 
-- [Shared contract](../../../shared/reading-investigation.ts), [inline adapter](../../../site/scripts/learning-investigation.ts) and [companion context](../../../scripts/lib/learning-provider-context.ts) implement the interaction boundary.
+- [Shared contract](../../../shared/reading-investigation.ts), [inline adapter](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/site/scripts/learning-investigation.ts) and [companion context](../../../scripts/lib/learning-provider-context.ts) implement the interaction boundary.
 - [Unit checks](../../../tests/reading-investigation.test.ts) cover source/version/observation validation, unchanged action permissions, selected-context isolation, persistence and public metadata.
-- [Browser checks](../../../tests/e2e/reading-investigation.spec.ts) cover the complete loop through an actual companion with a synthetic provider, retained controls/writing, explicit notebook saving, accessibility, compact dark presentation and connection/version failures in Chromium and WebKit.
+- [Browser checks](https://github.com/bebraw/scalability_book/blob/4466dd3d5dd891b47b63072226b7750b2692ed53/tests/e2e/reading-investigation.spec.ts) cover the complete loop through an actual companion with a synthetic provider, retained controls/writing, explicit notebook saving, accessibility, compact dark presentation and connection/version failures in Chromium and WebKit.
 - On 2026-10-09, an isolated companion with the existing dedicated Codex authentication produced an adapted database-request explanation, then interpreted an actual changed browser snapshot (20 events/s, 1 s, expected 20, observed 10, gap −10) without claiming that the illustration proved overload.
   This is a manual response check on synthetic learning material, not an evaluation of teaching reliability or learner outcomes.
 - The 179-test unit suite, site build/types/HTML validation and packed companion installation/runtime check passed; the public retrieval acceptance check retained both protocol eras.
-- Current behavior, recovery and manual evaluation limits live in [the workspace guide](../../learning-workspace.md#explore-an-idea-in-the-reading).
+- Current behavior, recovery and manual evaluation limits live in [the workspace guide](../../learning-workspace.md#capture-a-demo-result).
 
 ## Follow-up
 

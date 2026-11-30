@@ -1,3 +1,4 @@
+import { downloadTakeaway } from "./learning-diary.ts";
 import { LearningClient } from "./learning-client.ts";
 import {
   createLearningPane,
@@ -6,118 +7,57 @@ import {
 } from "./learning-pane.ts";
 import { syncLearningLaunchers } from "./learning-navigation.ts";
 import {
-  readNotebookSession,
-  saveNotebookSession,
+  readLearningSession,
+  saveLearningSession,
+  type AssistantSection,
 } from "./learning-session.ts";
-import type { LearningExperience } from "../../shared/learning-workspace.ts";
 import type { ReadingSelection } from "./learning-selection.ts";
 import type { LearningAction } from "./learning-actions.ts";
 import type { SiteAccount } from "../../shared/site-account.ts";
-import { createLearningCockpit } from "./learning-cockpit.ts";
+import { showDemoResult } from "./demo-result.ts";
 export {
   observeLearningDemo,
   changeLearningDemo,
   availableLearningDemos,
 } from "./learning-demos.ts";
 
-// One connection and session owner serve independently rendered panels.
 const client = new LearningClient();
-const session = readNotebookSession();
-const compact = matchMedia("(max-width: 68rem), (max-height: 42rem)");
-const experiences: LearningExperience[] = ["notebook", "assistant"];
+const session = readLearningSession();
 let snapshot: LearningSnapshot = {
   connected: false,
   companionStatus: null,
   entries: [],
-  judgments: [],
 };
 let refreshing: Promise<void> | null = null;
-let syncing = false;
-let panes: Record<LearningExperience, ReturnType<typeof createLearningPane>>;
-function isOpen(experience: LearningExperience) {
-  return experience === "notebook"
-    ? session.notebookOpen
-    : session.assistantOpen;
-}
-function setOpen(experience: LearningExperience, value: boolean) {
-  if (experience === "notebook") session.notebookOpen = value;
-  else session.assistantOpen = value;
-}
-function persist() {
-  session.open = session.notebookOpen || session.assistantOpen;
-  session.view =
-    session.experience === "notebook"
-      ? session.notebookPaneView
-      : session.assistantPaneView;
-  saveNotebookSession(session);
-}
-function syncPanels() {
-  syncing = true;
-  try {
-    // Closing a panel must leave the other open panel as the foreground,
-    // including when the reader later resizes or navigates on a small screen.
-    if (!isOpen(session.experience)) {
-      const remaining = experiences.find(isOpen);
-      if (remaining) session.experience = remaining;
-    }
-    const active = session.experience;
-    for (const experience of experiences) {
-      const panel = panes[experience].panel;
-      const visible =
-        isOpen(experience) && (!compact.matches || experience === active);
-      panel.dataset.learningActive = String(experience === active);
-      if (!visible && panel.hasAttribute("open")) panel.close();
-      panel.hidden = !visible;
-      if (visible && !panel.hasAttribute("open")) panel.show();
-      syncLearningLaunchers(panel, experience);
-    }
-    document.body.dataset.learningOpen = String(
-      experiences.some((experience) => !panes[experience].panel.hidden),
-    );
-    document.body.dataset.learningNotebookOpen = String(
-      !panes.notebook.panel.hidden,
-    );
-    document.body.dataset.learningAssistantOpen = String(
-      !panes.assistant.panel.hidden,
-    );
-    panes.notebook.syncSize();
-  } finally {
-    syncing = false;
-  }
-  persist();
-}
-function raise(experience: LearningExperience) {
-  if (syncing || session.experience === experience) return;
-  session.experience = experience;
-  syncPanels();
-}
-function show(experience: LearningExperience) {
-  setOpen(experience, true);
-  session.experience = experience;
-  syncPanels();
-}
-function close(experience: LearningExperience) {
-  const panel = panes[experience].panel;
-  const returnFocus = panel.contains(document.activeElement);
-  setOpen(experience, false);
-  syncPanels();
+
+function setOpen(open: boolean) {
+  session.assistantOpen = open;
+  const panel = assistant.panel;
+  const returnFocus = !open && panel.contains(document.activeElement);
+  if (!open && panel.open) panel.close();
+  panel.hidden = !open;
+  if (open && !panel.open) panel.show();
+  syncLearningLaunchers(panel);
+  document.body.dataset.learningAssistantOpen = String(open);
   if (returnFocus)
     document
-      .querySelector<HTMLButtonElement>(
-        `[data-learning-toggle="${experience}"]`,
-      )
+      .querySelector<HTMLButtonElement>('[data-learning-toggle="assistant"]')
       ?.focus({ preventScroll: true });
+  saveLearningSession(session);
 }
-async function refresh() {
+async function refresh(readAttempts = false) {
+  // A peer inquiry can request its saved attempts during an ordinary status check.
+  if (readAttempts && refreshing) await refreshing;
   if (!refreshing)
     refreshing = (async () => {
       const companionStatus = await client.status();
-      const data =
-        await client.request<Pick<LearningSnapshot, "entries" | "judgments">>(
-          "/notebook",
-        );
-      snapshot = { connected: true, companionStatus, ...data };
-      experiences.forEach((experience) => panes[experience].update(snapshot));
+      const entries = readAttempts
+        ? (
+            await client.request<Pick<LearningSnapshot, "entries">>("/notebook")
+          ).entries.filter((entry) => entry.kind === "attempt")
+        : snapshot.entries;
+      snapshot = { connected: true, companionStatus, entries };
+      assistant.update(snapshot);
     })().finally(() => {
       refreshing = null;
     });
@@ -128,60 +68,34 @@ const services: LearningPaneServices = {
   session,
   save: (patch) => {
     Object.assign(session, patch);
-    persist();
+    saveLearningSession(session);
   },
   refresh,
+  recordAttempt: (entry) => {
+    snapshot = {
+      ...snapshot,
+      entries: [
+        ...snapshot.entries.filter((item) => item.id !== entry.id),
+        entry,
+      ],
+    };
+    assistant.update(snapshot);
+  },
   connection: (connected) => {
     if (connected === snapshot.connected) return;
     snapshot = {
       ...snapshot,
       connected,
-      ...(!connected
-        ? { companionStatus: null, entries: [], judgments: [] }
-        : {}),
+      ...(!connected ? { companionStatus: null, entries: [] } : {}),
     };
-    experiences.forEach((experience) => panes[experience].update(snapshot));
+    assistant.update(snapshot);
   },
-  open: show,
-  close,
-  raise,
-  navigate: (experience, view) => panes[experience].navigate(view),
-  beginNote: (...args) => panes.notebook.beginNote(...args),
-  write: (value) => panes.notebook.write(value),
-  discuss: (value) => panes.assistant.discuss(value),
+  open: () => setOpen(true),
+  close: () => setOpen(false),
+  write: downloadTakeaway,
 };
-panes = {
-  notebook: createLearningPane("notebook", services),
-  assistant: createLearningPane("assistant", services),
-};
-compact.addEventListener("change", syncPanels);
+const assistant = createLearningPane(services);
 let accountIdentity: string | null = null;
-const cockpit = createLearningCockpit({
-  client,
-  settings: async () => {
-    if (client.token) {
-      try {
-        await refresh();
-      } catch {
-        services.connection(false);
-      }
-    }
-    services.navigate("assistant", "connect");
-  },
-  write: async (draft) => {
-    await refresh();
-    services.write(draft);
-  },
-  disconnected: () => services.connection(false),
-  notebook: () => {
-    show("notebook");
-    void panes.notebook.open(null, false);
-  },
-  assistant: () => {
-    show("assistant");
-    void panes.assistant.open(null, false);
-  },
-});
 document.addEventListener("book-account-changed", (event) => {
   const account = (event as CustomEvent<SiteAccount>).detail;
   const identity = JSON.stringify([
@@ -191,14 +105,13 @@ document.addEventListener("book-account-changed", (event) => {
   ]);
   if (identity !== accountIdentity) {
     accountIdentity = identity;
-    panes.assistant.accountChanged();
+    assistant.accountChanged();
   }
 });
 document.addEventListener("book-learning-action", (event) => {
   const action = (event as CustomEvent<LearningAction>).detail;
-  if (action.kind === "investigate") {
-    if (!action.resume) experiences.forEach(close);
-    cockpit.open(action);
+  if (action.kind === "capture-demo") {
+    showDemoResult(action.demoId);
     return;
   }
   void (async () => {
@@ -209,41 +122,36 @@ document.addEventListener("book-learning-action", (event) => {
         /* Keep the requested draft available through connection recovery. */
       }
     }
-    if (action.kind === "discuss") panes.assistant.discuss(action.draft);
-    else services.navigate(action.experience, action.view);
+    if (action.kind === "discuss") assistant.discuss(action.draft);
+    else assistant.navigate(action.view);
   })();
 });
 document.addEventListener("book-learning-open", (event) => {
-  const { experience, selection, resume } = (
+  const { selection, resume, section } = (
     event as CustomEvent<{
-      experience: LearningExperience;
       selection: ReadingSelection | null;
       resume: boolean;
+      section?: AssistantSection;
     }>
   ).detail;
-  if (resume) {
-    syncPanels();
-    void (async () => {
-      let recovery = "";
-      if (client.token) {
-        try {
-          await refresh();
-        } catch (error) {
-          recovery =
-            error instanceof Error ? error.message : "Reconnect the companion.";
-        }
-      }
-      for (const owner of experiences)
-        if (isOpen(owner)) {
-          await panes[owner].open(null, true);
-          if (recovery) panes[owner].recover(recovery);
-        }
-    })();
-  } else if (!panes[experience].panel.hidden) close(experience);
-  else {
-    show(experience);
-    void panes[experience].open(selection, false);
+  if (!resume && !section && !assistant.panel.hidden) {
+    setOpen(false);
+    return;
   }
+  setOpen(true);
+  void (async () => {
+    let recovery = "";
+    if (resume && client.token) {
+      try {
+        await refresh();
+      } catch (error) {
+        recovery =
+          error instanceof Error ? error.message : "Reconnect the companion.";
+      }
+    }
+    await assistant.open(selection, resume, section);
+    if (recovery) assistant.recover(recovery);
+  })();
 });
 
 let followingBookLink = false;
@@ -267,21 +175,17 @@ document.addEventListener("click", (event) => {
     destination.origin === location.origin &&
     destination.pathname !== location.pathname &&
     (anchor.hasAttribute("data-account-navigation") ||
-      /^\/(chapters|appendices|parts|case-studies|project|concepts|explore|demos|notebook|course)\//.test(
+      /^\/(chapters|appendices|parts|case-studies|project|concepts|explore|demos|notebook|diary|course)\//.test(
         destination.pathname,
       ));
 });
 window.addEventListener("pageshow", () => {
   followingBookLink = false;
 });
-window.addEventListener("pagehide", persist);
+window.addEventListener("pagehide", () => saveLearningSession(session));
 window.addEventListener("beforeunload", (event) => {
-  persist();
-  if (
-    (experiences.some((experience) => panes[experience].hasDraft()) ||
-      cockpit.hasDraft()) &&
-    !followingBookLink
-  ) {
+  saveLearningSession(session);
+  if (assistant.hasDraft() && !followingBookLink) {
     event.preventDefault();
     event.returnValue = "";
   }

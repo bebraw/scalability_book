@@ -3,7 +3,7 @@
 Chapters carry a concise narrative; course tasks motivate deeper exploration through a student's agent and the graph.
 Optional activities are discoverable from short chapter invitations, task-based starting points at `/explore/`, and the relevant concept cards.
 
-The optional **Learning cockpit** and **Teaching assistant** connect these resources to a student's local companion and enabled Codex or local model.
+Readers use **Capture demo result** to copy the settings and displayed output into a note. **Discuss this result** prepares the captured run in the teaching assistant.
 [The workspace contract](learning-workspace.md#agent-and-demo-contract) owns its persisted conversation, explicitly selected notes and actual browser observation/action tools.
 [The student setup guide](learning-companion-setup.md) is published at `/notebook/setup/`.
 The public resource guidance below remains usable with ordinary external clients.
@@ -63,7 +63,7 @@ Concept, exploration and passage lookups also expose `learningLoop` for source-l
 The graph exports these as additive `readingActivities` in schema version 2.
 External clients may present the same predict/experiment/reflect flow, but must obtain actual observations from their own authorized browser tools or the student.
 These public fields contain no current phase, prediction, snapshot or conversation identity.
-The website's [learning cockpit](learning-workspace.md#explore-an-idea-in-the-reading) implements that contract through the local companion.
+The website captures a run from the visible demo when the reader asks for it.
 
 Verification uses the official client against both protocol eras, including passage retrieval, a qualified Queue → Latency connection, demo guidance, separate discussions, resource/prompt discovery, retrieval of the default prompt's recommended experiment, invalid inputs and private-path rejection.
 These checks establish retrieval and protocol behavior, not model selection quality, ChatGPT UI rendering or learner outcomes.

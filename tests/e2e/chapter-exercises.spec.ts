@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test.setTimeout(60000);
@@ -12,11 +12,16 @@ const pairedExerciseIds = [
   "scaling-bottleneck",
 ];
 
-test("chapter answers persist on the server across browser contexts", async ({
+test("chapter feedback stays on the current page and a fresh reader starts blank", async ({
   page,
   browser,
   baseURL,
 }) => {
+  const answerRequests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/api/learning/"))
+      answerRequests.push(request.url());
+  });
   await page.goto(chapter + selector);
   const exercise = page.locator(selector);
   await expect(exercise.locator("input[type=number]")).toBeEnabled();
@@ -31,22 +36,18 @@ test("chapter answers persist on the server across browser contexts", async ({
     .getByRole("button", { name: "Check answer", exact: true })
     .click();
   await expect(exercise.locator("[data-result]")).toContainText("Correct");
-  await exercise.getByRole("button", { name: "Save result" }).click();
-  await expect(exercise.locator(".exercise-status")).toContainText(
-    "Saved to the local preview server",
-  );
+  await expect(
+    exercise.getByRole("button", { name: "Save result" }),
+  ).toHaveCount(0);
+  expect(answerRequests).toEqual([]);
   const context = await browser.newContext({
     baseURL,
     viewport: { width: 390, height: 844 },
   });
   const other = await context.newPage();
   await other.goto(chapter + selector);
-  await expect(other.locator(selector + " input[type=number]")).toHaveValue(
-    text,
-  );
-  await expect(other.locator(selector + " [data-result]")).toContainText(
-    "Exercise complete",
-  );
+  await expect(other.locator(selector + " input[type=number]")).toHaveValue("");
+  await expect(other.locator(selector + " [data-result]")).toBeEmpty();
   await other
     .locator(selector)
     .getByText("Show worked answer", { exact: true })
@@ -72,43 +73,7 @@ test("chapter answers persist on the server across browser contexts", async ({
   });
 });
 
-test("a failed save retains the draft and never claims success", async ({
-  page,
-}) => {
-  await page.goto(chapter + selector);
-  const exercise = page.locator(selector);
-  await expect(exercise.locator("input[type=number]")).toBeEnabled();
-  await exercise.locator("input[type=number]").fill("25");
-  await exercise
-    .getByLabel("What follows from the mismatch?")
-    .selectOption("database");
-  await exercise
-    .getByRole("button", { name: "Check answer", exact: true })
-    .click();
-  await expect(exercise.locator("[data-result]")).toContainText("Not yet");
-  await page.route("**/api/learning/measurement-boundary", (route) =>
-    route.request().method() === "PUT"
-      ? route.fulfill({
-          status: 503,
-          json: { message: "Storage unavailable. Try again." },
-        })
-      : route.continue(),
-  );
-  await exercise.getByRole("button", { name: "Save result" }).click();
-  await expect(exercise.locator(".exercise-status")).toContainText(
-    "Storage unavailable",
-  );
-  await expect(exercise.locator("input[type=number]")).toHaveValue("25");
-  await expect(
-    exercise.getByRole("button", { name: "Save result" }),
-  ).toBeEnabled();
-});
-
-test("anonymous reading and no-JavaScript discussion remain available", async ({
-  page,
-  browser,
-  baseURL,
-}) => {
+async function useSignedOutAccount(page: Page) {
   await page.route("**/api/account/status", (route) =>
     route.fulfill({
       json: {
@@ -119,15 +84,137 @@ test("anonymous reading and no-JavaScript discussion remain available", async ({
           loginUrl: "/api/auth/github/start",
         },
         course: { available: false, emailAvailable: false, user: null },
-        answers: null,
       },
     }),
   );
+}
+
+test("a signed-out reader can copy a blank exercise template before or after checking an attempt", async ({
+  page,
+}) => {
+  await useSignedOutAccount(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          document.body.dataset.copiedExercise = text;
+        },
+      },
+    });
+  });
+  await page.goto("/demos/?from=diary" + selector);
+  const exercise = page.locator(selector);
+  const copy = exercise.getByRole("button", { name: "Copy exercise template" });
+  const discuss = exercise.getByRole("button", { name: "Discuss my answer" });
+  await expect(
+    exercise.getByRole("link", { name: "Sign in to save" }),
+  ).toHaveCount(0);
+  await expect(discuss).toBeDisabled();
+  await copy.click();
+
+  const body = page.locator("body");
+  const source =
+    "https://scalableweb.dev/chapters/benchmarking/#exercise-measurement-boundary";
+  await expect(body).toHaveAttribute(
+    "data-copied-exercise",
+    /Check whether the averages agree/,
+  );
+  const template = (await body.getAttribute("data-copied-exercise"))!;
+  expect(template).toContain(`[Book source](${source})`);
+  expect(template).toContain(
+    "At one declared boundary you observe L = 25 operations, λ = 40 operations/s, and W = 0.25 s.",
+  );
+  expect(template).toMatch(/Calculated work in progress \(operations\): _+$/m);
+  expect(template).toContain("What follows from the mismatch?");
+  expect(template.match(/^- \[ \] .+$/gm)).toEqual([
+    "- [ ] The database bottleneck is proven",
+    "- [ ] More workers must resolve it",
+    "- [ ] Check boundaries and window",
+  ]);
+  expect(template).not.toMatch(
+    /\b10\b|mismatch warrants a consistency check|\[x\]/i,
+  );
+  await expect(exercise.locator("[data-result]")).toBeEmpty();
+  await expect(discuss).toBeDisabled();
+  await expect(exercise.locator(".exercise-discussion")).not.toHaveAttribute(
+    "open",
+    "",
+  );
+
+  await exercise
+    .getByLabel("Calculated work in progress (operations)")
+    .fill("78421");
+  await exercise
+    .getByLabel("What follows from the mismatch?")
+    .selectOption("database");
+  await exercise
+    .getByRole("button", { name: "Check answer", exact: true })
+    .click();
+  await expect(exercise.locator("[data-result]")).toContainText("Not yet");
+  await exercise.getByText("Show worked answer", { exact: true }).click();
+  await expect(exercise.locator(".exercise-discussion p")).toBeVisible();
+  await body.evaluate((element) =>
+    element.removeAttribute("data-copied-exercise"),
+  );
+  await copy.click();
+  await expect(body).toHaveAttribute("data-copied-exercise", template);
+  await expect(
+    exercise.getByLabel("Calculated work in progress (operations)"),
+  ).toHaveValue("78421");
+  await expect(discuss).toBeEnabled();
+  await expect(
+    exercise.getByRole("button", { name: "Save result" }),
+  ).toHaveCount(0);
+});
+
+test("a blocked exercise template copy selects the Markdown for manual copying", async ({
+  page,
+}) => {
+  await useSignedOutAccount(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async () => {
+          throw new DOMException("Clipboard blocked", "NotAllowedError");
+        },
+      },
+    });
+  });
+  await page.goto(chapter + "#exercise-measurement-prediction");
+  const exercise = page.locator("#exercise-measurement-prediction");
+  await exercise
+    .getByRole("button", { name: "Copy exercise template" })
+    .click();
+  const fallback = exercise.getByRole("textbox", {
+    name: "Exercise template Markdown",
+  });
+  await expect(fallback).toBeFocused();
+  const markdown = await fallback.inputValue();
+  expect(markdown).toContain(
+    "https://scalableweb.dev/chapters/benchmarking/#exercise-measurement-prediction",
+  );
+  expect(markdown).toContain("p95 latency (ms)");
+  expect(
+    await fallback.evaluate((field: HTMLTextAreaElement) =>
+      field.value.slice(field.selectionStart, field.selectionEnd),
+    ),
+  ).toBe(markdown);
+  await expect(
+    exercise.getByRole("button", { name: "Discuss my answer" }),
+  ).toBeDisabled();
+});
+
+test("anonymous reading and no-JavaScript discussion remain available", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  await useSignedOutAccount(page);
   await page.goto(chapter + selector);
   const exercise = page.locator(selector);
   await expect(
     exercise.getByRole("link", { name: "Sign in to save" }),
-  ).toHaveAttribute("href", /returnTo=.*exercise-measurement-boundary/);
+  ).toHaveCount(0);
   await exercise.locator("input[type=number]").fill("10");
   await exercise
     .getByLabel("What follows from the mismatch?")
@@ -138,7 +225,7 @@ test("anonymous reading and no-JavaScript discussion remain available", async ({
   await expect(exercise.locator("[data-result]")).toContainText("Correct");
   await expect(
     exercise.getByRole("button", { name: "Save result" }),
-  ).toBeDisabled();
+  ).toHaveCount(0);
   await exercise.getByText("Show worked answer", { exact: true }).click();
   await expect(exercise.locator(".exercise-discussion")).toContainText(
     "λW is 10",
@@ -341,7 +428,7 @@ const chapterPractice = [
   },
 ];
 for (const fixture of chapterPractice) {
-  test(`${fixture.chapter} practice checks and persists an objective answer`, async ({
+  test(`${fixture.chapter} practice checks an objective answer`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -398,15 +485,6 @@ for (const fixture of chapterPractice) {
     await expect(exercise.locator("[data-result]")).toContainText(
       "Correct — all parts passed",
     );
-    await exercise.getByRole("button", { name: "Save result" }).click();
-    await expect(exercise.locator(".exercise-status")).toContainText(
-      "Saved to the local preview server",
-    );
-    const saved = await page.request.get(`/api/learning/${fixture.id}`);
-    const answer = (await saved.json()).answers[0];
-    expect(answer.completed).toBe(true);
-    if (["fleets-amdahl", "pressure-retries"].includes(fixture.id))
-      expect(answer.version).toBe(2);
     if (pairedExerciseIds.includes(fixture.id)) {
       const group = page.locator(`[data-exercise-tabs="${fixture.id}"]`);
       await expect(
@@ -431,19 +509,10 @@ for (const fixture of chapterPractice) {
       ).toHaveCount(0);
       await expect(exercise).toBeVisible();
     }
-    await page.reload();
-    if (pairedExerciseIds.includes(fixture.id))
-      await page
-        .locator(`[data-exercise-tabs="${fixture.id}"]`)
-        .getByRole("tab", { name: /Practice/ })
-        .click();
-    await expect(exercise.locator("[data-result]")).toContainText(
-      "Correct — all parts passed",
-    );
   });
 }
 
-test("showcase includes all exercises and shares saved progress with chapters", async ({
+test("showcase links each practice to its chapter for an independent attempt", async ({
   page,
 }) => {
   await page.goto("/demos/");
@@ -469,10 +538,9 @@ test("showcase includes all exercises and shares saved progress with chapters", 
     else await input.fill(value);
   }
   await exercise.getByRole("button", { name: "Check answer" }).click();
-  await exercise.getByRole("button", { name: "Save result" }).click();
-  await expect(exercise.locator(".exercise-status")).toContainText(
-    "Saved to the local preview server",
-  );
+  await expect(
+    group.getByRole("tab", { name: "Practice · Complete" }),
+  ).toBeVisible();
   const card = group.locator("..");
   await card.getByRole("link", { name: "Practice in the chapter" }).click();
   await expect(page).toHaveURL(
@@ -480,15 +548,14 @@ test("showcase includes all exercises and shares saved progress with chapters", 
   );
   await expect(
     page.locator("#exercise-fleets-amdahl [data-result]"),
-  ).toContainText("Correct — all parts passed");
+  ).toBeEmpty();
+  await expect(
+    page.locator('#exercise-fleets-amdahl [data-field="four-time"]'),
+  ).toHaveValue("");
   await page.goto("/demos/#exercise-fleets-amdahl");
   await expect(
-    group.getByRole("tab", { name: "Practice · Complete" }),
+    group.getByRole("tab", { name: "Practice", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
-  await expect(exercise.locator('[data-field="four-time"]')).toHaveValue("40");
-  await expect(exercise.locator('[data-field="claim"]')).toHaveValue(
-    "faster-only",
-  );
   await group.screenshot({
     path: test.info().outputPath("showcase-practice.png"),
   });

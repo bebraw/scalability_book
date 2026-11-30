@@ -1,0 +1,33 @@
+.demo-result {
+  clear: both;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-block: 1rem 0.5rem;
+}
+.demo-result button {
+  padding: 0.5rem 0.75rem;
+  margin: 0.3rem 0.5rem 0.3rem 0;
+  background: var(--panel);
+  color: var(--accent-strong);
+  border: 1px solid currentColor;
+  font: 600 0.9rem var(--font-ui);
+  cursor: pointer;
+}
+.demo-result textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem;
+  color: var(--text);
+  background: var(--bg);
+  font: 0.9rem/1.45 var(--font-mono);
+}
+.demo-result :focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+@media print {
+  .demo-result {
+    display: none;
+  }
+}

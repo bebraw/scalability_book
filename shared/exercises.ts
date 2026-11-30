@@ -1,4 +1,4 @@
-// Canonical exercise text and deterministic checks, shared by browser and server.
+// Canonical exercise text and deterministic checks, used by the practice widget and teaching assistant.
 // Increment version when a question or its accepted answer changes.
 export type ExerciseField = {
   id: string;
@@ -660,34 +660,28 @@ export function isExerciseId(id: string): boolean {
   return Object.hasOwn(exercises, id);
 }
 export type ExerciseResponse = Record<string, string>;
-export function parseExerciseResponse(
+export function validateExerciseResponse(
   id: string,
-  serialized: string,
+  value: unknown,
 ): ExerciseResponse | null {
   const definition = exercises[id];
   if (!definition) return null;
-  try {
-    const value: unknown = JSON.parse(serialized);
-    if (!value || typeof value !== "object" || Array.isArray(value))
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const response = value as Record<string, unknown>;
+  if (Object.keys(response).length !== definition.fields.length) return null;
+  for (const field of definition.fields) {
+    const v = response[field.id];
+    if (typeof v !== "string" || v.length > 80 || !v.trim()) return null;
+    if (
+      field.kind === "number" &&
+      (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim()) ||
+        !Number.isFinite(Number(v)))
+    )
       return null;
-    const response = value as Record<string, unknown>;
-    if (Object.keys(response).length !== definition.fields.length) return null;
-    for (const field of definition.fields) {
-      const v = response[field.id];
-      if (typeof v !== "string" || v.length > 80 || !v.trim()) return null;
-      if (
-        field.kind === "number" &&
-        (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim()) ||
-          !Number.isFinite(Number(v)))
-      )
-        return null;
-      if (field.kind === "choice" && !field.options?.some((o) => o.value === v))
-        return null;
-    }
-    return response as ExerciseResponse;
-  } catch {
-    return null;
+    if (field.kind === "choice" && !field.options?.some((o) => o.value === v))
+      return null;
   }
+  return response as ExerciseResponse;
 }
 export function checkExercise(id: string, response: ExerciseResponse) {
   const fields = exercises[id]!.fields.map((field) => ({
@@ -699,26 +693,4 @@ export function checkExercise(id: string, response: ExerciseResponse) {
     explanation: field.explanation,
   }));
   return { correct: fields.every((f) => f.correct), fields };
-}
-
-export type SavedAnswer = {
-  version: number;
-  answer: string;
-  completed: boolean;
-  revision: string;
-  updatedAt: string;
-  prompt: string;
-};
-
-export function safeReturnTo(value: string | null): string {
-  if (
-    !value?.startsWith("/") ||
-    value.startsWith("//") ||
-    /[\\\r\n]/.test(value)
-  )
-    return "/";
-  const url = new URL(value, "https://book.invalid");
-  return url.origin === "https://book.invalid"
-    ? url.pathname + url.search + url.hash
-    : "/";
 }

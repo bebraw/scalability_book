@@ -1,13 +1,9 @@
-import type {
-  AssistantHandoff,
-  LearningExperience,
-} from "../../shared/learning-workspace.ts";
-import type { CockpitRequest } from "./learning-cockpit.ts";
-import type { NotebookView } from "./learning-session.ts";
+import type { AssistantHandoff } from "../../shared/learning-workspace.ts";
+import type { AssistantView } from "./learning-session.ts";
 
 export type LearningAction =
-  | { kind: "navigate"; experience: LearningExperience; view: NotebookView }
-  | ({ kind: "investigate" } & CockpitRequest)
+  | { kind: "navigate"; view: AssistantView }
+  | { kind: "capture-demo"; demoId: string }
   | { kind: "discuss"; draft: AssistantHandoff };
 
 /** Loading or preparing a draft never sends a model message or saves a note. */

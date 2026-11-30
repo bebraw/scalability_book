@@ -5,8 +5,6 @@ import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { localAnswerStore } from "./lib/local-answers.ts";
-import { handleLearning } from "../worker/learning.ts";
 import { handlePublicMcp } from "../worker/public-mcp.ts";
 import { siteAccount } from "../shared/site-account.ts";
 import { studyHeaders } from "../shared/study-headers.ts";
@@ -31,7 +29,6 @@ const port = Number(process.env.PORT || 3000);
 const buildPaths = developmentBuildPaths(root, port, process.env.BUILD_DIR);
 const buildDir = buildPaths.current;
 const dataDir = path.resolve(root, process.env.LOCAL_DATA_DIR || ".local");
-const answers = localAnswerStore(dataDir);
 const courses = localCourseStores(dataDir);
 const simulation = await localCourseSimulation(dataDir);
 const commentsPath = path.join(dataDir, "comments.json");
@@ -182,10 +179,7 @@ const server = createServer(async (request, response) => {
       return response.end();
     }
 
-    if (
-      url.pathname === "/api/account/status" ||
-      url.pathname.startsWith("/api/learning/")
-    ) {
+    if (url.pathname === "/api/account/status") {
       const headers = new Headers();
       for (const [key, value] of Object.entries(request.headers)) {
         if (value)
@@ -236,25 +230,13 @@ const server = createServer(async (request, response) => {
         emailAvailable: true,
         local: true,
       });
-      const result =
-        url.pathname === "/api/account/status"
-          ? Response.json(
-              request.method === "GET"
-                ? account
-                : { message: "Method not allowed." },
-              {
-                status: request.method === "GET" ? 200 : 405,
-                headers: {
-                  "Cache-Control": "private, no-store",
-                  Vary: "Cookie",
-                },
-              },
-            )
-          : await handleLearning(
-              webRequest,
-              account.answers?.userId ?? null,
-              answers,
-            );
+      const result = Response.json(
+        method === "GET" ? account : { message: "Method not allowed." },
+        {
+          status: method === "GET" ? 200 : 405,
+          headers: { "Cache-Control": "private, no-store", Vary: "Cookie" },
+        },
+      );
       response.writeHead(result.status, Object.fromEntries(result.headers));
       return response.end(await result.text());
     }
@@ -832,7 +814,18 @@ async function runBuild() {
 async function startSourceWatchers() {
   const sources = [
     { target: path.join(root, "book"), recursive: true },
+    { target: path.join(root, "docs", "course-diary.md"), recursive: false },
+    {
+      target: path.join(root, "docs", "learning-companion-setup.md"),
+      recursive: false,
+    },
+    { target: path.join(root, "docs", "diary-pilot"), recursive: true },
+    {
+      target: path.join(root, "packages", "obsidian-course-diary"),
+      recursive: true,
+    },
     { target: path.join(root, "site"), recursive: true },
+    { target: path.join(root, "slides"), recursive: true },
     { target: path.join(root, "study"), recursive: true },
     { target: path.join(root, "shared"), recursive: true },
     { target: path.join(root, "specifications"), recursive: true },

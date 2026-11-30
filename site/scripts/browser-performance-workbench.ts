@@ -40,6 +40,7 @@ function initializeBrowserPerformanceWorkbench(root: HTMLElement) {
   form.addEventListener("change", () => {
     status.textContent = "Workload changed—run five fresh trials";
     root.classList.add("is-stale");
+    root.setAttribute("data-demo-result-pending", "");
   });
 
   form.addEventListener("submit", async (event) => {
@@ -48,6 +49,7 @@ function initializeBrowserPerformanceWorkbench(root: HTMLElement) {
     const trials: WorkbenchTrial[] = [];
 
     runButton.disabled = true;
+    root.setAttribute("data-demo-result-pending", "");
     root.classList.remove("is-stale");
     root.classList.add("is-running");
 
@@ -61,7 +63,12 @@ function initializeBrowserPerformanceWorkbench(root: HTMLElement) {
       }
 
       renderResult(root, settings, trials);
-      status.textContent = `Five runs complete · ${formatStrategy(settings.strategy)}`;
+      if (root.classList.contains("is-stale")) {
+        status.textContent = "Workload changed—run five fresh trials";
+      } else {
+        root.removeAttribute("data-demo-result-pending");
+        status.textContent = `Five runs complete · ${formatStrategy(settings.strategy)}`;
+      }
     } finally {
       root.classList.remove("is-running");
       runButton.disabled = false;

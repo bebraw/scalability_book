@@ -35,7 +35,7 @@ API keys are entered at a hidden terminal prompt, never in the website.
 Saved keys use the OS credential store; locked or unavailable storage causes an actionable error, with no plaintext fallback.
 Setup and `doctor` do not generate a paid reply; the first message you deliberately send checks generation access and may incur your provider's charges.
 
-Keep the companion running and choose **Notebook → Connect → Connect companion** in the book.
+Keep the companion running and choose **Teaching assistant → Connect → Use a standalone companion → Connect companion** in the book.
 Enter the printed address if you chose a different port.
 No pairing code is needed.
 The website also offers copyable setup and start commands that preserve its exact origin and any connected notebook's directory/port.
@@ -141,7 +141,8 @@ npx --yes @scalableweb/companion@0.4.0 start
 ```
 
 Replace the verified Gemma example with your loaded model's exact identifier.
-Local mode defaults to discussion-only; use a saved demo result or Chapter guide for actual observations.
+Local mode defaults to discussion-only.
+On a book demo, choose **Capture demo result**, then **Discuss this result** to share the settings and output in a message.
 `--local-context <tokens>` supplies the loaded context when the runner cannot report it.
 `--local-tools native` requires a separately verified function-calling setup; the exposed Gemma configuration is verified for discussion only.
 LM Studio is the first verified runner; Ollama, llama.cpp and Windows remain unverified.
