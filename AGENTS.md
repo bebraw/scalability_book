@@ -39,3 +39,10 @@ Do not add tests that merely repeat the implementation or introduce tooling sole
 Keep generated output and local records in their documented locations.
 Never use real student records as test fixtures.
 Honor the user's existing authorization within its scope; do not introduce a separate approval ritual for routine work.
+
+## Keep Git staging clean
+
+Stage changes by path and review `git diff --cached` before committing.
+Preserve unrelated work, including changes already staged by someone else.
+Before handing off, run `git status --short --untracked-files=all` and remove temporary files created by the task.
+If an unexpected copy of a generated file appears, verify its contents are already preserved before deleting it.
