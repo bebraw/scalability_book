@@ -93,12 +93,9 @@ The site build [packages the vault and a plugin-only update](scripts/lib/course-
 The student's files own diary entries and private portfolio drafts.
 The plugin opens the named lecture files and works with explicitly chosen excerpts.
 Its commands call Obsidian's editor, vault and workspace APIs.
-The book’s [highlight toolbar](site/scripts/learning-highlight.ts) copies a Markdown quote and its public source link to the clipboard.
-In a browser, **Add book highlight** opens the plugin through `obsidian://scalableweb-course-diary-add-highlight`.
-In Obsidian’s Web viewer, the plugin recognizes the reading’s `#scalableweb-course-diary-add-highlight` fragment through Electron’s `did-navigate-in-page` event.
-Both routes carry the action name in the URL and the passage on the clipboard.
-The plugin reads the clipboard, offers the lecture picker and writes the quote when the reader confirms.
-**Copy highlight** leaves the quote on the clipboard for manual paste.
+The book’s [highlight toolbar](site/scripts/learning-highlight.ts) offers **Copy highlight**, which copies a Markdown quote and its public source link for the reader to paste into an open note.
+The optional **Add book highlight** command in Obsidian reads the clipboard, offers the lecture picker and writes the quote when the reader confirms.
+For compatibility with earlier book pages, the plugin also recognizes the `obsidian://scalableweb-course-diary-add-highlight` URI and the corresponding fragment in Obsidian’s Web viewer.
 The book's [learning loader](site/scripts/learning-loader.ts) opens the existing teaching assistant on request.
 The plugin can display that page beside the diary or open the default browser.
 For the TA, the URL identifies the public reading and the requested connection mode.

@@ -4,21 +4,6 @@ import {
   type ReadingSelection,
 } from "./learning-selection.ts";
 
-function openLecturePicker() {
-  const action = "scalableweb-course-diary-add-highlight";
-  // The desktop Web viewer observes same-document navigation. Restore the
-  // reading URL without scrolling or adding a Back entry.
-  const reading = location.href;
-  const state = history.state;
-  history.replaceState(state, "", "#" + action);
-  history.replaceState(state, "", reading);
-
-  // Standalone browsers hand the same action to the desktop app.
-  const link = document.createElement("a");
-  link.href = "obsidian://" + action;
-  link.click();
-}
-
 /** Only a selection in published reading material can become a diary highlight. */
 export function mountHighlightCapture() {
   const prose = document.querySelector(
@@ -30,9 +15,6 @@ export function mountHighlightCapture() {
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Selected book passage");
   bar.hidden = true;
-  const add = document.createElement("button");
-  add.type = "button";
-  add.textContent = "Add book highlight";
   const copy = document.createElement("button");
   copy.type = "button";
   copy.textContent = "Copy highlight";
@@ -42,7 +24,7 @@ export function mountHighlightCapture() {
   manualCopy.hidden = true;
   const status = document.createElement("span");
   status.setAttribute("role", "status");
-  bar.append(add, copy, status, manualCopy);
+  bar.append(copy, status, manualCopy);
   document.body.append(bar);
   let selected: ReadingSelection | null = null;
   function update() {
@@ -75,7 +57,7 @@ export function mountHighlightCapture() {
       !bar.contains(document.activeElement)
     ) {
       event.preventDefault();
-      add.focus();
+      copy.focus();
     }
     if (!bar.hidden && event.key === "Escape") {
       window.getSelection()?.removeAllRanges();
@@ -89,7 +71,7 @@ export function mountHighlightCapture() {
   });
   bar.addEventListener("focusout", () => setTimeout(update, 0));
   let copying = false;
-  async function copySelection(openDiary: boolean) {
+  copy.addEventListener("click", async () => {
     if (!selected || copying) return;
     copying = true;
     const markdown = highlightMarkdown(selected);
@@ -107,18 +89,6 @@ export function mountHighlightCapture() {
       copying = false;
     }
     manualCopy.hidden = true;
-    if (openDiary) {
-      status.textContent =
-        "Choose a lecture in Obsidian, or paste the copied highlight into your note. ";
-      const setup = document.createElement("a");
-      setup.href = "/diary/#use-the-optional-course-plugin";
-      setup.textContent = "Set up Course diary";
-      status.append(setup);
-      openLecturePicker();
-    } else {
-      status.textContent = "Copied for your diary.";
-    }
-  }
-  add.addEventListener("click", () => copySelection(true));
-  copy.addEventListener("click", () => copySelection(false));
+    status.textContent = "Copied. Paste into your lecture note.";
+  });
 }

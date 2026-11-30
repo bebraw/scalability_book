@@ -40,8 +40,9 @@ The source and prepared message survive companion connection recovery and book n
 
 The local companion stores private conversations and earlier Notebook records.
 The reading header's **Diary** link opens the getting-started guide.
-Selecting a passage on a reading offers **Add book highlight**, which copies the quote and public source link, then opens the desktop course plugin so the reader can choose a lecture and confirm.
-**Copy highlight** copies the same Markdown for manual paste in any editor.
+Selecting a passage on a reading offers **Copy highlight**, which copies a Markdown quote and its public source link.
+Readers paste it where they want it in their open lecture note or other editor.
+This also works in Obsidian’s Restricted Mode.
 The book's tutorial and learning loop can also download a takeaway.
 The **Teaching assistant** launcher opens discussion in the book.
 A public reading URL with `?assistant=1` opens the same panel without sending a question or reading the vault.

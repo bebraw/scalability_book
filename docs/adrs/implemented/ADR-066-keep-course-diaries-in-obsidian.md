@@ -19,9 +19,9 @@ Keep the reflection that spans all three lectures in the phase overview.
 Students can also use the files with an editor of their choice or link selected audio and video evidence.
 
 Keep passage selection in the book.
-Copy the chosen words with a public link back to the source.
-Let the reader open the lecture picker from the passage itself.
-Use the clipboard for the quote and its source, with an Obsidian URI in the browser or an in-page fragment in the desktop Web viewer to identify the action.
+Use **Copy highlight** to put the chosen words and a public source link on the clipboard.
+With the lecture note open beside the book, the student can paste the quote next to the reflection it belongs to.
+Keep the lecture picker in the optional Obsidian command for students who want to file the quote in another note.
 Offer a bundled desktop plugin for choosing a lecture, appending a reviewed highlight, opening the existing TA beside a note and preparing a local portfolio excerpt.
 The course site receives only what the student transfers there.
 

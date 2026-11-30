@@ -1060,21 +1060,12 @@
 }
 .diary-highlight-actions button {
   padding: 0.4rem 0.65rem;
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: var(--accent-strong);
+  color: var(--panel);
+  border: 1px solid var(--accent-strong);
   border-radius: 0.25rem;
   font: 600 0.85rem/1.4 var(--font-ui);
   cursor: pointer;
-}
-.diary-highlight-actions button:hover,
-.diary-highlight-actions button:focus-visible {
-  border-color: var(--accent-strong);
-}
-.diary-highlight-actions button:first-child {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  color: var(--panel);
 }
 .diary-highlight-actions textarea {
   flex-basis: 100%;

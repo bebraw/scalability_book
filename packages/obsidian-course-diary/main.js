@@ -98,7 +98,7 @@ function readHighlight(clipboard) {
     !lines.every((line) => /^>(?: |$)/.test(line))
   )
     throw new Error(
-      "Select a passage in the course book and choose Add book highlight or Copy highlight.",
+      "Select a passage in the course book and choose Copy highlight.",
     );
   // The book escapes Markdown punctuation before putting text on the clipboard.
   const quote = lines

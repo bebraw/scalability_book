@@ -95,7 +95,7 @@ Record where each needed help and how long they spent setting up before reasonin
 
 Enable the bundled **Course diary** plugin in the disposable desktop vault.
 Try **Open lecture diary** after writing under a lecture.
-Select a passage on the book page and see whether the learner can find **Add book highlight** there.
+Copy a passage with **Copy highlight** on the book page and see whether the learner can find **Add book highlight** in Obsidian’s command palette.
 Choose a lecture, review the quote and save it, then repeat with the same passage and lecture.
 Check where it lands, what the source link opens and whether the second attempt adds unwanted text.
 

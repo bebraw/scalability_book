@@ -46,11 +46,9 @@ It works in Restricted Mode.
 
 ## Keep a passage
 
-To send a passage straight to a lecture, open **Settings → Community plugins** in this vault, exit Restricted Mode and enable **Course diary**.
-Select a sentence in the book and choose **Add book highlight** at the bottom of the page.
-In Obsidian, choose the lecture, check the quote and its source, then choose **Save highlight**.
-
-In Restricted Mode, choose **Copy highlight** in the book and paste it into your lecture note.
+Select a sentence in the book and choose **Copy highlight**.
+Click where you want it in your open lecture note and paste.
+The quote includes a link back to the passage.
 Below the quote, add what made you pause. [Course diary guide](https://scalableweb.dev/diary/)
 
 When a result or someone’s feedback changes your thinking, return to the original entry.

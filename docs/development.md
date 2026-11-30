@@ -253,8 +253,11 @@ The native keyboard check opens the chapter at **Summary**, selects **Four press
 
 To evaluate a change, run `npm run dev` and open `/diary/`.
 Download the ZIP and open its extracted **Course diary** folder as a fresh Obsidian vault.
-Test **Copy highlight** and manual paste first, then enable the bundled community plugin and choose **Add book highlight** on a reading in both Chrome and Obsidian’s Web viewer.
-Check that Obsidian offers a lecture, previews the quote and saves it to the chosen lecture file only after confirmation.
+In both Chrome and Obsidian’s Web viewer, select a passage and choose **Copy highlight**.
+Paste into the open lecture note and follow the source link back to the passage.
+To test the optional plugin, enable **Course diary** and copy the passage again.
+Run **Add book highlight** from Obsidian’s command palette.
+Check that the command offers a lecture, previews the quote and saves it to the chosen lecture file only after confirmation.
 Use synthetic writing.
 Check that the selected passage reopens its book section and that the portfolio draft contains only the chosen excerpt.
 The [student guide](course-diary.md) describes each action.

@@ -107,13 +107,10 @@ You can open **Lecture slides (draft)** beside your note the same way.
 
 ## Bring a passage into your diary
 
-With the **Course diary** plugin enabled in your desktop vault, select the sentences you want on a book page and choose **Add book highlight** at the bottom of the page.
-If your browser asks to open Obsidian, allow it.
-Choose the lecture, review the quotation and source link, then choose **Save highlight**. [Enable the course plugin](#use-the-optional-course-plugin)
-
-For manual paste, including in Restricted Mode, choose **Copy highlight** and paste the quote into your lecture entry.
-Both actions keep a link back to the passage.
-You can save private highlights while signed out.
+Select the sentences you want on a book page and choose **Copy highlight** at the bottom of the page.
+Click where you want the quote in your open lecture note and paste.
+The quote includes a link back to the passage.
+This works while signed out and in Obsidian’s Restricted Mode.
 Under the quote, add why you kept it or what you plan to check.
 
 If you already wrote your initial thinking in Obsidian, select those words in your saved note, right-click and choose **Use as my initial thinking**.
@@ -137,7 +134,6 @@ To use it, open **Settings → Community plugins**, choose **Exit Restricted mod
 
 [![The Course diary plugin in Installed plugins, with its switch on at the right.](/assets/obsidian-setup/course-plugin-1-15-1.png)](/assets/obsidian-setup/course-plugin-1-15-1.png)
 
-You can add highlights directly from the book.
 To find the commands inside Obsidian, open the command palette with **Ctrl+P** or **Cmd+P** and search for **Course diary**. [Obsidian's community plugin settings](https://obsidian.md/help/community-plugins)
 
 | Command                    | When to use it                                                                                                               |
@@ -160,7 +156,7 @@ If you already use the plugin, [update it](#update-the-course-plugin-in-an-exist
 
 ### Update the course plugin in an existing vault
 
-[Download Course diary plugin 0.4.1 (.zip)](/downloads/course-diary-plugin-0.4.1.zip) and unzip it outside your vault.
+[Download Course diary plugin 0.4.2 (.zip)](/downloads/course-diary-plugin-0.4.2.zip) and unzip it outside your vault.
 Close Obsidian.
 In your vault’s `.obsidian/plugins/scalableweb-course-diary/` folder, replace just `main.js` and `manifest.json` with the two files from the download.
 Reopen the vault and check the version of **Course diary** under **Settings → Community plugins**.

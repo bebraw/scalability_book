@@ -876,7 +876,7 @@ test("students choose task support and direct explanations without a saved initi
   await expect(panel.getByLabel("How I want help")).toHaveValue("explanation");
 });
 
-async function simulateHighlightHandoff(page: Page, allowClipboard = true) {
+async function observeHighlightCopy(page: Page, allowClipboard = true) {
   await page.addInitScript((allowed) => {
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -884,18 +884,15 @@ async function simulateHighlightHandoff(page: Page, allowClipboard = true) {
         writeText: async (value: string) => {
           if (!allowed)
             throw new DOMException("Clipboard blocked", "NotAllowedError");
-          await Promise.resolve();
           document.body.dataset.copiedHighlight = value;
         },
       },
     });
-    // Observe the attempted handoff and its clipboard contents without opening a real vault.
+    // Detect either route into the desktop lecture picker without opening a vault.
     const originalClick = HTMLAnchorElement.prototype.click;
     HTMLAnchorElement.prototype.click = function () {
       if (this.protocol === "obsidian:") {
         document.body.dataset.diaryOpened = this.href;
-        document.body.dataset.highlightAtOpen =
-          document.body.dataset.copiedHighlight ?? "";
         return;
       }
       originalClick.call(this);
@@ -903,26 +900,27 @@ async function simulateHighlightHandoff(page: Page, allowClipboard = true) {
     const replace = history.replaceState;
     history.replaceState = function (state, title, url) {
       replace.call(this, state, title, url);
-      if (location.hash === "#scalableweb-course-diary-add-highlight") {
+      if (location.hash === "#scalableweb-course-diary-add-highlight")
         document.body.dataset.viewerSignal = location.href;
-        document.body.dataset.highlightAtSignal =
-          document.body.dataset.copiedHighlight ?? "";
-      }
     };
   }, allowClipboard);
 }
 
-test("book highlights copy a source-linked passage and hand the selected code to Obsidian", async ({
+test("book highlights copy source-linked prose and code for pasting into notes", async ({
   page,
 }) => {
-  await simulateHighlightHandoff(page);
+  await observeHighlightCopy(page);
   await page.goto("/chapters/introduction/");
   const paragraph = page.locator("[data-comment-target]").first();
   const anchor = await paragraph.getAttribute("id");
   const text = await selectReading(page);
   const group = page.getByRole("group", { name: "Selected book passage" });
-  await expect(group.getByText("Download Markdown")).toHaveCount(0);
-  await group.getByRole("button", { name: "Copy highlight" }).click();
+  const copy = group.getByRole("button", {
+    name: "Copy highlight",
+    exact: true,
+  });
+  await expect(group.getByRole("button")).toHaveCount(1);
+  await copy.click();
   await expect(group.getByRole("status")).toContainText(/copied/i);
   const body = page.locator("body");
   const markdown = (await body.getAttribute("data-copied-highlight"))!;
@@ -951,21 +949,14 @@ test("book highlights copy a source-linked passage and hand the selected code to
     return element.textContent!;
   });
   expect(code.trim().split("\n").length).toBeGreaterThan(1);
-  const add = group.getByRole("button", { name: "Add book highlight" });
-  await expect(add).toBeVisible();
+  await expect(copy).toBeVisible();
   await page.keyboard.press("Tab");
-  await expect(add).toBeFocused();
+  await expect(copy).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(body).toHaveAttribute(
-    "data-diary-opened",
-    "obsidian://scalableweb-course-diary-add-highlight",
-  );
-  await expect(group.getByRole("status")).toContainText(/paste/i);
-  const codeMarkdown = (await body.getAttribute("data-highlight-at-open"))!;
-  const viewerUrl = new URL(originalUrl);
-  viewerUrl.hash = "scalableweb-course-diary-add-highlight";
-  await expect(body).toHaveAttribute("data-viewer-signal", viewerUrl.href);
-  await expect(body).toHaveAttribute("data-highlight-at-signal", codeMarkdown);
+  await expect(group.getByRole("status")).toContainText(/copied/i);
+  const codeMarkdown = (await body.getAttribute("data-copied-highlight"))!;
+  await expect(body).not.toHaveAttribute("data-diary-opened", /.*/);
+  await expect(body).not.toHaveAttribute("data-viewer-signal", /.*/);
   expect(page.url()).toBe(originalUrl);
   expect(
     await page.evaluate(() => ({
@@ -990,11 +981,11 @@ test("book highlights copy a source-linked passage and hand the selected code to
 test("a blocked highlight copy leaves the reader on the passage with a manual fallback", async ({
   page,
 }) => {
-  await simulateHighlightHandoff(page, false);
+  await observeHighlightCopy(page, false);
   await page.goto("/chapters/introduction/");
   const text = await selectReading(page);
   const group = page.getByRole("group", { name: "Selected book passage" });
-  await group.getByRole("button", { name: "Add book highlight" }).click();
+  await group.getByRole("button", { name: "Copy highlight" }).click();
   await expect(group.getByRole("status")).toContainText(/copy/i);
   await expect(group.getByRole("status")).toContainText(/paste/i);
   await expect(page.locator("body")).not.toHaveAttribute(
