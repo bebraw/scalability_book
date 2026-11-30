@@ -26,6 +26,34 @@ Which limit did the workload expose, and what must still work after you change t
 Combine techniques only where the pressure requires them.
 A queue can duplicate effects without idempotency, and controlled rejection can amplify load if clients immediately retry.
 
+### Where did the feed request spend its 400 ms?
+
+Consider the [growing activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed), filtered to the latest 20 events in one workspace.
+In :ref[table:feed-request-timings]{text="these two illustrative requests"}, the browser times each request from dispatch until it validates the response.
+A shared request ID lets you match that observation to two successive intervals on the server.
+Which request would lead you to try an index first?
+
+| Request ID | Browser request | Waiting for a database connection | Running the feed query |
+| ---------- | --------------: | --------------------------------: | ---------------------: |
+| A          |          400 ms |                            300 ms |                   5 ms |
+| B          |          400 ms |                              5 ms |                 300 ms |
+
+::caption[Two requests for the same feed. The two server timings leave 95 ms of each browser request unexplained.]
+::label[table:feed-request-timings]
+
+**For A, inspect who held the connections.** Even eliminating all 5 ms of query time would save only 5 ms on this request if the wait stayed the same.
+Check when other requests acquired and released their connections during those 300 ms.
+A request that held a connection while calling another service would give you a reason to test releasing it earlier.
+
+**For B, inspect the query plan.** In a separate SQLite example with 10,000 events, the plan for fetching the latest 20 event IDs in one workspace showed `SCAN event` and `USE TEMP B-TREE FOR ORDER BY`.
+SQLite scanned the table and sorted the matches.
+With an index on `(workspace_id, occurred_at DESC, id DESC)`, the query used the index to return the same 20 IDs in the same order, even where timestamps tied.
+To see whether users would benefit, repeat the workload and compare browser and query times.
+Also measure what the index costs in storage and write time. [SQLite query plan guide](https://sqlite.org/eqp.html)
+
+**Optional for teams.** If a request slows during your pressure experiment and a log or trace already records time spent inside it, match that duration to the browser or API timing for the same request.
+In your existing pressure record, say which explanation the pair supports and what you would check next.
+
 ### Prepare one scaling decision
 
 Use the response patterns above to frame the existing before-and-after project experiment.
@@ -39,10 +67,6 @@ Same-workload comparison and acceptance checks:
 New failure, freshness or recovery obligation:
 Result, uncertainty and reversal condition:
 ```
-
-If the feed request spends its time in the query, inspect the query plan.
-An index that matches the feed's filter and ordering is one change you can test.
-Repeat the workload, check that the items still appear in the right order, and weigh any time saved on reads against the cost of writing and storing the index.
 
 Each accepted work-item creation or transition must preserve its state change and matching activity event together.
 Queueing may defer derived summaries after that commit; a faster acknowledgment must not conceal a pending core operation.
