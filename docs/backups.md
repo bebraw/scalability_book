@@ -96,6 +96,8 @@ The files `backup.stdout.log` and `backup.stderr.log` in the local backup root s
 Check the receipts after the Mac has been offline or after Wrangler reauthentication.
 The backup command removes its temporary verification and staging directories.
 Completed local snapshots remain after the 90-day R2 lifecycle expires their off-device copies.
+For an Aalto course, the local snapshot would include identifiable grades once entered.
+Confirm an institutionally approved recovery destination before using assessed student records. [Student records at Aalto](course-system.md#student-records-at-aalto)
 A development build cleanup can remove generated site output while preserving the historical SQLite file and verified snapshots.
 
 D1 Time Travel provides a recent recovery window in Cloudflare.

@@ -474,6 +474,34 @@ Back up the D1 database and R2 bucket together; grade CSV exports alone do not p
 Production email delivery needs the separate mail setup below.
 Automatic repository cloning, AI grading, self-enrollment and institutional single sign-on are not included.
 
+### Student records at Aalto
+
+For an Aalto course, use synthetic records in this workspace until the responsible Aalto unit confirms that its written processing agreement covers the Cloudflare service and that the backup destinations are suitable for student records.
+The backup job keeps a database copy on the operator’s computer, including grades once entered.
+Aalto instructs teachers to keep grading data off their own computers and to delete local grading files after transfer to MyCourses or Sisu. [Secure processing of personal data](https://www.aalto.fi/en/services/general-instructions-for-secure-processing-of-personal-data) · [Grading guidance](https://www.aalto.fi/en/services/mycourses-grading)
+
+| Record                                                         | Aalto guidance for the course                                                                    |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Submitted portfolio, project, or recording used for assessment | Keep the assessed version available for at least six months **from publication of the results**. |
+
+Students can inspect and obtain a copy of their own work.
+Check applicable records rules and any open rectification case before disposal. [Aalto teaching regulations, §§ 30–32 and 44](https://www.aalto.fi/en/applications-instructions-and-guidelines/aalto-university-general-regulations-on-teaching-and-studying-in-force-from-1-august-2021) · [Universities Act, § 44](https://www.finlex.fi/fi/lainsaadanto/2009/558) |
+| Grades and credits | Record component grades, including externally assessed activities, in MyCourses Grades.
+Enter final results in Sisu promptly.
+Aalto retains the official attainment and grade entries permanently. [Assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university) · [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students) |
+| Course and examination registrations | Aalto retains registration records for at least two years.
+Confirm which system holds the official roster and when to remove any duplicate imported here. [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students) |
+
+Aalto’s student privacy notice gives a broader category of other study-process data a period until graduation or, alternatively, at least five years. [Student privacy notice, § 8](https://www.aalto.fi/en/student-guide/privacy-notice-for-students)
+The public guidance does not individually classify this workspace’s unsubmitted drafts, revision history, or ungraded peer posts.
+For those, describe what each record is used for and ask Aalto Records Management (`arkisto@aalto.fi`) which schedule applies.
+Class 02.02 covers teaching, participation, credits, and rectification.
+The 90-day expiry applies to the off-device backup copies. [Aalto records management plan](https://www.aalto.fi/en/services/records-management-plan-tos) · [Backup retention](backups.md#retention-and-off-device-copy)
+
+Students can keep their private Obsidian notes locally.
+The optional TA sends selected material to OpenAI using the student's API key.
+For Aalto student work or personal data, use only an AI service approved for that material. [Aalto AI services](https://www.aalto.fi/en/services/ai-services)
+
 ### Course mail setup
 
 Both mailboxes are server-only configuration: `COURSE_EMAIL_FROM` is the course sender, reply-to and exact incoming recipient; `COURSE_EMAIL_FORWARD_TO` is the instructor's existing Fastmail-hosted destination.
