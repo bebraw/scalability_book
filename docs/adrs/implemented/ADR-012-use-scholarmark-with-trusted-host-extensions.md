@@ -10,7 +10,7 @@
 
 The book requires citations, numbered headings and captions, semantic references, diagnostics, and safe authored Markdown.
 It also inserts trusted teaching demos and paragraph feedback controls.
-The integration report explicitly documents why a renderer returning only HTML could not satisfy these needs cleanly.
+With only an HTML string, the book would have to parse the rendered page again to add those controls and recover its navigation data.
 
 ## Decision
 
@@ -49,20 +49,25 @@ August work extended the integration to numbered tables and figures.
 
 ### Reparse returned HTML or duplicate heading rules
 
-This would add a second interpretation of IDs, numbers, and source positions, which the integration report sought to eliminate.
+Reparsing would require the book to recover heading IDs, numbers, and source positions that ScholarMark already computed.
 
 ### Enable arbitrary raw HTML or put book features upstream
 
 Both weaken the separation between a reusable Markdown renderer and this application's trusted extensions.
-The report also considered an after-sanitization callback, preferring returned HAST for clearer ownership and composition.
+A callback after sanitization would make a failure in a book-specific transform look like a renderer failure.
+Returning the tree lets each component report its own errors.
 
 ## Implementation and verification
 
-[markdown.ts](../../../scripts/lib/markdown.ts), [bibliography.bib](../../../bibliography.bib), and [the integration report](../../scholarmark-integration-report.md) establish this boundary.
-[Markdown tests](../../../tests/markdown.test.ts) cover rendering and safety contracts; [layout tests](../../../tests/e2e/book-layout.spec.ts) cover rendered caption behavior.
+The host renderer passes the shared bibliography to `renderTreeSync()`, checks diagnostics and adds controls to the returned tree.
+It uses ScholarMark’s heading and caption metadata to build navigation and permalinks. [Host renderer](../../../scripts/lib/markdown.ts) · [Bibliography](../../../bibliography.bib)
+
+The renderer tests cover Markdown, safety and feedback targets inside optional disclosures.
+Browser layout tests cover caption behavior. [Markdown tests](../../../tests/markdown.test.ts) · [Layout tests](../../../tests/e2e/book-layout.spec.ts)
 
 ## Historical evidence
 
+- [July 2026 integration request and subsequent release notes](https://github.com/bebraw/scalability_book/blob/72af714e47a1c6eb10fa6f381ad63305a5e13ef3/docs/scholarmark-integration-report.md).
 - [2026-07-27: integrate ScholarMark rendering](https://github.com/bebraw/scalability_book/commit/57ce0bf884bc54ac0b74aa642634fdb169f15ecb).
 - [2026-07-27: add scientific citations](https://github.com/bebraw/scalability_book/commit/504d012819aa7c561ab1a300bc8c74d08d1c5cbd).
 - [2026-08-26: add numbered tables and figures](https://github.com/bebraw/scalability_book/commit/5809709604ec2259faa977904b2be78d9f7893e3).

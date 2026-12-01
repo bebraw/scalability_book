@@ -18,14 +18,18 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 
 - **Fri 11 Dec 2026.** Agree who handles group formation, technical support and grading.
   Prepare the Establish group assignment and private portfolio assignment in MyCourses.
+- **During the December pilot.** Ask the pilot student to try the optional project starter, from setup to checking that a newly created workspace survives a restart.
+  Note where they need help understanding the task or checking the result, and use that observation to revise the first-week instructions. [Project starter](../course-tools/project-starter/README.md)
 - **Fri 18 Dec.** Rehearse one Establish hand-in in MyCourses with fictional teams.
-  Have one team submit, its assigned reviewers download that exact revision and return an audit, and a student submit a portfolio visible only to them and staff.
-  Use feedback from the December solo pilot to revise the first-week instructions.
+  Have one team submit, its assigned reviewers download that exact revision and return an audit, and a classmate try to open it before and after the audit window closes.
+  Have a student submit a private portfolio and staff return feedback.
+  Verify that only the student and authorized staff can read the entries, confidential assessment and individual scores.
 - **Mon 21 Dec.** Publish the assessment criteria in the MyCourses syllabus, including the agreed late-work rule and how to request an extension.
   This is three weeks before Lecture 1. Explain the rule again at the opening lecture. [Aalto syllabus timing](https://www.aalto.fi/en/programme-directors-handbook/curriculum-information-about-study-units-and-study-unit-implementations) · [Aalto assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university)
 - **Fri 8 Jan 2027.** Publish the calendar, submission links, group formation dates, staff contact and remote participation arrangements.
   Test the approved Establish model, access, cost policy and fallback.
-  Walk through the first lecture using the links students will receive. [Course environment sheet](../specifications/course_environment.md) · [First-lecture preparation](course-system.md#prepare-the-first-lecture)
+  Starting from the student view of MyCourses, find the first reading, optional practice, required project evidence and next deadline.
+  Walk through the first lecture using those links. [Course environment sheet](../specifications/course_environment.md) · [First-lecture preparation](course-system.md#prepare-the-first-lecture)
 
 ## Forming project groups
 
@@ -70,8 +74,13 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 
 Keep the assessment week free of course deadlines.
 
+At the start of each phase, give teams time to make one small change with the assigned model and their chosen harness and run its check.
+In Compare, use a delegated task so staff can help resolve fleet setup problems before the main build.
+For the live presentations, teams can use a result or screenshot from their existing evidence index as a project card.
+
 Compare has the largest project allocation at **39 hours per student**, with two weeks from launch to source freeze.
-By **19 February**, staff should rehearse the fleet, prepare the matched traces and test one simple deployment route so teams can start building on 1 March. [Course workload](../course_plan.md#workload)
+By **19 February**, staff should rehearse the fleet, prepare the matched traces and test one simple deployment route so teams can start building on 1 March.
+Check that students can use a compact run log to explain a fleet failure and can analyze the supplied traces with the published instructions. [Course workload](../course_plan.md#workload) · [Compare brief](../specifications/03_compare.md#what-to-do-and-submit)
 
 During Lecture 9, ask “What is scalability to you?” a second time and collect the new word cloud before revealing January's.
 Teams can draw on the discussion and subsequent audit when they record.
@@ -111,6 +120,20 @@ After each freeze, staff give the assigned reviewers the frozen source and chang
 Once the audit window closes, staff open the technical work for class browsing.
 The team links its response and final evidence to the frozen submission in MyCourses.
 Each student submits their diary selections and self- and peer-assessment in the private MyCourses portfolio assignment for that phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)
+
+### Preparing staff to mark Establish
+
+Before the first feedback round, have the markers assess two fictional conclusions from Lecture 3 under the _Scalability evidence and reasoning_ criterion.
+One team concludes that service improved because p95 fell from 240 ms to 40 ms.
+The other reports that p95 fell for completed responses, both runs served 18 of 20 requests within the user's 120 ms deadline, and timeouts rose from zero to two.
+Compare the marks and the feedback each marker would give.
+What evidence would the first team need to support its claim? [Lecture 3 case](https://scalableweb.dev/chapters/benchmarking/#which-requests-counted) · [Project rubric](../specifications/grading.md#common-criteria-20-points)
+
+With 50 students in about 17 teams, allow for 51 group projects and up to 450 lecture entries across 150 private portfolios.
+At that size, Lectures 4 and 7 would host 34 live presentations between them.
+The 17 Compare recordings would take 2 hours 50 minutes to 4 hours 15 minutes to watch before giving feedback.
+During the rehearsal, time how long it takes to find the evidence and give feedback on one consequential claim.
+If teams struggle to explain what their measurements support, show an example from a different domain before the next hand-in.
 
 ### Late submissions
 
@@ -161,3 +184,10 @@ Use a demo, trace or result from your existing evidence wherever it helps the au
   Set the time of day for the audit, final evidence and portfolio deadlines.
 - Prepare the spring Lecture 9 slides for team discussion and the word cloud.
   Move the two cache prompts to the after-class diary instructions and give teams the recording brief in MyCourses. [Lecture 9 teaching notes](../lecture_plan.md#9-compare-presentations-and-course-reflection) · [Lecture 9 diary note](diary-pilot/03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md) · [Compare brief](../specifications/03_compare.md)
+
+## After marking Compare
+
+Where students include both cache responses in their portfolios, compare their January and March choices of measurement and their reasons.
+Then look at how the shift-handover observation changed what they would check.
+Use a recurring gap to choose one case to revise for the next run. [Research behind the diary comparison](https://doi.org/10.1145/3808702)
+Record where teams needed help with setup or with finding the right evidence, and compare actual marking time with the estimate from rehearsal.

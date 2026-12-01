@@ -6,6 +6,30 @@ Use a voluntary small trial with both an individual learner and a project group 
 Claims that the tools cause better learning or completion require an appropriate comparison and study beyond that trial.
 The trial adds no assessment criterion, required report or activity quota.
 
+## Open checks from the November pilot
+
+The instructor or TA facilitating the next voluntary first-time learner walkthrough owns these two observations.
+Let the learner try each task before offering a cue.
+Record an anonymous summary in the linked issue, including any help needed.
+Close it once the outcome is documented and any remaining difficulty has a follow-up.
+
+- **Find the evidence behind a reply.** Show a Benchmarking chapter reply that contains a browser observation.
+  Ask how the learner would check what the assistant based its explanation on.
+  Record whether they find, open and close **View browser evidence**, which detail they identify as recorded browser output and which claim they identify as the assistant's interpretation. [Walkthrough issue #4](https://github.com/bebraw/scalability_book/issues/4)
+- **Choose an optional activity.** Ask the learner to choose one activity from Chapters 1–3.
+  What would they do first?
+  What would they keep in their notes?
+  What would they submit for Establish?
+  Let them consult the brief.
+  Record the activity, their first action, what they would keep for themselves and how they identified the required evidence. [Establish brief](../specifications/01_establish.md) · [Walkthrough issue #5](https://github.com/bebraw/scalability_book/issues/5)
+
+**GitHub sign-in on the live book.** The site maintainer owns this separate technical check.
+A learner reported a 404 at kickoff.
+On 17 November 2026 the signed-out check reached GitHub sign-in (302 → 302 → 200).
+The authenticated return is still open.
+Complete sign-in with an authorized account and verify that the callback returns to the book with **Account & settings** showing a signed-in session.
+Record the observed result or failing step alongside the earlier evidence in `.local/reviews/github-signin-2026-11-17/`, omitting OAuth state, cookies and credentials.
+
 ## A short first investigation
 
 Use two short visits within ordinary study time: approximately 20–30 minutes for an investigation and 5–10 minutes for a return visit, if those budgets suit the learner.

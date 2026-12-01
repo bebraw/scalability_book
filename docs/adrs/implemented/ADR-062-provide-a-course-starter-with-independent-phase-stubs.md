@@ -8,7 +8,7 @@
 
 The pilot student had difficulty getting started with Establish.
 The course already requires reproducible setup, maintained specifications, evolving decisions and comparable evidence, but leaves students to translate those requirements into a repository and a first actionable task.
-The [first-run improvement notes](../../first-run-course-improvements.md) proposed an executable evidence template.
+The first-run review proposed giving teams an executable evidence template. [Original starter proposal](https://github.com/bebraw/scalability_book/blob/9422632cbfc0e863b976738eb617e5627ff313ea/docs/first-run-course-improvements.md#2-provide-an-executable-evidence-and-submission-template)
 
 The [common contract](../../../specifications/00_common_project.md) permits public starters, separate clean implementation directories and transfer of written specifications and reasoning.
 It forbids transferring earlier application source, implementation-specific tests and configuration into later builds, and deliberately leaves stack choice open.
