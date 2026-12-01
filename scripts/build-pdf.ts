@@ -547,6 +547,11 @@ const printCss = String.raw`
   h3 { break-after: avoid; font-size: 13.2pt; margin: 1.25em 0 0.42em; }
   h4 { break-after: avoid; font-size: 11.2pt; margin: 1.05em 0 0.35em; }
   h2 + p, h3 + p, h4 + p { break-before: avoid; }
+  .field-note-heading { break-inside: avoid; font: bold 13pt/1.2 var(--font-serif); letter-spacing: normal; margin: 1.3em 0 0.45em; }
+  .field-note-heading::before { border-top: 0.6pt solid var(--muted); content: ""; display: block; margin-bottom: 3pt; width: 23pt; }
+  .field-note-heading > :is(.field-note-label, .section-number) { color: var(--muted); font: bold 8pt/1.3 var(--font-ui); letter-spacing: 0.065em; text-transform: uppercase; }
+  .field-note-heading .visually-hidden { display: none; }
+  .field-note-title { display: block; margin-top: 2pt; }
   strong { font-weight: 700; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   code { background: #edf2ef; border-radius: 0.18em; font-size: 0.86em; padding: 0.08em 0.22em; }

@@ -322,7 +322,9 @@ An item that has spent two days in progress might be blocked or might be going a
 Its age tells the lead where to ask first.
 :::
 
-### Field note — Slideotter
+### Field note — What the slide checks missed
+
+::label[field-note-slideotter]
 
 [Slideotter](/case-studies/slideotter/) let me test whether a local language model could support presentation authoring.
 Using Qwen3.5-9B through the project's generation harness, I found that it could usually produce semantically sensible drafts: the slides contained information related to the requested topic and formed a recognizable presentation.

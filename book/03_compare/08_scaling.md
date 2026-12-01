@@ -256,7 +256,9 @@ A target diagram shows that a group can reason about a possible architecture.
 It does not yet show that the response works in the selected application, preserves required behavior, or moves the expected limit.
 Complete one bounded implementation experiment before finalizing the target design.
 
-### Field note — Thesis Journey Tracker
+### Field note — Updating one dashboard panel without a full reload
+
+::label[field-note-thesis-journey-tracker]
 
 [Thesis Journey Tracker](/case-studies/thesis-journey-tracker/) began as a dashboard for two people.
 I needed to get it into use quickly and keep it easy to change as our supervision work evolved.

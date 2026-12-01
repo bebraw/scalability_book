@@ -75,7 +75,7 @@ export function extractBookPassages(
   let anchors: string[] = [];
   let blocks: string[] = [];
   let sectionUrl = new URL(page.url, origin).href;
-  const parentAnchors = new Map<number, string>();
+  const parentAnchors = new Map<number, string[]>();
   const flush = () => {
     if (blocks.length)
       passages.push({
@@ -96,9 +96,10 @@ export function extractBookPassages(
       const level = Number(node.tagName[1]);
       for (const parent of parentAnchors.keys())
         if (parent >= level) parentAnchors.delete(parent);
-      const anchor = anchorsOf(node)[0];
-      if (anchor) parentAnchors.set(level, anchor);
-      anchors = [...parentAnchors.values()];
+      const headingAnchors = anchorsOf(node);
+      const anchor = headingAnchors[0];
+      if (anchor) parentAnchors.set(level, headingAnchors);
+      anchors = [...parentAnchors.values()].flat();
       sectionUrl =
         new URL(page.url, origin).href + (anchor ? `#${anchor}` : "");
     } else if (proseBlocks.has(node.tagName) && !excluded(node)) {

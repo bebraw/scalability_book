@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { readBookPassage } from "../../shared/book-retrieval.ts";
 
 const chapter = "/chapters/what-is-scalability/";
 const nextChapter = "/chapters/benchmarking/";
@@ -231,8 +232,46 @@ test.describe("optional prose exercises", () => {
   });
 });
 
-test.describe("project navigation without JavaScript", () => {
+test.describe("reading navigation without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test("a field note stays visible in the reading, outline, and published passage", async ({
+    page,
+    request,
+  }) => {
+    const route = "/chapters/reality/";
+    const id = "field-note-when-caching-complexity-became-an-availability-risk";
+    const title = "When caching complexity became an availability risk";
+    const observation =
+      "Under high production load, the repeated requests exhausted the quota.";
+    await page.goto(route);
+    const heading = page.getByRole("heading", {
+      name: new RegExp(title),
+      level: 3,
+    });
+    await expect(heading).toHaveAttribute("id", id);
+    await expect(
+      heading.getByText("Field note", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText(observation, { exact: false })).toBeVisible();
+
+    const navigation = page.locator("#book-navigation");
+    await navigation.locator("summary").press("Enter");
+    await navigation
+      .getByRole("link", { name: new RegExp(title) })
+      .press("Enter");
+    await expect(page).toHaveURL(route + "#" + id);
+    await expect(heading).toBeInViewport();
+
+    const index = await request.get("/concepts/passages.json");
+    const passage = readBookPassage(
+      await index.json(),
+      new URL(page.url()).origin,
+      page.url(),
+    );
+    expect(passage.text).toContain(title);
+    expect(passage.text).toContain(observation);
+  });
 
   test("a student can open a section from the native disclosure", async ({
     page,

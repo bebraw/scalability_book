@@ -418,7 +418,9 @@ The [optional explanation challenge](/explore/challenge-an-explanation/) uses a 
 Start by predicting the stored event count before and after a recorder restart.
 Keep the checked event counts and your corrected guarantee in existing learning notes.
 
-### Field note — Kirjolab
+### Field note — When passing tests left code ownership unclear
+
+::label[field-note-kirjolab]
 
 In [Kirjolab](/case-studies/kirjolab/), agents helped me reach a scope and level of integration I would not have attempted alone.
 Functional checks made later refactoring safer, but they had not prevented unclear ownership and difficult navigation.

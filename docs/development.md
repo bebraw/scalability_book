@@ -108,6 +108,10 @@ Scientific references live in [bibliography.bib](../bibliography.bib).
 Use `:cite[key]` for a parenthetical citation or `:citet[key]` when the authors form part of the sentence, and place `::bibliography[]` under a `## References` heading in each chapter that cites sources.
 The build fails when a citation key is missing from the bibliography.
 
+For a field note, use a heading at the appropriate level with the prefix `Field note — ` and a title describing the observation.
+The website and PDF set the label and title apart and keep the note's paragraphs in the normal reading flow.
+When retitling a published field note, follow the heading with `::label[old-heading-slug]` to preserve its link.
+
 ScholarMark labels follow the block they identify.
 Use `::label[id]` after a heading, paragraph, table, or figure and refer to it with `:ref[id]`.
 Every book table should place `::caption[Caption text.]` immediately after the GFM table and a unique `::label[table:descriptive-id]` after the caption.

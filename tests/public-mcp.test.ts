@@ -108,6 +108,30 @@ test("passage publication uses rendered prose, nested heading context and public
   assert.equal(equation[0]!.text, "$L = \\lambda W$");
 });
 
+test("a legacy field-note anchor reads the renamed section and its subsections", () => {
+  const page = { url: "/chapters/benchmarking/", title: "Measurement" };
+  const html = `<h2 id="field-note-check-the-output"><span id="field-note-slideotter"></span>Field note — Check the output</h2>
+    <p>Inspect each slide before acceptance.</p>
+    <h3 id="measure-corrections">Measure corrections</h3><p>Count the slides that needed a repair.</p>
+    <h2 id="next-section">Next section</h2><p>Unrelated material.</p>`;
+  const index = exportBookPassages(extractBookPassages(html, page, origin));
+  const canonical = readBookPassage(
+    index,
+    origin,
+    page.url + "#field-note-check-the-output",
+  );
+  const legacy = readBookPassage(
+    index,
+    origin,
+    page.url + "#field-note-slideotter",
+  );
+  assert.equal(legacy.text, canonical.text);
+  assert.match(legacy.text, /Inspect each slide/);
+  assert.match(legacy.text, /Count the slides/);
+  assert.doesNotMatch(legacy.text, /Unrelated material/);
+  assert.equal(index.passages[0]?.url, canonical.url);
+});
+
 test("Worker public MCP ignores credentials and never accesses private bindings", async () => {
   const assetRequests: Request[] = [];
   const env = new Proxy(

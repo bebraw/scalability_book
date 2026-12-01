@@ -413,6 +413,9 @@ function decorateChildren(
     if (child.tagName === "details") {
       decorateOptionalExercise(child, parent, index);
     }
+    if (["h2", "h3", "h4", "b"].includes(child.tagName)) {
+      decorateFieldNote(child, parent, index);
+    }
     decorateElement(child, parent, source, paragraphCounts, numbered);
     decorateChildren(child, source, importsByToken, paragraphCounts, numbered);
   }
@@ -428,21 +431,12 @@ function decorateOptionalExercise(
   const title = plainText(summary);
   if (!title.startsWith("Optional exercise — ")) return;
 
-  let labelIndex = index + 1;
-  let label = parent.children[labelIndex];
-  while (label?.type === "text" && !label.value.trim()) {
-    label = parent.children[++labelIndex];
-  }
-  if (
-    label?.type !== "element" ||
-    !hasClass(label, "semantic-label") ||
-    typeof label.properties.id !== "string"
-  ) {
+  const label = takePostfixLabel(parent, index);
+  if (!label) {
     throw new Error(`Follow "${title}" with ::label[stable-exercise-id]`);
   }
 
   // Browsers open a closed disclosure when a fragment targets its hidden body.
-  parent.children.splice(labelIndex, 1);
   addClass(disclosure, "optional-exercise");
   addClass(label, "optional-exercise-target");
   disclosure.children.splice(1, 0, label);
@@ -458,6 +452,69 @@ function decorateOptionalExercise(
   });
 }
 
+function takePostfixLabel(
+  parent: HastParent,
+  index: number,
+): HastElement | undefined {
+  let next = index + 1;
+  let label = parent.children[next];
+  while (label?.type === "text" && !label.value.trim()) {
+    label = parent.children[++next];
+  }
+  if (
+    label?.type === "element" &&
+    hasClass(label, "semantic-label") &&
+    typeof label.properties.id === "string"
+  ) {
+    parent.children.splice(next, 1);
+    return label;
+  }
+}
+
+function decorateFieldNote(
+  heading: HastElement,
+  parent: HastParent,
+  index: number,
+): void {
+  const prefix = "Field note — ";
+  const start = heading.children.findIndex(
+    (child) => !hasClass(child, "section-number"),
+  );
+  const first = heading.children[start];
+  if (first?.type !== "text" || !first.value.startsWith(prefix)) return;
+
+  // ScholarMark renders fourth-level Markdown headings as standalone bold text.
+  if (heading.tagName === "b") {
+    if (parent.type !== "root") return;
+    heading.tagName = "h4";
+  }
+  addClass(heading, "field-note-heading");
+  first.value = first.value.slice(prefix.length);
+  const title = heading.children.splice(start);
+  heading.children.push(
+    {
+      type: "element",
+      tagName: "span",
+      properties: { className: ["field-note-label"] },
+      children: [{ type: "text", value: "Field note" }],
+    },
+    {
+      type: "element",
+      tagName: "span",
+      properties: { className: ["visually-hidden"] },
+      children: [{ type: "text", value: " — " }],
+    },
+    {
+      type: "element",
+      tagName: "span",
+      properties: { className: ["field-note-title"] },
+      children: title,
+    },
+  );
+  const alias = takePostfixLabel(parent, index);
+  if (alias) heading.children.push(alias);
+}
+
 function decorateElement(
   element: HastElement,
   parent: HastParent,
@@ -469,7 +526,10 @@ function decorateElement(
     decorateParagraph(element, source, paragraphCounts);
   }
 
-  if (/^h[1-3]$/.test(element.tagName)) {
+  if (
+    /^h[1-3]$/.test(element.tagName) ||
+    hasClass(element, "field-note-heading")
+  ) {
     decorateHeading(element, numbered);
   }
 
