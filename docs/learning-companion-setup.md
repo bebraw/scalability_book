@@ -99,8 +99,10 @@ If your course uses the book-hosted workspace, open **My portfolio** there. [Por
 
 ## Start a course coding project
 
-The guided `project` command in companion 0.4.0 prepares the course coding agent and opens it in your application directory.
-Run it from any directory:
+The `project` command in companion 0.4.0 uses the **November 2026 Aalto pilot** profiles.
+For spring 2027, check the model, endpoint and agent setup your instructor publishes for the phase before using the launcher.
+If the assignment matches the pilot profile, run the command below from any directory.
+Otherwise, follow your instructor’s setup instructions. [Pilot profiles and course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md)
 
 ```sh
 npx --yes @scalableweb/companion@0.4.0 project
@@ -119,10 +121,10 @@ A stable version of 0.154.0 or newer is eligible; if Codex is missing, older, a 
 It never updates your global installation.
 Newer versions still need to pass the selected phase's setup check; the version number alone does not prove compatibility.
 
-Establish uses one `zai-org/GLM-5.3-Flash` agent.
-Challenge uses one `Qwen/Qwen3.8-27B-FP8` agent; Compare uses the same Qwen model with a coordinator and at most two workers.
+The pilot’s Establish profile uses one `zai-org/GLM-5.3-Flash` agent.
+Its Challenge profile uses one `Qwen/Qwen3.8-27B-FP8` agent.
+Its Compare profile uses the same Qwen model with a coordinator and at most two workers.
 After Codex opens, give it one bounded task, inspect its file changes and run your application checks yourself.
-The [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) links the manual GLM and Qwen guides with full configurations, phase rules and evidence limits.
 Students already using OpenCode or another harness may keep it with the assigned model, phase rules and a checked, recorded configuration.
 
 To choose the phase and directory directly, or inspect the plan without changing anything:
