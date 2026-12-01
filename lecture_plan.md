@@ -247,7 +247,8 @@ Possible elements:
 - use [Appendix C's HTTP method discussion](https://scalableweb.dev/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) when teams need the distinction between method semantics, response differences, and application-specific retry guarantees;
 - apply Little's Law to a suitable queue or in-flight boundary;
 - connect the discussion to the repeated primary pressure and bounded correctness or recovery investigation required for Challenge;
-- assess a compact documented-incident transfer in this lecture activity, distinguishing source facts, interpretation and project transfer; link its entry from the project index without another detailed incident pressure map.
+- assess how the team's incident entry in B's project evidence distinguishes the facts in the report, the team's interpretation and the lesson for B.
+  Students can cite that entry in their private reflections.
 
 The lecture can lean toward cases, a live pressure-map exercise, or project discussion depending on which form makes the causal chain clearest to the group.
 
@@ -331,17 +332,15 @@ The lecturer can help by asking about boundaries, evidence, trade-offs, alternat
 
 With approximately 50 students, plan for about 17 teams and adapt presentation timing to the actual cohort.
 
-Before Lectures 4 and 7, each team can submit a lightweight **project card** assembled from its existing deliverables:
+Before Lectures 4 and 7, each team can share a **project card** drawn from its existing work.
 
-- one screenshot, diagram, trace, result, or other central artifact;
-- one observed claim supported by evidence;
-- one consequential decision or interpretation;
-- one limitation, surprise, or unresolved question;
-- links to the running application and fuller evidence where available.
+- Show one screenshot, diagram, trace excerpt or result students can interpret on the card.
+- State one claim or decision that evidence supports.
+- Ask classmates one question about a limitation, surprise or alternative explanation.
 
-The cards can be placed in one shared deck, page, or gallery and made available before the lecture.
-They let the lecturer and students notice recurring themes, prepare questions, and reduce time lost while switching between projects.
-They support rather than replace the stage presentations.
+Share the cards in one class deck, page or gallery before the lecture so students can prepare questions.
+During the audit, share each team's frozen submission with its assigned reviewers.
+Once staff open the technical work to the class, add links from the cards to the full evidence and frozen source. [Class browsing](specifications/00_introduction.md#browse-other-groups-submissions)
 
 For a live session with all teams, allow time for the following activities.
 

@@ -198,10 +198,11 @@ npm run dev
 ```
 
 The same server exposes public learning retrieval at `http://127.0.0.1:3000/mcp`.
+With the development server running, use `node scripts/check-public-mcp.ts` in a second terminal to compare three retrieval tasks with the published guide and graph through both protocol eras.
+This check makes no model calls and does not evaluate an external agent's teaching behavior.
+To check a local Worker or a deployed service, pass its full MCP endpoint URL as the argument.
 Run `node --test tests/public-mcp.test.ts tests/concept-export.test.ts tests/explorations.test.ts` for the retrieval boundary and current/legacy MCP client checks.
 For Worker changes, also run `npm run worker:build` and `npx wrangler deploy --dry-run --outdir .local/mcp-worker-dry-run`; exercise the endpoint through `wrangler dev --local` before deployment.
-With a server running, use `node scripts/check-public-mcp.ts http://127.0.0.1:8790/mcp` (or the deployed HTTPS endpoint) to compare three retrieval tasks with the published guide and graph through both protocol eras.
-This check makes no model calls and does not evaluate an external agent's teaching behavior.
 See [the public tool contract](agent-learning-resources.md#public-mcp-server) and [student setup](external-agent-setup.md).
 
 `npm run dev` serves the site locally at `http://127.0.0.1:3000` with **Edit page** available on book pages.
@@ -237,6 +238,7 @@ The deployed site remains read-only because the editing API exists only in the l
 The [shared reading navigation](../site/components/BookNavigation.html) puts the chapter list and the current chapter's outline in one native disclosure.
 Project briefs use the same control for the brief list and section outline.
 Current project headers link Aalto spring 2027 students to MyCourses and students on book-hosted runs to the book workspace.
+The current introduction and Compare brief include the same spring instructions on the page and in the Markdown download.
 Archived headers retain the book workspace link, and their brief navigation stays within the selected edition.
 Case studies use it for the collection, source project and case outline.
 On wide screens both lists scroll independently in the sidebar.

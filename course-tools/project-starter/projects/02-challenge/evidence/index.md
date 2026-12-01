@@ -81,7 +81,9 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 - One bounded correctness or recovery case: _prediction, challenged assumption, actual check and acceptance decision_.
 - Little's Law check: _boundary and consistent observation window; average work in progress L, completion rate λ, time W; whether L ≈ λW is coherent and arrivals/completions sufficiently balanced_.
 - Justified response to a failed assumption or approaching limit: _pattern and its new correctness/failure/operational/recovery obligation; label an unimplemented response as proposed_.
-- Incident-transfer activity: _link the existing source-linked activity and its relevant lesson; no new detailed incident report is required_.
+- Incident-transfer activity: _link the published report and record the team's conclusion here, or link to the same entry in the team's evidence.
+  What signal, response and recovery work did the report describe?
+  Which assumption do you think failed, and what would you check in B?_
 - A–B comparison: _accepted behavior, architecture, tests/gaps, setup/audit friction, elapsed/human effort, model resources, interventions, and optional scope_.
 - Interpretation: _observations, possible explanations and alternatives, practice effects, environment/stack differences, and what this pair cannot establish_.
 

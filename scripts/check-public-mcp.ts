@@ -6,7 +6,7 @@ import {
 import type { PublicBookGraph } from "../shared/book-retrieval.ts";
 
 // Protocol/content acceptance checks. No model call, credentials or learner data.
-const endpoint = new URL(process.argv[2] ?? "http://127.0.0.1:8790/mcp");
+const endpoint = new URL(process.argv[2] ?? "http://127.0.0.1:3000/mcp");
 for (const era of ["modern", "legacy"] as const) {
   const client = new Client(
     { name: "scalableweb-check", version: "1.0.0" },

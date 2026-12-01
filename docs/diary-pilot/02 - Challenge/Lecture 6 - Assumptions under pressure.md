@@ -2,10 +2,9 @@
 
 [Challenge overview](Challenge%20Overview.md)
 
-Use your incident activity here.
-Link the published report.
-Which signal did the operators see, what did they do, and what still needed to recover?
-Which assumption do you think failed, and where would it matter in B? [Incident examples](https://scalableweb.dev/chapters/reality/#what-documented-web-incidents-reveal)
+Your team records its technical conclusion and the published incident report in B's project evidence. [Incident activity](https://scalableweb.dev/chapters/reality/#activity-and-project-evidence)
+You can link to that team entry here.
+Which observation made you reconsider an assumption about B? [Incident examples](https://scalableweb.dev/chapters/reality/#what-documented-web-incidents-reveal)
 
 **What the incident suggests for B.** The report describes [signal or event].
 I think this matters for [part of B] because it assumes [condition].

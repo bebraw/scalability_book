@@ -75,7 +75,7 @@ Use three short notes for the lecture activity or announced equivalent.
 - **Transfer to B.** Where could that assumption fail in your tracker?
   What would you need to check or recover?
 
-Link the source in the activity entry and the entry in B’s evidence index.
+Put your team’s three notes and the source link in B’s evidence index, or link to the team entry there.
 
 <!-- [Sources] book/02_challenge/06_reality.md#what-documented-web-incidents-reveal; specifications/02_challenge.md#apply-runtime-pressure; specifications/grading.md#participation-and-learning-diary-3-points-per-lecture -->
 

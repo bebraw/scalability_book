@@ -231,10 +231,13 @@ Use that diagnosis to choose and test a response in the [Scaling chapter](/chapt
 
 ## Activity and project evidence
 
-In the chapter 6 activity or announced equivalent, briefly connect one documented incident to implementation B: failed assumption, observable signal, response and recovery obligation.
-Link the source and distinguish reported facts, interpretation and proposed transfer.
-Keep this in the activity entry, assessed through the existing activity and diary criteria, and link it from the project index.
-An additional detailed incident pressure map or reproduction is not required.
+During the lecture activity or its announced equivalent, write one short entry for the team's Challenge evidence.
+Link the published incident report.
+What signal did the operators observe, how did they respond, and what still needed to recover?
+Explain which assumption you think failed and where it could fail in B.
+Distinguish the facts in the report from your interpretation and what you propose to check in B.
+Put this entry in B's evidence index or link to it from the index so classmates can read it.
+For your individual lecture reflection, you can cite the team entry in your private diary and explain which assumption you would now test and why.
 
 In the existing A–B project pressure record, repeat the primary pressure and investigate one bounded correctness or recovery case, reusing the engineering session where appropriate.
 Apply Little's Law to one declared conserved-work boundary and connect a failed assumption or limit to a justified response and its new obligation.

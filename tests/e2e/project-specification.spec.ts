@@ -314,6 +314,33 @@ test.describe("project specification", () => {
     expect(source).not.toContain("## Instructor Notes");
   });
 
+  test("carries spring run guidance into the current brief downloads only", async ({
+    page,
+    request,
+  }) => {
+    for (const [brief, guidance] of [
+      ["introduction", "choose a numbered group"],
+      ["compare", "10–15 minute team reflection"],
+    ]) {
+      for (const base of ["/project/", "/project/requirements/2026-11-v2/"]) {
+        await page.goto(`${base}${brief}/`);
+        const download = page.getByRole("link", { name: /Download Markdown/ });
+        const response = await request.get(
+          (await download.getAttribute("href"))!,
+        );
+        expect(response.ok()).toBe(true);
+
+        const htmlText = await page.locator(".project-prose").innerText();
+        const markdown = await response.text();
+        for (const text of [htmlText, markdown]) {
+          expect(text.toLowerCase().includes(guidance)).toBe(
+            base === "/project/",
+          );
+        }
+      }
+    }
+  });
+
   test("keeps the download action legible in the dark theme", async ({
     page,
   }) => {

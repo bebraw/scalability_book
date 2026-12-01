@@ -119,6 +119,9 @@ const projectSpecificationDefinitions = [
     sequence: "Intro",
     slug: "introduction",
     summary: "Three projects and shared course guidelines.",
+    runNote: `**Aalto, spring 2027.** Choose a numbered group in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) or ask staff privately to place you.
+One teammate submits the group project there. Each student submits their own portfolio through the separate private assignment.
+The **Propose a group**, **Assign me a group**, **My progress** and **My portfolio** controls below belong to the book-hosted workspace.`,
   },
   {
     file: "specifications/00_common_project.md",
@@ -151,6 +154,9 @@ const projectSpecificationDefinitions = [
     sequence: "03",
     slug: "compare",
     summary: "Implementation C · declared agent fleet.",
+    runNote: `**Aalto, spring 2027.** After Lecture 9 and the peer audit, record a 10–15 minute team reflection on the three builds.
+Link the recording from the final Compare evidence index your team submits in MyCourses.
+Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/lecture-9/#your-team-s-compare-recording) that fit your experience.`,
   },
   {
     file: "specifications/grading.md",
@@ -338,7 +344,12 @@ const projectSpecifications = await Promise.all(
     return {
       ...definition,
       downloadUrl: `/project/source/${definition.slug || "common-project"}.md`,
-      source,
+      source: definition.runNote
+        ? source.replace(
+            /^# .+$/m,
+            (heading) => `${heading}\n\n${definition.runNote}`,
+          )
+        : source,
       title,
       url,
     };
@@ -1035,8 +1046,6 @@ function renderProjectPage({
   return renderHtmlisp(templates.projectPage, {
     content,
     currentBrief: !archivedEdition,
-    springIntroduction:
-      !archivedEdition && specification.phase === "introduction",
     downloadUrl: specification.downloadUrl,
     nextLink: renderProjectPaginationLink(next, "Next brief"),
     phase: specification.phase,

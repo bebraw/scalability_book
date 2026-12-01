@@ -43,8 +43,9 @@ This is a connection to a public server, not an entry in the public plugin direc
   Make a prediction before opening it, change one control, then explain the observation.
 
 The tools provide concepts, assumptions, common mistakes, passages, activities, graphics and demo instructions.
-The server cannot see your open tab, private notebook, your exercise inputs or conversations, and cannot operate a demo.
-Use the [local companion](/notebook/setup/) for the website's Notebook and Teaching assistant with explicitly shared context and browser tools.
+The public MCP server has access only to published book material.
+Write your prediction and what you observed in your own lecture note. [Obsidian course diary](/diary/)
+To discuss a result with the book’s **Teaching assistant**, connect your local companion and choose what to share. [Companion setup](/notebook/setup/)
 
 Interactive explanations depend on your agent's client.
 An agent-created diagram or simulation should preserve the source assumptions and identify any changes.
