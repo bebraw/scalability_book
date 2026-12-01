@@ -47,5 +47,5 @@ The [common setup evidence](../../../specifications/00_common_project.md), [envi
 The unused `2026-10-v2` snapshots were regenerated in place with the instructor's confirmation that no existing runs need preservation; the numeric rubric remains `2026-10-solo-equivalence-v2`.
 Actual model assignments and publication of the run-specific configuration versions remain instructor preparation work.
 
-The [scope review verification](../../project-specification-scope-review-2026-10-22.md#verification) records the requirement, build, validation, link and browser checks.
+The October review recorded the requirement, build, validation, link and browser checks. [Verification results](https://github.com/bebraw/scalability_book/blob/0371f000cd09fac5f9f21978e37bbdc97961cd3d/docs/project-specification-scope-review-2026-10-22.md#verification)
 These changes are implemented in the repository and locally reviewed; they have not been deployed.

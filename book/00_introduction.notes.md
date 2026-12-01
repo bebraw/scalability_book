@@ -68,4 +68,4 @@ When the available time becomes tight, reduce optional features and extension re
   Do not promise a full handover-and-return cycle.
 - Keep the artifact list aligned with the [common specification](../specifications/00_common_project.md) and the current [Establish](../specifications/01_establish.md), [Challenge](../specifications/02_challenge.md), and [Compare](../specifications/03_compare.md) briefs.
   These own the required comparable evidence and final cross-build analysis.
-- Treat [`docs/three-build-project-direction.md`](../docs/three-build-project-direction.md) as historical design context; it does not override the current course contracts.
+- Use [ADR-039](../docs/adrs/implemented/ADR-039-sequence-model-sizes-and-permit-mixed-fleets.md) for the reasoning behind the large-model, small-model and fleet sequence.

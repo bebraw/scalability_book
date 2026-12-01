@@ -24,19 +24,11 @@ For CS-E4770 in spring 2027, use the [course delivery plan](spring-2027-course-p
 | Reader feedback and moderation                                     | [Feedback setup](feedback-setup.md)                                                                                                          |
 | Highlighted HTML reviews                                           | [Reviewing changes](reviewing-changes.md)                                                                                                    |
 
-## Reviews and plans
-
-These records contain planning context, research rationale or follow-up work; current requirements and implementation belong to the guides and specifications above.
-
-- [Project scope review](project-specification-scope-review-2026-10-22.md): the agreed simplifications and remaining preparation for the pilot.
-- [Latest Obsidian intake](obsidian-content-review-2026-11-24.md) records the 24 November source review and its three book changes.
-- [Feedback hardening](feedback-bot-hardening.md) describes the current limits and options if abuse persists.
-- [Three-build direction](three-build-project-direction.md) and [individual-assessment comparison](individual-assessment-requirements-2026-10-05.md): historical planning and research context; the linked ADRs and current rubric own the decisions.
-
 ## Retiring completed reviews
 
 Remove a completed review report once its substantive findings are incorporated into the owning material and any unresolved work is retained explicitly.
-Update incoming links, keep lasting decisions in ADRs and retain the latest source-intake checkpoint needed for future reviews.
+Update incoming links and keep lasting decisions in ADRs.
+Start the next Obsidian review from the [24 November intake](obsidian-content-review-2026-11-24.md), which records the sources reviewed and the three changes incorporated into the book.
 Generated review output and private experiment records belong under ignored `.local/` as described in the relevant guide.
 
 Earlier reports remain recoverable from Git without a duplicate archive directory:

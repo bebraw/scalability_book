@@ -59,5 +59,5 @@ The [Compare brief](../../../specifications/03_compare.md), rubric, checklist, f
 Actual C fleet work and actual-run evidence remain separate requirements, and the optional live procedure retains its matching and resource controls.
 The supplied evidence package remains instructor preparation work; contract implementation does not establish that observations or a runnable package have been prepared.
 
-The [scope review verification](../../project-specification-scope-review-2026-10-22.md#verification) records the requirement, build, validation, link and browser checks.
+The October review recorded the requirement, build, validation, link and browser checks. [Verification results](https://github.com/bebraw/scalability_book/blob/0371f000cd09fac5f9f21978e37bbdc97961cd3d/docs/project-specification-scope-review-2026-10-22.md#verification)
 These changes are implemented in the repository and locally reviewed; they have not been deployed.

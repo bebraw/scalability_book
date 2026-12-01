@@ -68,5 +68,5 @@ The [Compare brief](../../../specifications/03_compare.md), [rubric](../../../sp
 The unused `2026-10-v2` snapshots were regenerated together after the instructor confirmed that no existing runs need preservation.
 The required path can satisfy the full-credit wording without an importer; importing data cannot replace the actual-run findings.
 
-The [scope review verification](../../project-specification-scope-review-2026-10-22.md#verification) records the requirement, build, validation, link and browser checks.
+The October review recorded the requirement, build, validation, link and browser checks. [Verification results](https://github.com/bebraw/scalability_book/blob/0371f000cd09fac5f9f21978e37bbdc97961cd3d/docs/project-specification-scope-review-2026-10-22.md#verification)
 These changes are implemented in the repository and locally reviewed; they have not been deployed.

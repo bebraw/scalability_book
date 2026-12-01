@@ -70,10 +70,10 @@ The note replaces the model ranking premise with local/comparison/fleet setups a
 
 [Common Contract](../../../specifications/00_common_project.md), [Establish](../../../specifications/01_establish.md), [Challenge](../../../specifications/02_challenge.md), [Compare](../../../specifications/03_compare.md), [trace fixture](../../../specifications/examples/fleet-trace/README.md), [course plan](../../../course_plan.md), and [publication configuration](../../../site.config.jsonc) implement the design.
 [Project-specification browser tests](../../../tests/e2e/project-specification.spec.ts) cover publication; [fixture tests](../../../tests/fleet-trace-example.test.ts) validate the supplied trace.
-[The direction note](../../three-build-project-direction.md) preserves the original reasoning and historical follow-up list.
 
 ## Historical evidence
 
+- The original design set out the comparison risks and the choices still open during the redesign. [Historical direction note](https://github.com/bebraw/scalability_book/blob/bfc298d54a8a410d64bb2f474c015ceb30dc6240/docs/three-build-project-direction.md#threats-to-a-fair-comparison)
 - [2026-07-25: adopt three comparable builds](https://github.com/bebraw/scalability_book/commit/b4cc80e0d5c5dea9d01d2faa0d822dcc1f4fbc93).
 - [2026-07-25: replace project specifications](https://github.com/bebraw/scalability_book/commit/a53e40aec5dcb7ff84b58612966073acc8c17479).
 - [2026-07-27: align the book's three-part narrative](https://github.com/bebraw/scalability_book/commit/be62eb75f0d8b9e0c0e5ad519e586e4feaedb96e).

@@ -1,8 +1,7 @@
 # Prepare my phase portfolio
 
-Open **My portfolio** in the course workspace and select your phase.
 Use this page to pick material, or copy it to make a private working draft.
-Take only the passages and attachments you want course staff to see. [Course workspace](https://scalableweb.dev/course/)
+Take only the passages and attachments you want course staff to see.
 
 | Selected phase                                          | Portfolio Lecture 1                                                            | Portfolio Lecture 2                                                                       | Portfolio Lecture 3                                                                        |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -12,14 +11,15 @@ Take only the passages and attachments you want course staff to see. [Course wor
 
 ## Select a lecture entry
 
-The workspace labels entries by course lecture number, from 1 to 9.
+Label entries by course lecture number, from 1 to 9.
 The Obsidian draft also gives each lecture’s position within its phase.
-Submit an idea or a connection for seven different lectures across your three portfolios.
+The current rubric calls for an idea or a connection for seven different lectures across your three portfolios.
+If your run uses an earlier rubric, follow the edition supplied by your instructor. [Assessment rubric](https://scalableweb.dev/project/grading/)
 For participation points, identify your live participation or announced remote equivalent and its evidence.
 Choose one concrete idea, failure, model or trade-off from the entry.
 Which observation, earlier assumption or decision gives that idea meaning in your project?
 
-You can paste an excerpt into the matching field.
+You can include a written excerpt.
 For audio or video, attach the chosen file and describe its relevance.
 Use source links that staff can open outside your vault.
 
@@ -33,5 +33,11 @@ Use source links that staff can open outside your vault.
 - **A decision you influenced.** Which consequential decision did you challenge, test or review?
   Link the evidence and explain the outcome.
 
-Saving a portfolio draft or uploading a file gives course staff access to that material.
-Choose **Submit portfolio** by the announced individual deadline and check its status in the workspace. [Portfolio walkthrough](https://scalableweb.dev/diary/#prepare-material-for-your-portfolio) · [Assessment rubric](https://scalableweb.dev/project/grading/)
+## Submit your selections
+
+**Aalto, spring 2027.** In CS-E4770, open the individual portfolio assignment for Establish, Challenge or Compare using the name published on the course page.
+Submit your selected entries and confidential peer feedback by the individual deadline and check the submission status there. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+
+**Courses using the book-hosted workspace.** Open **My portfolio** and choose the phase.
+Staff can read saved drafts and uploaded files there.
+Choose **Submit portfolio** and check its status. [Book-hosted course workspace](https://scalableweb.dev/course/) · [Portfolio walkthrough](https://scalableweb.dev/diary/#prepare-material-for-your-portfolio)

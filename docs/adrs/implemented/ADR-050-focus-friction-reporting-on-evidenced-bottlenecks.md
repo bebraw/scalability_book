@@ -51,5 +51,5 @@ The [common engineering evidence](../../../specifications/00_common_project.md),
 The eight categories are prompts, and the incoming/outgoing audit protocol and reports remain required.
 A proposed follow-up is distinguished from an achieved improvement, and exhaustive category coverage is unnecessary for full credit.
 
-The [scope review verification](../../project-specification-scope-review-2026-10-22.md#verification) records the requirement, build, validation, link and browser checks.
+The October review recorded the requirement, build, validation, link and browser checks. [Verification results](https://github.com/bebraw/scalability_book/blob/0371f000cd09fac5f9f21978e37bbdc97961cd3d/docs/project-specification-scope-review-2026-10-22.md#verification)
 These changes are implemented in the repository and locally reviewed; they have not been deployed.

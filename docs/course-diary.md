@@ -3,7 +3,8 @@
 Your course diary gives you one note per lecture.
 Keep a prediction, a passage from the book and what you later found out together.
 At the end of each phase, choose the entries you want to share in your individual portfolio.
-For the diary requirement, submit an idea or a connection from at least seven different lectures across the course.
+The current rubric requires an idea or a connection from at least seven different lectures across the course.
+If your run uses an earlier rubric, follow the edition supplied by your instructor.
 
 ## Start with the first lecture
 
@@ -23,7 +24,8 @@ On Windows, run the installer.
 On macOS, open the downloaded file and drag Obsidian into **Applications**.
 On Linux, choose the package for your distribution. [Download Obsidian](https://obsidian.md/download) · [Installation instructions](https://obsidian.md/help/install)
 
-Download the starter files as well.
+For spring 2027 at Aalto, use the course diary ZIP from the CS-E4770 MyCourses page when staff publish it there. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+The public starter below also works for writing your notes.
 In your Downloads folder, double-click the ZIP on macOS or right-click it and choose **Extract All** on Windows.
 On Linux, use your file manager’s extract action. [Download the course diary (.zip)](/downloads/course-diary.zip)
 
@@ -124,7 +126,10 @@ Under the quote, add why you kept it or what you plan to check.
 
 ## Discuss your thinking with classmates
 
-Select your own words in a saved diary note, right-click and choose **Use as my initial thinking**.
+For spring 2027 at Aalto, use the discussion forum your instructor announces on the course page.
+Post the question or observation you want to share. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+
+If your instructor uses the book’s peer discussion, select your own words in a saved diary note, right-click and choose **Use as my initial thinking**.
 Review the book passage and choose **Open class discussion**.
 Only the reference to your saved attempt travels with you.
 Sign in to your course and choose **Reveal peer inquiry** to see threads for that reading.
@@ -162,7 +167,10 @@ Below the result, explain what the displayed p95 tells you about those requests.
 
 ## Discuss a question with the TA
 
-With the desktop plugin, select a few lines of your diary, right-click and choose **Discuss with the course TA**.
+For questions about your spring 2027 Aalto coursework, contact a teaching assistant through the staff contact listed in MyCourses.
+Use an Aalto-approved service for AI assistance with student work.
+
+To try the optional desktop assistant with a public book example, select a few lines in your diary, right-click and choose **Discuss with the course TA**.
 Review the excerpt and add your question, for example, “Would my measurement catch slow cache misses?”
 Choose **Open course TA**.
 Keep this vault open while you use the assistant.
@@ -181,18 +189,25 @@ Identify any assistant wording you keep.
 
 ## Prepare material for your portfolio
 
-1. Open **04-Portfolio** and choose a phase.
-   Its table maps each phase’s three portfolio entries to the course lecture numbers shown in the workspace.
-   Select a passage or recording from each entry you want to include.
-   To collect passages as you go, select text in a lecture note or its linked exercise note, open the command palette with **Ctrl+P** or **Cmd+P**, and choose **Course diary: Prepare portfolio excerpt**.
-   If the plugin cannot identify a single lecture, choose one when prompted.
-   Review the selected text and choose **Add to private draft** to keep it in a file such as **Portfolio - Establish** in your vault.
-   Check what the phase requires for participation, self-assessment, feedback and a decision you influenced. [Assessment rubric](/project/grading/)
-2. Sign in to the [course workspace](/course/), select your course and phase, then open **My portfolio**.
+Open **04-Portfolio** and choose a phase.
+Select the passages or recordings you want staff to assess, and label each with its course lecture number.
+To collect passages as you go, select text in a lecture note or its linked exercise note, open the command palette with **Ctrl+P** or **Cmd+P**, and choose **Course diary: Prepare portfolio excerpt**.
+If the plugin cannot identify a single lecture, choose one when prompted.
+Review the selected text and choose **Add to private draft** to keep it in a file such as **Portfolio - Establish** in your vault.
+Check what the phase requires for participation, self-assessment, feedback and a decision you influenced. [Assessment rubric](/project/grading/)
+
+**Aalto, spring 2027.** Sign in with your Aalto account.
+In CS-E4770, open the current phase and choose its individual portfolio assignment by the name published by staff.
+Submit your selections and private feedback by the individual deadline, then check the submission status in MyCourses.
+One teammate submits the group’s technical project through the separate group assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+
+**Courses using the book-hosted workspace**
+
+1. Sign in to the [book-hosted course workspace](/course/), select your course and phase, then open **My portfolio**.
    Paste your chosen excerpts into the matching fields.
    For written, audio or video files, choose **Attach written, audio or video evidence**, select the uploaded attachment and explain its relevance.
    Use links that staff can open outside your vault.
-3. Check the material and choose **Submit portfolio** by the announced deadline.
+2. Check the material and choose **Submit portfolio** by the announced deadline.
    Check the displayed status. **Save draft** leaves the portfolio in draft.
    Course staff can access saved drafts and uploaded files.
    Keep private entries and confidential peer feedback out of the group's shared technical submission.
@@ -211,7 +226,7 @@ Keep your individual reflections and peer assessments in your personal diary. [S
 
 ## Update the course plugin
 
-[Download Course diary plugin 0.5.0 (.zip)](/downloads/course-diary-plugin-0.5.0.zip) and unzip it outside your vault.
+[Download Course diary plugin 0.5.1 (.zip)](/downloads/course-diary-plugin-0.5.1.zip) and unzip it outside your vault.
 Close Obsidian.
 In your vault’s `.obsidian/plugins/scalableweb-course-diary/` folder, replace just `main.js` and `manifest.json` with the two files from the download.
 Reopen the vault and check the version of **Course diary** under **Settings → Community plugins**.

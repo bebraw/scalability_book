@@ -8,3 +8,5 @@
 
 Which measurement changed what you expected from A?
 If an entry explains a decision in A, keep a link to the relevant run or revision beside it. [Establish brief](https://scalableweb.dev/project/establish/) · [Prepare my portfolio](../04-Portfolio.md)
+
+For spring 2027 at Aalto, submit your selections through the individual portfolio assignment in **Establish**. [Open CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)

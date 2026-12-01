@@ -491,7 +491,7 @@ class CourseDiary extends Plugin {
         : "");
     new Review(this.app, "Prepare portfolio excerpt", (el, modal) => {
       el.createEl("p", {
-        text: `Add to the private draft ${destination}. Review and submit chosen material in My portfolio on the course website.`,
+        text: `Add to the private draft ${destination}. For submission, see ${lecture.phase} Overview. For spring 2027 at Aalto, use the individual portfolio assignment in MyCourses.`,
       });
       el.createEl("pre", { text: markdown });
       modal.action("Add to private draft", async () => {

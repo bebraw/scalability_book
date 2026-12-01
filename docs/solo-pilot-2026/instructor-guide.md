@@ -15,7 +15,7 @@ Use the [study agreement](study-agreement.md) for the calendar and commitments.
 | Final grade reconciliation, registration and pilot conclusions                    |       1–2 h |
 | **Total**                                                                         | **16–23 h** |
 
-The dedicated reference implementation, frozen audit packages, optional benchmark runner and supplied matched-trace package are prepared following the [specification scope review](../project-specification-scope-review-2026-10-22.md).
+The dedicated reference implementation, frozen audit packages, optional benchmark runner and supplied matched-trace package are ready for staff review.
 This preparation and any model infrastructure setup are outside the allowance above; remaining student access, private release and run-specific setup still need scheduling.
 The reference and runner are now locally validated; the [tooling guide](../course-tooling.md#preparation-status--22-october-2026) records their evidence and remaining release work.
 The [department model baseline and matched pair](../course-tooling.md#department-model-configuration) are now verified for the bounded label task; student setup verification, remaining harness details and private evidence release remain to be arranged.

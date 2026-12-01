@@ -275,4 +275,20 @@ If `comments:pull` or `comments:push` fails, run `npx wrangler whoami` and confi
 
 ## 9. Bot Hardening
 
-See [Feedback Bot Hardening](feedback-bot-hardening.md) for the abuse-prevention plan around GitHub login and feedback writes.
+For comments and legacy confusion submissions, the Worker allows up to 10 submissions per GitHub login and 30 per client IP in each ten-minute window.
+Feedback administrators are exempt.
+If either limit is exceeded, the Worker returns HTTP 429 with `Retry-After: 600`.
+The counters expire in KV.
+Concurrent writes can undercount submissions, and readers on a campus network may share an IP address. [Worker implementation](../worker/index.ts) · [Rate-limit tests](../tests/feedback-mcp.test.ts)
+
+If abuse persists, the response depends on what moderators observe.
+Each option below would require implementation.
+
+- If one account repeatedly fills the inbox, allow a moderator to suspend that account's feedback writes temporarily.
+  Use the verified numeric GitHub ID and record the reason, moderator, and expiry privately.
+  Allow early reinstatement and keep course access available.
+- If moderators face a backlog from one account, let them preview and hide selected submissions together.
+  Keep the originals and moderation reasons so the action can be undone.
+  Attribute submissions using verified identity, since display names can change and students can share an IP.
+- If many accounts automate submissions, evaluate a challenge such as Turnstile at the point of submission.
+  Measure the effect on legitimate readers and on moderation time.

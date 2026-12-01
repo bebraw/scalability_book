@@ -79,5 +79,5 @@ The [common harness](../../../specifications/00_common_project.md#6-minimum-proj
 The common harness defines the standard ownership card, and Establish retains starter provenance, material changes and inherited assumptions while making the detailed inventory optional.
 Assessment concerns useful reasoning and actual use, without quotas or a separate point allocation.
 
-The [scope review verification](../../project-specification-scope-review-2026-10-22.md#verification) records the requirement, build, validation, link and browser checks.
+The October review recorded the requirement, build, validation, link and browser checks. [Verification results](https://github.com/bebraw/scalability_book/blob/0371f000cd09fac5f9f21978e37bbdc97961cd3d/docs/project-specification-scope-review-2026-10-22.md#verification)
 These changes are implemented in the repository and locally reviewed; they have not been deployed.

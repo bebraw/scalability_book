@@ -77,5 +77,5 @@ The [common pressure protocol](../../../specifications/00_common_project.md), ph
 The chapter 6 activity owns the incident-transfer assessment, linked from the project index without an additional detailed incident pressure map or new passing minimum.
 The conditional arrival-controlled procedure, measurement repetitions, formal models, deployment and honest failed-outcome accounting remain required where applicable.
 
-The [scope review verification](../../project-specification-scope-review-2026-10-22.md#verification) records the requirement, build, validation, link and browser checks.
+The October review recorded the requirement, build, validation, link and browser checks. [Verification results](https://github.com/bebraw/scalability_book/blob/0371f000cd09fac5f9f21978e37bbdc97961cd3d/docs/project-specification-scope-review-2026-10-22.md#verification)
 These changes are implemented in the repository and locally reviewed; they have not been deployed.

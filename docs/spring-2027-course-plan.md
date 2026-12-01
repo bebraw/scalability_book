@@ -17,12 +17,14 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 ## Before the first lecture
 
 - **Fri 11 Dec 2026.** Agree who handles group formation, technical support and grading.
-  Prepare the Establish group assignment and private portfolio assignment in MyCourses.
+  Prepare the Establish group assignment and private portfolio assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+  In the diary ZIP for this run, add the portfolio assignment’s published name and direct link to **Start here**, **Establish Overview** and **04-Portfolio**.
+  Repeat for Challenge and Compare as their assignments open.
 - **During the December pilot.** Ask the pilot student to try the optional project starter, from setup to checking that a newly created workspace survives a restart.
   Note where they need help understanding the task or checking the result, and use that observation to revise the first-week instructions. [Project starter](../course-tools/project-starter/README.md)
 - **Fri 18 Dec.** Rehearse one Establish hand-in in MyCourses with fictional teams.
   Have one team submit, its assigned reviewers download that exact revision and return an audit, and a classmate try to open it before and after the audit window closes.
-  Have a student submit a private portfolio and staff return feedback.
+  Have a student open the distributed diary ZIP, follow its Establish link through Aalto sign-in, submit a private portfolio and check the returned staff feedback.
   Verify that only the student and authorized staff can read the entries, confidential assessment and individual scores.
 - **Mon 21 Dec.** Publish the assessment criteria in the MyCourses syllabus, including the agreed late-work rule and how to request an extension.
   This is three weeks before Lecture 1. Explain the rule again at the opening lecture. [Aalto syllabus timing](https://www.aalto.fi/en/programme-directors-handbook/curriculum-information-about-study-units-and-study-unit-implementations) · [Aalto assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university)

@@ -63,7 +63,7 @@ A bounded cross-team audit should preserve the unfamiliar-system lesson: another
 
 The course requirements consist of a [common application contract](specifications/00_common_project.md) and separate [Establish](specifications/01_establish.md), [Challenge](specifications/02_challenge.md), and [Compare](specifications/03_compare.md) overlays.
 The course briefs above own the current comparison design and evidence requirements.
-The historical proposal in [`docs/three-build-project-direction.md`](docs/three-build-project-direction.md) records the original rationale and risks.
+[ADR-039](docs/adrs/implemented/ADR-039-sequence-model-sizes-and-permit-mixed-fleets.md) explains the model sequence and the limits of comparing the builds.
 The [spring 2027 delivery plan](docs/spring-2027-course-plan.md) gives the lecture dates, staff rehearsals and submission schedule for the first run.
 
 ## AI development-system comparison

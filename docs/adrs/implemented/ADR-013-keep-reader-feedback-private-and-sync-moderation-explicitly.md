@@ -62,7 +62,7 @@ The implemented moderation-only push avoids overwriting original reader text or 
 
 [Feedback setup](../../feedback-setup.md), [Worker handlers](../../../worker/index.ts), [comment synchronization](../../../scripts/sync-comments.ts), and [the feedback interface](../../../site/scripts/comments.ts) implement these rules.
 [Reader-feedback](../../../tests/e2e/feedback.spec.ts) and [admin-feedback](../../../tests/e2e/feedback-admin.spec.ts) tests exercise visibility and moderation.
-The [bot-hardening document](../../feedback-bot-hardening.md) contains further proposals and is not proof that every proposed measure exists.
+The [feedback guide](../../feedback-setup.md#9-bot-hardening) records the enforced write limits and the options moderators could pursue if abuse persists.
 
 ## Historical evidence
 

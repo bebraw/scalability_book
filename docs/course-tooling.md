@@ -104,8 +104,8 @@ The instructor paused the first timed attempt after approximately 7 minutes 50 s
 Its source, observations and failed new-feature checks are retained; the fleet condition was not started.
 This is interrupted exploratory evidence, with no completed matched contrast or full-budget failure claim.
 The [student discussion proposal](solo-pilot-2026/student-discussion-proposal.md) starts with one ordinary input/storage/display change and adds retry, concurrency and recovery questions in stages.
-Resume with a separately identified task, fresh copies and frozen independent checks after discussing scope with the student.
-The completed supplied-trace package remains preparation work.
+On 23 October the instructor used a new label task, fresh copies and frozen independent checks to complete a matched single-agent and fleet comparison with the department model.
+The resulting student packet is ready for staff review and private release. [Completed matched pair](#completed-matched-pair)
 
 ## Department model configuration
 
@@ -141,7 +141,10 @@ The dated private experiment below remains its own configuration and evidence re
 
 The proxy fixes model routing and request/output limits, consolidates instruction messages, removes unsupported hosted fields and translates collaboration tools.
 The credential bridge adds authentication and the native-thinking control to the final upstream request.
-Preserve these transformations when interpreting the result: naming the model alone does not reproduce the tested coding setup, and direct Codex-to-gateway compatibility has not been established.
+These transformations are part of the October experiment.
+In November, the pilot verified direct Codex access to the same gateway with the Challenge single-agent and Compare two-worker profiles.
+Those profiles use the standard Responses reasoning setting.
+The October proxy explicitly disabled native thinking in the provider request. [Direct setup verification](course-environments/aalto-qwen-codex-2026-11-16.md#verification-and-limits)
 The retained private harness and preflight traces are under `.local/course-preparation/department-2026-10-23/nonthinking/`; the frozen matched configuration and its SHA-256 are under `label-comparison-v2/matched-2026-10-23/`.
 Do not publish that private preparation tree to distribute access instructions.
 
@@ -175,9 +178,9 @@ It also finds an uncovered discrepancy: the form limits labels to 160 characters
 Retain the candidate and that finding unchanged; passing automated checks does not establish full contract conformance.
 The trace also retains failed form-patch attempts and test pipelines that report shell success despite failed checks; final independent validation invokes the test runner directly.
 
-These are calibration and routing observations, not a completed matched comparison or a model-size effect.
-Before a separate matched pair, settle the label rule and acceptance coverage, predeclare a shared aggregate budget informed by the nearly exhausted single-agent allowance, and freeze fresh copies and configuration.
-Keep the calibration outside that pair and discuss the exercise scope with the student.
+The calibration showed that the label rule needed clarification and the single-agent attempt used nearly its entire request allowance.
+The instructor revised the acceptance checks and set a shared request budget for the subsequent pair.
+The calibration sits outside the matched comparison.
 
 ### Label rule and next comparison
 
@@ -219,7 +222,8 @@ The trace also retains shell-quoting failures in the single-agent attempt and a 
 
 Candidate source archives, configuration, independent validation, resource observations, screenshots and the curated student evidence packet stay under the private `label-comparison-v2/matched-2026-10-23/` directory.
 The packet includes the task, check descriptions, compact execution evidence, outcomes and accounting limits; it excludes reference source, credentials and raw prompts/tool output.
-The audit reference and recorded candidates remain unchanged.
+For the spring 2027 course, staff should rehearse the fleet and prepare the student handout by **19 February 2027**.
+Work through the supplied traces with the published instructions and check that students can use a compact run log to explain a fleet failure. [Spring teaching calendar](spring-2027-course-plan.md#teaching-calendar)
 
 The observations show a trade-off in this task: the fleet used more time and requests and produced a better mobile result, with an incomplete worker handoff and usage gap.
 One sequential pair does not establish a general orchestration advantage; shared service load, uncontrolled caching and the prescribed decomposition limit the comparison.

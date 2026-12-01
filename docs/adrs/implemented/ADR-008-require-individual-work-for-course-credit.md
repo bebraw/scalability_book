@@ -84,5 +84,14 @@ Implemented status describes repository behavior, not confirmation of production
 
 ## Historical evidence
 
+The October review drew on three course designs when deciding how to recognize individual work within a group project.
+The thresholds for this course were chosen for its nine lectures and three phases.
+
+- Helsinki’s Software Engineering course required both an accepted group mini-project and at least half the individual exam points to pass. [University of Helsinki grading guide](https://ohjelmistotuotanto-hy.github.io/osa0/#kurssin-arvostelu)
+- Macquarie’s COMP1050 counted active engagement in eight of twelve workshops alongside an overall 50% minimum, with an alternative assessment route for some students who missed the participation threshold. [Macquarie COMP1050, Session 1 of 2023](https://unitguides.mq.edu.au/unit_offerings/156284/unit_guide#delivery-and-resources)
+- Cambridge’s Group Design Project used a compulsory interim self-assessment and a personal report with contribution evidence and peer assessment alongside the group result. [University of Cambridge project guidance](https://group-projects.cst.cam.ac.uk/team-guidance/#how-the-four-ticks-are-awarded)
+
+The October decision and implementation are recorded in these commits.
+
 - [2026-10-05: publish staged submissions and mandatory individual assessment](https://github.com/bebraw/scalability_book/commit/18adbaddc44a130aa06a4911316030760e771c54).
 - [2026-10-05: implement the rubric, gradebook, release checks, and export](https://github.com/bebraw/scalability_book/commit/e8e48c02766ace4525d6c645a285ec4a2f4c15d7).

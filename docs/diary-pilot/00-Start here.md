@@ -67,14 +67,19 @@ Add the date and what you would say now.
 Keeping the earlier prediction gives you something concrete to compare.
 
 At the end of a phase, [prepare your private portfolio](04-Portfolio.md) from passages you choose.
-Across the course, submit an entry for at least seven of the nine lectures.
+For spring 2027 at Aalto, open the current phase in CS-E4770 and submit your selections through its individual portfolio assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+The current rubric calls for entries from at least seven of the nine lectures.
+If your run uses an earlier rubric, follow the edition supplied by your instructor.
 Keep this folder outside the group's project repository.
 For shared specifications, decisions and test results, open your team's project repository as a second vault. [Group work in Obsidian](https://scalableweb.dev/diary/#work-with-your-project-group-in-obsidian)
 The course accepts written, audio and video diaries. [Diary and participation criteria](https://scalableweb.dev/project/grading/#participation-and-learning-diary-3-points-per-lecture)
 
 ## Ask the course TA
 
-When you want a hint or a check on your reasoning, select the part of your entry you want to discuss.
+For spring 2027 at Aalto, use the staff contact in MyCourses for questions about your coursework.
+You can share an observation or question in the forum your instructor announces there.
+
+To try the optional desktop assistant with a public book example, select the passage you want to discuss.
 With the course plugin, right-click the selection, choose **Discuss with the course TA** and review your question.
 For example, “What observation would challenge my explanation?”
 Choose **Open course TA**.
@@ -84,6 +89,6 @@ In the book, paste the reviewed excerpt and choose **Send message** when you are
 Back in your diary, add what you now think or what you still want to check.
 If you keep wording from the assistant, identify it as such.
 
-To talk with classmates, select your saved initial thinking and choose **Use as my initial thinking** from the right-click menu.
+If your course uses the book’s peer discussion, select your saved initial thinking and choose **Use as my initial thinking** from the right-click menu.
 Review the book passage before opening the class discussion.
 You can write a separate question or reply for your group once you are there.
