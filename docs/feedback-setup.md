@@ -10,6 +10,10 @@ This site has two feedback modes:
 Resolved local comments are synced back to Cloudflare KV with an explicit command.
 Local editing does not silently write to production.
 
+The deployed book already has GitHub sign-in and a `COMMENTS_KV` namespace.
+Moderate feedback in the [dashboard](https://scalableweb.dev/admin/feedback/) or use the [local review workflow](#6-local-review-flow) with the namespace ID in the [production configuration](../wrangler.jsonc).
+Steps 1–4 describe how to set up a new installation.
+
 Students can open course-backed peer inquiry from a paragraph’s comment control with **Discuss with classmates**, or through **Teaching assistant → Peer discussion**.
 [Its contract](learning-workspace.md#peer-inquiry-contract) uses course membership and explicit group/cohort audiences, without migrating private feedback.
 Public inquiry offers require author consent and course-staff review; reviewed Markdown is handed to the existing book-editor workflow.
@@ -17,7 +21,8 @@ This does not change the visibility or featuring rules for existing feedback.
 
 ## 1. Create GitHub OAuth App
 
-Create a GitHub OAuth App under your GitHub account or organization:
+For a new installation, register a GitHub OAuth App with its own homepage and callback URL.
+The settings below identify the app for `scalableweb.dev`.
 
 - Application name: `Scalable Web feedback`
 - Homepage URL: `https://scalableweb.dev`
@@ -33,7 +38,9 @@ It requests the `read:user` scope.
 
 ## 2. Create Cloudflare KV Namespace
 
-Create the KV namespace:
+For a new installation, create an empty namespace for reader feedback.
+On the existing site, the configured namespace holds the comments, replies and moderation records.
+Pointing its binding at a new namespace would show an empty inbox. [Backup and restore](backups.md#verify-and-restore)
 
 ```bash
 npx wrangler kv namespace create COMMENTS_KV

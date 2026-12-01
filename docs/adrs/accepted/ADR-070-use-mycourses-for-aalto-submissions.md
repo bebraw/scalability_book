@@ -8,7 +8,7 @@
 
 ## Context and decision
 
-Today the book links students to a hosted course workspace that keeps its own roster, submissions and grades.
+The book offers a hosted course workspace that keeps its own roster, submissions and grades.
 Its backups include a copy on the operator's computer.
 For the spring 2027 Aalto run, teams submit their group projects and students submit their private individual portfolios directly in MyCourses.
 The teaching team chose Aalto's own course workspace to keep assessed work under institutional access and records management.
@@ -50,6 +50,13 @@ Publish activity names, deadlines, the late-work route and a staff contact in th
 4. **Grading.** Record shared project scores and private individual components in MyCourses Grades.
    Apply the published rubric, retain the assessed version and correction history, and have the responsible teacher confirm final results in Sisu. [Aalto grading guidance](https://www.aalto.fi/en/services/mycourses-grading)
 
+## Published student guidance
+
+The public diary guide, current project pages and Lecture 1 orientation direct spring students to the [CS-E4770 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783).
+The [first-lecture walkthrough](../../course-system.md#prepare-the-first-lecture) shows where to find groups, assignments and staff contacts.
+Students can copy exercises and highlights and prepare portfolio excerpts locally.
+The plugin's portfolio confirmation points to the phase overview. [Diary guide](../../course-diary.md) · [Project layout](../../../site/layouts/projectPage.html) · [Orientation](../../../slides/lecture-01-orientation.md) · [Obsidian plugin](../../../packages/obsidian-course-diary/main.js)
+
 ## Student entry points to update
 
 - Distribute a run-specific copy of the starter vault through MyCourses.
@@ -57,13 +64,9 @@ Publish activity names, deadlines, the late-work route and a staff contact in th
   Give the private action a distinct label such as **Submit my Establish portfolio in MyCourses**.
   If a link changes, students can find that Assignment by name on the MyCourses course page.
   Keep URLs free of student identifiers and note text. [Starter vault sources](../../diary-pilot/) · [Download builder](../../../scripts/lib/course-diary-download.ts)
-- Update the public diary guide, project-page submission link, orientation slides and first-lecture walkthrough so an Aalto student can finish without opening a book account.
-  Keep **Copy exercise template**, **Copy highlight** and **Prepare portfolio excerpt** local.
-  Update the plugin's portfolio confirmation to point to the phase note.
-  Route peer discussion to MyCourses without requiring the book's **Reveal peer inquiry** step.
-  Offer a human TA route for questions about student work.
+- Publish the class discussion forum and a human TA contact in MyCourses so students can discuss coursework with their Aalto accounts.
   The optional plugin TA sends selected text to OpenAI.
-  Use only an Aalto-approved service for AI assistance with student work or personal data. [Diary guide](../../course-diary.md) · [Project layout](../../../site/layouts/projectPage.html) · [Orientation](../../../slides/lecture-01-orientation.md) · [Obsidian plugin](../../../packages/obsidian-course-diary/main.js) · [Aalto AI services](https://www.aalto.fi/en/services/ai-services)
+  Use only an Aalto-approved service for AI assistance with student work or personal data. [Aalto AI services](https://www.aalto.fi/en/services/ai-services)
 - Publish this run's submission route in its copy of the course environment sheet.
   If a published assessment requirement changes, issue a new requirements edition so earlier runs retain their agreed briefs. [Course environment sheet](../../../specifications/course_environment.md#publish-the-course-workflow)
 

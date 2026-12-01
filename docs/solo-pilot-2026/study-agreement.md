@@ -20,7 +20,7 @@ Complete three fresh implementations of the same Work Activity Tracker:
 2. **Challenge:** implementation B with an approved small model and a single agent, plus architecture, friction, pressure and A–B analysis.
 3. **Compare:** implementation C with an approved agent fleet, plus actual-run debugging analysis, supplied matched-trace analysis, formal-model analysis, one implemented scaling response, realistic deployment and the final comparison.
 
-Follow the [common specification](../../specifications/00_common_project.md) and the full [Establish](../../specifications/01_establish.md), [Challenge](../../specifications/02_challenge.md) and [Compare](../../specifications/03_compare.md) briefs.
+Follow the October [common specification](../../requirements/2026-10-v2/00_common_project.md) and the full [Establish](../../requirements/2026-10-v2/01_establish.md), [Challenge](../../requirements/2026-10-v2/02_challenge.md) and [Compare](../../requirements/2026-10-v2/03_compare.md) briefs.
 The milestones below summarize the work; the briefs define the complete deliverables and permitted transfer between implementations.
 The required work supports full credit, including grade 5.
 Additional pressure scenarios, trace transformation and import into C, and running your own matched pair are optional explorations within the same budget, with no separate points.

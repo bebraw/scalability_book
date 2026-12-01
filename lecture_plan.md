@@ -27,7 +27,8 @@ The first run should remain adaptable:
 - avoid adding presentation work that is separate from the projects;
 - record after each meeting what landed, what remained unclear, and what should change in the next lecture.
 
-Lectures 4, 7, and 9 are primarily project-presentation sessions.
+Teams present Establish live in Lecture 4 and Challenge live in Lecture 7.
+In Lecture 9, teams discuss decisions across the three builds and revisit the opening word cloud.
 Lectures 4 and 7 reserve only enough additional time to introduce the next project phase and answer immediate practical questions.
 The matching book material can be studied independently and revisited in later discussion when it helps interpret project evidence.
 The remaining lectures develop the ideas and practices that the teams need for the current project phase.
@@ -38,7 +39,8 @@ Before each phase begins, complete the [course environment sheet](specifications
 Establish uses a large-model single agent, Challenge a small-model single agent, and Compare a declared fleet that may use small models, large models, or a mixture.
 Both single-agent models may be department-hosted; frame size and hosting separately, and keep supplied matched small-model trace analysis and any optional live probe distinct from an optional model-assignment comparison.
 Implementation A is submitted before Lecture 4, B before Lecture 7, and C before Lecture 9.
-Schedule the bounded cross-team audit after each submission within the existing project allocation; announce the audit window and probe release separately so setup and change work do not consume presentation time.
+Schedule the bounded cross-team audit after each source freeze within the existing project allocation.
+Teams can use findings from the final discussion and peer audit when they record Compare.
 
 ## Lecture sequence
 
@@ -49,10 +51,10 @@ Protect ten minutes at the end of each for written questions on any topic.
 
 | Minutes | In the room                                                                                                       |
 | ------- | ----------------------------------------------------------------------------------------------------------------- |
-| 0–10    | Introduce Juho and the TAs, then briefly show Moodle, the course workspace and a prepared diary note.             |
+| 0–10    | Introduce Juho and the TAs, then show the spring MyCourses assignments and a prepared diary note.                 |
 | 10–18   | Introduce the Work Activity Tracker and the three builds.                                                         |
 | 18–32   | Show how 153 points map to grades and explain how students assess their own work and give each teammate feedback. |
-| 32–45   | Start group formation and show how a student can propose a group or ask staff to assign one.                      |
+| 32–45   | Help students check or join a numbered group in MyCourses, meet teammates or ask staff privately for a match.     |
 | 45–55   | Take general written questions in Lecture Studio.                                                                 |
 | 55–62   | Collect the class word cloud, invite two students to explain a word and save the result.                          |
 | 62–68   | Introduce the book’s definition, then apply it to the running tracker and the team developing it.                 |
@@ -283,31 +285,16 @@ Possible elements:
 The balance between cases, interactive demonstrations, and project clinics can follow the evidence teams have available.
 Negative or unresolved interventions are worth discussing when the baseline, change, and uncertainty are clear.
 
-### 9. Compare presentations and course reflection
+### 9. Compare discussion and course reflection
 
-Reserve most of the session for teams to present implementation C and their A–B–C comparison.
-Ask teams to emphasize:
+Ask teams to pair up and compare one decision each would make if it had to maintain the tracker next term.
+Each team can use a result, trace or audit finding it already has.
+What did the team observe, and what else could explain it?
+What change in load, staffing or review effort might reverse its choice?
 
-- the strongest observed evidence, including a debugging finding from the actual fleet run that produced C; show C's fleet debugging view only if implemented;
-- one important inference and its alternatives;
-- one proposed response that remains untested;
-- the conditional application and development-workflow decision they would make;
-- the first boundary or question they would investigate next.
-
-Use the presentations to recap the connections among application scalability, development scalability, architecture, measurement, pressure, formal models, and engineering judgment.
-
-Use five minutes of the closing reflection to revisit the Lecture 1 cache case individually.
-Give the same two prompts in order in the remote equivalent.
-
-1. Show the original case.
-   Give students two minutes to answer independently in their private lecture diary, with any earlier entry closed and before using an agent.
-   Ask for their provisional recommendation, first measurement and reason.
-2. Then reveal what staff saw during shift handover.
-   Completed items sometimes still appear as active in the summary.
-   Give students three minutes to explain whether they would keep the cache, what they would measure next and how the result would affect their decision.
-
-During the discussion, invite students to compare with their opening entry if they have it, or identify an uncertainty the handover observation raised.
-When reviewing the diaries, look for a connection between a user's decision, an observable effect and evidence that could change the student's recommendation.
+Bring two contrasting cases to the whole class.
+For example, one team may prefer the build that handled more requests while another values how easily it recovered from a failed change.
+Invite classmates to identify the assumptions behind each choice and a measurement that would help them decide.
 
 Ask **“What is scalability to you?”** again.
 Collect the new words before showing the class its first answers.
@@ -320,11 +307,18 @@ Compare the two views and discuss:
 - which apparent certainties disappeared;
 - what the class still does not know.
 
-Leave time for individual and group reflection on the course and the three projects.
+**After class.** Offer the two-part cache prompt in the [private Lecture 9 diary note](docs/diary-pilot/03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md), including to students using the remote equivalent.
+Students first record their recommendation, first measurement and reason independently.
+They then open the handover observation and reconsider their answer before rereading their Lecture 1 entry.
+They can also choose an idea from the discussion for their portfolio.
+
+**After the peer audit.** Each team records a 10–15 minute reflection and links it from the final Compare evidence index in MyCourses.
+Teams choose their own topics and order.
+The [recording prompts](docs/spring-2027-course-plan.md#compare-recording-guidance-for-students) offer starting points.
 
 ## Project presentations
 
-The presentation format can remain flexible during the first run.
+The live presentation format for Establish and Challenge can follow the size of the cohort.
 The number of teams will determine whether presentations are short demonstrations, longer discussions, or a mixture of stage presentations and a gallery format.
 
 A useful default is to ask each team to show one working path, one piece of evidence, one consequential decision, and one unresolved question.
@@ -337,7 +331,7 @@ The lecturer can help by asking about boundaries, evidence, trade-offs, alternat
 
 With approximately 50 students, plan for about 17 teams and adapt presentation timing to the actual cohort.
 
-Before Lectures 4, 7, and 9, each team can submit a lightweight **project card** assembled from its existing deliverables:
+Before Lectures 4 and 7, each team can submit a lightweight **project card** assembled from its existing deliverables:
 
 - one screenshot, diagram, trace, result, or other central artifact;
 - one observed claim supported by evidence;
@@ -349,15 +343,14 @@ The cards can be placed in one shared deck, page, or gallery and made available 
 They let the lecturer and students notice recurring themes, prepare questions, and reduce time lost while switching between projects.
 They support rather than replace the stage presentations.
 
-When every team presents at every checkpoint, a workable default is:
+For a live session with all teams, allow time for the following activities.
 
 1. **Team presentations, approximately 68 minutes.** Give each of about 17 teams four minutes, including a brief clarifying question or transition.
 2. **Shared interpretation, approximately 10 minutes.** Collect questions and comparisons during the presentations, then discuss recurring themes or two particularly useful contrasts rather than opening a long question period after every team.
-3. **Phase transition.** In Lectures 4 and 7, use the remaining planned time and, when useful, part of the 15-minute margin to introduce the next project.
-   Lecture 9 can use this time for the final word cloud and reflection.
+3. **Phase transition.** Use the remaining planned time and, when useful, part of the 15-minute margin to introduce the next project.
 
 This deliberately gives the presentation-focused lectures a different balance from the other meetings.
-The architecture, fleet, and recap chapters do not also need to be delivered as condensed lectures during the same session.
+Students can revisit the architecture and fleet chapters when those readings help explain a project result.
 
 If some projects need deeper discussion, rotating spotlight presentations remain an alternative.
 Every team can still provide a short update, while a few teams receive a longer question period because their results expose a useful contrast, failure, or unresolved issue.
@@ -369,8 +362,7 @@ A short plenary then brings forward contrasting results or questions that occurr
 The presentation focus can change by phase:
 
 - **Lecture 4:** one working path, one bounded scalability claim or baseline observation, and one surprise from implementation A;
-- **Lecture 7:** one consequential A–B difference, the evidence for it, and one alternative explanation;
-- **Lecture 9:** one conditional decision, the strongest observation supporting it, and the next boundary or question.
+- **Lecture 7:** one consequential A–B difference, the evidence for it, and one alternative explanation.
 
 Teams can rotate speakers across the three phases.
 Neither a project card nor a four-minute stage contribution is meant to summarize the whole submission; each gives the class enough shared evidence to notice patterns and decide what deserves discussion.

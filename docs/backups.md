@@ -37,6 +37,9 @@ Wrangler's full D1 export can temporarily block queries to the course workspace,
 The export determines which immutable R2 uploads belong to this recovery point, including uploaded files students have yet to attach to a submission.
 Uploads committed later belong to the next snapshot.
 
+Adding a storage binding outside the sets recognized by the [backup job](../scripts/backup-book.ts) stops the snapshot before export.
+Account for the two proposed hosted simulation bindings in the job before enabling them in production. [Teacher simulation setup](course-system.md#separate-worker-resources)
+
 ## Verify and restore
 
 Verify after copying a snapshot, and before a restore:

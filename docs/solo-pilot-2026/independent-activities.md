@@ -21,7 +21,7 @@ For every activity, record its number, what you did and a link to the observatio
 Add a short diary entry identifying one concrete idea and its connection to project evidence, an assumption or a decision.
 Written, audio and video entries are supported.
 One compact entry can contain both the completion record and the diary, with the two identified separately.
-Activity completion and the two diary criteria are scored separately under the [rubric](../../specifications/grading.md#participation-and-learning-diary-3-points-per-lecture).
+Activity completion and the two diary criteria are scored separately under the [October rubric](../../requirements/2026-10-v2/grading.md#participation-and-learning-diary-3-points-per-lecture).
 
 ## Establish activities due 16 November
 

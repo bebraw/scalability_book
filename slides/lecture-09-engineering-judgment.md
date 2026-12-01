@@ -8,10 +8,11 @@ title: "Lecture 9: Engineering judgment"
 
 ## Lecture 9 · Compare
 
-Present your team's choice of architecture and development workflow for a specific situation.
-Which observation most influenced that choice?
+Pair up with another team.
+If you had to maintain the tracker next term, which build would each team choose?
+Which observation most influenced your choice?
 
-<!-- [Sources] lecture_plan.md#9-compare-presentations-and-course-reflection; specifications/03_compare.md#final-comparison -->
+<!-- [Sources] lecture_plan.md#9-compare-discussion-and-course-reflection; specifications/03_compare.md#final-comparison -->
 
 ---
 
@@ -104,7 +105,7 @@ The decision should name who owns its operational and correction obligations.
 
 # What did the fleet record explain?
 
-- Present one debugging finding from the actual fleet run that produced C.
+- Think of one debugging finding from the fleet run that produced C.
   What would a reader of the final code have missed?
 - Which observation supports your explanation?
   What else could account for it?
@@ -114,14 +115,14 @@ The decision should name who owns its operational and correction obligations.
 Use the supplied matched pair to discuss what changed under its recorded conditions.
 Keep those results separate from your team's B–C comparison.
 
-<!-- [Sources] lecture_plan.md#9-compare-presentations-and-course-reflection; specifications/03_compare.md#final-comparison -->
+<!-- [Sources] lecture_plan.md#9-compare-discussion-and-course-reflection; specifications/03_compare.md#final-comparison -->
 
 ---
 
 # Complete the Compare record
 
-C was due before class.
-Add the independent audit report and your response to the group record.
+C’s source was due before class.
+Once you receive the independent audit, add the report and your response to your team’s evidence index.
 
 | Evidence index         | What to link                                                                                                             |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -134,47 +135,44 @@ Add the independent audit report and your response to the group record.
 
 ---
 
-<!-- in-class-only -->
-
-# Would you keep the cache?
-
-A team added a cache to its workspace summary.
-It now reuses a saved copy and the team reports that the page loads twice as fast.
-
-> What would you need to know before recommending that they keep the cache?
-
-Take two minutes on your own, before using an agent or rereading any earlier entry.
-In your private lecture diary, record your provisional recommendation, what you would measure first and why.
-
-<!-- [Sources] lecture_plan.md -->
-
----
-
-<!-- in-class-only -->
-
-# What changes at handover?
-
-During shift handover, completed items sometimes still appear as active in the summary.
-
-Would you keep the cache?
-What would you measure next, and how would the result affect your decision?
-
-Take three minutes to finish your diary response on your own.
-For discussion, compare with your Lecture 1 reasoning if you have it, or name one uncertainty the handover observation raised.
-
-<!-- [Sources] lecture_plan.md -->
-
----
-
 # Which idea changed for you?
 
-Revisit the opening word cloud.
-Which word would you keep, replace or add after the three builds?
+**What is scalability to you?** Send a word or short phrase to the class cloud.
 
-Submit your **private Compare portfolio** by the published deadline.
-Label each diary entry by lecture.
-In your self- and peer-assessment, link the evidence for a decision you challenged, tested or reviewed and explain the outcome.
-Check that your submitted portfolios include diary entries for at least **seven different lectures**.
-An idea from today’s discussion or a connection to your project can be your Lecture 9 entry.
+When both clouds are on screen, compare today’s words with January’s.
+Which word means something different to you now?
+What happened in one of your builds that explains the change?
 
-<!-- [Sources] lecture_plan.md#9-compare-presentations-and-course-reflection; specifications/grading.md#mandatory-individual-work; specifications/grading.md -->
+<!-- [Sources] lecture_plan.md#9-compare-discussion-and-course-reflection -->
+
+---
+
+# Your team’s Compare recording
+
+After class and the peer audit, record a **10–15 minute team reflection**.
+Choose the questions that fit your experience, in any order.
+
+- Which measurement or failure made you rethink a decision?
+- Did another team’s question or an audit finding change your interpretation?
+- Which build would you maintain, and what would change your mind?
+
+Link the recording from your team’s final Compare evidence index in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
+
+<!-- [Sources] docs/spring-2027-course-plan.md#compare-recording-guidance-for-students -->
+
+---
+
+# Your private Compare portfolio
+
+After class, your Lecture 9 diary note offers a two-part cache question.
+You can also use an idea from today’s discussion or a connection to your project.
+
+Label each selected diary entry by lecture.
+Check that your three portfolios together cover at least seven different lectures.
+
+Include your self- and peer-assessment.
+Link the evidence for a decision you challenged, tested or reviewed and explain the outcome.
+
+Submit your selections through the individual Compare portfolio assignment in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
+
+<!-- [Sources] specifications/grading.md#mandatory-individual-work; docs/spring-2027-course-plan.md#proposed-hand-ins-and-feedback -->

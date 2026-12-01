@@ -108,8 +108,21 @@ test("a tablet reader can navigate within the published project edition", async 
 }) => {
   const edition = "/project/requirements/2026-10-v2/";
   await page.setViewportSize({ width: 1024, height: 844 });
+  await page.goto("/project/introduction/");
+  const myCourses = page.getByRole("link", {
+    name: /Aalto spring 2027.*MyCourses/,
+  });
+  await expect(myCourses).toBeVisible();
+  await expect(myCourses).toHaveAttribute(
+    "href",
+    "https://mycourses.aalto.fi/course/view.php?id=50783",
+  );
+  const workspace = page.getByRole("link", {
+    name: "Book-hosted submissions and grades",
+  });
+  await expect(workspace).toHaveAttribute("href", "/course/");
   await page.goto(edition + "establish/");
-  const workspace = page.getByRole("link", { name: "Submissions & grades" });
+  await expect(myCourses).toHaveCount(0);
   await expect(workspace).toBeInViewport({ ratio: 1 });
   await expect(workspace).toHaveAttribute("href", "/course/");
   const navigation = page.getByRole("complementary", {

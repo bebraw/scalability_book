@@ -89,7 +89,7 @@ Teams can draw on the discussion and subsequent audit when they record.
 
 After Lecture 9, offer the opening cache question as a private diary prompt for the Compare portfolio.
 Students first record whether they would keep the cache and what they would measure.
-Then they consider the shift-handover observation and compare their reasoning with their January entry.
+Then they open the shift-handover observation and compare their reasoning with their January entry. [Lecture 9 teaching notes](../lecture_plan.md#9-compare-discussion-and-course-reflection) · [Lecture 9 diary note](diary-pilot/03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md)
 
 ### How much deployment to require
 
@@ -184,8 +184,7 @@ Use a demo, trace or result from your existing evidence wherever it helps the au
 - Name the staff contact for each phase and confirm that the marking team can meet the feedback targets, including time to watch the Compare recordings.
 - Decide how teams attach or link their Compare recordings in MyCourses and who can view them.
   Set the time of day for the audit, final evidence and portfolio deadlines.
-- Prepare the spring Lecture 9 slides for team discussion and the word cloud.
-  Move the two cache prompts to the after-class diary instructions and give teams the recording brief in MyCourses. [Lecture 9 teaching notes](../lecture_plan.md#9-compare-presentations-and-course-reflection) · [Lecture 9 diary note](diary-pilot/03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md) · [Compare brief](../specifications/03_compare.md)
+- Publish the [recording guidance](#compare-recording-guidance-for-students) with the Compare group assignment in MyCourses.
 
 ## After marking Compare
 

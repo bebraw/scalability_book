@@ -21,7 +21,7 @@ Which version would you choose, and why?
 
 **Teaching assistants** · introductions and how to reach us
 
-We’ll show you the course Moodle, the [workspace](https://scalableweb.dev/course/) and a sample diary.
+For spring 2027, sign in with your Aalto account to find staff contacts, group sign-up and assignments. [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
 After class, follow the [diary setup guide](https://scalableweb.dev/diary/).
 
 <!-- [Sources] site.config.jsonc; specifications/course_environment.md#publish-the-course-workflow -->
@@ -69,23 +69,26 @@ What happened?
 
 **Your teammates.** Give each person specific feedback on something you saw them do.
 
-Submit your assessment in your private portfolio each phase.
-Your instructor uses it and the project evidence to assign your individual score.
+In MyCourses, one teammate submits the group project.
+Each of you submits your assessment in the phase’s private portfolio assignment.
+Your instructor uses your portfolio and the project evidence to assign your individual score.
 
 <!-- [Sources] specifications/grading.md#self--and-peer-assessment-12-points-per-phase -->
 
 ---
 
-# Start finding your group today
+# Find your project group
 
-Find two people you could meet for a first build session.
+If you’ve already joined a group, arrange a first build session with your teammates.
 
-In the course workspace, choose **Propose a group** or **Assign me a group**.
-Each proposed member confirms.
+Joining as a pair or trio?
+Each of you chooses the same numbered group in MyCourses.
+Looking for teammates?
+Join a group with an open place or ask the teaching staff privately to match you.
 
-[Group formation guide](https://scalableweb.dev/project/introduction/#shared-work-and-individual-assessment)
+[Open CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
 
-<!-- [Sources] specifications/00_introduction.md#shared-work-and-individual-assessment; docs/course-system.md -->
+<!-- [Sources] docs/spring-2027-course-plan.md#forming-project-groups -->
 
 ---
 

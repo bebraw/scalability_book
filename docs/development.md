@@ -234,8 +234,8 @@ The deployed site remains read-only because the editing API exists only in the l
 
 The [shared reading navigation](../site/components/BookNavigation.html) puts the chapter list and the current chapter's outline in one native disclosure.
 Project briefs use the same control for the brief list and section outline.
-Their headings link to **Submissions & grades**.
-Briefs from an archived requirements edition link to the other briefs in that edition.
+Current project headers link Aalto spring 2027 students to MyCourses and students on book-hosted runs to the book workspace.
+Archived headers retain the book workspace link, and their brief navigation stays within the selected edition.
 Case studies use it for the collection, source project and case outline.
 On wide screens both lists scroll independently in the sidebar.
 Folding the sidebar gives figures and demos more room.

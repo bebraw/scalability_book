@@ -3,8 +3,9 @@
 These Markdown decks are the student reading editions for nine lectures.
 Lecture 1 has two presentations.
 They follow the topic sequence in `course_plan.md`, use the matching book chapter as their primary source, and end with the project evidence students should produce.
-Use `lecture_plan.md` for the actual session format: Lectures 4, 7, and 9 are primarily project presentations.
-Their decks supply preparation, brief framing, and selective discussion prompts; they are not additional full lectures to deliver alongside the presentations.
+Teams present Establish and Challenge live in Lectures 4 and 7.
+Lecture 9 uses small-group comparisons and a closing word cloud.
+Teams record Compare after the lecture and peer audit. [Lecture plan](../lecture_plan.md#9-compare-discussion-and-course-reflection)
 
 Each file uses Marp-compatible frontmatter and `---` slide separators.
 The source comments at the end of each slide are intended to become speaker-note source blocks when the decks are converted to PowerPoint or another presentation format.
@@ -20,7 +21,6 @@ The [self-study modules](../study/README.md) provide separate exercises for the 
 
 The student pages show the slide text in teaching order and omit speaker comments.
 Put `<!-- in-class-only -->` on its own line at the top of a slide to reserve it for the session.
-Lecture 9 uses this marker for the two-stage cache activity so students can record their first answer before the instructor gives the second prompt.
 To release a reserved slide for review after class, remove its marker and publish the revision.
 Run `npm run slides:pdf` to render one 16:9 PDF per deck under `output/pdf/lectures/`.
 To reuse a book diagram, copy its `{{ import "site/includes/…-figure.html" }}` line from the chapter into the slide.

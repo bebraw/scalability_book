@@ -237,8 +237,8 @@ The MCP and dashboard write resolutions to per-issue keys in `COMMENTS_KV`, and 
 | ------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
 | Course records and revision history         | `.local/course.sqlite`                            | Dedicated `COURSE_DB` D1 binding                         |
 | Course source archives and attachments      | `.local/course-files/`                            | Private `COURSE_FILES` R2 binding                        |
-| Teacher simulation and revision history     | `.local/course-simulation/course.sqlite`          | Separate `COURSE_SIMULATION_DB` D1 binding               |
-| Simulation archives and attachments         | `.local/course-simulation/course-files/`          | Separate `COURSE_SIMULATION_FILES` R2 binding            |
+| Teacher simulation and revision history     | `.local/course-simulation/course.sqlite`          | `COURSE_SIMULATION_DB` (D1) when provisioned             |
+| Simulation archives and attachments         | `.local/course-simulation/course-files/`          | `COURSE_SIMULATION_FILES` (R2) when provisioned          |
 | Reader feedback                             | `.local/comments.json`                            | `COMMENTS_KV`                                            |
 | New chapter exercise notes                  | Markdown in the student’s phase folder            | Student-managed files                                    |
 | Private learning diary and portfolio drafts | Markdown in the student’s vault                   | Student-managed files                                    |

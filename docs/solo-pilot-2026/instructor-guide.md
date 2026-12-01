@@ -58,8 +58,11 @@ Confirm the audit windows before fixing the dates with the student.
 - [ ] Agree the study agreement, independent activities, solo assessment equivalents and correction policy; retain the agreed copy privately.
 - [ ] Name the instructor, human reviewer, support contact, communication channel and submission workspace.
 - [ ] Confirm the institution's grade-registration deadline and your availability on 17–18 December and for contingencies on 21–23 December.
-- [ ] Create or select the actual course run with requirements `2026-10-v2` and rubric `2026-10-solo-equivalence-v2`.
-      Record the approved one-person allocation for each phase using the [solo operating flow](../course-system.md#solo-route-across-all-three-phases).
+- [ ] Before using the book gradebook, select the existing pilot run.
+      In **Course settings**, verify that **Requirements edition** reads `2026-10-v2` and **Published rubric** reads `2026-10-solo-equivalence-v2`.
+      In the verified run, record the approved one-person allocation for each phase using the [solo operating flow](../course-system.md#solo-route-across-all-three-phases).
+      New runs use the current edition.
+      If you cannot locate the October run or either version differs, collect submissions and return feedback through the agreed private workspace and assess them against the archived October rubric. [Study agreement](study-agreement.md#submission-and-correction-arrangements) · [October rubric](../../requirements/2026-10-v2/grading.md)
 - [ ] Enter the frozen-source, audit and final-evidence deadlines from the agreement, with the Europe/Helsinki timezone.
       Confirm student and staff access to source, audit, final-evidence and private-portfolio submission paths.
 - [ ] Complete the run-specific [environment sheet](../../specifications/course_environment.md) before the affected phase.
@@ -111,7 +114,7 @@ Explain that the weekly update and feedback on the course do not earn or remove 
 The human audit of the student's work and the student's outgoing reference audit are separate obligations in every phase.
 You conduct the incoming human audit; the student conducts the outgoing audit of the supplied reference.
 An agent cannot replace the human reviewer.
-Follow the [common audit protocol](../../specifications/00_common_project.md#10-bounded-cross-team-audit), including the 30-minute change probe after a runnable setup, separate setup timing, retained partial results and a concise friction report.
+Follow the [October audit protocol](../../requirements/2026-10-v2/00_common_project.md#10-bounded-cross-team-audit), including the 30-minute change probe after a runnable setup, separate setup timing, retained partial results and a concise friction report.
 If setup blocks the probe, record that outcome rather than reporting an estimated completion as observed evidence.
 
 | Phase     | Student source freezes | Audit reports due | Discussion  | Final evidence due |
@@ -162,7 +165,7 @@ Recheck the Christmas target if the remaining work no longer fits the student's 
 
 ## Assess and return feedback
 
-Use the retained rubric and agreed solo equivalents in the course gradebook.
+Use the October rubric and agreed solo equivalents in the pilot's verified gradebook or agreed private assessment record.
 Give criterion-level reasons, identify missing evidence and bind the assessment to the relevant submission and portfolio revisions.
 Target phase feedback for **18 November**, **2 December** and **18 December**.
 

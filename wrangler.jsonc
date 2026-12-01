@@ -9,9 +9,8 @@
   // Course sender and incoming forwarding destination stay in Worker secrets:
   // COURSE_EMAIL_FROM and COURSE_EMAIL_FORWARD_TO. The Email Routing rule
   // matches the configured course inbox and sends to this Worker.
-  // Teacher simulation requires separate COURSE_SIMULATION_DB and
-  // COURSE_SIMULATION_FILES resources and COURSE_SIMULATION_ID. Initialize
-  // their matching markers with docs/course-system.md; never alias live bindings.
+  // Before binding hosted simulation storage, update backup coverage and
+  // initialize the separate resources as described in docs/course-system.md.
   // Simulation always uses mock mail, regardless of COURSE_EMAIL_ENABLED.
   "send_email": [{ "name": "COURSE_MAIL" }],
   "vars": {
@@ -50,26 +49,13 @@
     "binding": "ASSETS",
     "run_worker_first": true,
   },
-  // To enable public feedback, create a namespace with:
-  //   wrangler kv namespace create COMMENTS_KV
-  // Then add the binding:
-  // "kv_namespaces": [
-  //   {
-  //     "binding": "COMMENTS_KV",
-  //     "id": "replace-with-comments-kv-namespace-id",
-  //   },
-  // ],
-  // Also configure these as Worker secrets/vars:
-  //   GITHUB_CLIENT_ID
-  //   GITHUB_CLIENT_SECRET
-  //   SESSION_SECRET
-  //   ADMIN_GITHUB_LOGINS (comma-separated GitHub usernames)
   "routes": [
     {
       "pattern": "scalableweb.dev",
       "custom_domain": true,
     },
   ],
+  // Production reader feedback and moderation use this namespace. See docs/feedback-setup.md.
   "kv_namespaces": [
     {
       "binding": "COMMENTS_KV",

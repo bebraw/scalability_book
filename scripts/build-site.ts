@@ -659,7 +659,7 @@ for (const edition of archivedRequirements) {
           previous: specifications[index - 1],
           next: specifications[index + 1],
           navigation: specifications,
-          status: `Archived requirements ${edition.version}`,
+          archivedEdition: edition.version,
         }),
       }),
     );
@@ -1030,10 +1030,13 @@ function renderProjectPage({
   specification,
   tableOfContents,
   navigation = projectSpecifications,
-  status = "Canonical brief",
+  archivedEdition,
 }) {
   return renderHtmlisp(templates.projectPage, {
     content,
+    currentBrief: !archivedEdition,
+    springIntroduction:
+      !archivedEdition && specification.phase === "introduction",
     downloadUrl: specification.downloadUrl,
     nextLink: renderProjectPaginationLink(next, "Next brief"),
     phase: specification.phase,
@@ -1045,7 +1048,9 @@ function renderProjectPage({
       outlineHeading: "In this brief",
       tableOfContents,
     }),
-    projectStatus: status,
+    projectStatus: archivedEdition
+      ? `Archived requirements ${archivedEdition}`
+      : "Canonical brief",
     projectSequence: specification.sequence,
     projectSummary: specification.summary,
     projectTitle: specification.label,

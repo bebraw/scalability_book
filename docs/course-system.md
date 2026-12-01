@@ -728,7 +728,13 @@ The browser flow also checks delayed-save/refresh behavior, mobile layout, acces
 
 ### Separate Worker resources
 
-Provision a new empty D1 database and a new empty private R2 bucket solely for teacher simulation.
+Local rehearsals can use the simulation in `npm run dev` or the separate local Worker configuration below.
+
+For a hosted simulation, first update the [backup job](../scripts/backup-book.ts) to account for the two additional storage bindings and verify that it still captures and restores the existing course and feedback data.
+The job checks the active Worker's storage bindings before taking a snapshot.
+Deploying the simulation bindings with the current job would stop both hosted and full backups. [Backup coverage and verification](backups.md#verify-and-restore)
+
+Once backup coverage is ready, provision a new empty D1 database and a new empty private R2 bucket solely for teacher simulation.
 Add `COURSE_SIMULATION_DB` with `migrations_dir: "course-migrations"`, `COURSE_SIMULATION_FILES`, and a `COURSE_SIMULATION_ID` of 3–64 lowercase letters/digits/hyphens to the production configuration, retaining the independent live bindings.
 Do not reuse existing academic resources or enable remote bindings for local rehearsals.
 Apply the course migrations to the simulation D1 binding, including `0003_simulation_mail.sql`.
