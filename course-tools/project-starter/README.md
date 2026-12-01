@@ -72,7 +72,11 @@ This works with ordinary Markdown and Git, including a graphical Git client.
 
 If the team changes between phases, give the new group its own private repository from the starter and bring over the permitted specifications and written reasoning.
 Keep the previous group's repository with its original members.
-Submit the frozen technical work through **Group submission** in the [course workspace](https://scalableweb.dev/course/).
+
+**Aalto, spring 2027.** One teammate submits the frozen source archive and initial evidence through the group assignment for the current phase.
+Each student submits their own portfolio through the separate individual assignment. [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
+
+**Courses using the book-hosted workspace.** Submit the frozen technical work through **Group submission** for your phase. [Book-hosted workspace](https://scalableweb.dev/course/)
 
 ## Your first working session
 

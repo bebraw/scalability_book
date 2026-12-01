@@ -113,14 +113,13 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-060](implemented/ADR-060-support-student-api-keys-and-guided-companion-setup.md)               | Add named API providers and guided setup; plaintext credential decisions superseded by ADR-061.                                                             |
 | [ADR-061](implemented/ADR-061-store-companion-credentials-in-the-os-keychain.md)                    | Store saved API/Codex credentials in OS stores, retain nonsecret API identity and require explicit environment references for headless use.                 |
 | [ADR-062](implemented/ADR-062-provide-a-course-starter-with-independent-phase-stubs.md)             | Provide an optional executable course starter with shared reasoning and three independent phase stubs.                                                      |
-
-| [ADR-063](implemented/ADR-063-launch-course-coding-agents-from-the-companion.md) | Provide a guided terminal launcher for the verified course coding harness while preserving study-assistant permissions and harness choice. |
-| [ADR-064](implemented/ADR-064-expose-reader-feedback-through-a-private-editorial-mcp.md) | Expose reader feedback and optional issue resolution through an owner credential with account identities omitted. |
-| [ADR-065](implemented/ADR-065-back-up-book-data-to-private-r2.md) | Verify book snapshots locally and keep dated copies in private EU R2. |
-| [ADR-066](implemented/ADR-066-keep-course-diaries-in-obsidian.md) | Keep diaries in student-owned Markdown, link book highlights and discussion, and retain recovery for existing Notebook records. |
-| [ADR-067](implemented/ADR-067-use-the-diary-plugin-for-course-discussion.md) | Let the desktop diary plugin supply a private attempt or run the book’s local assistant, and distribute plugin updates independently of student notes. |
-| [ADR-068](implemented/ADR-068-count-lecture-diary-entries-across-the-course.md) | Require an entry for seven lectures across the course and award individual assessment points toward the total. |
-| [ADR-069](implemented/ADR-069-use-the-lecture-vault-for-study-records.md) | Keep exercise templates, highlights and observed demo results in student-owned lecture notes grouped by phase. |
+| [ADR-063](implemented/ADR-063-launch-course-coding-agents-from-the-companion.md)                    | Provide a guided terminal launcher for the verified course coding harness while preserving study-assistant permissions and harness choice.                  |
+| [ADR-064](implemented/ADR-064-expose-reader-feedback-through-a-private-editorial-mcp.md)            | Expose reader feedback and optional issue resolution through an owner credential with account identities omitted.                                           |
+| [ADR-065](implemented/ADR-065-back-up-book-data-to-private-r2.md)                                   | Verify book snapshots locally and keep dated copies in private EU R2.                                                                                       |
+| [ADR-066](implemented/ADR-066-keep-course-diaries-in-obsidian.md)                                   | Keep diaries in student-owned Markdown, link book highlights and discussion, and retain recovery for existing Notebook records.                             |
+| [ADR-067](implemented/ADR-067-use-the-diary-plugin-for-course-discussion.md)                        | Let the desktop diary plugin supply a private attempt or run the book’s local assistant, and distribute plugin updates independently of student notes.      |
+| [ADR-068](implemented/ADR-068-count-lecture-diary-entries-across-the-course.md)                     | Require an entry for seven lectures across the course and award individual assessment points toward the total.                                              |
+| [ADR-069](implemented/ADR-069-use-the-lecture-vault-for-study-records.md)                           | Keep exercise templates, highlights and observed demo results in student-owned lecture notes grouped by phase.                                              |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

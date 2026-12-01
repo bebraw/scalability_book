@@ -63,7 +63,7 @@ Select useful material for an existing diary/portfolio entry instead of producin
 
 ### Return visit for a learner who chose benchmarking
 
-Use these prompts during the 5–10 minute return visit after a learner has tried [Chapter 3’s “Which requests counted?” exercise](../book/01_establish/03_benchmarking.md#simulated-benchmark-lab).
+Use these prompts during the 5–10 minute return visit for learners who tried the request-counting exercise on their first visit. [Chapter 3’s “Which requests counted?” exercise](https://scalableweb.dev/chapters/benchmarking/#which-requests-counted)
 Show one prompt at a time.
 Let the learner give a verdict and a reason for each before opening their notes or discussing either answer.
 
@@ -103,14 +103,18 @@ Record where each needed help and how long they spent setting up before reasonin
 ### First visit and return
 
 1. Begin on a chapter and find **Diary**.
-   Download the starter, unzip it, open its folder as a vault and choose **Trust author and enable plugins**, then follow the first lecture link.
-   Ask the learner what they would measure before accepting the cache claim.
+   Download the starter, unzip it, open its folder as a vault and choose **Trust author and enable plugins**.
+   For the cache investigation, open the Lecture 1 note and ask what the learner would measure before accepting the speedup claim.
+   If the learner chooses benchmarking, open the Lecture 3 note, try its **Which requests counted?** exercise and record their reasoning.
    Can they find where to write?
-2. Select a passage in the book, copy the highlight and paste it below the prediction.
+2. Select a passage in the book, copy the highlight and paste it below the learner's answer.
    Ask the learner to close the reading and reopen the same section from the note.
    Can they explain where their quote was saved?
-3. On the return visit, present the [benchmarking prompts](#return-visit-for-a-learner-who-chose-benchmarking) before the learner rereads their answer.
-   Can they reopen the lecture by name, find their prediction and saved passage together, and add a dated revision naming what changed their judgment?
+3. On the return visit, ask the learner to recall their reasoning with the note closed.
+   For the cache case, tell them the team measured the speedup only on repeated reads of a cached summary.
+   What would they measure before deciding whether to keep the cache?
+   For learners who tried the request-counting exercise, use the [benchmarking prompts](#return-visit-for-a-learner-who-chose-benchmarking).
+   After answering, can they reopen the lecture by name, find their earlier reasoning and saved passage, and add a dated revision explaining what they would change or stand by?
 4. In Lecture 5, ask learners to revisit an expectation from Establish and compare it with an audit or demonstration.
    Does the prompt elicit a concrete observation?
    Can they preserve their earlier wording while revising their conclusion?

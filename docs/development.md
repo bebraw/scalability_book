@@ -177,7 +177,9 @@ To keep a block of draft material in a chapter without publishing it, wrap it in
 
 ## A section still under consideration
 
-This content remains in the source but is omitted from the rendered page and table of contents. :::
+This draft discusses a case the authors are still reviewing.
+
+:::
 ```
 
 The opening and closing markers must be on their own lines.
@@ -324,7 +326,7 @@ The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the 
 
 The [shared layout](../site/layouts/BaseLayout.html) ends with author credit, **Back to top**, and two groups of links.
 **Book** leads to the contents, cases, demos and concepts.
-**Course** leads to the project briefs, lecture slides, diary guide and course workspace.
+**Course** leads to the project briefs, lecture slides, diary guide and book-hosted workspace.
 These links work without JavaScript.
 The shared layout turns off cross-document view transitions when JavaScript is disabled so a transition cannot intercept the reader’s next click.
 Run `npx playwright test tests/e2e/site-navigation.spec.ts` to check the chapter-list and footer journeys across phone, tablet and desktop widths.
@@ -434,7 +436,8 @@ Published requirements are pinned by run; use [requirements/README.md](../requir
 The build rejects drift from the current archived requirement edition.
 Teacher simulation uses the shared interface with separate adapters and a persistent indicator; local records live in `.local/course-simulation/`.
 See [the simulation guide](course-system.md#teacher-simulation) for manual controls, scoped mock login/clock/reset, Worker resource markers and the dedicated local binding check.
-Compact/larger preparation and grading-review presets use versioned synthetic fixtures; see the guide for expected outcomes, interrupted preparation, the complete three-phase teaching walkthrough and the remaining withdrawal scenario.
+The compact and larger presets use versioned synthetic fixtures.
+The guide covers interrupted preparation, a complete three-phase teaching walkthrough and the [withdrawal scenario in the grading review](course-system.md#grading-review).
 Run `npx playwright test tests/e2e/course-simulation-walkthrough.spec.ts --project=chromium` to verify creation, grouping, all submission/audit/portfolio phases, assessment, release and marked final export through the instructor/student interface.
 
 ## Learning companion
