@@ -26,6 +26,8 @@ Index these additions in the same bundle:
 
 - **Build and validate fresh B:** implement the common core and repeat the shared evidence collection under the small-model constraint.
 - **Explain the architecture:** include B’s architecture hypothesis and updated capability ownership card for the main event workflow.
+- **Investigate an unfamiliar implementation:** [benchmark a released peer A alongside your own frozen A](#benchmark-an-unfamiliar-implementation), then investigate one result with the approved agent.
+  Link the Chapter 6 team entry from B’s evidence index.
 - **Extend the pressure record:** repeat A's primary pressure, investigate one bounded correctness or recovery case, and include the justified response and Little's Law check defined in [Apply runtime pressure](#apply-runtime-pressure).
 - **Compare A and B:** use the [two-workflow comparison](#compare-the-two-single-agent-workflows) to separate observed differences, plausible explanations, alternatives and confounding factors, and what the evidence cannot establish.
 - **Complete the shared evidence:** include the [engineering session](/project/#shared-engineering-sessions), independent audit, and author response.
@@ -114,6 +116,25 @@ Do not present correlation as proof.
 This is a comparison of two engineering cases, not an estimate of the effect of changing the model alone.
 The group has more domain knowledge during Challenge, and this practice effect is part of the comparison's limitations.
 
+### Benchmark an unfamiliar implementation
+
+After the Establish audit closes and staff release the technical submissions, compare the frozen A your team audited with your own frozen A.
+If a peer build is unavailable or its setup blocks you, ask staff for help or a runnable unfamiliar reference.
+This Chapter 6 activity takes place during Challenge, outside the timed change probe.
+
+1. Pick one question about a shared operation, such as how a feed read behaves as its history grows.
+   Run the same bounded benchmark on both revisions.
+   Match the fixture, operation mix, load and measurement window, and record any material differences in the environments.
+   Compare a measure such as latency or throughput alongside the numbers of completed requests and errors or timeouts.
+   Similar results are worth investigating too.
+2. In a separate checkout and agent session, use the approved Challenge agent to trace the relevant request through the unfamiliar code and suggest a possible explanation.
+   Follow the course tool policy for peer source.
+   Check one claim yourself against a specific code path, query, log or follow-up run.
+   Carry the finding into B as a written lesson under the [transfer policy](/project/#8-permitted-transfer-between-implementations).
+3. In one short team entry, identify the revisions and conditions, show the measured result and the evidence you checked, state what could still explain it and name one thing you would test in B.
+   Put the entry in B’s evidence index or link to it there.
+   Each student can cite it from their private diary.
+
 ### Apply runtime pressure
 
 Repeat the primary [pressure](/concepts/#pressure) selected in Establish against implementation B using the same workload and procedure where practical.
@@ -135,9 +156,6 @@ Use the result to interpret the boundary, not to claim a cause of delay or stabi
 Connect one failed assumption or approaching limit to a justified response pattern such as an index, derived view, idempotency boundary, bounded queue, partition, quota, backpressure, rate limit, or graceful degradation.
 At this phase the response may remain a design hypothesis, but name the new correctness, failure, operational, or recovery obligation it would introduce.
 
-Assess the documented incident and its transferable lessons through the chapter 6 lecture activity or announced equivalent, using the existing activity and diary criteria.
-Keep a compact source-linked explanation of the failed assumption, observable signal, response and recovery obligation relevant to B, distinguishing source facts from interpretation and proposed transfer.
-Link the activity entry from this evidence index; an additional detailed incident pressure map or incident reproduction is not required.
 Revisit relevant A decisions and specifications using the fresh build, measurements and audit evidence, preserving the earlier reasoning and phase-specific implementation status.
 For an optional recovery investigation, choose a [Challenge exploration starting point](/explore/#phase-challenge).
 
@@ -160,7 +178,8 @@ A larger implementation B is not automatically a better implementation.
 Build a fresh B under the same transfer policy with the approved small model and one-agent boundary.
 Keep the required common behavior, baseline workload and primary-pressure procedure comparable with A.
 Retain the architecture hypothesis, bounded correctness or recovery case, Little's Law check, ownership card, focused friction entry, both audits and A–B interpretation.
-Link the incident-transfer activity and update the maintained specifications and decision log.
+For the [peer benchmark](#benchmark-an-unfamiliar-implementation), use a released peer A or an unfamiliar reference supplied by the instructor.
+Compare it with your own frozen A, link the activity entry and update the maintained specifications and decision log.
 Report growing domain knowledge and solo human review effort as comparison limitations.
 
 For the engineering session, predict two clients' concurrent transition outcome, challenge the relevant consistency assumption, validate it and discuss the result with the instructor.

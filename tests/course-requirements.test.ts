@@ -46,6 +46,9 @@ test("run checklists link every entry to its pinned owner and reject unsupported
     }
   }
   assert.equal(requirementsFor({}).rubric, "2026-11-individual-evidence-v3");
+  const current = checklistEntries({}, "challenge");
+  assert.ok(current.some((item) => item.id === "b-peer-benchmark"));
+  assert.ok(!current.some((item) => item.id === "b-case"));
   assert.equal(
     requirementsFor({ rubric: "2026-10-solo-equivalence-v2" }).version,
     "2026-11-v1",

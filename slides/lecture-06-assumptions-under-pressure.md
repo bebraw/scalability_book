@@ -63,21 +63,21 @@ Which state and activity events should they observe?
 
 ---
 
-# What can B learn from a documented incident?
+# How does the other tracker handle the same request?
 
-Choose a published incident report, such as one from [the chapter’s incident table](https://scalableweb.dev/chapters/reality/#what-documented-web-incidents-reveal).
-Use three short notes for the lecture activity or announced equivalent.
+Open your frozen Establish build and the frozen A your team audited.
+Try one operation on both, such as reading a workspace summary.
 
-- **Source facts.** What signal did the operators observe?
-  How did they respond?
-- **Your interpretation.** Which assumption failed?
-  What still had to happen for recovery?
-- **Transfer to B.** Where could that assumption fail in your tracker?
-  What would you need to check or recover?
+- **Measure.** Match the data, load and measurement boundary.
+  Which requests completed, and how long did they take?
+- **Explain.** Ask an approved agent to trace the peer’s request path read-only.
+  Check its explanation against code, a trace or another run.
+- **Apply.** What did you learn from a difference or similarity?
+  What will you check in B?
 
-Put your team’s three notes and the source link in B’s evidence index, or link to the team entry there.
+Keep one short entry in B’s evidence index. [Peer benchmark activity](https://scalableweb.dev/chapters/reality/#activity-and-project-evidence)
 
-<!-- [Sources] book/02_challenge/06_reality.md#what-documented-web-incidents-reveal; specifications/02_challenge.md#apply-runtime-pressure; specifications/grading.md#participation-and-learning-diary-3-points-per-lecture -->
+<!-- [Sources] book/02_challenge/06_reality.md#activity-and-project-evidence; specifications/02_challenge.md#benchmark-an-unfamiliar-implementation; specifications/grading.md#participation-and-learning-diary-3-points-per-lecture -->
 
 ---
 

@@ -2,12 +2,15 @@
 
 [Challenge overview](Challenge%20Overview.md)
 
-Your team records its technical conclusion and the published incident report in B's project evidence. [Incident activity](https://scalableweb.dev/chapters/reality/#activity-and-project-evidence)
-You can link to that team entry here.
-Which observation made you reconsider an assumption about B? [Incident examples](https://scalableweb.dev/chapters/reality/#what-documented-web-incidents-reveal)
+Your team benchmarks one operation on its own frozen A and another team's A, checks an agent's explanation and records the result in B’s project evidence.
+You can link to the team entry here. [Peer benchmark activity](https://scalableweb.dev/chapters/reality/#activity-and-project-evidence)
 
-**What the incident suggests for B.** The report describes [signal or event].
-I think this matters for [part of B] because it assumes [condition].
-I could test that assumption by [check].
+What did you expect the unfamiliar tracker to do?
+Which measurement or line of code changed or supported your view?
+What would you check in B?
+
+**What I learned from the other tracker.** I expected [result].
+When we tried [operation], I noticed [observation].
+I would now check [assumption in B] because [reason].
 
 [Lecture slides (draft)](https://scalableweb.dev/slides/lecture-6/) · [Optional self-study](https://scalableweb.dev/learn/pilot/pressure/)

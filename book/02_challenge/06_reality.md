@@ -67,8 +67,7 @@ Treat each reported number as evidence about that system and use the transfer qu
 ::caption[Documented web incidents interpreted as failed assumptions and recovery questions.]
 ::label[table:documented-web-reality-cases]
 
-Use one incident to identify the earliest point where a prepared control could have interrupted propagation.
-Then test that reasoning against a smaller event-tracker failure.
+For optional practice, choose an incident and identify where a prepared control could first have interrupted propagation.
 
 :citet[yuan2014failures] examined 198 severe, developer-confirmed failures in five distributed data systems, including 48 classified as catastrophic.
 Incorrect handling of explicitly signaled errors featured in 92% of that catastrophic subset.
@@ -221,23 +220,31 @@ The broader catalog offers optional investigations within the phase budget:
 - eventual correctness where immediate accuracy is unnecessary,
 - and a deployment or configuration change that must be stopped or reversed.
 
-Choose one documented case and reconstruct it as a chain of trigger, latent condition, propagation, user effect, first useful signal, recovery choice, and residual work.
-Then transfer only the structure of that chain to the event tracker.
-Do not claim that the project has reproduced the source company's scale, infrastructure, or result.
-
 Explain which assumptions differ between implementations A and B and which remain shared.
-A good reconstruction makes failure and recovery obligations visible without trying to solve every possible future problem.
 Use that diagnosis to choose and test a response in the [Scaling chapter](/chapters/scaling/).
 
 ## Activity and project evidence
 
-During the lecture activity or its announced equivalent, write one short entry for the team's Challenge evidence.
-Link the published incident report.
-What signal did the operators observe, how did they respond, and what still needed to recover?
-Explain which assumption you think failed and where it could fail in B.
-Distinguish the facts in the report from your interpretation and what you propose to check in B.
-Put this entry in B's evidence index or link to it from the index so classmates can read it.
-For your individual lecture reflection, you can cite the team entry in your private diary and explain which assumption you would now test and why.
+**How does another team’s tracker behave under the same workload as yours?** During Challenge, revisit the frozen Establish build your team audited and your own frozen A.
+Use separate checkouts for these investigations and keep both codebases out of your fresh B implementation.
+If the assigned build is unavailable or cannot run, record the blocker and ask staff for another frozen build or a runnable reference.
+
+1. Pick one operation, such as reading a workspace summary.
+   Run it on both builds with the same fixture, request count, concurrency and measurement boundary.
+   Use the same machine where practical.
+   Record the two revisions, successful responses, errors or timeouts, and a measure such as latency.
+   Note any setup differences that could affect the result.
+2. Use an agent under the course’s tool and data policy to trace that operation in the unfamiliar code, read-only.
+   Check the agent’s explanation yourself against the cited code, a query trace or a focused rerun.
+   For example, an agent might say a workspace summary is slow because its handler scans every work item.
+   Check the query plan or trace for that request.
+   Did it read all items, only that workspace’s items, or a stored count?
+   Even a confirmed scan leaves open how much of the measured delay it explains.
+   Similar timings also deserve explanation.
+   What can the measurement distinguish, and what remains uncertain?
+3. Keep one short team entry in B’s evidence index, or link it there.
+   Include the benchmark conditions and results, the explanation you checked, and one question or decision this raises for B.
+   For your individual lecture reflection, you can cite the team entry in your private diary and explain which observation changed or supported your own judgment. [Challenge brief](/project/challenge/#benchmark-an-unfamiliar-implementation)
 
 In the existing A–B project pressure record, repeat the primary pressure and investigate one bounded correctness or recovery case, reusing the engineering session where appropriate.
 Apply Little's Law to one declared conserved-work boundary and connect a failed assumption or limit to a justified response and its new obligation.

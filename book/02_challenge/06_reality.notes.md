@@ -1,7 +1,7 @@
 ## Chapter purpose
 
 - Show why local correctness leaves production assumptions untested.
-- Ground failure and recovery in documented incidents from Discord, GitHub, Fastly, and Cloudflare.
+- Use published incidents as optional examples of failure and recovery.
 - Trace failure across consumer, network, execution, data-authority, and operational boundaries.
 - Separate user symptoms, saturation signals, amplification, integrity, and recovery evidence.
 - Bridge implementations A and B without previewing the Scaling chapter's technique catalog.
@@ -15,7 +15,7 @@
 5. Signals, competence envelopes, and saturation.
 6. Recovery modes and recovery-plane independence.
    The optional remediation fixture separates accepted fixes and successful releases from the running-instance and behavioral evidence needed to close a known exposure.
-7. Pressure-map synthesis and a case transfer across implementations A and B.
+7. Benchmark one operation on two frozen Establish builds, trace it in the unfamiliar code with an approved agent and check an explanation that could inform B.
 
 ## Notes for further development
 

@@ -4,6 +4,8 @@
 
 **Date:** 2026-10-22
 
+**Implemented follow-up:** [ADR-071](ADR-071-investigate-performance-in-an-unfamiliar-codebase.md) replaces the Chapter 6 incident-transfer activity with a peer performance investigation starting with the first course run.
+
 **Amends:** The compulsory additional Challenge pressure in [ADR-022](../implemented/ADR-022-use-a-shared-runtime-protocol-and-bounded-pressure-experiments.md), while preserving the shared measurement protocol and three fresh builds.
 
 ## Context

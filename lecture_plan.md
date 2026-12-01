@@ -237,6 +237,15 @@ The discussion can focus on the forms of friction that are actually appearing in
 
 ### 6. Assumptions under pressure
 
+Have teams reopen the frozen Establish build they audited and their own frozen A.
+Outside the timed audit probe, benchmark one common operation on both.
+Ask teams to use an approved agent to trace the request in the unfamiliar code, then show how they checked the explanation.
+If a team lacks a runnable peer build, arrange another frozen submission or a staff reference.
+
+Ask which observation supports the team's explanation and what they would check in B.
+Teams keep the result and its limits in one short Challenge evidence entry.
+Students can cite that entry in their private reflections. [Challenge activity](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation)
+
 Possible elements:
 
 - discuss how local correctness leaves production assumptions untested;
@@ -246,9 +255,7 @@ Possible elements:
 - use the [status-and-activity retry exercise](https://scalableweb.dev/chapters/reality/#exercise-pressure-retries): ask students to predict individually, inspect all promised effects in pairs, and explain their verdict before revealing the worked answer; change the duplicate domain event to a diagnostic request log and revisit the boundary;
 - use [Appendix C's HTTP method discussion](https://scalableweb.dev/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) when teams need the distinction between method semantics, response differences, and application-specific retry guarantees;
 - apply Little's Law to a suitable queue or in-flight boundary;
-- connect the discussion to the repeated primary pressure and bounded correctness or recovery investigation required for Challenge;
-- assess how the team's incident entry in B's project evidence distinguishes the facts in the report, the team's interpretation and the lesson for B.
-  Students can cite that entry in their private reflections.
+- connect the discussion to the repeated primary pressure and bounded correctness or recovery investigation required for Challenge.
 
 The lecture can lean toward cases, a live pressure-map exercise, or project discussion depending on which form makes the causal chain clearest to the group.
 

@@ -299,12 +299,25 @@ const octoberChecklist = {
   rubric: legacyRubricVersion,
 } as const;
 
+const peerBenchmark = entry(
+  "b-peer-benchmark",
+  "Benchmark an unfamiliar implementation",
+  "Link the Chapter 6 team entry comparing a released peer A or supplied reference with your own frozen A. Identify both revisions, matched workload, performance measure, completions and errors or timeouts. Include an explanation from the approved agent, the evidence you checked, remaining uncertainty and a next check for B.",
+  "challenge",
+  "benchmark-an-unfamiliar-implementation",
+);
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
   [requirementVersion]: {
     ...octoberChecklist,
     rubric: rubricVersion,
+    phases: {
+      ...octoberChecklist.phases,
+      challenge: octoberChecklist.phases.challenge.map((item) =>
+        item.id === "b-case" ? peerBenchmark : item,
+      ),
+    },
   },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;

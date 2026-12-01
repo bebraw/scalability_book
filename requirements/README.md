@@ -14,8 +14,10 @@ Edition `2026-11-v1` updates the introduction to recommend a private Obsidian di
 It retains the October deliverables, checklist and rubric.
 Runs pinned to October keep their original introduction and setup link.
 Edition `2026-11-v2` uses rubric `2026-11-individual-evidence-v3`.
-It keeps the same project checklist and counts entries for seven distinct lectures across the course for the individual passing requirement.
+It counts entries for seven distinct lectures across the course for the individual passing requirement.
 Earlier editions retain their published rubric and scoring rules.
+Before the first run, the current edition was revised in place so the Chapter 6 team entry compares a released peer’s frozen Establish implementation with the team’s own.
+The team benchmarks both builds and checks an approved agent’s explanation against evidence.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

@@ -69,13 +69,17 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 | 25 Jan · 3               | Interpret benchmark results and decide which claims the measurements support.                                | Teams finish A's baseline while staff assign reviewers, arrange the live presentations and verify the small-model setup.    |
 | 1 Feb · 4                | Teams present A live and use their baseline observations to frame Challenge.                                 | Teams audit an assigned frozen A and begin a fresh build B with one small-model agent.                                      |
 | 8 Feb · 5                | Revisit an Establish prediction and examine a development bottleneck the teams encountered.                  | Staff return A feedback in time for teams to use it on B.                                                                   |
-| 15 Feb · 6               | Test architectural assumptions under pressure.                                                               | Teams run B's pressure and recovery checks.                                                                                 |
+| 15 Feb · 6               | Benchmark the same operation on a peer’s frozen A and the team’s own frozen A.                               | Teams check an agent’s explanation against the peer code, relate the finding to B and run B’s pressure and recovery checks. |
 | 22 Feb · Assessment week | No lecture.                                                                                                  | Teams can submit B early if they wish.                                                                                      |
 | 1 Mar · 7                | Teams present B live, explain one consequential A–B difference and hear the brief for Compare.               | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
 | 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                          | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
 | 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                | Reviewers audit C and students can include the closing reflection in their private portfolios.                              |
 
 Keep the assessment week free of course deadlines.
+
+Before Lecture 6, check that each team can reopen the Establish submission it audited in early February and run its own frozen A alongside it.
+Have another frozen build or a runnable staff reference ready for blocked access.
+This comparison uses released Establish work while teams are still building B. [Challenge activity](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation)
 
 At the start of each phase, give teams time to make one small change with the assigned model and their chosen harness and run its check.
 In Compare, use a delegated task so staff can help resolve fleet setup problems before the main build.

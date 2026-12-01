@@ -1,7 +1,7 @@
 {
   "version": "2026-11-v2",
   "rubric": "2026-11-individual-evidence-v3",
-  "checklistSha256": "eb0ae1075b231382c7499acc2392984281a83cebf59b55d9bfd296d879b7cdad",
+  "checklistSha256": "004353bab92d2e55a68605258c31fe97b3d290c88e827dedfeee6cf6769012b8",
   "documents": [
     {
       "document": "introduction",
@@ -21,7 +21,7 @@
     {
       "document": "challenge",
       "file": "specifications/02_challenge.md",
-      "sha256": "bb2b599d71fd21c6a04b442b72dd4382a0af87baed485280bd526b81a63bbb81"
+      "sha256": "5d6571178c199e0e49676d70954c8da792044affd8417197ef5f553d9f9072de"
     },
     {
       "document": "compare",
@@ -31,7 +31,7 @@
     {
       "document": "grading",
       "file": "specifications/grading.md",
-      "sha256": "53b619cad7b5d7cce4e3c51aa78e727c2c0601ebb327e82f3d57e81f064bf326"
+      "sha256": "8d2259c7c59e2e65a49205aa349e423905ba6243258083197278f4b80025dc80"
     }
   ]
 }

@@ -154,6 +154,16 @@ test("student indexes incomplete evidence, appends technical files and links ear
       ).toHaveAttribute("href", "/project/requirements/2026-11-v2/grading/");
       await form.getByText(/Common requirements ·/).click();
     }
+    if (phase === "challenge") {
+      await form.getByText(/Challenge requirements ·/).click();
+      await expect(
+        form.getByLabel(
+          "Benchmark an unfamiliar implementation evidence location or missing-work note",
+          { exact: true },
+        ),
+      ).toBeVisible();
+      await form.getByText(/Challenge requirements ·/).click();
+    }
     if (phase === "compare") {
       await form.getByText(/Compare requirements ·/).click();
       await expect(form).toContainText("Separate application model");

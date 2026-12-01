@@ -350,6 +350,9 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 ## Run requirements and evidence checklists
 
 New runs retain requirement edition `2026-11-v2` with its course-wide diary rule.
+During Challenge, teams benchmark their frozen Establish build alongside another team's frozen Establish build and use the approved agent to investigate an observed result.
+After the Establish audit closes, check that each team can still open the assigned revision.
+Supply another released build or a runnable reference if needed. [Challenge activity](../specifications/02_challenge.md#benchmark-an-unfamiliar-implementation)
 Runs pinned to `2026-11-v1` or `2026-10-v2` retain the earlier individual passing rules.
 All three editions assign a large model to Establish, a small model to Challenge, and a declared small/large or mixed-model fleet to Compare.
 The pre-course scope review retains three fresh builds, maintained specifications and an evolving ADR-style log, with a standard six-field ownership card in each phase's evidence index.
@@ -370,7 +373,9 @@ One artifact can serve several entries; entries do not require separate uploads 
 Students can freeze honestly incomplete work and submit later evidence with declared gaps.
 The server does not execute source or infer safety/completeness from archive filenames.
 
-The checklist indexes the complete common evidence categories, A's large-model workflow/claims, B's small-model comparison/pressures/case transfer/Little's Law, and C's model assignments/fleet/trace/paired contrast, separate application/workflow models, scaling/deployment and conditional decision.
+The current Challenge checklist includes the team's small-model comparison, pressure and recovery checks, Little's Law analysis and peer benchmark.
+Establish indexes the large-model workflow and baseline claims.
+Compare indexes model assignments and fleet traces, the matched comparison, application and workflow models, deployment and the final scaling decision.
 The detailed archived briefs and retained rubric remain the requirements; private individual portfolios have their separate workflow.
 Freezing retains the initial checklist; final evidence stores its own checklist without replacing the original.
 Changing final evidence creates another revision and makes prior project assessments stale until reviewed.

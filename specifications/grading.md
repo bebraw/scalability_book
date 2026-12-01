@@ -119,8 +119,10 @@ One evidenced development bottleneck and a checked improvement or justified foll
 
 The diary entry may be written, audio, or video.
 Production polish is not graded; specificity and reflection are.
-Assess the documented-incident transfer in the chapter 6 activity or announced equivalent, and the supplied matched-trace analysis in the Compare activity.
-Link their existing entries from the project index; no additional detailed incident pressure map or duplicate analysis report is required.
+Apply these criteria to the Chapter 6 [peer benchmark](/project/challenge/#benchmark-an-unfamiliar-implementation) and the supplied matched-trace activity in Compare.
+Each team links its technical entry from the corresponding phase evidence index.
+For an individual Chapter 6 reflection, a student might explain how checking the agent’s interpretation of a measurement changed what they would test in B.
+Similar performance on both builds can support an equally strong reflection.
 
 ## Self- and peer-assessment: 12 points per phase
 
