@@ -28,7 +28,7 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
   Verify that only the student and authorized staff can read the entries, confidential assessment and individual scores.
 - **Mon 21 Dec.** Publish the assessment criteria in the MyCourses syllabus, including the agreed late-work rule and how to request an extension.
   This is three weeks before Lecture 1. Explain the rule again at the opening lecture. [Aalto syllabus timing](https://www.aalto.fi/en/programme-directors-handbook/curriculum-information-about-study-units-and-study-unit-implementations) · [Aalto assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university)
-- **Fri 8 Jan 2027.** Publish the calendar, submission links, group formation dates, staff contact and remote participation arrangements.
+- **Fri 8 Jan 2027.** Publish the teaching calendar, submission links and remote participation arrangements.
   Test the approved Establish model, access, cost policy and fallback.
   Starting from the student view of MyCourses, find the first reading, optional practice, required project evidence and next deadline.
   Walk through the first lecture using those links. [Course environment sheet](../specifications/course_environment.md) · [First-lecture preparation](course-system.md#prepare-the-first-lecture)
@@ -38,7 +38,8 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 - **Before registration closes.** Staff prepare numbered project groups in MyCourses, a Group choice activity with three places per group, and a private way to request a match.
   Sisu registration closes on **Mon 4 Jan at 23:59**.
   Confirmed registration gives students access to participate in the course workspace. [Spring 2027 Sisu registration](https://sisu.aalto.fi/kori/api/course-unit-realisations/aalto-cur-P-c235ee0b-0fd6-11f1-8c99-0050569455c9) · [Aalto’s MyCourses access guide](https://www.aalto.fi/en/services/mycourses-setting-up-the-workspace) · [MyCourses group setup](https://www.aalto.fi/en/services/mycourses-groups-and-groupings)
-- **5–8 Jan, as students gain access.** Open optional sign-up.
+- **Tue 5 Jan.** Open optional sign-up through **Fri 8 Jan**.
+  Publish the dates, the MyCourses Group choice link and the private staff contact for matching when sign-up opens.
   Students who want to work together each select the same numbered group.
   A pair can leave its third place open.
   A student looking for teammates can join an open group or ask staff privately to place them.
