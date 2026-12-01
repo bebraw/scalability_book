@@ -99,7 +99,8 @@ Appendix source files use an uppercase letter prefix such as `A_topic.md`; the b
 HTMLisp templates live under [site/](../site/): page-level templates are in `site/layouts/`, and reusable pieces are in `site/components/`.
 
 Chapter pages show their creation and latest-update dates from Git author history.
-The build follows file renames and omits the date row when Git history is unavailable.
+On phones, the labels and dates line up in two columns, with one date per row.
+The build follows file renames and omits the dates when Git history is unavailable.
 If a deployment checkout is shallow, the build fetches the full history before calculating dates.
 The build fails if that fetch cannot complete, so it cannot publish misleading dates.
 

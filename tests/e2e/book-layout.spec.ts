@@ -68,6 +68,32 @@ test.describe("book reading layout", () => {
     );
   });
 
+  test("aligns chapter history labels and dates in two rows on phones", async ({
+    page,
+  }) => {
+    await page.goto("/chapters/benchmarking/");
+    const dates = page.locator(".chapter-history");
+
+    for (const width of [320, 390, 430]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [created, updated] = await dates.locator("dt").all();
+      const [createdDate, updatedDate] = await dates.locator("time").all();
+      const left = await dates.evaluate(
+        (list) => list.getBoundingClientRect().left,
+      );
+      const createdBox = (await created.boundingBox())!;
+      const updatedBox = (await updated.boundingBox())!;
+      expect(createdBox.x).toBe(left);
+      expect(updatedBox.x).toBe(left);
+      expect((await updatedDate.boundingBox())!.x).toBe(
+        (await createdDate.boundingBox())!.x,
+      );
+      expect(updatedBox.y).toBeGreaterThanOrEqual(
+        createdBox.y + createdBox.height,
+      );
+    }
+  });
+
   test("keeps body copy within a readable line length", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/chapters/scalable-development/");

@@ -339,6 +339,16 @@
   opacity: 1;
 }
 @media (max-width: 42rem) {
+  .prose .chapter-history {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .prose .chapter-history div {
+    display: contents;
+  }
+  .prose .chapter-history div + div::before {
+    content: none;
+  }
   .prose > table {
     display: block;
     inline-size: 100%;
