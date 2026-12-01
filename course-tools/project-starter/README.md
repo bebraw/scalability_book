@@ -73,6 +73,8 @@ This works with ordinary Markdown and Git, including a graphical Git client.
 If the team changes between phases, give the new group its own private repository from the starter and bring over the permitted specifications and written reasoning.
 Keep the previous group's repository with its original members.
 
+At the source deadline, [package your current phase](#package-one-phase-for-submission) from the commit your team has agreed to submit.
+
 **Aalto, spring 2027.** One teammate submits the frozen source archive and initial evidence through the group assignment for the current phase.
 Each student submits their own portfolio through the separate individual assignment. [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
 
@@ -145,3 +147,36 @@ At each phase freeze, retain readable snapshots of the shared specification and 
 Later edits to shared documents must not rewrite what an earlier submission claimed.
 Use the phase evidence index to link these snapshots, the required results, and the staged audit response.
 Private diaries and individual portfolios stay outside the technical bundle.
+
+## Package one phase for submission
+
+Commit the phase’s source, setup instructions, tests and initial evidence.
+From the starter root, choose `01-establish`, `02-challenge` or `03-compare`.
+This example packages Compare with the shared specifications and decisions as they stood at the same commit.
+
+```sh
+phase=03-compare
+revision=$(git rev-parse HEAD)
+archive="../$phase-$revision.zip"
+git archive --format=zip -o "$archive" "$revision" -- \
+  "projects/$phase" specifications docs/adrs README.md AGENTS.md starter-manifest.json
+unzip -l "$archive"
+```
+
+Add any other committed files your phase needs, such as a root lockfile, a shared test fixture or an evidence attachment.
+If you started from a source checkout, omit `starter-manifest.json` and include your recorded starter revision.
+Check the listing for the chosen implementation and its evidence.
+Keep credentials, private diaries and peer assessments out of the archive.
+
+Unpack the ZIP in an empty directory and follow the setup instructions a reviewer will receive.
+For the supplied Node stub, run:
+
+```sh
+review_dir=$(mktemp -d)
+unzip -q "$archive" -d "$review_dir"
+(cd "$review_dir/projects/$phase" && npm test)
+```
+
+For your implemented tracker, run its documented installation and acceptance checks from the extracted copy.
+Give the full frozen commit ID with the ZIP.
+In Compare, link to the submitted A and B records from your evidence index. [Source packaging requirements](https://scalableweb.dev/project/#9-5-package-the-source)
