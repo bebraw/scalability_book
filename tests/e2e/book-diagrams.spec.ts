@@ -2,6 +2,10 @@ import { expect, test } from "@playwright/test";
 
 const diagrams = [
   {
+    id: "commit-boundary",
+    route: "/chapters/architecture/#figure-commit-boundary",
+  },
+  {
     id: "arrival-models",
     route: "/chapters/benchmarking/#figure-arrival-models",
   },
@@ -122,7 +126,10 @@ for (const { id, route } of diagrams) {
         };
       });
 
-    const fitsOnMobile = id === "coding-loop" || id === "arrival-models";
+    const fitsOnMobile =
+      id === "coding-loop" ||
+      id === "arrival-models" ||
+      id === "commit-boundary";
     expect(mobile.hasInternalOverflow).toBe(!fitsOnMobile);
     expect(mobile.pageOverflow).toBeLessThanOrEqual(1);
   });

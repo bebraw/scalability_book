@@ -156,6 +156,16 @@ const figures = [
       "Each run starts empty with four service slots. Service takes one second, dispatch is on time, and every request is admitted. Closed-loop workers send again on reply. Open-loop sends are 50 milliseconds apart.",
   },
   {
+    id: "commit-boundary",
+    title: "A start-work request commits before the response is lost",
+    conceptIds: ["state-authority", "transaction", "idempotency"],
+    url: "/chapters/architecture/#figure-commit-boundary",
+    caption:
+      "The store confirms the commit to the API. The success reply is lost before it reaches the browser, which times out with the outcome unknown.",
+    assumptions:
+      "The state change, activity event, and result for operation key K are committed in one transaction. A retry can recover the result using the same key.",
+  },
+  {
     id: "three-connected-loops",
     title: "Three connected scalability loops",
     conceptIds: [

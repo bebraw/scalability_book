@@ -98,6 +98,9 @@ Markdown source files live under [book/](../book/), with each part intro next to
 Appendix source files use an uppercase letter prefix such as `A_topic.md`; the build labels them as appendices and publishes them below `/appendices/`.
 HTMLisp templates live under [site/](../site/): page-level templates are in `site/layouts/`, and reusable pieces are in `site/components/`.
 
+Put static book-diagram styles in [figures.css](../site/styles/figures.css).
+The website, reading PDF, and standalone figure downloads all use this stylesheet.
+
 Chapter pages show their creation and latest-update dates from Git author history.
 On phones, the labels and dates line up in two columns, with one date per row.
 The build follows file renames and omits the dates when Git history is unavailable.

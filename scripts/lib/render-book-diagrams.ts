@@ -1,5 +1,6 @@
 import { renderArrivalModelsDiagram } from "./render-arrival-models-diagram.ts";
 import { renderCodingLoopDiagram } from "./render-coding-loop-diagram.ts";
+import { renderCommitBoundaryDiagram } from "./render-commit-boundary-diagram.ts";
 import {
   dependencyFailureDiagram,
   pressureEvidenceDiagram,
@@ -28,6 +29,7 @@ export function renderBookDiagrams(): ReadonlyMap<string, string> {
     ],
     ["coding-loop", renderCodingLoopDiagram()],
     ["arrival-models", renderArrivalModelsDiagram()],
+    ["commit-boundary", renderCommitBoundaryDiagram()],
     ["shared-knowledge-boundary", renderKnowledgeBoundaryDiagram()],
     ["three-connected-loops", renderThreeLoopsDiagram()],
   ]);

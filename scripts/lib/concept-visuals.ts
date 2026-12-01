@@ -108,17 +108,12 @@ export async function writeConceptVisuals(
   buildDir: string,
   siteUrl = "https://scalableweb.dev/",
 ) {
-  const [theme, figures, book, graph] = await Promise.all([
+  const [theme, figures, graph] = await Promise.all([
     readFile(path.join(root, "site/styles/theme.css"), "utf8"),
     readFile(path.join(root, "site/styles/figures.css"), "utf8"),
-    readFile(path.join(root, "site/styles/book.css"), "utf8"),
     readFile(path.join(root, "site/styles/concepts.css"), "utf8"),
   ]);
-  const progression = [...book.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-    .filter((match) => match[1]!.includes(".progression-"))
-    .map((match) => match[0])
-    .join("\n");
-  const figureStyles = resolveVisualStyles(figures + progression, theme);
+  const figureStyles = resolveVisualStyles(figures, theme);
   const graphRules = [...graph.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .filter(
       (match) =>

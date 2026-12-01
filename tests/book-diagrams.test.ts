@@ -16,6 +16,7 @@ test("book diagram registry renders every configured accessible SVG", () => {
       "dependency-failure",
       "coding-loop",
       "arrival-models",
+      "commit-boundary",
       "shared-knowledge-boundary",
       "three-connected-loops",
     ],

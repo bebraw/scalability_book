@@ -348,31 +348,31 @@ async function printBody(browser, htmlPath, pdfPath) {
       }
     }
 
-    for (const demo of document.querySelectorAll(
-      "[data-demo-anchor], .concept-index",
-    )) {
-      const article = demo.closest(".document");
-      const concepts = demo.matches(".concept-index");
-      const conceptHref = demo
-        .querySelector(".concept-reference-link")
-        ?.getAttribute("href");
+    for (const index of document.querySelectorAll(".concept-index")) {
+      const link = index.querySelector(".concept-reference-link");
+      if (link) {
+        const paragraph = document.createElement("p");
+        paragraph.className = "reading-concepts-link";
+        link.textContent = "Explore this reading’s concepts online";
+        paragraph.append(link);
+        index.closest(".document").append(paragraph);
+      }
+      index.remove();
+    }
+
+    for (const demo of document.querySelectorAll("[data-demo-anchor]")) {
       const url =
-        concepts && conceptHref
-          ? new URL(conceptHref, siteUrl).href
-          : article?.getAttribute("data-url") || siteUrl;
+        demo.closest(".document")?.getAttribute("data-url") || siteUrl;
       const callout = document.createElement("aside");
       callout.className = "interactive-note";
       const title = document.createElement("strong");
-      title.textContent = concepts ? "Concept connections" : "Interactive lab";
+      title.textContent = "Interactive lab";
       const description = document.createElement("span");
-      description.textContent = concepts
-        ? "Explore definitions and connections in the web edition."
-        : "This activity is available in the web edition.";
+      description.textContent =
+        "This activity is available in the web edition.";
       const link = document.createElement("a");
       link.href = url;
-      link.textContent = concepts
-        ? "Explore this reading's concepts"
-        : url.replace(/^https:\/\//, "");
+      link.textContent = url.replace(/^https:\/\//, "");
       callout.append(title, description, link);
       demo.replaceWith(callout);
     }
@@ -608,6 +608,20 @@ const printCss = String.raw`
   .document { break-before: page; }
   .document > :first-child { margin-top: 0; }
   .document > .chapter-kicker + h1 { margin-top: 0.12em; }
+  .chapter-history {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: baseline;
+    gap: 1.5pt 8pt;
+    break-inside: avoid;
+    break-before: avoid;
+    font: 9pt/1.26 var(--font-ui);
+    margin: 0 0 12pt;
+  }
+  .chapter-history > div { display: contents; }
+  .chapter-history dt { color: var(--muted); font-size: 7.5pt; font-weight: bold; letter-spacing: 0.045em; text-transform: uppercase; }
+  .chapter-history dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .reading-concepts-link { break-before: avoid; font: 9pt/1.3 var(--font-ui); margin: 1em 0 0; }
   .part { border-top: 8px solid #0f766e; padding-top: 0.28in; }
   .part > h1 { font-size: 34pt; }
   .part > .chapter-kicker { margin-top: 0; }

@@ -36,21 +36,10 @@ A derived summary may catch up later if its freshness policy allows it.
 
 ### Trace a request across its commit boundary
 
-This illustrative start-work sequence separates the browser's knowledge from the authoritative result:
+The browser sends `POST start(K)`, where `K` identifies this start-work operation.
+The API authorizes and validates the request, then asks the persistent store to commit the state change, activity event, and result for `K` together.
 
-```text
-Browser             API / application boundary          Persistent store
-   | POST start(K)              |                              |
-   |--------------------------->| authorize and validate       |
-   |                            | begin transaction            |
-   |                            |----------------------------->|
-   |                            | state + event + result for K |
-   |                            |<-----------------------------|
-   |                            | commit confirmed             |
-   |        success reply lost  |                              |
-   |             x--------------|                              |
-   | timeout: outcome unknown   |                              |
-```
+{{ import "site/includes/commit-boundary-figure.html" }}
 
 The browser knows that it did not receive confirmation; it cannot infer that the mutation failed.
 A retry with the same logical-operation key can return the stored result when the receiver atomically preserves that key and effect.
