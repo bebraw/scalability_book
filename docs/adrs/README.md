@@ -37,14 +37,15 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 
 ## Proposed
 
-| ADR                                                                | Summary                                                                                         |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| [ADR-000](proposed/ADR-000-template.md)                            | Reusable template; not a product decision.                                                      |
-| [ADR-070](proposed/ADR-070-use-mycourses-for-aalto-submissions.md) | Use MyCourses for Aalto submissions, peer review and grading, with student-owned working notes. |
+| ADR                                     | Summary                                    |
+| --------------------------------------- | ------------------------------------------ |
+| [ADR-000](proposed/ADR-000-template.md) | Reusable template; not a product decision. |
 
 ## Accepted
 
-No accepted decisions await implementation.
+| ADR                                                                | Summary                                                                                  |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [ADR-070](accepted/ADR-070-use-mycourses-for-aalto-submissions.md) | Collect spring 2027 Aalto group projects and private individual portfolios in MyCourses. |
 
 ## Implemented
 

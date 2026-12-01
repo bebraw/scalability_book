@@ -26,6 +26,7 @@ The [architecture map](../ARCHITECTURE.md) identifies runtime and state owners; 
 
 These records contain planning context, research rationale or follow-up work; current requirements and implementation belong to the guides and specifications above.
 
+- [Spring 2027 course delivery plan](spring-2027-course-plan.md) covers the teaching calendar, staff preparation, proposed hand-ins and Compare recording.
 - [Student feedback follow-ups](student-feedback-followups-2026-11-16.md): remaining assistant, notebook, feedback-audience and Chapters 1–3 usability/editorial tasks from the November pilot review.
 - [First-run improvements](first-run-course-improvements.md) and [text-tightening review](text-tightening-review-2026-09-15.md): operational and editorial proposals to revisit against current material.
 - [Project scope review](project-specification-scope-review-2026-10-22.md): the agreed simplifications and remaining preparation for the pilot.

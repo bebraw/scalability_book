@@ -24,8 +24,10 @@ Update this guide as each decision is implemented.
 
 Start the demonstration on the actual course Moodle page.
 Show the contact route for Juho and the TAs and where students can find the links for this run.
-Before announcing a destination, confirm it with the teaching team.
-The following map describes the systems available for the walkthrough.
+For spring 2027 at Aalto, show students how to join a project group or request help in MyCourses, where one teammate submits the project and where each student submits their private portfolio.
+The run plan gives the proposed advance sign-up and first-week allocation dates. [Spring 2027 course delivery plan](spring-2027-course-plan.md#forming-project-groups) · [MyCourses decision and rehearsal](adrs/accepted/ADR-070-use-mycourses-for-aalto-submissions.md)
+
+The following walkthrough describes a run using the book-hosted course workspace.
 
 | Student action                   | Where it happens and who sees the result                                                                                                          |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,13 +49,11 @@ Keep the welcome and chapter Q&As open to any topic.
 Copy questions that need follow-up into a private staff note before choosing **Done** or changing decks.
 The [lecture plan](../lecture_plan.md#1-course-introduction-and-a-common-view-of-scalability) covers when to open the second deck and how to retain the word cloud for Lecture 9.
 
-**Decisions for this course run.** Agree which announcements and links belong in Moodle, where the authorized enrollment list comes from, who resolves unassigned students, and whether the university requires an official submission or grade entry there.
+**For runs using the book-hosted workspace**, agree which announcements and links belong in Moodle, where the authorized enrollment list comes from, who resolves unassigned students, and whether the university requires an official submission or grade entry there.
 The current workspace imports a roster and manages groups and assessment itself.
 A Moodle link can take students to it.
 Automatic transfer of enrollment, groups, submissions or grades would require separate integration work.
 Record the chosen destinations, responsible staff, formation dates and access fallback in the [course environment sheet](../specifications/course_environment.md#publish-the-course-workflow) so students hear one set of instructions.
-
-For the Aalto run, the proposed MyCourses workflow covers private portfolio Assignments, group archives, reviewer access and the handoff of final results to Sisu. [MyCourses implementation notes and rehearsal](adrs/proposed/ADR-070-use-mycourses-for-aalto-submissions.md)
 
 ## First run locally
 

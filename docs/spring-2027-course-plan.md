@@ -1,0 +1,163 @@
+# Spring 2027 course delivery plan
+
+CS-E4770 meets on nine Mondays, **10:15–12:00 Helsinki time**, from **11 January to 15 March 2027**.
+There is a break on **22 February** for Aalto's assessment week.
+The lecture dates are booked.
+Staff preparation dates, submission deadlines and feedback dates below are working targets for the first run. [January and February bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158) · [Aalto academic calendar](https://www.aalto.fi/en/student-guide/academic-calendar)
+
+Teams build the same Work Activity Tracker three times.
+They present **Establish** and **Challenge** live when the class is about to start the next build.
+For **Compare**, each team records a **10–15 minute presentation** after the final lecture.
+That leaves Lecture 9 available to discuss what the teams learned, and gives teams time to consider the peer audit before recording. [Project introduction](../specifications/00_introduction.md)
+
+**MyCourses is the submission destination for all three phases.** One teammate submits the group project on behalf of the team.
+Each student submits their own portfolio through a separate private assignment.
+This keeps assessed copies in Aalto's own course workspace. [Submission decision](adrs/accepted/ADR-070-use-mycourses-for-aalto-submissions.md)
+
+## Before the first lecture
+
+- **Fri 11 Dec 2026.** Agree who handles group formation, technical support and grading.
+  Prepare the Establish group assignment and private portfolio assignment in MyCourses.
+- **Fri 18 Dec.** Rehearse one Establish hand-in in MyCourses with fictional teams.
+  Have one team submit, its assigned reviewers download that exact revision and return an audit, and a student submit a portfolio visible only to them and staff.
+  Use feedback from the December solo pilot to revise the first-week instructions.
+- **Mon 21 Dec.** Publish the assessment criteria in the MyCourses syllabus, including the agreed late-work rule and how to request an extension.
+  This is three weeks before Lecture 1. Explain the rule again at the opening lecture. [Aalto syllabus timing](https://www.aalto.fi/en/programme-directors-handbook/curriculum-information-about-study-units-and-study-unit-implementations) · [Aalto assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university)
+- **Fri 8 Jan 2027.** Publish the calendar, submission links, group formation dates, staff contact and remote participation arrangements.
+  Test the approved Establish model, access, cost policy and fallback.
+  Walk through the first lecture using the links students will receive. [Course environment sheet](../specifications/course_environment.md) · [First-lecture preparation](course-system.md#prepare-the-first-lecture)
+
+## Forming project groups
+
+- **Before registration closes.** Staff prepare numbered project groups in MyCourses, a Group choice activity with three places per group, and a private way to request a match.
+  Sisu registration closes on **Mon 4 Jan at 23:59**.
+  Confirmed registration gives students access to participate in the course workspace. [Spring 2027 Sisu registration](https://sisu.aalto.fi/kori/api/course-unit-realisations/aalto-cur-P-c235ee0b-0fd6-11f1-8c99-0050569455c9) · [Aalto’s MyCourses access guide](https://www.aalto.fi/en/services/mycourses-setting-up-the-workspace) · [MyCourses group setup](https://www.aalto.fi/en/services/mycourses-groups-and-groupings)
+- **5–8 Jan, as students gain access.** Open optional sign-up.
+  Students who want to work together each select the same numbered group.
+  A pair can leave its third place open.
+  A student looking for teammates can join an open group or ask staff privately to place them.
+- **Mon 11 Jan, Lecture 1.** Make time for students to meet, including anyone joining for the first time.
+  Staff introduce students looking for teammates to pairs with an open place and help resolve access issues.
+- **Fri 15 Jan.** Staff check the confirmed roster, place anyone still waiting and publish approved team memberships in MyCourses.
+  Allow corrections through **Mon 18 Jan** and use the approved groups for the Establish hand-in. [Group formation rules](../specifications/00_introduction.md#shared-work-and-individual-assessment)
+
+## Choosing a technology stack
+
+Each team chooses its primary language and framework family in Establish and normally keeps them for Challenge and Compare.
+Teams start each implementation from fresh source.
+Encourage different teams to try different stacks so students see alternatives during presentations and peer audits.
+A team can earn full credit with the same stack throughout. [Technical freedom](../specifications/00_common_project.md#5-technical-freedom-and-experimentation) · [Fresh-build rules](../specifications/00_common_project.md#8-permitted-transfer-between-implementations)
+
+A team with a specific learning question can propose a stack change to the instructor before starting the affected build.
+If approved, record the question in the existing decision log and keep the acceptance scenarios and shared workload comparable.
+For example, if B takes longer to build after a framework switch, both learning the framework and working with the smaller model could explain the extra time.
+Discuss those possibilities in the final comparison. [Challenge starting conditions](../specifications/02_challenge.md#starting-conditions)
+
+## Teaching calendar
+
+| Monday                   | In the room                                                                                                  | Work around the lecture                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 11 Jan · 1               | Introduce the tracker and grading, help students find teammates and save the opening scalability word cloud. | Students try the Establish tools and record their own response to the cache question in their diary.                        |
+| 18 Jan · 2               | Use a coding-agent example to practise deciding whether a change works.                                      | Teams get A running with one large-model agent and demonstrate a repeatable check, with TAs helping resolve setup problems. |
+| 25 Jan · 3               | Interpret benchmark results and decide which claims the measurements support.                                | Teams finish A's baseline while staff assign reviewers, arrange the live presentations and verify the small-model setup.    |
+| 1 Feb · 4                | Teams present A live and use their baseline observations to frame Challenge.                                 | Teams audit an assigned frozen A and begin a fresh build B with one small-model agent.                                      |
+| 8 Feb · 5                | Revisit an Establish prediction and examine a development bottleneck the teams encountered.                  | Staff return A feedback in time for teams to use it on B.                                                                   |
+| 15 Feb · 6               | Test architectural assumptions under pressure.                                                               | Teams run B's pressure and recovery checks.                                                                                 |
+| 22 Feb · Assessment week | No lecture.                                                                                                  | Teams can submit B early if they wish.                                                                                      |
+| 1 Mar · 7                | Teams present B live, explain one consequential A–B difference and hear the brief for Compare.               | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
+| 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                          | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
+| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                | Reviewers audit C and students can include the closing reflection in their private portfolios.                              |
+
+Keep the assessment week free of course deadlines.
+
+Compare has the largest project allocation at **39 hours per student**, with two weeks from launch to source freeze.
+By **19 February**, staff should rehearse the fleet, prepare the matched traces and test one simple deployment route so teams can start building on 1 March. [Course workload](../course_plan.md#workload)
+
+During Lecture 9, ask “What is scalability to you?” a second time and collect the new word cloud before revealing January's.
+Teams can draw on the discussion and subsequent audit when they record.
+
+After Lecture 9, offer the opening cache question as a private diary prompt for the Compare portfolio.
+Students first record whether they would keep the cache and what they would measure.
+Then they consider the shift-handover observation and compare their reasoning with their January entry.
+
+### How much deployment to require
+
+Aalto's sixth learning outcome calls for practical experience designing, building and deploying web applications that scale.
+The fifth asks students to evaluate scalability.
+One deployment can serve both outcomes when students use it to test whether a conclusion from their development environment still holds. [Aalto course learning outcomes](https://www.aalto.fi/en/open-university-course-list/designing-and-building-scalable-web-applications-d)
+
+**First-run proposal.** Give teams one supported route, such as a course-provided VM on which they can start their application as a service.
+Each team chooses A, B or C, deploys the revision from its scaling experiment, reruns the shared baseline workload and explains one observed difference or limit.
+Use the existing evidence index for the steps and results.
+Local run evidence is sufficient for the operational requirement in Establish and Challenge.
+The Compare rubric includes the deployed run in a five-point criterion shared with scaling and modelling.
+It has no separate deployment passing threshold. [Compare brief](../specifications/03_compare.md#validate-one-realistic-deployment) · [Assessment rubric](../specifications/grading.md#compare-specific-criteria-10-points)
+
+Offer the Chapter 8 Kubernetes lab as an optional way to explore orchestration.
+Students can terminate a pod, watch the controller replace it and check whether requests succeed.
+Teams can earn full credit on the simpler deployment route.
+If we decide to make deployment of a team's own project optional, first identify where each student will get hands-on deployment practice, for example through a guided release on a prepared service, and revise the Compare brief and rubric accordingly. [Chapter 8 orchestration lab](../book/03_compare/08_scaling.md#orchestration-control-loop-lab)
+
+## Proposed hand-ins and feedback
+
+| Phase         | Frozen source and initial evidence due | Peer audit due | Final technical evidence and private portfolio due | Staff feedback target |
+| ------------- | -------------------------------------- | -------------- | -------------------------------------------------- | --------------------- |
+| Establish (A) | Mon 1 Feb, 09:00                       | Thu 4 Feb      | Mon 8 Feb                                          | Fri 12 Feb            |
+| Challenge (B) | Mon 1 Mar, 09:00                       | Thu 4 Mar      | Mon 8 Mar                                          | Fri 12 Mar            |
+| Compare (C)   | Mon 15 Mar, 09:00                      | Thu 18 Mar     | Mon 22 Mar, including the team recording           | Fri 2 Apr             |
+
+All times are local to Helsinki.
+After each freeze, staff give the assigned reviewers the frozen source and change probe.
+Once the audit window closes, staff open the technical work for class browsing.
+The team links its response and final evidence to the frozen submission in MyCourses.
+Each student submits their diary selections and self- and peer-assessment in the private MyCourses portfolio assignment for that phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)
+
+### Late submissions
+
+The current rubric has no point deduction for lateness.
+The course environment sheet asks staff to publish the rules for the run. [Assessment rubric](../specifications/grading.md#passing-and-final-grade) · [Course workflow](../specifications/course_environment.md#publish-the-course-workflow)
+
+**Option for discussion.** Deduct **one course point per late hand-in**, once, regardless of the length of the delay.
+The source freeze, outgoing audit and final technical bundle are three team hand-ins per phase.
+A late team hand-in would cost each team member one point.
+The Compare recording is part of the final bundle.
+A late private portfolio would cost only its author one point.
+
+For example, if the team submits its audit on Friday after a Thursday deadline, staff would score the work against the rubric and record a one-point deduction from each member's course total.
+Under this option, the project score still determines whether the team meets the **10/30 project minimum**.
+The adjusted course total determines the **50% overall minimum** and grade.
+A portfolio accepted late still counts toward the seven-lecture diary requirement.
+
+Use the approved due time for anyone with an extension.
+If a team misses the source freeze, staff should give its reviewers another frozen submission or adjust their audit deadline.
+Give authors time to respond if their reviewers return an audit late.
+
+Before publishing the syllabus, settle the deduction, the cutoff for accepting late work and the route for completing missing work.
+If adopted, include the deduction in the spring rubric and show it separately in the MyCourses grade breakdown. [Requirements editions](../requirements/README.md)
+
+## Compare recording guidance for students
+
+Record a **10–15 minute team presentation** reflecting on what you learned across the three builds.
+Link it from the Compare evidence index your team submits in MyCourses.
+Choose the questions that best tell your team's story and take them in whatever order works for you.
+
+- What did you expect when you started?
+  Which observation made you reconsider?
+- Where did your way of working matter most?
+  You might revisit a change that was easy in one build and difficult in another, or a fleet handoff that needed someone to intervene.
+- Which measurement, failure or piece of feedback most influenced your thinking?
+  Show it and explain what you think it tells you.
+- Did a question in the final lecture or a peer auditor's finding give you a different interpretation of your results?
+- If you had to maintain the tracker next term, which implementation would you choose and how would you develop it?
+  What would change your mind?
+
+One well-explained decision can carry the recording.
+Use a demo, trace or result from your existing evidence wherever it helps the audience follow your reasoning.
+
+## Decisions before announcing deadlines
+
+- Name the staff contact for each phase and confirm that the marking team can meet the feedback targets, including time to watch the Compare recordings.
+- Decide how teams attach or link their Compare recordings in MyCourses and who can view them.
+  Set the time of day for the audit, final evidence and portfolio deadlines.
+- Prepare the spring Lecture 9 slides for team discussion and the word cloud.
+  Move the two cache prompts to the after-class diary instructions and give teams the recording brief in MyCourses. [Lecture 9 teaching notes](../lecture_plan.md#9-compare-presentations-and-course-reflection) · [Lecture 9 diary note](diary-pilot/03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md) · [Compare brief](../specifications/03_compare.md)

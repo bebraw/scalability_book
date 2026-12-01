@@ -1,14 +1,18 @@
 # ADR-070: Use MyCourses for Aalto course submissions
 
-**Status:** Proposed
+**Status:** Accepted
 
-**Date:** 2026-11-30
+**Proposed:** 2026-11-30
+
+**Accepted:** 2026-12-01
 
 ## Context and decision
 
 Today the book links students to a hosted course workspace that keeps its own roster, submissions and grades.
 Its backups include a copy on the operator's computer.
-For the Aalto run, we propose that students read the public book, keep working notes in their own Obsidian vault or preferred editor, and submit selected work directly in Aalto MyCourses.
+For the spring 2027 Aalto run, teams submit their group projects and students submit their private individual portfolios directly in MyCourses.
+The teaching team chose Aalto's own course workspace to keep assessed work under institutional access and records management.
+Students can read the public book and keep working notes in their own Obsidian vault or preferred editor.
 An ordinary activity link is sufficient.
 Each student signs in with their Aalto account.
 The course uses the enrollment confirmed in Sisu and manages phase groups in MyCourses. [Aalto's guide to Sisu and MyCourses](https://www.aalto.fi/en/teachers-handbook/sisu-and-mycourses-the-core-systems)
@@ -18,7 +22,7 @@ Synchronizing Moodle with the existing workspace would create a second set of re
 Staff still control access, handle inspection and correction requests, and follow Aalto's retention rules.
 Changing a submission link has no effect on records or backups already held. [Student records at Aalto](../../course-system.md#student-records-at-aalto)
 
-## Set up one phase in MyCourses
+## Proposed setup for one phase in MyCourses
 
 Prepare **01 Establish** first.
 Once staff have rehearsed it, repeat the setup for **02 Challenge** and **03 Compare**.
@@ -46,7 +50,7 @@ Publish activity names, deadlines, the late-work route and a staff contact in th
 4. **Grading.** Record shared project scores and private individual components in MyCourses Grades.
    Apply the published rubric, retain the assessed version and correction history, and have the responsible teacher confirm final results in Sisu. [Aalto grading guidance](https://www.aalto.fi/en/services/mycourses-grading)
 
-## Change the student entry points
+## Student entry points to update
 
 - Distribute a run-specific copy of the starter vault through MyCourses.
   In **Start here**, the three phase overviews and **Prepare my phase portfolio**, use the actual activity names and links.
@@ -66,7 +70,7 @@ Publish activity names, deadlines, the late-work route and a staff contact in th
 ## Rehearse before opening submissions
 
 Use synthetic material in a MyCourses test workspace.
-The proposed route is ready for students once staff can reproduce these checks there.
+Verify the run's setup before opening it to students.
 
 - Open the distributed ZIP while signed out.
   Copy an exercise into a lecture note, prepare an excerpt and follow the phase link through Aalto sign-in to the correct private Assignment.
