@@ -1,6 +1,7 @@
 // @ts-nocheck
 import {
   copyFile,
+  cp,
   mkdir,
   readFile,
   readdir,
@@ -1364,6 +1365,13 @@ async function copyStaticAssets() {
   const assetsDir = path.join(buildDir, "assets");
 
   await mkdir(assetsDir, { recursive: true });
+  await cp(
+    path.join(siteDir, "assets", "fonts"),
+    path.join(assetsDir, "fonts"),
+    {
+      recursive: true,
+    },
+  );
   await copyFile(
     path.join(siteDir, "favicon.svg"),
     path.join(buildDir, "favicon.svg"),

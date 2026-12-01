@@ -54,6 +54,7 @@ const contentTypes = new Map([
   [".txt", "text/plain; charset=utf-8"],
   [".png", "image/png"],
   [".svg", "image/svg+xml"],
+  [".woff2", "font/woff2"],
 ]);
 const feedbackCategories = new Set([
   "unclear-concept",

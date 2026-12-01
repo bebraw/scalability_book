@@ -366,6 +366,11 @@ Stable asset copies remain available for older HTML and direct links; new pages 
 Previously cached stable assets cannot have their old browser headers revoked, but loading current HTML selects the new URLs.
 Each deployment contains its current fingerprints; a page left open across a deployment may need reloading if it subsequently requests a removed lazy bundle.
 
+The website uses Literata for reading text and headings, with system fonts for navigation and code.
+The [vendored fonts](../site/assets/fonts/literata-v40/) contain the Latin roman and italic variable WOFF2 files from Google Fonts and their SIL Open Font License.
+The build copies them to the same versioned path under `/assets/fonts/`.
+When replacing the font files, use a new directory name and update the URLs in [the theme stylesheet](../site/styles/theme.css) because the Worker caches WOFF2 files for one year.
+
 Editable builds retain stable filenames so CSS hot reload can replace the existing stylesheet URLs.
 The pinned exporter owns `/learn/pilot/` asset names and references; its existing revalidation policy still applies.
 The publishing decision and verification boundaries are recorded in [ADR-025](adrs/implemented/ADR-025-fingerprint-published-site-css-and-javascript.md).
