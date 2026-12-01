@@ -168,6 +168,69 @@ test("a phone reader can use the outline and leave a case from inside the articl
   await expect(page).toHaveURL("/case-studies/");
 });
 
+test.describe("optional prose exercises", () => {
+  const appendix = "/appendices/evaluating-agentic-workflows/";
+  const navigatorId = "optional-exercise-write-with-an-agent-as-navigator";
+  const navigatorTitle = "Optional exercise — Write with an agent as navigator";
+
+  test("opens the exercise when following a saved chapter link or changing the fragment", async ({
+    page,
+  }) => {
+    await page.goto("/chapters/scalable-development/");
+    await page.locator(`.prose a[href="${appendix}#${navigatorId}"]`).click();
+    await expect(page).toHaveURL(appendix + "#" + navigatorId);
+
+    const navigatorLink = page.getByRole("link", {
+      name: "Navigator Agent pattern",
+    });
+    await expect(navigatorLink).toBeInViewport();
+
+    const challengeId = "optional-exercise-challenge-an-explanation";
+    const challenge = page.locator("details", {
+      has: page.locator("summary", { hasText: "Challenge an explanation" }),
+    });
+    await expect(challenge).toHaveJSProperty("open", false);
+    await page.goto(appendix + "#" + challengeId);
+    await expect(
+      challenge.getByRole("link", {
+        name: "work through the fixture yourself",
+      }),
+    ).toBeVisible();
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("keeps the task discoverable and its instructions keyboard accessible outside the chapter outline", async ({
+      page,
+    }) => {
+      await page.goto(appendix);
+      const exercise = page.locator("details", {
+        has: page.locator("summary", { hasText: navigatorTitle }),
+      });
+      const summary = exercise.locator("summary");
+      const bodyLink = exercise.getByRole("link", {
+        name: "Navigator Agent pattern",
+      });
+      await expect(summary).toBeVisible();
+      await expect(bodyLink).toBeHidden();
+      const outline = page.locator(".local-toc");
+      await expect(
+        outline.locator('a[href="#evaluate-a-planning-interface"]'),
+      ).toHaveCount(1);
+      await expect(outline.locator(`a[href="#${navigatorId}"]`)).toHaveCount(0);
+
+      await summary.press("Enter");
+      await expect(bodyLink).toBeVisible();
+      await summary.press("Space");
+      await expect(bodyLink).toBeHidden();
+
+      await page.goto(appendix + "#" + navigatorId);
+      await expect(bodyLink).toBeInViewport();
+    });
+  });
+});
+
 test.describe("project navigation without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 

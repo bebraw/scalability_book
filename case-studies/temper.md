@@ -75,7 +75,7 @@ Record the time spent modeling it, maintaining the checks, reviewing the result,
 For a change to how the scheduler selects due jobs, include a job due now and one due tomorrow, then check which one actually ran.
 The cost of maintaining that assurance across changes remains open.
 
-## Optional exercise — Check what the model leaves out
+:::details[Optional exercise — Check what the model leaves out]
 
 Use a small transition table and runner, or inspect the model by hand.
 Record which method you used.
@@ -91,3 +91,5 @@ Record which method you used.
    Identify where atomic persistence must be enforced and what additional execution evidence would test it.
 
 Report the property checked, the exploration bound where applicable, the counterexample, and the obligation left outside the model.
+:::
+::label[optional-exercise-check-what-the-model-leaves-out]

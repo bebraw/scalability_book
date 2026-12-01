@@ -379,7 +379,7 @@ async function printBody(browser, htmlPath, pdfPath) {
 
     document
       .querySelectorAll(
-        ".paragraph-feedback-actions, .heading-anchor, .table-anchor, .figure-anchor",
+        ".paragraph-feedback-actions, .heading-anchor, .table-anchor, .figure-anchor, .optional-exercise-link",
       )
       .forEach((element) => element.remove());
     for (const link of document.querySelectorAll('a[href^="/"]')) {

@@ -117,11 +117,16 @@ Checkpoints depend on earlier work; repeat fresh trajectories to study variation
 This optional design studies successive changes within one implementation.
 The course's A–B–C builds start fresh, while [cross-team probes](/concepts/#change-probe) examine another group's ability to understand and change each build.
 
-For an optional repair comparison, branch X after checkpoint 2 and consolidate its duplicated rate rule in one variant while retaining the other.
+:::details[Optional exercise — Measure the cost of consolidating a duplicated rule]
+
+Branch X after checkpoint 2 and consolidate its duplicated rate rule in one variant while retaining the other.
 Check that both variants still meet the same baseline behavior, then give each the same later changes, including one that exercises the repaired boundary.
 Count cleanup and compatibility work alongside subsequent review, repair, regressions, and agent spend; a faster later change may not repay the initial intervention.
 Also record whether the duplication returns during a later change.
 A third variant can enforce the new dependency boundary to test whether that extra constraint prevents recurrence.
+:::
+::label[measure-the-cost-of-consolidating-a-rule]
+
 The architectural-degradation review maps possible diagnostics and interventions, but its catalogue does not establish which repair will improve a particular system :citep[ahmad2026architecturaldegradation].
 
 ## Evaluate assistance and retained competence
@@ -149,7 +154,7 @@ In a personal essay, :citet[stewart2026alienation] describes missing the investi
 :citet[mollick2026overhang] offers a complementary perspective: human knowledge, taste, and initiative can turn agent capability into projects a person would otherwise struggle to attempt.
 These accounts motivate choices about delegation; they do not establish a universal effect on skill or well-being.
 
-### Optional exercise — Write with an agent as navigator
+:::details[Optional exercise — Write with an agent as navigator]
 
 The [Navigator Agent pattern](https://arsctx.com/blog/navigator-agent/) assigns implementation to the human while the agent provides guidance.
 It is a practitioner proposal, not evidence that typing suggested code preserves understanding.
@@ -169,13 +174,17 @@ Task differences and practice order can explain a result from one pair, so use t
 
 As an optional reflection in your learning diary or discussion, name an activity you wanted to retain, whether the assistance mode preserved it, and what mode you would choose next time.
 Your preference is separate from the behavioral checks and later unaided performance.
+:::
+::label[optional-exercise-write-with-an-agent-as-navigator]
 
 ## Evaluate a planning interface
 
 :citet[appleton2026planning] proposes shared plans with inspectable alternatives, working prototypes, and direct editing to help people reason about agent work.
 Her examples and the related Chopin prototype illustrate a design direction; they do not establish that richer interfaces improve decisions, and the visual explanations required substantial author guidance.
 
-For an optional comparison, choose one bounded decision, such as where to enforce retry deduplication.
+:::details[Optional exercise — Compare two ways to present a planning decision]
+
+Choose one bounded decision, such as where to enforce retry deduplication.
 Prepare a text explanation and an inspectable state diagram or small prototype from the same starting revision, alternatives, assumptions, and checks.
 Hold the available evidence and preparation budget explicit; label any behavior that is only illustrated rather than executed.
 An interactive view should let the reviewer examine the consequence of a changed assumption, such as a crash between recording an effect and acknowledging it.
@@ -185,6 +194,8 @@ Then introduce a changed requirement and ask them to revise the decision.
 Record misunderstandings, justified revisions, unresolved assumptions, review time, and the cost of producing each presentation.
 Keep decision quality separate from visual appeal and approval speed.
 Comparisons across people or tasks need balanced assignment and independent scoring; showing both views of the same case to one person introduces learning and order effects.
+:::
+::label[compare-planning-interfaces]
 
 ## The eval suite is also software
 
@@ -627,7 +638,7 @@ The cases below show why these controls matter.
 > Precision fell from 97.5% for Codex Security to 90% for Evo, so a larger share of Evo's reports were false alarms.
 > Models judged the findings in this internal benchmark, which leaves open how long people would spend checking them :citep[clark2026evo].
 
-### Review-evidence exercise
+:::details[Optional exercise — How much review time does each confirmed defect take?]
 
 Choose one bounded representative change.
 Before opening a compact or agent-produced review view, predeclare two or three behavior or architecture questions.
@@ -637,11 +648,15 @@ Divide the human minutes spent checking **all** reports by the number of distinc
 If you confirm none, report the minutes spent and the zero count.
 Record repair time separately.
 Apply the acceptance protocol above when deciding which findings to repair and when to stop.
+:::
+::label[review-evidence-exercise]
 
-### Optional exercise — Challenge an explanation
+:::details[Optional exercise — Challenge an explanation]
 
 Predict what a small event recorder does when a worker restarts, then check an agent's explanation against the code.
 Give your agent the [explanation starting point](/explore/challenge-an-explanation/agent.md), or [work through the fixture yourself](/explore/challenge-an-explanation/).
+:::
+::label[optional-exercise-challenge-an-explanation]
 
 ## Repeated review is measurement, not proof
 

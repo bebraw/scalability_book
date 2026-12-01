@@ -138,9 +138,9 @@ On the ownership card, name the code each team owns and the decisions they need 
 Who may change the contract?
 How do they check compatibility, and how will consumers learn when they need to migrate?
 
-### When two teams say closed
+:::details[Optional exercise — What do the teams mean by closed?]
 
-**Optional discussion.** Two teams publish activity feeds.
+Two teams publish activity feeds.
 Both have an item numbered `42`, and both record it as `closed`.
 Including the source team in the identifier distinguishes the items.
 Then you learn that one team closes an item when the work is complete, while the other closes it when it is archived, even if unfinished.
@@ -150,6 +150,8 @@ What can you count from the two feeds today?
 What would you need to ask the teams before counting completions?
 In _First Principles of the Web_, two organizations describe the same turbine under different names.
 Consider who would notice if they agreed on an incorrect mapping. [Optional reading on the cost of alignment](https://firstprinciplesoftheweb.org/ch19-building-up.html#the-cost-of-alignment)
+:::
+::label[when-two-teams-say-closed]
 
 ## Rendering moves work across time and place
 
@@ -314,13 +316,15 @@ Then inspect whether the request is served fresh, served stale while validation 
 
 {{ import "site/includes/cache-control-lab.html" }}
 
-### Local practice: HTTP caching
+:::details[Optional exercise — Check what the browser reuses from its HTTP cache]
 
-For optional local practice, open `http-cache/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
+Open `http-cache/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
 It supplies a local origin and browser page, leaving one conditional-response function to implement with your model.
 Predict body versions and origin-request counts, then inspect actual browser reuse and network 200/304 records.
 It focuses on private browser caching; shared caches and CDN behavior remain separate investigations.
 Maintain its specification and one decision record within existing practice time, with no additional submission or grading criterion.
+:::
+::label[local-practice-http-caching]
 
 Cache behavior should be tested at the deployed boundary because application code is only one participant.
 A framework, reverse proxy, CDN, browser, or hosting platform may add, remove, or reinterpret cache metadata.

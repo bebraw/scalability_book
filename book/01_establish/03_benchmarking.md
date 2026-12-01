@@ -81,7 +81,7 @@ A client can miss a live notification for a message that was stored successfully
 In the reported system, a reconnecting client fetches the latest messages.
 Check the IDs of the messages it fetches to see which missed updates it recovered.
 
-:::details[Optional follow-up — Run your own buffer comparison]
+:::details[Optional exercise — Run your own buffer comparison]
 
 Choose one implementation with an adjustable notification buffer.
 Record its commit and the version of your load script.
@@ -91,6 +91,7 @@ Repeat the same workload from the same starting state with capacity 16,384, chan
 For each run, record admissions, errors, and memory use.
 Match message IDs and timestamps to count notifications delivered by your deadline, then check which missed IDs the client fetches on reconnect.
 :::
+::label[run-your-own-buffer-comparison]
 
 ### Simulated benchmark lab
 
@@ -112,7 +113,7 @@ They can omit workload mixes, client behavior, cache histories, data shapes, pro
 A result therefore supports a claim only for its declared conditions.
 Compare synthetic evidence with field telemetry where available, and revise the protocol when real behavior exposes a missing condition.
 
-::::details[Optional follow-up — Which requests counted?]
+::::details[Optional exercise — Which requests counted?]
 
 The same 20 requests were offered in each of two benchmark runs.
 ::label[which-requests-counted]
@@ -133,6 +134,7 @@ In the second, rank 18 of 18 completed responses is 40 ms.
 One possible report is “Among completed responses, p95 fell from 240 ms to 40 ms, but 18 of 20 requests met the 120 ms goal in each run and timeouts rose from zero to two.”
 :::
 ::::
+::label[compare-completed-and-offered-requests]
 
 ### Benchmark browser journeys with Playwright and Lighthouse
 
@@ -339,9 +341,14 @@ Before revealing the explanation, predict whether the candidate could meet the t
 
 {{ import "site/includes/coverage-target-explanation.html" }}
 
-For optional executed evidence, open `concern-directed-mutation/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) and use your model and harness.
+:::details[Optional exercise — Can one assertion catch the faulty variant?]
+
+Open `concern-directed-mutation/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) and use your model and harness.
 Strengthen one black-box assertion so that it passes the baseline, rejects a named faulty variant with an ordinary assertion failure, and still passes the harmless storage refactor.
 Preserve the first result and explain the behavior it distinguishes in your existing specification and decision notes.
+:::
+::label[check-a-faulty-variant]
+
 Monitoring coverage can remain useful; the independent behavior check tests a different claim.
 One detected fault and one tolerated refactor do not establish a complete acceptance gate.
 
@@ -351,7 +358,9 @@ Energy use is harder to measure than latency or transferred bytes, and neither o
 
 An optimization must preserve the intended behavior as well as improve the selected resource measure.
 
-For optional practice, run one bounded optimization experiment in a working project you control:
+:::details[Optional exercise — Measure a frontend optimization]
+
+Run one bounded optimization experiment in a working project you control:
 
 1. Choose one representative Playwright journey and preserve its baseline.
 2. Make one targeted AI-assisted frontend optimization.
@@ -364,6 +373,8 @@ For optional practice, run one bounded optimization experiment in a working proj
 6. Re-run the functional checks, inspect for visual or accessibility regressions, note rejected suggestions or regressions, and state what the comparison cannot establish.
 
 Keep the before/after comparison, functional checks and one limitation in your existing learning notes; this practice adds no separate submission.
+:::
+::label[measure-a-frontend-optimization]
 
 ## Measurement alone cannot explain behavior
 
@@ -398,12 +409,17 @@ A long span can localize elapsed time without establishing root cause.
 Explain what additional evidence would distinguish a saturated resource, a configuration limit, slow work or a competing workload.
 A successful HTTP response can also contain an earlier failed attempt; retain both outcomes when interpreting the trace.
 
-For optional local practice, ask your model to instrument one operation in your own project and export spans to a local console or file.
+:::details[Optional exercise — Trace a delay or failed attempt]
+
+Ask your model to instrument one operation in your own project and export spans to a local console or file.
 Keep the accepted behavior and workload fixed, then add one controlled delay or one fail-once dependency in a disposable setup.
 Retain the original and changed records, including the failed attempt, and check shared trace IDs, parent-child links and the timer boundary.
 Use an independent acceptance check to establish the operation's final outcome.
 A telemetry backend is unnecessary for this bounded check; the local delay does not establish the cause of an unrelated production incident.
-Also notice that useful domain spans and attributes require conscious instrumentation, while generic HTTP spans can often be produced automatically.
+:::
+::label[trace-a-delay-or-failed-attempt]
+
+Useful domain spans and attributes require conscious instrumentation, while generic HTTP spans can often be produced automatically.
 
 ### Use runtime evidence during repair
 
@@ -476,10 +492,17 @@ The October account leaves open whether a smaller team of agents could have deli
 Westpac's chief AI officer, Dan Jermyn, reported that the bank spent US$12,000 on tokens to migrate its intranet with Amp.
 He estimated that a project of this kind would typically cost in the low seven figures :citep[crozier2026westpac].
 
+The token bill covers one part of the migration.
+Calculating savings would require its total cost and an estimate for delivering the same scope.
+
+:::details[Optional exercise — What evidence would show that the migration saved money?]
+
 Suppose the bank asks whether the migration saved money.
 What would show that the estimate covered the work the bank accepted, including which pages moved and who could still access them?
 Which records would you need to compare engineering, review, and rollout costs in a common currency?
 Write one sentence about cost that the two published figures alone support.
+:::
+::label[what-would-show-migration-savings]
 
 ### Field note — Preserve accepted context, not every interaction
 

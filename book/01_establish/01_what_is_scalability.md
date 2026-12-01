@@ -273,7 +273,7 @@ Use :ref[table:scalability-pressure-signals] to frame a check that could reject 
 
 {{ import "exercise:scalability-contract" }}
 
-:::details[Optional follow-up — Two pressures change at once]
+:::details[Optional exercise — Two pressures change at once]
 
 Suppose a team promises that the activity feed's p95 will stay below 150 ms.
 With four readers and 1,000 stored events, p95 is 80 ms.
@@ -291,6 +291,7 @@ A miss there shows that eight readers were not necessary for the observed failur
 A pass would leave the combination of eight readers and the larger history as the only miss in these four runs.
 Neither outcome identifies the slow operation or establishes where to set a permanent cap.
 :::
+::label[two-pressures-change-at-once]
 
 ## Project artifact
 

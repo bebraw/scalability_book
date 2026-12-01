@@ -78,10 +78,15 @@ The workers could not see the conversational benchmark, but the authors used its
 Suppose two agents investigate a stale activity feed.
 The first confirms that the API already returns the new event.
 Telling the second agent lets it skip a database check and go straight to the browser's handling of the response.
+
+:::details[Optional exercise — Does sharing findings reduce repeated work?]
+
 To test whether sharing findings helps on this task, compare runs with messaging enabled and disabled, holding the agent count, total token budget, and acceptance check fixed.
 Count messages and context summaries against that budget.
 Record which checks both agents repeated, how long either waited for a finding, and when the corrected feed passed the browser check.
 If you use this bug to choose a setup, freeze the settings before trying a second bug that neither the agents nor the person choosing the setup has seen.
+:::
+::label[does-sharing-findings-reduce-repeated-work]
 
 ### Separate agent concurrency from human work in progress
 
@@ -310,10 +315,11 @@ Running your own matched pair is an optional extension.
 For optional practice, rehearse a coordination pattern such as scout then plan, implement then review, or parallel scouts over independent subsystems.
 State why the tasks are sequential or independent and who integrates the result.
 
-### Correction lab
-
-**Optional practice:** after the fleet integrates implementation C, select one seeded defect from the table below.
 The required fleet evidence can use validation and correction from the actual build; there is no requirement to introduce another defect.
+
+:::details[Optional exercise — Find and correct a fleet integration fault]
+
+After the fleet integrates implementation C, select one seeded defect from the table below.
 For this lab, the instructor can supply a faulty branch, or you can introduce the fault after saving a known-good baseline.
 Do not reveal the chosen fault to the diagnosing agent.
 
@@ -338,6 +344,9 @@ Apply the same development loop to the seeded fault:
    Avoid several speculative fixers against the same files.
    Preserve the failed attempt and repair in the trace, update the relevant check or contract, and return to validation: both the focused regression check and complete browser journey must pass before acceptance.
 
+:::
+::label[correction-lab]
+
 A focused check can pass while the complete user journey fails.
 Repeated agent agreement can also preserve a shared blind spot; resolve findings through behavioral evidence.
 [Appendix A](/appendices/evaluating-agentic-workflows/#repeated-review-is-measurement-not-proof) develops repeated review, and [Appendix E](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
@@ -359,22 +368,29 @@ One matched pair supports an exploratory observation about this task; reliabilit
 
 Finally, retain a compact redacted record from the actual fleet run and at least two debugging findings, linking supporting observations and their limits.
 A curated log or table is sufficient for the required analysis.
-As an optional extension, transform the execution trace into implementation C.
+
+:::details[Optional exercise — Investigate the fleet trace with its own application]
+
+Transform the execution trace into implementation C.
 The fleet run maps to a workspace, delegated tasks to work items, agents and humans to actors, and attempts, validations, failures, reviews, and interventions to activity events.
 Use the application's history, filters, summaries, and relationships to answer two questions: where did coordination first fail, and which correction produced accepted behavior?
 A [portable fleet-trace example](/downloads/project/fleet-trace-example.zip) provides a small transformation target, mapping guide, redaction record, and repeat-import contract.
 Adapt the actual tool export to that level of evidence rather than treating the example as a universal agent-tool schema.
 Use the application to inspect the workflow that built it.
+:::
+::label[investigate-the-fleet-trace]
 
 ## Optional extensions
 
 To investigate a specific boundary further, use Appendix D's exercises on [retrieving changed guidance](/appendices/agent-system-security/#retrieve-guidance-after-a-contract-changes), [checking contract completeness](/appendices/agent-system-security/#check-a-contract-against-its-consumers), or [testing a human review gate](/appendices/agent-system-security/#test-a-human-review-gate).
 The required path connects the actual build’s decomposition, validation, correction and measured coordination cost; the seeded-fault lab and extension exercises are optional.
 
-### Optional exercise — Vary human work in progress
+:::details[Optional exercise — Vary human work in progress]
 
 If the fleet trace shows competing review requests, explore admitting fewer unfinished changes with the same worker limit.
 Give your agent the [work-in-progress starting point](/explore/human-work-in-progress/agent.md) to plan the comparison, or [read the trial protocol yourself](/explore/human-work-in-progress/).
+:::
+::label[optional-exercise-vary-human-work-in-progress]
 
 ## Project artifact
 

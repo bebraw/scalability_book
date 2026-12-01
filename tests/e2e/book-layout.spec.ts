@@ -399,25 +399,37 @@ test.describe("book reading layout", () => {
   test("contains wide prose tables without widening the mobile page", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/appendices/evaluating-agentic-workflows/");
+    for (const { width, path, id } of [
+      {
+        width: 390,
+        path: "/appendices/evaluating-agentic-workflows/",
+        id: "table:agent-evaluation-vocabulary",
+      },
+      {
+        width: 320,
+        path: "/chapters/agent-fleets/#correction-lab",
+        id: "table:fleet-correction-faults",
+      },
+    ]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(path);
+      const table = page.locator(`[id="${id}"]`);
+      await expect(table).toBeVisible();
 
-    const table = page.locator('[id="table:agent-evaluation-vocabulary"]');
-    await expect(table).toBeVisible();
+      const geometry = await table.evaluate((element) => ({
+        clientWidth: element.clientWidth,
+        overflowX: getComputedStyle(element).overflowX,
+        pageClientWidth: document.documentElement.clientWidth,
+        pageScrollWidth: document.documentElement.scrollWidth,
+        scrollWidth: element.scrollWidth,
+      }));
 
-    const geometry = await table.evaluate((element) => ({
-      clientWidth: element.clientWidth,
-      overflowX: getComputedStyle(element).overflowX,
-      pageClientWidth: document.documentElement.clientWidth,
-      pageScrollWidth: document.documentElement.scrollWidth,
-      scrollWidth: element.scrollWidth,
-    }));
-
-    expect(geometry.overflowX).toBe("auto");
-    expect(geometry.scrollWidth).toBeGreaterThan(geometry.clientWidth);
-    expect(geometry.pageScrollWidth).toBeLessThanOrEqual(
-      geometry.pageClientWidth + 1,
-    );
+      expect(geometry.overflowX).toBe("auto");
+      expect(geometry.scrollWidth).toBeGreaterThan(geometry.clientWidth);
+      expect(geometry.pageScrollWidth).toBeLessThanOrEqual(
+        geometry.pageClientWidth + 1,
+      );
+    }
   });
 
   test("shows both navigation lists and expands demos when folded", async ({

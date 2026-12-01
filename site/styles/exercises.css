@@ -108,6 +108,23 @@
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+.optional-exercise {
+  border-inline-start: 2px solid var(--border);
+  padding-inline-start: 0.85rem;
+  position: relative;
+}
+.optional-exercise[open] > summary {
+  margin-block-end: 0.7rem;
+}
+.optional-exercise-target {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  scroll-margin-block-start: var(--reading-heading-offset, 6rem);
+}
+.optional-exercise-link {
+  font: 0.85rem/1.5 var(--font-ui);
+}
 [data-assistant-preview] {
   margin-top: 1rem;
   font: 0.85rem/1.5 var(--font-ui);

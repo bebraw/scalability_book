@@ -250,10 +250,14 @@ For an island, identify the region and the event that triggers its loading; the 
 For resumability, identify the serialized state and handler reference that permit continuation without replaying the application.
 A delayed dynamic import by itself does not establish resumability.
 
+:::details[Optional exercise — Trace a form from the initial HTML to submission]
+
 Before inspecting a real page, predict which work runs before the first interaction and which work the interaction may wait for.
-As optional depth, use one production build of your chosen project: preserve the initial HTML, inspect its network and execution records, then submit the form and verify the accepted result.
+Use one production build of your chosen project: preserve the initial HTML, inspect its network and execution records, then submit the form and verify the accepted result.
 Record the activation strategy, state owner and communication path you can support from those records.
 One inspected build does not compare frameworks, and this exercise does not require implementing several frameworks or assuming typical transfer sizes.
+:::
+::label[trace-a-form-to-submission]
 
 ## Runtime UI generation changes the control boundary
 
@@ -436,9 +440,14 @@ The function-like notation does not remove deadlines, ambiguous outcomes or retr
 
 Use :ref[table:api-interaction-styles] to locate the consumer knowledge in each exchange.
 No style wins every row: choose from consumers, change patterns, network conditions, tooling and ownership.
+
+:::details[Optional exercise — Check whether an old consumer still works]
+
 In the project's chosen style, preserve one old consumer request or script, add an optional related field on the server, and rerun that unchanged consumer against a fresh fixture.
 Check its expected response and the state/event outcome; then make an intentionally incompatible change in a disposable copy and confirm that the check detects it.
 This optional extension uses the contract exercise below and the existing project, rather than requiring four API implementations.
+:::
+::label[check-an-old-consumer]
 
 ## Executable HTTP contracts
 

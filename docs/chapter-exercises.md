@@ -31,23 +31,27 @@ The same renderer supplies static reading and interactive markup; no second slid
 Separate prediction, setup, and calculation instructions with a blank line in the canonical prompt to render them as distinct paragraphs.
 Increment the version when changing what the question asks, and keep its stable ID.
 
-## Optional follow-ups in chapter prose
+## Optional exercises in chapter prose
 
-When a chapter offers an extra problem after an exercise, give readers a short title they can open when they want the challenge.
-Use a ScholarMark disclosure.
-Put the plain-text title in square brackets and write the prompt and self-check as ordinary Markdown inside the fence.
+Use an optional exercise when readers can skip the task and still follow the next paragraph.
+Keep the example, finding, or project instruction that the chapter builds on in the main text.
+Give the exercise a plain-text summary that names the task, then write its prompt and any self-check as ordinary Markdown inside a ScholarMark disclosure.
 
 ```md
-:::details[Optional follow-up — What would you measure next?]
+:::details[Optional exercise — What would you measure next?]
 Which comparison would separate the two explanations?
 
 **Check your reasoning:** Change one condition and keep the other fixed.
 :::
+::label[what-would-you-measure-next]
 ```
 
-The website shows only the title until the reader opens it, including when JavaScript is disabled.
-The book PDF expands disclosures for reading on paper.
-Put the closing `:::` on its own line before returning to the main explanation or giving project instructions.
+Start the summary with `Optional exercise — ` and put the stable label on the line after the closing fence.
+When converting a subsection, reuse its published heading ID as the label so existing links still open the task.
+The website shows the summary in the reading flow and keeps the exercise out of the chapter outline.
+Readers can toggle it with the keyboard or follow its direct link, including with JavaScript disabled.
+The book PDF expands the prompt for reading on paper.
+Use an ordinary `:::details` disclosure for a worked answer or other supporting material.
 
 ## Check and discuss an answer
 

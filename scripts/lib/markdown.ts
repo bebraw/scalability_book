@@ -410,9 +410,52 @@ function decorateChildren(
       continue;
     }
 
+    if (child.tagName === "details") {
+      decorateOptionalExercise(child, parent, index);
+    }
     decorateElement(child, parent, source, paragraphCounts, numbered);
     decorateChildren(child, source, importsByToken, paragraphCounts, numbered);
   }
+}
+
+function decorateOptionalExercise(
+  disclosure: HastElement,
+  parent: HastParent,
+  index: number,
+): void {
+  const summary = disclosure.children[0];
+  if (summary?.type !== "element" || summary.tagName !== "summary") return;
+  const title = plainText(summary);
+  if (!title.startsWith("Optional exercise — ")) return;
+
+  let labelIndex = index + 1;
+  let label = parent.children[labelIndex];
+  while (label?.type === "text" && !label.value.trim()) {
+    label = parent.children[++labelIndex];
+  }
+  if (
+    label?.type !== "element" ||
+    !hasClass(label, "semantic-label") ||
+    typeof label.properties.id !== "string"
+  ) {
+    throw new Error(`Follow "${title}" with ::label[stable-exercise-id]`);
+  }
+
+  // Browsers open a closed disclosure when a fragment targets its hidden body.
+  parent.children.splice(labelIndex, 1);
+  addClass(disclosure, "optional-exercise");
+  addClass(label, "optional-exercise-target");
+  disclosure.children.splice(1, 0, label);
+  disclosure.children.push({
+    type: "element",
+    tagName: "a",
+    properties: {
+      className: ["optional-exercise-link"],
+      href: `#${label.properties.id}`,
+      ariaLabel: `Link to ${title}`,
+    },
+    children: [{ type: "text", value: "Link to this exercise" }],
+  });
 }
 
 function decorateElement(

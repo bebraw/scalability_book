@@ -85,7 +85,7 @@ Link the existing A–B pressure evidence and explain one alternative to attribu
 ### Activity 7 Fleet coordination
 
 Read [Chapter 7](../../book/03_compare/07_agent_fleets.md).
-Predict whether additional agents improve accepted output, then examine the chapter's [Amdahl example](../../book/03_compare/07_agent_fleets.md#amdahls-law-and-the-sequential-bottleneck) and [delegation packet](../../book/03_compare/07_agent_fleets.md#prepare-a-delegation-packet) or [correction lab](../../book/03_compare/07_agent_fleets.md#correction-lab).
+Predict whether additional agents improve accepted output, then examine the chapter's [Amdahl example](../../book/03_compare/07_agent_fleets.md#amdahls-law-and-the-sequential-bottleneck) and [delegation packet](../../book/03_compare/07_agent_fleets.md#prepare-a-delegation-packet) or [correction lab](https://scalableweb.dev/chapters/agent-fleets/#correction-lab).
 Apply the reasoning to C's task graph, integration boundary and human review capacity.
 Before inspecting the supplied matched single-agent/fleet traces, predict an outcome for their task.
 Then compare the recorded controls, acceptance outcomes, elapsed time, human effort, resources and corrections; explain provenance, missing observations and what the pair cannot establish.

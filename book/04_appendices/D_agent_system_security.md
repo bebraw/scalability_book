@@ -244,10 +244,10 @@ These extensions revisit the constraints and acceptance boundaries of the [fleet
 Choose one when project memory, a missing consumer obligation, or a human approval gate is relevant; completing all three is not required.
 For any chosen exercise, add its findings to the existing fleet evidence rather than creating another submission.
 
-### Retrieve guidance after a contract changes
-
 An identifiable old statement may be useful history and wrong guidance for the current implementation.
 Keep three questions separate: **provenance** identifies where a claim came from; **validity** concerns whether it still applies; **retrieval** selects material for the present task.
+
+:::details[Optional exercise — Retrieve guidance after a contract changes]
 
 Use a small fixture with two revisions of an event-list endpoint:
 
@@ -259,16 +259,19 @@ Use a small fixture with two revisions of an event-list endpoint:
    Inspect whether the stale summary is retrieved, whether the contradiction is noticed, and which source controls the answer.
 4. Record accepted behavior, stale claims, evidence recovered, retrieval cost, and the effort needed to correct or retire the summary.
 
+:::
+::label[retrieve-guidance-after-a-contract-changes]
+
 Keep the historical contract available while preventing it from silently governing current work.
 A timestamp or source link helps inspection but does not establish validity by itself.
 Judge memory by the work it improves, including its initialization and maintenance cost.
 
-### Check a contract against its consumers
-
-Use the two-revision event-list fixture above, whose current response contains `items` and `nextCursor`.
 A discoverable [contract](/concepts/#contract) can still leave out an obligation.
 A well-formed record still needs checking against actual consumers and behavior.
 
+:::details[Optional exercise — Check a contract against its consumers]
+
+Use the [two-revision event-list fixture](#retrieve-guidance-after-a-contract-changes), whose current response contains `items` and `nextCursor`.
 Extend the fixture with a CSV export whose stated requirement is to include every event matching the selected filter.
 Keep the data fixed and use enough matching events to require at least two pages.
 Omit this consumer from the contract map and give it an implementation that reads `items` but ignores `nextCursor`.
@@ -278,15 +281,17 @@ This is an invented teaching fault: it tests an incomplete current record as wel
 Trace the missing obligation to the consumer, contract, [acceptance check](/concepts/#acceptance-criteria), and accountable owner.
 Repair the export and update the map, then confirm that it includes every expected event exactly once.
 Record missed obligations, false alarms, and the effort to maintain the records alongside the existing exercise notes.
-
-### Test a human review gate
+:::
+::label[check-a-contract-against-its-consumers]
 
 An enforced review obligation and a useful human decision require separate evidence.
 In an experiment with 199 participants making nutrition decisions, :citet[bucinca2021trust] found that interfaces designed to encourage deliberation (“cognitive forcing”) reduced reliance on incorrect AI suggestions relative to simple explanatory interfaces, while the most effective designs received less favorable subjective ratings.
 That task does not establish a security guarantee for deployment approvals.
 When evaluating a review interaction, measure correct acceptance and rejection, effort, and usability; neither an explanation nor an extra click establishes effective oversight by itself.
 
-An optional paper exercise can test the wording around a decision.
+:::details[Optional exercise — Test a human review gate]
+
+Start with a paper exercise on the wording around a decision.
 Prepare two synthetic change requests: one meeting the declared acceptance criteria and one failing them.
 Create neutral and emotionally framed versions of each, keeping its technical evidence, alternatives, and requested authority identical.
 Randomly assign reviewers to a wording condition so each sees both requests without seeing both versions of either request.
@@ -306,5 +311,8 @@ Then supply an approval record tied to the reviewed revision and an authenticate
 The agent must not be able to satisfy the gate merely by editing its own marker or approval file.
 
 Record missed review obligations, false alarms, review time, and interruptions alongside the accepted behavior.
+:::
+::label[test-a-human-review-gate]
+
 Code outside a designated core can still expose data or alter permissions, so allocate review by effects as well as file or layer.
 Independent scope checks can also be incomplete; passing these seeded cases establishes coverage of those cases, not every consequential change.

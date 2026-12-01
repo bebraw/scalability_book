@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fromHtml } from "hast-util-from-html";
 import { renderMarkdown } from "../scripts/lib/markdown.ts";
 
 test("a ScholarMark disclosure folds the follow-up and preserves paragraph feedback targets", () => {
@@ -44,6 +45,70 @@ test("ordinary blockquotes and title-only labels stay visible", () => {
     assert.match(content, /<blockquote\b/);
     assert.doesNotMatch(content, /<details\b/);
   }
+});
+
+test("an optional exercise keeps its stable target inside the disclosure and out of the outline", () => {
+  const prompt = "Count **all** the records.";
+  const source = `# Chapter
+
+## Method
+
+::::details[Optional exercise — Which records count?]
+${prompt}
+
+:::details[Check your reasoning]
+Include the rejected reports.
+:::
+::::
+::label[review-evidence-exercise]
+
+## Evidence
+`;
+  const { content, tableOfContents } = renderMarkdown(source, { number: "2" });
+  assert.deepEqual(
+    tableOfContents.map(({ text }) => text),
+    ["Chapter", "2.1 Method", "2.2 Evidence"],
+  );
+  const disclosure = fromHtml(content, { fragment: true }).children.find(
+    (node) => node.type === "element" && node.tagName === "details",
+  );
+  assert.ok(disclosure?.type === "element");
+  assert.equal(disclosure.properties.open, undefined);
+  const children = disclosure.children.filter(
+    (node) => node.type === "element",
+  );
+  assert.ok(
+    children.some(
+      (node) =>
+        node.tagName !== "summary" &&
+        node.properties.id === "review-evidence-exercise",
+    ),
+  );
+  assert.equal(content.match(/id="review-evidence-exercise"/g)?.length, 1);
+  assert.match(content, /href="#review-evidence-exercise"/);
+  assert.match(content, /<summary\b[^>]*>Check your reasoning<\/summary>/);
+  const paragraph = children.find((node) => node.tagName === "p");
+  assert.ok(paragraph);
+  const { dataSourceFrom, dataSourceTo, dataCommentTarget } =
+    paragraph.properties;
+  assert.equal(
+    source.slice(Number(dataSourceFrom), Number(dataSourceTo)),
+    prompt,
+  );
+  const target = renderMarkdown(prompt, { number: "" }).content.match(
+    /data-comment-target="([^"]+)"/,
+  )?.[1];
+  assert.ok(target);
+  assert.equal(dataCommentTarget, target);
+});
+
+test("an optional exercise requires an explicit stable label", () => {
+  const source =
+    ":::details[Optional exercise — Compare the two trials]\nRead both results.\n:::\n\nContinue.";
+  assert.throws(
+    () => renderMarkdown(source, { number: "" }),
+    /::label\[stable-exercise-id\]/,
+  );
 });
 
 test("concept references preserve paragraph feedback identity", () => {

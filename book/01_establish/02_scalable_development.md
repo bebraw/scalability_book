@@ -203,12 +203,16 @@ Quoting the title as `"Build, measure, learn"` keeps its commas inside the first
 Write down the two expected fields before asking the model to repair the serializer, then parse the downloaded file and compare the values.
 Quotation marks, line breaks, filtering, and empty results each need their own checks.
 
-For optional practice, download the [course workspace](/downloads/labs/course-workspace.zip) and open `csv-export/README.md`.
+:::details[Optional exercise — Check a CSV export with quoted fields]
+
+Download the [course workspace](/downloads/labs/course-workspace.zip) and open `csv-export/README.md`.
 Its working page supplies filtering and download handling; `TASK.md` scopes the missing serialization function and the supplied checks retain their own expected values.
 Give the task to your own permitted model, preserve the first failed check, inspect a real filtered download, and revise the specification or agent context before another attempt.
 Keep consequential decisions in your existing ADR approach.
 This replaces an existing practice activity within the agreed study time; it adds no grading criterion or separate submission.
 If setup or model access is unavailable, inspect the example above and specify the independent checks; record that implementation has not been exercised.
+:::
+::label[check-a-csv-export-with-quoted-fields]
 
 ## Assign authority and ownership
 
@@ -245,13 +249,15 @@ Publishing an issue or patch also creates work for an external maintainer, so so
 > Count the cost of repeated generation, validation, and human correction alongside accepted changes.
 > Smaller tasks and maintained project guidance are useful when they reduce rework without weakening the checks.
 
-### Optional exercise — Move a prototype into shared use
+:::details[Optional exercise — Move a prototype into shared use]
 
 What would turn a working demo into a tool someone can operate and own?
 Read the [invented CSV scenario](/explore/prototype-to-shared-use/) and first separate what the demo establishes from what remains untested.
 You can also give your agent the [prototype starting point](/explore/prototype-to-shared-use/agent.md) to discuss one decision at a time.
 Keep a proposed trial, its owner and remaining unknowns in your existing learning notes.
 The paper exercise needs no live data or deployment.
+:::
+::label[optional-exercise-move-a-prototype-into-shared-use]
 
 ## Agent harnesses and workspaces
 
@@ -340,7 +346,7 @@ The [Architecture chapter](/chapters/architecture/) develops the related control
 
 The [Temper case study](/case-studies/temper/) extends this pattern to agent-authored state machines and compares their verification boundary with Datadog's system testing and bounded live optimization.
 
-:::details[Optional follow-up — Can the revised patch ship?]
+:::details[Optional exercise — Can the revised patch ship?]
 
 Patch A passes its checks, but the reviewer requests changes.
 The agent revises the patch, sends `PATCH_READY` for patch B, and the reviewer starts a fresh review and approves B.
@@ -355,6 +361,7 @@ What would you want the real release workflow to check before accepting that eve
 The diagram accepts `TESTS_PASS` without a patch identity and moves to ready.
 A real workflow should match the test result to B's revision and wait for B's own passing result before allowing release.
 :::
+::label[can-the-revised-patch-ship]
 
 ### Reuse practices without cloning the whole project harness
 
@@ -365,9 +372,13 @@ The [Modern Web Guidance](/case-studies/modern-web-guidance/) case follows a gui
 Imported capabilities also create a trust boundary because instructions or bundled code may influence tools operating with the agent's authority.
 [Appendix D's imported-capability review](/appendices/agent-system-security/#imported-capabilities-are-development-dependencies) develops these security implications.
 
-For optional practice, [download the skill-adoption lab](/downloads/labs/skill-adoption.zip) and start with `README.md`, or [read its source](https://github.com/bebraw/scalability_book/tree/main/labs/skill-adoption).
+:::details[Optional exercise — Decide whether to adopt a project skill]
+
+[Download the skill-adoption lab](/downloads/labs/skill-adoption.zip) and start with `README.md`, or [read its source](https://github.com/bebraw/scalability_book/tree/main/labs/skill-adoption).
 Review the candidate and host profile as text, without loading or executing the candidate as a skill.
 Keep a short adoption decision, its restrictions and remaining uncertainty in your existing learning notes.
+:::
+::label[decide-whether-to-adopt-a-project-skill]
 
 ## When generation outruns comprehension
 
