@@ -71,11 +71,17 @@ Both earned a functional completion score of 87.1%.
 The team took 171.8 seconds and the baseline took 161.2 seconds :citep[wu2026structured].
 Those timings cover the whole build, including model execution and code generation.
 
+Over nine days, the PyBot team scaled up to 1,000 agents building a chatbot in Python.
+The agents spent about 6% of their output tokens writing to a shared message board and 23% summarizing earlier work to make room in their contexts.
+The workers could not see the conversational benchmark, but the authors used its scores to choose the swarm configuration after six earlier runs :citep[patino2026swarms].
+
 Suppose two agents investigate a stale activity feed.
 The first confirms that the API already returns the new event.
 Telling the second agent lets it skip a database check and go straight to the browser's handling of the response.
 To test whether sharing findings helps on this task, compare runs with messaging enabled and disabled, holding the agent count, total token budget, and acceptance check fixed.
+Count messages and context summaries against that budget.
 Record which checks both agents repeated, how long either waited for a finding, and when the corrected feed passed the browser check.
+If you use this bug to choose a setup, freeze the settings before trying a second bug that neither the agents nor the person choosing the setup has seen.
 
 ### Separate agent concurrency from human work in progress
 

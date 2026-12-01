@@ -28,7 +28,7 @@ For CS-E4770 in spring 2027, use the [course delivery plan](spring-2027-course-p
 
 Remove a completed review report once its substantive findings are incorporated into the owning material and any unresolved work is retained explicitly.
 Update incoming links and keep lasting decisions in ADRs.
-Start the next Obsidian review from the [24 November intake](obsidian-content-review-2026-11-24.md), which records the sources reviewed and the three changes incorporated into the book.
+Start the next Obsidian review from the [1 December intake](obsidian-content-review-2026-12-01.md), which records the sources used in the book and the two captures that arrived after the intake.
 Generated review output and private experiment records belong under ignored `.local/` as described in the relevant guide.
 
 Earlier reports remain recoverable from Git without a duplicate archive directory:

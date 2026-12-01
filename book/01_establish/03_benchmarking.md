@@ -471,6 +471,16 @@ For example, how soon after a repository update do the changed files appear corr
 Track the wait for human decisions, the effort spent on review and rework, and the cost of the agent runs.
 The October account leaves open whether a smaller team of agents could have delivered the same improvement sooner or at lower total cost.
 
+### What did the intranet migration cost?
+
+Westpac's chief AI officer, Dan Jermyn, reported that the bank spent US$12,000 on tokens to migrate its intranet with Amp.
+He estimated that a project of this kind would typically cost in the low seven figures :citep[crozier2026westpac].
+
+Suppose the bank asks whether the migration saved money.
+What would show that the estimate covered the work the bank accepted, including which pages moved and who could still access them?
+Which records would you need to compare engineering, review, and rollout costs in a common currency?
+Write one sentence about cost that the two published figures alone support.
+
 ### Field note — Preserve accepted context, not every interaction
 
 I have not established a practice of preserving complete agent transcripts or detailed workflow telemetry.

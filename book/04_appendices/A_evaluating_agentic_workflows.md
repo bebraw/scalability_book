@@ -621,14 +621,21 @@ The cases below show why these controls matter.
 > Continued review creates reports that still require verification and a repair decision.
 > A live study at Mozilla and Ubisoft found some generated comments useful, but reviewers directly accepted only a minority :citep[olewicki2026review].
 > It measured adoption rather than defect-detection accuracy.
-> Count verification and repair effort when judging whether the review helped.
+>
+> Snyk compared its Evo scanner with Codex Security on 14 applications using the same GPT model and matching the average compute budget.
+> Evo found 66% of the known vulnerabilities per application on average, compared with 43% for Codex Security.
+> Precision fell from 97.5% for Codex Security to 90% for Evo, so a larger share of Evo's reports were false alarms.
+> Models judged the findings in this internal benchmark, which leaves open how long people would spend checking them :citep[clark2026evo].
 
 ### Review-evidence exercise
 
 Choose one bounded representative change.
 Before opening a compact or agent-produced review view, predeclare two or three behavior or architecture questions.
 Record provisional answers after that view, then inspect the complete artifact and relevant checks and record every correction, omitted or misleading critical detail, and the time spent in each stage.
-For agent findings, record candidate, independently confirmed, duplicate, and rejected findings together with triage and repair time.
+For each review method, count distinct defects you independently confirm and separately record duplicate and rejected reports.
+Divide the human minutes spent checking **all** reports by the number of distinct confirmed defects.
+If you confirm none, report the minutes spent and the zero count.
+Record repair time separately.
 Apply the acceptance protocol above when deciding which findings to repair and when to stop.
 
 ### Optional exercise — Challenge an explanation
