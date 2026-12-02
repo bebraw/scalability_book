@@ -774,7 +774,8 @@ Stop that Worker afterwards.
 
 ## Optional peer inquiry
 
-Students enter book inquiry through **Discuss with classmates** at a book paragraph or through **Teaching assistant → Peer discussion**.
+Students enter book inquiry from a book paragraph by choosing **My classmates… → Open peer discussion** in the feedback form or **Discuss with classmates** in the related-feedback panel.
+They can also use **Teaching assistant → Peer discussion**.
 Access uses this workspace's course identity and published phase allocations.
 [The learning-workspace guide](learning-workspace.md#peer-inquiry-contract) owns attempt-first disclosure, group/cohort scope, membership corrections, moderation and consented editorial offers.
 Private initial notes stay in the student's vault or companion.

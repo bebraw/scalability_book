@@ -370,7 +370,9 @@ Migration `0004_learning_inquiry.sql` indexes course/kind/source identity in the
 Discovery filters by source/activity in storage and pages at most 40 records with an opaque course-scoped cursor.
 Ordinary course loads exclude inquiry records, leaving disclosure to the dedicated authorized API.
 
-To discuss a reading, open the paragraph’s comment control and choose **Discuss with classmates**.
+To discuss a reading, open the paragraph’s comment control.
+In the feedback form, choose **My classmates…** under **Visible to**, then **Open peer discussion**.
+In the related-feedback panel, choose **Discuss with classmates**.
 The link carries the passage into Peer discussion in the default browser from Obsidian, or in a separate browser tab on the web.
 The private feedback draft stays in its original tab. **Teaching assistant → Peer discussion** also opens inquiry at a passage, activity or demo.
 If the account has no available course runs, **Course sign-in** lets a student use their instructor’s course ID and enrolled email address and return to the passage.

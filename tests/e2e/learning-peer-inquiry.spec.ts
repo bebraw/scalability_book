@@ -404,12 +404,19 @@ test("students save private initial work before group replies, reflect individua
     expect(paragraphId).toBeTruthy();
     await paragraph.locator("[data-comment-button]").click();
     const form = reading.locator("[data-comment-form]");
-    await form.getByLabel("Comment text").fill(feedbackDraft);
+    const feedback = form.getByRole("textbox", { name: "Your feedback" });
+    const audience = form.getByRole("combobox", { name: "Visible to" });
+    await feedback.fill(feedbackDraft);
+    await audience.selectOption({ label: "My classmates…" });
+    await expect(feedback).toBeHidden();
     const opened = context.waitForEvent("page");
-    await form.getByRole("link", { name: "Discuss with classmates" }).click();
+    const discussion = form.getByRole("link", { name: "Open peer discussion" });
+    await expect(discussion).toHaveAttribute("target", "_external");
+    await discussion.click();
     const page = await opened;
     await expect(page).toHaveURL(`${reading.url()}?inquiry=1#${paragraphId}`);
-    await expect(form.getByLabel("Comment text")).toHaveValue(feedbackDraft);
+    await audience.selectOption({ label: "You and the book team" });
+    await expect(feedback).toHaveValue(feedbackDraft);
     const panel = assistantPanel(page);
     await openStandaloneConnection(panel);
     await panel

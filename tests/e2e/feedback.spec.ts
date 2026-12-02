@@ -61,7 +61,7 @@ test.describe("paragraph feedback", () => {
     await expect(toolsButton).toBeFocused();
   });
 
-  test("opens the side comment form and posts feedback for a paragraph", async ({
+  test("sends typed feedback inline beneath the selected paragraph", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -77,30 +77,63 @@ test.describe("paragraph feedback", () => {
 
     const form = page.locator("[data-comment-form]");
     await expect(form).toBeVisible();
-    const audience = form.locator("#paragraph-feedback-audience");
+    const extendsBelowPassage = await target.evaluate((element) => {
+      const mark = getComputedStyle(element, "::before");
+      return mark.content !== "none" && parseFloat(mark.bottom) < 0;
+    });
+    expect(extendsBelowPassage).toBe(false);
+    const passageBounds = (await target.boundingBox())!;
+    const formBounds = (await form.boundingBox())!;
+    expect(formBounds.y).toBeGreaterThanOrEqual(
+      passageBounds.y + passageBounds.height - 1,
+    );
+    expect(formBounds.x).toBeLessThan(passageBounds.x + passageBounds.width);
+    const opening = (await target.innerText()).trim().slice(0, 40);
+    await expect(form).not.toContainText(opening);
+    await expect(form.getByText(/^Paragraph \d+$/)).toHaveCount(0);
+
+    const audience = form.getByRole("combobox", { name: "Visible to" });
+    await expect(audience.locator("option:checked")).toHaveText(
+      "You and the book team",
+    );
     await expect(audience).toBeFocused();
     await expect(audience).toBeInViewport({ ratio: 1 });
     await page.keyboard.press("Tab");
+    const type = form.getByRole("combobox", { name: "Feedback type" });
+    await expect(type).toBeFocused();
+    await expect(type).toHaveValue("");
+    const help = form.getByRole("button", { name: "Feedback help" });
+    await expect(help).toHaveAttribute("aria-expanded", "false");
+    await help.click();
+    await expect(form.getByText(/your name and private replies/)).toBeVisible();
+    await help.click();
+    await expect(form.getByText(/your name and private replies/)).toBeHidden();
     await expect(
-      form.getByRole("link", { name: "learning diary", exact: true }),
-    ).toBeFocused();
-    await page.keyboard.press("Tab");
-    const discussion = await expectDiscussionLink(
-      form,
-      (await target.getAttribute("id"))!,
+      form.getByText(/may publish an edited Reader note/),
+    ).toBeVisible();
+    const anonymity = form.getByRole("checkbox", {
+      name: "Hide my name in the thread",
+    });
+    await expect(anonymity).not.toBeChecked();
+    const identityDetails = form.getByText(
+      /admins can still see your GitHub identity/,
     );
-    await expect(discussion).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(
-      form.getByRole("combobox", { name: "Category" }),
-    ).toBeFocused();
+    await expect(identityDetails).toBeHidden();
+    await anonymity.check();
+    await expect(identityDetails).toBeVisible();
     await expect(page.locator("[data-tools-panel]")).toBeHidden();
     await expect(page.locator("[data-paragraph-feedback-panel]")).toHaveCount(
       0,
     );
 
-    await form.locator("textarea").fill("This paragraph needs a clearer hook.");
-    await form.getByRole("button", { name: "Post comment" }).click();
+    await form
+      .getByRole("textbox", { name: "Your feedback" })
+      .fill("This paragraph needs a clearer hook.");
+    const send = form.getByRole("button", { name: "Send feedback" });
+    await send.click();
+    await expect(type).toBeFocused();
+    await type.selectOption({ label: "Missing example" });
+    await send.click();
 
     const panel = page.locator("[data-paragraph-feedback-panel]");
     await expect(form).toHaveCount(0);
@@ -112,10 +145,47 @@ test.describe("paragraph feedback", () => {
     await expect(page.locator("[data-tools-panel]")).toBeHidden();
     await expect(panel).toContainText("Related feedback");
     await expect(panel).toContainText("This paragraph needs a clearer hook.");
+    await expect(panel).toContainText("Missing example");
+    await expect(panel).toContainText("Anonymous student");
     await expect(target.locator("[data-comment-button]")).toHaveAttribute(
       "data-comment-count",
       "1",
     );
+  });
+
+  test("preserves the private draft when the reader chooses the learning diary", async ({
+    page,
+    context,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const button = page.locator("[data-comment-button]").nth(2);
+    await button.click();
+    const form = page.locator("[data-comment-form]");
+    const audience = form.getByRole("combobox", { name: "Visible to" });
+    const type = form.getByRole("combobox", { name: "Feedback type" });
+    const body = form.getByRole("textbox", { name: "Your feedback" });
+    const draft = "A private draft for the feedback team.";
+    await type.selectOption({ label: "Broken link or code" });
+    await body.fill(draft);
+    await audience.selectOption({ label: "Only me · learning diary…" });
+    await expect(type).toBeHidden();
+    await expect(body).toBeHidden();
+    await expect(
+      form.getByRole("button", { name: "Send feedback" }),
+    ).toBeHidden();
+    const opened = context.waitForEvent("page");
+    await form.getByRole("link", { name: "Open diary guide" }).click();
+    const diary = await opened;
+    await expect(diary).toHaveURL(new URL("/diary/", page.url()).href);
+    await diary.close();
+    await audience.selectOption({ label: "You and the book team" });
+    await expect(body).toHaveValue(draft);
+    await expect(type.locator("option:checked")).toHaveText(
+      "Broken link or code",
+    );
+    await form.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(form).toHaveCount(0);
+    await expect(button).toBeFocused();
   });
 
   test("opens existing paragraph feedback before showing a new form", async ({

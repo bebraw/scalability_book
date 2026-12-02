@@ -137,7 +137,8 @@ You can reply or start a thread for your group or the course cohort.
 
 To send feedback privately to the book team, use the comment control beside the paragraph in the book.
 When sign-in is needed, Obsidian’s desktop Web viewer opens the same paragraph in your default browser.
-Sign in with GitHub there, write your feedback and choose **Post comment**.
+Sign in with GitHub there.
+Leave **Visible to** set to **You and the book team**, choose a **Feedback type**, write your feedback and choose **Send feedback**.
 
 ## Try a chapter exercise in your diary
 

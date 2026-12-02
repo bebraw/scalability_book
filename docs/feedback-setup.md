@@ -14,7 +14,7 @@ The deployed book already has GitHub sign-in and a `COMMENTS_KV` namespace.
 Moderate feedback in the [dashboard](https://scalableweb.dev/admin/feedback/) or use the [local review workflow](#6-local-review-flow) with the namespace ID in the [production configuration](../wrangler.jsonc).
 Steps 1–4 describe how to set up a new installation.
 
-Students can open course-backed peer inquiry from a paragraph’s comment control with **Discuss with classmates**, or through **Teaching assistant → Peer discussion**.
+Students can open course-backed peer inquiry from a paragraph’s comment control or through **Teaching assistant → Peer discussion**.
 [Its contract](learning-workspace.md#peer-inquiry-contract) uses course membership and explicit group/cohort audiences, without migrating private feedback.
 Public inquiry offers require author consent and course-staff review; reviewed Markdown is handed to the existing book-editor workflow.
 This does not change the visibility or featuring rules for existing feedback.
@@ -115,14 +115,18 @@ If `available` is `false`, the OAuth values or `SESSION_SECRET` are missing.
 Open the comment control beside a chapter paragraph.
 You can read any featured Reader note there before signing in.
 
-- To read and reply to classmates, choose **Discuss with classmates**.
+- To read and reply to classmates from the feedback form, choose **My classmates…** under **Visible to**, then **Open peer discussion**.
+  The related-feedback panel also has a **Discuss with classmates** link.
   Sign in to your course and choose **Reveal peer inquiry** after saving your initial thinking for the passage.
   You can use a saved diary selection from Obsidian or an attempt in the companion. [Course diary guide](course-diary.md#bring-a-passage-into-your-diary)
 - To send private feedback to the book team, choose **Sign in to comment** if signed out.
   Obsidian’s Web viewer opens the same paragraph in your default browser.
   Choose **Sign in with GitHub** to return to its comment form.
   With an existing feedback session you can go straight to the form.
-  Choose a category, write your feedback and select **Post comment**.
+  Leave **Visible to** set to **You and the book team**, choose a **Feedback type**, write your feedback and select **Send feedback**.
+- To write a personal reflection, choose **Only me · learning diary…** and **Open diary guide**.
+  The diary guide and peer discussion open separately.
+  A draft for the book team stays in the original tab when you switch destinations.
 
 Comments are stored under KV keys named `comments:<chapter-slug>`.
 New resolutions are stored under `feedback-resolution:<chapter-slug>:<comment-id>` in the same namespace.
@@ -138,11 +142,9 @@ Public Reader notes omit the author's identity and private replies.
 Readers can open a public note through its paragraph badge without signing in.
 Admin users can see all feedback records, including the stored author identity when a comment is displayed as anonymous.
 
-Before posting, the form explains this audience and the possibility of a public Reader note, and distinguishes feedback from private Notebook writing and course Peer discussion.
-Opening the form focuses the audience explanation.
-Tab reaches the learning diary link, **Discuss with classmates**, then Category and the remaining fields.
-The anonymous checkbox changes the displayed name to **Anonymous student**; its description states that the GitHub identity remains stored in KV and accessible to feedback administrators.
-It does not remove identity from the stored record or its admin API response.
+The form opens directly beneath the highlighted passage, with focus on **Visible to**.
+A short notice explains that the team may publish an edited Reader note without the author’s name. **?** opens more detail about replies and audience choices.
+Selecting **Hide my name in the thread** changes the displayed name to **Anonymous student** and explains that feedback administrators can still see the stored GitHub identity.
 After posting, a visible confirmation in the related-feedback panel says the feedback was sent to the book's feedback team and that replies can be read there.
 Long words, URLs and author names wrap within feedback cards and their replies, preserving the complete text without widening the related-feedback panel or pushing its controls sideways.
 

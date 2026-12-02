@@ -1,6 +1,7 @@
 /* Feedback threads, paragraph controls, and reflection prompts */
 .paragraph-feedback-panel button,
-.paragraph-comment-form button {
+.paragraph-comment-form button,
+.paragraph-comment-form .comment-form-primary {
   border: 1px solid var(--border);
   border-radius: 0.35rem;
   cursor: pointer;
@@ -8,12 +9,13 @@
   min-block-size: 1.85rem;
   padding: 0.3rem 0.55rem;
 }
-.paragraph-comment-form button:first-child {
+.paragraph-comment-form .comment-form-primary {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
   color: var(--panel);
+  text-decoration: none;
 }
-.paragraph-comment-form button:first-child:hover {
+.paragraph-comment-form .comment-form-primary:hover {
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -152,16 +154,6 @@
   padding-block: 0.18rem;
   padding-inline-start: 0.4rem;
 }
-[data-comment-target].is-feedback-source::before {
-  background: var(--accent);
-  block-size: 1rem;
-  border-radius: 999px;
-  content: "";
-  inline-size: 2px;
-  inset-block-end: -1rem;
-  inset-inline-start: 0.85rem;
-  position: absolute;
-}
 [data-comments-preview="public"] .paragraph-feedback-actions {
   display: none;
 }
@@ -205,33 +197,36 @@
     opacity: 1;
   }
 }
-.paragraph-comment-form {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-  display: grid;
-  gap: 0.6rem;
-  margin: 0.75rem 0 1rem;
-  max-width: 68ch;
-  padding: 0.75rem;
-}
-.paragraph-comment-form .comment-form-help {
-  color: var(--text);
-  font: 400 0.85rem/1.45 var(--font-ui);
-  margin: 0;
-}
-.comment-form-help strong {
-  display: block;
-}
+.paragraph-comment-form,
 .paragraph-feedback-panel {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 0.35rem;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.75rem;
   margin: 0.75rem 0 1rem;
   max-width: 68ch;
-  padding: 0.75rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+.paragraph-comment-form {
+  container-type: inline-size;
+  font: 400 0.94rem/1.45 var(--font-ui);
+}
+.paragraph-comment-form [hidden] {
+  display: none !important;
+}
+.paragraph-comment-form .comment-form-help {
+  color: var(--muted);
+  font: 400 0.84rem/1.45 var(--font-ui);
+  margin: 0;
+  max-width: none;
+}
+.paragraph-comment-form #paragraph-feedback-help {
+  border-inline-start: 2px solid var(--border);
+  padding-inline-start: 0.75rem;
+}
+.paragraph-comment-form [role="alert"]:empty {
+  display: none;
 }
 .paragraph-feedback-panel :is(a, button, summary) {
   scroll-margin-block: 2px;
@@ -254,26 +249,6 @@
 .paragraph-feedback-panel > p {
   color: var(--muted);
   font-size: 0.9rem;
-  margin: 0;
-}
-.paragraph-feedback-context {
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
-  border-left: 2px solid var(--accent);
-  border-radius: 0.25rem;
-  display: grid;
-  gap: 0.25rem;
-  padding: 0.45rem 0.6rem;
-}
-.paragraph-feedback-context strong {
-  color: var(--accent-strong);
-  font: 700 0.72rem/1.2 var(--font-ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.paragraph-feedback-context p {
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.35;
   margin: 0;
 }
 .paragraph-feedback-panel button {
@@ -336,59 +311,88 @@
   inline-size: 100%;
   text-align: left;
 }
-@media (min-width: 76rem) {
-  .paragraph-comment-form,
-  .paragraph-feedback-panel {
-    box-shadow: var(--shadow);
-    inline-size: min(26rem, calc((100vw - 88rem) / 2 + 14rem));
-    margin: 0;
-    max-block-size: calc(100vh - var(--comment-form-top, 6rem) - 1rem);
-    max-width: none;
-    overflow: auto;
-    position: fixed;
-    inset-block-start: var(--comment-form-top, 6rem);
-    inset-inline-end: clamp(1rem, 3vw, 2.5rem);
-    z-index: 4;
+.comment-form-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 0.75rem;
+}
+.comment-form-choices:has([data-team][hidden]) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.paragraph-comment-form .comment-form-help-toggle {
+  align-self: end;
+  background: transparent;
+  border-radius: 50%;
+  color: var(--muted);
+  inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+}
+@container (max-width: 27rem) {
+  .comment-form-choices {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .paragraph-comment-form textarea {
-    min-height: 9rem;
+  .comment-form-choices [data-team] {
+    grid-column: 1 / -1;
+  }
+  .comment-form-help-toggle {
+    grid-area: 1 / 2;
   }
 }
 .paragraph-comment-form label {
-  color: var(--muted);
+  color: var(--text);
   display: grid;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   gap: 0.25rem;
 }
 .paragraph-comment-form .inline-option {
   align-items: center;
   display: flex;
+  font-weight: 400;
   gap: 0.45rem;
+  width: fit-content;
 }
-.paragraph-comment-form select {
+.paragraph-comment-form :is(select, textarea) {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 0.35rem;
   color: var(--text);
-  font: inherit;
+  font: 400 0.94rem/1.45 var(--font-ui);
   padding: 0.45rem 0.55rem;
-}
-.paragraph-comment-form textarea {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-  color: var(--text);
-  font: inherit;
-  min-height: 7rem;
-  padding: 0.6rem;
-  resize: vertical;
   width: 100%;
 }
-.paragraph-comment-form div {
+.paragraph-comment-form textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+.comment-form-actions {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+.comment-form-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+}
+.comment-form-actions button[type="button"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+@media (pointer: coarse) {
+  .paragraph-comment-form
+    :is(button, .comment-form-primary, select, .inline-option) {
+    min-height: 44px;
+  }
+  .paragraph-comment-form .comment-form-help-toggle {
+    min-width: 44px;
+  }
+  .paragraph-comment-form :is(select, textarea) {
+    font-size: 1rem;
+  }
 }
 .reflection-prompts {
   background: var(--panel);

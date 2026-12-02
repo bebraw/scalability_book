@@ -48,8 +48,12 @@ type ChapterSource = { content: string; file: string };
 type CommentForm = HTMLFormElement & {
   elements: HTMLFormControlsCollection & {
     anonymous: HTMLInputElement;
+    audience: HTMLSelectElement;
     body: HTMLTextAreaElement;
     category: HTMLSelectElement;
+    help: HTMLButtonElement;
+    closeComposer: HTMLButtonElement;
+    sendFeedback: HTMLButtonElement;
   };
 };
 
@@ -105,6 +109,7 @@ if (commentsRoot) {
   let auth: FeedbackAuth = { authenticated: false, admin: false };
   let comments: FeedbackComment[] = [];
   let activeFeedbackParagraphId: string | null = null;
+  let paragraphComposer: CommentForm | null = null;
   let viewMode = localStorage.getItem("comments-view-mode") || "admin";
   let authRevision = 0;
 
@@ -167,6 +172,8 @@ if (commentsRoot) {
     document.documentElement.dataset.commentsReady = "false";
     document.documentElement.dataset.commentsAdmin = "false";
     if (reflectionPrompts) reflectionPrompts.hidden = true;
+    paragraphComposer?.remove();
+    paragraphComposer = null;
     closeParagraphFeedbackPanel();
     updateFeedbackThreads();
     updateAuthControls();
@@ -316,19 +323,17 @@ if (commentsRoot) {
 
   function clearSelectedParagraph() {
     for (const paragraph of document.querySelectorAll(
-      "[data-comment-target].is-feedback-selected",
+      "[data-comment-target].is-feedback-selected:not(.is-feedback-source)",
     )) {
       paragraph.classList.remove("is-feedback-selected");
     }
-
-    clearFeedbackSource();
   }
 
   function clearFeedbackSource() {
     for (const paragraph of document.querySelectorAll(
       "[data-comment-target].is-feedback-source",
     )) {
-      paragraph.classList.remove("is-feedback-source");
+      paragraph.classList.remove("is-feedback-source", "is-feedback-selected");
     }
   }
 
@@ -358,9 +363,12 @@ if (commentsRoot) {
     return link;
   }
 
-  function classDiscussionLink(paragraphId: string) {
+  function classDiscussionLink(
+    paragraphId: string,
+    label = "Discuss with classmates",
+  ) {
     return externalPassageLink(
-      "Discuss with classmates",
+      label,
       location.pathname + "?inquiry=1#" + encodeURIComponent(paragraphId),
     );
   }
@@ -385,8 +393,6 @@ if (commentsRoot) {
       return;
     }
 
-    document.querySelector("[data-comment-form]")?.remove();
-    closeParagraphFeedbackPanel();
     const paragraph = document.querySelector<HTMLElement>(
       `[data-comment-target="${cssEscape(paragraphId)}"]`,
     );
@@ -395,57 +401,137 @@ if (commentsRoot) {
       return;
     }
 
+    closeParagraphFeedbackPanel();
+    if (paragraphComposer?.dataset.commentForm !== paragraphId) {
+      paragraphComposer?.remove();
+      paragraphComposer = createCommentForm(paragraph, paragraphId);
+    }
+    markFeedbackSource(paragraph);
+    paragraph.insertAdjacentElement("afterend", paragraphComposer);
+    paragraphComposer.elements.audience.focus();
+  }
+
+  function createCommentForm(
+    paragraph: HTMLElement,
+    paragraphId: string,
+  ): CommentForm {
     const form = document.createElement("form") as CommentForm;
     form.className = "paragraph-comment-form";
     form.dataset.commentForm = paragraphId;
+    form.setAttribute(
+      "aria-label",
+      `Feedback on ${paragraphLabel(paragraphId)}`,
+    );
     form.innerHTML = `
-      <p id="paragraph-feedback-audience" class="comment-form-help" tabindex="-1"><strong>Who can read this?</strong> Your comment and replies are visible to you and the book’s feedback team. The team may publish a curated Reader note without your name or private replies.</p>
-      <p class="comment-form-help" data-comment-alternatives>Keep personal reflections in your <a href="/diary/">learning diary</a>. </p>
-      <label>
-        <span>Category</span>
-        <select name="category" required>
-          ${feedbackCategories.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
-        </select>
+      <div class="comment-form-choices">
+        <label>Visible to
+          <select name="audience" aria-describedby="paragraph-feedback-visibility">
+            <option value="team">You and the book team</option>
+            <option value="peers">My classmates…</option>
+            <option value="diary">Only me · learning diary…</option>
+          </select>
+        </label>
+        <label data-team>Feedback type
+          <select name="category" required>
+            <option value="" selected disabled>Choose a type</option>
+            ${feedbackCategories.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
+          </select>
+        </label>
+        <button type="button" class="comment-form-help-toggle" name="help" aria-label="Feedback help" aria-controls="paragraph-feedback-help" aria-expanded="false">?</button>
+      </div>
+      <p id="paragraph-feedback-visibility" class="comment-form-help" data-team>The team may publish an edited Reader note without your name.</p>
+      <p id="paragraph-feedback-help" class="comment-form-help" hidden>You can read the team’s replies at this paragraph. If the team publishes a Reader note, your name and private replies are left out. Choose “My classmates” for a course discussion or “Only me” for your learning diary.</p>
+      <label data-team>Your feedback
+        <textarea name="body" rows="3" required maxlength="4000"></textarea>
       </label>
-      <textarea name="body" required maxlength="4000" aria-label="Comment text" aria-describedby="paragraph-feedback-audience"></textarea>
-      <label class="inline-option">
-        <input type="checkbox" name="anonymous" aria-describedby="paragraph-feedback-anonymity" />
-        <span>Show as anonymous to the feedback team</span>
-      </label>
-      <p id="paragraph-feedback-anonymity" class="comment-form-help">Only the displayed name changes. Your GitHub identity remains stored and accessible to feedback administrators.</p>
-      <div>
-        <button type="submit">Post comment</button>
-        <button type="button" data-comment-cancel>Cancel</button>
+      <div data-team>
+        <label class="inline-option"><input type="checkbox" name="anonymous" aria-describedby="paragraph-feedback-anonymity"> Hide my name in the thread</label>
+        <p id="paragraph-feedback-anonymity" class="comment-form-help" hidden>Feedback admins can still see your GitHub identity.</p>
+      </div>
+      <p id="paragraph-feedback-destination" class="comment-form-help" aria-live="polite" hidden></p>
+      <div class="comment-form-actions">
+        <button type="submit" class="comment-form-primary" name="sendFeedback" data-team>Send feedback</button>
+        <button type="button" name="closeComposer">Close</button>
       </div>
     `;
-    form.prepend(renderParagraphContext(paragraph, paragraphId));
+    const {
+      anonymous,
+      audience,
+      body: textarea,
+      category,
+      help,
+      closeComposer,
+      sendFeedback,
+    } = form.elements;
+    const discussion = classDiscussionLink(paragraphId, "Open peer discussion");
+    const diary = externalPassageLink("Open diary guide", "/diary/");
+    for (const link of [discussion, diary]) {
+      link.className = "comment-form-primary";
+      link.hidden = true;
+      closeComposer.before(link);
+    }
+    const destination = requireElement(
+      form.querySelector<HTMLElement>("#paragraph-feedback-destination"),
+      "feedback destination",
+    );
+    const explanation = requireElement(
+      form.querySelector<HTMLElement>("#paragraph-feedback-help"),
+      "feedback help",
+    );
+    const identity = requireElement(
+      form.querySelector<HTMLElement>("#paragraph-feedback-anonymity"),
+      "feedback identity",
+    );
     const formError = document.createElement("span");
     formError.setAttribute("role", "alert");
     form.append(formError);
-    requireElement(
-      form.querySelector<HTMLElement>("[data-comment-alternatives]"),
-      "comment alternatives",
-    ).append(
-      classDiscussionLink(paragraphId),
-      " in your group or course cohort.",
-    );
+    audience.addEventListener("change", () => {
+      const team = audience.value === "team";
+      for (const field of form.querySelectorAll<HTMLElement>("[data-team]"))
+        field.hidden = !team;
+      for (const input of [textarea, category, anonymous])
+        input.disabled = !team;
+      discussion.hidden = audience.value !== "peers";
+      diary.hidden = audience.value !== "diary";
+      destination.hidden = team;
+      destination.textContent = team
+        ? ""
+        : audience.value === "peers"
+          ? "Choose your group or course cohort in peer discussion. Your feedback draft stays here."
+          : "Write a private reflection in your learning diary. Your feedback draft stays here.";
+      audience.setAttribute(
+        "aria-describedby",
+        team ? "paragraph-feedback-visibility" : destination.id,
+      );
+      formError.textContent = "";
+    });
+    help.addEventListener("click", () => {
+      explanation.hidden = !explanation.hidden;
+      help.setAttribute("aria-expanded", String(!explanation.hidden));
+    });
+    anonymous.addEventListener("change", () => {
+      identity.hidden = !anonymous.checked;
+    });
+    closeComposer.addEventListener("click", () => {
+      form.remove();
+      clearFeedbackSource();
+      paragraph
+        .querySelector<HTMLButtonElement>("[data-comment-button]")
+        ?.focus();
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const textarea = form.elements.body;
-      const category = form.elements.category.value;
-      const anonymous = form.elements.anonymous.checked;
+      if (audience.value !== "team" || sendFeedback.disabled) return;
       const body = textarea.value.trim();
-
       if (!body) {
+        formError.textContent = "Write your feedback before sending.";
+        textarea.focus();
         return;
       }
-
-      const submit = requireElement(
-        form.querySelector<HTMLButtonElement>("button"),
-        "comment submit button",
-      );
-      submit.disabled = true;
+      sendFeedback.disabled = true;
+      audience.disabled = true;
+      formError.textContent = "";
 
       try {
         await fetchJson("/api/comments", {
@@ -454,17 +540,17 @@ if (commentsRoot) {
           body: JSON.stringify({
             chapter: chapterSlug,
             paragraphId,
-            category,
-            anonymous,
+            category: category.value,
+            anonymous: anonymous.checked,
             body,
           }),
         });
       } catch (error) {
         formError.textContent = errorMessage(error);
-        submit.disabled = false;
+        sendFeedback.disabled = false;
+        audience.disabled = false;
         return;
       }
-      form.remove();
       let confirmation =
         "Feedback sent to the book’s feedback team. You can read their replies here.";
       try {
@@ -473,31 +559,13 @@ if (commentsRoot) {
         confirmation =
           "Feedback sent. Reload the page to see the updated discussion.";
       }
-      showParagraphFeedbackPanel(paragraphId, confirmation);
+      if (paragraphComposer === form) {
+        paragraphComposer = null;
+        if (form.isConnected)
+          showParagraphFeedbackPanel(paragraphId, confirmation);
+      }
     });
-
-    requireElement(
-      form.querySelector<HTMLButtonElement>("[data-comment-cancel]"),
-      "comment cancel button",
-    ).addEventListener("click", () => {
-      form.remove();
-      clearFeedbackSource();
-    });
-
-    positionCommentForm(form, paragraph);
-    markFeedbackSource(paragraph);
-    paragraph.insertAdjacentElement("afterend", form);
-    requireElement(
-      form.querySelector<HTMLElement>("#paragraph-feedback-audience"),
-      "feedback audience explanation",
-    ).focus();
-  }
-
-  function positionCommentForm(form: HTMLElement, paragraph: Element): void {
-    const rect = paragraph.getBoundingClientRect();
-    const top = Math.max(84, Math.min(rect.top, window.innerHeight - 420));
-
-    form.style.setProperty("--comment-form-top", `${top}px`);
+    return form;
   }
 
   function showParagraphFeedbackPanel(
@@ -554,7 +622,12 @@ if (commentsRoot) {
     close.type = "button";
     close.setAttribute("aria-label", "Close related feedback");
     close.textContent = "Close";
-    close.addEventListener("click", () => closeParagraphFeedbackPanel());
+    close.addEventListener("click", () => {
+      closeParagraphFeedbackPanel();
+      paragraph
+        .querySelector<HTMLButtonElement>("[data-comment-button]")
+        ?.focus();
+    });
     header.append(close);
     panel.append(header);
     if (confirmation) {
@@ -563,7 +636,6 @@ if (commentsRoot) {
       message.textContent = confirmation;
       panel.append(message);
     }
-    panel.append(renderParagraphContext(paragraph, paragraphId));
     const discussion = document.createElement("p");
     discussion.append(
       classDiscussionLink(paragraphId),
@@ -586,7 +658,6 @@ if (commentsRoot) {
       panel.append(renderCompactComment(comment));
     }
 
-    positionCommentForm(panel, paragraph);
     markFeedbackSource(paragraph);
     paragraph.insertAdjacentElement("afterend", panel);
   }
@@ -697,32 +768,6 @@ if (commentsRoot) {
     menu.append(summary);
 
     return menu;
-  }
-
-  function renderParagraphContext(
-    paragraph: HTMLElement,
-    paragraphId: string,
-  ): HTMLElement {
-    const context = document.createElement("div");
-    context.className = "paragraph-feedback-context";
-
-    const label = document.createElement("strong");
-    label.textContent = paragraphLabel(paragraphId);
-
-    const excerpt = document.createElement("p");
-    excerpt.textContent = paragraphExcerpt(paragraph);
-
-    context.append(label, excerpt);
-
-    return context;
-  }
-
-  function paragraphExcerpt(paragraph: HTMLElement): string {
-    const clone = paragraph.cloneNode(true) as HTMLElement;
-    clone.querySelector(".paragraph-feedback-actions")?.remove();
-    const text = clone.textContent?.replace(/\s+/g, " ").trim() || "";
-
-    return text.length > 180 ? `${text.slice(0, 177).trimEnd()}...` : text;
   }
 
   function wireReflectionButtons() {
