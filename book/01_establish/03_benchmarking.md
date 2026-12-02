@@ -51,7 +51,9 @@ The [shared project baseline](/project/#7-1-shared-baseline-workload) uses a sma
 Its higher-concurrency profile is not evidence of sustaining an independent production arrival rate.
 Use the [bounded arrival-controlled pressure run](/project/#7-3-arrival-controlled-overload-and-recovery) when testing queues, overload, or admission control.
 Count offered, admitted, and completed work separately: a lower latency among successful requests can coexist with more rejected or unfinished work.
-Timeouts supply deadline lower bounds, not observed completion times; report them beside the completed-request latency distribution.
+If the client times out after 300 ms, you know it waited that long without receiving a response.
+The server may already have finished, may still be working, or may never finish.
+Report how many requests timed out alongside the response-time distribution for requests that returned a response.
 
 ### Worked case — A larger buffer changes the result
 

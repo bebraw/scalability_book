@@ -34,6 +34,10 @@ Use **Read revised text only** to hide the old wording, filter by any part of a 
 **Expand all** and **Collapse all** affect the files currently visible through the filter.
 The revised-text view still shows only the changed passages and their context, not the complete book.
 
+When reviewing a technical explanation, ask whether two readers who know every term could still predict different outcomes.
+Try the sentence on a concrete case, such as a client that times out while the server is still working.
+If the predictions differ, name the actor, condition or observation that would settle the question.
+
 ## Compare alternatives before implementation
 
 When a consequential choice is still open, use a small comparison to make its effects reviewable.

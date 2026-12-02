@@ -85,12 +85,14 @@ What two timestamps would tell you how long a patch waited for review? [Viljami 
 
 # Can a retry record the event twice?
 
-An agent says a restarted worker still remembers request `C7`.
-Predict the stored event count.
+A worker records one event for request `C7` in a store that survives worker restarts.
+A teammate asks the agent about retries.
 
-| First call | Retry on the same worker | Restart, then retry |
-| ---------- | ------------------------ | ------------------- |
-| ?          | ?                        | ?                   |
+> After a request completes, its identifier is remembered.
+
+Before looking at the code, write down who remembers `C7`.
+The worker restarts and the client retries.
+How many events do you expect now?
 
 [Inspect the recorder and test the claim](https://scalableweb.dev/explore/challenge-an-explanation/)
 

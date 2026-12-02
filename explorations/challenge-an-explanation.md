@@ -1,8 +1,35 @@
 ## Scenario
 
-An explanation and a quiz produced from it can share the same missing assumption.
-Use this invented fixture to check a claim independently, extending the [review-evidence exercise](/appendices/evaluating-agentic-workflows/#review-evidence-exercise).
-Start with an empty store and one newly created recorder.
+A worker records one event for request `C7` in a store that survives worker restarts.
+A teammate asks the agent what happens if the client retries.
+
+> After a request completes, its identifier is remembered.
+
+## Investigate
+
+1. Before looking at the code, write down which part of the system you think remembers `C7`.
+   If the worker restarts and the client retries, how many events do you expect in the store?
+   What did you have to assume?
+   If you have a partner, compare your predictions after you have each written one.
+2. Read the recorder below.
+   The agent also claims that a retry cannot append another event, even after a worker restarts.
+   Predict the stored event count after the first call, a retry on the same recorder and a retry on a fresh recorder, all with `C7`.
+   Ask the agent to propose a check for its restart claim, or consider a test that calls `record("C7")` twice on the same recorder and checks that the store contains one event.
+   Could that test pass even if the restart claim were false?
+   Fix the test if needed, then run or trace all three calls against one shared event list.
+3. Use your results to rewrite the agent's sentence.
+   Say who remembers the ID and how long.
+   Give a partner only your rewrite and ask them to predict the three counts and point to the words that justify each one.
+   Working alone, cover the code and do the same check.
+   If a reader has to guess, revise the sentence.
+4. In a later session, without the agent or explanation, predict what happens if the retry reaches a second worker with its own fresh recorder and the same store.
+   What would have to change to support the agent's restart guarantee?
+   Keep your reasoning in your existing learning notes. [Appendix C's state-placement audit](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) examines which state must survive.
+
+## Recorder
+
+This invented example extends the [review-evidence exercise](/appendices/evaluating-agentic-workflows/#review-evidence-exercise).
+For the trace, start with an empty store and one newly created recorder.
 All calls are sequential and concern the same authorized workspace and unchanged payload.
 Assume `appendEvent` adds a new durable event on every call, without its own duplicate check; stored events survive a worker restart.
 
@@ -17,25 +44,3 @@ function makeRecorder(appendEvent) {
   };
 }
 ```
-
-An agent reviews the recorder and makes this claim.
-
-> After a request completes, its identifier is remembered.
-> Retrying with the same identifier cannot append another event, including after a worker restart.
-
-## Investigate
-
-1. On your own, predict the stored event count after the first call, a retry on the same recorder and a retry after the worker restarts.
-   All three calls use the same request ID.
-   Point to the code and explain which state you expect to survive each step.
-2. Ask the agent to propose one check for its restart claim.
-   If you are working without an agent, consider a proposed test that calls `record("C7")` twice on the same recorder and checks that the store contains one event.
-   Before running the check, decide whether it creates a fresh recorder, keeps the same event store and inspects what was appended.
-   Could it pass even if a retry after restart produced a duplicate?
-   Correct it if needed.
-3. Use your check to run or trace the first call and both retries with `C7` as the request ID and one event list shared across recorder instances.
-   Check the list after each call.
-   Compare the counts with your predictions and rewrite the claim with the narrowest conditions supported by the code.
-   Explain what must change to support the original restart guarantee. [Appendix C's state-placement audit](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) develops the durable effect and retry-key boundary.
-4. In a later session, without the agent or explanation, predict what happens if the retry instead reaches a second worker with its own fresh recorder and the same store.
-   Record any change in your reasoning in the existing learning notes.

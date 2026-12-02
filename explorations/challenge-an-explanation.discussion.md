@@ -1,6 +1,12 @@
+“Its identifier is remembered” leaves open who remembers it.
+A reader who pictures a store that checks previously recorded IDs might predict one event after the restart.
+A reader who pictures a worker checking its own memory might predict two.
+
 The counts are **one, one, then two**.
-The completed identifiers belong to one recorder's in-memory set; the durable events belong to the shared store.
-Recreating the recorder loses the set while preserving the first event, so the retry appends another.
+Calling the same recorder twice tests only the first two counts.
+One possible rewrite is “Each recorder keeps completed request IDs in memory.
+It skips a retry while it still has the ID.
+After a restart, the new recorder appends a second event to the same store when the client retries.”
 A second worker with a fresh recorder has the same missing knowledge.
 
 The code suppresses sequential retries of a successfully completed request while that recorder retains its set.

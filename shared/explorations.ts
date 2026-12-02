@@ -30,7 +30,7 @@ export const explorations: Exploration[] = [
     title: "Challenge an explanation",
     phase: "Establish",
     summary:
-      "An agent says a recorder prevents duplicate events after restart. Predict the behavior and test its claim.",
+      "A client retries a request after a worker restarts. Can you tell from the agent's explanation how many events will be stored?",
     conceptIds: ["idempotency", "state-authority", "acceptance-criteria"],
     task: {
       title: "Establish the evidence baseline",

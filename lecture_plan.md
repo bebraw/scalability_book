@@ -147,8 +147,13 @@ Ask which part of that judgment a preview supplied and which part required knowl
 To estimate review waiting time, pair the time a patch became ready with the time its first review began.
 The two counts alone give neither that interval nor the reasons other patches had yet to merge. [Kuosmanen’s SDLCAI slides, pp. 21–22, 41, 45](https://www.sdlcai.org/media/talks/non-engineers-vibe-code-production/404574e7-178f-48ea-bca5-02245c74ab6a.pdf#page=22)
 
-**Recorder demo.** Open the [event-recorder exercise](https://scalableweb.dev/explore/challenge-an-explanation/) and show the code before the proposed test.
-Ask everyone to write down the three counts for request `C7`.
+**Recorder demo.** Show the slide with the agent's sentence before opening the code.
+Have each student write down who remembers `C7` and the event count they expect after a restart and retry.
+Compare two readings.
+If the event store checks IDs to prevent duplicates, how many events would you find after the retry?
+What if only the worker checks its memory?
+Open the [event-recorder exercise](https://scalableweb.dev/explore/challenge-an-explanation/) and show the code.
+Ask for the counts after the first call, the same-worker retry and the retry after restart.
 Have the agent propose a check, or use the exercise’s same-recorder test.
 Ask whether that test would still pass if a restarted worker wrote a duplicate.
 To run the comparison, paste the exercise’s `makeRecorder` function into a browser console, then run:
@@ -170,6 +175,8 @@ The counts are 1, 1 and 2.
 Constructing a new recorder clears its in-memory set while the same event list survives.
 On the board, keep one column for that set and another for the stored events.
 Ask a student to redraw only the state that a restart replaces.
+Give pairs a minute to rewrite the agent's sentence.
+Have another pair predict the three counts from the rewrite alone and point to the words that justify each count.
 
 **Release demo.** In the [release model](https://scalableweb.dev/learn/pilot/agent-development/#slide-gates), choose **Plan approved**, **Patch ready**, **Tests pass**, **Review start** and **Request changes**.
 Have someone predict what will be available after the next **Patch ready**.
