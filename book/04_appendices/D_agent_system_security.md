@@ -46,7 +46,8 @@ Without this contract, the resource layer can see spend without knowing whether 
 2. Follow the task from the originating actor to its outcome.
    Check which identity and policy decision each enforcement point received and what evidence it returned.
    Where practical, verify that a direct request without the grant is denied.
-3. Match each physical attempt to its policy result and to exactly one delegated-run outcome.
+3. Use the records to match each physical attempt to its policy result and exactly one delegated-run outcome.
+   Flag any attempt whose records are missing or point to different runs.
    Compare the mediator's records with independent provider or tool records where available.
    Account for denied, failed, retried, cancelled and successful attempts.
    Look for lost identity, multiplied retries, conflicting caps, double-counted usage, or work that continued after cancellation.
@@ -177,8 +178,9 @@ I consider three factors first:
 For small, low-risk projects, I allow agents to work relatively freely with Cloudflare infrastructure.
 Direct API or dashboard changes are acceptable when I do not expect major spending, the project contains no sensitive data, and a mistake would have limited consequences.
 If an action may introduce cost, I negotiate a limit with the agent before it proceeds.
-That agreement is a decision boundary, not an enforcement mechanism.
-Where spending could become material, the limit also needs a provider budget, quota, or another control outside the model.
+If I need spending to stop at the agreed limit, I check which control outside the model will refuse further paid work.
+A budget alert tells me when someone needs to intervene.
+If the alert is the only control, paid requests can still go through until someone acts.
 
 This convenience trades away some reproducibility and reviewability.
 A direct infrastructure change may not leave the repository as a complete description of the deployed state.

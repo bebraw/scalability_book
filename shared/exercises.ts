@@ -18,10 +18,10 @@ export type Exercise = {
 };
 export const exercises: Record<string, Exercise> = {
   "measurement-transfer": {
-    version: 1,
+    version: 2,
     title: "Follow work from events to review",
     prompt:
-      "A stable event pipeline completes 20 events/s with average end-to-end time 0.5 s. A stable development workflow accepts four changes/hour with average time from submission to acceptance of three hours. Both times include waiting inside their respective boundaries. Calculate the average work in progress implied by Little's Law for each. Then suppose submissions rise to six changes/hour while acceptance stays at four, with no discarded changes. Can the earlier steady-state calculation describe this growing backlog indefinitely?",
+      "A stable event pipeline completes 20 events/s with average end-to-end time 0.5 s. In a stable development workflow, every submitted change is eventually accepted. The team accepts four changes/hour, and a change takes three hours on average from submission to acceptance. Both times include waiting inside their respective boundaries. Calculate the average work in progress implied by Little's Law for each. Then suppose submissions rise to six changes/hour while acceptance stays at four, with no discarded changes. Can the earlier steady-state calculation describe this growing backlog indefinitely?",
     discussion:
       "The event calculation is 20 × 0.5 = 10 events. The development calculation is 4 × 3 = 12 changes. The same relationship applies to different work when boundaries, windows, and units agree. After the increase, unfinished changes accumulate at two/hour, so the earlier stable calculation cannot describe the backlog indefinitely. Check arrival/completion balance and waiting time again. Neither calculation identifies the cause of delay or proves the waiting time is acceptable.",
     fields: [

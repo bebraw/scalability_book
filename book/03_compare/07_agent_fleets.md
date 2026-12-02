@@ -127,7 +127,8 @@ Predict the effect of the next agent before moving the control, then compare the
 
 Apply the calculation to one observed fleet task.
 Name the sequential work and keep coordination time visible rather than hiding it inside the parallel share.
-The difference between the ideal bound and the observed result is evidence about [coordination cost](/concepts/#contention), not proof that the law failed.
+If the run is slower than the model predicts, check how much time the agents spent [coordinating](/concepts/#contention).
+Uneven task lengths or a mistaken estimate of the parallel share could also explain the gap.
 
 Before revealing the worked answer, explain why completion time for one feature and [accepted throughput](/concepts/#throughput) over many features can change differently.
 Trace the result through [review capacity](/concepts/#review-budget), the [queue](/concepts/#queue), and [saturation](/concepts/#saturation).
@@ -329,7 +330,7 @@ Do not reveal the chosen fault to the diagnosing agent.
 | An event is written before transition validation    | The valid-transition test remains green              | A rejected action still changes event history or derived counts          |
 | A retried mutation has no idempotency boundary      | One request produces the expected record             | A network retry duplicates an event or transition                        |
 | Interface and data agents changed the same contract | Both branches pass before integration                | The merged browser journey fails or displays a stale state               |
-| The verifier runs unit checks but no browser probe  | Components, handlers, and queries pass independently | The complete user journey cannot finish                                  |
+| The form still submits to a removed API route       | Unit tests call the current handler without the form | Submitting the form in the browser fails to create the work item         |
 
 ::caption[Small faults that expose fleet integration and correction problems.]
 ::label[table:fleet-correction-faults]
@@ -338,7 +339,9 @@ Apply the same development loop to the seeded fault:
 
 1. **Constrain:** preserve the known-good baseline, settled contract, and expected user journey; name the integration owner and correction scope.
 2. **Generate:** integrate the candidate containing the seeded defect and retain the contributing agents' focused results.
-3. **Validate:** rerun those checks, then create a workspace and work item, perform valid lifecycle transitions, confirm activity and summary, filter the feed, and refresh to verify persistence.
+3. **Validate:** rerun those checks, then create a workspace and work item, perform valid lifecycle transitions, confirm activity and summary, and filter the feed.
+   Clear the filter, refresh the page, and check that the item and its events still appear.
+   Then restart the application, reopen the same workspace, and check that the item, its state, and its events survived.
    Attempt an invalid transition and verify that it changes neither current state nor event history.
 4. **Revise:** use the diff and fleet trace to locate the first divergence from the contract, then assign one bounded correction with an explicit hypothesis.
    Avoid several speculative fixers against the same files.

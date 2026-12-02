@@ -93,8 +93,8 @@ The lesson from a failed attempt can also change the guidance the next contribut
 Feedback can amplify a problem too.
 In the [Scaling chapter](/chapters/scaling/#name-the-saturation-boundary), timeouts trigger retries that add load and cause further timeouts.
 
-To measure the loop's [throughput](/concepts/#throughput), count **accepted changes** over a stated period.
-A change counts when someone can explain it, check it against the intended behavior and architecture, integrate it, and take responsibility for it.
+To measure the loop's [throughput](/concepts/#throughput), count each **accepted change** in the period when the team has both accepted and integrated it.
+The person accepting the change takes responsibility for it and should be able to explain how it fits the architecture and show which checks confirmed the intended behavior.
 
 {{ import "site/includes/coding-loop-figure.html" }}
 

@@ -71,7 +71,8 @@ Cooperative crawling rules such as `robots.txt` do not enforce access control.
 
 An origin-centered application can begin with one server handling requests and storing data.
 Separating presentation, application logic, and data into three tiers separates responsibilities; it does not require three machines.
-Cloud provisioning and programmable edges expand the placement options without removing the origin's authority or the need to recover from failure.
+Cloud hosting and edge functions give you more places to handle a request.
+For a write, identify which component commits the change and how it can recover the data after a failure.
 
 | Placement choice            | Pressure it can address                                                 | Obligation to examine                                                     |
 | --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |

@@ -70,7 +70,7 @@ The validation loop has several strengths:
    Simpler projects may not need that boundary.
 
 Affected validation introduces its own obligation: the selector must recognize configuration changes, deleted files, shared dependencies, and other cases that should widen the check.
-A fast loop is only useful when it fails conservatively instead of silently excluding relevant work.
+When the selector cannot tell which checks a change affects, run the project's baseline validation.
 
 Give agents fast, trustworthy local feedback, and widen validation when the change's risk or scope requires it.
 
@@ -107,9 +107,11 @@ PageSpeed Insights is convenient for navigation audits, but it cannot exercise a
 The standalone Playwright lab separates a small event-filter fixture from the browser journey that exercises it, so you can inspect locators, interaction, assertions, and trace collection without first adapting the example to a framework.
 [Study the source](https://github.com/bebraw/scalability_book/tree/main/labs/playwright-journey) or [download the standalone lab](/downloads/labs/playwright-journey.zip).
 
-The example establishes that filtering produces the expected visible row.
+The test types `retry` in “Filter events”.
+Of the three fixture rows, only `storage.retry` should remain visible.
 It does not measure application loading, network behavior, or Web Vitals because it opens a local fixture.
-After it passes, replace the fixture URL with the project's real route and adapt the accessible names while preserving the same user-visible contract.
+After it passes, replace the fixture URL with the project's real route and adapt the accessible names.
+Check which matching rows remain visible and which other rows disappear.
 Inspect the trace to verify what was acted on and rendered, then use Lighthouse or another suitable performance tool separately; the flow can be correct but slow, or appear fast because it failed to perform the intended work.
 
 For a repeatable CI gate, [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) can collect runs and assert a budget; measure the runner's normal variation before choosing its threshold.

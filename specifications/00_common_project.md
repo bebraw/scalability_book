@@ -256,10 +256,13 @@ Another group and the instructors must be able to verify at least the following 
 3. Confirm that each new work item begins in the documented initial state.
 4. Start one work item and confirm that it enters the documented active state.
 5. Complete that item and confirm that it enters the documented finished state.
-6. Attempt an unsupported state transition and confirm that it is rejected without changing the stored state.
-7. View the activity feed and find one event for each successful operation.
-8. Filter the feed to one workspace and confirm that events from the other workspace are absent.
-9. Filter the feed by event type.
+6. Attempt an unsupported state transition and check that the application reports the rejection.
+   Confirm that the item keeps its previous state and that the feed gains no successful transition event for that attempt.
+7. Check the feed for one creation event per work item created in step 2 and one corresponding event for each successful transition in steps 4 and 5.
+8. Filter the feed to the workspace containing the item you completed.
+   Confirm that its events remain visible and that events from the other workspace disappear.
+9. Next, filter the full feed by the event type for starting work.
+   Confirm that the start event remains visible and the creation and completion events disappear.
 10. View the required summary and verify it against the created data.
 11. Restart the application and confirm that the data remains available.
 12. Submit invalid input and confirm that the result is understandable and does not corrupt existing data.
@@ -439,7 +442,11 @@ For every measured repetition, record:
 - post-run checks for state, event, filter, and summary correctness;
 - one resource-efficiency proxy that can be collected consistently across phases, such as peak memory, CPU time, database growth, or billed execution time.
 
-Report each repetition and the median result rather than presenting only the best run.
+Report every repetition.
+For each profile, summarize valid completions per second by taking the median of the repetition rates.
+Calculate p95 within each repetition, then take the median of those p95 values.
+Pooling individual requests across repetitions can give a different answer.
+If a repetition has no valid completions, its p95 and the profile's median p95 are both unavailable.
 Expected unsupported-transition rejections count as valid completed operations only when the unchanged-state check passes; unexpected admission rejections do not.
 Show read, write, and expected-rejection counts separately so fast refusals cannot conceal lost useful work.
 For the baseline p95, use the nearest-rank observation at `ceil(0.95 × n)` in the sorted valid latencies, and retain the raw observations.

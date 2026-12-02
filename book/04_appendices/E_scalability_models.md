@@ -24,12 +24,12 @@ Real decisions still require evidence from the actual system.
 Use the question to select a model, then check that its assumptions fit the observation.
 :ref[table:scalability-laws]{text="The table below"} collects the relationships introduced across the main chapters and this appendix.
 
-| Law                                                      | Exact relationship                                                                                                                | Main assumptions                                                                                 | Useful when                                                                                         | Cannot establish                                                            |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [Little's Law](/concepts/#little-law) :citep[little1961proof]                     | `L = λW`, where `L` is average work in progress, `λ` is average throughput or arrival rate, and `W` is average time in the system | Stable long-run averages, one consistent system boundary, and conserved work                     | Relating queue or review backlog, throughput, and elapsed time                                      | The cause of delay, tail latency, or stability from one snapshot            |
-| [Amdahl's Law](/concepts/#amdahl-law) :citep[amdahl1967validity]                  | `S(N) = 1 / ((1 - p) + p/N)`, where `p` is the parallelizable fraction and `N` is the parallel capacity                           | Fixed workload and fractions, with no added parallel overhead in the bound                       | Bounding speedup for request paths, batch work, deployments, or agent workflows                     | Contention, coordination cost, load growth, or the actual parallel fraction |
-| Lusser's Law :citep[tait1995lusser]                      | `R_system = ∏ R_i` for independent components that must all succeed in a series system                                            | Every named step is critical and step failures are independent                                   | Checking whether a request, deployment, or agent workflow can meet an end-to-end reliability target | Correlated failures, recovery behavior, or omitted dependency paths         |
-| Universal Scalability Law :citep[gunther2008scalability] | `C(N) = N / (1 + α(N - 1) + βN(N - 1))`, where `α` models contention and `β` coordination or coherency cost                       | One workload and configuration, with parameters fitted to representative throughput measurements | Describing capacity that rises, flattens, and then falls as concurrency grows                       | The causal mechanism or safe extrapolation beyond the measured range        |
+| Law                                                              | Exact relationship                                                                                                                | Main assumptions                                                                                 | Useful when                                                                                         | Cannot establish                                                            |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Little's Law](/concepts/#little-law) :citep[little1961proof]    | `L = λW`, where `L` is average work in progress, `λ` is average throughput or arrival rate, and `W` is average time in the system | Stable long-run averages, one consistent system boundary, and conserved work                     | Relating queue or review backlog, throughput, and elapsed time                                      | The cause of delay, tail latency, or stability from one snapshot            |
+| [Amdahl's Law](/concepts/#amdahl-law) :citep[amdahl1967validity] | `S(N) = 1 / ((1 - p) + p/N)`, where `p` is the parallelizable fraction and `N` is the parallel capacity                           | Fixed workload and fractions, with no added parallel overhead in the bound                       | Bounding speedup for request paths, batch work, deployments, or agent workflows                     | Contention, coordination cost, load growth, or the actual parallel fraction |
+| Lusser's Law :citep[tait1995lusser]                              | `R_system = ∏ R_i` for independent components that must all succeed in a series system                                            | Every named step is critical and step failures are independent                                   | Checking whether a request, deployment, or agent workflow can meet an end-to-end reliability target | Correlated failures, recovery behavior, or omitted dependency paths         |
+| Universal Scalability Law :citep[gunther2008scalability]         | `C(N) = N / (1 + α(N - 1) + βN(N - 1))`, where `α` models contention and `β` coordination or coherency cost                       | One workload and configuration, with parameters fitted to representative throughput measurements | Describing capacity that rises, flattens, and then falls as concurrency grows                       | The causal mechanism or safe extrapolation beyond the measured range        |
 
 ::caption[Formal scalability models, their assumptions, and suitable application boundaries.]
 ::label[table:scalability-laws]
@@ -50,7 +50,8 @@ It explains why a small per-step failure probability can dominate a long workflo
 
 Redundancy within one step has a different topology.
 [Jason Gorman's compact formulation](https://bsky.app/profile/jasongorman.bsky.social/post/3mtxx4cdiqc26) uses `C` for the probability that the first prediction is correct and `P` for the conditional probability that an incorrect prediction is caught.
-For completion reliability, catching the prediction must also restore the step to a correct state; under that stronger interpretation:
+To calculate completion reliability, use `P` for the share of initial errors that are both detected and successfully repaired.
+The probability of a correct completion is
 
 `r = C + (1 - C)P = 1 - (1 - C)(1 - P)`
 
@@ -75,6 +76,7 @@ For the one-step model:
 
 Consider 100 fully adjudicated attempts: 80 start correct, 20 start incorrect, 15 of those errors are detected, and 12 of the detected errors are repaired.
 Then `C = 80/100 = 0.8`, `D = 15/20 = 0.75`, and `K = 12/15 = 0.8`.
+Of the 20 initial errors, 12 reach a correct completion, so `P = 12/20 = 0.6`.
 Substitution gives `r = 0.8 + 0.2 × 0.75 × 0.8 = 0.92`: 92 correct completions, three detected but unrepaired errors, and five undetected errors.
 The three unrepaired attempts count as safe stops only if the workflow actually prevents their effects from propagating.
 
@@ -132,7 +134,8 @@ The parameters should ultimately be fitted from measured throughput at several c
 >
 > The team later reduced the pool to roughly 1,000 and changed full-pool behavior so requests could wait for a slot within a bounded timeout.
 > During a later burst on another shard, demand peaked around 25,000 slot requests per second while reported query throughput stayed near 60,000 per second and fewer than 200 statements executed inside MySQL at once.
-> If those figures describe the same stable boundary and observation window, Little's Law gives an upper estimate of `W < 200 / 60,000` seconds, or about 3.3 milliseconds.
+> If the 60,000 completions per second count those same statements over the same stable interval, Little's Law gives their mean time inside MySQL as `W < 200 / 60,000` seconds, about 3.3 milliseconds at most.
+> A client can also spend time waiting for a slot before its statement enters MySQL.
 > The important separation is between clients seeking work, work admitted to the constrained resource, and useful work completed.
 >
 > A queue does not create capacity; it moves waiting to a boundary where it can be observed and limited.

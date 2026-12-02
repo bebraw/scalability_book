@@ -94,7 +94,8 @@ Consider a deliberately small event-tracker scenario:
 The browser can tell you when it timed out.
 The store can tell you which writes committed.
 To connect those observations, you need to recognize two attempts at the same command.
-A stable command identifier lets you match each attempt's [request trace](/concepts/#observability) to its commit result.
+Record the command ID in each [request trace](/concepts/#observability) and with each committed event so you can find all the records for that command.
+To tell which attempt wrote an event, give each attempt its own ID and include that ID in its trace and in the event it commits.
 Cache status on the subsequent reads can explain why both events became visible together.
 
 [Idempotency](/concepts/#idempotency) is a property of the intended effect: repeating one logical operation must have the same effect at the declared boundary as performing it once.

@@ -222,6 +222,7 @@ The registry tests check published-page coverage, relationship integrity, role c
 Browser checks verify every curated teaching anchor, agent resources and retrieval, search and navigation, local label toggles, contrast in all themes, mobile overflow, accessibility, keyboard dismissal, and the static fallback.
 
 The `measurement-transfer` and `scaling-model-choice` exercises use the same in-browser checks.
+Version 2 of `measurement-transfer` makes explicit that the team eventually accepts every submission during the initial steady period, so the first calculation covers all changes in progress.
 Their adjacent explanation prompts are ungraded: a correct calculation is not evidence that the learner can justify a boundary or choose an intervention.
 The matching self-study modules link to the canonical questions.
 

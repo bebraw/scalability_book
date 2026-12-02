@@ -411,7 +411,8 @@ The spans are not necessarily sent as separate network messages: an SDK can batc
 
 A long span can localize elapsed time without establishing root cause.
 Explain what additional evidence would distinguish a saturated resource, a configuration limit, slow work or a competing workload.
-A successful HTTP response can also contain an earlier failed attempt; retain both outcomes when interpreting the trace.
+In request C's trace, find the failed attempt to store the event and the retry that succeeded.
+Then check the outcome of the whole request in the HTTP server span.
 
 :::details[Optional exercise — Trace a delay or failed attempt]
 

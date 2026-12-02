@@ -39,7 +39,9 @@ There are no adapter retries in the baseline.
 The report retains operations, observations, failures, censored outcomes, queued work, write reconciliation, post-run checks and an application resource proxy.
 Valid latencies include expected rejections only after unchanged state and history are checked.
 The p95 is the nearest-rank observation at `ceil(0.95*n)` and is conditional on valid completion; a timeout is a lower bound, never a successful completion latency.
-Each measured repetition is retained alongside the median result, with read/write/rejection counts separate.
+The report keeps each measured repetition, with read, write and expected-rejection counts shown separately.
+For each profile it takes the median of the repetitions’ throughput values and the median of their p95 latencies.
+If any repetition has no valid completions, the profile’s median p95 is unavailable.
 Do not rank hardware, APIs and browser-visible boundaries as if their conditions were controlled.
 
 ## Adapter contract

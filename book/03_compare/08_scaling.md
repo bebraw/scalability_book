@@ -24,7 +24,8 @@ Which limit did the workload expose, and what must still work after you change t
 ::label[table:scaling-response-patterns]
 
 Combine techniques only where the pressure requires them.
-A queue can duplicate effects without idempotency, and controlled rejection can amplify load if clients immediately retry.
+If a queue delivers the same job twice, a worker can send the same notification twice.
+Clients that immediately retry rejected requests can also add load to a service that is already overloaded.
 
 ### Where did the feed request spend its 400 ms?
 
@@ -239,7 +240,8 @@ Distance sets a lower bound on each round trip, and a handler that makes three d
 For each mechanism, explain what becomes simpler and what becomes harder:
 
 - Caching reduces repeated computation but adds freshness and invalidation decisions.
-- Queues shorten synchronous work but add backlog, retries, idempotency, and delayed completion.
+- Moving work to a queue can let the request finish sooner while jobs wait in a backlog.
+  If the queue delivers a job twice, the worker and any service it calls must protect effects the application promises to apply once.
 - Partitioning reduces shared-resource pressure but adds routing, migration, and cross-partition queries.
 
 The “waterbed” metaphor describes this movement of complexity :citep[randal2003perl6]; it is a review question, not a law that complexity must remain constant.
@@ -339,7 +341,7 @@ Record:
 - the retry-safety or deduplication mechanism, its owner, and any stable key it uses;
 - the terminal-state behavior and evidence available to an operator.
 
-If no component at the effect boundary can deduplicate, state that duplicate delivery remains possible.
+If the receiver cannot recognize a retry, identify which effect it might apply twice.
 
 ## Summary
 

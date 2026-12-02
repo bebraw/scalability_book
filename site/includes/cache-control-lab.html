@@ -14,13 +14,19 @@
     </div>
     <div class="cache-control-lab-badge demo-summary" aria-live="polite">
       <span data-cache-outcome>Fresh cache hit</span>
-      <small data-cache-source>shared cache</small>
+      <small data-cache-source>browser cache</small>
     </div>
   </div>
 
   <p class="cache-control-lab-intro">
     Choose a stored response and its age, then trace a request for the same URL.
   </p>
+  <noscript
+    ><p>
+      This example shows the versioned asset at 100 days. Enable JavaScript to
+      try another profile or age.
+    </p></noscript
+  >
 
   <form data-cache-control-form>
     <fieldset class="cache-control-lab-profiles">
@@ -35,7 +41,8 @@
             checked
           />
           <span
-            ><strong>Versioned asset</strong><small>immutable URL</small></span
+            ><strong>Versioned asset</strong
+            ><small>fingerprinted URL</small></span
           >
         </label>
         <label>
@@ -95,9 +102,24 @@
     <div class="cache-control-lab-decision">
       <div class="cache-control-lab-panel-heading">
         <button type="button" data-cache-run>Request again</button>
-        <strong data-cache-decision-code>cache → response</strong>
+        <strong data-cache-decision-code>browser cache → response</strong>
       </div>
-      <ol data-cache-steps aria-label="Decision trace"></ol>
+      <ol data-cache-steps aria-label="Decision trace">
+        <li data-cache-step="browser" data-kind="hit">
+          <span>01</span>
+          <div>
+            <strong>Find fresh stored asset</strong
+            ><small>age is within max-age</small>
+          </div>
+        </li>
+        <li data-cache-step="browser" data-kind="hit">
+          <span>02</span>
+          <div>
+            <strong>Reuse representation</strong
+            ><small>immutable suppresses ordinary validation</small>
+          </div>
+        </li>
+      </ol>
     </div>
 
     <div class="cache-control-lab-stage">
@@ -106,14 +128,18 @@
           <span>Stored response policy</span>
           <strong data-cache-profile-label>Versioned asset</strong>
         </div>
-        <pre><code data-cache-headers></code></pre>
+        <pre><code data-cache-headers>GET /assets/app.9f3a.js
+
+HTTP 200 OK
+Cache-Control: public, max-age=31536000, immutable
+Content-Type: text/javascript</code></pre>
         <div class="cache-control-lab-clock">
           <div>
             <i data-cache-clock-fill></i>
             <b data-cache-clock-marker></b>
           </div>
           <span>stored</span>
-          <span data-cache-fresh-label>fresh for 365 days</span>
+          <span data-cache-fresh-label>fresh: 365 days</span>
           <span data-cache-limit-label>timeline: 400 days</span>
         </div>
       </div>
@@ -121,17 +147,17 @@
       <div class="cache-control-lab-route" aria-label="Cache request path">
         <div class="cache-control-node" data-cache-node="browser">
           <span>01</span><strong>Browser cache</strong
-          ><small data-cache-browser-state></small>
+          ><small data-cache-browser-state>fresh immutable hit</small>
         </div>
         <i aria-hidden="true"></i>
         <div class="cache-control-node" data-cache-node="shared">
           <span>02</span><strong>Shared cache</strong
-          ><small data-cache-shared-state></small>
+          ><small data-cache-shared-state>not needed</small>
         </div>
         <i aria-hidden="true"></i>
         <div class="cache-control-node" data-cache-node="origin">
           <span>03</span><strong>Origin</strong
-          ><small data-cache-origin-state></small>
+          ><small data-cache-origin-state>not contacted</small>
         </div>
       </div>
     </div>
@@ -139,19 +165,19 @@
     <dl class="cache-control-lab-facts">
       <div>
         <dt>Response source</dt>
-        <dd data-cache-fact="source"></dd>
+        <dd data-cache-fact="source">browser cache</dd>
       </div>
       <div>
         <dt>Browser waits?</dt>
-        <dd data-cache-fact="wait"></dd>
+        <dd data-cache-fact="wait">no</dd>
       </div>
       <div>
         <dt>Origin body bytes</dt>
-        <dd data-cache-fact="bytes"></dd>
+        <dd data-cache-fact="bytes">0 KB</dd>
       </div>
       <div>
         <dt>Representation used</dt>
-        <dd data-cache-fact="version"></dd>
+        <dd data-cache-fact="version">stored asset body</dd>
       </div>
     </dl>
 
@@ -159,14 +185,19 @@
       <div>
         <p class="request-trace-section-label">What this means</p>
         <h4 data-cache-title>Reuse the fingerprinted response</h4>
-        <p data-cache-summary></p>
+        <p data-cache-summary>
+          The browser can reuse a fresh copy without contacting the shared cache
+          or the origin.
+        </p>
       </div>
       <div class="cache-control-lab-rule">
         <span>Policy rule</span>
-        <strong data-cache-rule-title
-          >immutable means the URL carries the version</strong
-        >
-        <p data-cache-rule></p>
+        <strong data-cache-rule-title>What immutable promises</strong>
+        <p data-cache-rule>
+          The origin promises to keep the content at this URL unchanged while
+          the response is fresh. This site publishes changed bytes at a new URL
+          containing their fingerprint.
+        </p>
       </div>
     </div>
 

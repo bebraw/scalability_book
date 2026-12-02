@@ -1,6 +1,31 @@
 import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
+test.describe("cache control lab without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the default asset is served by the browser without an origin request", async ({
+    page,
+  }) => {
+    await page.goto("/chapters/architecture/#demo-cache-decision-lab");
+    const demo = page.locator("[data-cache-control-lab]");
+    await expect(demo.locator("[data-cache-age-label]")).toHaveText("100 days");
+    await expect(demo.locator("[data-cache-headers]")).toContainText(
+      "max-age=31536000, immutable",
+    );
+    await expect(demo.locator("[data-cache-source]")).toHaveText(
+      "browser cache",
+    );
+    await expect(demo.locator('[data-cache-fact="source"]')).toHaveText(
+      "browser cache",
+    );
+    await expect(demo.locator("[data-cache-origin-state]")).toHaveText(
+      "not contacted",
+    );
+    await expect(demo.locator('[data-cache-fact="bytes"]')).toHaveText("0 KB");
+  });
+});
+
 test.describe("cache control lab", () => {
   test("regression: a still-fresh browser entry does not take the shared path", async ({
     page,
@@ -53,6 +78,9 @@ test.describe("cache control lab", () => {
     );
     await expect(demo.locator("[data-cache-decision-code]")).toHaveText(
       "origin request → 200",
+    );
+    await expect(demo.locator("[data-cache-steps]")).toContainText(
+      "request the full response",
     );
 
     await demo.locator('label:has([value="summary"])').click();

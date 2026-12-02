@@ -46,7 +46,9 @@ The server derives these identities from the validated tokens, not from client m
 2. Alice calls `record_event(W1, work_item_id=I42, command_id=C7, type=work_started)`; instance `A` commits the event, but the response stream breaks.
 3. The client retries on instance `B` with a new protocol request identifier and the same `C7`.
 4. Bob calls `record_event(W1, work_item_id=I42, command_id=C8, ...)`.
-5. The workspace is now `archived`, and the stated lifecycle makes archived workspaces read-only; Alice calls `record_event` again.
+5. The workspace is now `archived`, which makes it read-only.
+   Alice tries to record a new event for `I42` using command ID `C9`.
+   Predict the response and how many events these calls have added for that item.
 
 For each request, record the authenticated principal and scope, authoritative state before the request, decision to apply, return, or reject, and the invariant or evidence supporting that decision.
 Design the flow so `C7` produces one event and its retry returns the original result, Bob cannot act merely by knowing `W1`, and the archived write returns a defined application error such as `workspace_archived` rather than silently recreating state.
@@ -345,9 +347,9 @@ The [LLM authoring plan](https://github.com/bebraw/slideotter/commit/24d335ec) a
 Its [schema-backed implementation](https://github.com/bebraw/slideotter/commit/fa56cd04) kept arbitrary executable components outside model output.
 Preview, comparison, PDF export, and validation later converged on [one DOM renderer](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0015-dom-first-rendering-and-validation.md), so checks examined the layout users saw.
 
-This left geometry, spacing, overflow, and media placement under application control while the model selected content and supported layouts.
+I let the model choose the content and select a supported layout.
+The application controlled geometry, spacing, overflow, and media placement.
 [Declarative layout expansion](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0049-minimal-built-in-layouts-and-user-defined-layout-expansion.md) allowed variety within that contract.
-I gave the model freedom around the property I needed the system to enforce reliably: layout.
 
 ## HTTP contracts
 

@@ -16,7 +16,9 @@ Suppose the worker sends a subscriber webhook for event `E42`, the receiver acce
 A timeout and retry may send the webhook again.
 Temporal documents this boundary explicitly for Activities: an Activity may be retried and should therefore tolerate repeated execution, and a stable business idempotency key enforced by the called service is one way to make a non-idempotent effect safe to repeat :citep[temporal2026activitydefinition].
 The caller must reuse that key across attempts, and the called service must apply the effect and record the key atomically.
-If no component at the effect boundary can deduplicate, duplicate delivery remains possible; compensation or manual repair may be the honest recovery path.
+The receiver may get two requests for `E42` even when it applies the effect only once.
+If it cannot recognize the retry, it may apply the effect a second time.
+Identify what an operator could compensate or repair if that happens.
 
 For the event project, the event store remains [authoritative](/concepts/#state-authority) for domain events, while state-machine state or workflow history records coordination progress.
 Bound total retry time and resource cost, classify permanent errors, and expose terminal states.
@@ -64,4 +66,4 @@ Maintain its specification and one consequential decision within existing practi
 
 The critical question is not only whether the workflow resumes.
 Identify the last durable coordination fact, the external effect that may already have occurred, the stable identity reused across attempts, the component that enforces deduplication, and the terminal state exposed to an operator.
-If the receiver cannot enforce retry safety, record duplicate delivery as a residual risk and define compensation or repair.
+If two requests can produce two effects, record the possible second effect and explain how an operator could detect it and what they could repair.

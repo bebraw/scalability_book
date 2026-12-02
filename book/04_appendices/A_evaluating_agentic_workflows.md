@@ -275,7 +275,9 @@ Compare what the user can do in each version, the cost and retries each took, an
 Literal task completion is not enough for an agent that can take actions.
 Score task success, permission compliance, unnecessary actions, side effects, and clarification quality separately.
 
-For the course project, evaluate one representative AI-assisted task twice: once for the correctness of the produced artifact and once for the quality of the workflow that produced it.
+For the course project, use one representative AI-assisted run for two judgments.
+Check the artifact against the task brief.
+Then use that run's trace to assess how the workflow produced it, including any human corrections.
 Preserve the prompt or task brief, relevant context, model and tool versions, execution trace, checks, human corrections, and final acceptance decision.
 
 ## Research behind loop engineering
@@ -402,7 +404,8 @@ Stop when the agreed evidence is sufficient for the change's consequences; add a
 Changing the evidence supplied to a repair agent is an intervention in the loop.
 Start each trial from the same failing revision and synthetic data, with the same task, model, tools, limits, and independently specified acceptance checks.
 Vary only the additional diagnostic packet: none, raw telemetry, or a brief derived from that same telemetry.
-Keep the raw source available for auditing the brief, and record evidence collected during each repair so an arm does not silently acquire another arm's input.
+Only the agent assigned raw telemetry starts with the raw packet.
+Preserve a copy so the evaluator can check the brief, and record any additional evidence each agent collects during repair.
 
 Count instrumentation, collection, brief preparation, unsuccessful repairs, and human correction alongside accepted outcomes.
 Check that instrumentation preserves the observed behavior and that the repaired application passes without diagnostic instrumentation.
@@ -508,7 +511,9 @@ Before generating compact views, list the critical facts in each raw artifact an
 Record the command and tool version, reduction-policy version, configuration, and content hash.
 Verify that source status, separate output-stream provenance, critical facts, omission markers, retrieval handle, and pagination metadata survive.
 Report critical facts retained over critical facts present, false or materially misleading facts, and any policy-safe fallback.
-Passing this preflight can reject an obviously lossy or unsafe policy; claims about cost or task effectiveness require paired end-to-end outcomes.
+Reject the policy if the compact view hides a command failure or drops a critical fact.
+A pass establishes only that the policy handled these fixtures.
+To assess cost or task effectiveness, compare paired end-to-end runs.
 
 ## Define the cost denominator
 

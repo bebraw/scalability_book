@@ -54,10 +54,10 @@ Content-Type: text/javascript`,
     label: "Versioned asset",
     maxAge: 365,
     privateOnly: false,
-    rule: "Changing the bytes requires a new fingerprinted URL. The old URL can therefore remain stable throughout its freshness lifetime.",
-    ruleTitle: "immutable means the URL carries the version",
+    rule: "The origin promises to keep the content at this URL unchanged while the response is fresh. This site publishes changed bytes at a new URL containing their fingerprint.",
+    ruleTitle: "What immutable promises",
     summary:
-      "A fingerprinted URL identifies one representation. A fresh cache can reuse it without contacting the origin, including during an ordinary reload.",
+      "The browser can reuse a fresh copy without contacting the shared cache or the origin.",
     swr: 0,
     timeline: 400,
     timelineLabel: "400 days",
@@ -213,7 +213,7 @@ function decideCache(
           node: "browser",
         },
       ],
-      version: profile === "asset" ? "stored fingerprint" : "stored summary-v7",
+      version: profile === "asset" ? "stored asset body" : "stored summary-v7",
       wait: "no",
     };
   }
@@ -299,7 +299,9 @@ function decideCache(
       : "Origin fetch after expiry",
     sharedState: model.privateOnly
       ? "bypassed by private"
-      : "stale · blocks for validation",
+      : hasValidator
+        ? "stale · blocks for validation"
+        : "stale · fetching from origin",
     source,
     steps: [
       {
@@ -315,7 +317,9 @@ function decideCache(
       {
         detail: model.privateOnly
           ? "private response cannot be reused here"
-          : "forward conditional request",
+          : hasValidator
+            ? "forward conditional request"
+            : "request the full response",
         kind: "pass",
         label: model.privateOnly
           ? "Bypass shared cache"
@@ -331,8 +335,8 @@ function decideCache(
         node: "origin",
       },
     ],
-    version: returnsNewBody ? "new origin body" : "stored body confirmed",
-    wait: "yes · validation blocks",
+    version: returnsNewBody ? "current origin body" : "stored body confirmed",
+    wait: hasValidator ? "yes · validation blocks" : "yes · full request",
   };
 }
 

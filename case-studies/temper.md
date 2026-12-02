@@ -85,8 +85,11 @@ Record which method you used.
 2. Add an `open → done` transition.
    Predict which explicit lifecycle property should reject it, then check the model and retain the violating trace.
 3. Restore the legal transitions but leave event recording outside the model.
-   Construct a trace that reaches `in_progress` without a `work_started` event.
-   Explain why lifecycle checks alone can pass while the application violates its requirement.
+   Draw two application histories for the same transition to `in_progress`.
+   In one the application records `work_started`.
+   In the other it skips the write.
+   What does the lifecycle checker see in each history?
+   Which record would let you tell them apart in the running tracker?
 4. Consider a crash after the state write but before the event write.
    Identify where atomic persistence must be enforced and what additional execution evidence would test it.
 

@@ -25,7 +25,7 @@ If you already have a suitable host, go straight to the [Compare deployment inst
    Check the running revision in the Render dashboard, then open the service URL and create a work item with a distinctive title.
    Find its creation event in the feed.
 4. Choose **Manual Deploy → Restart service** to replace the running instance with the same commit and configuration.
-   Open the tracker in a fresh browser session and find the item and its event again.
+   Open the same service URL in a fresh browser session, select the workspace you used before the restart, and find the same item and its creation event.
    This checks that the hosted application can recover the data it wrote. [Render restart guide](https://render.com/docs/deploys#restarting-a-service)
 
 To compare the hosted tracker with your local build, point your existing benchmark adapter at the hosted URL.

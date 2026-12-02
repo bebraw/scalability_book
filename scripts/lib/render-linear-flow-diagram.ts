@@ -71,7 +71,7 @@ export const pressureEvidenceDiagram: LinearFlowDiagram = {
 
 export const dependencyFailureDiagram: LinearFlowDiagram = {
   id: "dependency-failure",
-  title: "How site traffic became a dependency-wide outage",
+  title: "How exhausting the site's GitHub API quota took the site offline",
   description:
     "High production traffic passed through two incorrectly cached Next.js paths. Site demand was amplified into GitHub API traffic until the quota was exhausted, and the site had no meaningful fallback. Local traffic never reached the limit; load testing, quota monitoring, and a fallback would have exposed or reduced the risk.",
   nodeHeight: 190,
