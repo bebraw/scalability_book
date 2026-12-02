@@ -283,6 +283,10 @@ Open **My exercise notes** and check that the new note appears in the table and 
 The template itself should stay out of the table.
 In both Chrome and Obsidian’s Web viewer, select a passage and choose **Copy highlight**.
 Paste into the open lecture note and follow the source link back to the passage.
+With the Course diary plugin enabled, check that the Web viewer highlights the saved words, including text that crosses inline formatting.
+Reload the reading, switch chapters and return, then remove the quote and source from the note and check that the mark disappears.
+Check that a phrase repeated in the cited paragraph and a quote whose words have changed both leave the passage unmarked.
+Open the same page in Chrome to verify that the vault’s highlights are visible only in its Web viewer.
 Select synthetic writing alongside an unrelated private sentence.
 Open **Discuss with the course TA**, review the selection and choose **Open course TA**.
 Check that the plugin offers model setup on first use and routes a running TA to the selected reading.

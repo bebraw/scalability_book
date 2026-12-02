@@ -27,6 +27,8 @@ Retire account-based exercise saving and the browser Cockpit, its tutorial and i
 
 The book copies highlights.
 Students choose where to paste them.
+In desktop Obsidian, the course plugin shows those saved highlights again in the book’s Web viewer.
+It derives each highlight from the quote and its source link in the current vault, so editing or removing the saved quote updates the reading view.
 The course plugin handles actions that need the selected diary text or its saved reference: discussing a question, declaring initial thinking for peer discussion, and preparing a private portfolio excerpt.
 Reading, practice and diary writing work without model access.
 The TA uses the plugin by default.

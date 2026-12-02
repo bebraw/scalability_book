@@ -12,6 +12,25 @@ function isBookOrigin(url) {
   );
 }
 
+function readingPath(pathname) {
+  return (
+    pathname === "/" ||
+    [
+      "/chapters/",
+      "/appendices/",
+      "/parts/",
+      "/case-studies/",
+      "/project/",
+      "/concepts/",
+      "/explore/",
+      "/demos/",
+      "/diary/",
+      "/agents/",
+      "/notebook/setup/",
+    ].some((prefix) => pathname.startsWith(prefix))
+  );
+}
+
 function onBookOrigin(source, origin) {
   const destination = new URL(origin);
   destination.pathname = source.pathname;
@@ -39,4 +58,4 @@ function matchingBookSource(app, source) {
   return onBookOrigin(source, [...origins][0]);
 }
 
-export { isBookOrigin, matchingBookSource, onBookOrigin };
+export { isBookOrigin, matchingBookSource, onBookOrigin, readingPath };

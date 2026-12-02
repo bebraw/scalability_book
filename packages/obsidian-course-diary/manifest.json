@@ -1,9 +1,9 @@
 {
   "id": "scalableweb-course-diary",
   "name": "Course diary",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "minAppVersion": "1.8.3",
-  "description": "Discuss course readings with the teaching assistant or classmates and prepare selected portfolio excerpts for Elements of Scalable Web Development.",
+  "description": "Revisit saved highlights in the book, discuss readings with the teaching assistant or classmates, and prepare portfolio excerpts for Elements of Scalable Web Development.",
   "author": "Elements of Scalable Web Development",
   "authorUrl": "https://scalableweb.dev/",
   "isDesktopOnly": true

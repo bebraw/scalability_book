@@ -16,11 +16,79 @@ import {
   obsidianCompanionPort,
 } from "../shared/learning-connection.ts";
 import { teachingPolicyIdentity } from "../shared/learning-agent.ts";
+import {
+  citedHighlights,
+  highlightRanges,
+} from "../packages/obsidian-course-diary/saved-highlights.js";
 
 const previewOrigin =
   "https://class-pilot-scalability-book.survivejs.workers.dev";
 const source = await buildCourseDiaryPlugin(process.cwd(), previewOrigin);
 const loadBuiltin = createRequire(import.meta.url);
+
+test("saved highlights recover the literal book selection and ignore uncited or fenced diary text", () => {
+  const link =
+    "[Book source](https://scalableweb.dev/chapters/benchmarking/#p-requests)";
+  const content = [
+    "A private observation.",
+    "",
+    "> Count \\*all\\* requests\\.",
+    "> Then compare p95\\.",
+    "",
+    link,
+    "",
+    "> A private blockquote with no citation.",
+    "",
+    "A different paragraph.",
+    link,
+    "",
+    "~~~md",
+    "> Fenced example.",
+    "",
+    link,
+    "~~~",
+    "",
+    "> A quote from another site.",
+    "",
+    "[Book source](https://example.invalid/chapters/benchmarking/#p-requests)",
+  ];
+  assert.deepEqual(
+    citedHighlights(content.join("\r\n")).map(({ path, anchor, text }) => ({
+      path,
+      anchor,
+      text: text.replaceAll("\r\n", "\n"),
+    })),
+    [
+      {
+        path: "/chapters/benchmarking/",
+        anchor: "p-requests",
+        text: "Count *all* requests.\nThen compare p95.",
+      },
+    ],
+  );
+});
+
+test("ambiguous or stale citations never mark a different passage that happens to match", () => {
+  const chunks = [
+    {
+      anchor: "p-1",
+      blockStart: true,
+      text: "Measure all requests. Measure all requests.",
+    },
+    { anchor: "p-2", blockStart: true, text: "Measure " },
+    { anchor: "p-2", blockStart: false, text: "all requests." },
+  ];
+  for (const anchor of ["p-1", "p-removed", ""]) {
+    assert.deepEqual(
+      highlightRanges(chunks, [{ anchor, text: "all requests." }]),
+      [],
+    );
+  }
+  assert.deepEqual(
+    highlightRanges(chunks, [{ anchor: "p-2", text: "Measure all" }]),
+    [[1, 0, 2, 3]],
+  );
+});
 
 test("the distributed desktop plugin connects a reviewed reading and retains a first TA reply in private storage", async (t) => {
   const home = await mkdtemp(path.join(tmpdir(), "obsidian-ta-"));
@@ -389,6 +457,10 @@ function diary({
       setSecret: (key: string, value: string) => secrets.set(key, value),
     },
     vault: {
+      getMarkdownFiles: () =>
+        [...files.values()].filter((file) => file.path.endsWith(".md")),
+      cachedRead: async (file: TFile) => file.text,
+      on: () => () => {},
       adapter: {
         getBasePath: () => {
           assert.ok(desktop);
@@ -408,9 +480,9 @@ function diary({
       },
     },
     workspace: {
+      onLayoutReady: (ready: () => void) => ready(),
       on: (event: string, handle: () => void) => {
-        assert.equal(event, "editor-menu");
-        editorMenus.add(handle);
+        if (event === "editor-menu") editorMenus.add(handle);
         return () => editorMenus.delete(handle);
       },
       getActiveViewOfType: () => active,

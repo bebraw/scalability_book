@@ -12,29 +12,13 @@ const {
   isBookOrigin,
   matchingBookSource,
   onBookOrigin,
+  readingPath,
 } = require("./book-origin.js");
 const { lectures } = require("./lecture-layout.ts");
-
-const readingPaths = [
-  "/chapters/",
-  "/appendices/",
-  "/parts/",
-  "/case-studies/",
-  "/project/",
-  "/concepts/",
-  "/explore/",
-  "/demos/",
-  "/diary/",
-  "/agents/",
-  "/notebook/setup/",
-];
-
-function readingPath(pathname) {
-  return (
-    pathname === "/" ||
-    readingPaths.some((prefix) => pathname.startsWith(prefix))
-  );
-}
+const {
+  mountSavedHighlights,
+  quotationMatches,
+} = require("./saved-highlights.js");
 
 function publicSource(value) {
   try {
@@ -93,11 +77,9 @@ function selectedReading(editor, validate = publicSource) {
   // A selection inside a saved quotation usually omits the source line.
   const start = editor.posToOffset(editor.getCursor("from"));
   const end = editor.posToOffset(editor.getCursor("to"));
-  const highlights =
-    /^(?:>[^\r\n]*\r?\n)+\r?\n\[Book source\]\((https?:\/\/[^\s)]+)\)/gm;
-  for (const match of editor.getValue().matchAll(highlights)) {
-    if (start >= match.index && end <= match.index + match[0].length)
-      return validate(match[1]);
+  for (const match of quotationMatches(editor.getValue())) {
+    if (start >= match.index && end <= match.index + match.length)
+      return validate(match.url);
   }
   return null;
 }
@@ -218,6 +200,7 @@ class Review extends Modal {
 class CourseDiary extends Plugin {
   onload() {
     this.taUnloaded = false;
+    mountSavedHighlights(this);
     this.register(() => {
       this.taUnloaded = true;
       void this.diaryAssistant?.stop();

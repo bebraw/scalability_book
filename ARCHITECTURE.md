@@ -98,6 +98,9 @@ The student's files own diary entries and private portfolio drafts.
 The plugin uses the active note and selected excerpt to identify the reading for discussion and the lecture for portfolio preparation.
 Its commands call Obsidian's editor, vault and workspace APIs.
 The book’s [highlight toolbar](site/scripts/learning-highlight.ts) offers **Copy highlight**, which copies a Markdown quote and its public source link for the reader to paste into an open note.
+In desktop Obsidian the plugin reads those quotes from Markdown notes in the current vault and matches them against the cited passages in book Web viewers.
+The Web viewer paints matching text ranges.
+The vault owns the saved quotes, and the plugin sends neither note text nor filenames to the book service.
 The plugin’s **Discuss with the course TA** command previews the selected question and public reading. **Open course TA** opens the reading in the default browser.
 Students use Chrome for the connection and choose when to send.
 The student’s selection stays out of the URL.

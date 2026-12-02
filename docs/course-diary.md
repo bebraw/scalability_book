@@ -124,6 +124,13 @@ The quote includes a link back to the passage.
 This works while signed out and in Obsidian’s Restricted Mode.
 Under the quote, add why you kept it or what you plan to check.
 
+With the Course diary plugin enabled, your saved highlights appear on the book page in Obsidian’s desktop Web viewer.
+Keep the copied quote and its **Book source** link together in a note in this vault.
+Reopen the reading to see the same words highlighted.
+Remove the quote and link from the note to remove that highlight.
+If the book wording has changed or the same words occur twice at that location, the plugin skips the uncertain match.
+If you already have the diary, you can [update the plugin](#update-the-course-plugin) and keep your notes.
+
 ## Discuss your thinking with classmates
 
 For spring 2027 at Aalto, use the discussion forum your instructor announces on the course page.
@@ -227,7 +234,7 @@ Keep your individual reflections and peer assessments in your personal diary. [S
 
 ## Update the course plugin
 
-[Download Course diary plugin 0.5.1 (.zip)](/downloads/course-diary-plugin-0.5.1.zip) and unzip it outside your vault.
+[Download Course diary plugin 0.6.0 (.zip)](/downloads/course-diary-plugin-0.6.0.zip) and unzip it outside your vault.
 Close Obsidian.
 In your vault’s `.obsidian/plugins/scalableweb-course-diary/` folder, replace just `main.js` and `manifest.json` with the two files from the download.
 Reopen the vault and check the version of **Course diary** under **Settings → Community plugins**.
