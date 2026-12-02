@@ -167,9 +167,13 @@
   .hero-copy h1 {
     font-size: 2.55rem;
   }
-  .project-callout {
+  .project-callout,
+  .home-parts {
     align-items: start;
     grid-template-columns: 1fr;
+  }
+  .project-callout > a {
+    justify-self: start;
   }
   .cover-panel {
     align-items: stretch;

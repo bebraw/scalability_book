@@ -96,6 +96,7 @@ test("rendered HTML resolves base assets and page-specific assets through the sa
     partMetadata: { byChapter: new Map(), parts: [] },
     templates: {
       baseLayout: await readFile("site/layouts/BaseLayout.html", "utf8"),
+      bookContents: "",
       bookNavigation: "",
       bookPage: "",
       paginationLink: "",

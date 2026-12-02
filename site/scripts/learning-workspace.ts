@@ -175,7 +175,7 @@ document.addEventListener("click", (event) => {
     destination.origin === location.origin &&
     destination.pathname !== location.pathname &&
     (anchor.hasAttribute("data-account-navigation") ||
-      /^\/(chapters|appendices|parts|case-studies|project|concepts|explore|demos|notebook|diary|course)\//.test(
+      /^\/(contents|chapters|appendices|parts|case-studies|project|concepts|explore|demos|notebook|diary|course)\//.test(
         destination.pathname,
       ));
 });

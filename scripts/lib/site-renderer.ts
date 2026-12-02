@@ -56,6 +56,7 @@ type PartMetadataCollection = {
 };
 type Templates = {
   baseLayout: string;
+  bookContents: string;
   bookNavigation: string;
   bookPage: string;
   paginationLink: string;
@@ -105,8 +106,10 @@ export function createSiteRenderer({
   onOpenGraphCard,
 }: CreateSiteRendererOptions) {
   const themeBootstrap = renderThemeBootstrap(config.themes);
+  const contentsParts = getContentsParts();
 
   return {
+    renderBookContents,
     renderBookPage,
     renderHome,
     renderLayout,
@@ -120,14 +123,26 @@ export function createSiteRenderer({
     }
 
     return renderHtmlisp(templates.siteIndex, {
-      bookContents: renderHomeContents(),
+      homeParts: contentsParts
+        .filter((part) => part.number && part.partPage?.url)
+        .map((part) => ({
+          number: part.number,
+          title: part.title.split(" — ")[0],
+          description: part.description,
+          url: part.partPage?.url,
+        })),
       featuredCase: caseStudies[0] ?? null,
       coverAlt: `Cover of ${config.title}`,
       coverImageUrl: "/assets/book-cover.svg",
       title: config.title,
-      description: config.description,
       course: config.course,
       firstChapterUrl: firstChapter.url,
+    });
+  }
+
+  function renderBookContents(): string {
+    return renderHtmlisp(templates.bookContents, {
+      bookParts: contentsParts.map(renderContentsPart).join("\n"),
     });
   }
 
@@ -142,7 +157,9 @@ export function createSiteRenderer({
         label: "Book navigation",
         contentsHeading: "Book contents",
         contentsClass: "book-sidebar",
-        contents: renderSidebarContents(page),
+        contents: contentsParts
+          .map((part) => renderSidebarPart(part, page))
+          .join("\n"),
         outlineHeading: "On this page",
         tableOfContents: rendered.tableOfContents,
       }),
@@ -197,7 +214,7 @@ export function createSiteRenderer({
           ...(learningScript &&
           currentUrl &&
           (currentUrl === "/" ||
-            /^\/(chapters|appendices|parts|concepts|explore|demos|case-studies|project|notebook|course)\//.test(
+            /^\/(contents|chapters|appendices|parts|concepts|explore|demos|case-studies|project|notebook|course)\//.test(
               currentUrl,
             ))
             ? [learningScript]
@@ -254,33 +271,9 @@ export function createSiteRenderer({
     });
   }
 
-  function renderHomeContents(): string {
-    return renderChapterParts({
-      chapters: indexChapters,
-      currentChapter: null,
-      mode: "home",
-    });
-  }
-
-  function renderSidebarContents(currentChapter: BookPage): string {
-    return renderChapterParts({
-      chapters: indexChapters,
-      currentChapter,
-      mode: "sidebar",
-    });
-  }
-
-  function renderChapterParts({
-    chapters,
-    currentChapter,
-    mode,
-  }: {
-    chapters: BookPage[];
-    currentChapter: BookPage | null;
-    mode: "home" | "sidebar";
-  }): string {
+  function getContentsParts(): RenderPart[] {
     const chapterByFile = new Map(
-      chapters.map((chapter) => [chapter.file, chapter]),
+      indexChapters.map((chapter) => [chapter.file, chapter]),
     );
     const partPageByFile = new Map(
       indexPartPages.map((partPage) => [partPage.file, partPage]),
@@ -302,7 +295,7 @@ export function createSiteRenderer({
         chapters: partChapters,
       };
     });
-    const unassignedChapters = chapters.filter(
+    const unassignedChapters = indexChapters.filter(
       (chapter) => !assignedFiles.has(chapter.file),
     );
 
@@ -317,17 +310,10 @@ export function createSiteRenderer({
       });
     }
 
-    return parts
-      .filter((part) => part.chapters.length > 0)
-      .map((part) =>
-        mode === "home"
-          ? renderHomePart(part)
-          : renderSidebarPart(part, currentChapter),
-      )
-      .join("\n");
+    return parts.filter((part) => part.chapters.length > 0);
   }
 
-  function renderHomePart(part: RenderPart): string {
+  function renderContentsPart(part: RenderPart): string {
     const heading = part.number
       ? `Part ${part.number}: ${part.title}`
       : part.title;
@@ -337,15 +323,15 @@ export function createSiteRenderer({
 
     return `<section class="book-part" aria-labelledby="${slugify(heading)}-heading">
   <div class="book-part-header">
-    <h3 id="${slugify(heading)}-heading">${headingContent}</h3>
+    <h2 id="${slugify(heading)}-heading">${headingContent}</h2>
   </div>
   <ol class="chapter-grid">
-    ${part.chapters.map(renderHomeChapter).join("\n    ")}
+    ${part.chapters.map(renderContentsChapter).join("\n    ")}
   </ol>
 </section>`;
   }
 
-  function renderHomeChapter(chapter: BookPage): string {
+  function renderContentsChapter(chapter: BookPage): string {
     const label =
       chapter.label ||
       (chapter.number === "0" ? "Introduction" : `Chapter ${chapter.number}`);
@@ -369,14 +355,14 @@ export function createSiteRenderer({
 
   function renderSidebarPart(
     part: RenderPart,
-    currentChapter: BookPage | null,
+    currentChapter: BookPage,
   ): string {
     const heading = part.number
       ? `Part ${part.number}: ${part.title}`
       : part.title;
     const headingContent = part.partPage
       ? `<a href="${escapeAttribute(part.partPage.url)}"${
-          part.partPage.slug === currentChapter?.slug
+          part.partPage.slug === currentChapter.slug
             ? ' aria-current="page"'
             : ""
         }>${escapeHtml(heading)}</a>`
@@ -392,10 +378,10 @@ export function createSiteRenderer({
 
   function renderSidebarChapter(
     chapter: BookPage,
-    currentChapter: BookPage | null,
+    currentChapter: BookPage,
   ): string {
     const ariaCurrent =
-      chapter.slug === currentChapter?.slug ? ' aria-current="page"' : "";
+      chapter.slug === currentChapter.slug ? ' aria-current="page"' : "";
     const number =
       chapter.kind === "part"
         ? chapter.label

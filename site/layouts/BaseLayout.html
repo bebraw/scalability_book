@@ -32,7 +32,7 @@
         @view-transition {
           navigation: none;
         }
-        html:has(#book-navigation) {
+        html:has(#book-navigation, #contents-heading:target) {
           scroll-behavior: auto;
         }
       </style>
@@ -53,7 +53,7 @@
       </a>
       <div class="header-actions">
         <nav aria-label="Primary">
-          <a href="/#contents-heading">Contents</a>
+          <a href="/contents/">Contents</a>
           <a href="/project/introduction/">Project</a>
           <a href="/case-studies/">Cases</a>
           <a href="/demos/">Demos</a>
@@ -202,7 +202,7 @@
           <div>
             <h2>Book</h2>
             <ul>
-              <li><a href="/#contents-heading">Book contents</a></li>
+              <li><a href="/contents/">Book contents</a></li>
               <li><a href="/case-studies/">Case studies</a></li>
               <li><a href="/demos/">Demos and exercises</a></li>
               <li><a href="/concepts/">Concept explorer</a></li>

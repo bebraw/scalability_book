@@ -2,8 +2,16 @@
   <div class="hero-copy">
     <p class="eyebrow">Aalto University course book</p>
     <h1 &children="(resolve title)"></h1>
-    <p &children="(resolve description)"></p>
-    <a class="primary-link" &href="(resolve firstChapterUrl)">Start reading</a>
+    <p>
+      Learn how to keep a web application responsive as demand grows, and how
+      developers and coding agents can keep it easy to change.
+    </p>
+    <div class="hero-actions">
+      <a class="primary-link" &href="(resolve firstChapterUrl)"
+        >Start reading</a
+      >
+      <a href="/contents/">Browse contents</a>
+    </div>
   </div>
   <aside class="cover-panel" aria-label="Book cover and course context">
     <img &src="(resolve coverImageUrl)" &alt="(resolve coverAlt)" />
@@ -18,49 +26,59 @@
   </aside>
 </header>
 <main class="home-main" id="content">
-  <section class="project-callout" aria-labelledby="study-heading">
-    <div>
-      <p class="eyebrow">Try it in the book</p>
-      <h2 id="study-heading">Predict. Experiment. Explain.</h2>
-    </div>
-    <p>
-      Switch between Explore and Practice to try a demo and check your answers.
-      Copy an exercise into your diary to keep your calculations and
-      conclusions.
-    </p>
-    <a href="/chapters/benchmarking/#demo-tail-latency-simulator"
-      >Start with measurement <span aria-hidden="true">→</span></a
-    >
-  </section>
-  <section class="project-callout" aria-labelledby="project-heading">
-    <div>
-      <p class="eyebrow">Course project</p>
-      <h2 id="project-heading">One contract. Three fresh builds.</h2>
-    </div>
-    <p>
-      Build the Work Activity Tracker with a large model, a small model, and an
-      agent fleet. The behavior stays stable; the development system changes.
-    </p>
-    <a href="/project/introduction/"
-      >Start the course project <span aria-hidden="true">→</span></a
-    >
-  </section>
-  <section aria-labelledby="contents-heading">
-    <h2 id="contents-heading">Book contents</h2>
-    <Raw &html="(resolve bookContents)"></Raw>
-  </section>
-  <section
-    class="home-case-studies"
-    aria-labelledby="case-studies-heading"
-    &visibleIf="(resolve featuredCase)"
-  >
-    <header class="home-case-studies-header">
-      <h2 id="case-studies-heading">Case studies</h2>
-      <a href="/case-studies/"
-        >All case studies <span aria-hidden="true">→</span></a
+  <section class="home-overview" aria-labelledby="contents-heading">
+    <header class="home-section-header">
+      <h2 id="contents-heading">The book in three parts</h2>
+      <a class="home-text-link" href="/contents/"
+        >Full table of contents <span aria-hidden="true">→</span></a
       >
     </header>
-    <div class="home-featured-case">
+    <ol class="home-parts" &foreach="(resolve homeParts) as part">
+      <li>
+        <p class="eyebrow">
+          Part <span &children="(resolve part.number)"></span>
+        </p>
+        <h3>
+          <a &href="(resolve part.url)" &children="(resolve part.title)"></a>
+        </h3>
+        <p &children="(resolve part.description)"></p>
+      </li>
+    </ol>
+  </section>
+  <section class="project-callout" aria-labelledby="study-heading">
+    <div>
+      <p class="eyebrow">Experiment from chapter 3</p>
+      <h2 id="study-heading">Can a fast average hide slow requests?</h2>
+    </div>
+    <p>
+      Suppose one in ten requests takes a slower path through storage. Predict
+      whether the average and the 95th percentile will both stay under 120 ms,
+      then test your prediction on 60 requests.
+    </p>
+    <a
+      class="home-text-link"
+      href="/chapters/benchmarking/#demo-tail-latency-simulator"
+      >Try the latency simulator <span aria-hidden="true">→</span></a
+    >
+  </section>
+  <div class="home-resources">
+    <section aria-labelledby="project-heading">
+      <h2 id="project-heading">Course project</h2>
+      <p>
+        Build the same Work Activity Tracker three times using a large model, a
+        small model, and an agent fleet. Compare what it took to meet the same
+        requirements each time.
+      </p>
+      <a class="home-text-link" href="/project/introduction/"
+        >Start the course project <span aria-hidden="true">→</span></a
+      >
+    </section>
+    <section
+      class="home-case-studies"
+      aria-labelledby="case-studies-heading"
+      &visibleIf="(resolve featuredCase)"
+    >
+      <h2 id="case-studies-heading">Case studies</h2>
       <h3>
         <a
           &href="(resolve featuredCase.url)"
@@ -68,6 +86,9 @@
         ></a>
       </h3>
       <p &children="(resolve featuredCase.summary)"></p>
-    </div>
-  </section>
+      <a class="home-text-link" href="/case-studies/"
+        >All case studies <span aria-hidden="true">→</span></a
+      >
+    </section>
+  </div>
 </main>

@@ -19,23 +19,43 @@ for (const width of [390, 1024, 1440]) {
         .getByRole("navigation", { name: landmark, exact: true })
         .getByRole("link", { name: label, exact: true })
         .click();
-      await expect(page).toHaveURL("/#contents-heading");
-      const contents = page.getByRole("heading", { name: "Book contents" });
+      await expect(page).toHaveURL("/contents/");
+      const contents = page.getByRole("heading", {
+        level: 1,
+        name: "Book contents",
+      });
       await expect(contents).toBeInViewport({ ratio: 1 });
-      // Hit-test the heading: it can be in the viewport but under a sticky header.
-      await expect
-        .poll(() =>
-          contents.evaluate((heading) => {
-            const box = heading.getBoundingClientRect();
-            return heading.contains(
-              document.elementFromPoint(box.left + 5, box.top + 5),
-            );
-          }),
-        )
-        .toBe(true);
+      await page
+        .getByRole("main")
+        .getByRole("link", { name: /What does scalability mean/ })
+        .click();
+      await expect(page).toHaveURL("/chapters/what-is-scalability/");
     }
   });
 }
+
+test("the old contents bookmark opens the part overview and leads to the full contents", async ({
+  page,
+}) => {
+  await page.goto("/#contents-heading");
+  await expect(page.locator("#contents-heading")).toBeInViewport({ ratio: 1 });
+  const overview = page.getByRole("region", {
+    name: "The book in three parts",
+  });
+  for (const part of ["establish", "challenge", "compare"]) {
+    await expect(overview.locator(`a[href="/parts/${part}/"]`)).toBeVisible();
+  }
+  const appendix = page.getByRole("main").getByRole("link", {
+    name: /Durable workflows/,
+  });
+  await expect(appendix).toHaveCount(0);
+  await overview.getByRole("link", { name: "Full table of contents" }).click();
+  await expect(page).toHaveURL("/contents/");
+  await expect(appendix).toHaveAttribute(
+    "href",
+    "/appendices/durable-workflows/",
+  );
+});
 
 test("the mobile footer links a brief to the slides and returns to the top", async ({
   page,

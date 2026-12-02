@@ -327,7 +327,7 @@ Run `npx playwright test tests/e2e/setup-guide-navigation.spec.ts` to follow the
 ### Compact site header
 
 The header uses the book’s favicon as its home link, with the full book title as the image’s accessible name and the link’s tooltip.
-**Contents** goes directly to the homepage’s **Book contents** heading.
+**Contents** opens the full chapter list at `/contents/`.
 At 48rem and below, the smaller logo and primary navigation share a row when there is room.
 The next row contains **Assistant** on learning pages and **Account & settings** across the site, followed by any available editorial actions.
 The controls can wrap and their labels stay visible.
@@ -346,13 +346,16 @@ These links work without JavaScript.
 The shared layout turns off cross-document view transitions when JavaScript is disabled so a transition cannot intercept the reader’s next click.
 Run `npx playwright test tests/e2e/site-navigation.spec.ts` to check the chapter-list and footer journeys across phone, tablet and desktop widths.
 
-### Homepage project cards
+### Homepage and book contents
 
-The two [homepage cards](../site/layouts/siteIndex.html) stack the heading, description and link at widths up to 48rem.
-Above that width, the heading and description share the space left by the link so its label and arrow fit inside the card.
-Run `npx playwright test tests/e2e/book-layout.spec.ts --grep 'homepage project links'` to check both sides of the layout change.
+The [homepage](../site/layouts/siteIndex.html) offers **Start reading** for the introduction and **Browse contents** for the complete reading order at `/contents/`.
+Its overview links to the introductions for Establish, Challenge and Compare.
+Saved links to `/#contents-heading` land on that overview, where readers can open the full contents.
 
-The homepage features the first case study listed in `site.config.jsonc` and links to the complete collection at `/case-studies/`.
+The homepage invites readers to try Chapter 3’s tail latency simulator and links students to the course project.
+It features the first case study listed in `site.config.jsonc` and links to the complete collection at `/case-studies/`.
+
+Run `npx playwright test tests/e2e/site-navigation.spec.ts tests/e2e/book-layout.spec.ts` to check reading links and responsive layout.
 
 ### Theme initialization
 

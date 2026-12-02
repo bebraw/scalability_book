@@ -82,7 +82,7 @@
     {
       "number": "I",
       "title": "Establish — Build and measure a baseline",
-      "description": "Define scalability, build implementation A, and establish a shared evidence baseline.",
+      "description": "Build a web application with a coding agent. Measure how it runs and what it takes to change it.",
       "file": "book/01_establish/00_establish.md",
       "chapters": [
         "book/01_establish/01_what_is_scalability.md",
@@ -93,7 +93,7 @@
     {
       "number": "II",
       "title": "Challenge — Expose architectural assumptions",
-      "description": "Challenge the baseline through architecture, friction, production pressure, and implementation B.",
+      "description": "Change a requirement or put the application under load. See which assumptions about its design hold up.",
       "file": "book/02_challenge/00_challenge.md",
       "chapters": [
         "book/02_challenge/04_architecture.md",
@@ -104,7 +104,7 @@
     {
       "number": "III",
       "title": "Compare — Evaluate workflows and scaling responses",
-      "description": "Build implementation C through a declared agent fleet, compare all three systems, and form an engineering judgment.",
+      "description": "Compare three implementations of the same application. Which design and development workflow would you keep?",
       "file": "book/03_compare/00_compare.md",
       "chapters": [
         "book/03_compare/07_agent_fleets.md",

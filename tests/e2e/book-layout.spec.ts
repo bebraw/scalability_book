@@ -4,12 +4,26 @@ import { expect, test } from "@playwright/test";
 test.describe("book reading layout", () => {
   test("starts with the book introduction", async ({ page }) => {
     await page.goto("/");
+    await expect(
+      page.getByRole("link", { name: "Browse contents", exact: true }),
+    ).toHaveAttribute("href", "/contents/");
     await page.getByRole("link", { name: "Start reading" }).click();
 
     await expect(page).toHaveURL(/\/chapters\/introduction\/$/);
     await expect(page.locator(".chapter-main h1")).toContainText(
       "Elements of Scalable Web Development",
     );
+  });
+
+  test("opens the tail latency simulator from the homepage question", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Try the latency simulator" }).click();
+    await expect(page).toHaveURL(
+      "/chapters/benchmarking/#demo-tail-latency-simulator",
+    );
+    await expect(page.locator("#demo-tail-latency-simulator")).toBeInViewport();
   });
 
   test("keeps homepage project links and their arrows inside each card", async ({
@@ -19,10 +33,10 @@ test.describe("book reading layout", () => {
     for (const width of [768, 769, 820]) {
       await page.setViewportSize({ width, height: 900 });
       for (const name of [
-        "Predict. Experiment. Explain.",
-        "One contract. Three fresh builds.",
+        "Can a fast average hide slow requests?",
+        "Course project",
       ]) {
-        const card = page.getByRole("region", { name });
+        const card = page.getByRole("region", { name, exact: true });
         const link = card.getByRole("link");
         const arrow = link.getByText("→", { exact: true });
         await expect(arrow).toBeVisible();
@@ -314,10 +328,10 @@ test.describe("book reading layout", () => {
     expect(themePalettes.size).toBe(5);
   });
 
-  test("keeps chapter cards in each landing-page row the same height", async ({
+  test("keeps chapter cards in each contents-page row the same height", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/contents/");
 
     const firstPartCards = page
       .locator(".book-part:has(.chapter-grid > li:nth-child(3))")
@@ -333,7 +347,7 @@ test.describe("book reading layout", () => {
 
   test("lays out the appendices in three columns", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
-    await page.goto("/");
+    await page.goto("/contents/");
 
     const cards = page.locator(
       '.book-part[aria-labelledby="appendices-heading"] .chapter-grid > li',

@@ -99,6 +99,7 @@ const starterBookOrigin =
   new URL(siteUrl).origin;
 const templates = await loadTemplates({
   baseLayout: "layouts/BaseLayout.html",
+  bookContents: "layouts/bookContents.html",
   bookNavigation: "components/BookNavigation.html",
   bookPage: "layouts/bookPage.html",
   caseStudyIndex: "layouts/caseStudyIndex.html",
@@ -576,6 +577,18 @@ await writePage(
     currentUrl: "/",
     scripts: developmentScripts,
     children: renderer.renderHome(),
+  }),
+);
+
+await writePage(
+  "contents/index.html",
+  renderer.renderLayout({
+    title: `Book contents - ${config.title}`,
+    description:
+      "Browse the introduction, chapters, and appendices in reading order.",
+    currentUrl: "/contents/",
+    scripts: developmentScripts,
+    children: renderer.renderBookContents(),
   }),
 );
 
