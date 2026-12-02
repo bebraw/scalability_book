@@ -310,6 +310,18 @@ const bookPages = buildBookPages({
   partPages,
   parts: partMetadata.parts,
 });
+const projectGuides = await Promise.all(
+  (config.projectGuides || []).map(async ({ file, url }) => ({
+    ...(await readBookSource(file)),
+    collection: path.posix.dirname(url).slice(1),
+    kind: "guide",
+    label: "Optional project guide",
+    number: "",
+    slug: path.basename(url),
+    url,
+  })),
+);
+const readingPages = [...bookPages, ...projectGuides];
 const indexChapters = await Promise.all(
   allChapterFiles.map(async (file, index) => {
     const chapter = await getChapter(file, index);
@@ -441,14 +453,13 @@ for (const page of await readLectureSlidePages(path.join(root, "slides"))) {
   );
 }
 
-for (let index = 0; index < bookPages.length; index++) {
-  const page = bookPages[index];
+for (const [index, page] of readingPages.entries()) {
   const rendered = renderMarkdown(page.source, page, bibliographySource);
   publicPassages.push(...extractBookPassages(rendered.content, page, siteUrl));
   rendered.content = injectBookDiagrams(rendered.content, bookDiagramHtml);
   rendered.content = injectStatechartDiagram(rendered.content);
   rendered.content = attachConceptIndex(rendered.content, page.url);
-  const previous = bookPages[index - 1];
+  const previous = page.kind === "guide" ? undefined : bookPages[index - 1];
   const next = bookPages[index + 1];
   const pageScripts = [
     ...commonBookScripts,
@@ -576,7 +587,7 @@ await writePage(
     currentUrl: "/admin/feedback/",
     stylesheets: ["/styles/feedback-admin.css"],
     scripts: ["/feedback-admin.js", ...developmentScripts],
-    children: renderFeedbackAdminPage(bookPages),
+    children: renderFeedbackAdminPage(readingPages),
   }),
 );
 
@@ -605,10 +616,9 @@ for (const [destination, admin] of [
 
 for (let index = 0; index < projectSpecifications.length; index++) {
   const specification = projectSpecifications[index];
-  const rendered = renderMarkdown(
+  const rendered = renderProjectMarkdown(
+    specification,
     rewriteProjectSpecificationLinks(specification.source),
-    { number: "" },
-    bibliographySource,
   );
   publicPassages.push(
     ...extractBookPassages(rendered.content, specification, siteUrl),
@@ -647,10 +657,9 @@ for (const edition of archivedRequirements) {
   }));
   for (let index = 0; index < specifications.length; index++) {
     const specification = specifications[index]!;
-    const rendered = renderMarkdown(
+    const rendered = renderProjectMarkdown(
+      specification,
       rewriteRequirementLinks(specification.source, edition.version),
-      { number: "" },
-      bibliographySource,
     );
     await writePage(
       `${specification.url.slice(1)}source.md`,
@@ -1125,6 +1134,17 @@ function renderProjectPaginationLink(specification, direction) {
   return `<a href="${escapeAttribute(specification.url)}"><span>${escapeHtml(direction)}</span><strong>${escapeHtml(specification.label)}</strong></a>`;
 }
 
+function renderProjectMarkdown(specification, source) {
+  // Put optional help beside the task while preserving each edition's signed-off source.
+  if (specification.phase === "compare") {
+    source = source.replace(
+      /^### Validate one realistic deployment$/m,
+      "$&\n\nFor help choosing a host and checking data after a restart, see the [optional hosting guide](/appendices/hosting/).",
+    );
+  }
+  return renderMarkdown(source, { number: "" }, bibliographySource);
+}
+
 function rewriteProjectSpecificationLinks(source) {
   const urlByFilename = new Map(
     projectSpecificationDefinitions.map((definition) => [
@@ -1234,14 +1254,17 @@ function getAllConfiguredChapterFiles(config) {
   return [...new Set(files)];
 }
 
-async function getChapter(file, index) {
+async function readBookSource(file) {
   const [source, gitDates] = await Promise.all([
     readFile(path.join(root, file), "utf8"),
     getGitFileDates(root, file),
   ]);
-  const fallbackTitle = titleFromFilename(file);
-  const firstHeading = source.match(/^#\s+(.+)$/m)?.[1]?.trim();
-  const title = firstHeading || fallbackTitle;
+  const title =
+    source.match(/^#\s+(.+)$/m)?.[1]?.trim() || titleFromFilename(file);
+  return { ...gitDates, file, title, source };
+}
+
+async function getChapter(file, index) {
   const appendixMatch = path.basename(file).match(/^([A-Z])_/);
   const isAppendix = Boolean(appendixMatch);
   const chapterNumber = appendixMatch?.[1] || chapterNumberFromFilename(file);
@@ -1254,8 +1277,7 @@ async function getChapter(file, index) {
           .replaceAll("_", "-");
 
   return {
-    ...gitDates,
-    file,
+    ...(await readBookSource(file)),
     index,
     collection: isAppendix ? "appendices" : "chapters",
     kind: isAppendix ? "appendix" : "chapter",
@@ -1267,8 +1289,6 @@ async function getChapter(file, index) {
     number: chapterNumber,
     slug,
     url: isAppendix ? `/appendices/${slug}/` : `/chapters/${slug}/`,
-    title,
-    source,
   };
 }
 

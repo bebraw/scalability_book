@@ -313,7 +313,7 @@ Connect these three elements in the existing Compare evidence index:
 2. **Implemented response.** In one selected implementation, preserve the before-and-after revisions, unchanged workload and acceptance checks, measured result, new failure or recovery obligation, and conclusion.
    A proposed improvement does not replace this experiment; an unsuccessful measured response remains useful evidence.
    Compare the deployed baseline with the local run of the same revision.
-   If you need a host, see [Appendix G: Hosting the tracker](/appendices/hosting/).
+   If you need a host, see the [optional hosting guide](/appendices/hosting/).
 3. **Target design.** Justify the selected responses and explain why simpler alternatives are insufficient.
 
 Across the package:

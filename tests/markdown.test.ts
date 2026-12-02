@@ -3,6 +3,30 @@ import test from "node:test";
 import { fromHtml } from "hast-util-from-html";
 import { renderMarkdown } from "../scripts/lib/markdown.ts";
 
+test("a paragraph lead-in can keep a saved link without adding an outline entry", () => {
+  const paragraph = "**A register proof.** Compare what each replica can see.";
+  const chapter = { number: "C" };
+  const { content, tableOfContents } = renderMarkdown(
+    "### Partitions\n\n" + paragraph + "\n\n::label[a-register-proof]",
+    chapter,
+  );
+  const originalId = renderMarkdown(paragraph, chapter).content.match(
+    /data-comment-target="([^"]+)"/,
+  )?.[1];
+  assert.ok(originalId);
+  assert.equal(content.match(/data-comment-target="([^"]+)"/)?.[1], originalId);
+  const block = fromHtml(content, { fragment: true }).children.find(
+    (node) => node.type === "element" && node.tagName === "p",
+  );
+  assert.ok(block?.type === "element");
+  const target = block.children[0];
+  assert.ok(
+    target?.type === "element" && target.properties.id === "a-register-proof",
+  );
+  assert.equal(content.match(/id="a-register-proof"/g)?.length, 1);
+  assert.equal(tableOfContents.length, 1);
+});
+
 test("a ScholarMark disclosure folds the follow-up and preserves paragraph feedback targets", () => {
   const prompt =
     "Trace the first patch.\nWhich `TESTS_PASS` belongs to this revision?";

@@ -2,6 +2,52 @@ import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("project specification", () => {
+  test("opens the optional hosting guide beside the Compare deployment task and preserves saved reading anchors", async ({
+    page,
+    request,
+  }) => {
+    const guideUrl = "/appendices/hosting/";
+    for (const compare of [
+      "/project/compare/",
+      "/project/requirements/2026-10-v2/compare/",
+    ]) {
+      await page.goto(compare);
+      const link = page
+        .locator("#validate-one-realistic-deployment + p")
+        .getByRole("link", { name: "optional hosting guide" });
+      await expect(link).toHaveAttribute("href", guideUrl);
+      await link.click();
+      await expect(page.locator(".chapter-kicker")).toHaveText(
+        "Optional project guide",
+      );
+      await expect(
+        page.getByRole("link", { name: "Compare deployment instructions" }),
+      ).toHaveAttribute(
+        "href",
+        "/project/compare/#validate-one-realistic-deployment",
+      );
+    }
+
+    const savedParagraph = "p-if-this-is-your-first-time-putting-a-19ezt8";
+    await page.goto(`${guideUrl}#${savedParagraph}`);
+    await expect(page.locator("main[data-comments-root]")).toHaveAttribute(
+      "data-chapter-slug",
+      "hosting",
+    );
+    await expect(page.locator(":target")).toHaveAttribute(
+      "data-comment-target",
+      savedParagraph,
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://scalableweb.dev${guideUrl}`,
+    );
+    const chapter = await request.get("/api/chapters/hosting");
+    expect(await chapter.json()).toMatchObject({
+      file: "docs/hosting-the-tracker.md",
+    });
+  });
+
   test("offers a self-contained starter from the project introduction", async ({
     page,
     request,

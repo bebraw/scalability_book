@@ -417,6 +417,10 @@ function decorateChildren(
       decorateFieldNote(child, parent, index);
     }
     decorateElement(child, parent, source, paragraphCounts, numbered);
+    if (child.tagName === "p") {
+      const label = takePostfixLabel(parent, index);
+      if (label) child.children.unshift(label);
+    }
     decorateChildren(child, source, importsByToken, paragraphCounts, numbered);
   }
 }

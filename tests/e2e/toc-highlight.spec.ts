@@ -6,6 +6,23 @@ const nextChapter = "/chapters/benchmarking/";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
+test("the architecture chapter's saved cache example opens at its first line", async ({
+  page,
+}) => {
+  const fragment = "#query-parameters-and-cache-identity";
+  await page.goto("/chapters/architecture/");
+  await page
+    .locator(`.prose a[href="/appendices/advanced-web-boundaries/${fragment}"]`)
+    .click();
+  await expect(page).toHaveURL(
+    "/appendices/advanced-web-boundaries/" + fragment,
+  );
+  await expect(
+    page.getByText("Cache identity.", { exact: true }),
+  ).toBeInViewport();
+  await expect(page.locator(".prose > h4")).toHaveCount(0);
+});
+
 test("tracks the current section while reading and keeps both lists in reach beside the assistant", async ({
   page,
 }) => {

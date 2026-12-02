@@ -274,16 +274,6 @@ export const conceptPages: ConceptPage[] = [
     ],
   },
   {
-    url: "/appendices/hosting/",
-    title: "G · Hosting the tracker",
-    concepts: [
-      "state-authority",
-      "reproducible-environment",
-      "benchmark",
-      "measurement-boundary",
-    ],
-  },
-  {
     url: "/parts/establish/",
     title: "Part I · Establish",
     concepts: [
@@ -478,6 +468,16 @@ export const conceptPages: ConceptPage[] = [
       "review-budget",
       "trade-off",
       "decision-log",
+    ],
+  },
+  {
+    url: "/appendices/hosting/",
+    title: "Project guide · Hosting the tracker",
+    concepts: [
+      "state-authority",
+      "reproducible-environment",
+      "benchmark",
+      "measurement-boundary",
     ],
   },
   {

@@ -1,10 +1,15 @@
 # Advanced control boundaries in web applications
 
-Use this appendix when a design depends on state continuity across requests, HTTP method semantics, transactional [invariants](/concepts/#invariant), replicated state during network partitions, client activation, runtime-generated interfaces, a detailed application contract, event-view rebuilding, or endpoint and cache policy.
-The [Architecture chapter](/chapters/architecture/) keeps the decisions that every project must recognize; the sections below develop implementation choices and audits that are useful only when those boundaries are present.
-The [Scaling chapter](/chapters/scaling/#partitions-force-an-operational-choice) introduces the operational choice when replicas cannot communicate; the [CAP proof and lab](#partitions-and-replicated-state) develop that case.
+The [Architecture chapter](/chapters/architecture/) introduces the decisions that every project faces.
+Start with [state and retries](#state-and-retries) for a change that must survive failure, [interface delivery](#interface-delivery) for a control a user acts on, or [HTTP contracts](#http-contracts) for a promise made to a client.
 
-## Stateless requests still depend on state
+## State and retries
+
+Suppose a client times out while starting a work item.
+Trace the command across requests to the [transaction that records the transition](#preserve-durable-invariants-with-transactions).
+If several replicas can accept the write, examine [what happens when they lose contact](#partitions-and-replicated-state).
+
+### Stateless requests still depend on state
 
 Statelessness describes what a service needs to process one request, not whether the application remembers anything.
 The final `2026-07-28` revision of the Model Context Protocol (MCP) removes the initialization handshake and the Streamable HTTP `Mcp-Session-Id` header.
@@ -47,7 +52,7 @@ For each request, record the authenticated principal and scope, authoritative st
 Design the flow so `C7` produces one event and its retry returns the original result, Bob cannot act merely by knowing `W1`, and the archived write returns a defined application error such as `workspace_archived` rather than silently recreating state.
 Finish by naming which information is carried by the client and which state remains authoritative on the server.
 
-## Distinguish HTTP method semantics from domain retry safety
+### Distinguish HTTP method semantics from domain retry safety
 
 The [Pressure chapter's exercise](/chapters/reality/#exercise-pressure-retries) starts from the domain contract: inspect all promised effects of one logical command.
 HTTP adds standardized method semantics that clients and intermediaries can use.
@@ -76,11 +81,11 @@ The key and HTTP method alone do not implement that guarantee; the state-placeme
 For each, name the intended effect and distinguish it from the response or diagnostic record.
 Then explain what evidence a client would need before automatically retrying the application's `POST` command.
 
-## Preserve durable invariants with transactions
+### Preserve durable invariants with transactions
 
 A database transaction groups operations into one unit with four commonly named properties: atomicity, consistency, isolation, and durability, or ACID :citep[haerder1983recovery].
 **Atomicity** means the operations commit together or not at all.
-**Consistency** means a committed transaction leaves the data within its declared invariants; the database cannot invent those application rules, so they still have to be expressed through constraints, guarded writes, or validated domain logic.
+**Consistency** means a committed transaction leaves the data within its declared [invariants](/concepts/#invariant); the database cannot invent those application rules, so they still have to be expressed through constraints, guarded writes, or validated domain logic.
 **Isolation** describes how concurrent [transactions](/concepts/#transaction) are allowed to observe and affect one another.
 The exact guarantee depends on the selected isolation level rather than on the mere presence of a transaction.
 **Durability** means a successful commit survives the failures covered by the storage system's contract.
@@ -104,69 +109,7 @@ For actual atomicity and restart practice, open `persisted-retry/README.md` in t
 Its checks concern the receiver's SQLite transaction and process failure; they do not compare PostgreSQL isolation levels.
 For an implementation-specific claim, identify the real transaction boundary, constraints, isolation setting, acknowledgment point and documented failure model, then test the claimed property against that storage path.
 
-## Partitions and replicated state
-
-Use this section when a design replicates authoritative reads or writes across nodes that may lose contact.
-The CAP result is narrower than a general slogan about balancing consistency and availability.
-For a distributed read-write object in an asynchronous network, a network [partition](/concepts/#partition) can prevent a design from guaranteeing both atomic consistency and an available response from every non-failing node :citep[gilbert2002brewer].
-Here **atomic consistency**, or **linearizability**, means each operation appears to take effect at one instant between its invocation and response, in an order that respects real time.
-If a write completes before a read begins, that read must see the written value or a later write in that order.
-**Availability** means every request to a non-failing node eventually completes with a response allowed by the object's contract; this guarantee does not impose a latency bound.
-The partition is the condition that makes those guarantees collide; it is not a feature that an application can disable after communication has already failed.
-
-### A register proof
-
-Consider a register initially holding `0`, replicated at nodes L and R, with communication between them partitioned:
-
-1. In execution A, no write occurs and a client reads at R.
-   A valid read returns `0`.
-2. In execution B, a client writes `1` at L and receives success, then another client begins a read at R.
-   Linearizability requires `1`, since no later write occurs.
-3. R has received no message about the write, so its local observations can be identical in A and B.
-   Returning `0` violates B; guessing `1` violates A.
-   Waiting indefinitely for communication sacrifices availability, and refusing the read does not fulfill the register's read contract.
-
-Requiring L to wait before acknowledging the write moves the availability loss to the write; it does not remove the conflict.
-This is the indistinguishability argument behind the impossibility result :citep[gilbert2002brewer].
-
-A system that requires a majority quorum may preserve one history by rejecting or delaying a request that reaches an isolated minority.
-A system that accepts writes on both sides may keep responding, but the replicas can diverge and later need domain-specific reconciliation.
-Neither label chooses the right policy on its own.
-The decision depends on which operations may be stale, rejected, delayed, merged, compensated, or repaired without violating the domain.
-
-### CAP partition lab
-
-Split one region from a two-region majority and apply the same two work-item transitions under both policies.
-Inspect the replies before healing the network: reconciliation can change stored state, but it cannot retract a success that a user already observed.
-
-{{ import "site/includes/cap-partition-lab.html" }}
-
-The lab models one write invariant and a fixed topology; preserving that invariant alone does not establish linearizability for every read and write.
-Linearizability's real-time ordering is also distinct from **ACID atomicity**, which concerns a transaction taking effect entirely or not at all.
-Real systems need explicit definitions for reads as well as writes, failure detection and timeouts, quorum membership, leases, conflict resolution, and the consistency guarantee exposed to clients.
-
-## Rebuild a view without repeating its effects
-
-A retained event history can support several derived views when it records the inputs needed to compute them.
-:citet[kreps2013log] explains how deterministic processing of the same ordered history reconstructs state.
-Changing the computation can instead produce a new view from that history.
-
-Suppose a workspace dashboard currently counts all activity and now needs separate counts for started and completed work.
-An illustrative retained fixture contains `E1: work_started`, `E2: work_completed`, and `E3: work_started`, all for workspace `W1` in that order.
-Replaying those records through the new aggregation gives two starts and one completion.
-The rebuild writes a separate summary and records its last processed position; the application can keep serving the old summary until the new one catches up to an agreed position and is verified.
-Events arriving during the rebuild must be included through that cutover position, then processing must continue without skipping or double-counting them.
-
-Recomputing the summary must not resend the notifications originally triggered by those events.
-Keep the projection that updates the summary separate from notification delivery.
-If delivery itself needs recovery, its durable record and receiver-enforced idempotency belong to the effect boundary described in [Appendix F](/appendices/durable-workflows/#durable-execution-preserves-coordination-progress).
-Rebuilding derived data and resuming a workflow are different uses of history.
-
-Record the event identities, workspace, type, schema and aggregation versions, ordering, retained starting point, and acceptable summary lag.
-Expired or incomplete records may prevent a rebuild; the course tracker's activity history does not necessarily contain every work-item field or permission.
-Name which views the retained facts support and who owns their rebuild and freshness.
-
-## Model valid data combinations
+### Model valid data combinations
 
 A transaction constrains how a valid state change becomes durable.
 Constructive data modeling asks which combinations ordinary code should be able to construct before that boundary is reached.
@@ -208,7 +151,75 @@ Replace it with a stack-native tagged union, sealed hierarchy, or guarded constr
 Where the stack supports checked variants, add a compile-fail type fixture; add a runtime test for any parser or guarded constructor at a data boundary, and reuse an existing supported-behavior test.
 Record one important invariant that remains enforced elsewhere, such as authorization or atomic concurrent transition.
 
-## Activate delivered interfaces
+### Partitions and replicated state
+
+The [Scaling chapter](/chapters/scaling/#partitions-force-an-operational-choice) asks which operations a service can still support when replicas lose contact.
+The proof and lab below examine a design that replicates authoritative reads and writes across those nodes.
+The CAP result is narrower than a general slogan about balancing consistency and availability.
+For a distributed read-write object in an asynchronous network, a network [partition](/concepts/#partition) can prevent a design from guaranteeing both atomic consistency and an available response from every non-failing node :citep[gilbert2002brewer].
+Here **atomic consistency**, or **linearizability**, means each operation appears to take effect at one instant between its invocation and response, in an order that respects real time.
+If a write completes before a read begins, that read must see the written value or a later write in that order.
+**Availability** means every request to a non-failing node eventually completes with a response allowed by the object's contract; this guarantee does not impose a latency bound.
+The partition is the condition that makes those guarantees collide; it is not a feature that an application can disable after communication has already failed.
+
+**A register proof.** Consider a register initially holding `0`, replicated at nodes L and R, with communication between them partitioned:
+
+::label[a-register-proof]
+
+1. In execution A, no write occurs and a client reads at R.
+   A valid read returns `0`.
+2. In execution B, a client writes `1` at L and receives success, then another client begins a read at R.
+   Linearizability requires `1`, since no later write occurs.
+3. R has received no message about the write, so its local observations can be identical in A and B.
+   Returning `0` violates B; guessing `1` violates A.
+   Waiting indefinitely for communication sacrifices availability, and refusing the read does not fulfill the register's read contract.
+
+Requiring L to wait before acknowledging the write moves the availability loss to the write; it does not remove the conflict.
+This is the indistinguishability argument behind the impossibility result :citep[gilbert2002brewer].
+
+A system that requires a majority quorum may preserve one history by rejecting or delaying a request that reaches an isolated minority.
+A system that accepts writes on both sides may keep responding, but the replicas can diverge and later need domain-specific reconciliation.
+Neither label chooses the right policy on its own.
+The decision depends on which operations may be stale, rejected, delayed, merged, compensated, or repaired without violating the domain.
+
+### CAP partition lab
+
+Split one region from a two-region majority and apply the same two work-item transitions under both policies.
+Inspect the replies before healing the network: reconciliation can change stored state, but it cannot retract a success that a user already observed.
+
+{{ import "site/includes/cap-partition-lab.html" }}
+
+The lab models one write invariant and a fixed topology; preserving that invariant alone does not establish linearizability for every read and write.
+Linearizability's real-time ordering is also distinct from **ACID atomicity**, which concerns a transaction taking effect entirely or not at all.
+Real systems need explicit definitions for reads as well as writes, failure detection and timeouts, quorum membership, leases, conflict resolution, and the consistency guarantee exposed to clients.
+
+### Rebuild a view without repeating its effects
+
+A retained event history can support several derived views when it records the inputs needed to compute them.
+:citet[kreps2013log] explains how deterministic processing of the same ordered history reconstructs state.
+Changing the computation can instead produce a new view from that history.
+
+Suppose a workspace dashboard currently counts all activity and now needs separate counts for started and completed work.
+An illustrative retained fixture contains `E1: work_started`, `E2: work_completed`, and `E3: work_started`, all for workspace `W1` in that order.
+Replaying those records through the new aggregation gives two starts and one completion.
+The rebuild writes a separate summary and records its last processed position; the application can keep serving the old summary until the new one catches up to an agreed position and is verified.
+Events arriving during the rebuild must be included through that cutover position, then processing must continue without skipping or double-counting them.
+
+Recomputing the summary must not resend the notifications originally triggered by those events.
+Keep the projection that updates the summary separate from notification delivery.
+If delivery itself needs recovery, its durable record and receiver-enforced idempotency belong to the effect boundary described in [Appendix F](/appendices/durable-workflows/#durable-execution-preserves-coordination-progress).
+Rebuilding derived data and resuming a workflow are different uses of history.
+
+Record the event identities, workspace, type, schema and aggregation versions, ordering, retained starting point, and acceptable summary lag.
+Expired or incomplete records may prevent a rebuild; the course tracker's activity history does not necessarily contain every work-item field or permission.
+Name which views the retained facts support and who owns their rebuild and freshness.
+
+## Interface delivery
+
+A form can be visible before it is ready to submit.
+Trace when its handler becomes available, then use the [descriptor audit](#descriptor-boundary-audit) if a model chooses which controls to offer.
+
+### Activate delivered interfaces
 
 [Rendering](/concepts/#rendering) and navigation do not explain how delivered HTML becomes interactive.
 A server-rendered page may contain useful content while the browser still has to recover or load the behavior behind its controls.
@@ -236,9 +247,9 @@ The strongest fit for explicit islands is an application with meaningful static 
 Research on edge-powered islands found that work could be deferred or avoided, but also concluded that the benefit becomes harder to obtain as an application grows more dynamic and difficult to divide into independent portions :citep[vepsalainen2025islands].
 Inter-island state, navigation, and communication then become architectural costs rather than incidental implementation details.
 
-### Follow one control from HTML to interaction
+**Trace one control.** Use :ref[table:client-activation-approaches] to compare one server-rendered event form:
 
-Use :ref[table:client-activation-approaches] to compare one server-rendered event form:
+::label[follow-one-control-from-html-to-interaction]
 
 ```text
 HTML arrives → content can be displayed → required behavior becomes available
@@ -259,7 +270,7 @@ One inspected build does not compare frameworks, and this exercise does not requ
 :::
 ::label[trace-a-form-to-submission]
 
-## Runtime UI generation changes the control boundary
+### Runtime UI generation changes the control boundary
 
 The earlier sections ask where a view is produced and how it becomes interactive.
 A separate question is how much of its structure and behavior model output may choose at runtime.
@@ -288,11 +299,26 @@ Executable generated UI expands the boundary further.
 It needs a separate-origin sandbox or equivalent isolated runtime without ambient credentials, a narrow bridge to host data and tools, explicit network, storage, navigation, and tool permissions, resource limits, observability, and a safe fallback.
 Running generated code in a browser does not by itself provide that boundary.
 
-### Show the context behind a generated view
+**Descriptor boundary audit.** Use the same small event-summary fixture for the fixed component and the generated view.
 
-A generated view can satisfy its schema while concealing why particular information was selected or omitted.
+::label[descriptor-boundary-audit]
+
+1. Define the prop schema and payload for one fixed summary component.
+2. Define minimal prop schemas for an approved registry such as `metric`, `eventList`, and `button`, plus a small action allowlist.
+3. Express the same fixture as a declarative descriptor.
+4. Reject unknown components, raw HTML or script, unregistered actions, controls without accessible names, and excessive nesting.
+   For each rejection, name the enforcing layer, error, and test.
+5. Use the fixed read-only summary as the fallback.
+6. Identify the additional containment and evidence required before the application could execute model-generated code.
+
+The descriptor schema and action vocabulary are [API contracts](/concepts/#contract).
+When a descriptor crosses a client-server boundary, [check which parts of the contract its consumer relies on](#choose-an-application-interaction-style).
+
+**Show how a view was generated.** A generated view can satisfy its schema while concealing why particular information was selected or omitted.
 Show a compact **context receipt** that lets the user inspect the inputs and transformation behind the view.
 For example, a lecture-material selector could display:
+
+::label[show-the-context-behind-a-generated-view]
 
 > **Inputs:** aggregate counts from predefined audience choices and a named revision of the curated reading list.
 >
@@ -323,23 +349,12 @@ This left geometry, spacing, overflow, and media placement under application con
 [Declarative layout expansion](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0049-minimal-built-in-layouts-and-user-defined-layout-expansion.md) allowed variety within that contract.
 I gave the model freedom around the property I needed the system to enforce reliably: layout.
 
-## Descriptor boundary audit
+## HTTP contracts
 
-Create one small event-summary data fixture and keep it unchanged.
-Then:
+The examples below express the same work-item transition through four interaction styles.
+Choose an exchange that fits your clients, [test the state and event they should observe](#executable-http-contracts), and [check what shared caches may reuse](#endpoint-and-cache-policy).
 
-1. Define the prop schema and payload for one fixed summary component.
-2. Define minimal prop schemas for an approved registry such as `metric`, `eventList`, and `button`, plus a small action allowlist.
-3. Express the same fixture as a declarative descriptor.
-4. Reject unknown components, raw HTML or script, unregistered actions, controls without accessible names, and excessive nesting.
-   For each rejection, name the enforcing layer, error, and test.
-5. Use the fixed read-only summary as the fallback.
-6. Identify the additional containment and evidence required before the application could execute model-generated code.
-
-The descriptor schema and action vocabulary are [API contracts](/concepts/#contract).
-The next section examines what follows once such contracts cross client and server boundaries.
-
-## Choose an application interaction style
+### Choose an application interaction style
 
 An interface distributes knowledge between consumers and providers: which addresses or operations exist, how data is represented, what errors mean, and how either side can change independently.
 Several interaction styles can expose the same behavior while placing coupling in different locations.
@@ -363,11 +378,11 @@ GraphQL and RPC commonly travel over HTTP, so transport and application interact
 Event streams, queues, webhooks, and publish-subscribe interfaces add another decision: communication can become asynchronous.
 That can reduce temporal coupling while making delivery guarantees, ordering, replay, idempotency, and schema evolution explicit parts of the contract.
 
-### Compare four annotated exchanges
-
-Hold one intent constant: start work on item 42 and obtain its current state, title, workspace and available next action.
+**Four ways to start work on item 42.** In each exchange, the client starts the item and retrieves its current state, title, workspace and available next action.
 These compact exchanges are illustrative contracts, not executed requests or interchangeable protocol definitions.
 Every server still owns authorization, lifecycle validation and the atomic state-and-event commit.
+
+::label[compare-four-annotated-exchanges]
 
 **Resource-oriented HTTP.** The consumer knows the route, PATCH representation and state vocabulary in advance.
 
@@ -449,7 +464,7 @@ This optional extension uses the contract exercise below and the existing projec
 :::
 ::label[check-an-old-consumer]
 
-## Executable HTTP contracts
+### Executable HTTP contracts
 
 An API description becomes more durable when representative requests and expected responses are executable.
 [Hurl](https://hurl.dev/) expresses HTTP sessions in plain text and can assert status codes, headers, and response bodies without depending on the application's implementation language.
@@ -501,22 +516,16 @@ Hurl does not replace browser testing: it checks the HTTP boundary, while a tool
 Although Hurl can repeat requests and assert response duration, a small contract scenario is not evidence that the system will behave well under representative load.
 The common project specification does not require an HTTP API, so this technique is optional for implementations that expose one rather than a universal project requirement.
 
-## Use the boundary that matches the risk
-
-These techniques solve different problems.
-Explicit handles and idempotency protect continuity across requests; transactions protect durable invariants under concurrency and failure; constructive models reduce contradictory in-memory states; activation approaches move browser work; descriptor schemas constrain runtime composition; isolation contains executable output; interaction styles distribute coupling; and HTTP examples preserve an interface contract.
-Choose the smallest boundary that makes the relevant decision observable and enforceable.
-
-## Endpoint and cache policy
+### Endpoint and cache policy
 
 Use these details when automated demand or fragmented cache reuse is a relevant pressure in the [Architecture chapter](/chapters/architecture/).
 
-### Automated consumers change demand and exposure
-
-A crawler, integration, monitoring probe, authorized agent, and abusive bot can send technically similar HTTP requests while creating different value, cost, and risk.
+**Automated consumers.** A crawler, integration, monitoring probe, authorized agent, and abusive bot can send technically similar HTTP requests while creating different value, cost, and risk.
 Agents can traverse interfaces quickly, retry ambiguous failures, and act without a person inspecting every screen.
 The same operation should retain its authoritative meaning whether invoked by a form, integration, or agent.
 Architecture should therefore distinguish which representations are intentionally public, which actions require identity and authorization, which expensive paths need a quota or admission boundary, and which automated uses the product is willing to support.
+
+::label[automated-consumers-change-demand-and-exposure]
 
 The [Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html) lets a cooperating crawler discover access preferences in `/robots.txt`.
 It is not authorization or a content-security boundary, and listing a path there makes the path discoverable.
@@ -530,11 +539,11 @@ The [OWASP automated-threat catalog](https://owasp.org/www-project-automated-thr
 For one exposed path, record the legitimate consumers, information returned, authoritative action or cost triggered, likely abuse pattern, first useful signal, control point, acceptable false-positive cost, and recovery or override path.
 Cache safe public reads, minimize exposed and retained data, protect expensive or consequential actions, and observe origin work per useful outcome before adding a challenge to every request.
 
-### Query parameters and cache identity
-
-Query parameters can fragment the [cache](/concepts/#cache) even when the response is identical.
+**Cache identity.** Query parameters can fragment the [cache](/concepts/#cache) even when the response is identical.
 For example, `/offer?utm_source=newsletter` and `/offer?utm_source=search` may serve the same page but occupy separate cache entries.
 The proposed `No-Vary-Search` response header lets an origin declare which query parameters a supporting cache may ignore when matching URLs:
+
+::label[query-parameters-and-cache-identity]
 
 ```http
 No-Vary-Search: params=("utm_source" "utm_medium")
@@ -549,3 +558,11 @@ Identical HTML is insufficient if reuse would bypass required server processing,
 An ignored parameter also cannot be relied on to bypass the cache for debugging.
 As of October 2026, the [HTTP Working Group specification](https://httpwg.org/http-extensions/draft-ietf-httpbis-no-vary-search.html) remains a draft: verify syntax and behavior in the target caches before relying on it.
 Harry Roberts's [practical introduction](https://csswizardry.com/2026/05/better-browser-caching-with-no-vary-search/) develops the campaign-URL example further.
+
+## Use the boundary that matches the risk
+
+Start with a failure you need to prevent.
+If a retry produces a second activity event, check where the command key and the event commit together.
+If a form appears before it can accept input, trace its activation in the browser.
+If a cache reuses the wrong response, compare its key with the inputs that selected the representation.
+Choose the smallest boundary that makes the relevant decision observable and enforceable.

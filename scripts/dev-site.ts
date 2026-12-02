@@ -756,10 +756,11 @@ async function loadChapters() {
       throw new Error(`Chapter path escapes project root: ${file}`);
     }
 
+    const guide = config.projectGuides.find((guide) => guide.file === file);
     return {
       file,
       absolutePath,
-      slug: getSlug(file, index),
+      slug: guide ? path.basename(guide.url) : getSlug(file, index),
     };
   });
 }
@@ -815,6 +816,10 @@ async function runBuild() {
 async function startSourceWatchers() {
   const sources = [
     { target: path.join(root, "book"), recursive: true },
+    ...config.projectGuides.map(({ file }) => ({
+      target: path.join(root, file),
+      recursive: false,
+    })),
     { target: path.join(root, "docs", "course-diary.md"), recursive: false },
     {
       target: path.join(root, "docs", "learning-companion-setup.md"),
@@ -976,11 +981,15 @@ function broadcastDevUpdate(event) {
 }
 
 async function loadSiteConfig() {
-  return parseJsonc(await readFile(configPath, "utf8"));
+  return {
+    projectGuides: [],
+    ...parseJsonc(await readFile(configPath, "utf8")),
+  };
 }
 
 function getAllConfiguredContentFiles(config) {
   const files = [...(config.chapters || [])];
+  files.push(...config.projectGuides.map(({ file }) => file));
 
   for (const part of config.parts || []) {
     if (part.file) {

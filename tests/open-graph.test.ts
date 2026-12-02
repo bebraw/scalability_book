@@ -26,6 +26,10 @@ test("derives stable card paths and context labels from public routes", () => {
     getOpenGraphLabel("/project/compare/"),
     "Course project · Phase brief",
   );
+  assert.equal(
+    getOpenGraphLabel("/appendices/hosting/"),
+    "Course project · Optional guide",
+  );
 });
 
 test("removes the repeated site name from card titles", () => {

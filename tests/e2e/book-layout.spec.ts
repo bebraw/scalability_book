@@ -338,10 +338,10 @@ test.describe("book reading layout", () => {
     const cards = page.locator(
       '.book-part[aria-labelledby="appendices-heading"] .chapter-grid > li',
     );
-    await expect(cards).toHaveCount(7);
+    await expect(cards).toHaveCount(6);
     await expect(cards.last().getByRole("link")).toHaveAttribute(
       "href",
-      "/appendices/hosting/",
+      "/appendices/durable-workflows/",
     );
 
     const rowCounts = await cards.evaluateAll((items) => {
@@ -353,7 +353,7 @@ test.describe("book reading layout", () => {
       return [...rows.values()];
     });
 
-    expect(rowCounts).toEqual([3, 3, 1]);
+    expect(rowCounts).toEqual([3, 3]);
   });
 
   test("renders scientific citations and the chapter bibliography", async ({

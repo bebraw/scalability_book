@@ -96,6 +96,9 @@ The file supports `//` and `/* ... */` comments.
 
 Markdown source files live under [book/](../book/), with each part intro next to its related chapters.
 Appendix source files use an uppercase letter prefix such as `A_topic.md`; the build labels them as appendices and publishes them below `/appendices/`.
+The optional [tracker hosting walkthrough](hosting-the-tracker.md) accompanies the Compare deployment task.
+Its permanent URL, `/appendices/hosting/`, also identifies saved notes and peer discussions.
+Use the guide for provider instructions and the Compare brief for the deployment evidence students submit.
 HTMLisp templates live under [site/](../site/): page-level templates are in `site/layouts/`, and reusable pieces are in `site/components/`.
 
 Put static book-diagram styles in [figures.css](../site/styles/figures.css).
@@ -117,6 +120,8 @@ When retitling a published field note, follow the heading with `::label[old-head
 
 ScholarMark labels follow the block they identify.
 Use `::label[id]` after a heading, paragraph, table, or figure and refer to it with `:ref[id]`.
+When folding a short subsection into prose, put its old slug after the opening paragraph as a label.
+A saved link then lands at the start of the paragraph.
 Every book table should place `::caption[Caption text.]` immediately after the GFM table and a unique `::label[table:descriptive-id]` after the caption.
 ScholarMark numbers captioned tables and figures within each chapter (for example, `Table 4.2`), attaches the postfix label directly to the semantic block, and supplies its default reference title; the site adds a caption permalink.
 Introduce the table with a semantic reference such as `:ref[table:descriptive-id]{text="The table below"}` so prose and anchors stay connected if content moves.

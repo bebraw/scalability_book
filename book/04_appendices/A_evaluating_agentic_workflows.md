@@ -18,7 +18,7 @@ Add other sections when the decision requires them:
 - [Uncertainty](#report-uncertainty-not-only-point-estimates) for repeated, multi-task comparisons.
 - [Served configuration](#qualify-the-served-configuration) for model, environment, and context-reduction controls.
 - [Cost denominators](#define-the-cost-denominator), [routing](#from-evaluation-to-routing), and [confidence checks](#check-confidence-before-routing) for efficiency decisions.
-- [Compressed evidence](#compressed-evidence-and-repeated-review) and [repeated review](#repeated-review-is-measurement-not-proof) for review workflows.
+- [Compressed evidence and repeated review](#compressed-evidence-and-repeated-review) for deciding which findings warrant repair and when to stop reviewing.
 - [Coordination and integration](#research-example-coordination-and-integration) for distinguishing a clean merge from correct behavior.
 
 ## Anatomy of an agent evaluation
@@ -610,44 +610,48 @@ To test this distinction, give your agent the [confidence starting point](/explo
 
 ## Compressed evidence and repeated review
 
-Use compact views to direct attention and repeated reviews to search for missed defects.
-Keep a common acceptance protocol:
+Use a compact diff to choose what to read closely, especially when the same migration appears across many call sites.
+An [author-run reading-diff analysis](https://github.com/boldsoftware/meat/blob/f39f41dfe7b5b37a12b35fdfbaecc7e779855bd3/analysis/python-famous-commits-2026-08-02/REPORT.md) documented hidden test outcomes and a change in a default value that the compact diff obscured.
+A mutation study found a related problem in code summaries that described a familiar algorithm while missing a change in its behavior :citep[khatib2026summarization].
+Neither study measured how well people review changes with these tools.
 
-1. Preserve the full artifact and independent checks, and inspect omitted material at consequential decisions.
-2. Confirm each finding through a reproduction, reachable path, or violated invariant before judging its impact.
-3. Record triage and repair effort, and look for a common cause when several findings recur.
-4. Stop against a declared risk threshold; decompose a change that remains too large or coupled to understand.
+### Repeated review is measurement, not proof
 
-The cases below show why these controls matter.
+In one repeated security-review study, findings that matched a static-analysis reference recurred more consistently than unmatched findings :citep[tal2026vulnbench].
+The study measured agreement with the reference.
+Each finding still needed confirmation.
 
-> **A reading diff routes attention**
->
-> Large changes may repeat the same migration across call sites or include generated and mechanically forced edits.
-> Compact views can reduce repetition while hiding distinctions needed for acceptance.
-> An [author-run reading-diff analysis](https://github.com/boldsoftware/meat/blob/f39f41dfe7b5b37a12b35fdfbaecc7e779855bd3/analysis/python-famous-commits-2026-08-02/REPORT.md) documented hidden test outcomes and an obscured old/new default change, rather than measuring reviewer effectiveness.
-> A mutation-based study of code summaries also found descriptions of familiar algorithmic intent that missed changed behavior; it did not evaluate diffs or human reviewers :citep[khatib2026summarization].
+1. Choose a bounded change and state which risks would block acceptance.
+   Keep the full artifact and its independent checks available.
+   For repeated runs, hold the code, prompt, agent harness and model configuration fixed and record the run count.
+2. Group reports by the defect they describe.
+   Record how often each finding recurs and, if you use a reference tool, whether it agrees.
+   Check consequential details omitted by a compact view.
+   Confirm each candidate against a reachable behavior, reproduction or violated invariant, even when it appeared only once.
+3. Count distinct confirmed defects, duplicates and rejected reports.
+   Record model cost across all runs, human time spent checking all reports, and repair time separately.
+   Use the number of distinct confirmed defects to calculate review time and cost per finding.
+   If none are confirmed, report the totals and the zero count.
+   When several confirmed defects share a cause, consider whether one repair addresses them together.
+4. Compare the additional confirmed findings with the [review time available](/concepts/#review-budget).
+   Stop when the evidence resolves the blocking risks.
+   Split a change whose interactions are still too difficult to assess.
 
 > **When findings become inventory**
 >
-> Continued review creates reports that still require verification and a repair decision.
-> A live study at Mozilla and Ubisoft found some generated comments useful, but reviewers directly accepted only a minority :citep[olewicki2026review].
-> It measured adoption rather than defect-detection accuracy.
+> In a live study at Mozilla and Ubisoft, reviewers directly accepted a minority of generated comments.
+> The study measured adoption :citep[olewicki2026review].
 >
-> Snyk compared its Evo scanner with Codex Security on 14 applications using the same GPT model and matching the average compute budget.
-> Evo found 66% of the known vulnerabilities per application on average, compared with 43% for Codex Security.
-> Precision fell from 97.5% for Codex Security to 90% for Evo, so a larger share of Evo's reports were false alarms.
-> Models judged the findings in this internal benchmark, which leaves open how long people would spend checking them :citep[clark2026evo].
+> On 14 applications with the same GPT model and matched average compute budget, Snyk's Evo scanner found 66% of known vulnerabilities per application on average, compared with 43% for Codex Security.
+> Evo's precision was 90% and Codex Security's was 97.5%. Models judged the findings in this internal benchmark, leaving human triage time unmeasured :citep[clark2026evo].
 
 :::details[Optional exercise — How much review time does each confirmed defect take?]
 
 Choose one bounded representative change.
 Before opening a compact or agent-produced review view, predeclare two or three behavior or architecture questions.
 Record provisional answers after that view, then inspect the complete artifact and relevant checks and record every correction, omitted or misleading critical detail, and the time spent in each stage.
-For each review method, count distinct defects you independently confirm and separately record duplicate and rejected reports.
-Divide the human minutes spent checking **all** reports by the number of distinct confirmed defects.
-If you confirm none, report the minutes spent and the zero count.
-Record repair time separately.
-Apply the acceptance protocol above when deciding which findings to repair and when to stop.
+Use the procedure above to compare human minutes per confirmed defect across the review methods.
+Which findings justified their review time, and which questions about the change still need an answer?
 :::
 ::label[review-evidence-exercise]
 
@@ -658,26 +662,11 @@ Give your agent the [explanation starting point](/explore/challenge-an-explanati
 :::
 ::label[optional-exercise-challenge-an-explanation]
 
-## Repeated review is measurement, not proof
-
-Repeating an agent review can reveal variance, but agreement between runs is not independent validation.
-A repeated security-review study found more stable recurrence for findings that matched its static-analysis reference than for unmatched findings :citep[tal2026vulnbench].
-That reference agreement did not establish ground-truth accuracy.
-
-Treat each model review as one sample.
-Deduplicate repeated findings, record recurrence separately from deterministic-reference overlap, and preserve rare findings for case-level adjudication rather than automatically discarding them.
-Consensus can repeat a shared blind spot, while a low-frequency report can still identify a real defect.
-Behavioral tests, invariants, deterministic analysis, and accountable review remain the acceptance evidence.
-
-Repeated review also consumes the same [scarce integration capacity](/concepts/#review-budget) that bounds the fleet.
-If you repeat an agent review, record the fixed code, prompt, agent harness, and model configuration; the number of runs; unique and recurring findings; reviewer time; and cost per accepted finding.
-More review samples are justified only when they improve accepted outcomes or allocate human attention better than a single review.
-
 ## Research example: coordination and integration
 
-CodeCRDT's experiments on six small TypeScript and React tasks used a shared CRDT document that converged without textual merge failures, while preliminary inspection still found semantic conflicts :citep[pugachev2025codecrdt].
-For example, interface and data code can use different event names in a document that merges cleanly.
-After concurrent work, test the integrated user journey against the settled contract.
+The [CodeCRDT example in Chapter 7](/chapters/agent-fleets/#research-note-a-clean-merge-is-not-a-correct-integration) demonstrated textual convergence on six small TypeScript and React tasks.
+Evidence of semantic conflicts came from preliminary inspection :citep[pugachev2025codecrdt].
+Test the merged user journey against the agreed contract to assess integration.
 
 :citet[cemri2025failures] provide a broader diagnosis catalog: over 1,600 annotated traces from seven multi-agent frameworks and a taxonomy of 14 failure modes involving system design, inter-agent misalignment, and verification.
 Expert analysis of 150 traces informed the taxonomy; annotation at larger scale also used an LLM judge.

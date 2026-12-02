@@ -144,11 +144,6 @@ const groups = [
         "appendices/durable-workflows",
         "build/appendices/durable-workflows/index.html",
       ),
-      entry(
-        "G. Hosting the tracker",
-        "appendices/hosting",
-        "build/appendices/hosting/index.html",
-      ),
     ],
   },
   {
@@ -215,6 +210,11 @@ const groups = [
         "Compare project",
         "project/compare",
         "build/project/compare/index.html",
+      ),
+      entry(
+        "Hosting the tracker (optional guide)",
+        "appendices/hosting",
+        "build/appendices/hosting/index.html",
       ),
       markdownEntry(
         "Course development environments",

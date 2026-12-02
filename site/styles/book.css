@@ -67,6 +67,10 @@
 .prose p {
   margin: 0 0 1.35em;
 }
+.prose p > .semantic-label {
+  display: block;
+  scroll-margin-block-start: var(--reading-heading-offset, 6rem);
+}
 .prose > ul,
 .prose > ol {
   margin-block: 0 1.35em;

@@ -28,7 +28,11 @@
     "book/04_appendices/D_agent_system_security.md",
     "book/04_appendices/E_scalability_models.md",
     "book/04_appendices/F_durable_workflows.md",
-    "book/04_appendices/G_hosting.md",
+  ],
+
+  // Optional guides retain their published reading URLs and feedback identifiers.
+  "projectGuides": [
+    { "file": "docs/hosting-the-tracker.md", "url": "/appendices/hosting/" },
   ],
 
   // Case studies support the chapters without interrupting their main argument.
@@ -120,7 +124,6 @@
         "book/04_appendices/D_agent_system_security.md",
         "book/04_appendices/E_scalability_models.md",
         "book/04_appendices/F_durable_workflows.md",
-        "book/04_appendices/G_hosting.md",
       ],
     },
   ],

@@ -22,7 +22,7 @@ These responsibilities can share a platform or span several services, but their 
 The durable distinction is between a decision and its enforcement point.
 NIST's zero-trust architecture distinguishes a policy engine that makes and logs an access decision, a policy administrator that executes it by configuring an enforcement point, and the enforcement point that enables, monitors, or terminates access; implementations may combine the engine and administrator :citep[rose2020zerotrust].
 This is a design analogy, not a claim of NIST conformance.
-For each consequential decision, name the policy authority, mandatory enforcement point, and conflict or outage rule; overlapping controls still need explicit precedence, and a mediator cannot protect a path that bypasses it.
+Where controls overlap, their owners need to agree on which decision takes precedence.
 
 The [fleet authority map](/chapters/agent-fleets/#map-authority-and-acceptance) identifies the intended transfers of work and authority.
 Check where the controls enforce and observe those transfers.
@@ -38,30 +38,21 @@ Default telemetry to metadata: capture prompts, source, tool arguments or result
 A trace identifier connects evidence; it is not proof of identity or permission.
 Without this contract, the resource layer can see spend without knowing whether the work was accepted, while the orchestration layer can see intent without knowing which model or permission was actually used.
 
-Audit one delegated task:
+### Complete the control-boundary review
 
-1. Choose two consequential decisions: one about the session or task and one about a model, tool, credential, or other resource.
-2. For each decision, record the policy authority, mandatory enforcement point, trusted context or evidence, and conflict or outage rule.
-3. Trace the task end to end.
-
-During the trace, look for:
-
-- a direct-call bypass;
-- lost actor identity;
-- multiplied retries;
-- conflicting caps or double-counted usage;
-- cancellation that does not reach in-flight work.
-
-Where practical, use a safe direct-call negative test and, where records are available, reconcile the mediator with the model provider or tool resource rather than inferring non-bypass from an incomplete trace.
-
-The audit is complete only when every denied, failed, retried, cancelled, or successful attempt:
-
-- has an identifier and policy result;
-- has usage or cost provenance where measurable;
-- rolls up once to an explicit delegated-run outcome.
-
-When computing cost per accepted outcome, include spend from every attempt in the fixed cohort.
-Use accepted delegated runs—not internal calls—as the denominator, and label missing or estimated costs rather than treating them as zero.
+1. Pick one delegated task.
+   Choose one decision about the session or task and one about a model, tool, credential, or other resource.
+   For each, record who decides, what scope they grant, where the system enforces the decision, and what happens if controls conflict or a service is unavailable.
+2. Follow the task from the originating actor to its outcome.
+   Check which identity and policy decision each enforcement point received and what evidence it returned.
+   Where practical, verify that a direct request without the grant is denied.
+3. Match each physical attempt to its policy result and to exactly one delegated-run outcome.
+   Compare the mediator's records with independent provider or tool records where available.
+   Account for denied, failed, retried, cancelled and successful attempts.
+   Look for lost identity, multiplied retries, conflicting caps, double-counted usage, or work that continued after cancellation.
+4. To calculate cost per accepted outcome, sum the spend from every attempt in the cohort and divide by the number of accepted delegated runs.
+   Record the source of each usage or cost figure and identify estimates and gaps.
+   If no run was accepted, report the spend and zero acceptances.
 
 For an [optional live single-agent/fleet comparison](/project/compare/#optional-run-a-matched-single-agent-fleet-probe), keep any gateway pinned to the same small-model configuration and routing policy.
 In the required supplied matched-trace analysis, check that the recorded configurations and routes support this comparison and identify any gaps.
@@ -231,12 +222,6 @@ These are entry points for examining mechanisms, not required installations or a
 For any option, inspect how child tasks inherit tools and credentials, whether concurrent writers are isolated, what state survives between runs, and how the execution trace is exported.
 Persistent memory, remote execution, and external messaging must be included in the declared workflow when enabled; they can change both the comparison and the authority boundary.
 Application-level agent orchestration has separate runtime users, data, and operational obligations.
-
-## Complete the control-boundary review
-
-For each consequential action, name the decision authority, mandatory enforcement point, granted scope, evidence returned, and conflict or outage rule.
-Then follow one denied, failed, retried, cancelled, or successful attempt across every relevant system and confirm that it rolls up exactly once to an explicit delegated-run outcome.
-Include a bypass check for any control the decision relies on.
 
 ## Optional fleet exercises
 
