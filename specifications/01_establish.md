@@ -40,7 +40,10 @@ If you use a starter, record its source and revision, review planned removals, a
 
 ::label[record-the-stack-hypothesis]
 
-Start your decision log with why the stack fits, what you hope to learn and how the agent handled it.
+Before you settle on a stack, consider one your team would rarely choose.
+What could you learn by building your tracker with it? [Example stacks and questions](/parts/establish/#choose-an-implementation-direction)
+
+Start your decision log with the question behind your choice, why the stack fits and how the agent handled it.
 Identify setup, operation or change risks.
 Explain which choice gets harder to reverse and what would make you reconsider. [Decision-log example](/chapters/friction/#keep-a-decision-log)
 

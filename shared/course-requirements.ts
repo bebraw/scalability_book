@@ -5,7 +5,7 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v3";
+export const requirementVersion = "2026-12-v4";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -399,20 +399,22 @@ function revisedPhaseEntries(phase: Phase): RequirementEntry[] {
     ...phaseBriefChanges[item.id],
   }));
 }
+const phaseBriefChecklist = {
+  ...proceduresChecklist,
+  phases: {
+    establish: revisedPhaseEntries("establish"),
+    challenge: revisedPhaseEntries("challenge"),
+    compare: revisedPhaseEntries("compare"),
+  },
+} as const;
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
   "2026-11-v2": novemberChecklist,
   "2026-12-v1": novemberChecklist,
   "2026-12-v2": proceduresChecklist,
-  [requirementVersion]: {
-    ...proceduresChecklist,
-    phases: {
-      establish: revisedPhaseEntries("establish"),
-      challenge: revisedPhaseEntries("challenge"),
-      compare: revisedPhaseEntries("compare"),
-    },
-  },
+  "2026-12-v3": phaseBriefChecklist,
+  [requirementVersion]: phaseBriefChecklist,
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function requirementsFor(course: RunEdition) {

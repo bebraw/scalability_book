@@ -32,8 +32,20 @@ By the third build, you should be better able to judge both the application and 
 
 ## Choose an implementation direction
 
-Use these prompts in the specification you already maintain; they do not require a separate submission.
-Keep the [shared behavior](/project/) fixed while choosing one implementation question.
+Which part of your tracker would you like to understand better?
+Here are three stacks a team could try with the same [shared behavior](/project/).
+You can adapt one or bring your own.
+
+- **Elixir, Phoenix LiveView and PostgreSQL.** How much browser code would we have to write ourselves to keep two people’s views in sync?
+  Change an item in one browser and watch what updates in the other.
+- **Clojure, Ring and PostgreSQL.** Could one pure function reconstruct an item's state from its history?
+  Store the transitions as events, replay them through the function and check the result against what the user saw.
+- **Go’s standard HTTP library and SQLite.** How does one server with an embedded database handle competing writes?
+  Have two clients try to start the same item, then check what each client saw and which events were saved.
+
+Share your tentative stack and question with the other teams.
+If several teams have the same idea, that’s a chance for someone to explore another direction and bring back a comparison.
+Use these prompts in the specification you already maintain.
 
 ```text
 Product interpretation and intended user:
@@ -44,7 +56,4 @@ Observation that would challenge the hypothesis:
 First small check and evidence to retain:
 ```
 
-For example: “We expect a server-rendered interface to make the lifecycle easier to trace because one application boundary owns validation, state and event creation.
-Try one valid and one invalid transition through the browser, inspect persisted records, and record any rule duplicated in the client.”
-This is an implementation hypothesis, not a claim that one stack is generally superior.
-Revise it after the first check and record any consequential change in your existing decision record.
+Revisit your hypothesis after the first check and record any consequential change in your existing decision record.

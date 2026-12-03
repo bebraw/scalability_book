@@ -50,9 +50,12 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 
 ## Choosing a technology stack
 
+At the first project session, ask teams to share a stack they might try and one question they could investigate with it.
+List their ideas where everyone can see them and invite teams still deciding to explore a direction nobody has picked yet.
+Teams with similar interests can choose the same stack. [Example stacks and questions](https://scalableweb.dev/parts/establish/#choose-an-implementation-direction)
+
 Each team chooses its primary language and framework family in Establish and normally keeps them for Challenge and Compare.
 Teams start each implementation from fresh source.
-Encourage different teams to try different stacks so students see alternatives during presentations and peer audits.
 A team can earn full credit with the same stack throughout. [Technical freedom](../specifications/00_common_project.md#where-your-design-can-differ) · [Fresh-build rules](../specifications/project_procedures.md#start-each-implementation-fresh)
 
 A team with a specific learning question can propose a stack change to the instructor before starting the affected build.
