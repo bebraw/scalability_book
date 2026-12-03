@@ -312,6 +312,15 @@ export const requirementEditions = {
   [requirementVersion]: {
     ...octoberChecklist,
     rubric: rubricVersion,
+    common: common.map((item) =>
+      item.id === "pressure"
+        ? {
+            ...item,
+            detail:
+              "Index the same primary-pressure procedure across A/B/C, the bounded B correctness or recovery case, and C's scaling response. Record conditions, evidence, limits, signal, response, and recovery. Keep all repetitions and failures. Further scenarios are optional. For claims about sustained demand, queue growth, or admission control, link the results from independently scheduled arrivals.",
+          }
+        : item,
+    ),
     phases: {
       ...octoberChecklist.phases,
       challenge: octoberChecklist.phases.challenge.map((item) =>

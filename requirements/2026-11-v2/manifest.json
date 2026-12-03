@@ -1,7 +1,7 @@
 {
   "version": "2026-11-v2",
   "rubric": "2026-11-individual-evidence-v3",
-  "checklistSha256": "004353bab92d2e55a68605258c31fe97b3d290c88e827dedfeee6cf6769012b8",
+  "checklistSha256": "d63dc0c3817161a786b03d0462e924f67a9f1731c975255f69347101c3d6263f",
   "documents": [
     {
       "document": "introduction",
@@ -11,7 +11,7 @@
     {
       "document": "common",
       "file": "specifications/00_common_project.md",
-      "sha256": "2c09c8b5977196ddb43b2e3e0eb079cc8a3e37cf3212d2e571158edef79ce295"
+      "sha256": "7de80d0fd84b74e8e26fa3e138f9745dae649f1636e51833ad898300c2279a2d"
     },
     {
       "document": "establish",

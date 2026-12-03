@@ -49,11 +49,31 @@ The [open-versus-closed workload study by Schroeder, Wierman, and Harchol-Balter
 
 The [shared project baseline](/project/#7-1-shared-baseline-workload) uses a small closed-loop workload and fixes the timing boundary, deadlines, outcome counts, and percentile rule.
 Its higher-concurrency profile is not evidence of sustaining an independent production arrival rate.
-Use the [bounded arrival-controlled pressure run](/project/#7-3-arrival-controlled-overload-and-recovery) when testing queues, overload, or admission control.
-Count offered, admitted, and completed work separately: a lower latency among successful requests can coexist with more rejected or unfinished work.
+For [project claims about sustained demand, queue growth, or admission control](/project/#7-3-arrival-controlled-overload-and-recovery), schedule arrivals independently of completions.
+Count offered, admitted, and completed work separately.
+Successful requests can get faster even as more work is rejected or left unfinished.
 If the client times out after 300 ms, you know it waited that long without receiving a response.
 The server may already have finished, may still be working, or may never finish.
 Report how many requests timed out alongside the response-time distribution for requests that returned a response.
+
+### Worked example — Measure overload and recovery
+
+Suppose a pilot run of the tracker completes about five requests per second when all its workers are busy.
+Try three consecutive 30-second stages.
+Schedule three requests per second for the first stage, five for the second, and six for the third.
+Switch rates without pausing.
+At 90 seconds, stop scheduling arrivals and give the service up to 60 seconds to drain.
+Use the same rates, fixture, and operation mix when you repeat the comparison.
+
+The schedule calls for 90 + 150 + 180 = 420 requests.
+Suppose the generator sends all 420 on time, the tracker admits them all, and 390 have completed when arrivals stop.
+That leaves 30 waiting or in progress.
+At five completions per second, you would expect them to finish in about six seconds.
+In your own run, count any requests the generator missed separately.
+Only requests that reached the tracker could have joined its queue.
+
+Record when the last outstanding request finishes, then try an ordinary tracker operation and compare its result and latency with the baseline.
+If work remains at the drain deadline, keep the request IDs so you can check for late or duplicate writes.
 
 ### Worked case — A larger buffer changes the result
 

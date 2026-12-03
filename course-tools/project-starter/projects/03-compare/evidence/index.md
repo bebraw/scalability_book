@@ -96,7 +96,8 @@ Trace import into C, your own matched pair, and a model-assignment comparison ar
 - Realistic deployment: _instructor-approved environment outside the author's development process; selected post-experiment revision, configuration/steps, rerun baseline workload, local/deployed differences, first limit, and what remains unproven_.
 
 Preserve an unsuccessful or inconclusive experiment and explain it.
-Further pressure scenarios and an arrival-controlled overload run are optional except where the common contract's applicability conditions require one.
+Further pressure scenarios are optional.
+If your selected claim concerns sustained demand, queue growth, or admission control, link the results from your independently scheduled arrivals here. [Project evidence requirements](https://scalableweb.dev/project/#7-3-arrival-controlled-overload-and-recovery)
 
 ## Final decision
 

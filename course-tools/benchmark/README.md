@@ -96,6 +96,6 @@ If verification or reconciliation is unavailable, retain the missing evidence ra
 ## Scope
 
 The runner implements the closed-loop baseline only.
-A selected arrival-controlled overload or recovery claim still needs the separate open-loop procedure in the common specification.
+For claims about sustained demand, queue growth, or admission control, use a generator that can schedule arrivals independently of completions. [Project evidence requirements](https://scalableweb.dev/project/#7-3-arrival-controlled-overload-and-recovery)
 Custom pressure tooling may reuse this protocol module, but diagnostic runs with different counts or conditions must be labeled and do not replace a required baseline.
 The tests use explicitly synthetic adapters to test scheduling and reporting; their observations are not application performance evidence.

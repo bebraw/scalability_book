@@ -26,7 +26,7 @@ Reconcile potentially late writes before resetting and report unresolved outcome
 
 Select one primary pressure in Establish as a documented transformation of the baseline and reuse it across phases.
 Add the relevant architectural pressure in Challenge and interpret the broader catalog in Compare without requiring exhaustive repeated matrices.
-For claims about sustained arrivals, backlog, or admission, use the contract's bounded open-loop overload/drain procedure and distinguish generator lag from application backlog.
+For claims about sustained arrivals, backlog, or admission, schedule arrivals independently of completions and distinguish generator lag from application backlog.
 Keep observation, projection, and environment limitations explicit.
 
 ## Trigger
@@ -47,7 +47,7 @@ The August commits replaced broad scalability discussion with a shared workload 
 
 **Neutral:**
 
-- Detailed counts and timing defaults remain in the Common Contract rather than being copied into this ADR.
+- The Common Contract specifies the counts and timings for the shared closed-loop baseline.
 - Implemented status refers to the published protocol; students still implement and run their adapters.
 
 ## Alternatives considered
@@ -63,6 +63,9 @@ The implemented contract requires repeated observations, outcome/correctness acc
 ## Implementation and verification
 
 [Common Contract section 7](../../../specifications/00_common_project.md#7-shared-runtime-workload-and-progressive-scalability-analysis), the three [phase briefs](../../../specifications/README.md), and the [Benchmarking chapter](../../../book/01_establish/03_benchmarking.md) implement the evidence requirements.
+On 2026-12-03, the instructor moved the timed overload exercise to Chapter 3 as a worked example.
+Teams can choose rates that expose the limit in their own system while keeping the schedule fixed across implementations.
+A recovery claim also needs observations after arrivals stop.
 Contract changes should verify publication and the consistency of phase instructions; project measurements require the students' actual workload evidence.
 
 ## Historical evidence

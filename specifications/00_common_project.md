@@ -482,7 +482,7 @@ Compare repeats the primary pressure on C, implements one justified scaling resp
 Application and workflow formal-model reasoning, realistic deployment and the deployed baseline rerun remain required.
 Further pressure scenarios are optional explorations within the existing phase budget.
 The required investigation supports full credit, including grade 5; extra scenarios have no separate point allocation and cannot replace required evidence.
-Optional scope does not weaken the evidence needed for a chosen claim, including the conditional arrival-controlled procedure below.
+For claims about sustained demand, queue growth, or admission control, follow [the evidence requirements in §7.3](#7-3-arrival-controlled-overload-and-recovery).
 
 The shared baseline supports comparison across groups; chosen primary pressures and extensions may differ.
 Identify required and optional findings in the final matrix with their environments, scope and conditions visible.
@@ -520,23 +520,11 @@ For Establish’s contributor/change claim, a runtime procedure or prepared reco
 
 ### 7.3 Arrival-controlled overload and recovery
 
-**When applicable:** this run is required only for a selected pressure or claim about sustained incoming demand, queue growth, or admission control.
-
-Add a bounded **open-loop** pressure run within that experiment.
-It replaces part of the existing pressure analysis rather than adding another mandatory scenario for every build.
-Schedule arrivals independently of earlier completions; a closed-loop client population can reduce its own offered load as the application slows.
-
-Use a pilot to select and then freeze three arrival rates expected to be below, near, and above the observed service limit, with 30 seconds at each rate followed by up to 60 seconds of drain and recovery observation.
-Declare the operation mix, fixture, timing boundary, request timeout, maximum in-flight work, and total attempt budget before the comparison, and keep them stable when rerunning the selected pressure.
-Do not silently lower an assigned rate when the generator or application cannot keep up.
-If a generator cap prevents dispatch, count the scheduled operation as not dispatched; do not accumulate an unbounded catch-up queue.
-
-Record scheduled arrivals, actual dispatch times and scheduling lag, application admissions where observable, expected domain rejections, overload rejections, valid completions, timeouts, and unfinished work separately.
-If admission is not observable, label it unknown rather than inferring it from dispatch.
-Report both scheduled-arrival-to-result time, which includes generator waiting, and dispatch-to-result time, with the same outcome and censoring rules as the baseline.
-Record queue length or age and resource use during load and drain where observable; distinguish application backlog from generator lag.
-At the drain deadline, retain unfinished identifiers, check for late writes or duplicates, and verify ordinary service has recovered.
-If it has not, report that result and perform the prepared recovery action.
+**When applicable.** If your claim concerns sustained incoming demand, queue growth, or admission control, schedule arrivals independently of request completion.
+Record how much work you offered, completed, rejected, and left unfinished.
+If you claim the service recovers, show what happens after arrivals stop.
+Use the same procedure when comparing implementations.
+The [worked example in Chapter 3](/chapters/benchmarking/#worked-example-measure-overload-and-recovery) illustrates one way to collect this evidence.
 
 ---
 

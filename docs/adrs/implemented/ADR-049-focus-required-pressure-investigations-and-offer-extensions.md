@@ -35,7 +35,7 @@ Assess the project's own pressure investigation through the existing project cri
 
 Use one evolving record with a consistent structure: hypothesis, conditions and constraints, procedure, results and evidence links, interpretation and limits, and response, trade-offs and recovery obligations.
 Retain the actual measurement boundary, repetitions and outcomes, including failed or partial results, and distinguish projections from observations.
-The existing arrival-controlled procedure still applies to claims about sustained arrivals, backlog or admission control; optional scope does not justify weaker evidence for a chosen claim.
+Claims about sustained arrivals, backlog or admission control require evidence from independently scheduled arrivals.
 
 The required path supports full credit, including grade 5.
 Optional scenarios have no separate point allocation, remain inside the project budget and do not compensate for missing required evidence.
@@ -77,7 +77,8 @@ It still required a detailed project pressure map in addition to the activity's 
 
 The [common pressure protocol](../../../specifications/00_common_project.md), phase briefs, rubric, checklist, plans, affected chapter checkpoints and pilot materials now implement the focused progression and optional additional scenarios.
 The chapter 6 activity owns the incident-transfer assessment, linked from the project index without an additional detailed incident pressure map or new passing minimum.
-The conditional arrival-controlled procedure, measurement repetitions, formal models, deployment and honest failed-outcome accounting remain required where applicable.
+The [December update to ADR-022](ADR-022-use-a-shared-runtime-protocol-and-bounded-pressure-experiments.md#implementation-and-verification) records why the timing of the overload exercise now belongs in Chapter 3. The common contract specifies the evidence for the chosen claim.
+Measurement repetitions, formal models, deployment and failed-outcome accounting remain required where applicable.
 
 The October review recorded the requirement, build, validation, link and browser checks. [Verification results](https://github.com/bebraw/scalability_book/blob/0371f000cd09fac5f9f21978e37bbdc97961cd3d/docs/project-specification-scope-review-2026-10-22.md#verification)
 These changes are implemented in the repository and locally reviewed; they have not been deployed.
