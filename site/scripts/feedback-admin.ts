@@ -44,7 +44,6 @@ type AdminFeedbackAuth = {
 };
 
 type FeedbackChapter = {
-  label: string;
   slug: string;
   title: string;
   url: string;
@@ -335,11 +334,13 @@ function renderComment(
   card.classList.toggle("is-hidden", Boolean(comment.hiddenAt));
 
   const chapter = chapterBySlug.get(comment.chapter);
+  const passageUrl =
+    chapter && `${chapter.url}#${encodeURIComponent(comment.paragraphId)}`;
   const header = document.createElement("header");
   const location = document.createElement("div");
   location.className = "feedback-card-location";
-  const chapterLink = document.createElement("a");
-  chapterLink.href = passageUrl(comment, chapter);
+  const chapterLink = document.createElement(passageUrl ? "a" : "span");
+  if (passageUrl) chapterLink.setAttribute("href", passageUrl);
   chapterLink.textContent = chapterTitle(comment.chapter, chapterBySlug);
   const context = document.createElement("span");
   context.textContent = paragraphLabel(comment);
@@ -370,15 +371,17 @@ function renderComment(
   author.textContent = `From ${displayAuthor(comment)}`;
   details.append(author);
 
-  const open = document.createElement("a");
-  open.className = "feedback-card-open";
-  open.href = passageUrl(comment, chapter);
-  open.textContent = "Open passage";
-  open.setAttribute(
-    "aria-label",
-    `Open feedback context in ${chapterTitle(comment.chapter, chapterBySlug)}`,
-  );
-  details.append(open);
+  if (passageUrl) {
+    const open = document.createElement("a");
+    open.className = "feedback-card-open";
+    open.href = passageUrl;
+    open.textContent = "Open passage";
+    open.setAttribute(
+      "aria-label",
+      `Open feedback context in ${chapterTitle(comment.chapter, chapterBySlug)}`,
+    );
+    details.append(open);
+  }
 
   if (!comment.resolvedAt && !comment.hiddenAt) {
     const resolve = document.createElement("button");
@@ -581,14 +584,6 @@ function parseChapterData(): FeedbackChapter[] {
   } catch {
     return [];
   }
-}
-
-function passageUrl(
-  comment: AdminFeedbackComment,
-  chapter: FeedbackChapter | undefined,
-): string {
-  const base = chapter?.url || `/chapters/${comment.chapter}/`;
-  return `${base}#${encodeURIComponent(comment.paragraphId)}`;
 }
 
 function chapterTitle(

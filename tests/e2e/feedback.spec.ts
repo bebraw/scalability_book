@@ -16,8 +16,7 @@ async function expectDiscussionLink(container: Locator, paragraphId: string) {
   await expect(link).toBeVisible();
   await expect(link).toHaveJSProperty(
     "href",
-    new URL(`${chapterPath}?inquiry=1#${paragraphId}`, container.page().url())
-      .href,
+    new URL(`?inquiry=1#${paragraphId}`, container.page().url()).href,
   );
   await expect(link).toHaveAttribute("target", "_external");
   await expect(link).toHaveAttribute("rel", /\bnoopener\b/);
@@ -418,6 +417,71 @@ test.describe("paragraph feedback", () => {
   }
 });
 
+for (const path of [
+  "/project/grading/",
+  "/project/requirements/2026-12-v5/grading/",
+  "/case-studies/kirjolab/",
+  "/case-studies/",
+]) {
+  test(`saves paragraph feedback and opens its exact moderation context at ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await waitForFeedback(page);
+    const passage = page.locator("[data-comment-target]").first();
+    const button = passage.getByRole("button", {
+      name: "Comment on this paragraph",
+    });
+    const paragraphId = await passage.getAttribute("id");
+    const body = `Synthetic question about a passage on ${path} for the editors.`;
+    await passage.hover();
+    await button.click();
+    const form = page.locator("[data-comment-form]");
+    await form
+      .getByLabel("Feedback type")
+      .selectOption({ label: "Missing example" });
+    await form.getByLabel("Your feedback").fill(body);
+    await form.getByRole("button", { name: "Send feedback" }).click();
+    await expect(page.locator("[data-paragraph-feedback-panel]")).toContainText(
+      body,
+    );
+    await page.reload();
+    await expect(button).toHaveAttribute("data-comment-count", "1");
+    await button.click();
+    await expect(page.locator("[data-paragraph-feedback-panel]")).toContainText(
+      body,
+    );
+
+    if (path === "/project/requirements/2026-12-v5/grading/") {
+      for (const otherEdition of [
+        "/project/grading/",
+        "/project/requirements/2026-12-v4/grading/",
+      ]) {
+        const pageComments = page.waitForResponse(
+          (response) =>
+            new URL(response.url()).pathname === "/api/comments" &&
+            response.request().method() === "GET",
+        );
+        await page.goto(otherEdition);
+        const comments = await (await pageComments).json();
+        expect(comments).not.toContainEqual(expect.objectContaining({ body }));
+      }
+    }
+
+    await page.goto("/admin/feedback/");
+    const card = page.locator(".feedback-admin-card", { hasText: body });
+    const contextLink = card.getByRole("link", {
+      name: /open feedback context/i,
+    });
+    await expect(contextLink).toHaveAttribute("href", path + "#" + paragraphId);
+    await contextLink.click();
+    await expect(page.locator(":target")).toHaveAttribute(
+      "data-comment-target",
+      paragraphId!,
+    );
+  });
+}
+
 test("offers class discussion when feedback sign-in is unavailable", async ({
   page,
 }) => {
@@ -463,8 +527,13 @@ test("offers class discussion when feedback sign-in is unavailable", async ({
   await expectDiscussionLink(panel, (await paragraph.getAttribute("id"))!);
 });
 
-for (const width of [1440, 390]) {
-  test(`logged-out readers open public Reader notes before signing in at ${width}px`, async ({
+for (const [readingPath, width] of [
+  [chapterPath, 1440],
+  [chapterPath, 390],
+  ["/project/grading/", 1440],
+  ["/case-studies/kirjolab/", 390],
+] as const) {
+  test(`logged-out readers open public Reader notes before signing in at ${width}px on ${readingPath}`, async ({
     page,
     context,
   }) => {
@@ -510,7 +579,7 @@ for (const width of [1440, 390]) {
         json: { message: "Sign in before commenting." },
       });
     });
-    await page.goto(chapterPath + "?reader=local#previous-section");
+    await page.goto(readingPath + "?reader=local#previous-section");
     await expect(page.locator("html")).toHaveAttribute(
       "data-comments-ready",
       "false",
@@ -530,7 +599,9 @@ for (const width of [1440, 390]) {
       {
         id: "featured-synthetic-public-source",
         sourceId: "synthetic-public-source",
-        chapter: "introduction",
+        chapter: await page
+          .locator("[data-comments-root]")
+          .getAttribute("data-chapter-slug"),
         paragraphId,
         body,
         author: { login: "Reader note", avatarUrl: null, url: null },
@@ -571,7 +642,7 @@ for (const width of [1440, 390]) {
       name: "Sign in to comment",
       exact: true,
     });
-    const target = chapterPath + "?feedback=comment#" + paragraphId;
+    const target = readingPath + "?feedback=comment#" + paragraphId;
     await expect(signIn).toBeVisible();
     expect(await signIn.evaluate((el: HTMLAnchorElement) => el.href)).toBe(
       new URL(target, page.url()).href,
@@ -628,8 +699,8 @@ for (const width of [1440, 390]) {
     await expect(account(page)).not.toBeVisible();
     const reading = await context.newPage();
     for (const url of [
-      chapterPath + "#" + otherId,
-      chapterPath + "?feedback=comment#no-such-paragraph",
+      readingPath + "#" + otherId,
+      readingPath + "?feedback=comment#no-such-paragraph",
     ]) {
       await reading.goto(url);
       await waitForFeedback(reading);

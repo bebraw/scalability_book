@@ -52,7 +52,7 @@ export const demoCatalog = [
   {
     title: "Fleet trace debugger",
     category: "advanced",
-    chapter: "Appendix D: Agent-system security",
+    chapter: "Agent fleets",
     include: "site/includes/fleet-trace-debugger.html",
     script: "/fleet-trace-debugger.js",
   },

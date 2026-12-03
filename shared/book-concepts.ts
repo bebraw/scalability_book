@@ -144,9 +144,9 @@ export const bookConcepts: Concept[] = [
         "Hold logical operations constant across implementations.",
       ],
       [
-        "Appendix A: tasks, trials, and graders",
-        "/appendices/evaluating-agentic-workflows/#anatomy-of-an-agent-evaluation",
-        "Distinguish a shared comparison suite from its tasks, individual trials, and outcome checks.",
+        "Measurement: observe a workflow",
+        "/chapters/benchmarking/#observe-the-agentic-workflow-too",
+        "Distinguish the task, an individual trial, its outcome, and the trace.",
       ],
     ],
   ),
@@ -202,14 +202,14 @@ export const bookConcepts: Concept[] = [
     "A pass on one task proves general reliability. Task selection, graders, environment, and trial variability limit the claim.",
     [
       [
-        "Appendix A: anatomy of an eval",
-        "/appendices/evaluating-agentic-workflows/#anatomy-of-an-agent-evaluation",
-        "Separate execution, environment, and grading.",
+        "Measurement: check the outcome",
+        "/chapters/benchmarking/#observe-the-agentic-workflow-too",
+        "Use outcome checks to establish what worked and the trace to investigate why.",
       ],
       [
-        "Modern Web Guidance: evaluate the guidance",
-        "/case-studies/modern-web-guidance/#the-guidance-has-an-evaluation-loop",
-        "Check whether a capability improves actual task outcomes.",
+        "Development: check a logout dialog",
+        "/chapters/scalable-development/#checking-a-logout-dialog",
+        "See what a browser interaction can establish about generated code.",
       ],
     ],
   ),
@@ -228,9 +228,9 @@ export const bookConcepts: Concept[] = [
         "Bound the audit and preserve comparable evidence.",
       ],
       [
-        "Appendix A: next-change cost",
-        "/appendices/evaluating-agentic-workflows/#evaluate-the-cost-of-the-next-change",
-        "Evaluate maintainability beyond first-pass success.",
+        "Architecture: assess a repair",
+        "/chapters/architecture/#make-the-implementation-architecture-reviewable",
+        "Track what a repair costs and how it affects later changes.",
       ],
     ],
     {
@@ -282,9 +282,9 @@ export const bookConcepts: Concept[] = [
         "Trace the model's request through the harness to the repository check and back.",
       ],
       [
-        "Appendix A: distinguish evaluation roles",
-        "/appendices/evaluating-agentic-workflows/#anatomy-of-an-agent-evaluation",
-        "Separate the harness running the agent from the infrastructure that sets up and grades a trial.",
+        "Development: inspect the workspace",
+        "/chapters/scalable-development/#agent-harnesses-and-workspaces",
+        "Find out where tools run, which files they can access and what happens when you disconnect.",
       ],
     ],
   ),
@@ -301,11 +301,6 @@ export const bookConcepts: Concept[] = [
         "Development: design the loop",
         "/chapters/scalable-development/#loop-engineering",
         "Distinguish loop design from feedback and harness infrastructure.",
-      ],
-      [
-        "Appendix A: research and evidence",
-        "/appendices/evaluating-agentic-workflows/#research-behind-loop-engineering",
-        "Separate adoption evidence, refinement experiments, and claims about developer effort.",
       ],
       [
         "Friction: match feedback to the boundary",
@@ -403,9 +398,9 @@ export const bookConcepts: Concept[] = [
         "Make execution and acceptance ownership explicit.",
       ],
       [
-        "Appendix D: separate security controls",
-        "/appendices/agent-system-security/#separate-credential-custody-action-authorization-and-containment",
-        "Distinguish access, authorization, and containment.",
+        "Fleets: map authority and acceptance",
+        "/chapters/agent-fleets/#map-authority-and-acceptance",
+        "For a shared contract change, identify who may approve it and what enforces that decision.",
       ],
     ],
     {
@@ -606,9 +601,9 @@ export const bookConcepts: Concept[] = [
         "Separate parallel work from ordered integration.",
       ],
       [
-        "Appendix D: task and resource control",
-        "/appendices/agent-system-security/#separate-task-control-from-resource-access",
-        "Keep task dependencies distinct from access permissions.",
+        "Compare: plan the fleet",
+        "/project/compare/#fleet-plan",
+        "Sketch which tasks can proceed independently, where their outputs meet and who accepts the integration.",
       ],
     ],
   ),
@@ -1004,14 +999,14 @@ export const bookConcepts: Concept[] = [
     "One successful run establishes reliability, or success after repeated attempts implies first-attempt reliability.",
     [
       [
-        "Appendix A: uncertainty and trials",
-        "/appendices/evaluating-agentic-workflows/#report-uncertainty-not-only-point-estimates",
-        "Choose a success summary that matches the question.",
-      ],
-      [
         "Appendix E: eligible attempts",
         "/appendices/scalability-models/#estimate-from-all-eligible-attempts",
         "Preserve the denominator across the journey.",
+      ],
+      [
+        "Measurement: check whether the generator hides overload",
+        "/chapters/benchmarking/#check-whether-the-generator-hides-overload",
+        "Count rejected and unfinished work when interpreting successful responses.",
       ],
     ],
   ),

@@ -70,3 +70,23 @@ test("missing assets retain the asset service's error cache policy", async () =>
   );
   assert.equal(response.headers.get("Cache-Control"), "no-store");
 });
+
+test("bookmarks to a retired reading redirect before asset lookup", async () => {
+  const response = await worker.fetch(
+    new Request(
+      "https://scalableweb.dev/case-studies/temper/index.html?lang=en",
+    ),
+    {
+      ASSETS: {
+        fetch: () => {
+          throw new Error("Missing retired case");
+        },
+      },
+    },
+  );
+  assert.equal(response.status, 301);
+  assert.equal(
+    response.headers.get("Location"),
+    "/chapters/scalable-development/?lang=en#temper-scheduler",
+  );
+});

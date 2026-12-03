@@ -1,3 +1,4 @@
+import { isInquiryReadingPath } from "../../shared/concept-pages.ts";
 import {
   feedbackResolutionLabels,
   feedbackResolutionReasons,
@@ -78,6 +79,10 @@ if (commentsRoot) {
     "[data-comments-controls]",
   );
   const chapterSlug = feedbackRoot.dataset.chapterSlug || "";
+  const editableSlug =
+    feedbackRoot.querySelector<HTMLElement>("[data-editor]")?.dataset
+      .chapterSlug;
+  const hasPeerDiscussion = isInquiryReadingPath(location.pathname);
   const status = requireElement(
     document.querySelector<HTMLElement>("[data-comments-status]"),
     "comments status",
@@ -427,7 +432,7 @@ if (commentsRoot) {
         <label>Visible to
           <select name="audience" aria-describedby="paragraph-feedback-visibility">
             <option value="team">You and the book team</option>
-            <option value="peers">My classmates…</option>
+            ${hasPeerDiscussion ? '<option value="peers">My classmates…</option>' : ""}
             <option value="diary">Only me · learning diary…</option>
           </select>
         </label>
@@ -440,7 +445,7 @@ if (commentsRoot) {
         <button type="button" class="comment-form-help-toggle" name="help" aria-label="Feedback help" aria-controls="paragraph-feedback-help" aria-expanded="false">?</button>
       </div>
       <p id="paragraph-feedback-visibility" class="comment-form-help" data-team>The team may publish an edited Reader note without your name.</p>
-      <p id="paragraph-feedback-help" class="comment-form-help" hidden>You can read the team’s replies at this paragraph. If the team publishes a Reader note, your name and private replies are left out. Choose “My classmates” for a course discussion or “Only me” for your learning diary.</p>
+      <p id="paragraph-feedback-help" class="comment-form-help" hidden>You can read the team’s replies at this paragraph. If the team publishes a Reader note, your name and private replies are left out. Choose “Only me” for your learning diary.${hasPeerDiscussion ? " Choose “My classmates” for a course discussion." : ""}</p>
       <label data-team>Your feedback
         <textarea name="body" rows="3" required maxlength="4000"></textarea>
       </label>
@@ -463,9 +468,12 @@ if (commentsRoot) {
       closeComposer,
       sendFeedback,
     } = form.elements;
-    const discussion = classDiscussionLink(paragraphId, "Open peer discussion");
+    const discussion = hasPeerDiscussion
+      ? classDiscussionLink(paragraphId, "Open peer discussion")
+      : null;
     const diary = externalPassageLink("Open diary guide", "/diary/");
     for (const link of [discussion, diary]) {
+      if (!link) continue;
       link.className = "comment-form-primary";
       link.hidden = true;
       closeComposer.before(link);
@@ -491,7 +499,7 @@ if (commentsRoot) {
         field.hidden = !team;
       for (const input of [textarea, category, anonymous])
         input.disabled = !team;
-      discussion.hidden = audience.value !== "peers";
+      if (discussion) discussion.hidden = audience.value !== "peers";
       diary.hidden = audience.value !== "diary";
       destination.hidden = team;
       destination.textContent = team
@@ -636,12 +644,14 @@ if (commentsRoot) {
       message.textContent = confirmation;
       panel.append(message);
     }
-    const discussion = document.createElement("p");
-    discussion.append(
-      classDiscussionLink(paragraphId),
-      " in your group or course cohort.",
-    );
-    panel.append(discussion);
+    if (hasPeerDiscussion) {
+      const discussion = document.createElement("p");
+      discussion.append(
+        classDiscussionLink(paragraphId),
+        " in your group or course cohort.",
+      );
+      panel.append(discussion);
+    }
     if (!auth.authenticated && !auth.admin && !canSignInToComment()) {
       const unavailable = document.createElement("p");
       unavailable.textContent = "Feedback sign-in is unavailable here.";
@@ -722,9 +732,11 @@ if (commentsRoot) {
           ),
         );
 
-        if (auth.local && comment.featuredAt) {
+        if (auth.local && editableSlug && comment.featuredAt) {
           menu.append(
-            renderActionButton("Promote", () => promoteClarification(comment)),
+            renderActionButton("Promote", () =>
+              promoteClarification(comment, editableSlug),
+            ),
           );
         }
 
@@ -994,9 +1006,12 @@ if (commentsRoot) {
     setStatus("Comment unfeatured.");
   }
 
-  async function promoteClarification(comment: FeedbackComment): Promise<void> {
+  async function promoteClarification(
+    comment: FeedbackComment,
+    sourceSlug: string,
+  ): Promise<void> {
     const text = window.prompt(
-      "Clarification text to append to the chapter Markdown",
+      "Clarification text to append to this page’s Markdown",
       comment.featuredText || comment.body,
     );
 
@@ -1004,10 +1019,9 @@ if (commentsRoot) {
       return;
     }
 
-    const chapter = await fetchJson<ChapterSource>(
-      `/api/chapters/${encodeURIComponent(chapterSlug)}`,
-    );
-    await fetchJson(`/api/chapters/${encodeURIComponent(chapterSlug)}`, {
+    const sourceUrl = `/api/chapters/${encodeURIComponent(sourceSlug)}`;
+    const chapter = await fetchJson<ChapterSource>(sourceUrl);
+    await fetchJson(sourceUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

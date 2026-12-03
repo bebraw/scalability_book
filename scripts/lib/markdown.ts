@@ -231,13 +231,27 @@ type MarkdownImport = {
   token: string;
 };
 
+const webEditionMarker = "% Web edition only";
+// Changing just the comment prefix keeps every subsequent source offset intact.
+const webEditionToken = "\uE000" + webEditionMarker.slice(1);
+const webEditionLine = new RegExp(webEditionToken + "(?:\\n|$)", "g");
+
 function prepareMarkdownImports(source: string): {
   source: string;
   imports: MarkdownImport[];
 } {
   const imports: MarkdownImport[] = [];
   const commentRanges = projectMarkdownComments(source).ranges;
-  const preparedSource = source.replace(
+  const markedSource = source.replace(
+    /^% Web edition only$/gm,
+    (line, offset) =>
+      commentRanges.some(
+        ({ from, to }) => from === offset && to === offset + line.length,
+      )
+        ? webEditionToken
+        : line,
+  );
+  const preparedSource = markedSource.replace(
     /^\{\{\s*import\s+"([^"]+)"\s*\}\}$/gm,
     (match, importPath: string, offset: number) => {
       if (
@@ -320,7 +334,14 @@ function decorateRenderedTree(
   linkCitationsToBibliography(tree, bibliographySource);
   decorateCaptionedBlockPermalinks(tree, captionedBlocks);
 
-  decorateChildren(tree, source, importsByToken, paragraphCounts, numbered);
+  // ScholarMark reports offsets in the source with normalized line endings.
+  decorateChildren(
+    tree,
+    source.replaceAll("\r\n", "\n"),
+    importsByToken,
+    paragraphCounts,
+    numbered,
+  );
 
   return collectTableOfContents(tree, headingById);
 }
@@ -413,6 +434,7 @@ function decorateChildren(
     if (child.tagName === "details") {
       decorateOptionalExercise(child, parent, index);
     }
+    if (child.tagName === "p") markWebEditionTail(child);
     if (["h2", "h3", "h4", "b"].includes(child.tagName)) {
       decorateFieldNote(child, parent, index);
     }
@@ -422,6 +444,33 @@ function decorateChildren(
       if (label) child.children.unshift(label);
     }
     decorateChildren(child, source, importsByToken, paragraphCounts, numbered);
+  }
+}
+
+function markWebEditionTail(paragraph: HastElement): void {
+  for (const [index, node] of paragraph.children.entries()) {
+    if (node.type !== "text" || !node.value.includes(webEditionToken)) continue;
+    const boundary = node.value.indexOf(webEditionToken);
+    const before = node.value.slice(0, boundary);
+    node.value = node.value.slice(boundary);
+    const tail = paragraph.children.splice(index);
+    for (const part of tail) {
+      if (part.type === "text")
+        part.value = part.value.replace(webEditionLine, "");
+    }
+    if (before) paragraph.children.push({ type: "text", value: before });
+    if (paragraph.children.length) {
+      paragraph.children.push({
+        type: "element",
+        tagName: "span",
+        properties: { className: ["web-edition-only"] },
+        children: tail,
+      });
+    } else {
+      addClass(paragraph, "web-edition-only");
+      paragraph.children.push(...tail);
+    }
+    break;
   }
 }
 
@@ -652,10 +701,9 @@ function decorateParagraph(
       : source.slice(from, to);
   // Adding a concept reference is a reading aid, not a new paragraph. Keep
   // existing feedback attached when plain or emphasized words gain a link.
-  const identitySource = authored.replace(
-    /\[([^\]]+)\]\(\/concepts\/#[a-z-]+\)/g,
-    "$1",
-  );
+  const identitySource = authored
+    .replace(webEditionLine, "")
+    .replace(/\[([^\]]+)\]\(\/concepts\/#[a-z-]+\)/g, "$1");
   const baseId = stableParagraphId(identitySource);
   const count = (paragraphCounts.get(baseId) || 0) + 1;
   paragraphCounts.set(baseId, count);

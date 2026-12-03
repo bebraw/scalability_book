@@ -113,7 +113,7 @@ test("collects feedback from across the book into one review view", async ({
   await statusFilter.selectOption("open");
 
   await page
-    .getByPlaceholder("Comment, author, or chapter")
+    .getByPlaceholder("Comment, author, or page")
     .fill("scaling example");
   await expect(page.locator(".feedback-admin-card")).toHaveCount(1);
   await expect(page.locator("[data-feedback-result-summary]")).toContainText(

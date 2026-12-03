@@ -20,7 +20,6 @@ Before implementation, state the observable acceptance criteria and one plausibl
 For a bug, establish a failing reproduction before changing the implementation.
 Ground expected results in the owning contract, independently specified examples, or domain invariants; avoid calculating expectations with the same production logic under test.
 Review agent-generated checks for shared assumptions and whether they tolerate behavior-preserving changes.
-The [book's verification-loop method](../book/04_appendices/A_evaluating_agentic_workflows.md#design-the-verification-loop) explains complementary end-to-end, property-based, and differential checks.
 
 Keep repair runs focused and reproducible with isolated state, controlled external inputs, and recorded random seeds where applicable.
 Additional generated-input runs can vary seeds; retain meaningful reduced failures as regression cases.
@@ -36,7 +35,6 @@ For work that spans sessions, an optional short handoff can live under ignored `
 Keep only the current objective, relevant revision, unresolved decisions or blockers, next check, and links to authoritative documents or retained evidence.
 Recheck those sources when resuming; remove completed entries once the change or owning documentation records the outcome.
 This is temporary task context, not a second requirements document or a source of additional authorization.
-The [retained-state comparison](../book/04_appendices/A_evaluating_agentic_workflows.md#check-retained-workflow-state) explains how to test whether it reduces repetition without introducing stale assumptions or excessive context cost.
 
 ## Verification by change
 
@@ -53,6 +51,9 @@ The following commands use the existing repository tools; they are not new autom
 | Review report tooling                            | `npm run test:review`.                                                                                                                                                               |
 | Course workload runner or download               | `npm run test:benchmark`, the build and download inspection; private reference checks and clean-unpack validation follow [the tooling guide](course-tooling.md).                     |
 | PDF layout or publication ordering               | `npm run pdf` and inspection of the affected exported pages.                                                                                                                         |
+
+When changing PDF navigation, follow a chapter link and a cross-chapter section link in the exported book.
+Poppler’s `pdfinfo -dests` lists internal destinations and `pdfinfo -url` lists links that leave the PDF.
 
 Check formatting with `npx prettier --check <changed-files>` and apply it with `npx prettier --write <changed-files>`.
 Use `npm run format:check` for a repository-wide formatting check when appropriate.
@@ -358,6 +359,7 @@ Saved links to `/#contents-heading` land on that overview, where readers can ope
 
 The homepage invites readers to try Chapter 3’s tail latency simulator and links students to the course project.
 It features the first case study listed in `site.config.jsonc` and links to the complete collection at `/case-studies/`.
+When a published page moves into a chapter, [reading redirects](../shared/reading-redirects.ts) take readers from the old URL to the relevant passage in both the local development server and the deployed Worker.
 
 Run `npx playwright test tests/e2e/site-navigation.spec.ts tests/e2e/book-layout.spec.ts` to check reading links and responsive layout.
 
@@ -632,13 +634,13 @@ Staged publishing is a separate optional npm feature; this release command uses 
 The [book backup and recovery runbook](backups.md) covers production feedback and local-only project data.
 
 The deployed Worker supports private paragraph-level feedback when `COMMENTS_KV` and GitHub OAuth are configured.
-The paragraph comment control carries a signed-out reader to the same passage in a browser tab for GitHub sign-in.
+The paragraph comment control on book readings, Project briefs and Cases carries a signed-out reader to the same passage in a browser tab for GitHub sign-in.
 The browser uses its own session and reopens the paragraph’s feedback form after sign-in.
 Reader feedback uses its GitHub identity independently of a course email session. [Student feedback flow](feedback-setup.md#5-student-feedback-flow)
 Signing out through **Account & settings** clears feedback controls and refreshes their GitHub status in place.
 Students see only their own comments and admin replies to those comments.
 Admin users listed in `ADMIN_GITHUB_LOGINS` can see all comments, reply to comments, resolve comments, hide comments that should not be shown back to students, and feature curated reader notes publicly.
-Admins can choose **Feedback overview** from a chapter's **Editorial tools** to open `/admin/feedback/` and search feedback across the book.
+Admins can choose **Feedback overview** from a reading's **Editorial tools** to open `/admin/feedback/` and search feedback across pages and project editions.
 
 The [private feedback MCP](feedback-setup.md#private-feedback-mcp) gives the configured book owner access from Codex, with issue resolution enabled explicitly on the credential.
 Run `node --test tests/feedback-mcp.test.ts tests/public-mcp.test.ts` to check private authorization, issue retrieval and resolution, and the independent public endpoint with synthetic records.

@@ -47,4 +47,3 @@ Use existing evaluation notes; the activity adds no required project feature or 
 ## Further reading
 
 [TeleGen, version 1](https://arxiv.org/html/2610.04981v1) studies runtime evidence and repair briefs for generated web applications.
-[Appendix A](/appendices/evaluating-agentic-workflows/#compare-repair-evidence) explains the comparison controls and limits.

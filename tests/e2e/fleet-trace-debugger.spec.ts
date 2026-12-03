@@ -10,7 +10,7 @@ const correctMappings = {
 
 test.describe("fleet trace debugger", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/appendices/agent-system-security/#fleet-trace-debugger");
+    await page.goto("/demos/#demo-fleet-trace-debugger");
     await expect(page.locator("[data-fleet-trace]")).toBeVisible();
   });
 
@@ -84,7 +84,7 @@ test.describe("fleet trace debugger", () => {
     expect(copiedRecord).toMatch(/fixed synthetic teaching packet/i);
     expect(copiedRecord).toMatch(/no models or tools execute/i);
     expect(copiedRecord).toContain(
-      "https://scalableweb.dev/appendices/agent-system-security/#fleet-trace-debugger",
+      "https://scalableweb.dev/demos/#demo-fleet-trace-debugger",
     );
   });
 

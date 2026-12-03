@@ -416,8 +416,8 @@ test.describe("book reading layout", () => {
     for (const { width, path, id } of [
       {
         width: 390,
-        path: "/appendices/evaluating-agentic-workflows/",
-        id: "table:agent-evaluation-vocabulary",
+        path: "/appendices/advanced-web-boundaries/",
+        id: "table:api-interaction-styles",
       },
       {
         width: 320,

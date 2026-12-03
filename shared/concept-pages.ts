@@ -65,6 +65,7 @@ export const conceptPages: ConceptPage[] = [
       "measurement-boundary",
       "loop-engineering",
       "benchmark",
+      "eval",
       "decision-log",
       "throughput",
       "latency",
@@ -193,22 +194,6 @@ export const conceptPages: ConceptPage[] = [
       "Follow one idea across the application and development loops. Which observation supports your comparison, and which part remains an inference?",
   },
   {
-    url: "/appendices/evaluating-agentic-workflows/",
-    title: "A · Agent evaluation",
-    concepts: [
-      "eval",
-      "agent-harness",
-      "loop-engineering",
-      "benchmark",
-      "acceptance-criteria",
-      "reliability",
-      "change-probe",
-      "review-budget",
-      "harness",
-      "goodhart-law",
-    ],
-  },
-  {
     url: "/appendices/reproducible-environments/",
     title: "B · Reproducible environments",
     concepts: [
@@ -234,19 +219,6 @@ export const conceptPages: ConceptPage[] = [
       "cache",
       "idempotency",
       "authority",
-    ],
-  },
-  {
-    url: "/appendices/agent-system-security/",
-    title: "D · Agent security",
-    concepts: [
-      "authority",
-      "agent",
-      "agent-fleet",
-      "task-graph",
-      "contract",
-      "acceptance-criteria",
-      "harness",
     ],
   },
   {
@@ -369,36 +341,9 @@ export const conceptPages: ConceptPage[] = [
     concepts: [
       "contract",
       "acceptance-criteria",
-      "agent",
-      "benchmark",
       "harness",
       "eval",
-      "throughput",
       "feedback-loop",
-    ],
-  },
-  {
-    url: "/case-studies/modern-web-guidance/",
-    title: "Case · Modern Web Guidance",
-    concepts: [
-      "harness",
-      "eval",
-      "authority",
-      "contract",
-      "reproducible-environment",
-    ],
-  },
-  {
-    url: "/case-studies/temper/",
-    title: "Case · Temper",
-    concepts: [
-      "contract",
-      "invariant",
-      "authority",
-      "acceptance-criteria",
-      "review-budget",
-      "throughput",
-      "durable-workflow",
     ],
   },
   {

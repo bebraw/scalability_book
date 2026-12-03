@@ -34,6 +34,7 @@ The category change is an illustration and can serve as an optional controlled c
 For the required course audits, use the [assigned phase-specific probes](/project/procedures/#change-probe-protocol), whose exact prompts, fields and values are released only after the implementation is submitted.
 
 An independently built client can expose assumptions that the provider's own tests share with its implementation.
+% Web edition only
 The [optional API-consumer investigation](/explore/temporary-api-consumers/) probes a fixed contract with temporary CSV and summary clients, then separates provider defects from consumer mistakes and confusing documentation.
 
 > **Sustainability angle**
@@ -186,7 +187,8 @@ Choosing when to run each check is part of [loop engineering](/concepts/#loop-en
 Put the quickest informative check early enough to guide the edit, and identify the checks you need before accepting the change.
 
 Agent review can keep producing candidate findings after the useful ones are exhausted.
-Count independently confirmed findings and the human time needed to adjudicate them, and stop against an explicit risk threshold; [Appendix A](/appendices/evaluating-agentic-workflows/#compressed-evidence-and-repeated-review) develops the full review-evidence exercise.
+Count the findings you can independently confirm and the time you spend checking them.
+Decide whether another review is worth that time given the remaining risk.
 
 For one representative change, map the project's feedback ladder.
 :ref[table:feedback-ladder]{text="The table below"} separates the evidence needed during implementation from the more expensive evidence needed at a changed boundary or release decision.
@@ -209,6 +211,7 @@ If a slow check repeatedly catches problems that no earlier stage sees, consider
 
 Follow one [feedback loop](/concepts/#feedback-loop): frame the change, implement it, inspect tool feedback, review the result and revise the project context.
 Predict which stage an intervention should improve and which work still needs human judgment.
+% Web edition only
 The whole-cycle exercise tests how a local speedup contributes to total effort; use observed records in the audit afterward.
 
 {{ import "exercise:friction-cycle" }}

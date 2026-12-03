@@ -42,7 +42,7 @@ When comparing your own workflows, separate cold and warm operation and distingu
 ::label[table:fleet-coordination-options]
 
 Inspect the coordination controls supplied by the chosen harness before adding custom orchestration.
-The [workspace examples in Chapter 2](/chapters/scalable-development/#agent-harnesses-and-workspaces) distinguish terminal persistence, shared interfaces, and execution backends in tools such as Herdr, T3 Code, and OpenHands.
+When evaluating a workspace, find out where each agent's tools run and which process keeps its session alive. [Agent harnesses and workspaces](/chapters/scalable-development/#agent-harnesses-and-workspaces)
 Check separate execution contexts and workspace isolation, result return and inter-agent messaging, shared task state, permission inheritance, cancellation, and recovery.
 Labels such as "subagent" or "team" do not establish which controls are available.
 [Claude Code's delegation guide](https://code.claude.com/docs/en/agent-teams#compare-with-subagents) documents one arrangement; verify the capabilities and limits of the configuration you actually run.
@@ -130,6 +130,7 @@ Name the sequential work and keep coordination time visible rather than hiding i
 If the run is slower than the model predicts, check how much time the agents spent [coordinating](/concepts/#contention).
 Uneven task lengths or a mistaken estimate of the parallel share could also explain the gap.
 
+% Web edition only
 Before revealing the worked answer, explain why completion time for one feature and [accepted throughput](/concepts/#throughput) over many features can change differently.
 Trace the result through [review capacity](/concepts/#review-budget), the [queue](/concepts/#queue), and [saturation](/concepts/#saturation).
 Then change one assumption: suppose some candidates are rejected, or review times vary.
@@ -170,7 +171,6 @@ Different reviewers can broaden the search, but I remain responsible for accepti
 
 Use the completed course-run assignment described by the [environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record its version, model routes, delegation settings, and tool permissions.
 The lab requires bounded child tasks, inspectable results, and an explicit integration owner.
-[Appendix D's environment guide](/appendices/agent-system-security/#choose-a-delegation-environment) helps you inspect these boundaries and offers optional implementation examples.
 
 ### Prepare the project before adding agents
 
@@ -229,7 +229,6 @@ An optional model-assignment pair keeps the fleet's task graph fixed while assig
 
 CodeCRDT's experiments on six small TypeScript and React tasks achieved textual convergence while preliminary inspection still found semantic conflicts :citep[pugachev2025codecrdt].
 A shared document can merge successfully even when interface and data code disagree about the same event.
-[Appendix A](/appendices/evaluating-agentic-workflows/#research-example-coordination-and-integration) examines the study and related coordination evidence, including their limits.
 
 In the Denicek conference example from :citet[petricek2025denicek], Alice adds a speaker to a list where each entry holds a name and an email address separated by a comma.
 Meanwhile, Bob turns the list into a table and splits each entry into name and email cells.
@@ -269,15 +268,16 @@ Trace one delegated task from originating actor through session, tool attempts, 
 Grant only the required tools, data, and external access, and preserve the identity and policy evidence needed to reconcile those attempts.
 Ownership continues through release, observation, and later correction :citep[nissila2026decisionpath].
 Publishing a patch, deployment, or message requires an accountable human who can explain, correct, or withdraw it.
-[Appendix D](/appendices/agent-system-security/) develops enforcement, imported-capability review, and trace reconciliation.
+Suppose a reviewer only needs to read a patch.
+Which permission would prevent its agent from pushing changes to the branch?
+For a worked example of restricting file access, see [OWASP’s guide to tool permissions](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#1-tool-security-least-privilege).
 
 ## Practice failure and correction
 
 Use the actual build to examine where delegated work diverges from its contract and how the workflow responds.
 Retain validation, diagnosis and any corrections as part of the required fleet evidence.
+% Web edition only
 The optional correction lab below offers further practice with a small mismatch whose effect can be checked through the application.
-Use [Appendix A's coordination research](/appendices/evaluating-agentic-workflows/#research-example-coordination-and-integration) as a catalog of possible failure mechanisms when interpreting the trace.
-A category can organize a diagnosis; the repaired behavior still needs checking.
 
 ### Field note — Correct the direction before the details
 
@@ -313,6 +313,7 @@ Do not infer completion from a worker's files alone: retain its handoff, unfinis
 Translate the packet into a [task graph](/concepts/#task-graph) rather than launching every named role automatically.
 Analyze the [supplied matched single-agent/fleet traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) to examine one bounded task under both workflows.
 Running your own matched pair is an optional extension.
+% Web edition only
 For optional practice, rehearse a coordination pattern such as scout then plan, implement then review, or parallel scouts over independent subsystems.
 State why the tasks are sequential or independent and who integrates the result.
 
@@ -352,7 +353,7 @@ Apply the same development loop to the seeded fault:
 
 A focused check can pass while the complete user journey fails.
 Repeated agent agreement can also preserve a shared blind spot; resolve findings through behavioral evidence.
-[Appendix A](/appendices/evaluating-agentic-workflows/#repeated-review-is-measurement-not-proof) develops repeated review, and [Appendix E](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
+[Appendix E](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
 
 ### Measure accepted throughput
 
@@ -385,8 +386,9 @@ Use the application to inspect the workflow that built it.
 
 ## Optional extensions
 
-To investigate a specific boundary further, use Appendix D's exercises on [retrieving changed guidance](/appendices/agent-system-security/#retrieve-guidance-after-a-contract-changes), [checking contract completeness](/appendices/agent-system-security/#check-a-contract-against-its-consumers), or [testing a human review gate](/appendices/agent-system-security/#test-a-human-review-gate).
-The required path connects the actual build’s decomposition, validation, correction and measured coordination cost; the seeded-fault lab and extension exercises are optional.
+% Web edition only
+To practise reading a fleet trace, match each tool attempt to its task in the [fleet trace debugger](/demos/#demo-fleet-trace-debugger).
+Which attempts count toward the cost of the accepted work?
 
 :::details[Optional exercise — Vary human work in progress]
 

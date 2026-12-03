@@ -294,11 +294,13 @@ A large mismatch is a reason to inspect the measurement setup or system stabilit
 
 A [queue](/concepts/#queue) can contain events waiting for processing or changes waiting for review.
 Before calculating, name the work and [measurement boundary](/concepts/#measurement-boundary) in each case: generating a change and accepting it are different completion events.
+% Web edition only
 Try the question without opening the references, then use their assumptions to explain what carries across the two examples.
 
 {{ import "exercise:measurement-transfer" }}
 
 Explain one difference between the event pipeline and human review that could make a capacity prediction unreliable.
+% Web edition only
 The numerical check establishes the stated relationship; your explanation should also identify its limits.
 
 ## Measurements can lead you astray
@@ -452,10 +454,10 @@ Telemetry can also become input to an agent repairing the application.
 The TeleGen preprint links browser actions to runtime observations and compresses them into repair briefs :citep[luo2026telegen].
 It reports gains on two web-generation benchmarks with different success measures; those results do not establish lower production maintenance cost.
 
+% Web edition only
 The [optional repair-evidence investigation](/explore/telemetry-guided-repair/) compares task feedback alone, raw telemetry, and a brief for the same failure.
 Start by checking what the supplied save-and-reload packet establishes.
 Keep independent acceptance cases and a plan for comparing the three repair conditions in existing notes; a paper plan is sufficient.
-[Appendix A](/appendices/evaluating-agentic-workflows/#compare-repair-evidence) explains the controls and acceptance boundary.
 
 ## Observe the agentic workflow too
 
@@ -474,13 +476,14 @@ Use these evidence roles to evaluate [loop engineering](/concepts/#loop-engineer
 ::caption[Parallel evidence roles in a running web application and its agentic development workflow.]
 ::label[table:application-agent-workflow-evidence]
 
-Keep the **task**, one attempted **trial**, its actual **outcome**, and the **trace** that led there distinct.
+Keep the **task**, one attempted **trial**, its actual **outcome**, and the **trace** that led there distinct :citep[grace2026demystifying].
 Grade the outcome; use the trace to diagnose failures, account for cost and intervention, and check requirements such as permission compliance.
 Bind the result to the model and runtime where exposed, harness, tools, starting revision, resource limits, and routing or fallback.
 
 Use the same reporting categories across A, B, and C: accepted outcome, checks, elapsed time, retries, cost or resource use, human correction, and known limits.
 Generated lines and transcript length can hide work shifted into review or maintenance; they do not replace these outcome measures.
-[Appendix A](/appendices/evaluating-agentic-workflows/) develops grader design, repeated trials, uncertainty, and configuration qualification.
+
+If you want to design your own evaluation, two sections of Anthropic’s _Demystifying evals for AI agents_ show how to check what an agent actually changed. [The structure of an evaluation](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation) · [Evaluating coding agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#evaluating-coding-agents)
 
 > **From a coding task to software delivery**
 >

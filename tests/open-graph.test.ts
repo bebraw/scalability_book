@@ -30,6 +30,10 @@ test("derives stable card paths and context labels from public routes", () => {
     getOpenGraphLabel("/appendices/hosting/"),
     "Course project · Optional guide",
   );
+  assert.equal(
+    getOpenGraphLabel("/appendices/agent-system-security/"),
+    "Course project · Optional guide",
+  );
 });
 
 test("removes the repeated site name from card titles", () => {

@@ -1,11 +1,13 @@
-<main class="case-study-index" id="content">
+<main
+  class="case-study-index"
+  id="content"
+  data-comments-root
+  &data-chapter-slug="(resolve feedbackKey)"
+>
   <header>
     <p class="eyebrow">Evidence from real projects</p>
     <h1>Case studies</h1>
-    <p>
-      Longer project histories that support the book without interrupting its
-      main argument.
-    </p>
+    <Raw &html="(resolve introduction)"></Raw>
   </header>
   <ol class="case-study-grid">
     <Raw &html="(resolve caseStudyCards)"></Raw>

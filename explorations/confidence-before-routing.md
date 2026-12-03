@@ -16,7 +16,8 @@ These are invented teaching inputs, not observed model outputs.
    What can neither label express, and when should the workflow abstain, retrieve more evidence, or escalate?
    Define that path even if the model returns a high score.
 
-Use development cases to set the policy, then freeze it and evaluate on fresh held-out cases using the [routing outcome and cost accounting](/appendices/evaluating-agentic-workflows/#from-evaluation-to-routing).
+Use one set of cases to choose the routing policy.
+Test the frozen policy on fresh cases and record which routes it chose and what they cost.
 Record reference-label uncertainty, incorrect routes, abstentions, missing context, and changed task families; one confidence group does not describe calibration over every workload.
 Keep the findings in the existing evaluation notes.
 

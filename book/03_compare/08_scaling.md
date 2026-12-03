@@ -52,6 +52,7 @@ With an index on `(workspace_id, occurred_at DESC, id DESC)`, the query used the
 To see whether users would benefit, repeat the workload and compare browser and query times.
 Also measure what the index costs in storage and write time. [SQLite query plan guide](https://sqlite.org/eqp.html)
 
+% Web edition only
 **Optional for teams.** If a request slows during your pressure experiment and a log or trace already records time spent inside it, match that duration to the browser or API timing for the same request.
 In your existing pressure record, say which explanation the pair supports and what you would check next.
 
@@ -71,6 +72,7 @@ Result, uncertainty and reversal condition:
 
 Each accepted work-item creation or transition must preserve its state change and matching activity event together.
 Queueing may defer derived summaries after that commit; a faster acknowledgment must not conceal a pending core operation.
+% Web edition only
 For optional practice with a particular mechanism, the [course workspace](/downloads/labs/course-workspace.zip) contains `http-cache/` and `persisted-retry/` with fixed checks.
 Choose one when it answers your question; completing extra exercises is not an additional grading requirement.
 
@@ -127,6 +129,7 @@ Choose the question before the equation:
 
 [Appendix E](/appendices/scalability-models/#choose-a-model) collects the equations, assumptions, and limits.
 
+% Web edition only
 Before opening the concept references, choose between [Little's Law](/concepts/#little-law) and [Amdahl's Law](/concepts/#amdahl-law) for each question below.
 Explain your choice before checking the arithmetic.
 
@@ -168,7 +171,6 @@ Before borrowing Shopify's response, for example, check whether any of the track
 > Scaling techniques have resource profiles.
 > Caches, queues, replicas, CDNs, shards, and multi-region deployments can improve user experience, but each adds infrastructure and operational cost.
 > Ask which pressure justifies the extra resource use.
-> For an AI-assisted optimization, [compare its development energy with its lifetime execution savings](/appendices/evaluating-agentic-workflows/#check-whether-an-optimization-repays-its-energy-cost).
 
 ## Orchestration maintains declared capacity
 
@@ -178,7 +180,8 @@ In Kubernetes, a Deployment declares a replica count and pod template, while a S
 
 ### Orchestration control-loop lab
 
-The lab below runs [Webernetes](https://github.com/ngrok/webernetes), a partial browser-based port of Kubernetes intended for interactive teaching.
+The lab below runs Webernetes, a partial browser-based port of Kubernetes.
+The [Webernetes case study](/case-studies/webernetes/) shows how its author checked readiness against a real cluster.
 Change the desired replica count, send requests through a service, terminate a pod, and inspect a rolling update.
 Watch for the distinction between the operator's instruction, the temporary mismatch, and the controller action that restores the declared state.
 The deliberately broken release adds a second question: can the replica count converge while application requests fail?

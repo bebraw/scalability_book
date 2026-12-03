@@ -47,7 +47,8 @@ export function getOpenGraphLabel(currentUrl: string | null): string {
   }
 
   if (section === "appendices") {
-    if (entry === "hosting") return "Course project · Optional guide";
+    if (entry === "hosting" || entry === "agent-system-security")
+      return "Course project · Optional guide";
     return "Course book · Appendix";
   }
 

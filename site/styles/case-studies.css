@@ -18,7 +18,7 @@
   margin: 0 0 1.25rem;
 }
 
-.case-study-index header > p:last-child {
+.case-study-index header > [data-comment-target] {
   color: var(--muted);
   font-family: var(--font-serif);
   font-size: clamp(1.1rem, 2vw, 1.35rem);

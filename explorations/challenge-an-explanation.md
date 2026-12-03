@@ -28,7 +28,6 @@ A teammate asks the agent what happens if the client retries.
 
 ## Recorder
 
-This invented example extends the [review-evidence exercise](/appendices/evaluating-agentic-workflows/#review-evidence-exercise).
 For the trace, start with an empty store and one newly created recorder.
 All calls are sequential and concern the same authorized workspace and unchanged payload.
 Assume `appendEvent` adds a new durable event on every call, without its own duplicate check; stored events survive a worker restart.

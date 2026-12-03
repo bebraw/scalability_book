@@ -49,6 +49,7 @@ The route and retry contract are examples; the project permits another interface
 
 {{ import "exercise:architecture-outcome" }}
 
+% Web edition only
 For an optional executable check, open `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
 Its receiver and worker use separate records, so a process interruption can leave the effect committed while the worker's completion record is absent.
 Explain what each record establishes and what remains unknown to the caller.
@@ -172,6 +173,7 @@ Run the trace and inspect the artifact and ownership path; the draft-restoration
 {{ import "site/includes/web-architecture-lens.html" }}
 
 These authored paths expose responsibility; they do not measure framework performance or establish browser state preservation in your project.
+% Web edition only
 As optional transfer, inspect one actual navigation or form submission in your implementation: preserve the network response, observe the draft, and name the code that restores or discards it.
 Document the resulting contract rather than inferring it from an architectural label.
 
@@ -355,7 +357,6 @@ State which failure or future change the proposed repair should improve, then ch
 The architectural-degradation review maps measurement and remediation techniques, while distinguishing their reported frequency from evidence of effectiveness :citep[ahmad2026architecturaldegradation].
 Record the repair's cost, later change and review effort, regressions, and whether the original problem returns.
 A lower structural metric alone cannot establish that the repair was worthwhile.
-[Appendix A's optional repair comparison](/appendices/evaluating-agentic-workflows/#evaluate-the-cost-of-the-next-change) applies this reasoning to successive changes in the same implementation.
 
 ## Architectural dimensions for a web application
 

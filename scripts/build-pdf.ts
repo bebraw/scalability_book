@@ -4,6 +4,8 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
+import { requirementVersion } from "../shared/course-requirements.ts";
+import { requirementDocuments } from "./lib/course-requirements.ts";
 import { renderMarkdown } from "./lib/markdown.ts";
 
 const root = process.cwd();
@@ -15,6 +17,7 @@ const outputPath = path.join(
   "elements-of-scalable-web-development.pdf",
 );
 const website = "https://scalableweb.dev";
+const repositoryFiles = "https://github.com/bebraw/scalability_book/blob/main/";
 
 const groups = [
   {
@@ -115,11 +118,6 @@ const groups = [
         "part",
       ),
       entry(
-        "A. Evaluating agentic development workflows",
-        "appendices/evaluating-agentic-workflows",
-        "build/appendices/evaluating-agentic-workflows/index.html",
-      ),
-      entry(
         "B. Reproducible development environments",
         "appendices/reproducible-environments",
         "build/appendices/reproducible-environments/index.html",
@@ -128,11 +126,6 @@ const groups = [
         "C. Advanced control boundaries in web applications",
         "appendices/advanced-web-boundaries",
         "build/appendices/advanced-web-boundaries/index.html",
-      ),
-      entry(
-        "D. Agent-system security, control, and traceability",
-        "appendices/agent-system-security",
-        "build/appendices/agent-system-security/index.html",
       ),
       entry(
         "E. Formal scalability and reliability models",
@@ -169,16 +162,6 @@ const groups = [
         "Webernetes - Comparing generated behavior with a real cluster",
         "case-studies/webernetes",
         "build/case-studies/webernetes/index.html",
-      ),
-      entry(
-        "Modern Web Guidance - Treating current knowledge as a tested dependency",
-        "case-studies/modern-web-guidance",
-        "build/case-studies/modern-web-guidance/index.html",
-      ),
-      entry(
-        "Temper - Contracts, verification, and bounded autonomy",
-        "case-studies/temper",
-        "build/case-studies/temper/index.html",
       ),
     ],
   },
@@ -235,7 +218,7 @@ function entry(title, key, file, kind = "chapter") {
 }
 
 function markdownEntry(title, key, file) {
-  return { file, key, kind: "supplement", title, url: "" };
+  return { file, key, kind: "supplement", title, url: repositoryFiles + file };
 }
 
 async function main() {
@@ -301,93 +284,46 @@ async function printBody(browser, htmlPath, pdfPath) {
     viewport: { height: 1200, width: 900 },
   });
   await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });
-  await page.evaluate((siteUrl) => {
-    for (const article of document.querySelectorAll(".document")) {
-      const prefix = article.getAttribute("data-key");
-      const ids = new Map();
-      for (const element of article.querySelectorAll("[id]")) {
-        const oldId = element.id;
-        const nextId = `${prefix}-${oldId}`;
-        ids.set(oldId, nextId);
-        element.id = nextId;
-      }
-      for (const link of article.querySelectorAll('a[href^="#"]')) {
-        const target = link.getAttribute("href").slice(1);
-        if (ids.has(target)) link.setAttribute("href", `#${ids.get(target)}`);
-      }
-      for (const element of article.querySelectorAll(
-        "svg, svg *, [aria-labelledby], [aria-describedby]",
-      )) {
-        for (const attribute of ["aria-labelledby", "aria-describedby"]) {
-          const references = element.getAttribute(attribute);
-          if (references)
-            element.setAttribute(
-              attribute,
-              references
-                .split(/\s+/)
-                .map((id) => ids.get(id) || id)
-                .join(" "),
-            );
-        }
-        for (const attribute of [
-          "marker-start",
-          "marker-mid",
-          "marker-end",
-          "clip-path",
-          "mask",
-          "filter",
-          "fill",
-          "stroke",
-        ]) {
-          const reference = element
-            .getAttribute(attribute)
-            ?.match(/^url\(#(.+)\)$/);
-          if (reference && ids.has(reference[1]))
-            element.setAttribute(attribute, `url(#${ids.get(reference[1])})`);
-        }
-      }
-    }
-
-    for (const index of document.querySelectorAll(".concept-index")) {
-      const link = index.querySelector(".concept-reference-link");
-      if (link) {
-        const paragraph = document.createElement("p");
-        paragraph.className = "reading-concepts-link";
-        link.textContent = "Explore this reading’s concepts online";
-        paragraph.append(link);
-        index.closest(".document").append(paragraph);
-      }
-      index.remove();
-    }
-
-    for (const demo of document.querySelectorAll("[data-demo-anchor]")) {
-      const url =
-        demo.closest(".document")?.getAttribute("data-url") || siteUrl;
-      const callout = document.createElement("aside");
-      callout.className = "interactive-note";
-      const title = document.createElement("strong");
-      title.textContent = "Interactive lab";
-      const description = document.createElement("span");
-      description.textContent =
-        "This activity is available in the web edition.";
-      const link = document.createElement("a");
-      link.href = url;
-      link.textContent = url.replace(/^https:\/\//, "");
-      callout.append(title, description, link);
-      demo.replaceWith(callout);
-    }
-
+  await page.evaluate(() => {
     document
       .querySelectorAll(
-        ".paragraph-feedback-actions, .heading-anchor, .table-anchor, .figure-anchor, .optional-exercise-link",
+        ".concept-index, .book-exercise, .optional-exercise, .web-edition-only, .paragraph-feedback-actions, .heading-anchor, .table-anchor, .figure-anchor",
       )
       .forEach((element) => element.remove());
-    for (const link of document.querySelectorAll('a[href^="/"]')) {
-      link.href = `${siteUrl}${link.getAttribute("href")}`;
+    // Drop headings whose entire section consisted of online activities.
+    for (const heading of Array.from(
+      document.querySelectorAll("article.document > :is(h2, h3, h4)"),
+    ).reverse()) {
+      const next = heading.nextElementSibling;
+      if (
+        !next ||
+        (next.matches("h1, h2, h3, h4") && next.tagName <= heading.tagName)
+      )
+        heading.remove();
+    }
+    for (const demo of document.querySelectorAll("[data-demo-anchor]")) {
+      const paragraph = document.createElement("p");
+      const link = document.createElement("a");
+      link.href = new URL(
+        `#${demo.id}`,
+        demo.closest(".document").dataset.url,
+      ).href;
+      link.textContent = demo.querySelector("h3").textContent.trim();
+      paragraph.append("Online lab · ", link);
+      demo.replaceWith(paragraph);
     }
     for (const detail of document.querySelectorAll("details"))
       detail.open = true;
-  }, website);
+  });
+  const sourcePages = Object.fromEntries(
+    requirementDocuments[requirementVersion].map(({ document, file }) => [
+      repositoryFiles + file,
+      document === "common"
+        ? `${website}/project`
+        : `${website}/project/${document}`,
+    ]),
+  );
+  await page.evaluate(connectReadingLinks, { siteUrl: website, sourcePages });
   await page.emulateMedia({ media: "print" });
   await page.pdf({
     outline: true,
@@ -397,6 +333,77 @@ async function printBody(browser, htmlPath, pdfPath) {
     tagged: true,
   });
   await page.close();
+}
+
+function connectReadingLinks({ siteUrl, sourcePages }) {
+  // Index only the passages retained for print. Section names can repeat across readings.
+  const readings = new Map();
+  const articles = document.querySelectorAll("article.document[data-url]");
+  const canonicalPage = (url) => {
+    const page = url.origin + url.pathname.replace(/\/(?:index\.html)?$/, "");
+    return sourcePages[page] || page;
+  };
+  for (const article of articles) {
+    const prefix = article.dataset.key;
+    const ids = new Map();
+    for (const element of article.querySelectorAll("[id]")) {
+      const oldId = element.id;
+      const nextId = `${prefix}-${oldId}`;
+      ids.set(oldId, nextId);
+      element.id = nextId;
+    }
+    readings.set(canonicalPage(new URL(article.dataset.url)), { article, ids });
+    for (const element of article.querySelectorAll(
+      "svg, svg *, [aria-labelledby], [aria-describedby]",
+    )) {
+      for (const attribute of ["aria-labelledby", "aria-describedby"]) {
+        const references = element.getAttribute(attribute);
+        if (references)
+          element.setAttribute(
+            attribute,
+            references
+              .split(/\s+/)
+              .map((id) => ids.get(id) || id)
+              .join(" "),
+          );
+      }
+      for (const attribute of [
+        "marker-start",
+        "marker-mid",
+        "marker-end",
+        "clip-path",
+        "mask",
+        "filter",
+        "fill",
+        "stroke",
+      ]) {
+        const reference = element
+          .getAttribute(attribute)
+          ?.match(/^url\(#(.+)\)$/);
+        if (reference && ids.has(reference[1]))
+          element.setAttribute(attribute, `url(#${ids.get(reference[1])})`);
+      }
+    }
+  }
+
+  for (const article of articles) {
+    for (const link of article.querySelectorAll("a[href]")) {
+      const href = link.getAttribute("href");
+      const url = new URL(
+        href,
+        href.startsWith("/") ? siteUrl : article.dataset.url,
+      );
+      const reading = readings.get(canonicalPage(url));
+      const target = url.hash
+        ? reading?.ids.get(decodeURIComponent(url.hash.slice(1)))
+        : reading?.article.id;
+      // Preserve the exact online URL for interactive, omitted or parameterized content.
+      link.setAttribute(
+        "href",
+        target && !url.search ? `#${target}` : url.href,
+      );
+    }
+  }
 }
 
 function renderBody(groupDefinitions, documents, coverSvg, figureCss) {
@@ -491,7 +498,7 @@ function run(command, args) {
 const printCss = String.raw`
   @page {
     size: 7.5in 10in;
-    margin: 0.7in 0.66in 0.72in;
+    margin: 0.7in 45pt 0.72in;
 
     @bottom-right {
       color: #61716b;
@@ -526,6 +533,8 @@ const printCss = String.raw`
   html { background: #fff; }
   body { margin: 0; }
   main { display: block; }
+  /* Keep the 48pt text margin while allowing full-width rules to paint inside Chromium's page clip. */
+  .title-page, .contents, article.document { margin-inline: 3pt; }
 
   .cover-page {
     break-after: page;
@@ -535,6 +544,7 @@ const printCss = String.raw`
     width: 7.5in;
   }
   .cover-page svg { display: block; height: 10in; width: 7.5in; }
+  .cover-page #cover-clip rect { rx: 0; }
 
   a { color: #0b6f67; text-decoration-color: #8dbab5; text-underline-offset: 0.12em; }
   p, li { orphans: 3; widows: 3; }
@@ -621,7 +631,6 @@ const printCss = String.raw`
   .chapter-history > div { display: contents; }
   .chapter-history dt { color: var(--muted); font-size: 7.5pt; font-weight: bold; letter-spacing: 0.045em; text-transform: uppercase; }
   .chapter-history dd { margin: 0; font-variant-numeric: tabular-nums; }
-  .reading-concepts-link { break-before: avoid; font: 9pt/1.3 var(--font-ui); margin: 1em 0 0; }
   .part { border-top: 8px solid #0f766e; padding-top: 0.28in; }
   .part > h1 { font-size: 34pt; }
   .part > .chapter-kicker { margin-top: 0; }
@@ -640,20 +649,6 @@ const printCss = String.raw`
   }
   .section-divider h1 { color: #fff; font-size: 39pt; margin: 0.15em 0 0; max-width: 5.5in; }
   .section-divider p { color: #5dd5c8; }
-
-  .interactive-note {
-    background: #edf5f2;
-    border-left: 4px solid #0f766e;
-    break-inside: avoid;
-    display: grid;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 8.5pt;
-    gap: 0.08em;
-    margin: 0.85em 0;
-    padding: 0.62em 0.75em;
-  }
-  .interactive-note strong { color: #0b6f67; font-size: 9pt; }
-  .interactive-note a { overflow-wrap: anywhere; }
 
   .paragraph-feedback-actions, .heading-anchor, .table-anchor, .figure-anchor { display: none !important; }
   [data-comment-target] { scroll-margin-top: 0; }

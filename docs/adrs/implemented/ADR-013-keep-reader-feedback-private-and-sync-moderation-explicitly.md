@@ -14,12 +14,14 @@ Making every comment public or letting local edits silently change remote record
 ## Decision
 
 Attach feedback to stable paragraph identities or chapter reflection prompts.
+Paragraph feedback belongs to the page on which it was submitted.
+Project briefs, their archived editions and case studies have distinct page identities so moderation returns to the passage the reader saw.
 Use GitHub OAuth for feedback identity and Cloudflare KV for deployed comments; use a separate local feedback file when editing.
 Ordinary readers see their own comments and replies, while designated moderators can review all feedback.
 Only explicitly featured notes are published to anonymous readers.
 
 Anonymous presentation in the teacher interface does not remove the retained underlying identity used for abuse handling.
-Moderation supports replies, reasons, resolution, hiding, and curated public notes, with a separate all-chapter dashboard.
+Moderation supports replies, reasons, resolution, hiding, and curated public notes, with one dashboard across these pages.
 Acknowledged threads leave the open queue and remain visible to their authors at the passage.
 Keep server-side write checks and the implemented feedback rate limits; proposed hardening remains separate from implemented protection.
 

@@ -60,7 +60,10 @@ const fixture = {
   ],
 };
 
-function workerFixture(resolve = false) {
+function workerFixture(
+  resolve = false,
+  extraIssues: Record<string, (typeof openIssue)[]> = {},
+) {
   const storageCalls: string[] = [];
   const resolutions = new Map<string, object>();
   const env = {
@@ -79,8 +82,11 @@ function workerFixture(resolve = false) {
     COMMENTS_KV: {
       async get(key: string) {
         storageCalls.push(key);
+        const chapter = key.slice("comments:".length);
         return (
-          fixture[key.slice("comments:".length) as keyof typeof fixture] ?? null
+          extraIssues[chapter] ??
+          fixture[chapter as keyof typeof fixture] ??
+          null
         );
       },
       async list(options?: { prefix?: string; cursor?: string }) {
@@ -99,7 +105,9 @@ function workerFixture(resolve = false) {
         storageCalls.push("list");
         return options?.cursor
           ? {
-              keys: [{ name: "comments:retired-chapter" }],
+              keys: ["retired-chapter", ...Object.keys(extraIssues)].map(
+                (chapter) => ({ name: `comments:${chapter}` }),
+              ),
               list_complete: true as const,
             }
           : {
@@ -386,6 +394,48 @@ for (const era of ["modern", "legacy"] as const) {
     }
   });
 }
+
+test("private feedback points to the exact published book, project edition and case passage", async () => {
+  const paths = {
+    establish: "/parts/establish/",
+    "page--project": "/project/",
+    "page--project--establish": "/project/establish/",
+    "page--project--requirements--2026-12-v4--establish":
+      "/project/requirements/2026-12-v4/establish/",
+    "page--case-studies": "/case-studies/",
+    "page--case-studies--kirjolab": "/case-studies/kirjolab/",
+  };
+  const extraIssues = Object.fromEntries(
+    Object.keys(paths).map((chapter) => [chapter, [{ ...openIssue, chapter }]]),
+  );
+  const { env } = workerFixture(false, extraIssues);
+  const client = new Client({ name: "feedback-passages", version: "1" });
+  await client.connect(
+    new StreamableHTTPClientTransport(endpoint, {
+      requestInit: { headers: { authorization } },
+      fetch: (input, init) => worker.fetch(new Request(input, init), env),
+    }),
+    { prior: { kind: "legacy" } },
+  );
+  try {
+    const result = await client.callTool({
+      name: "list_feedback",
+      arguments: {},
+    });
+    const issues = result.structuredContent?.issues as {
+      chapter: string;
+      passageUrl: string;
+    }[];
+    for (const [chapter, path] of Object.entries(paths)) {
+      assert.equal(
+        issues.find((issue) => issue.chapter === chapter)?.passageUrl,
+        `${endpoint.origin}${path}#p-example`,
+      );
+    }
+  } finally {
+    await client.close();
+  }
+});
 
 test("the owner can resolve individual issues without changing chapter comments or previous resolutions", async () => {
   const { env, resolutions, storageCalls } = workerFixture(true);

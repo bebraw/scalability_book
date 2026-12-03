@@ -186,31 +186,39 @@ test("a phone reader can use the outline and leave a case from inside the articl
 });
 
 test.describe("optional prose exercises", () => {
-  const appendix = "/appendices/evaluating-agentic-workflows/";
-  const navigatorId = "optional-exercise-write-with-an-agent-as-navigator";
-  const navigatorTitle = "Optional exercise — Write with an agent as navigator";
+  const architecture = "/chapters/architecture/";
+  const cacheId = "local-practice-http-caching";
+  const cacheTitle =
+    "Optional exercise — Check what the browser reuses from its HTTP cache";
 
   test("opens the exercise when following a saved chapter link or changing the fragment", async ({
     page,
   }) => {
-    await page.goto("/chapters/scalable-development/");
-    await page.locator(`.prose a[href="${appendix}#${navigatorId}"]`).click();
-    await expect(page).toHaveURL(appendix + "#" + navigatorId);
+    await page.goto("/concepts/#cache");
+    await page
+      .getByRole("link", {
+        name: "Local practice: implement HTTP cache policy",
+      })
+      .click();
+    await expect(page).toHaveURL(architecture + "#" + cacheId);
 
-    const navigatorLink = page.getByRole("link", {
-      name: "Navigator Agent pattern",
+    const cache = page.locator("details", {
+      has: page.locator("summary", { hasText: cacheTitle }),
     });
-    await expect(navigatorLink).toBeInViewport();
-
-    const challengeId = "optional-exercise-challenge-an-explanation";
-    const challenge = page.locator("details", {
-      has: page.locator("summary", { hasText: "Challenge an explanation" }),
-    });
-    await expect(challenge).toHaveJSProperty("open", false);
-    await page.goto(appendix + "#" + challengeId);
     await expect(
-      challenge.getByRole("link", {
-        name: "work through the fixture yourself",
+      cache.getByRole("link", { name: "course workspace" }),
+    ).toBeInViewport();
+
+    const ownership = page.locator("details", {
+      has: page.locator("summary", {
+        hasText: "What do the teams mean by closed?",
+      }),
+    });
+    await expect(ownership).toHaveJSProperty("open", false);
+    await page.goto(architecture + "#when-two-teams-say-closed");
+    await expect(
+      ownership.getByRole("link", {
+        name: "Optional reading on the cost of alignment",
       }),
     ).toBeVisible();
   });
@@ -221,28 +229,28 @@ test.describe("optional prose exercises", () => {
     test("keeps the task discoverable and its instructions keyboard accessible outside the chapter outline", async ({
       page,
     }) => {
-      await page.goto(appendix);
+      await page.goto(architecture);
       const exercise = page.locator("details", {
-        has: page.locator("summary", { hasText: navigatorTitle }),
+        has: page.locator("summary", { hasText: cacheTitle }),
       });
       const summary = exercise.locator("summary");
       const bodyLink = exercise.getByRole("link", {
-        name: "Navigator Agent pattern",
+        name: "course workspace",
       });
       await expect(summary).toBeVisible();
       await expect(bodyLink).toBeHidden();
       const outline = page.locator(".local-toc");
       await expect(
-        outline.locator('a[href="#evaluate-a-planning-interface"]'),
+        outline.locator('a[href="#caching-coordinates-controlled-copies"]'),
       ).toHaveCount(1);
-      await expect(outline.locator(`a[href="#${navigatorId}"]`)).toHaveCount(0);
+      await expect(outline.locator(`a[href="#${cacheId}"]`)).toHaveCount(0);
 
       await summary.press("Enter");
       await expect(bodyLink).toBeVisible();
       await summary.press("Space");
       await expect(bodyLink).toBeHidden();
 
-      await page.goto(appendix + "#" + navigatorId);
+      await page.goto(architecture + "#" + cacheId);
       await expect(bodyLink).toBeInViewport();
     });
   });

@@ -5,6 +5,29 @@ test.use({
   contextOptions: { reducedMotion: "no-preference" },
 });
 
+test("retired reading bookmarks land on the relevant chapter passage", async ({
+  page,
+}) => {
+  for (const [bookmark, passage] of [
+    [
+      "/case-studies/temper/",
+      "/chapters/scalable-development/#temper-scheduler",
+    ],
+    [
+      "/case-studies/modern-web-guidance/#the-guidance-has-an-evaluation-loop",
+      "/chapters/scalable-development/#checking-a-logout-dialog",
+    ],
+    [
+      "/appendices/evaluating-agentic-workflows",
+      "/chapters/benchmarking/#observe-the-agentic-workflow-too",
+    ],
+  ]) {
+    await page.goto(bookmark);
+    await expect(page).toHaveURL(passage);
+    await expect(page.locator(":target")).toBeAttached();
+  }
+});
+
 for (const width of [390, 1024, 1440]) {
   test(`header and footer lead directly to the chapter list at ${width}px`, async ({
     page,

@@ -50,7 +50,6 @@ Distinguish measured results, predictions, and illustrative examples, and retain
 Let the reviewer inspect a changed assumption and explain what would make an option unsuitable before asking for a decision.
 Record the selected option, rationale, remaining uncertainty, and decision owner in the existing change description or ADR when its criteria apply.
 Use comprehension, later corrections, and total preparation/review effort to judge whether the comparison helped.
-The [planning-interface exercise](../book/04_appendices/A_evaluating_agentic_workflows.md#evaluate-a-planning-interface) provides a more formal optional comparison.
 
 Serve any HTML comparison from a dedicated loopback directory and inspect it using the same workflow as the highlighted report.
 

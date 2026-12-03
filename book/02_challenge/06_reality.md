@@ -67,6 +67,7 @@ Treat each reported number as evidence about that system and use the transfer qu
 ::caption[Documented web incidents interpreted as failed assumptions and recovery questions.]
 ::label[table:documented-web-reality-cases]
 
+% Web edition only
 For optional practice, choose an incident and identify where a prepared control could first have interrupted propagation.
 
 :citet[yuan2014failures] examined 198 severe, developer-confirmed failures in five distributed data systems, including 48 classified as catastrophic.
@@ -172,6 +173,7 @@ Before declaring **recovery complete**, check replica lag, cache freshness, queu
 
 A team can merge a fix, publish a release, and still have users running the affected version.
 The practitioner critique [Everybody's Lost Their Minds](https://www.netmeister.org/blog/everybodys-lost-their-minds.html) argues that getting affected systems updated can remain the limiting step even when vulnerability discovery and patch preparation become faster.
+% Web edition only
 Trace one fix from release to deployment.
 Where does it wait, who owns the update, and how can they tell which systems have received it?
 Give your agent the [remediation starting point](/explore/verify-remediation/agent.md), or [inspect the runtime inventory yourself](/explore/verify-remediation/).
@@ -198,11 +200,13 @@ Then propose one bounded response and name its new obligation.
 For example, limiting admitted work makes some rejection explicit; it does not create capacity or establish which requests should receive priority.
 Deduplication can prevent another duplicate under its key and transaction contract; it does not undo damage already committed.
 
+% Web edition only
 For optional execution, use `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) to inspect a failure after the effect but before the worker records completion.
 That experiment addresses the retry boundary; it does not reproduce the invented service's load or tenant scheduling.
 
 {{ import "exercise:pressure-retries" }}
 
+% Web edition only
 Before revealing the worked answer, explain which promised effect your verdict depends on.
 Then change one assumption: suppose the second record is only a diagnostic request log, while the contract's activity event is recorded once.
 Would your verdict change, and what makes those records different?

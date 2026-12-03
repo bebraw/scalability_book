@@ -3,7 +3,7 @@
 ### 5 ECTS scope guidance moved from reader content
 
 The three numbered chapters in this part are the required Compare reading.
-Use deeper workflow, security, scalability-model, and durable-workflow appendices as references for the specific decision being tested rather than as an additional survey syllabus.
+Use the scalability-model and durable-workflow appendices when a team needs them for a particular decision.
 
 The project ceiling is one bounded fleet implementation C, one implemented and remeasured scaling response in the selected application, one realistic deployment, and one final evidence-based decision.
 The target architecture may contain clearly labeled proposals beyond that experiment; students are not expected to build every mechanism they can justify conceptually.
@@ -12,7 +12,6 @@ Preserve a negative result when it is informative instead of spending the remain
 - Frame the part as fortifying both the system and the development process.
   The central claim could be: scalable systems need technical capacity, but they also need boundaries, feedback loops, conventions, and review practices strong enough to absorb parallel human and machine work.
 - Use the environment published for the course run as the concrete tool for this part.
-  Appendix D's Pi extension example is an optional code-reading exercise, not an implicit tool assignment.
 - Teach explicit context, scoped capabilities, cancellation, and reviewable traces through the assigned harness.
   Students should identify where each control is enforced and what the trace can establish.
 - Connect the assigned harness to the comparison: large-model single agent for implementation A, small-model single agent for implementation B, and an explicitly designed fleet for implementation C.

@@ -34,4 +34,3 @@ Keep the findings in existing evaluation notes; this activity adds no required p
 ## Further reading
 
 [Daniel Lemire's ephemeral-testing proposal](https://lemire.me/blog/2026/10/05/ephemeral-testing/) uses disposable downstream applications to probe a maintained component.
-[Appendix A](/appendices/evaluating-agentic-workflows/#probe-an-api-with-temporary-clients) connects the method to independent checks and retained regression evidence.

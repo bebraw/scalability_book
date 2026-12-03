@@ -57,6 +57,7 @@ import { writeDirectoryZip } from "./lib/zip.ts";
 import { writeLabSourceDownloads } from "./lib/lab-downloads.ts";
 import { writeCourseDiaryDownloads } from "./lib/course-diary-download.ts";
 import { writeProjectStarterDownload } from "./lib/project-starter-download.ts";
+import { feedbackPageKey } from "../shared/feedback-pages.ts";
 import { branchPreviewOrigin } from "./lib/starter-book-links.ts";
 import { getBrowserBuildTargets } from "./lib/browser-targets.ts";
 import {
@@ -109,7 +110,7 @@ const templates = await loadTemplates({
   siteIndex: "layouts/siteIndex.html",
 });
 const navigationScripts = ["/book-nav.js", "/toc-highlight.js"];
-const commonBookScripts = [...navigationScripts, "/comments.js"];
+const readingScripts = [...navigationScripts, "/comments.js"];
 const demoStylesheet = "/styles/demos.css";
 const editorScripts = ["/vendor/easymde/easymde.min.js", "/editor.js"];
 const developmentScripts = includeEditor ? ["/dev-reload.js"] : [];
@@ -471,7 +472,7 @@ for (const [index, page] of readingPages.entries()) {
   const previous = page.kind === "guide" ? undefined : bookPages[index - 1];
   const next = bookPages[index + 1];
   const pageScripts = [
-    ...commonBookScripts,
+    ...readingScripts,
     "/concepts.js",
     ...(page.source.includes('import "exercise:') ? ["/exercises.js"] : []),
     ...(hasDemoInclude(page.source) ? ["/demo-anchors.js"] : []),
@@ -604,11 +605,12 @@ await writePage(
   "admin/feedback/index.html",
   renderer.renderLayout({
     title: `Reader feedback - ${config.title}`,
-    description: "Review feedback and comments from across the book.",
+    description:
+      "Review feedback on the book, project briefs and case studies.",
     currentUrl: "/admin/feedback/",
     stylesheets: ["/styles/feedback-admin.css"],
     scripts: ["/feedback-admin.js", ...developmentScripts],
-    children: renderFeedbackAdminPage(readingPages),
+    children: renderFeedbackAdminPage(),
   }),
 );
 
@@ -667,7 +669,7 @@ for (let index = 0; index < projectSpecifications.length; index++) {
       description: specification.summary,
       currentUrl: specification.url,
       stylesheets: ["/styles/project.css"],
-      scripts: [...navigationScripts, "/concepts.js", ...developmentScripts],
+      scripts: [...readingScripts, "/concepts.js", ...developmentScripts],
       children: renderProjectPage({
         content: rendered.content,
         next,
@@ -703,7 +705,7 @@ for (const edition of archivedRequirements) {
         description: `Archived course requirements ${edition.version}.`,
         currentUrl: specification.url,
         stylesheets: ["/styles/project.css"],
-        scripts: navigationScripts,
+        scripts: readingScripts,
         children: renderProjectPage({
           content: rendered.content,
           specification,
@@ -726,7 +728,7 @@ await writePage(
       "Evidence-rich project histories about application and development-system scalability.",
     currentUrl: "/case-studies/",
     stylesheets: ["/styles/case-studies.css"],
-    scripts: developmentScripts,
+    scripts: ["/comments.js", ...developmentScripts],
     children: renderCaseStudyIndex(caseStudies),
   }),
 );
@@ -750,7 +752,7 @@ for (const caseStudy of caseStudies) {
       description: caseStudy.summary,
       currentUrl: caseStudy.url,
       stylesheets: ["/styles/case-studies.css"],
-      scripts: [...navigationScripts, "/concepts.js", ...developmentScripts],
+      scripts: [...readingScripts, "/concepts.js", ...developmentScripts],
       children: renderCaseStudyPage(caseStudy, rendered),
     }),
   );
@@ -976,9 +978,32 @@ ${content}
 </main>`;
 }
 
-function renderFeedbackAdminPage(pages) {
+function renderFeedbackAdminPage() {
+  const pages = [
+    ...readingPages,
+    ...projectSpecifications.map(({ title, url }) => ({
+      title: `Project · ${title}`,
+      url,
+    })),
+    ...archivedRequirements.flatMap(({ version, documents }) =>
+      documents.map(({ document, url }) => ({
+        title: `Project · ${projectSpecificationDefinitions.find((brief) => brief.phase === document).label} (${version})`,
+        url,
+      })),
+    ),
+    { title: "Case studies", url: "/case-studies/" },
+    ...caseStudies.map(({ title, url }) => ({ title: `Case · ${title}`, url })),
+  ];
+  const keys = new Set<string>();
   const chapterData = JSON.stringify(
-    pages.map(({ label, slug, title, url }) => ({ label, slug, title, url })),
+    pages.map(({ title, url }) => {
+      const slug = feedbackPageKey(url);
+      if (!slug) throw new Error(`Invalid feedback page URL: ${url}`);
+      if (keys.has(slug))
+        throw new Error(`Duplicate feedback page key: ${slug}`);
+      keys.add(slug);
+      return { slug, title, url };
+    }),
   ).replaceAll("<", "\\u003c");
 
   return `<main class="feedback-admin-page" id="content" data-feedback-admin>
@@ -1007,7 +1032,7 @@ function renderFeedbackAdminPage(pages) {
       <article>
         <span>All feedback</span>
         <strong data-feedback-metric="total">0</strong>
-        <small>Across the book</small>
+        <small>Across all pages</small>
       </article>
       <article>
         <span>Archived</span>
@@ -1015,7 +1040,7 @@ function renderFeedbackAdminPage(pages) {
         <small>Resolved issues</small>
       </article>
       <article>
-        <span>Active chapters</span>
+        <span>Active pages</span>
         <strong data-feedback-metric="chapters">0</strong>
         <small>With responses</small>
       </article>
@@ -1029,7 +1054,7 @@ function renderFeedbackAdminPage(pages) {
         </div>
         <label class="feedback-search-field">
           <span>Search</span>
-          <input type="search" name="query" placeholder="Comment, author, or chapter" autocomplete="off" />
+          <input type="search" name="query" placeholder="Comment, author, or page" autocomplete="off" />
         </label>
         <div class="feedback-filter-grid">
           <label>
@@ -1049,9 +1074,9 @@ function renderFeedbackAdminPage(pages) {
             </select>
           </label>
           <label>
-            <span>Chapter</span>
+            <span>Page</span>
             <select name="chapter">
-              <option value="all">All chapters</option>
+              <option value="all">All pages</option>
             </select>
           </label>
         </div>
@@ -1087,6 +1112,7 @@ function renderProjectPage({
   return renderHtmlisp(templates.projectPage, {
     content,
     currentBrief: !archivedEdition,
+    feedbackKey: feedbackPageKey(specification.url),
     downloadUrl: specification.downloadUrl,
     movedSections: archivedEdition
       ? ""
@@ -1195,11 +1221,19 @@ function renderCaseStudyIndex(caseStudyEntries) {
     )
     .join("\n");
 
-  return renderHtmlisp(templates.caseStudyIndex, { caseStudyCards });
+  return renderHtmlisp(templates.caseStudyIndex, {
+    caseStudyCards,
+    feedbackKey: feedbackPageKey("/case-studies/"),
+    introduction: renderMarkdown(
+      "Longer project histories that support the book without interrupting its main argument.",
+      { number: "" },
+    ).content,
+  });
 }
 
 function renderCaseStudyPage(caseStudy, rendered) {
   return renderHtmlisp(templates.caseStudyPage, {
+    feedbackKey: feedbackPageKey(caseStudy.url),
     navigation: renderer.renderNavigation({
       label: "Case study navigation",
       contentsHeading: "Case study",
@@ -1241,6 +1275,12 @@ function renderProjectPaginationLink(specification, direction) {
 
 function renderProjectMarkdown(specification, source) {
   // Put optional help beside the task while preserving each edition's signed-off source.
+  if (specification.phase === "introduction") {
+    source = source.replace(
+      "[Appendix D's review of contribution policies](/appendices/agent-system-security/#external-contribution-policies)",
+      "[The contribution-policy guide](/appendices/agent-system-security/#external-contribution-policies)",
+    );
+  }
   if (specification.phase === "compare") {
     source = source.replace(
       /^### Validate one realistic deployment$/m,

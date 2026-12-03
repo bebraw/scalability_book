@@ -5,14 +5,9 @@ How quickly the team can deliver changes depends on who can check the work, expl
 
 ## What is an agent?
 
-In classical AI, an agent observes an environment, chooses an action, and uses its effects to decide what to do next.
-The model applies both to physical robots and to programs acting in information environments :citep[poole2023artificial].
-
-Here, a **[coding agent](/concepts/#agent)** uses a large language model (LLM) to work toward a requested outcome in a development environment.
-The model chooses a tool action, observes the result, and decides what to do next.
-Some practitioners also include workflows in which the next action is predefined.
-The **[agent harness](/concepts/#agent-harness)** supplies context and tools, invokes the model, keeps the session state, and returns the results of each action to the model.
-Software-engineering agent research describes related perception, memory, and action modules around the LLM :citep[wang2025agentsse].
+An agent observes its environment, chooses an action and uses the result to decide what to do next :citep[poole2023artificial].
+A **[coding agent](/concepts/#agent)** uses a large language model (LLM) to choose actions such as reading a file, editing code or running a check.
+Its **[agent harness](/concepts/#agent-harness)** gives the model context, runs permitted tools, keeps the session state and returns each result.
 
 :ref[table:coding-agent-anatomy]{text="The table below"} shows the parts a developer can tune.
 
@@ -54,9 +49,8 @@ The change is that a probabilistic tool-using system can perform more of the imp
 ::caption[Three development patterns that can coexist in one project.]
 ::label[table:development-approaches-history]
 
-[Iterative development](https://agilemanifesto.org/), [model-driven generation](https://www.omg.org/mda/), and [executable behavior examples](https://dannorth.net/introducing-bdd/) can all contribute to an agent-assisted workflow.
-The event tracker could use BDD scenarios to define acceptance, generate an API client from a schema, and delegate implementation to an agent.
-Across these patterns, a requested outcome still has to become a checked change someone can maintain.
+The event tracker could use an executable example to define acceptance, generate an API client from a schema and delegate implementation to an agent.
+A teammate still has to check the change and decide whether to accept it.
 
 Consider a support report about a duplicate record.
 One route is for a support specialist to reproduce the problem, a developer to write a fix, and a teammate to review it.
@@ -76,14 +70,9 @@ The check closes a [feedback loop](/concepts/#feedback-loop) when its result gui
 The agent harness runs the model and its tools.
 The [project harness](/concepts/#harness) supplies the agreed format and the checks the agent can run against it.
 
-Osmani's practitioner account and IBM's industry explainer frame the practice around systems that direct agent work with less repeated human prompting :citep[osmani2026loop,belcic2026loop].
-An exploratory research preprint uses a narrower definition requiring scheduled or event-triggered recurring runs :citep[lulla2026loop].
-Here, the term also covers bounded goal-driven iteration within a session, with people participating in feedback and acceptance.
-Schedules and fleets are optional choices; neither establishes that a loop is useful.
-
-For each loop, name its trigger, goal, allowed actions, state owner, evidence, resource budget, and conditions for success, unsuccessful termination, or human escalation.
-Retained progress should distinguish attempted work from verified outcomes so another iteration does not silently repeat a failed approach or treat an unchecked patch as complete.
-The [research discussion in Appendix A](/appendices/evaluating-agentic-workflows/#research-behind-loop-engineering) separates adoption evidence from experiments on refinement and repair.
+One reason to design a loop is to spare people from giving the same instructions at every step :citep[osmani2026loop].
+For the exporter, agree on what the agent may change, which checks it can run and when it should stop or ask for help.
+Record the failed check as well as the repair so the next contributor can see what changed.
 
 ### Constrain, generate, validate, revise
 
@@ -110,83 +99,40 @@ The person accepting the change takes responsibility for it and should be able t
 ::caption[The constrain–generate–validate–revise loop and the evidence that advances each stage.]
 ::label[table:agent-development-loop]
 
-**Constrain.** State the outcome, relevant context, allowed variation, budget, forbidden effects, [acceptance criteria](/concepts/#acceptance-criteria), and escalation rule.
-Preserve recurring constraints in project instructions such as `AGENTS.md`.
-Treat initial requirements as hypotheses that interaction with a prototype may refine :citep[brooks1987silver].
-Programming also builds the understanding needed to explain and change the system :citep[naur1985theory].
+**Constrain.** Agree on [acceptance criteria](/concepts/#acceptance-criteria).
+Which events may this reader export, and which two fields belong in each row?
+Write down an example before the agent sees the task.
+Keep recurring constraints in project instructions such as `AGENTS.md`.
 
-**Generate.** Choose the model and harness using evidence from representative work.
-Runtime configuration, context, tools, hardware, routing, and fallback can change the outcome, cost, and data exposure.
-[Appendix A](/appendices/evaluating-agentic-workflows/#qualify-the-served-configuration) explains how to identify the configuration that actually served a task.
-Focused retrieval can reduce irrelevant context, but lossy views can hide decisive facts; keep important raw output retrievable and test the reduction policy.
+**Generate.** Give the agent the example and the command for checking its patch.
+Record the model and tools that actually ran.
+If a teammate asks for an event ID and the agreed header is `title,location`, the agent has reached an **escalation rule**.
+The person who owns the format must decide whether to add the column.
+If they agree, update the expected header before changing the exporter.
 
-Feedback starts while the agent is writing the exporter.
-A quick check parses a row with the unquoted title `Build, measure, learn` and finds four fields where the contract calls for two.
-The agent can fix the quoting and rerun the check immediately.
-At validation you still [inspect the actual download](#constraint-feedback-through-an-actual-export).
-
-An **escalation rule** tells the agent when the next step needs a human decision.
-Suppose a teammate wants to distinguish otherwise identical events, but the agreed CSV header is `title,location`.
-Before adding a column, pause and ask the person who owns the export: “Should the file keep its two columns, or may I add the event ID?” Keep the two-column format unless the owner approves the change.
-If they approve it, update the specification and expected header before editing the exporter.
-
-**Validate.** Check the candidate against the intended behavior and inspect the artifact the user will consume.
-The [Webernetes case](/case-studies/webernetes/) compares behavior with an independent implementation; [Slideotter](/case-studies/slideotter/) checks geometry and rendered output.
-Agent-generated checks need scrutiny too.
-In one workshop report, screenshot tests did not exercise the application, supposed passkey authentication accepted a username, and stored data disappeared after restart :citep[talwar2026llms].
-Those failures suggest concrete checks: launch the real application, challenge authentication, and verify persistence across restart.
-
-Two recent preprints distinguish tests that miss a defect from tests that preserve it.
-In a coverage-guided regression-testing study, some generated tests passed an implementation with a seeded fault and failed the reference implementation: the assertion encoded the faulty behavior :citep[charoosaei2026regression].
-The study selected artificial faults that survived existing tests and rewarded generated tests for passing the faulty implementation; its results do not estimate how often production bugs are preserved by all test-generation methods.
-TestSuiteBench instead generated tests from detailed specifications and found valid tests that missed targeted defects, including a multiple-file requirement tested with only one file :citep[egashira2026testsuitebench].
-A reviewer can ask two questions of either test.
+**Validate.** Parse the file that the user downloads.
+Compare its rows with the fields and events you agreed the reader could export.
+Ask two questions about the test itself.
 Where did the expected result come from?
-Which wrong implementation would the test reject?
+Which wrong implementation would it reject?
+In TestSuiteBench, one generated test for a multiple-file requirement used a single file.
+An implementation that ignored every file after the first could still pass :citep[egashira2026testsuitebench].
+::label[engineer-the-verification-loop]
 
-To investigate the second question, introduce a named fault you can reverse and see whether the test catches it.
-If the test catches the fault, you still have to judge how plausible that fault is and which other cases the requirement covers.
-A test should also tolerate correct changes.
-:citet[bromley2026tests] illustrates generated tests that copy implementation logic or accept either outcome; a complementary check is whether the same tests accept a behavior-preserving refactor.
-The concern-directed mutation lab lets you apply both checks to authorization, retry, or archived-state behavior: pass the baseline, fail the selected fault, and pass a variant that stores the events differently.
-Open `concern-directed-mutation/README.md` in the [course workspace](/downloads/labs/course-workspace.zip), or [study its source](https://github.com/bebraw/scalability_book/tree/main/labs/concern-directed-mutation).
+Clicking the question inside a logout dialog or the empty padding around it should leave the dialog open.
+Clicking the backdrop should dismiss it.
+One published check clicks text inside the dialog.
+Another looks for `getBoundingClientRect` and `.close()` in the script to see whether it includes a fallback.
+Those strings can occur in code that never runs.
+In a browser that needs the fallback, try all three clicks and observe which one closes the dialog. [Dialog checks](https://github.com/GoogleChrome/modern-web-guidance-src/blob/888035b5f606f5366e6c9226e6782ce49af83a6f/guides/ui-behaviors/light-dismiss-a-dialog/grader.ts)
+::label[checking-a-logout-dialog]
 
-**Revise.** Correct the candidate and preserve the lesson in requirements, tests, architectural decisions, or project instructions.
-The next attempt should begin with better information about the failure.
+You can try the same reasoning on the tracker.
+Introduce a reversible fault, see whether the test catches it, then check whether the test accepts a different implementation with the same correct behavior.
+The `concern-directed-mutation` lab in the [course workspace](/downloads/labs/course-workspace.zip) provides both variants.
 
-### Engineer the verification loop
-
-In a practitioner essay, :citet[osmani2026verification] emphasizes giving agents executable feedback during implementation.
-Verification is one part of loop engineering: decide what evidence justifies accepting the result.
-Agents can also construct machine-checked proofs, so verification effort need not remain fixed as implementation accelerates :citep[lucas2026formal].
-Separate whether the evidence is valid from whether it covers the intended behavior of the artifact that will run.
-The [proof-scope example in Appendix A](/appendices/evaluating-agentic-workflows/#check-what-a-proof-establishes) shows why both questions matter.
-
-For CSV export, observing a download establishes less than inspecting its rows against the permitted events and fields.
-An agent that writes both the exporter and its checks can repeat the same mistaken access rule in both.
-Ground expected results in the agreed contract and ask which plausible wrong outcome each check would reject.
-Keep failures reproducible, use focused checks during repair, and run broader checks before integration.
-
-Passing checks still leaves ownership, dependency boundaries, and future change costs to review.
-Judge a loop improvement by accepted behavior and the correction effort it requires, including failed attempts.
-[Appendix A](/appendices/evaluating-agentic-workflows/#design-the-verification-loop) develops check selection, failure preservation, and the limits of the evidence.
-
-### Field note — A predicate that matched the wrong row
-
-Jepsen's ParticleDB evaluation supplies a concrete example of checking behavior independently :citep[kingsbury2026particledb].
-The following adapts its small SQL reproduction:
-
-```sql
-CREATE TABLE records (id int PRIMARY KEY, value int);
-INSERT INTO records VALUES (4, 5), (5, 6);
-SELECT * FROM records WHERE 4 = 5;
-```
-
-The predicate is false, so the expected result is no rows.
-ParticleDB versions 1.1.4 through 1.1.17 instead treated this equality as a primary-key lookup and returned the row `(5, 6)`; the report records the defect as fixed by 1.1.18.4.
-Jepsen generated SQL, compared ParticleDB with PostgreSQL, and reduced disagreements to small examples, while distinguishing genuine defects from permissible semantic differences.
-This was a single-node evaluation, so the example establishes a version-specific query defect rather than a finding about replication.
-An assertion copied from the faulty query result would preserve the error; the independently justified empty result exposes it.
+**Revise.** Fix the exporter, repeat the failed check and run the broader checks before accepting the change.
+Leave the expected row and the command for the next contributor who changes the export format.
 
 ### Constraint feedback through an actual export
 
@@ -235,14 +181,13 @@ The [Agent Fleets chapter](/chapters/agent-fleets/#map-authority-and-acceptance)
 ::caption[Questions that separate an artifact's origin, endorsement, accountability, and evidence.]
 ::label[table:trust-questions]
 
-Bind acceptance decisions, checks, and known limits to the revision they concern.
-Perceived effort can influence quality judgments :citep[kruger2004effort], but time spent does not establish correctness.
+Bind the acceptance decision, checks and known limits to the revision they concern.
 
 ### Sustainable throughput requires ownership
 
-The ownership standard should follow the work's consequences and expected lifetime.
-A disposable experiment may need little maintenance; shared code makes others inherit the cost of understanding, operating, and correcting it—what Cory Doctorow calls [accretive work](https://pluralistic.net/2026/07/02/canonization/#operate-iterate-improve).
-Publishing an issue or patch also creates work for an external maintainer, so someone must own the claim and respond when it is wrong.
+A disposable experiment may need little maintenance.
+Once others use the work, someone has to understand it, operate it and correct it when it fails.
+That obligation also applies to an issue or patch submitted to another project's maintainer.
 
 > **Sustainability angle**
 >
@@ -261,43 +206,13 @@ The paper exercise needs no live data or deployment.
 
 ## Agent harnesses and workspaces
 
-The agent harness controls a model's context and tool loop.
-A development workspace can sit around one or more harnesses, helping a person start sessions, inspect changes, answer questions, and move between machines.
-Some products also supply the execution runtime or coordinate delegated work.
+A workspace is where you start a session, inspect a change and answer the agent's questions.
+The harness runs the model's tools.
+If you disconnect, whether the work continues depends on where that process runs.
+A separate checkout keeps edits apart, while the runtime's permissions determine which files and services the agent can access.
 
-For the course project, you do not need to install or compare any workspace in :ref[table:agent-workspace-examples]{text="the table below"}.
-If this is your first coding agent, start with the companion's [guided project launcher](/notebook/setup/#start-a-course-coding-project).
-Choose your phase and project directory; the launcher sets up and checks Codex for you.
-If you already use OpenCode or another harness, you can keep it: follow the [model and agent rules for your phase](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md), verify that its tools work, and record the configuration you used.
-
-Read the examples to see where each tool fits: which part keeps the session running, which executes the model's requests, and which lets you review the changes?
-The descriptions come from product documentation checked on November 3, 2026; they do not measure productivity or reliability.
-
-| Example                                                          | Responsibility illustrated                                                                                                                                                                              |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Herdr](https://herdr.dev/)                                      | Runs persistent terminals with local or SSH-connected access through [herdr-core](https://herdr.dev/core/) and its native app; the original [Herdr TUI](https://herdr.dev/tui/) uses a separate server. |
-| [T3 Code](https://t3.codes/)                                     | Presents several coding-agent harnesses through one interface, with per-thread branches, inline diff review, and commit/push/pull-request actions using existing accounts.                              |
-| [OpenChamber](https://docs.openchamber.dev/)                     | Provides a visual workspace around OpenCode, including parallel model runs and diff walkthroughs; it starts or connects to an [OpenCode server](https://docs.openchamber.dev/opencode-server/).         |
-| [Sesh](https://sesh.codes/)                                      | Brings persistent sessions on paired machines into one interface and surfaces questions and approvals across desktop and mobile clients.                                                                |
-| [OpenHands Agent Canvas](https://github.com/OpenHands/OpenHands) | Separates the user interface from Agent Server/SDK execution backends and an Automation Server for scheduled or event-driven work.                                                                      |
-
-::caption[Examples of interfaces, runtimes, and orchestration around coding agents; documented capabilities as of November 3, 2026.]
-::label[table:agent-workspace-examples]
-
-Persistence needs a precise failure boundary.
-Closing a client can leave work running on an awake host; host sleep, process failure, and machine restart are different events.
-For example, Herdr's native-app documentation says that closing the window leaves terminals running in herdr-core, but stopping that runtime or rebooting stops the programs; restored panes do not automatically resume the agents.
-The app and TUI have separate sessions, so their recovery claims cannot be used interchangeably.
-
-Likewise, a branch names a development history, while a worktree gives work a separate checkout.
-Neither alone restricts a process's filesystem, credential, or network access.
-Check the selected execution backend and permissions, and trace whether cancellation and approval decisions reach the actual worker.
-An interface that gathers several agents in one place still needs a coordination rule for shared files, dependencies, and acceptance; the [Agent Fleets chapter](/chapters/agent-fleets/#choose-a-coordination-structure) develops those decisions.
-
-If you decide to try another workspace, choose one concrete difficulty to investigate: losing sessions, switching between agents, finding blocked work, or understanding changes.
-Try one representative task and record the installed versions, where work and session state live, recovery after a client disconnect, and the effort required to inspect and accept the result.
-Count interruptions, failed attempts, and review effort alongside accepted outcomes.
-Whichever workspace you use, each project implementation still needs its own [setup instructions and repeatable checks](/project/procedures/#set-up-a-reproducible-build).
+For your first coding agent, the [guided project launcher](/notebook/setup/#start-a-course-coding-project) sets up and checks Codex for your chosen phase and directory.
+If you use another harness, follow the [model and agent rules for your phase](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record the configuration you used.
 
 ## The project harness
 
@@ -318,9 +233,6 @@ Can a teammate find the exporter, run its checks, and make a small change using 
 See the [project harness requirements](/project/procedures/#set-up-a-reproducible-build) for what another team should find in your repository.
 [vibe-template](https://github.com/bebraw/vibe-template) provides one example of keeping starter code, instructions, architecture rules, and validation together.
 The [Friction chapter](/chapters/friction/) develops fresh-checkout validation and the choice between focused and broader checks.
-
-An analysis of 3,864 public bug reports across Claude Code, Codex CLI, and Gemini CLI attributed 37.3% of root causes to API, integration, or configuration errors :citep[zhang2026pitfalls].
-That sample cannot describe every agent failure, but it gives a reason to inspect tool contracts, commands, and configuration when improving the workflow.
 
 ### Agents learn patterns from your codebase
 
@@ -344,7 +256,12 @@ The test runner and reviewer supply the evidence.
 Deterministic controls can encode a wrong or incomplete rule.
 The [Architecture chapter](/chapters/architecture/) develops the related controls around data representation and durable state changes.
 
-The [Temper case study](/case-studies/temper/) extends this pattern to agent-authored state machines and compares their verification boundary with Datadog's system testing and bounded live optimization.
+Consider the scheduler in Temper's Crucible application.
+When its check returns success, the runtime sends `CheckComplete` and the scheduler moves from `Checking` back to `Idle`.
+The code can log a failed request to trigger one job, continue with the others and still return success.
+To tell whether a particular job ran, check the job's execution record.
+In the tracker, what record would let you check that changing an item's state also recorded its activity event? [Scheduler transitions](https://github.com/nerdsane/temper/blob/d7927e6f4586b4968502836442af58aef86454c9/reference-apps/crucible/specs/crucible_scheduler.ioa.toml) · [Code that triggers the jobs](https://github.com/nerdsane/temper/blob/d7927e6f4586b4968502836442af58aef86454c9/reference-apps/crucible/wasm/crucible_scheduler_check/src/lib.rs)
+::label[temper-scheduler]
 
 :::details[Optional exercise — Can the revised patch ship?]
 
@@ -368,9 +285,9 @@ A real workflow should match the test result to B's revision and wait for B's ow
 Copying a complete starter repository into an existing project is usually too coarse.
 Package a reusable capability with its fit criteria, files, dependencies, integration instructions, checks, provenance, and update path so a project can adopt the practice without inheriting every source-template decision.
 
-The [Modern Web Guidance](/case-studies/modern-web-guidance/) case follows a guide for building a logout dialog and asks which browser checks would justify relying on its advice.
-Imported capabilities also create a trust boundary because instructions or bundled code may influence tools operating with the agent's authority.
-[Appendix D's imported-capability review](/appendices/agent-system-security/#imported-capabilities-are-development-dependencies) develops these security implications.
+Before adopting a guide, run a check against the behavior your users need, as in the [logout dialog example](#checking-a-logout-dialog).
+Review the bundled instructions and code as you would another development dependency.
+They can influence tools running with the agent's permissions. [OWASP on reviewing third-party agent skills](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#10-third-party-agent-skills)
 
 :::details[Optional exercise — Decide whether to adopt a project skill]
 
@@ -384,36 +301,24 @@ Keep a short adoption decision, its restrictions and remaining uncertainty in yo
 
 An agent can increase the arrival rate of candidate changes while comprehension, [review](/concepts/#review-budget), and integration remain constrained.
 The resulting backlog appears as large diffs, delayed review, shallow acceptance, rework, or [technical debt](/concepts/#technical-debt).
-:ref[table:candidate-production-and-comprehension]{text="The table below"} collects evidence about different parts of that mismatch.
+Three field experiments with 4,867 developers found about 26% more completed tasks with a coding assistant :citep[cui2026effects].
+In a separate experiment, 16 experienced developers took 19% longer on tasks in familiar repositories when they could use early-2025 AI tools :citep[becker2025productivity].
+The two studies measured different outcomes for different developers.
+In a follow-up, METR found that task selection and timing work across concurrent agents made a later estimate unreliable :citep[becker2026productivityupdate].
 
-| Evidence                                                                                                                                                                     | What it supports                                                                     | Important limit                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Three field experiments covering 4,867 developers found about 26% more completed tasks with an AI coding assistant :citep[cui2026effects]                                    | Candidate production can increase in some settings                                   | Individual experiments were noisy, and the result does not apply equally to every person or project   |
-| A randomized study of 16 experienced developers completing 246 tasks found 19% longer completion time when early-2025 AI tools were allowed :citep[becker2025productivity]   | Assistance can increase task time in a familiar repository                           | Mature open-source projects and early-2025 tools do not establish a current effect for other settings |
-| A study of 78 developers across seven projects classified about 58% of observed time as program comprehension :citep[xia2018comprehension]                                   | Understanding already consumed substantial development capacity before generative AI | Two companies using Java and C# do not establish a universal reading-to-writing ratio                 |
-| A professional code-review study found that understanding supports knowledge transfer and alternative solutions as well as defect detection :citep[bacchelli2013review]      | Review is broader than checking whether generated code passes                        | The study predates current coding agents                                                              |
-| A live LLM-review study at Mozilla and Ubisoft found that generated comments sometimes informed revisions, but reviewers accepted only a minority :citep[olewicki2026review] | AI-assisted review can contribute evidence while still consuming human judgment      | One deployment does not establish the effectiveness of every review agent                             |
-
-::caption[Evidence behind the distinction between candidate production and accepted change.]
-::label[table:candidate-production-and-comprehension]
-
-Completed-task counts and time per task measure different outcomes in different populations.
-Do not average these productivity estimates into one general AI effect.
-METR's February 2026 follow-up reported that selection effects and concurrent-agent timing problems prevented a reliable estimate of the later tools' productivity effect :citep[becker2026productivityupdate].
-Keep the study date, task, developer experience, tools, and measurement boundary attached to each result.
-
-Types, tests, small modules, and architectural notes can reduce the work needed to understand a change.
-Their value is the uncertainty they resolve.
-Evolving software still needs deliberate work to maintain or simplify its structure :citep[lehman1980programs].
+What would you measure in your team?
+Time one patch from the initial request until someone accepts it.
+Record when it was ready for review, how long it waited and what the reviewer had to understand or correct.
 
 ### Test an explanation against behavior
 
-An agent can help you approach unfamiliar code through concrete examples, data-flow diagrams, and questions.
-The [explain-diff prompts](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524) combine surrounding-code context, intuition, a grouped walkthrough, and a comprehension quiz.
-These are proposed aids to inspection; a model that writes both the explanation and its quiz can repeat the same mistaken assumption in both.
+Part of programming is building the understanding that lets you change a system later :citep[naur1985theory].
+Ask the agent to walk through one input or sketch the data flow.
+Its explanation can repeat the same mistaken assumption as its patch.
 
 For a consequential claim, predict an observable result, inspect the complete relevant code, and check that prediction against behavior.
 Separate what the implementation guarantees from conditions the explanation assumes, such as a worker staying alive or a request reaching the same instance.
+% Web edition only
 The [optional explanation challenge](/explore/challenge-an-explanation/) uses a small event recorder to practice finding and correcting an overstatement.
 Start by predicting the stored event count before and after a recorder restart.
 Keep the checked event counts and your corrected guarantee in existing learning notes.
@@ -442,22 +347,13 @@ Choose assistance according to the result you need, the skills you need to retai
 ::caption[Different outcomes of assistance require different evidence.]
 ::label[table:assistance-outcomes]
 
-Randomized studies of programmers learning an unfamiliar library and students practicing mathematics found that AI access could reduce subsequent unaided performance :citep[shen2026skill,bastani2025learning].
-A randomized undergraduate topic-learning experiment instead found an immediate benefit from AI access, with a smaller, less certain advantage one week later :citep[contractor2026learning].
-The tasks and assistance designs differ; [Appendix A](/appendices/evaluating-agentic-workflows/#evaluate-assistance-and-retained-competence) explains what these task-specific findings support and leave open.
+In a randomized study of 52 programmers learning the Trio library, the group with AI access scored lower on an immediate test of understanding :citep[shen2026skill].
+If the purpose of a session is to learn a tool, try explaining or changing the code unaided later.
 
-Learning, investigating with colleagues, and enjoying implementation can be purposes of the work.
-Choose what to delegate in light of those purposes as well as the result's quality and cost.
-Manual work, agent critique, supervised implementation, and delegation can each fit a different task.
-Finishing the agreed work can be a reason to stop, even when the agent has capacity for another task.
-
-These choices also affect the team's future capacity to review and maintain software.
-A workflow that relies on experienced reviewers needs opportunities for people to acquire that judgment.
-Protected practice and mentoring can make room for predicting behavior, investigating failures, and explaining acceptance decisions.
-The [shared engineering sessions](/project/procedures/#shared-engineering-sessions) illustrate one approach through individual predictions and rotating responsibilities.
-Check later independent explanation or repair before claiming a learning benefit, and ask separately whether people retain meaningful choice and manageable workloads.
-
-[Appendix A's optional Navigator exercise](/appendices/evaluating-agentic-workflows/#optional-exercise-write-with-an-agent-as-navigator) compares agent guidance with delegated implementation, then checks later unaided explanation and repair.
+In the project's [shared engineering sessions](/project/procedures/#shared-engineering-sessions), teammates predict behavior and rotate responsibilities.
+Decide which parts each person wants to practise and which to delegate.
+A passing patch can tell you whether the software works.
+Ask the person who will maintain it to explain the next change.
 
 ## Project artifact
 

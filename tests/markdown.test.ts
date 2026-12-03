@@ -3,6 +3,71 @@ import test from "node:test";
 import { fromHtml } from "hast-util-from-html";
 import { renderMarkdown } from "../scripts/lib/markdown.ts";
 
+test("a web-only practice passage preserves the visible prose, links, source offsets and feedback target", () => {
+  const marker = "% Web edition only\n";
+  const practice = "Read the [case](/case-studies/) and explain the result.";
+  for (const prefix of ["The condition still holds.\n", ""]) {
+    const source = prefix + marker + practice;
+    const chapter = { number: "2" };
+    const { content } = renderMarkdown(source, chapter);
+    const ordinary = renderMarkdown(prefix + practice, chapter).content;
+    const paragraph = fromHtml(content, { fragment: true }).children[0];
+    assert.ok(paragraph?.type === "element" && paragraph.tagName === "p");
+    const tail = prefix ? paragraph.children[1] : paragraph;
+    assert.ok(tail?.type === "element");
+    assert.deepEqual(tail.properties.className, ["web-edition-only"]);
+    assert.match(
+      content,
+      /Read the <a [^>]+>case<\/a> and explain the result\./,
+    );
+    const link = tail.children.find(
+      (child) => child.type === "element" && child.tagName === "a",
+    );
+    assert.ok(link?.type === "element");
+    assert.equal(
+      source.slice(
+        Number(link.properties.dataSourceFrom),
+        Number(link.properties.dataSourceTo),
+      ),
+      "[case](/case-studies/)",
+    );
+    assert.equal(
+      paragraph.properties.dataCommentTarget,
+      ordinary.match(/data-comment-target="([^"]+)"/)?.[1],
+    );
+  }
+  const literal = renderMarkdown("```text\n" + marker + "```", {
+    number: "",
+  }).content;
+  assert.match(literal, /% Web edition only/);
+  assert.doesNotMatch(literal, /web-edition-only/);
+});
+
+test("repeated web-edition markers preserve later sentences and their paragraph identity", () => {
+  const marker = "% Web edition only";
+  const lines = [
+    "Shared text.",
+    marker,
+    "First prompt.",
+    marker,
+    "Second prompt.",
+  ];
+  for (const newline of ["\n", "\r\n"]) {
+    const render = (source: string) =>
+      renderMarkdown(source, { number: "" }).content;
+    const plain = render(lines.filter((line) => line !== marker).join(newline));
+    const marked = render(lines.join(newline));
+    assert.match(
+      marked,
+      /class="web-edition-only">First prompt\.\s+Second prompt\.<\/span>/,
+    );
+    assert.equal(
+      marked.match(/data-comment-target="([^"]+)"/)?.[1],
+      plain.match(/data-comment-target="([^"]+)"/)?.[1],
+    );
+  }
+});
+
 test("a paragraph lead-in can keep a saved link without adding an outline entry", () => {
   const paragraph = "**A register proof.** Compare what each replica can see.";
   const chapter = { number: "C" };

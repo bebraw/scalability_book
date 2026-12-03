@@ -50,8 +50,11 @@ Start the summary with `Optional exercise — ` and put the stable label on the 
 When converting a subsection, reuse its published heading ID as the label so existing links still open the task.
 The website shows the summary in the reading flow and keeps the exercise out of the chapter outline.
 Readers can toggle it with the keyboard or follow its direct link, including with JavaScript disabled.
-The book PDF expands the prompt for reading on paper.
-Use an ordinary `:::details` disclosure for a worked answer or other supporting material.
+The book PDF omits the optional exercises.
+Use an ordinary `:::details` disclosure for a worked example or other supporting material that should also appear in print.
+Put `% Web edition only` on its own line before a sentence that invites readers to an optional investigation or depends on an online exercise.
+The rest of the paragraph appears on the website.
+Start the next paragraph to resume the text shared by both editions.
 
 ## Check and discuss an answer
 

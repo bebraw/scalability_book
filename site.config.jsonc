@@ -22,10 +22,8 @@
     "book/03_compare/07_agent_fleets.md",
     "book/03_compare/08_scaling.md",
     "book/03_compare/09_recap.md",
-    "book/04_appendices/A_evaluating_agentic_workflows.md",
     "book/04_appendices/B_reproducible_environments.md",
     "book/04_appendices/C_advanced_web_boundaries.md",
-    "book/04_appendices/D_agent_system_security.md",
     "book/04_appendices/E_scalability_models.md",
     "book/04_appendices/F_durable_workflows.md",
   ],
@@ -33,6 +31,10 @@
   // Optional guides retain their published reading URLs and feedback identifiers.
   "projectGuides": [
     { "file": "docs/hosting-the-tracker.md", "url": "/appendices/hosting/" },
+    {
+      "file": "docs/agent-security-reading.md",
+      "url": "/appendices/agent-system-security/",
+    },
   ],
 
   // Case studies support the chapters without interrupting their main argument.
@@ -60,19 +62,7 @@
       "file": "case-studies/webernetes.md",
       "slug": "webernetes",
       "repositoryUrl": "https://github.com/ngrok/webernetes",
-      "summary": "Running the same probe scenario in a browser simulator and a real Kubernetes cluster exposed a restart bug in Kubernetes itself.",
-    },
-    {
-      "file": "case-studies/modern-web-guidance.md",
-      "slug": "modern-web-guidance",
-      "repositoryUrl": "https://github.com/GoogleChrome/modern-web-guidance-src",
-      "summary": "Does giving a coding agent a guide produce a better dialog? One check clicks inside it. Another looks for fallback code that might never run.",
-    },
-    {
-      "file": "case-studies/temper.md",
-      "slug": "temper",
-      "repositoryUrl": "https://github.com/nerdsane/temper",
-      "summary": "A scheduler can report that its check finished even when a job failed to start. What does the successful state transition tell its caller?",
+      "summary": "A pod is running. Is it ready to serve requests? Try the browser lab and see how its author checked the simulator against a real Kubernetes cluster.",
     },
   ],
 
@@ -118,10 +108,8 @@
       "description": "Optional deep dives into methods and implementation details that support the main reading path.",
       "file": "book/04_appendices/00_appendices.md",
       "chapters": [
-        "book/04_appendices/A_evaluating_agentic_workflows.md",
         "book/04_appendices/B_reproducible_environments.md",
         "book/04_appendices/C_advanced_web_boundaries.md",
-        "book/04_appendices/D_agent_system_security.md",
         "book/04_appendices/E_scalability_models.md",
         "book/04_appendices/F_durable_workflows.md",
       ],

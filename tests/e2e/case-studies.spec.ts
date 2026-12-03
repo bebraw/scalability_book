@@ -16,7 +16,7 @@ test.describe("case studies", () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 
-  test("publishes the case studies and links them from the chapter", async ({
+  test("publishes the case studies and links them from relevant chapters", async ({
     page,
   }) => {
     await page.goto("/");
@@ -31,7 +31,7 @@ test.describe("case studies", () => {
       preview.getByRole("link", { name: "All case studies" }),
     ).toHaveAttribute("href", "/case-studies/");
 
-    await page.goto("/chapters/scalable-development/");
+    await page.goto("/chapters/benchmarking/");
 
     await expect(
       page.getByRole("navigation", { name: "Primary" }).getByRole("link", {
@@ -42,16 +42,10 @@ test.describe("case studies", () => {
     await expect(
       page.getByRole("link", { name: "Slideotter" }).first(),
     ).toHaveAttribute("href", "/case-studies/slideotter/");
+    await page.goto("/chapters/scaling/");
     await expect(
-      page.getByRole("link", { name: "Webernetes" }).first(),
+      page.getByRole("link", { name: "Webernetes case study" }),
     ).toHaveAttribute("href", "/case-studies/webernetes/");
-    await expect(
-      page.getByRole("link", { name: "Modern Web Guidance" }).first(),
-    ).toHaveAttribute("href", "/case-studies/modern-web-guidance/");
-
-    await expect(
-      page.getByRole("link", { name: "Temper case study" }),
-    ).toHaveAttribute("href", "/case-studies/temper/");
 
     await page.goto("/case-studies/");
     await expect(
@@ -77,16 +71,7 @@ test.describe("case studies", () => {
         name: /Webernetes – Comparing generated behavior with a real cluster/,
       }),
     ).toHaveAttribute("href", "/case-studies/webernetes/");
-    await expect(
-      page.getByRole("link", {
-        name: /Modern Web Guidance – Treating current knowledge as a tested dependency/,
-      }),
-    ).toHaveAttribute("href", "/case-studies/modern-web-guidance/");
-    await expect(
-      page.getByRole("link", {
-        name: /Temper – Contracts, verification, and bounded autonomy/,
-      }),
-    ).toHaveAttribute("href", "/case-studies/temper/");
+    await expect(page.locator(".case-study-grid a")).toHaveCount(4);
     const cardHeights = await page
       .locator(".case-study-grid a")
       .evaluateAll((cards) =>
@@ -151,31 +136,5 @@ test.describe("case studies", () => {
     await expect(
       page.getByRole("link", { name: "View source project" }),
     ).toHaveAttribute("href", "https://github.com/ngrok/webernetes");
-
-    await page.goto("/case-studies/modern-web-guidance/");
-    await expect(
-      page.getByRole("heading", {
-        name: "Modern Web Guidance – Treating current knowledge as a tested dependency",
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "Dialog grader" }),
-    ).toHaveAttribute("href", /\/light-dismiss-a-dialog\/grader\.ts$/);
-    await expect(
-      page.getByRole("link", { name: "View source project" }),
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/GoogleChrome/modern-web-guidance-src",
-    );
-
-    await page.goto("/case-studies/temper/");
-    await expect(
-      page.getByRole("heading", {
-        name: "Temper – Contracts, verification, and bounded autonomy",
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "View source project" }),
-    ).toHaveAttribute("href", "https://github.com/nerdsane/temper");
   });
 });

@@ -112,10 +112,11 @@ If `available` is `false`, the OAuth values or `SESSION_SECRET` are missing.
 
 ## 5. Student Feedback Flow
 
-Open the comment control beside a chapter paragraph.
+Open the comment control beside a paragraph in the book, a Project brief or a case study.
+On the Cases index, use the control beside the introduction.
 You can read any featured Reader note there before signing in.
 
-- To read and reply to classmates from the feedback form, choose **My classmates…** under **Visible to**, then **Open peer discussion**.
+- On readings that support course peer discussion, choose **My classmates…** under **Visible to**, then **Open peer discussion** to read and reply to classmates.
   The related-feedback panel also has a **Discuss with classmates** link.
   Sign in to your course and choose **Reveal peer inquiry** after saving your initial thinking for the passage.
   You can use a saved diary selection from Obsidian or an attempt in the companion. [Course diary guide](course-diary.md#bring-a-passage-into-your-diary)
@@ -128,9 +129,12 @@ You can read any featured Reader note there before signing in.
   The diary guide and peer discussion open separately.
   A draft for the book team stays in the original tab when you switch destinations.
 
-Comments are stored under KV keys named `comments:<chapter-slug>`.
-New resolutions are stored under `feedback-resolution:<chapter-slug>:<comment-id>` in the same namespace.
-The dashboard and MCP combine them with the chapter records and continue to read historical resolutions stored on the comment.
+Each page has its own feedback thread for each paragraph.
+A brief opened from a course run keeps feedback with that edition, so its moderator link leads back to the wording the student read.
+Comments are stored under `comments:<page-key>` and new resolutions under `feedback-resolution:<page-key>:<comment-id>` in the same KV namespace.
+Book readings retain their original chapter slugs.
+Project and Cases keys identify the published page, including the edition for an archived brief.
+The dashboard and MCP combine these records and continue to read historical resolutions stored on the comment.
 Each new resolution writes only its own key, so it can run alongside replies, new comments, and resolutions of other issues.
 
 Students can see their own visible comments after posting and any admin replies to those comments.
@@ -151,15 +155,15 @@ Long words, URLs and author names wrap within feedback cards and their replies, 
 Each chapter also has reflection prompts for unclear points, missing examples, and learned trade-offs.
 Readers can revisit their chapter-wide reflections under **Chapter feedback** below the prompts.
 
-On a chapter, admins can open **Editorial tools** and use the feedback view selector to preview three modes.
+On a page with reader feedback, admins can open **Editorial tools** and use the feedback view selector to preview three modes.
 
 - `Admin view`: all comments and moderation controls
 - `Student view`: the comments visible to the logged-in account as a regular student
 - `Public view`: featured reader notes visible to anonymous readers
 
 In `Admin view`, moderation controls are available in paragraph feedback threads.
-The `Export` button downloads a Markdown summary for the current chapter.
-The **Feedback overview** link opens `/admin/feedback/`, where admins can see, search, and filter feedback across every chapter before opening a comment's exact passage.
+The `Export` button downloads a Markdown summary for the current page.
+The **Feedback overview** link opens `/admin/feedback/`, where admins can search and filter feedback across readings, project briefs and cases, then open a comment's exact passage.
 
 In local editing mode, admins can promote a featured note into the chapter Markdown as a clarification block.
 Promotion appends the clarification to the chapter source and uses the local editor API, so it is not available on the deployed read-only site.

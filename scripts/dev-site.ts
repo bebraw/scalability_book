@@ -9,6 +9,7 @@ import { handlePublicMcp } from "../worker/public-mcp.ts";
 import { siteAccount } from "../shared/site-account.ts";
 import { studyHeaders } from "../shared/study-headers.ts";
 import { agentResourceHeaders } from "../shared/agent-resource-headers.ts";
+import { movedReadingLocation } from "../shared/reading-redirects.ts";
 import { isFeedbackResolutionReason } from "../shared/feedback-resolution.ts";
 import { localCourseStores } from "./lib/local-courses.ts";
 import { localCourseSimulation } from "./lib/local-course-simulation.ts";
@@ -681,6 +682,12 @@ async function handleChapterRequest(request, response, url) {
 }
 
 async function serveStatic(response, url) {
+  const location = movedReadingLocation(url);
+  if (location) {
+    response.writeHead(301, { Location: location });
+    return response.end();
+  }
+
   const pathname = decodeURIComponent(url.pathname);
   const resolved = path.normalize(path.join(buildDir, pathname));
 

@@ -28,8 +28,8 @@ See [the review guide](docs/reviewing-changes.md) for options and requirements.
 
 Run `npm run pdf` to build the site and create an iPad-friendly reading edition at `output/pdf/elements-of-scalable-web-development.pdf`.
 The PDF includes the main chapters, appendices, case studies, and course project guide.
-Interactive labs link back to the web edition where they appear.
-Each reading with a concept map ends with a link to it.
+Links to material included in the PDF jump to the relevant page or passage.
+Interactive labs link to the activity in the web edition, where readers can also find the optional exercises and concept maps.
 
 ## Feedback comments
 

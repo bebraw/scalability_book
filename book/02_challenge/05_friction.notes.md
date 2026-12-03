@@ -88,4 +88,3 @@ Possible techniques:
 - As an optional prediction exercise, identify a plausible expensive change, then name the observation that could test the prediction.
 - Ask them to improve one feedback loop: setup, tests, linting, seed data, logging, or documentation.
 - Ask them to time one focused, affected, baseline, and boundary-specific validation path and explain what distinct evidence each adds.
-- Use the optional review-evidence exercise in Appendix A when compressed diffs or repeated agent review are relevant to the project.

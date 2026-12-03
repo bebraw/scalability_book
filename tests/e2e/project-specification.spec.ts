@@ -2,6 +2,23 @@ import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("project specification", () => {
+  test("opens the contribution-policy guide from current and archived introductions", async ({
+    page,
+  }) => {
+    for (const intro of [
+      "/project/introduction/",
+      "/project/requirements/2026-10-v2/introduction/",
+    ]) {
+      await page.goto(intro);
+      await page
+        .getByRole("link", { name: "The contribution-policy guide" })
+        .click();
+      await expect(page.locator("h2:target")).toContainText(
+        "External contribution policies",
+      );
+    }
+  });
+
   test("opens the optional hosting guide beside the Compare deployment task and preserves saved reading anchors", async ({
     page,
     request,

@@ -135,7 +135,6 @@ Its defensible lesson is that product-specific output quality, latency, and cost
 
 ### Calibrate a rubric on actual attempts
 
-Use [Appendix A’s actual-attempt rubric](/appendices/evaluating-agentic-workflows/#calibrate-a-rubric-on-actual-attempts) for a bounded classroom comparison with sourced outputs.
 Freeze the task, shared context and rubric before inspecting two permitted attempts; retain the exact prompt, responses, configuration, source records, corrections and acceptance decisions.
 Where another person prepares the records, conceal model identities until scoring is complete.
 Compare criterion-level evidence and preserve disagreement rather than treating an authored answer as the only acceptable wording.

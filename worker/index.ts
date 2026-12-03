@@ -1,7 +1,9 @@
 import type { ExecutionContext } from "@cloudflare/workers-types";
 import { assetManifest } from "./generated/asset-manifest.ts";
+import { feedbackPageKey } from "../shared/feedback-pages.ts";
 import { studyHeaders } from "../shared/study-headers.ts";
 import { agentResourceHeaders } from "../shared/agent-resource-headers.ts";
+import { movedReadingLocation } from "../shared/reading-redirects.ts";
 import { handlePublicMcp } from "./public-mcp.ts";
 import { handleFeedbackMcp } from "./feedback-mcp.ts";
 import {
@@ -348,6 +350,14 @@ export default {
 
     if (unfeatureMatch) {
       return handleUnfeatureRequest(request, env, unfeatureMatch[1] || "");
+    }
+
+    const location = movedReadingLocation(url);
+    if (location) {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: location },
+      });
     }
 
     const response = await env.ASSETS.fetch(request);
@@ -1051,14 +1061,17 @@ async function resolveChapterFeedback(
   return { ...comment, ...resolution };
 }
 
-function feedbackPageUrl(chapter: string, origin: string) {
-  for (const section of ["chapters", "appendices", "parts"]) {
-    const pathname = `/${section}/${chapter}/`;
-    if (assetManifest.some(({ path }) => path === `${pathname}index.html`)) {
-      return new URL(pathname, origin);
-    }
-  }
-  return null;
+const feedbackPaths = new Map<string, string>();
+for (const { path } of assetManifest) {
+  if (!path.endsWith("/index.html")) continue;
+  const pathname = path.slice(0, -"index.html".length);
+  const key = feedbackPageKey(pathname);
+  if (key) feedbackPaths.set(key, pathname);
+}
+
+function feedbackPageUrl(key: string, origin: string) {
+  const pathname = feedbackPaths.get(key);
+  return pathname ? new URL(pathname, origin) : null;
 }
 
 function dedupeActiveStuckMarkers(comments: any[]) {

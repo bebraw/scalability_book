@@ -85,8 +85,8 @@ export const explorations: Exploration[] = [
       href: "/project/challenge/#repeat-the-evidence-collection",
     },
     reading: {
-      title: "Probe an API with temporary clients",
-      href: "/appendices/evaluating-agentic-workflows/#probe-an-api-with-temporary-clients",
+      title: "Executable HTTP contracts",
+      href: "/appendices/advanced-web-boundaries/#executable-http-contracts",
     },
   },
   {
@@ -117,8 +117,8 @@ export const explorations: Exploration[] = [
       href: "/project/compare/#compare-one-agent-with-the-fleet",
     },
     reading: {
-      title: "Check confidence before routing",
-      href: "/appendices/evaluating-agentic-workflows/#check-confidence-before-routing",
+      title: "Map authority and acceptance",
+      href: "/chapters/agent-fleets/#map-authority-and-acceptance",
     },
   },
 ];

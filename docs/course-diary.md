@@ -141,7 +141,7 @@ Only the reference to your saved attempt travels with you.
 Sign in to your course and choose **Reveal peer inquiry** to see threads for that reading.
 You can reply or start a thread for your group or the course cohort.
 
-To send feedback privately to the book team, use the comment control beside the paragraph in the book.
+To send feedback privately to the book team, use the comment control beside a paragraph in a reading, project brief or case study.
 When sign-in is needed, Obsidian’s desktop Web viewer opens the same paragraph in your default browser.
 Sign in with GitHub there.
 Leave **Visible to** set to **You and the book team**, choose a **Feedback type**, write your feedback and choose **Send feedback**.
