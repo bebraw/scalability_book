@@ -81,6 +81,10 @@ In the [Scaling chapter](/chapters/scaling/#name-the-saturation-boundary), timeo
 To measure the loop's [throughput](/concepts/#throughput), count each **accepted change** in the period when the team has both accepted and integrated it.
 The person accepting the change takes responsibility for it and should be able to explain how it fits the architecture and show which checks confirmed the intended behavior.
 
+The exporter writes `Build, measure, learn,Main hall` for an event titled `Build, measure, learn` at `Main hall`.
+Before you run a check or ask the agent, predict how many fields a CSV parser will read.
+Which two values should it return?
+
 {{ import "site/includes/coding-loop-figure.html" }}
 
 :ref[table:agent-development-loop]{text="The table below"} identifies the evidence needed to advance each stage.
@@ -162,7 +166,12 @@ At each stage of the loop, make **[action authorization](/concepts/#authority)**
 For each decision, an agent may **propose** an option, **prepare** an action for approval, or **execute** within explicit limits.
 Ambiguous intent, weak evidence, [irreversible commitments](/concepts/#decision-reversibility), and material external effects should narrow that [authority](/concepts/#authority).
 
-For the CSV export, an agent might propose fields, implement the agreed format, and run checks; the accepting person still decides whether the exported data and access rules meet the requirement.
+The teammate reviewing the CSV export could give the agent this brief.
+
+> You may edit the CSV serializer and run its checks on synthetic events.
+> If the fix needs another field or changes who can export, stop and ask the export owner for approval.
+> I’ll inspect the downloaded file before deciding whether to accept the patch.
+
 The [Agent Fleets chapter](/chapters/agent-fleets/#map-authority-and-acceptance) extends this allocation across delegated tasks.
 
 :ref[table:trust-questions]{text="The table below"} separates the records needed to explain and stand behind that change.
