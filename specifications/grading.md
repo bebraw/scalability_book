@@ -100,7 +100,7 @@ One evidenced development bottleneck and a checked improvement or justified foll
 | --------------------------------------------- | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fresh and comparable implementation B         |    0-3 | Implementation B starts cleanly, respects the single-agent and transfer constraints, completes the common core, and records scope or configuration differences.                                                           |
 | Architecture, friction, and pressure analysis |    0-5 | The architecture hypothesis, ownership card, bounded audits, evidenced friction finding and response, repeated primary pressure, bounded correctness or recovery case, and Little's Law check form one coherent analysis. |
-| A-B interpretation                            |    0-2 | Observations, plausible explanations, practice effects, stack or hardware differences, and unresolved alternatives are separated clearly.                                                                                 |
+| A-B interpretation                            |    0-2 | The team explains one consequential difference using evidence from both builds, a plausible alternative explanation and a limit on the conclusion.                                                                        |
 
 ### Compare-specific criteria: 10 points
 

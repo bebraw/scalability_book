@@ -160,7 +160,7 @@ You may reuse documented third-party libraries, public starters and framework ge
 
 Leave earlier application source, implementation-specific tests, generated components and implementation-specific configuration in their original build.
 This applies to other teams' work and to code embedded in prompts.
-Acknowledge ideas from others and disclose uncertain reuse in the evidence index. The [optional bounded paired task](03_compare.md#optional-run-a-matched-single-agent-fleet-probe) uses copies of a frozen revision for that experiment only.
+Acknowledge ideas from others and disclose uncertain reuse in the evidence index. The [optional bounded paired task](#run-a-matched-single-agent-and-fleet-probe) uses copies of a frozen revision for that experiment only.
 
 ## Submit one evidence bundle per phase
 
@@ -244,3 +244,50 @@ Authors link the original report and their response in the final evidence stage.
 On the approved solo route, an assigned human independently audits your frozen revision each phase.
 You audit another group or a separate frozen reference supplied when the audit opens, under the same protocol.
 Identify the reference and prior exposure in comparisons, and link your outgoing review evidence in your private portfolio.
+
+## Optional Compare experiments
+
+Choose an experiment if it answers a question left by your [Compare work](03_compare.md) and fits the rehearsal budget.
+Link any findings from your existing fleet evidence section.
+
+### Import a fleet trace
+
+Use your application to investigate two questions about your actual fleet run.
+For example, where did a handoff stall, and which check caught an integration error?
+Map the run to a workspace, the delegated tasks to work items, the agents and people to actors, and the changes or handoffs you observed to activity events.
+Preserve task states, model assignments and substitutions on individual attempts.
+Remove secrets and unnecessary prompts or source code.
+
+Document a portable format and a repeatable import.
+Load the same trace into C twice and check that its events appear only once.
+Use the feed, filters or summary to show the observations behind your two answers.
+The [portable fleet-trace example](/downloads/project/fleet-trace-example.zip) includes synthetic input, a field mapping and repeat-import checks.
+
+### Run a matched single-agent and fleet probe
+
+Compare one agent with one fleet on a small change that both can attempt independently.
+
+1. Freeze one accepted revision, the change brief and independent acceptance checks.
+   Use two fresh copies and agent sessions.
+   B is a suitable starting point for this experiment.
+2. Keep the same small-model version, routing and fallbacks, harness, tools, permissions, environment and human-intervention policy.
+   Record the fleet size and how it divides the task.
+3. Give each attempt the same wall-time limit of at most 20 minutes and the same aggregate model-resource limit in tokens, requests or cost.
+   Count all workers and retries, and record which limit stopped the attempt.
+4. Keep solutions and feedback from one attempt out of the other.
+   Rotate the order across groups where practical.
+   Include integration and independent review, and retain failed or partial outcomes.
+5. Compare accepted behavior, elapsed time, human effort, resource use and correction work.
+   Explain missing observations and what familiarity or variation between runs could have changed.
+
+Treat each complete attempt as one observation.
+The pair can support a conclusion about this task under these conditions.
+
+### Compare model assignments
+
+Use two fresh copies of the same frozen revision.
+Hold the brief, fleet size, task graph, tools, checks, human-intervention policy and resource and time limits constant.
+Run a small-only fleet, then assign a large model to one named role or task in the other fleet.
+Record the actual routes, substitutions and usage for every attempt.
+Compare accepted behavior, defects, time through human acceptance and total cost under the same accounting basis.
+A result showing no benefit from the larger model is worth recording.

@@ -1,6 +1,6 @@
 # Portable Fleet Trace Example
 
-This fixture supports Compare's [optional trace-import extension](https://scalableweb.dev/project/compare/#optional-import-the-trace-into-c).
+This fixture supports Compare's [optional trace-import extension](https://scalableweb.dev/project/procedures/#import-a-fleet-trace).
 It illustrates a portable transformation target; another documented portable format is acceptable.
 It does not prescribe implementation C's internal storage schema.
 

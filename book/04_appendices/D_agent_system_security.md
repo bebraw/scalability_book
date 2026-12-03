@@ -55,7 +55,7 @@ Without this contract, the resource layer can see spend without knowing whether 
    Record the source of each usage or cost figure and identify estimates and gaps.
    If no run was accepted, report the spend and zero acceptances.
 
-For an [optional live single-agent/fleet comparison](/project/compare/#optional-run-a-matched-single-agent-fleet-probe), keep any gateway pinned to the same small-model configuration and routing policy.
+For an [optional live single-agent/fleet comparison](/project/procedures/#run-a-matched-single-agent-and-fleet-probe), keep any gateway pinned to the same small-model configuration and routing policy.
 In the required supplied matched-trace analysis, check that the recorded configurations and routes support this comparison and identify any gaps.
 For a declared mixed-model C fleet, preserve the model actually used for each attempt and check substitutions against the approved assignment and fallback rules.
 Changing model assignment as well as orchestration makes the full B–C builds a comparison of development systems.

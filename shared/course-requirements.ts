@@ -5,7 +5,7 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v2";
+export const requirementVersion = "2026-12-v3";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -342,34 +342,76 @@ const procedureAnchors: Record<string, string> = {
   "shared-session": "shared-engineering-sessions",
   "audit-response": "audit-another-build",
 };
+const proceduresChecklist = {
+  ...novemberChecklist,
+  common: novemberChecklist.common.map((item): RequirementEntry => {
+    if (item.id === "behavior") {
+      return {
+        ...item,
+        anchor: "show-one-item-from-start-to-finish",
+        detail:
+          "Link a worked walkthrough or equivalent evidence showing how your design handles the work-item lifecycle, event recording, workspace and type filters, feed ordering, summary, errors and restart. Include your checks and known defects.",
+      };
+    }
+    const anchor = procedureAnchors[item.id];
+    if (!anchor) throw new Error(`Missing project procedure for ${item.id}`);
+    return {
+      ...item,
+      document: "procedures",
+      anchor,
+      detail:
+        item.id === "friction"
+          ? "Link one observed development bottleneck, what you tried, the result or a justified next step. Retain the audits and distinguish observed outcomes from proposed improvements."
+          : item.detail,
+    };
+  }),
+} as const;
+const phaseBriefChanges: Record<
+  string,
+  Partial<Pick<RequirementEntry, "title" | "detail">>
+> = {
+  "a-scope": {
+    detail:
+      "Describe the first working change and what you deferred. If you used a starter, identify its source, revision, material changes and inherited assumptions, and record consequential choices.",
+  },
+  "b-comparison": {
+    title: "One consequential A–B difference",
+    detail:
+      "Identify one difference between your own A and B. Link evidence from both builds, explain why the difference matters, and give a plausible alternative explanation and a limit on the conclusion.",
+  },
+  "c-plan": {
+    detail:
+      "Show the task graph, outputs and checks, who may change what, model assignments and routing, integration owner and stop conditions. Explain shared-state or access-control handoffs where your fleet uses them. Link actual routes, resource costs and human review from the run.",
+  },
+  "c-pair": {
+    detail:
+      "Link the activity on the supplied single-agent and fleet traces. Identify provenance, what was controlled, checks and outcomes, effort, resources, corrections and gaps. Identify synthetic evidence and the limits of the comparison.",
+  },
+  "c-index": {
+    title: "One evidence index with four sections",
+    detail:
+      "Link your implementation, fleet evidence, scaling and deployment experiment, and final decision. Reference the frozen A and B submissions and their evidence.",
+  },
+};
+function revisedPhaseEntries(phase: Phase): RequirementEntry[] {
+  return proceduresChecklist.phases[phase].map((item) => ({
+    ...item,
+    ...phaseBriefChanges[item.id],
+  }));
+}
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
   "2026-11-v2": novemberChecklist,
   "2026-12-v1": novemberChecklist,
+  "2026-12-v2": proceduresChecklist,
   [requirementVersion]: {
-    ...novemberChecklist,
-    common: novemberChecklist.common.map((item): RequirementEntry => {
-      if (item.id === "behavior") {
-        return {
-          ...item,
-          anchor: "show-one-item-from-start-to-finish",
-          detail:
-            "Link a worked walkthrough or equivalent evidence showing how your design handles the work-item lifecycle, event recording, workspace and type filters, feed ordering, summary, errors and restart. Include your checks and known defects.",
-        };
-      }
-      const anchor = procedureAnchors[item.id];
-      if (!anchor) throw new Error(`Missing project procedure for ${item.id}`);
-      return {
-        ...item,
-        document: "procedures",
-        anchor,
-        detail:
-          item.id === "friction"
-            ? "Link one observed development bottleneck, what you tried, the result or a justified next step. Retain the audits and distinguish observed outcomes from proposed improvements."
-            : item.detail,
-      };
-    }),
+    ...proceduresChecklist,
+    phases: {
+      establish: revisedPhaseEntries("establish"),
+      challenge: revisedPhaseEntries("challenge"),
+      compare: revisedPhaseEntries("compare"),
+    },
   },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;

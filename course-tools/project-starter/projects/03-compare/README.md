@@ -38,7 +38,7 @@ Follow [the phase instructions](AGENTS.md); shared documents are context, not sh
 Use the actual model, route, harness, and budget assigned to this phase.
 
 For the required scaling and deployment experiment, select a frozen A, B, or C baseline and use a separately identified experimental copy or branch, preserving the submitted revision and its evidence.
-The [optional matched-pair probe](https://scalableweb.dev/project/compare/#optional-run-a-matched-single-agent-fleet-probe) also permits experimental copies under its specific controls.
+The [optional matched-pair probe](https://scalableweb.dev/project/procedures/#run-a-matched-single-agent-and-fleet-probe) also permits experimental copies under its specific controls.
 These exceptions use the declared experiment configuration and do not permit carrying earlier application source into fresh C.
 
 ## Keep evidence as you work

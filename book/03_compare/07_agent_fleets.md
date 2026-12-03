@@ -223,7 +223,7 @@ Use separate workspaces or worktrees for concurrent writers.
 The Challenge small model is the reference configuration; an approved C fleet may assign small models, large models, or a mixture to its roles or tasks.
 State the quality, time, or cost hypothesis behind each assignment, preserve the actual model and route used for each attempt, and record substitutions and fallback.
 For supplied matched traces and any optional live single-agent/fleet pair, pin the same small-model configuration and routing policy so the contrast examines orchestration.
-An optional model-assignment pair keeps the fleet's task graph fixed while assigning a large model to one named role; the [Compare specification](/project/compare/#optional-compare-model-assignments) defines the limits.
+An optional model-assignment pair keeps the fleet's task graph fixed while assigning a large model to one named role; the [optional experiment](/project/procedures/#compare-model-assignments) defines the limits.
 
 ### Research note — A clean merge is not a correct integration
 

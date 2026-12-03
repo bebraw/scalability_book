@@ -259,7 +259,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v2` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v3` and rubric `2026-11-individual-evidence-v3`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [project introduction](../specifications/00_introduction.md#approved-solo-route) and all three phase briefs describe the work for an allocated exception; the [assessment equivalents below](#solo-assessment-equivalents) guide the individual agreement.
 The common application, three fresh implementations, workload, points and passing minima remain required.
@@ -352,12 +352,14 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v2`.
+New runs use requirement edition `2026-12-v3`.
 Its briefs refer students to the submission route announced by their instructor.
 Teams can use a worked walkthrough or equivalent evidence to show how their design satisfies the common application behavior.
 The [project procedures](../specifications/project_procedures.md) give the shared instructions for engineering sessions, measurements, evidence and audits.
 The rubric and course-wide diary rule follow `2026-11-v2`.
-During Challenge, teams benchmark their frozen Establish build alongside another team's frozen Establish build and use the approved agent to investigate an observed result.
+For the Challenge project, assess one consequential difference between the team’s own A and B.
+Look for evidence from both builds, an alternative explanation and a limit on the conclusion.
+The separate Chapter 6 activity compares the team’s frozen A with another team’s frozen A and uses the approved agent to investigate one observed result.
 After the Establish audit closes, check that each team can still open the assigned revision.
 Supply another released build or a runnable reference if needed. [Challenge activity](../specifications/02_challenge.md#benchmark-an-unfamiliar-implementation)
 Runs pinned to `2026-11-v1` or `2026-10-v2` retain the earlier individual passing rules.

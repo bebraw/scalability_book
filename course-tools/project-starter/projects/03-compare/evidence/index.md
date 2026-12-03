@@ -77,7 +77,7 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 
 ## Fleet evidence
 
-- Fleet plan before implementation: _task graph, real delegated responsibilities, outputs/checks, approved model assignments and actual routing, dependencies, integration owner, approval boundaries, shared-state ownership/lifetime, budgets, and stop conditions_.
+- Fleet plan before implementation: _task graph, real delegated responsibilities, outputs/checks, approved model assignments and actual routing, dependencies, integration owner, approval boundaries, budgets and stop conditions, and ownership and lifetime of any state shared between agents_.
 - Actual-run record: _compact redacted tasks, actors, handoffs, validation, integration, corrections, and human interventions; link at least two supported debugging findings_.
 - Coordination observations: _delegations/parallel work, duplication, conflicts, blocked time, failed handoffs, review/integration effort, defects after agent completion, and aggregate usage/resources including retries and failures_.
 - B–C workflow comparison and formal model: _accepted work, coordination/review limits, an applicable scalability law/model with assumptions, and interpretation limits_.

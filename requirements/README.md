@@ -23,6 +23,10 @@ It shares the checklist, scoring and passing rules of `2026-11-v2`.
 Edition `2026-12-v2` publishes a short common contract and a separate [project procedures](../specifications/project_procedures.md) reference for sessions, measurements, audits and submission.
 Its checklist accepts a worked walkthrough or equivalent evidence of the required behavior in the team's design.
 It retains the existing scoring and passing rules.
+Edition `2026-12-v3` shortens the three phase briefs and groups the optional Compare experiments in the project procedures.
+Teams explain one consequential difference between their own A and B, using evidence from both, an alternative explanation and a limitation.
+The Chapter 6 benchmark still compares two frozen Establish builds.
+The scoring and passing rules carry forward from `2026-12-v2`.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

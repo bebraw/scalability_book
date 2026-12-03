@@ -20,6 +20,10 @@ const originalDocuments: RequirementSource[] = [
   { document: "compare", file: "specifications/03_compare.md" },
   { document: "grading", file: "specifications/grading.md" },
 ];
+const documentsWithProcedures: RequirementSource[] = [
+  ...originalDocuments,
+  { document: "procedures", file: "specifications/project_procedures.md" },
+];
 export const requirementDocuments: Record<
   keyof typeof requirementEditions,
   RequirementSource[]
@@ -28,10 +32,8 @@ export const requirementDocuments: Record<
   "2026-11-v1": originalDocuments,
   "2026-11-v2": originalDocuments,
   "2026-12-v1": originalDocuments,
-  "2026-12-v2": [
-    ...originalDocuments,
-    { document: "procedures", file: "specifications/project_procedures.md" },
-  ],
+  "2026-12-v2": documentsWithProcedures,
+  "2026-12-v3": documentsWithProcedures,
 };
 export const requirementDigest = (source: string) =>
   createHash("sha256").update(source).digest("hex");

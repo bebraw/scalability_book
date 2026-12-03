@@ -138,7 +138,7 @@ The [agent instructions](AGENTS.md) document this boundary; they are not a files
 
 Compare's required scaling and deployment experiment may select frozen A, B, or C.
 Work in a separately identified experimental copy or branch, preserve the submitted baseline and its evidence, and follow the declared Compare configuration.
-The [optional matched-pair probe](https://scalableweb.dev/project/compare/#optional-run-a-matched-single-agent-fleet-probe) likewise permits experimental copies of a frozen revision under its specific controls.
+The [optional matched-pair probe](https://scalableweb.dev/project/procedures/#run-a-matched-single-agent-and-fleet-probe) likewise permits experimental copies of a frozen revision under its specific controls.
 Neither exception permits using earlier application source to initialize fresh C.
 
 At each phase freeze, retain readable snapshots of the shared specification and decision records alongside that phase's evidence, identified by full commit or export date and revision.

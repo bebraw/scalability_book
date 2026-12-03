@@ -85,7 +85,6 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
   What did you measure on each?
   Where did the approved agent trace the operation, how did you check its explanation, and what will you take into B?
   Link the results and relevant code or trace here._
-- A–B comparison: _accepted behavior, architecture, tests/gaps, setup/audit friction, elapsed/human effort, model resources, interventions, and optional scope_.
-- Interpretation: _observations, possible explanations and alternatives, practice effects, environment/stack differences, and what this pair cannot establish_.
+- One consequential difference between our A and B: _what changed, why it mattered, evidence from both builds, one other plausible explanation, and the limit of our conclusion_.
 
 Freeze source and initial evidence at the implementation deadline; add the audit report and response in the later evidence stage without replacing that frozen record.

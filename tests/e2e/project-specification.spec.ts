@@ -259,7 +259,7 @@ test.describe("project specification", () => {
     });
   }
 
-  test("publishes the model-size sequence and bounded mixed-fleet policy", async ({
+  test("publishes the model-size sequence and permitted fleet configurations", async ({
     page,
     request,
   }) => {
@@ -281,12 +281,15 @@ test.describe("project specification", () => {
       }),
     ).toBeVisible();
     await page.goto("/project/compare/");
+    await expect(
+      prose.getByRole("heading", { name: "Instructor Notes" }),
+    ).toHaveCount(0);
+    const compareSource = await request.get("/project/source/compare.md");
+    expect(compareSource.ok()).toBe(true);
+    expect(await compareSource.text()).not.toContain("## Instructor Notes");
+    await expect(prose).toContainText("B's small model as the reference");
     await expect(prose).toContainText(
-      "an approved fleet may use small models, large models, or a mixture",
-    );
-    await expect(prose).toContainText("same small-model version");
-    await expect(prose).toContainText(
-      "An optional model-assignment comparison",
+      /small models, large models,? or a mixture/,
     );
 
     const pinned = await request.get(
@@ -301,24 +304,87 @@ test.describe("project specification", () => {
     ).toBe(404);
   });
 
-  test("publishes the assessment rubric and preserves specification fragments", async ({
+  test("keeps supplied trace analysis in Compare and links optional experiments within the reader's edition", async ({
+    page,
+  }) => {
+    for (const base of ["/project/", "/project/requirements/2026-12-v3/"]) {
+      await page.goto(base + "compare/");
+      const prose = page.locator(".project-prose");
+      await expect(prose).toContainText(
+        /instructor's matched single-agent and fleet traces/,
+      );
+      await expect(
+        prose.getByRole("heading", {
+          name: /Run a matched single-agent and fleet probe/,
+        }),
+      ).toHaveCount(0);
+
+      const experiments = prose.getByRole("link", {
+        name: "Optional Compare experiments",
+      });
+      await expect(experiments).toHaveAttribute(
+        "href",
+        base + "procedures/#optional-compare-experiments",
+      );
+      await experiments.click();
+      await expect(page.locator("h2:target")).toContainText(
+        "Optional Compare experiments",
+      );
+      for (const name of [
+        "Import a fleet trace",
+        "Run a matched single-agent and fleet probe",
+        "Compare model assignments",
+      ]) {
+        await expect(
+          prose.getByRole("heading", { level: 3, name }),
+        ).toBeVisible();
+      }
+      await expect(prose).toContainText("same small-model version");
+      await expect(prose).toContainText("at most 20 minutes");
+      await expect(prose).toContainText("same aggregate model-resource limit");
+    }
+  });
+
+  test("opens a saved Compare probe link and preserves earlier editions' inline instructions", async ({
+    page,
+  }) => {
+    const savedAnchor = "#optional-run-a-matched-single-agent-fleet-probe";
+    await page.goto("/project/compare/" + savedAnchor);
+    const moved = page.locator(":target").getByRole("link", {
+      name: "Run a matched single-agent and fleet probe",
+    });
+    await expect(moved).toBeVisible();
+    await expect(moved).toHaveAttribute(
+      "href",
+      "/project/procedures/#run-a-matched-single-agent-and-fleet-probe",
+    );
+    await moved.click();
+    await expect(page.locator("h3:target")).toContainText(
+      "Run a matched single-agent and fleet probe",
+    );
+
+    for (const edition of ["2026-10-v2", "2026-12-v2"]) {
+      await page.goto(
+        `/project/requirements/${edition}/compare/${savedAnchor}`,
+      );
+      await expect(page.locator("h3:target")).toContainText(
+        "Optional: run a matched single-agent/fleet probe",
+      );
+      await expect(page.locator(".project-prose")).toContainText(
+        "same small-model version",
+      );
+    }
+  });
+
+  test("links the final comparison to its assessment rubric and offers the rubric download", async ({
     page,
     request,
   }) => {
-    await page.goto("/project/procedures/");
-    const pairedTask = page.getByRole("link", {
-      name: "optional bounded paired task",
-      exact: true,
-    });
-    await expect(pairedTask).toHaveAttribute(
-      "href",
-      "/project/compare/#optional-run-a-matched-single-agent-fleet-probe",
+    await page.goto("/project/compare/");
+    await page.getByRole("link", { name: "Compare scoring" }).click();
+    await expect(page.locator(":target")).toContainText(
+      "Compare-specific criteria",
     );
-    await pairedTask.click();
-    await expect(
-      page.locator('[id="optional-run-a-matched-single-agent-fleet-probe"]'),
-    ).toBeVisible();
-    await page.locator('.project-index a[href="/project/grading/"]').click();
     await expect(page.locator("#passing-and-final-grade")).toBeVisible();
     await expect(page.locator(".project-prose")).toContainText(
       "receive at least 10 points from each of the three projects",
