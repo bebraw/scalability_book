@@ -5,7 +5,7 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v4";
+export const requirementVersion = "2026-12-v5";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -414,6 +414,7 @@ export const requirementEditions = {
   "2026-12-v1": novemberChecklist,
   "2026-12-v2": proceduresChecklist,
   "2026-12-v3": phaseBriefChecklist,
+  "2026-12-v4": phaseBriefChecklist,
   [requirementVersion]: phaseBriefChecklist,
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;

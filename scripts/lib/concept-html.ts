@@ -70,6 +70,7 @@ export function renderConceptIndex(url = ""): string {
 export function attachConceptIndex(content: string, url: string): string {
   if (!conceptPages.some((page) => page.url === url)) return content;
   const index = renderConceptIndex(url);
+  if (url === "/project/grading/") return `${content}${index}`;
   const position = content.indexOf("<h2");
   return position < 0
     ? `${content}${index}`

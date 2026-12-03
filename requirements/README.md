@@ -29,6 +29,8 @@ The Chapter 6 benchmark still compares two frozen Establish builds.
 The scoring and passing rules carry forward from `2026-12-v2`.
 Edition `2026-12-v4` invites teams to consider an unfamiliar stack when choosing their Establish implementation and links to examples in the book.
 It shares the evidence checklist and rubric of `2026-12-v3`.
+Edition `2026-12-v5` reorganizes the student grading brief around passing, team project points and individual points.
+It carries forward the assessment criteria, point allocations, passing rules and evidence checklist from `2026-12-v4`.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

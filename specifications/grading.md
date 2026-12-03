@@ -1,142 +1,112 @@
 # Course Assessment Rubric
 
-This rubric turns the course learning outcomes and project evidence into student-facing scoring rules.
-Use the rubric edition your instructor publishes for your run.
+## How do I pass, and what grade can I earn?
 
-## Passing and final grade
+::label[passing-and-final-grade]
 
-The maximum is 153 points:
+You pass when you meet all three requirements.
 
-- projects: `3 × 30 = 90`;
-- participation and learning diaries: `9 × 3 = 27`;
-- self- and peer-assessment: `3 × 12 = 36`.
+- Earn at least **10 of 30 points on each project**.
+- Submit a [private diary entry](#mandatory-individual-work) for at least **seven different lectures** across the course.
+- Earn at least **50% of the points available to you**.
 
-To pass, a student must:
+There are **153 points** in total.
+Your team earns up to **90** for three projects (30 each).
+Individually, you earn up to **27** for nine lectures (3 each) and **36** for three self- and peer-assessments (12 each).
 
-1. receive at least 10 points from each of the three projects;
-2. submit [diary entries for at least seven of the nine lectures](#mandatory-individual-work) across the course; and
-3. receive at least 50% of the available total points.
+::label[group-and-individual-scores]
 
-Let `p = 100 × earned_points / available_points` after any formally approved absence adjustment.
-Once all passing requirements are met, the final grade is:
+Once you meet all three requirements, your grade follows the percentage of available points you earned. **The required work can earn grade 5.**
 
 | Percentage       | Grade |
 | ---------------- | ----: |
-| Below 50%        |  Fail |
 | 50% to below 60% |     1 |
 | 60% to below 70% |     2 |
 | 70% to below 80% |     3 |
 | 80% to below 90% |     4 |
 | 90% or above     |     5 |
 
-## Mandatory individual work
+Use the rubric published for your run.
+For missing work, follow the announced completion and correction process.
+Your instructor records any approved replacement activity, adjusted individual requirement or change in available points privately.
 
-Include a diary entry for at least **seven different lectures** in your submitted private portfolios.
-Label each entry by lecture.
-Record an idea from the lecture or a connection to project evidence, an assumption or a decision.
-You may also include a reference to an audio or video entry.
-Each lecture counts once, regardless of attendance or the entry’s point score.
-For example, three entries in Establish, one in Challenge and three in Compare meet the diary requirement.
+## What earns my team’s 30 project points?
 
-Live participation or the announced remote equivalent, diary quality and self- and peer-assessment all earn points toward your grade.
-The instructor scores each criterion separately.
-A low peer-assessment score in one phase can be offset by points earned elsewhere.
+::label[project-scoring-30-points-per-phase]
 
-Use the published completion and correction arrangements for missing required work.
-An approved absence or support arrangement must specify the replacement activity or adjusted individual requirement as well as any change to available points.
-Record and explain the arrangement in the student's private scoring record.
+Every registered team member receives the same project score.
+Each project offers up to **20 points** for common criteria and **10 points** for the phase.
+One piece of evidence may support several criteria.
+Within each criterion an accomplishment counts once.
 
-## Group and individual scores
+### Common criteria (20 points)
 
-Each group submits one project bundle per phase, and every registered member receives that group’s project score.
-Individual contribution is assessed through the twelve-point self- and peer-assessment criteria; lecture participation and diaries are also individual.
-The [project introduction](00_introduction.md#groups-submissions-and-access) explains submission stages and access.
+| Up to | What earns full credit on the submitted revision?                                                                                                                                                               |
+| ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|     6 | **Working application.** Can a reviewer complete the [common walkthrough](00_common_project.md#show-one-item-from-start-to-finish), including invalid actions and a restart, and see any known defects or gaps? |
+|     4 | **Reproducible setup.** Can another team start from a fresh checkout, load the demo data and run the checks using your instructions and declared environment?                                                   |
+|     5 | **Scalability.** What did you measure at your chosen boundary, under which workload, and how far do the results support your claim about a limit or trade-off?                                                  |
+|     3 | **Architecture.** Can a reviewer trace a change through your system, identify who owns the affected state and explain the consequences of your design decisions?                                                |
+|     2 | **Development workflow.** Can a reviewer see what the agents did, what failed, what people corrected and accepted, and what resources the work took where measurable?                                           |
 
-Each group receives its project breakdown and feedback.
-Each student receives their individual breakdown, total, and status against the passing requirements, including the number of lectures with diary entries and the phase assessment and contribution scores.
-Peer reports and individual scoring records remain private; the class submission index contains technical work.
-Corrections retain the original result and reason, and the adjustment is explained to the affected students.
+Complete, consistent evidence tied to the submitted revision earns full credit.
+A result with one important gap earns most credit.
+Partial evidence that is hard to reproduce or defend earns some.
+Missing, unusable or contradicted evidence earns zero.
+Optional work carries no separate points.
+Assessors look at how you used your specifications and decision records.
 
-## Project scoring: 30 points per phase
+### [Establish-specific criteria](01_establish.md#what-to-do-and-submit) (10 points)
 
-Each project receives 20 points from common criteria and 10 points from its phase-specific criteria.
-The same evidence may support several criteria, but the same accomplishment is not counted twice within one criterion.
+- **4 — Workflow and setup.** Can another team follow your instructions and checks, see how you used one approved large-model agent and identify manual work?
+- **4 — Baseline and predictions.** Can later builds repeat your workload and primary pressure, and test your predictions about runtime growth and contributor effort?
+- **2 — Ownership and reflection.** What does your ownership card cover, and what evidence helps distinguish the model’s contribution from the tools, environment and people?
 
-### Common criteria: 20 points
+### [Challenge-specific criteria](02_challenge.md#what-to-do-and-submit) (10 points)
 
-| Criterion                                 | Points | Full-credit evidence                                                                                                                                                                                                  |
-| ----------------------------------------- | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Required web behavior and correctness     |    0-6 | The [common acceptance core](/concepts/#acceptance-criteria) works through the running application; persistence and invalid transitions behave correctly; known defects and missing evidence are reported.            |
-| Reproducible setup and operation          |    0-4 | An unfamiliar group can follow the supported setup, run the application and checks, obtain demonstration data, and understand the [declared environment](/concepts/#reproducible-environment) and operational limits. |
-| Scalability evidence and reasoning        |    0-5 | Workloads, [boundaries](/concepts/#measurement-boundary), conditions, distributions, limits, signals, formal relationships where required, trade-offs, and unsupported claims are handled explicitly.                 |
-| Architecture and change capacity          |    0-3 | Authority, request and data paths, contracts, ownership, consequential decisions, and change or recovery obligations are coherent and reviewable.                                                                     |
-| Responsible development-workflow evidence |    0-2 | Material AI assistance, failed attempts, human correction, acceptance, resource use where measurable, and known limits are reported compactly and honestly.                                                           |
+- **3 — Comparable build.** Did B start fresh with one approved small-model agent, complete the common behavior and document differences from A?
+- **5 — Architecture under pressure.** Did the repeated pressure and a correctness or recovery check support your hypothesis about B?
+  Explain your Little’s Law result for A or B.
+  Link your ownership card and both audits.
+  For one development bottleneck, show what you tried and the result, or justify your next step.
+- **2 — A–B comparison.** What consequential difference did you find between your A and B?
+  Show evidence from both, another plausible explanation and what remains uncertain.
 
-Use the following general interpretation within each point range:
+### [Compare-specific criteria](03_compare.md#what-to-do-and-submit) (10 points)
 
-- **Full credit:** complete, internally coherent, bound to the submitted revision, and supported by relevant evidence.
-- **Most credit:** the central outcome is present, but one important condition, check, explanation, or limitation is weak.
-- **Some credit:** partial evidence exists, but the result is difficult to reproduce, compare, or defend.
-- **No credit:** absent, unusable, contradicted by the artifact, or presented without the evidence needed to assess it.
+- **3 — Fleet and integration.** Does your run show who owned each task, how the work came together, one checked correction and at least two debugging findings?
+- **5 — Scaling and deployment.** What did separate application and workflow models explain?
+  Show before-and-after measurements for one implemented response, test its new failure or recovery obligation and rerun the workload after deployment.
+- **2 — Final decision.** Which architecture and workflow would you choose across A, B and C?
+  Use your evidence matrix to distinguish observations, inferences and proposals, explain a rejected alternative and name a measurement that would change your choice.
 
-Score required behavior and correctness independently of visual polish or extra features.
-A modest implementation can earn full credit when it satisfies the contract and supports its decisions with strong evidence.
-The required path supports grade 5: additional pressure scenarios, trace import into C, student-run matched experiments and exhaustive starter or friction inventories are optional and have no separate point allocation.
-Optional work cannot compensate for missing required behavior, evidence or reasoning.
-Assess maintained specifications and evolving decision records through the existing harness, architecture, evidence and reflection criteria; usefulness and actual use matter, with no document quota.
-One evidenced development bottleneck and a checked improvement or justified follow-up can satisfy the friction requirement; both bounded audits remain required.
+## What earns my individual points?
 
-### Establish-specific criteria: 10 points
+### Participation and learning diary (3 points per lecture)
 
-| Criterion                                               | Points | Full-credit evidence                                                                                                                                                          |
-| ------------------------------------------------------- | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Large-model single-agent constraint and project harness |    0-4 | The declared large-model workflow is followed; instructions, feature and architecture material, commands, and checks make accepted work reviewable; manual work is disclosed. |
-| Baseline and bounded scalability claims                 |    0-4 | The two initial claims, shared workload, primary pressure, observation baseline, and evidence limits provide a repeatable starting point for later phases.                    |
-| Ownership and workflow reflection                       |    0-2 | The ownership card and reflection distinguish model, harness, hardware or environment, project, and human contributions without turning impressions into causal claims.       |
+- **1** for participating live or completing the announced remote activity.
+- **1** for recording a concrete lecture idea, model, failure or trade-off.
+- **1** for connecting that idea to project evidence, an earlier assumption or a decision you would revisit.
 
-### Challenge-specific criteria: 10 points
+::label[mandatory-individual-work]
 
-| Criterion                                     | Points | Full-credit evidence                                                                                                                                                                                                      |
-| --------------------------------------------- | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fresh and comparable implementation B         |    0-3 | Implementation B starts cleanly, respects the single-agent and transfer constraints, completes the common core, and records scope or configuration differences.                                                           |
-| Architecture, friction, and pressure analysis |    0-5 | The architecture hypothesis, ownership card, bounded audits, evidenced friction finding and response, repeated primary pressure, bounded correctness or recovery case, and Little's Law check form one coherent analysis. |
-| A-B interpretation                            |    0-2 | The team explains one consequential difference using evidence from both builds, a plausible alternative explanation and a limit on the conclusion.                                                                        |
+For the seven-lecture requirement, label each entry by lecture in your submitted private portfolio.
+Write an idea or a connection, or link to an audio or video entry.
+Each lecture counts once, even if the entry earns zero points or you missed the lecture.
+Attendance alone earns only the participation point.
 
-### Compare-specific criteria: 10 points
+### Self- and peer-assessment (12 points per phase)
 
-| Criterion                                        | Points | Full-credit evidence                                                                                                                                                                                          |
-| ------------------------------------------------ | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fleet design, integration, correction, and trace |    0-3 | Independent agent work, task and authority boundaries, integration, one correction loop, compact redacted actual-run evidence and at least two debugging findings are inspectable and bounded.                |
-| Applied scaling and deployment                   |    0-5 | Application- and workflow-level models, one implemented before-and-after response, its new failure or recovery obligation, realistic deployment, rerun workload, and target design are supported by evidence. |
-| Final engineering judgment                       |    0-2 | The evidence matrix and decision narrative compare A, B, and C, label observation, inference, and proposal, reject alternatives, and state the next boundary and measurement.                                 |
+Each criterion earns up to **3 points**.
 
-## Participation and learning diary: 3 points per lecture
+- **Self-assessment.** What did you contribute and learn, and what would you improve?
+  Link one decision you challenged, tested or reviewed and explain the outcome.
+- **Peer feedback.** Give each teammate specific, respectful feedback on work you observed.
+- **Response and reflection.** Where did the team agree or differ, what affected the way you worked together and what did you adjust?
+- **Reliable contribution and shared ownership.** Which commitments did you keep, and how did you help the team review and accept work?
+  The instructor weighs your account, peer reports and project evidence.
 
-| Evidence                                                                                            | Points |
-| --------------------------------------------------------------------------------------------------- | -----: |
-| Participates in the live lecture or completes the announced equivalent remote activity              |      1 |
-| Records one concrete idea, model, failure, or trade-off from the lecture in the learning diary      |      1 |
-| Connects that idea to project evidence, a prior assumption, or a decision the student would revisit |      1 |
-
-The diary entry may be written, audio, or video.
-Production polish is not graded; specificity and reflection are.
-Apply these criteria to the Chapter 6 [peer benchmark](/project/challenge/#benchmark-an-unfamiliar-implementation) and the supplied matched-trace activity in Compare.
-Each team links its technical entry from the corresponding phase evidence index.
-For an individual Chapter 6 reflection, a student might explain how checking the agent’s interpretation of a measurement changed what they would test in B.
-Similar performance on both builds can support an equally strong reflection.
-
-## Self- and peer-assessment: 12 points per phase
-
-| Criterion                                  | Points | Full-credit evidence                                                                                                                                                                             |
-| ------------------------------------------ | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Evidence-based self-assessment             |    0-3 | Identifies concrete contributions, decisions, missed commitments, learning, and next improvement without equating activity with value.                                                           |
-| Useful peer feedback                       |    0-3 | Gives each teammate specific, respectful feedback connected to observable collaboration, review, integration, or project evidence.                                                               |
-| Response to feedback and group reflection  |    0-3 | Summarizes agreements and differences, records one adjustment, and identifies a groupworking condition that affected the result.                                                                 |
-| Reliable contribution and shared ownership |    0-3 | Instructor judgment based on corroborated project history, submitted evidence, self-assessment, and peer reports shows that the student contributed and supported shared acceptance of the work. |
-
-In each phase's existing self-assessment, answer: “Identify one consequential decision you challenged, tested, or reviewed; link the evidence and explain the outcome.”
-Use this evidence when assessing contribution and shared ownership; prompt counts, commit counts, and transcript length do not establish learning or contribution.
-
-Peer ratings are evidence, not automatic votes on another student's grade.
-The instructor resolves unsupported, retaliatory, mutually inflated, or contradictory reports against the project record and may ask for clarification.
-Private circumstances should be handled through the course's ordinary support process rather than disclosed to teammates in detail.
+Peer reports and individual scores are private.
+Your team receives its project breakdown and feedback.
+You receive your individual breakdown, total and progress against the passing requirements.
+Staff explain corrections to the affected students and retain the original result and reason. [Portfolio submission and access](00_introduction.md#groups-submissions-and-access)

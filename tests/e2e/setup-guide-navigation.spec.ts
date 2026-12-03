@@ -2,12 +2,13 @@ import { expect, test } from "@playwright/test";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-for (const [edition, introduction, guide] of [
-  ["current", "/project/introduction/", "/diary/"],
+for (const [edition, introduction, guide, guideLink] of [
+  ["current", "/project/introduction/", "/diary/", "diary guide"],
   [
     "archived",
     "/project/requirements/2026-10-v2/introduction/",
     "/notebook/setup/",
+    "setup guide's submission walkthrough",
   ],
 ]) {
   for (const width of [1440, 960, 390]) {
@@ -27,7 +28,7 @@ for (const [edition, introduction, guide] of [
       await page.goto(introduction);
       await page
         .getByRole("link", {
-          name: "setup guide's submission walkthrough",
+          name: guideLink,
           exact: true,
         })
         .click();

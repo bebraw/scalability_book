@@ -159,6 +159,10 @@
   font-size: clamp(1.45rem, 3vw, 2.15rem);
   margin-top: -1.4rem;
 }
+.project-shell[data-project-phase="grading"] .project-prose > .semantic-label {
+  display: block;
+  scroll-margin-block-start: var(--reading-heading-offset, 6rem);
+}
 .project-shell[data-project-phase="grading"]
   .project-prose
   > table:first-of-type {

@@ -25,6 +25,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v1",
       "2026-12-v2",
       "2026-12-v3",
+      "2026-12-v4",
       requirementVersion,
     ],
   );

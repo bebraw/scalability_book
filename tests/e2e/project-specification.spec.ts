@@ -185,6 +185,8 @@ test.describe("project specification", () => {
                 const range = document.createRange();
                 range.selectNodeContents(percentage);
                 return {
+                  threshold: percentage.textContent?.trim(),
+                  grade: grade.textContent?.trim(),
                   leftGap: range.getBoundingClientRect().left - box.left,
                   gradeWidth: grade.getBoundingClientRect().width,
                   gradeAlign: getComputedStyle(grade).textAlign,
@@ -194,7 +196,20 @@ test.describe("project specification", () => {
             };
           });
         expect(layout.width).toBeLessThanOrEqual(420);
-        expect(layout.rows).toHaveLength(7);
+        const passingGrades = [
+          ["50% to below 60%", "1"],
+          ["60% to below 70%", "2"],
+          ["70% to below 80%", "3"],
+          ["80% to below 90%", "4"],
+          ["90% or above", "5"],
+        ];
+        expect(
+          layout.rows.slice(1).map((row) => [row.threshold, row.grade]),
+        ).toEqual(
+          route === "/project/grading/"
+            ? passingGrades
+            : [["Below 50%", "Fail"], ...passingGrades],
+        );
         for (const row of layout.rows) {
           expect(row.leftGap).toBeGreaterThanOrEqual(12);
           expect(row.leftGap).toBeLessThanOrEqual(24);
@@ -224,8 +239,8 @@ test.describe("project specification", () => {
           .evaluateAll((tables) =>
             tables.flatMap((table) => {
               const headers = Array.from(table.querySelectorAll("thead th"));
-              const index = headers.findIndex(
-                (header) => header.textContent?.trim() === "Points",
+              const index = headers.findIndex((header) =>
+                ["Points", "Up to"].includes(header.textContent.trim()),
               );
               if (index < 0) return [];
               return Array.from(table.querySelectorAll("tr")).map((row) => {
@@ -243,7 +258,8 @@ test.describe("project specification", () => {
               });
             }),
           );
-        expect(columns.length).toBeGreaterThan(20);
+        if (route === "/project/grading/") expect(columns).toHaveLength(6);
+        else expect(columns.length).toBeGreaterThan(20);
         for (const column of columns) {
           expect(column.width).toBeGreaterThanOrEqual(80);
           expect(column.leftGap).toBeGreaterThanOrEqual(12);
@@ -385,16 +401,41 @@ test.describe("project specification", () => {
     await expect(page.locator(":target")).toContainText(
       "Compare-specific criteria",
     );
-    await expect(page.locator("#passing-and-final-grade")).toBeVisible();
-    await expect(page.locator(".project-prose")).toContainText(
-      "receive at least 10 points from each of the three projects",
+    const prose = page.locator(".project-prose");
+    const passRequirements = prose.getByRole("list").first();
+    await expect(passRequirements.getByRole("listitem")).toHaveText([
+      /at least 10 of 30 points on each project/i,
+      /at least seven different lectures/i,
+      /at least 50% of the points available to you/i,
+    ]);
+    await expect(prose.locator(":scope > :last-child")).toHaveAccessibleName(
+      "Concepts in this reading",
     );
-    await expect(page.locator(".project-prose")).toContainText(
-      "receive at least 50% of the available total points",
+    await passRequirements
+      .getByRole("link", { name: "private diary entry" })
+      .click();
+    await expect(page.locator(":target")).toHaveAttribute(
+      "id",
+      "mandatory-individual-work",
     );
+    const diaryRule = prose.getByText(/Each lecture counts once/);
+    await expect(diaryRule).toBeInViewport();
+    await expect
+      .poll(() =>
+        diaryRule.evaluate((paragraph) => {
+          const top = paragraph.getBoundingClientRect().top;
+          const header = document.querySelector(".site-header")!;
+          return (
+            top >= header.getBoundingClientRect().bottom && top < innerHeight
+          );
+        }),
+      )
+      .toBe(true);
     const source = await request.get("/project/source/grading.md");
     expect(source.status()).toBe(200);
-    expect(await source.text()).toContain("## Passing and final grade");
+    expect(await source.text()).toContain(
+      "## How do I pass, and what grade can I earn?",
+    );
   });
 
   test("introduces the course before the common contract and phase briefs", async ({

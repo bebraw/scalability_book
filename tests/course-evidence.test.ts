@@ -174,7 +174,7 @@ test("final evidence preserves the frozen implementation, hides drafts/attachmen
   const f = await fixture(t),
     frozen = await f.freeze("establish");
   assert.equal(frozen.value.repository, "");
-  assert.equal(frozen.value.requirements, "2026-12-v4");
+  assert.equal(frozen.value.requirements, "2026-12-v5");
   assert.equal(
     frozen.value.checklist!.find((r) => r.id === "baseline")!.status,
     "missing",
