@@ -72,8 +72,11 @@ Use the [Establish brief](/project/establish/#analyze-initial-scalability) to de
 A **measurement** records a value for a property using a stated procedure.
 A **[benchmark](/concepts/#benchmark)** uses declared conditions to compare that property across workloads, systems, or revisions.
 Start with a decision the result could change.
-If the tracker takes too long to record events when several people submit at once, the team may need to revise the write path.
-Agree on the [latency](/concepts/#latency) objective and the range of demand before testing that claim.
+Suppose a tracker displays the latest 20 events but downloads the whole history.
+Should the server return just the 20 events the reader needs?
+Keep concurrency fixed, grow the history and compare response bytes and [latency](/concepts/#latency) for both designs.
+Check the result too.
+A filter must still find an older matching event when the 20 newest events are all of another type, and the matches must appear in the promised order.
 
 Define the protocol before selecting a runner:
 

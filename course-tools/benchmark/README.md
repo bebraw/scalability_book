@@ -17,6 +17,11 @@ The CLI reserves it before starting, checkpoints completed repetitions through a
 Inspect the report rather than treating an exit code or checklist as a grade.
 Preserve reports from unsuccessful attempts and disclose why another attempt was made.
 
+`protocolVersion` identifies the workload the runner implements.
+To record the course edition in the same report, set `metadata.requirementVersion` in your adapter to the edition your instructor assigned.
+Older reports always wrote `requirements: "2026-10-v2"`.
+For those reports, look up the assigned edition in the team's shared specification.
+
 ## Try one create operation
 
 Start with a disposable workspace in a local test instance of your tracker.
@@ -131,4 +136,7 @@ If verification or reconciliation is unavailable, retain the missing evidence ra
 The runner implements the closed-loop baseline only.
 For claims about sustained demand, queue growth, or admission control, use a generator that can schedule arrivals independently of completions. [Project evidence requirements](https://scalableweb.dev/project/procedures/#arrival-controlled-overload-and-recovery)
 Custom pressure tooling may reuse this protocol module, but diagnostic runs with different counts or conditions must be labeled and do not replace a required baseline.
+Before a full custom run, try the summary on a small trial.
+Check that it selects the exact implementation revision and condition, and counts the expected repetitions for each group.
+For example, a summary for a concurrency limit of 2 should exclude runs with a limit of 20.
 The tests use explicitly synthetic adapters to test scheduling and reporting; their observations are not application performance evidence.

@@ -87,13 +87,15 @@ Work in `projects/01-establish`; open that directory as your coding-agent worksp
    A provisional choice is enough to begin; update it when evidence changes your view.
 2. Read the workspace requirements in the common contract and clarify your first task in [application.md](specifications/application.md).
    Begin with creating a workspace, seeing it in a list, and seeing it again after an ordinary server restart.
+   You can commit that brief and point a fresh agent session to it.
    Keep the rest of the required application visible as unfinished work.
 3. Give the approved single agent one bounded brief, for example:
 
    > Implement the first workspace loop described in the shared specification, within this Establish directory.
    > Before changing code, explain the intended behavior, proposed state owner, and a check that would reject a fake persistence result.
    > Let a user create and list a workspace through the web application.
-   > After stopping and restarting the server, the workspace must still appear.
+   > For checks, start the app on a spare port with a fresh disposable store.
+   > Restart it with that same store and confirm the workspace still appears.
    > Follow the course's workspace validation rules.
    > Add focused checks and update setup instructions.
    > Defer work items, events, feeds, summaries, and optional features for this task; they remain required later.
@@ -106,7 +108,10 @@ Work in `projects/01-establish`; open that directory as your coding-agent worksp
    Update [A's architecture note](projects/01-establish/architecture.md) to match the state owner you actually built.
 
 This milestone is deliberately smaller than the complete product loop required by Establish.
-Next, implement the work-item lifecycle and its activity events, then the remaining common behavior and validation before collecting the required baseline measurements.
+Next, implement the work-item lifecycle and its activity events.
+When checking the feed, create an item and start it so both events appear.
+Choose the creation event type in the browser and confirm the creation stays visible and the transition disappears.
+Finish the remaining common behavior and validation before collecting the required baseline measurements.
 When you reach the workspace summary, try [clarifying a shift lead’s request](https://scalableweb.dev/chapters/scalable-development/#clarify-a-handover-request) before writing the agent brief.
 
 ## Where work belongs

@@ -13,14 +13,15 @@ Freeze and submit A before lecture 4 so the class can discuss the applications, 
 In the first week, try one small change with the approved large model and one coding agent.
 You can do this in your own stack, with or without the starter.
 
-1. Pick a workspace name that fits your tracker.
-   Agree on a check before opening the agent: after a server restart, the name should still appear in the workspace list.
-2. Give the agent a short brief: “Let a user create a workspace and list it.
-   Explain where you will store it and how I can check it after a restart.
+1. Agree on a check before opening the agent.
+   A workspace you create should still appear in the list after a server restart.
+2. Try a short brief such as “Let a user create a workspace and list it.
+   Explain where you will store it.
    Leave the other features for later.”
-3. Read the proposed changes.
-   Find where the name is saved.
-   Run the application yourself, enter a name the agent has never seen, restart the server and look for that name.
+   Use a disposable store and a separate test port for checks.
+   Tell the agent it needs your approval before changing data outside that store.
+3. Find where the proposed change saves the name.
+   Run the test instance yourself, enter a new name, then restart it with the same test store and look for that name in the list.
 4. If the name disappears, tell the agent what you observed and repeat the check after the correction.
    If it persists, point to the code that explains the result and decide whether to accept the change.
    Use that decision in your existing session note.
@@ -54,6 +55,8 @@ Try a case that could break the change, then explain your acceptance decision.
 ::label[team-focus-in-this-phase]
 
 Complete the [common acceptance scenarios](00_common_project.md#show-one-item-from-start-to-finish) and [setup and checks](project_procedures.md#set-up-a-reproducible-build).
+In the browser, find two events of different types.
+Filter the feed by one type and check that the matching event stays visible and the other disappears.
 If you use a starter, record its source and revision, review planned removals, and document consequential changes and inherited assumptions.
 
 ### Explain your stack choice
@@ -71,10 +74,15 @@ Explain which choice gets harder to reverse and what would make you reconsider. 
 
 ::label[analyze-initial-scalability]
 
-1. **Runtime demand or data.** Run the [shared baseline](project_procedures.md#shared-baseline-workload).
-   Choose one pressure and define a workload change that B and C can repeat.
-   Run it if feasible and label any projection.
-2. **Contributors or change.** Describe where a contributor may struggle, drawing on a change scenario or peer audit.
+Run the [shared baseline](project_procedures.md#shared-baseline-workload).
+Beyond the baseline, two claims are enough for A.
+
+1. **Runtime demand or data.** Choose one workload change that B and C can repeat.
+   For example, keep four workers, grow the event history and ask whether a feed read returns more bytes or takes longer.
+   Run the change if feasible and label any projection.
+   Before a long run, you can check a short trial report for the build revision, exact condition labels and repetition counts.
+2. **Contributors or change.** Use a change scenario or peer audit to explain where a contributor may struggle.
+   For example, where would a teammate need help to add a state transition?
 
 For each claim, use the [pressure record](project_procedures.md#pressure-record-template) to show its scope, the first likely limit and signal, a possible response and its cost, and the evidence.
 

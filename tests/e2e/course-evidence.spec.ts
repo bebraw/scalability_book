@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { createStoredZip } from "../../scripts/lib/zip.ts";
+import { requirementVersion } from "../../shared/course-requirements.ts";
 
 test("student indexes incomplete evidence, appends technical files and links earlier A/B records without replacing frozen source", async ({
   page,
@@ -151,7 +152,10 @@ test("student indexes incomplete evidence, appends technical files and links ear
           name: "Run's published rubric ↗",
           exact: true,
         }),
-      ).toHaveAttribute("href", "/project/requirements/2026-12-v6/grading/");
+      ).toHaveAttribute(
+        "href",
+        `/project/requirements/${requirementVersion}/grading/`,
+      );
       await form.getByText(/Common requirements ·/).click();
     }
     if (phase === "challenge") {

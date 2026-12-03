@@ -369,7 +369,6 @@ export async function runBaseline(adapter, options = {}) {
   const fixture = makeFixture();
   const report = {
     protocolVersion,
-    requirements: "2026-10-v2",
     generatedAt: new Date().toISOString(),
     metadata: { ...adapter.metadata },
     fixtureSha256: createHash("sha256")

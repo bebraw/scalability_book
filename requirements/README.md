@@ -34,6 +34,8 @@ It carries forward the assessment criteria, point allocations, passing rules and
 Edition `2026-12-v6` puts a first agent session in Establish and grades Compare on one checked fleet correction, a measured B–C workflow comparison and an application model.
 A second debugging finding and a separate formal workflow model are optional.
 The point allocations and passing thresholds carry forward from `2026-12-v5`.
+Edition `2026-12-v7` clarifies how to test Establish with disposable data, check the feed filter in the browser and choose one repeatable runtime pressure after the shared baseline.
+It carries forward the evidence checklist and rubric from `2026-12-v6`.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

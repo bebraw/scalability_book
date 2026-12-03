@@ -20,6 +20,8 @@ No real student records belong in either test path.
 ## Public runner
 
 See the [runner README](../course-tools/benchmark/README.md) for the method contract and measured boundaries.
+Reports identify the workload with `protocolVersion`.
+The adapter can record the team's assigned course edition in `metadata.requirementVersion`.
 For a team's first run, the [single-operation walkthrough](../course-tools/benchmark/README.md#try-one-create-operation) uses the creation adapter included in the download.
 Teams adapt its HTTP call to their tracker before connecting the remaining baseline operations.
 

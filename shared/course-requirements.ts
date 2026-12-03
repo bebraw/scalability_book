@@ -5,7 +5,7 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v6";
+export const requirementVersion = "2026-12-v7";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -444,6 +444,15 @@ const compareCoreEntries: Record<string, RequirementEntry> = {
     "analyze-the-three-applications",
   ),
 };
+const compareCoreChecklist = {
+  ...phaseBriefChecklist,
+  phases: {
+    ...phaseBriefChecklist.phases,
+    compare: phaseBriefChecklist.phases.compare.map(
+      (item) => compareCoreEntries[item.id] ?? item,
+    ),
+  },
+} as const;
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
@@ -453,15 +462,8 @@ export const requirementEditions = {
   "2026-12-v3": phaseBriefChecklist,
   "2026-12-v4": phaseBriefChecklist,
   "2026-12-v5": phaseBriefChecklist,
-  [requirementVersion]: {
-    ...phaseBriefChecklist,
-    phases: {
-      ...phaseBriefChecklist.phases,
-      compare: phaseBriefChecklist.phases.compare.map(
-        (item) => compareCoreEntries[item.id] ?? item,
-      ),
-    },
-  },
+  "2026-12-v6": compareCoreChecklist,
+  [requirementVersion]: compareCoreChecklist,
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function requirementsFor(course: RunEdition) {

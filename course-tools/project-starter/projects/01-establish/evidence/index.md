@@ -18,11 +18,12 @@ Placeholders are not evidence, and the assigned course checklist remains authori
 ## Effort and representative task
 
 Record elapsed time, estimated active human time, and model usage or resource use across attempts, including failures and corrections.
-State the pricing or departmental resource-cost basis separately from personal spending; mark unavailable measurements.
+If the tool reports only a phase total, name the tool, give its total and mark the per-task breakdown unavailable.
+Explain the pricing or departmental resource-cost basis separately from personal spending and mark any missing measurements.
 
 For one representative AI-assisted task, capture this compact record as the work happens:
 
-- Brief and relevant specification/decision context: _what the agent was asked to do_.
+- Brief and relevant specification/decision context: _what the agent was asked to do, or a link to the committed task brief if you use one_.
 - Actual model/harness and attempt conditions: _link the setup above and any deviations_.
 - Checks and observations: _commands, expected result, actual result, and compact evidence_.
 - Human intervention or correction: _include failed and abandoned attempts that matter_.

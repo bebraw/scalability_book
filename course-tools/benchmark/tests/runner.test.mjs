@@ -327,6 +327,16 @@ test("the full fixed suite retains warm-up and all six measured repetitions", as
     ),
   );
 });
+test("the report identifies the workload and preserves an edition only when the adapter supplies it", async () => {
+  for (const edition of [{}, { requirementVersion: "synthetic-edition" }]) {
+    const adapter = fake({ metadata: { ...metadata, ...edition } });
+    const report = await runBaseline(adapter);
+    assert.equal(report.complete, true);
+    assert.equal(report.protocolVersion, "work-activity-baseline-v1");
+    assert.equal(Object.hasOwn(report, "requirements"), false);
+    assert.deepEqual(report.metadata, { ...metadata, ...edition });
+  }
+});
 test("partial suite results are checkpointed before the next reset", async () => {
   const seen = [];
   let resets = 0;

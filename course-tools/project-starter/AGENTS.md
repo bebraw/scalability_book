@@ -35,5 +35,7 @@ Preserve failures, manual corrections, unknown measurements, and known gaps in t
 Avoid inventing results, model assignments, rationale, or completed records to fill placeholders.
 
 Use synthetic demonstration and test data.
+For automated and manual checks, run the app on a separate available port with a disposable store.
+Ask the student for explicit approval before changing their normal application data, including seeding, resetting or cleaning it up.
 Keep credentials, personal records, raw sensitive transcripts, installed dependencies, and generated local state out of source submissions.
 Publish or deploy only within the student's course assignment and authorization; keep model access and budgets within the published limits.

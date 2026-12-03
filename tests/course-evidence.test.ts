@@ -15,6 +15,7 @@ import {
 } from "../shared/course.ts";
 import type { AdministrationRevisions } from "../shared/course-administration.ts";
 import { createStoredZip } from "../scripts/lib/zip.ts";
+import { requirementVersion } from "../shared/course-requirements.ts";
 
 const teacher = { id: "github:1", login: "teacher" },
   alice = { id: "github:2", login: "alice" },
@@ -174,7 +175,7 @@ test("final evidence preserves the frozen implementation, hides drafts/attachmen
   const f = await fixture(t),
     frozen = await f.freeze("establish");
   assert.equal(frozen.value.repository, "");
-  assert.equal(frozen.value.requirements, "2026-12-v6");
+  assert.equal(frozen.value.requirements, requirementVersion);
   assert.equal(
     frozen.value.checklist!.find((r) => r.id === "baseline")!.status,
     "missing",
