@@ -78,8 +78,6 @@ At the source deadline, [package your current phase](#package-one-phase-for-subm
 **Aalto, spring 2027.** One teammate submits the frozen source archive and initial evidence through the group assignment for the current phase.
 Each student submits their own portfolio through the separate individual assignment. [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
 
-**Courses using the book-hosted workspace.** Submit the frozen technical work through **Group submission** for your phase. [Book-hosted workspace](https://scalableweb.dev/course/)
-
 ## Your first working session
 
 Aim for one checked result before attempting the whole application.

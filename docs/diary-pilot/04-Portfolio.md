@@ -21,7 +21,7 @@ Which observation, earlier assumption or decision gives that idea meaning in you
 
 You can include a written excerpt.
 For audio or video, attach the chosen file and describe its relevance.
-Use source links that staff can open outside your vault.
+Use source links that staff can open outside your vault. [Portfolio preparation guide](https://scalableweb.dev/diary/#prepare-material-for-your-portfolio)
 
 ## Look back across the phase
 
@@ -37,7 +37,3 @@ Use source links that staff can open outside your vault.
 
 **Aalto, spring 2027.** In CS-E4770, open the individual portfolio assignment for Establish, Challenge or Compare using the name published on the course page.
 Submit your selected entries and confidential peer feedback by the individual deadline and check the submission status there. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
-
-**Courses using the book-hosted workspace.** Open **My portfolio** and choose the phase.
-Staff can read saved drafts and uploaded files there.
-Choose **Submit portfolio** and check its status. [Book-hosted course workspace](https://scalableweb.dev/course/) · [Portfolio walkthrough](https://scalableweb.dev/diary/#prepare-material-for-your-portfolio)

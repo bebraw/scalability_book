@@ -181,6 +181,10 @@ window.addEventListener("hashchange", () => {
   if (!token) return;
   loginToken = token;
   history.replaceState(null, "", location.pathname + location.search);
+  if (notice.hidden) {
+    void start();
+    return;
+  }
   if (!allowNavigation()) {
     tell(
       "The sign-in link is ready. Finish your changes, then choose Email sign-in.",
@@ -1424,6 +1428,14 @@ content.addEventListener("submit", async (event) => {
   }
 });
 async function start() {
+  if (root.dataset.admin === "false") {
+    const heading = root.querySelector("h1")!;
+    document.title = document.title.replace(heading.innerText, "My course");
+    heading.textContent = "My course";
+  }
+  content.replaceChildren();
+  notice.hidden = false;
+  tell("Opening your course…");
   try {
     if (
       !(await initializeSimulation(
@@ -1485,4 +1497,12 @@ async function start() {
       '<p>The course workspace is unavailable. See <a href="/project/introduction/">the project guide</a> while storage is configured.</p>';
   }
 }
-void start();
+const entry = new URLSearchParams(location.search);
+if (
+  root.dataset.admin === "true" ||
+  entry.get("course") ||
+  entry.get("returnTo") ||
+  simulationMode ||
+  loginToken
+)
+  void start();

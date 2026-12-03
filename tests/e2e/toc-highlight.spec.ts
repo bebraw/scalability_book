@@ -135,14 +135,13 @@ test("a tablet reader can navigate within the published project edition", async 
     "href",
     "https://mycourses.aalto.fi/course/view.php?id=50783",
   );
-  const workspace = page.getByRole("link", {
-    name: "Book-hosted submissions and grades",
-  });
-  await expect(workspace).toHaveAttribute("href", "/course/");
+  const hostedLinks = page.locator('a[href^="/course/"]');
+  await expect(hostedLinks).toHaveCount(0);
   await page.goto(edition + "establish/");
-  await expect(myCourses).toHaveCount(0);
-  await expect(workspace).toBeInViewport({ ratio: 1 });
-  await expect(workspace).toHaveAttribute("href", "/course/");
+  await expect(
+    page.getByRole("navigation", { name: "Submissions and grades" }),
+  ).toHaveCount(0);
+  await expect(hostedLinks).toHaveCount(0);
   const navigation = page.getByRole("complementary", {
     name: "Project navigation",
   });

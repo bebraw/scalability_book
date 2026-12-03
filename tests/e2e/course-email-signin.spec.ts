@@ -1,5 +1,43 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(`public course page with JavaScript ${javaScriptEnabled ? "enabled" : "disabled"}`, () => {
+    test.use({ javaScriptEnabled });
+    test("sends students to the Aalto assignments", async ({ page }) => {
+      const workspaceRequests: string[] = [];
+      page.on("request", (request) => {
+        const path = new URL(request.url()).pathname;
+        if (/^\/api\/(course-auth|courses)(\/|$)/.test(path))
+          workspaceRequests.push(path);
+      });
+      await page.goto("/course/");
+      const main = page.getByRole("main");
+      const link = main.getByRole("link", {
+        name: "Open CS-E4770 in MyCourses",
+      });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute(
+        "href",
+        "https://mycourses.aalto.fi/course/view.php?id=50783",
+      );
+      const starter = main.getByRole("link", {
+        name: "Download project starter (ZIP)",
+      });
+      await expect(starter).toHaveAttribute(
+        "href",
+        "/downloads/project/project-starter.zip",
+      );
+      await expect(starter).toHaveAttribute("download", "");
+      await expect(
+        main.getByRole("link", { name: "Get the course diary starter" }),
+      ).toHaveAttribute("href", "/diary/");
+      await expect(main.getByRole("button")).toHaveCount(0);
+      expect(workspaceRequests).toEqual([]);
+    });
+  });
+}
+
 test("instructor imports institutional students; student signs in through mock mail without GitHub", async ({
   page,
   browser,
@@ -84,6 +122,9 @@ test("instructor imports institutional students; student signs in through mock m
   const student = await context.newPage();
   await student.goto(`/course/?course=${id}`);
   await expect(
+    student.getByRole("heading", { name: "My course", exact: true }),
+  ).toBeVisible();
+  await expect(
     student.getByRole("heading", { name: "Student sign-in", exact: true }),
   ).toBeVisible();
   await student
@@ -136,7 +177,9 @@ test("instructor imports institutional students; student signs in through mock m
     extraHTTPHeaders: { "x-course-test-user": "anonymous" },
   });
   const other = await otherContext.newPage();
-  await other.goto(href!);
+  await other.goto("/course/");
+  // An email fragment can also arrive on the already-open public page.
+  await other.goto(`/course/${new URL(href!, other.url()).hash}`);
   await other
     .getByRole("button", { name: "Sign in to my course", exact: true })
     .click();

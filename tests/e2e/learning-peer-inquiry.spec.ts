@@ -457,6 +457,7 @@ test("students save private initial work before group replies, reflect individua
       exact: true,
     });
     await expect(account.getByLabel("My courses")).toHaveValue(course.id);
+    await expect(account.locator('a[href^="/course/"]')).toHaveCount(0);
     await account
       .getByRole("button", {
         name: "Close account and settings",

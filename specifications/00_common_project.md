@@ -576,7 +576,7 @@ A listed requirement does not automatically require a separate file.
 One clearly structured artifact may satisfy several fields, and the phase specifications name only additions to this common bundle.
 Use the same evidence categories after every phase so later comparisons can refer to the earlier package rather than reconstruct it.
 
-Submit the frozen implementation and initial evidence first, then attach the audit report and authors' response to the same record at the evidence deadline.
+Submit the frozen implementation and initial evidence first, then link the audit report and authors' response from the phase evidence index by the evidence deadline.
 The [project introduction](00_introduction.md#submit-each-phase-in-stages) defines these stages and [class access](00_introduction.md#browse-other-groups-submissions).
 Identify the group and phase in the evidence index, link the submitted revision and each required artifact, and keep private individual portfolios outside the technical bundle.
 
@@ -647,7 +647,8 @@ If a vendored dependency or generated artifact is necessary to run the supported
 
 Write instructions for unpacking the archive, installing the declared dependencies, initializing fixtures, running the application and executing validation.
 Retain the full implementation commit hash.
-The course workspace records the archive's size and SHA-256 digest and retains that copy; a repository URL is optional context.
+Teaching staff retain the submitted archive and record its size and SHA-256 digest.
+You may also include a repository URL.
 An archive or hash alone does not prove it matches the declared commit or that the application works.
 
 For a Git project, one starting point is:
@@ -662,13 +663,12 @@ It still includes unwanted files that were committed; review the contents and us
 Inspect configuration and evidence for secrets or personal data.
 Unpack into a clean directory and follow the documented setup and validation path before submission.
 For other archive tools, inspect their file listing and perform the same clean-directory check.
-The course server does not execute uploaded code or treat filenames as proof of safety or completeness.
 
-Use the workspace's common and selected phase checklist to index evidence locations and declare missing or incomplete work.
+Use the common requirements and the checklist for your phase to index evidence locations and declare missing or incomplete work.
 One artifact may satisfy several entries; checking an entry does not award points.
 Each run retains an archived requirement edition rather than silently following later edits to these briefs.
 Complete technical evidence and the author response in the later evidence stage; do not replace the original archive, setup or initial evidence.
-Compare links the existing A and B submission records instead of uploading their archives again.
+In Compare, link to the submitted revisions of A and B in your evidence index.
 
 ---
 

@@ -24,8 +24,8 @@ Entries may be written, audio or video; the [learning-diary criteria](grading.md
 The existing participation, diary and assessment requirements apply whichever tool you use.
 Label entries by lecture and include them with your self- and peer-assessment in the phase's private individual portfolio, separately from the group's technical bundle.
 
-Choose passages from your diary for the matching lecture fields in **My portfolio**, or attach your selected written, audio or video evidence.
-The [setup guide's submission walkthrough](/diary/#prepare-material-for-your-portfolio) explains when course staff can see a draft and how to submit it.
+Choose the passages or recordings you want to share with staff.
+The [diary guide](/diary/#prepare-material-for-your-portfolio) shows how to prepare those selections for the individual assignment.
 The instructor publishes submission locations and deadlines in the [course workflow](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md#publish-the-course-workflow).
 
 ## Groups, submissions, and access
@@ -37,20 +37,19 @@ A fourth member needs instructor approval; four is the maximum for new groups.
 An explicitly approved smaller group may continue after a withdrawal when transferring members would be impractical.
 The approved solo route below also permits a one-person allocation from the start.
 
-Use the announced formation period to **Propose a group** or request **Assign me a group**.
-A pair can propose together while awaiting a third member.
-Every proposed member confirms participation; the proposer is not a permanent group leader.
-The instructor reviews proposals, allocates unassigned students and publishes approved groups with a correction window.
-The system assigns a stable course identifier such as **Group 01**; an optional display name does not replace it.
-Only approved membership grants access to a group submission.
+During the announced formation period, sign up for a group or ask the instructor to place you.
+If you already have teammates, each of you signs up for the same group.
+A pair can leave a place open for a third member.
+The instructor places students who need a group and publishes the memberships for review and correction.
+Use your assigned group number, such as **Group 01**, throughout the phase even if you also choose a display name.
+Only approved members submit work for the group.
 
-You may opt in to show your name as available to join a group.
 Send meeting availability and relevant support constraints privately to the instructor; do not put institutional emails, student IDs or personal constraints in a class directory or technical bundle.
 Agree briefly on availability, communication and handling missed commitments.
 This working agreement helps the group operate and is not an additional graded deliverable.
 Contact the instructor for a late-arrival catch-up arrangement or withdrawal; neither should erase submitted work or silently waive passing requirements.
-Your recorded catch-up plan appears privately in **My progress** in the course workspace.
-It does not change deadlines or passing requirements unless the instructor separately records an approved arrangement.
+The instructor shares your catch-up plan with you privately.
+Any change to a deadline or passing requirement needs a separate approved arrangement.
 
 Keep the group stable across Establish, Challenge, and Compare where practical; agree membership changes with the teaching staff and record which group each student belongs to for the affected phase.
 One member submits the group bundle on behalf of the registered group, and every member remains responsible for understanding and accepting its work.
@@ -91,13 +90,14 @@ Solo evidence supports conclusions about individual engineering and agent coordi
 
 ### Submit each phase in stages
 
-Use one group submission record per phase, identified by the group, phase, implementation revision, and evidence index.
+Keep one evidence index per group and phase.
+Identify the group, phase and frozen implementation revision in it.
 The course instructions publish the deadlines and submission locations before work begins.
 
 1. **Freeze the implementation:** submit the implementation revision, setup and validation instructions, and the available common and phase-specific evidence.
 2. **Audit:** after the implementation deadline, the assigned group inspects that frozen revision and returns the bounded audit report.
-3. **Complete the evidence:** add the completed technical evidence index, technical attachments and the authors' response to the same group submission record, preserving the original implementation, setup, initial evidence, checklist and membership.
-   Evidence drafts remain private to the group and staff until submitted.
+3. **Complete the evidence:** link later technical attachments and the authors' response from the phase evidence index. Preserve the original implementation, setup, initial evidence, checklist and membership.
+   Keep evidence drafts private to the group and staff until submission.
    Use the checklist to locate artifacts or declare missing work; it does not assess quality or award points.
    Each student also submits the private individual portfolio by its published deadline.
 4. **Assessment:** the instructor records the group project score and each student's individual scores, with criterion-level reasons and any missing evidence.

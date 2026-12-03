@@ -1,7 +1,7 @@
 # Course Assessment Rubric
 
 This rubric turns the course learning outcomes and project evidence into student-facing scoring rules.
-Each course workspace links the rubric published for that run.
+Use the rubric edition your instructor publishes for your run.
 
 ## Passing and final grade
 
@@ -32,8 +32,9 @@ Once all passing requirements are met, the final grade is:
 ## Mandatory individual work
 
 Include a diary entry for at least **seven different lectures** in your submitted private portfolios.
-In the field for that lecture, record an idea from the lecture or a connection to project evidence, an assumption or a decision.
-You may also reference an audio or video entry there.
+Label each entry by lecture.
+Record an idea from the lecture or a connection to project evidence, an assumption or a decision.
+You may also include a reference to an audio or video entry.
 Each lecture counts once, regardless of attendance or the entry’s point score.
 For example, three entries in Establish, one in Challenge and three in Compare meet the diary requirement.
 

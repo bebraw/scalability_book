@@ -1,8 +1,11 @@
 # Course submission and assessment system
 
-The course workspace is part of the book site, outside the book's reading flow.
-Open `/admin/courses/` to manage runs and `/course/` as a student.
-Both pages use the same API; staff membership controls administration, rather than the URL.
+Spring 2027 Aalto students submit group projects and private portfolios in MyCourses.
+The public book links there from current project briefs, the diary guide and the former workspace entry at `/course/`. [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
+
+For a book-hosted run, open `/admin/courses/` to manage the run and share the student link from **Students**.
+Both interfaces use the same API.
+Staff membership controls administration.
 Book feedback moderators do not automatically have access to course records.
 
 ## Agreed revision and current behavior
@@ -256,7 +259,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-11-v2` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v1` and rubric `2026-11-individual-evidence-v3`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [project introduction](../specifications/00_introduction.md#approved-solo-route) and all three phase briefs describe the work for an allocated exception; the [assessment equivalents below](#solo-assessment-equivalents) guide the individual agreement.
 The common application, three fresh implementations, workload, points and passing minima remain required.
@@ -349,12 +352,14 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs retain requirement edition `2026-11-v2` with its course-wide diary rule.
+New runs use requirement edition `2026-12-v1`.
+Its briefs refer students to the submission route announced by their instructor.
+It shares the checklist and course-wide diary rule of `2026-11-v2`.
 During Challenge, teams benchmark their frozen Establish build alongside another team's frozen Establish build and use the approved agent to investigate an observed result.
 After the Establish audit closes, check that each team can still open the assigned revision.
 Supply another released build or a runnable reference if needed. [Challenge activity](../specifications/02_challenge.md#benchmark-an-unfamiliar-implementation)
 Runs pinned to `2026-11-v1` or `2026-10-v2` retain the earlier individual passing rules.
-All three editions assign a large model to Establish, a small model to Challenge, and a declared small/large or mixed-model fleet to Compare.
+All editions assign a large model to Establish, a small model to Challenge, and a declared small/large or mixed-model fleet to Compare.
 The pre-course scope review retains three fresh builds, maintained specifications and an evolving ADR-style log, with a standard six-field ownership card in each phase's evidence index.
 Required pressure work follows one primary procedure across A–B–C, a bounded correctness or recovery case in B, and one measured scaling response with its new obligation checked in Compare.
 Keep both bounded audits and one evidenced friction finding with a checked improvement or justified follow-up per phase.
@@ -447,7 +452,7 @@ There is no institutional grade-system integration yet.
 Course storage is configured separately from the book and incoming email.
 The production Worker uses the EU D1 database `scalability-book-course` and the private EU R2 bucket `scalability-book-course-files`.
 At [account status](https://scalableweb.dev/api/account/status), `course.available` reports the database binding and `course.emailAvailable` reports the configured email transport.
-To start a course, sign in with the allowlisted GitHub account at [the course workspace](https://scalableweb.dev/course/), create a run and enroll its students.
+To start a book-hosted course, sign in with the allowlisted GitHub account, create a run and enroll its students. [Course administration](https://scalableweb.dev/admin/courses/)
 A student can request a sign-in link for their enrolled address and course.
 
 1. When provisioning a replacement environment, create a dedicated D1 database and private R2 bucket:

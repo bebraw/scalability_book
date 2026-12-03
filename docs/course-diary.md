@@ -24,10 +24,9 @@ On Windows, run the installer.
 On macOS, open the downloaded file and drag Obsidian into **Applications**.
 On Linux, choose the package for your distribution. [Download Obsidian](https://obsidian.md/download) · [Installation instructions](https://obsidian.md/help/install)
 
-For spring 2027 at Aalto, use the course diary ZIP from the CS-E4770 MyCourses page when staff publish it there. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
-The public starter below also works for writing your notes.
+Download the starter from the book site. [Download the course diary (.zip)](/downloads/course-diary.zip)
 In your Downloads folder, double-click the ZIP on macOS or right-click it and choose **Extract All** on Windows.
-On Linux, use your file manager’s extract action. [Download the course diary (.zip)](/downloads/course-diary.zip)
+On Linux, use your file manager’s extract action.
 
 Move the extracted **Course diary** folder somewhere you can find again, such as **Documents**.
 Open it in your file manager and look for **00-Start here** and the **01 - Establish**, **02 - Challenge** and **03 - Compare** folders.
@@ -199,6 +198,8 @@ Identify any assistant wording you keep.
 
 Open **04-Portfolio** and choose a phase.
 Select the passages or recordings you want staff to assess, and label each with its course lecture number.
+For audio or video, explain how the recording supports your entry.
+Check that staff can open any links outside your vault.
 To collect passages as you go, select text in a lecture note or its linked exercise note, open the command palette with **Ctrl+P** or **Cmd+P**, and choose **Course diary: Prepare portfolio excerpt**.
 If the plugin cannot identify a single lecture, choose one when prompted.
 Review the selected text and choose **Add to private draft** to keep it in a file such as **Portfolio - Establish** in your vault.
@@ -208,17 +209,6 @@ Check what the phase requires for participation, self-assessment, feedback and a
 In CS-E4770, open the current phase and choose its individual portfolio assignment by the name published by staff.
 Submit your selections and private feedback by the individual deadline, then check the submission status in MyCourses.
 One teammate submits the group’s technical project through the separate group assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
-
-**Courses using the book-hosted workspace**
-
-1. Sign in to the [book-hosted course workspace](/course/), select your course and phase, then open **My portfolio**.
-   Paste your chosen excerpts into the matching fields.
-   For written, audio or video files, choose **Attach written, audio or video evidence**, select the uploaded attachment and explain its relevance.
-   Use links that staff can open outside your vault.
-2. Check the material and choose **Submit portfolio** by the announced deadline.
-   Check the displayed status. **Save draft** leaves the portfolio in draft.
-   Course staff can access saved drafts and uploaded files.
-   Keep private entries and confidential peer feedback out of the group's shared technical submission.
 
 ## Work with your project group in Obsidian
 

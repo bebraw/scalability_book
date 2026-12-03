@@ -18,7 +18,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
   const editions = await readRequirementEditions(process.cwd());
   assert.deepEqual(
     editions.map((edition) => edition.version),
-    ["2026-10-v2", "2026-11-v1", requirementVersion],
+    ["2026-10-v2", "2026-11-v1", "2026-11-v2", requirementVersion],
   );
   const bibliography = await readFile("bibliography.bib", "utf8");
   for (const edition of editions) {
@@ -46,7 +46,15 @@ test("run checklists link every entry to its pinned owner and reject unsupported
     }
   }
   assert.equal(requirementsFor({}).rubric, "2026-11-individual-evidence-v3");
-  const current = checklistEntries({}, "challenge");
+  assert.equal(requirementsFor({}).version, "2026-11-v2");
+  assert.equal(
+    requirementsFor({ rubric: "2026-11-individual-evidence-v3" }).version,
+    "2026-11-v2",
+  );
+  const current = checklistEntries(
+    { requirements: requirementVersion },
+    "challenge",
+  );
   assert.ok(current.some((item) => item.id === "b-peer-benchmark"));
   assert.ok(!current.some((item) => item.id === "b-case"));
   assert.equal(

@@ -16,8 +16,10 @@ Runs pinned to October keep their original introduction and setup link.
 Edition `2026-11-v2` uses rubric `2026-11-individual-evidence-v3`.
 It counts entries for seven distinct lectures across the course for the individual passing requirement.
 Earlier editions retain their published rubric and scoring rules.
-Before the first run, the current edition was revised in place so the Chapter 6 team entry compares a released peer’s frozen Establish implementation with the team’s own.
+Before the first run, that edition was revised in place so the Chapter 6 team entry compares a released peer’s frozen Establish implementation with the team’s own.
 The team benchmarks both builds and checks an approved agent’s explanation against evidence.
+Edition `2026-12-v1` describes how to prepare and hand in the same work through the submission route announced by the instructor.
+It shares the checklist, scoring and passing rules of `2026-11-v2`.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

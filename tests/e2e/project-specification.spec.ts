@@ -368,7 +368,7 @@ test.describe("project specification", () => {
       ["introduction", "choose a numbered group"],
       ["compare", "10–15 minute team reflection"],
     ]) {
-      for (const base of ["/project/", "/project/requirements/2026-11-v2/"]) {
+      for (const base of ["/project/", "/project/requirements/2026-12-v1/"]) {
         await page.goto(`${base}${brief}/`);
         const download = page.getByRole("link", { name: /Download Markdown/ });
         const response = await request.get(
@@ -379,6 +379,9 @@ test.describe("project specification", () => {
         const htmlText = await page.locator(".project-prose").innerText();
         const markdown = await response.text();
         for (const text of [htmlText, markdown]) {
+          expect(text).not.toMatch(
+            /book-hosted|\bMy portfolio\b|\bMy progress\b/i,
+          );
           expect(text.toLowerCase().includes(guidance)).toBe(
             base === "/project/",
           );

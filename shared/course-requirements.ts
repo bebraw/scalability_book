@@ -5,7 +5,7 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-11-v2";
+export const requirementVersion = "2026-12-v1";
 export type RequirementDocument = "introduction" | "common" | Phase | "grading";
 export interface RequirementEntry {
   id: string;
@@ -306,34 +306,36 @@ const peerBenchmark = entry(
   "challenge",
   "benchmark-an-unfamiliar-implementation",
 );
+const novemberChecklist = {
+  ...octoberChecklist,
+  rubric: rubricVersion,
+  common: common.map((item) =>
+    item.id === "pressure"
+      ? {
+          ...item,
+          detail:
+            "Index the same primary-pressure procedure across A/B/C, the bounded B correctness or recovery case, and C's scaling response. Record conditions, evidence, limits, signal, response, and recovery. Keep all repetitions and failures. Further scenarios are optional. For claims about sustained demand, queue growth, or admission control, link the results from independently scheduled arrivals.",
+        }
+      : item,
+  ),
+  phases: {
+    ...octoberChecklist.phases,
+    challenge: octoberChecklist.phases.challenge.map((item) =>
+      item.id === "b-case" ? peerBenchmark : item,
+    ),
+  },
+} as const;
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
-  [requirementVersion]: {
-    ...octoberChecklist,
-    rubric: rubricVersion,
-    common: common.map((item) =>
-      item.id === "pressure"
-        ? {
-            ...item,
-            detail:
-              "Index the same primary-pressure procedure across A/B/C, the bounded B correctness or recovery case, and C's scaling response. Record conditions, evidence, limits, signal, response, and recovery. Keep all repetitions and failures. Further scenarios are optional. For claims about sustained demand, queue growth, or admission control, link the results from independently scheduled arrivals.",
-          }
-        : item,
-    ),
-    phases: {
-      ...octoberChecklist.phases,
-      challenge: octoberChecklist.phases.challenge.map((item) =>
-        item.id === "b-case" ? peerBenchmark : item,
-      ),
-    },
-  },
+  "2026-11-v2": novemberChecklist,
+  [requirementVersion]: novemberChecklist,
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function requirementsFor(course: RunEdition) {
   const version =
     course.requirements ??
-    (course.rubric === legacyRubricVersion ? "2026-11-v1" : requirementVersion);
+    (course.rubric === legacyRubricVersion ? "2026-11-v1" : "2026-11-v2");
   const edition =
     requirementEditions[version as keyof typeof requirementEditions];
   if (!edition) throw new Error(`Unsupported requirement edition: ${version}`);

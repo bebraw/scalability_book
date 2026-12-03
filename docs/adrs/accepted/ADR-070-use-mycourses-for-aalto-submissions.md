@@ -52,14 +52,15 @@ Publish activity names, deadlines, the late-work route and a staff contact in th
 
 ## Published student guidance
 
-The public diary guide, current project pages and Lecture 1 orientation direct spring students to the [CS-E4770 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783).
+The public diary guide, current project pages, course starter downloads, Lecture 1 orientation and the public `/course/` entry direct spring students to the [CS-E4770 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783).
 The [first-lecture walkthrough](../../course-system.md#prepare-the-first-lecture) shows where to find groups, assignments and staff contacts.
 Students can copy exercises and highlights and prepare portfolio excerpts locally.
 The plugin's portfolio confirmation points to the phase overview. [Diary guide](../../course-diary.md) · [Project layout](../../../site/layouts/projectPage.html) · [Orientation](../../../slides/lecture-01-orientation.md) · [Obsidian plugin](../../../packages/obsidian-course-diary/main.js)
 
 ## Student entry points to update
 
-- Distribute a run-specific copy of the starter vault through MyCourses.
+- Keep the project starter and diary vault downloadable from the public book.
+  Link to the book’s downloads from MyCourses.
   In **Start here**, the three phase overviews and **Prepare my phase portfolio**, use the actual activity names and links.
   Give the private action a distinct label such as **Submit my Establish portfolio in MyCourses**.
   If a link changes, students can find that Assignment by name on the MyCourses course page.

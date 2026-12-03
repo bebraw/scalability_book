@@ -250,9 +250,9 @@ The deployed site remains read-only because the editing API exists only in the l
 
 The [shared reading navigation](../site/components/BookNavigation.html) puts the chapter list and the current chapter's outline in one native disclosure.
 Project briefs use the same control for the brief list and section outline.
-Current project headers link Aalto spring 2027 students to MyCourses and students on book-hosted runs to the book workspace.
+Current project headers link Aalto spring 2027 students to their submissions and grades in MyCourses.
 The current introduction and Compare brief include the same spring instructions on the page and in the Markdown download.
-Archived headers retain the book workspace link, and their brief navigation stays within the selected edition.
+Archived headers omit submission links, and their brief navigation stays within the selected edition.
 Case studies use it for the collection, source project and case outline.
 On wide screens both lists scroll independently in the sidebar.
 Folding the sidebar gives figures and demos more room.
@@ -345,7 +345,7 @@ The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the 
 
 The [shared layout](../site/layouts/BaseLayout.html) ends with author credit, **Back to top**, and two groups of links.
 **Book** leads to the contents, cases, demos and concepts.
-**Course** leads to the project briefs, lecture slides, diary guide and book-hosted workspace.
+**Course** leads to the project briefs, lecture slides and diary guide.
 These links work without JavaScript.
 The shared layout turns off cross-document view transitions when JavaScript is disabled so a transition cannot intercept the reader’s next click.
 Run `npx playwright test tests/e2e/site-navigation.spec.ts` to check the chapter-list and footer journeys across phone, tablet and desktop widths.
@@ -455,7 +455,8 @@ npm run e2e
 
 ## Course workspace
 
-The course submission and assessment workspace runs at `/course/` and `/admin/courses/`.
+The public `/course/` page directs spring 2027 students to MyCourses.
+Staff manage book-hosted runs at `/admin/courses/` and share run-specific workspace links with participants.
 It includes course rosters, phase groups, frozen source archives, assigned audits, private portfolios, rubric assessment and grade export.
 Local records persist separately in `.local/course.sqlite` and `.local/course-files/`.
 See [course-system.md](course-system.md) for the instructor workflow, access rules, production bindings and verification commands.

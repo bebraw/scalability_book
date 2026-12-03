@@ -226,11 +226,8 @@ function initialize(toggle: HTMLButtonElement, dialog: HTMLDialogElement) {
               course = picker.value;
               courseInput.value = course;
               rememberCourse(course);
-              link.href = `/course/?course=${encodeURIComponent(course)}`;
             });
-            const link = node("a", "Open course workspace");
-            link.href = `/course/?course=${encodeURIComponent(course)}`;
-            courses.append(field("My courses", picker), link);
+            courses.append(field("My courses", picker));
           })
           .catch(() => {
             courses.textContent =

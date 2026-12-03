@@ -93,9 +93,8 @@ Keep normal browser security settings enabled.
 
 ### Prepare material for your portfolio
 
-Choose the excerpts you want to share.
-For spring 2027 at Aalto, submit them to the individual portfolio assignment for your phase in MyCourses.
-If your course uses the book-hosted workspace, open **My portfolio** there. [Portfolio submission walkthrough](/diary/#prepare-material-for-your-portfolio)
+Choose the excerpts you want to share. [Portfolio preparation guide](/diary/#prepare-material-for-your-portfolio)
+For spring 2027 at Aalto, submit them to the individual portfolio assignment for your phase. [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
 
 ## Start a course coding project
 

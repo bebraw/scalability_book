@@ -122,8 +122,7 @@ const projectSpecificationDefinitions = [
     slug: "introduction",
     summary: "Three projects and shared course guidelines.",
     runNote: `**Aalto, spring 2027.** Choose a numbered group in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) or ask staff privately to place you.
-One teammate submits the group project there. Each student submits their own portfolio through the separate private assignment.
-The **Propose a group**, **Assign me a group**, **My progress** and **My portfolio** controls below belong to the book-hosted workspace.`,
+One teammate submits the group project there. Each student submits their own portfolio through the separate private assignment.`,
   },
   {
     file: "specifications/00_common_project.md",
@@ -608,20 +607,30 @@ for (const [destination, admin] of [
   ["course", false],
   ["admin/courses", true],
 ]) {
+  const pageTitle = admin
+    ? "Course administration"
+    : "Course submissions and grades";
   await writePage(
     `${destination}/index.html`,
     renderer.renderLayout({
-      title: `${admin ? "Course administration" : "My course"} - ${config.title}`,
-      description:
-        "Course submissions, audit assignments, private portfolios and assessment.",
+      title: `${pageTitle} - ${config.title}`,
+      description: admin
+        ? "Course submissions, audit assignments, private portfolios and assessment."
+        : "Submit your work and view your grades for Aalto’s spring 2027 course in MyCourses.",
       currentUrl: `/${destination}/`,
       stylesheets: ["/styles/course.css"],
       scripts: ["/course.js", ...developmentScripts],
       children: `<main id="content" class="course-shell" data-course-app data-admin="${admin}">
-      <div class="course-masthead"><p class="course-eyebrow">Elements of Scalable Web Development · Course workspace</p>
-      <h1>${admin ? "Course administration" : "My course"}</h1><p>Shared project evidence. Private individual assessment.</p></div>
-      <p data-course-notice role="status" aria-live="polite">Opening your course…</p>
-      <div data-course-content></div><noscript>Enable JavaScript to use the course workspace.</noscript>
+      <div class="course-masthead"><p class="course-eyebrow">Elements of Scalable Web Development</p>
+      <h1>${pageTitle}</h1></div>
+      <p data-course-notice role="status" aria-live="polite" hidden></p>
+      <div data-course-content>${
+        admin
+          ? "<noscript>Enable JavaScript to use the course workspace.</noscript>"
+          : `<p>For Aalto’s spring 2027 course, one teammate submits the group project in MyCourses. Each student submits their own portfolio through the private individual assignment and can view their grades there.</p>
+      <p><a href="https://mycourses.aalto.fi/course/view.php?id=50783">Open CS-E4770 in MyCourses</a></p>
+      <p><a href="/downloads/project/project-starter.zip" download>Download project starter (ZIP)</a> · <a href="/diary/">Get the course diary starter</a></p>`
+      }</div>
     </main>`,
     }),
   );
