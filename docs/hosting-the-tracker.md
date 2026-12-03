@@ -29,5 +29,5 @@ If you already have a suitable host, go straight to the [Compare deployment inst
    This checks that the hosted application can recover the data it wrote. [Render restart guide](https://render.com/docs/deploys#restarting-a-service)
 
 To compare the hosted tracker with your local build, point your existing benchmark adapter at the hosted URL.
-Rerun the [shared baseline](/project/#7-1-shared-baseline-workload) using the same revision, fixture resets, and timing boundary.
+Rerun the [shared baseline](/project/procedures/#shared-baseline-workload) using the same revision, fixture resets, and timing boundary.
 If you tested a year's worth of events only on your own machine, identify that result as local.

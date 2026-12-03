@@ -47,7 +47,7 @@ This would weaken evidence of unfamiliar-system work and whether a proposed impr
 
 ## Implementation and verification
 
-The [common engineering evidence](../../../specifications/00_common_project.md), affected briefs, rubric, friction chapter, checklist and pilot documents now require one evidenced bottleneck and a checked improvement or justified follow-up per phase.
+The [common engineering evidence](../../../specifications/project_procedures.md#engineering-explanation), affected briefs, rubric, friction chapter, checklist and pilot documents now require one evidenced bottleneck and a checked improvement or justified follow-up per phase.
 The eight categories are prompts, and the incoming/outgoing audit protocol and reports remain required.
 A proposed follow-up is distinguished from an achieved improvement, and exhaustive category coverage is unnecessary for full credit.
 

@@ -104,7 +104,7 @@ This should remain a domain choice within the event-tracking brief rather than a
 
 Each project phase should include evidence that the application or design has been run in a realistic environment: a local deployment command, hosted URL, container, deployment notes, benchmark run, logs, screenshots from a running instance, or another operational artifact appropriate to the phase.
 
-Each phase includes one approximately 30-minute [shared engineering session](specifications/00_common_project.md#shared-engineering-sessions), with operator, challenger, and validator responsibilities rotating across phases.
+Each phase includes one approximately 30-minute [shared engineering session](specifications/project_procedures.md#shared-engineering-sessions), with operator, challenger, and validator responsibilities rotating across phases.
 Each student predicts first, the group investigates with the agent, and a student other than the operator explains the acceptance decision.
 The record belongs in the existing decision record or AI-use log.
 

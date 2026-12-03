@@ -5,8 +5,13 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v1";
-export type RequirementDocument = "introduction" | "common" | Phase | "grading";
+export const requirementVersion = "2026-12-v2";
+export type RequirementDocument =
+  | "introduction"
+  | "common"
+  | "procedures"
+  | Phase
+  | "grading";
 export interface RequirementEntry {
   id: string;
   title: string;
@@ -325,11 +330,47 @@ const novemberChecklist = {
     ),
   },
 } as const;
+const procedureAnchors: Record<string, string> = {
+  source: "package-the-source",
+  harness: "set-up-a-reproducible-build",
+  configuration: "development-setup",
+  effort: "effort-and-execution",
+  baseline: "shared-baseline-workload",
+  architecture: "engineering-explanation",
+  pressure: "investigate-one-pressure-across-builds",
+  friction: "engineering-explanation",
+  "shared-session": "shared-engineering-sessions",
+  "audit-response": "audit-another-build",
+};
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
   "2026-11-v2": novemberChecklist,
-  [requirementVersion]: novemberChecklist,
+  "2026-12-v1": novemberChecklist,
+  [requirementVersion]: {
+    ...novemberChecklist,
+    common: novemberChecklist.common.map((item): RequirementEntry => {
+      if (item.id === "behavior") {
+        return {
+          ...item,
+          anchor: "show-one-item-from-start-to-finish",
+          detail:
+            "Link a worked walkthrough or equivalent evidence showing how your design handles the work-item lifecycle, event recording, workspace and type filters, feed ordering, summary, errors and restart. Include your checks and known defects.",
+        };
+      }
+      const anchor = procedureAnchors[item.id];
+      if (!anchor) throw new Error(`Missing project procedure for ${item.id}`);
+      return {
+        ...item,
+        document: "procedures",
+        anchor,
+        detail:
+          item.id === "friction"
+            ? "Link one observed development bottleneck, what you tried, the result or a justified next step. Retain the audits and distinguish observed outcomes from proposed improvements."
+            : item.detail,
+      };
+    }),
+  },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function requirementsFor(course: RunEdition) {

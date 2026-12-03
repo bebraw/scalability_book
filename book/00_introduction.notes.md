@@ -52,7 +52,7 @@ The planned 135 hours are divided as follows:
 Suggested reading contract:
 
 - Required path: the introduction, part openings, and nine numbered chapters.
-- Project reference: the common specification, current phase specification, environment sheet, and assessment rubric; consult the relevant sections while working rather than memorizing them.
+- Project reference: the common contract, shared procedures, current phase brief, environment sheet, and assessment rubric; consult the relevant sections while working rather than memorizing them.
 - Selected extension: case studies, appendices, and optional labs only when assigned or useful to a declared project question.
 - The complete PDF is not a cover-to-cover assignment.
 
@@ -66,6 +66,6 @@ When the available time becomes tight, reduce optional features and extension re
   The three-build comparison is a way to study development scalability, but every implementation still has to be discussed in terms of users, data, traffic, failure, architecture, operations, and resource use.
 - Preview the bounded cross-team audit as the place where unfamiliar readers test setup, documentation, hidden assumptions, and change friction.
   Do not promise a full handover-and-return cycle.
-- Keep the artifact list aligned with the [common specification](../specifications/00_common_project.md) and the current [Establish](../specifications/01_establish.md), [Challenge](../specifications/02_challenge.md), and [Compare](../specifications/03_compare.md) briefs.
+- Keep the artifact list aligned with the [shared evidence requirements](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase) and the current [Establish](../specifications/01_establish.md), [Challenge](../specifications/02_challenge.md), and [Compare](../specifications/03_compare.md) briefs.
   These own the required comparable evidence and final cross-build analysis.
 - Use [ADR-039](../docs/adrs/implemented/ADR-039-sequence-model-sizes-and-permit-mixed-fleets.md) for the reasoning behind the large-model, small-model and fleet sequence.

@@ -53,7 +53,7 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 Each team chooses its primary language and framework family in Establish and normally keeps them for Challenge and Compare.
 Teams start each implementation from fresh source.
 Encourage different teams to try different stacks so students see alternatives during presentations and peer audits.
-A team can earn full credit with the same stack throughout. [Technical freedom](../specifications/00_common_project.md#5-technical-freedom-and-experimentation) · [Fresh-build rules](../specifications/00_common_project.md#8-permitted-transfer-between-implementations)
+A team can earn full credit with the same stack throughout. [Technical freedom](../specifications/00_common_project.md#where-your-design-can-differ) · [Fresh-build rules](../specifications/project_procedures.md#start-each-implementation-fresh)
 
 A team with a specific learning question can propose a stack change to the instructor before starting the affected build.
 If approved, record the question in the existing decision log and keep the acceptance scenarios and shared workload comparable.

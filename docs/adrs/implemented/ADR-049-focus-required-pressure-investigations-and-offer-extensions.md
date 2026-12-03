@@ -75,7 +75,7 @@ It still required a detailed project pressure map in addition to the activity's 
 
 ## Implementation and verification
 
-The [common pressure protocol](../../../specifications/00_common_project.md), phase briefs, rubric, checklist, plans, affected chapter checkpoints and pilot materials now implement the focused progression and optional additional scenarios.
+The [common pressure protocol](../../../specifications/project_procedures.md#investigate-one-pressure-across-builds), phase briefs, rubric, checklist, plans, affected chapter checkpoints and pilot materials now implement the focused progression and optional additional scenarios.
 The chapter 6 activity owns the incident-transfer assessment, linked from the project index without an additional detailed incident pressure map or new passing minimum.
 The [December update to ADR-022](ADR-022-use-a-shared-runtime-protocol-and-bounded-pressure-experiments.md#implementation-and-verification) records why the timing of the overload exercise now belongs in Chapter 3. The common contract specifies the evidence for the chosen claim.
 Measurement repetitions, formal models, deployment and failed-outcome accounting remain required where applicable.

@@ -127,4 +127,4 @@ Leave A’s application code and implementation-specific tests behind.
 
 Rotate the team roles and update the capability ownership card for the main event workflow.
 
-<!-- [Sources] specifications/02_challenge.md#team-focus-in-this-phase; specifications/00_common_project.md#8-permitted-transfer-between-implementations; book/02_challenge/04_architecture.md#project-artifact -->
+<!-- [Sources] specifications/02_challenge.md#team-focus-in-this-phase; specifications/project_procedures.md#start-each-implementation-fresh; book/02_challenge/04_architecture.md#project-artifact -->

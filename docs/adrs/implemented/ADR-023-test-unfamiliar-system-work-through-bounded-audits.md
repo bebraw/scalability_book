@@ -61,7 +61,7 @@ These lack a common effort boundary and do not establish the observed setup/chan
 
 ## Implementation and verification
 
-[Common Contract section 10](../../../specifications/00_common_project.md#10-bounded-cross-team-audit), [instructor probes](../../../specifications/audit_change_probes.instructor.md), and [the project introduction](../../../specifications/00_introduction.md) implement the protocol.
+[The bounded audit procedure](../../../specifications/project_procedures.md#audit-another-build), [instructor probes](../../../specifications/audit_change_probes.instructor.md), and [the project introduction](../../../specifications/00_introduction.md) implement the protocol.
 The [course API](../../../worker/courses.ts) records assigned audits against frozen revisions; [API tests](../../../tests/courses.test.ts) verify access and record constraints.
 Actual change-friction evidence still requires the auditor's performed task and report.
 

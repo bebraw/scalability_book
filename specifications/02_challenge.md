@@ -10,7 +10,7 @@ Follow the [staged submission process](00_introduction.md#submit-each-phase-in-s
 
 ## Team focus in this phase
 
-Rotate the [human responsibilities](/project/#working-as-a-three-person-team) and use A's evidence to challenge a fresh B:
+Rotate the [human responsibilities](/project/procedures/#working-as-a-three-person-team) and use A's evidence to challenge a fresh B:
 
 - **Operator:** give the small-model agent bounded tasks using the permitted specifications and lessons from A; record where clarification or manual correction is needed.
 - **Challenger:** examine one architecture assumption under concurrency or failure, and consider practice, context, and architecture as alternative explanations for differences from A.
@@ -21,7 +21,7 @@ Keep human collaboration within the single-agent constraint across the group.
 
 ## What to do and submit
 
-Use one [common submission bundle](/project/#9-common-submission-bundle-and-comparable-evidence) for implementation B.
+Use one [common submission bundle](/project/procedures/#submit-one-evidence-bundle-per-phase) for implementation B.
 Index these additions in the same bundle:
 
 - **Build and validate fresh B:** implement the common core and repeat the shared evidence collection under the small-model constraint.
@@ -30,7 +30,7 @@ Index these additions in the same bundle:
   Link the Chapter 6 team entry from B’s evidence index.
 - **Extend the pressure record:** repeat A's primary pressure, investigate one bounded correctness or recovery case, and include the justified response and Little's Law check defined in [Apply runtime pressure](#apply-runtime-pressure).
 - **Compare A and B:** use the [two-workflow comparison](#compare-the-two-single-agent-workflows) to separate observed differences, plausible explanations, alternatives and confounding factors, and what the evidence cannot establish.
-- **Complete the shared evidence:** include the [engineering session](/project/#shared-engineering-sessions), independent audit, and author response.
+- **Complete the shared evidence:** include the [engineering session](/project/procedures/#shared-engineering-sessions), independent audit, and author response.
 
 ---
 
@@ -58,7 +58,7 @@ Begin in a new repository or clean implementation directory.
 Use:
 
 - the same common specification and [acceptance scenarios](/concepts/#acceptance-criteria);
-- the transfer policy in the common specification;
+- the [transfer policy](project_procedures.md#start-each-implementation-fresh);
 - the approved small model;
 - one coding-agent process at a time;
 - normally the same primary stack chosen for Establish.
@@ -130,7 +130,7 @@ This Chapter 6 activity takes place during Challenge, outside the timed change p
 2. In a separate checkout and agent session, use the approved Challenge agent to trace the relevant request through the unfamiliar code and suggest a possible explanation.
    Follow the course tool policy for peer source.
    Check one claim yourself against a specific code path, query, log or follow-up run.
-   Carry the finding into B as a written lesson under the [transfer policy](/project/#8-permitted-transfer-between-implementations).
+   Carry the finding into B as a written lesson under the [transfer policy](/project/procedures/#start-each-implementation-fresh).
 3. In one short team entry, identify the revisions and conditions, show the measured result and the evidence you checked, state what could still explain it and name one thing you would test in B.
    Put the entry in B’s evidence index or link to it there.
    Each student can cite it from their private diary.

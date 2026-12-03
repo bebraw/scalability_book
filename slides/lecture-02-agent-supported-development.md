@@ -123,6 +123,6 @@ Each teammate predicts what will be stored.
 Which step would you delegate now?
 What convinced you?
 
-[Shared engineering session and solo equivalent](https://scalableweb.dev/project/#shared-engineering-sessions)
+[Shared engineering session and solo equivalent](https://scalableweb.dev/project/procedures/#shared-engineering-sessions)
 
-<!-- [Sources] specifications/00_common_project.md#shared-engineering-sessions; lecture_plan.md -->
+<!-- [Sources] specifications/project_procedures.md#shared-engineering-sessions; lecture_plan.md -->

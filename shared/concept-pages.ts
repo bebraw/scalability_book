@@ -416,9 +416,12 @@ export const conceptPages: ConceptPage[] = [
   {
     url: "/project/",
     title: "Project · Common contract",
+    concepts: ["contract", "invariant", "pressure", "acceptance-criteria"],
+  },
+  {
+    url: "/project/procedures/",
+    title: "Project · Procedures",
     concepts: [
-      "contract",
-      "invariant",
       "harness",
       "reproducible-environment",
       "decision-log",

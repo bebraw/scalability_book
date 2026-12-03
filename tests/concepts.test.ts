@@ -127,6 +127,7 @@ test("reading membership covers the published book, parts, cases, and project", 
     "challenge/",
     "compare/",
     "grading/",
+    "procedures/",
   ])
     assert.ok(urls.has(`/project/${suffix}`));
   assert.equal(urls.size, conceptPages.length);

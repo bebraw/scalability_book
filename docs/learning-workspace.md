@@ -386,7 +386,7 @@ If email sign-in finishes in another tab, return to the original tab and choose 
 If it was closed, repeat the handoff in Obsidian.
 [learning-inquiry.ts](../shared/learning-inquiry.ts) owns optional reasoning outlines and operator/challenger/validator prompts; the browser uses the existing contribution body, identity, provenance and revision contract.
 After reveal, questions/replies can use question, competing explanations, evidence/check, current decision and remaining uncertainty, or free writing without filling every part.
-Responsibility cues invite someone other than the operator to explain acceptance and rotate roles for the next check; the common project specification still owns required session practice.
+Responsibility cues invite someone other than the operator to explain acceptance and rotate roles for the next check; the [shared engineering session procedure](../specifications/project_procedures.md#shared-engineering-sessions) defines required session practice.
 Async contributions do not wait for every member and do not imply absent members' agreement.
 
 Per-contribution selection starts unchecked.

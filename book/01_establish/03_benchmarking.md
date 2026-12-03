@@ -47,9 +47,9 @@ If the open-loop run continues at 20 arrivals per second and the service complet
 With a bounded queue, some of those arrivals may be rejected once it fills.
 The [open-versus-closed workload study by Schroeder, Wierman, and Harchol-Balter](https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale) examines how the arrival model changes the interpretation of a benchmark.
 
-The [shared project baseline](/project/#7-1-shared-baseline-workload) uses a small closed-loop workload and fixes the timing boundary, deadlines, outcome counts, and percentile rule.
+The [shared project baseline](/project/procedures/#shared-baseline-workload) uses a small closed-loop workload and fixes the timing boundary, deadlines, outcome counts, and percentile rule.
 Its higher-concurrency profile is not evidence of sustaining an independent production arrival rate.
-For [project claims about sustained demand, queue growth, or admission control](/project/#7-3-arrival-controlled-overload-and-recovery), schedule arrivals independently of completions.
+For [project claims about sustained demand, queue growth, or admission control](/project/procedures/#arrival-controlled-overload-and-recovery), schedule arrivals independently of completions.
 Count offered, admitted, and completed work separately.
 Successful requests can get faster even as more work is rejected or left unfinished.
 If the client times out after 300 ms, you know it waited that long without receiving a response.

@@ -62,7 +62,7 @@ The implemented contract requires repeated observations, outcome/correctness acc
 
 ## Implementation and verification
 
-[Common Contract section 7](../../../specifications/00_common_project.md#7-shared-runtime-workload-and-progressive-scalability-analysis), the three [phase briefs](../../../specifications/README.md), and the [Benchmarking chapter](../../../book/01_establish/03_benchmarking.md) implement the evidence requirements.
+[Shared workload and pressure procedures](../../../specifications/project_procedures.md#measure-the-application), the three [phase briefs](../../../specifications/README.md), and the [Benchmarking chapter](../../../book/01_establish/03_benchmarking.md) implement the evidence requirements.
 On 2026-12-03, the instructor moved the timed overload exercise to Chapter 3 as a worked example.
 Teams can choose rates that expose the limit in their own system while keeping the schedule fixed across implementations.
 A recovery claim also needs observations after arrivals stop.

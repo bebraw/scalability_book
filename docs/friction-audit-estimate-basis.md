@@ -1,7 +1,7 @@
 # Friction audit measurement basis
 
 The required friction entry identifies one evidenced bottleneck, a response and rationale, and a check result or justified next step.
-It belongs in the existing evidence index and can reuse task and audit records; see [the common specification](../specifications/00_common_project.md#94-engineering-explanation) and [the chapter's recording prompts](../book/02_challenge/05_friction.md#record-one-evidenced-bottleneck).
+It belongs in the existing evidence index and can reuse task and audit records; see [the engineering evidence requirements](../specifications/project_procedures.md#engineering-explanation) and [the chapter's recording prompts](../book/02_challenge/05_friction.md#record-one-evidenced-bottleneck).
 The friction categories are optional prompts, not a required set of measurements.
 The accounting below is an optional way to investigate effort around that finding.
 It does not generate stage times, risk labels, or rework counts from friction scores or assistance presets.

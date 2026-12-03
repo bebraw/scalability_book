@@ -75,7 +75,7 @@ It remains available as an optional working method.
 
 ## Implementation and verification
 
-The [common harness](../../../specifications/00_common_project.md#6-minimum-project-harness), phase briefs, transfer guidance, rubric, checklist and pilot documents now require maintained specifications and an evolving decision log with readable phase snapshots.
+The [common harness](../../../specifications/project_procedures.md#set-up-a-reproducible-build), phase briefs, transfer guidance, rubric, checklist and pilot documents now require maintained specifications and an evolving decision log with readable phase snapshots.
 The common harness defines the standard ownership card, and Establish retains starter provenance, material changes and inherited assumptions while making the detailed inventory optional.
 Assessment concerns useful reasoning and actual use, without quotas or a separate point allocation.
 

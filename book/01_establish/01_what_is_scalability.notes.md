@@ -31,7 +31,7 @@
 
 ## Notes for further development
 
-- Connect the two scalability claims directly to fields in the common specification and final comparison rubric.
+- Connect the two scalability claims directly to the [pressure-record fields](/project/procedures/#pressure-record-template) and final comparison rubric.
 - Decide whether the Establish project discussion should require every group to show one challenged claim and explain which assumed limit was wrong.
 - Add a compact visual only if students struggle to distinguish the four pressures from response surfaces and constraints; the tables and claim exercise currently cover that relationship.
 - Keep model configuration, hardware, privacy, availability, context, and latency visible as constraints in both assigned environments.

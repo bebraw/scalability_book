@@ -26,7 +26,7 @@ Published incident reports remain optional examples of failures at production sc
 Using the peer tracker gives students both source they can inspect and a result they can try to reproduce.
 
 Benchmarking during the audit’s thirty-minute change probe would mix time spent measuring performance with time spent attempting a code change.
-The comparison fits the subsequent Challenge activity, when both frozen revisions can be revisited. [Audit protocol](../../../specifications/00_common_project.md#101-change-probe-protocol)
+The comparison fits the subsequent Challenge activity, when both frozen revisions can be revisited. [Audit protocol](../../../specifications/project_procedures.md#change-probe-protocol)
 
 ## Implementation and verification
 

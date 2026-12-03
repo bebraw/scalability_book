@@ -104,7 +104,7 @@ It checks consistency; it does not identify the cause of delay.
 
 Reset and reseed after warm-up and before each measured repetition.
 Keep the operation mix, timing boundary and deadlines consistent.
-Record environment differences, outcomes, and the resource proxy alongside latency. [Shared workload and reporting rules](https://scalableweb.dev/project/#7-1-shared-baseline-workload)
+Record environment differences, outcomes, and the resource proxy alongside latency. [Shared workload and reporting rules](https://scalableweb.dev/project/procedures/#shared-baseline-workload)
 
 <!-- [Sources] book/01_establish/03_benchmarking.md; specifications/00_common_project.md -->
 
@@ -124,4 +124,4 @@ Add the audit evidence, your response to the audit of A, and the completed index
 
 [Establish checklist](https://scalableweb.dev/project/establish/) · [Submission stages](https://scalableweb.dev/project/introduction/#submit-each-phase-in-stages)
 
-<!-- [Sources] specifications/01_establish.md; specifications/00_introduction.md#submit-each-phase-in-stages; specifications/00_common_project.md#9-common-submission-bundle-and-comparable-evidence -->
+<!-- [Sources] specifications/01_establish.md; specifications/00_introduction.md#submit-each-phase-in-stages; specifications/project_procedures.md#submit-one-evidence-bundle-per-phase -->

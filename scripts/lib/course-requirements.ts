@@ -8,10 +8,11 @@ import {
   type RequirementDocument,
 } from "../../shared/course-requirements.ts";
 
-export const requirementDocuments: {
+interface RequirementSource {
   document: RequirementDocument;
   file: string;
-}[] = [
+}
+const originalDocuments: RequirementSource[] = [
   { document: "introduction", file: "specifications/00_introduction.md" },
   { document: "common", file: "specifications/00_common_project.md" },
   { document: "establish", file: "specifications/01_establish.md" },
@@ -19,6 +20,19 @@ export const requirementDocuments: {
   { document: "compare", file: "specifications/03_compare.md" },
   { document: "grading", file: "specifications/grading.md" },
 ];
+export const requirementDocuments: Record<
+  keyof typeof requirementEditions,
+  RequirementSource[]
+> = {
+  "2026-10-v2": originalDocuments,
+  "2026-11-v1": originalDocuments,
+  "2026-11-v2": originalDocuments,
+  "2026-12-v1": originalDocuments,
+  "2026-12-v2": [
+    ...originalDocuments,
+    { document: "procedures", file: "specifications/project_procedures.md" },
+  ],
+};
 export const requirementDigest = (source: string) =>
   createHash("sha256").update(source).digest("hex");
 interface RequirementManifest {
@@ -29,7 +43,11 @@ interface RequirementManifest {
 }
 export async function readRequirementEditions(root: string) {
   const editions = [];
-  for (const [version, checklist] of Object.entries(requirementEditions)) {
+  for (const version of Object.keys(requirementEditions) as Array<
+    keyof typeof requirementEditions
+  >) {
+    const checklist = requirementEditions[version];
+    const definitions = requirementDocuments[version];
     const directory = path.join(root, "requirements", version);
     const manifest: RequirementManifest = JSON.parse(
       await readFile(path.join(directory, "manifest.json"), "utf8"),
@@ -43,13 +61,13 @@ export async function readRequirementEditions(root: string) {
         `Requirement checklist ${version} changed. Retain historical editions and create a new edition; see requirements/README.md.`,
       );
     if (
-      manifest.documents.length !== requirementDocuments.length ||
+      manifest.documents.length !== definitions.length ||
       new Set(manifest.documents.map((d) => d.document)).size !==
-        requirementDocuments.length
+        definitions.length
     )
       throw new Error(`Incomplete requirement snapshots: ${version}`);
     const documents = [];
-    for (const definition of requirementDocuments) {
+    for (const definition of definitions) {
       const document = manifest.documents.find(
         (d) => d.document === definition.document,
       );
@@ -85,9 +103,13 @@ export async function readRequirementEditions(root: string) {
   return editions;
 }
 
-export function rewriteRequirementLinks(source: string, version: string) {
+export function rewriteRequirementLinks(
+  source: string,
+  version: keyof typeof requirementEditions,
+) {
+  const definitions = requirementDocuments[version];
   const filenames = new Map(
-    requirementDocuments.map((d) => [path.basename(d.file), d.document]),
+    definitions.map((d) => [path.basename(d.file), d.document]),
   );
   return source
     .replace(
@@ -98,8 +120,14 @@ export function rewriteRequirementLinks(source: string, version: string) {
           : match,
     )
     .replace(
-      /\]\(\/project\/(introduction|establish|challenge|compare|grading)?\/?(#[^)]*)?\)/g,
-      (_match, document: RequirementDocument | undefined, anchor = "") =>
-        `](${requirementUrl(version, document ?? "common")}${anchor})`,
+      /\]\(\/project\/([a-z]+)?\/?(#[^)]*)?\)/g,
+      (match, slug: string | undefined, anchor = "") => {
+        const target = definitions.find(
+          (d) => d.document === (slug ?? "common"),
+        );
+        return target
+          ? `](${requirementUrl(version, target.document)}${anchor})`
+          : match;
+      },
     );
 }

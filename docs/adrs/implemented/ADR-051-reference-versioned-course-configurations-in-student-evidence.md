@@ -43,7 +43,7 @@ Later edits could change the interpretation of earlier results, and a declared r
 
 ## Implementation and verification
 
-The [common setup evidence](../../../specifications/00_common_project.md), [environment publication rule](../../../specifications/course_environment.md), checklist, operating guidance and pilot documents now support exact retained configuration references with actual-use confirmation and deviations.
+The [common setup evidence](../../../specifications/project_procedures.md#development-setup), [environment publication rule](../../../specifications/course_environment.md), checklist, operating guidance and pilot documents now support exact retained configuration references with actual-use confirmation and deviations.
 The unused `2026-10-v2` snapshots were regenerated in place with the instructor's confirmation that no existing runs need preservation; the numeric rubric remains `2026-10-solo-equivalence-v2`.
 Actual model assignments and publication of the run-specific configuration versions remain instructor preparation work.
 

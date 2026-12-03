@@ -81,7 +81,7 @@ Observe:
 
 Author familiarity can hide structural costs.
 
-<!-- [Sources] book/02_challenge/05_friction.md; specifications/00_common_project.md#10-bounded-cross-team-audit -->
+<!-- [Sources] book/02_challenge/05_friction.md; specifications/project_procedures.md#audit-another-build -->
 
 ---
 
@@ -130,4 +130,4 @@ An unchanged or worse result still counts as evidence.
 **After B freezes**, complete the phase record with the audit you performed and the one you received.
 Preserve the actual setup and probe outcomes and add your response to the incoming report.
 
-<!-- [Sources] specifications/00_introduction.md#submit-each-phase-in-stages; specifications/00_common_project.md#9-4-engineering-explanation; specifications/02_challenge.md -->
+<!-- [Sources] specifications/00_introduction.md#submit-each-phase-in-stages; specifications/project_procedures.md#engineering-explanation; specifications/02_challenge.md -->

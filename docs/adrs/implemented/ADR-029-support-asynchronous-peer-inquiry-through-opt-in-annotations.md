@@ -132,7 +132,7 @@ Student review and contribution provenance preserve ownership of shared conclusi
 Peer inquiry is implemented in [7de6ed0](https://github.com/bebraw/scalability_book/commit/7de6ed0d0d55ed5cbb5d8dc50c22a8b5b4ae7d21).
 [The workspace contract](../../learning-workspace.md#peer-inquiry-contract) owns scope, audience snapshots/current allocations, private attempt declarations, revision guards, moderation and consented public editorial offers.
 [The course operating guide](../../course-system.md#optional-peer-inquiry) owns identity, storage and migration rollout; [feedback setup](../../feedback-setup.md) preserves existing feedback visibility.
-[The common project specification](../../../specifications/00_common_project.md#shared-engineering-sessions) continues to own required group practice; the new tools add no assessment obligation.
+[The shared engineering session procedure](../../../specifications/project_procedures.md#shared-engineering-sessions) continues to own required group practice; the new tools add no assessment obligation.
 
 Verification completed on 2026-10-06:
 
@@ -167,7 +167,7 @@ Learner evaluation and possible notification support remain future work.
 - [ADR-013: Private reader feedback](../implemented/ADR-013-keep-reader-feedback-private-and-sync-moderation-explicitly.md).
 - [Current feedback visibility and moderation](../../feedback-setup.md).
 - [Current course membership and private records](../../course-system.md).
-- [Existing shared engineering sessions](../../../specifications/00_common_project.md#shared-engineering-sessions).
+- [Existing shared engineering sessions](../../../specifications/project_procedures.md#shared-engineering-sessions).
 - [Current individual/group reflection rubric](../../../specifications/grading.md#self--and-peer-assessment-12-points-per-phase).
 - [ADR-026: Approved solo route](../implemented/ADR-026-support-an-approved-solo-course-route.md).
 - [Morales et al.: Social annotation across undergraduate courses](https://doi.org/10.12688/f1000research.109525.2).

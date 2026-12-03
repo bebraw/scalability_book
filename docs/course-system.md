@@ -259,7 +259,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v1` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v2` and rubric `2026-11-individual-evidence-v3`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [project introduction](../specifications/00_introduction.md#approved-solo-route) and all three phase briefs describe the work for an allocated exception; the [assessment equivalents below](#solo-assessment-equivalents) guide the individual agreement.
 The common application, three fresh implementations, workload, points and passing minima remain required.
@@ -352,9 +352,11 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v1`.
+New runs use requirement edition `2026-12-v2`.
 Its briefs refer students to the submission route announced by their instructor.
-It shares the checklist and course-wide diary rule of `2026-11-v2`.
+Teams can use a worked walkthrough or equivalent evidence to show how their design satisfies the common application behavior.
+The [project procedures](../specifications/project_procedures.md) give the shared instructions for engineering sessions, measurements, evidence and audits.
+The rubric and course-wide diary rule follow `2026-11-v2`.
 During Challenge, teams benchmark their frozen Establish build alongside another team's frozen Establish build and use the approved agent to investigate an observed result.
 After the Establish audit closes, check that each team can still open the assigned revision.
 Supply another released build or a runnable reference if needed. [Challenge activity](../specifications/02_challenge.md#benchmark-an-unfamiliar-implementation)
@@ -789,7 +791,7 @@ Shared threads are separate ungraded course records and do not appear in ordinar
 Optional reasoning outlines, role-rotation cues and reviewed summaries reuse the existing inquiry contribution and provenance contract.
 Students select which visible contributions enter a draft; summaries preserve named contributors, disagreement and evidence limitations and require the ordinary sharing action.
 Each learner can return to a separately saved private takeaway or changed case without waiting for absent members.
-These prompts add no roster, participation score, common self-assessment, course credit or required report; required session practice remains in [the common project specification](../specifications/00_common_project.md#shared-engineering-sessions).
+These prompts add no roster, participation score, common self-assessment, course credit or required report; [the shared engineering session procedure](../specifications/project_procedures.md#shared-engineering-sessions) defines the required practice.
 Apply all course migrations, including `0004_learning_inquiry.sql`, to live and simulation course databases before enabling these routes.
 The additive index bounds discovery to the requested source/activity; it does not change existing submission or feedback audiences.
 

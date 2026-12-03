@@ -185,7 +185,7 @@ Choose **Tests pass** to enable release.
 If projection fails, draw two boxes labeled “checks” and “review” and clear both when the patch changes.
 
 Close by asking which step in the team’s first build they would delegate now and what observation would make them reconsider.
-Direct teams to the existing 30-minute [engineering session](specifications/00_common_project.md#shared-engineering-sessions) to try their chosen check.
+Direct teams to the existing 30-minute [engineering session](specifications/project_procedures.md#shared-engineering-sessions) to try their chosen check.
 Someone other than the operator explains the result and the team records its decision in the existing project log.
 
 ### 3. Measurement and observability
@@ -382,7 +382,7 @@ Neither a project card nor a four-minute stage contribution is meant to summariz
 
 ## Shared engineering sessions
 
-Schedule one approximately 30-minute shared engineering session within each phase's project work, following the [common protocol](specifications/00_common_project.md#shared-engineering-sessions).
+Schedule one approximately 30-minute shared engineering session within each phase's project work, following the [common protocol](specifications/project_procedures.md#shared-engineering-sessions).
 Rotate operator, challenger, and validator responsibilities across Establish, Challenge, and Compare.
 Use the existing decision record or AI-use log for its evidence.
 These sessions take place within project work and replace ordinary discussion and reflection; they are not additional lecture activities or submissions.

@@ -132,7 +132,7 @@ These establish working software and an evaluation protocol; learner outcomes re
 
 - [Learning workspace: peer inquiry contract](../../learning-workspace.md#peer-inquiry-contract).
 - [Course system: optional peer inquiry](../../course-system.md#optional-peer-inquiry).
-- [Common project: shared engineering sessions](../../../specifications/00_common_project.md#shared-engineering-sessions).
+- [Common project: shared engineering sessions](../../../specifications/project_procedures.md#shared-engineering-sessions).
 - [ADR-028: private reflection notebook](../implemented/ADR-028-use-a-private-reflection-notebook-to-support-course-learning.md).
 - [Learner evaluation guide](../../learning-workspace-evaluation.md).
 - [Vygotsky: The Problem of Teaching and Mental Development at School Age](https://www.marxists.org/archive/vygotsky/works/1931/school-age.htm).

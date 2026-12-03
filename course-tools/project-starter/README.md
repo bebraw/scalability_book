@@ -66,7 +66,7 @@ This works with ordinary Markdown and Git, including a graphical Git client.
    Each person predicts the outcome before the operator consults the agent.
    The challenger proposes a competing explanation.
    The validator runs the agreed check and explains whether the result supports the group's decision.
-   Rotate roles as you work. [Shared engineering sessions](https://scalableweb.dev/project/#shared-engineering-sessions)
+   Rotate roles as you work. [Shared engineering sessions](https://scalableweb.dev/project/procedures/#shared-engineering-sessions)
 3. Have one teammate record the responsibilities, prediction, check, result and decision in the [decision log](docs/adrs/README.md) or AI-use log.
    Link that record from the phase evidence index. The recorder commits and pushes the changes so teammates can pull them and follow the evidence.
 
@@ -132,7 +132,7 @@ Compare them with the same retained starter ZIP before starting; if they changed
 Do not initialize B or C by copying the evolved A or B directory, its application tests, or its configuration.
 If adopting another generic starter or framework generator, retain its original version and start each build afresh from that version.
 
-Carry forward behavioral specifications, decision history, written lessons, and permitted generic tooling under the [transfer policy](https://scalableweb.dev/project/#8-permitted-transfer-between-implementations).
+Carry forward behavioral specifications, decision history, written lessons, and permitted generic tooling under the [transfer policy](https://scalableweb.dev/project/procedures/#start-each-implementation-fresh).
 While constructing a fresh implementation, keep agents focused on the active phase and share earlier reasoning without earlier source or implementation-specific tests.
 The [agent instructions](AGENTS.md) document this boundary; they are not a filesystem sandbox.
 
@@ -177,4 +177,4 @@ unzip -q "$archive" -d "$review_dir"
 
 For your implemented tracker, run its documented installation and acceptance checks from the extracted copy.
 Give the full frozen commit ID with the ZIP.
-In Compare, link to the submitted A and B records from your evidence index. [Source packaging requirements](https://scalableweb.dev/project/#9-5-package-the-source)
+In Compare, link to the submitted A and B records from your evidence index. [Source packaging requirements](https://scalableweb.dev/project/procedures/#package-the-source)

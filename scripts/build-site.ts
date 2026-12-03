@@ -167,6 +167,15 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     slug: "grading",
     summary: "Scoring, mandatory individual work, and final grade.",
   },
+  {
+    file: "specifications/project_procedures.md",
+    label: "Project procedures",
+    phase: "procedures",
+    sequence: "Ref",
+    slug: "procedures",
+    summary:
+      "How to run the shared workload, collect evidence, and audit another implementation.",
+  },
 ];
 const demoScriptIncludes = demoCatalog;
 
@@ -1079,6 +1088,10 @@ function renderProjectPage({
     content,
     currentBrief: !archivedEdition,
     downloadUrl: specification.downloadUrl,
+    movedSections:
+      !archivedEdition && specification.phase === "common"
+        ? renderMovedProjectSections()
+        : "",
     nextLink: renderProjectPaginationLink(next, "Next brief"),
     phase: specification.phase,
     navigation: renderer.renderNavigation({
@@ -1097,6 +1110,68 @@ function renderProjectPage({
     projectTitle: specification.label,
     previousLink: renderProjectPaginationLink(previous, "Previous brief"),
   });
+}
+
+// Keep bookmarks into the former common contract usable after moving the procedures.
+// Only the matching fragment link is shown by the project stylesheet.
+function renderMovedProjectSections() {
+  const sections = [
+    [
+      "Working as a three-person team",
+      "working-as-a-three-person-team",
+      "rotate-responsibility-and-hand-over-context",
+    ],
+    [
+      "Shared engineering sessions",
+      "shared-engineering-sessions",
+      "solo-engineering-session",
+    ],
+    [
+      "Set up a reproducible build",
+      "6-minimum-project-harness",
+      "maintained-specifications-and-decision-records",
+    ],
+    ["Ownership card", "ownership-card"],
+    [
+      "Measure the application",
+      "7-shared-runtime-workload-and-progressive-scalability-analysis",
+    ],
+    ["Shared baseline workload", "7-1-shared-baseline-workload"],
+    [
+      "Investigate one pressure across builds",
+      "7-2-progressive-pressure-analysis",
+    ],
+    ["Pressure-record template", "pressure-record-template"],
+    [
+      "Arrival-controlled overload and recovery",
+      "7-3-arrival-controlled-overload-and-recovery",
+    ],
+    [
+      "Start each implementation fresh",
+      "8-permitted-transfer-between-implementations",
+    ],
+    [
+      "Submit one evidence bundle per phase",
+      "9-common-submission-bundle-and-comparable-evidence",
+    ],
+    ["Development setup", "9-1-development-setup"],
+    ["Effort and execution", "9-2-effort-and-execution"],
+    ["Product evidence", "9-3-product-evidence"],
+    ["Engineering explanation", "9-4-engineering-explanation"],
+    ["Package the source", "9-5-package-the-source"],
+    ["Audit another build", "10-bounded-cross-team-audit"],
+    ["Change-probe protocol", "10-1-change-probe-protocol"],
+    ["Friction report", "10-2-friction-report"],
+    ["Solo audit arrangements", "solo-audit-arrangements"],
+  ];
+  return sections
+    .flatMap(([title, ...oldIds]) =>
+      oldIds.map(
+        (id) =>
+          `<p class="project-moved-section" id="${id}">This section moved to Project procedures. <a href="/project/procedures/#${slugify(title)}">${title}</a></p>`,
+      ),
+    )
+    .join("\n");
 }
 
 function renderCaseStudyIndex(caseStudyEntries) {

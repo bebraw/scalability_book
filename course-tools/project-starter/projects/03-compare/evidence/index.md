@@ -1,6 +1,6 @@
 # Compare evidence index
 
-This is a working scaffold for the existing [common submission bundle](https://scalableweb.dev/project/#9-common-submission-bundle-and-comparable-evidence) and [Compare brief](https://scalableweb.dev/project/compare/).
+This is a working scaffold for the existing [common submission bundle](https://scalableweb.dev/project/procedures/#submit-one-evidence-bundle-per-phase) and [Compare brief](https://scalableweb.dev/project/compare/).
 Fill relevant entries as work happens; do not complete this entire file before starting.
 Link an artifact once and reuse it where useful.
 Placeholders are not evidence, and the assigned course checklist remains authoritative.
@@ -42,7 +42,7 @@ Keep a curated account; an unredacted transcript is not the submission.
 - Operational evidence: _local run or deployment, environment, known defects, and incomplete requirements_.
 - Primary-pressure record: _link the declared pressure, procedure, observations, interpretation, and limits; extend it under the current phase brief_.
 
-Use the [common workload and pressure record](https://scalableweb.dev/project/#7-shared-runtime-workload-and-progressive-scalability-analysis) rather than inventing a different baseline.
+Use the [common workload and pressure record](https://scalableweb.dev/project/procedures/#measure-the-application) rather than inventing a different baseline.
 Preserve failed checks and incomplete outcomes.
 
 ### Engineering explanation
@@ -72,7 +72,7 @@ Preserve failed checks and incomplete outcomes.
 - Incoming independent audit: _reviewer, frozen revision, setup/probe conditions, report, and later author response_.
 - Outgoing assigned audit: _target/reference, frozen revision, report, and comparison limits_.
 
-Follow the [bounded audit protocol](https://scalableweb.dev/project/#10-bounded-cross-team-audit), retaining setup time separately from the released change-probe time and recording blocked or incomplete outcomes.
+Follow the [bounded audit protocol](https://scalableweb.dev/project/procedures/#audit-another-build), retaining setup time separately from the released change-probe time and recording blocked or incomplete outcomes.
 Keep private diaries, self/peer assessment, and individual portfolios outside this technical index.
 
 ## Fleet evidence
@@ -97,7 +97,7 @@ Trace import into C, your own matched pair, and a model-assignment comparison ar
 
 Preserve an unsuccessful or inconclusive experiment and explain it.
 Further pressure scenarios are optional.
-If your selected claim concerns sustained demand, queue growth, or admission control, link the results from your independently scheduled arrivals here. [Project evidence requirements](https://scalableweb.dev/project/#7-3-arrival-controlled-overload-and-recovery)
+If your selected claim concerns sustained demand, queue growth, or admission control, link the results from your independently scheduled arrivals here. [Project evidence requirements](https://scalableweb.dev/project/procedures/#arrival-controlled-overload-and-recovery)
 
 ## Final decision
 

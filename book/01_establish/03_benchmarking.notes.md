@@ -196,7 +196,7 @@ A good plan names the symptom, the first signal to inspect, and what that signal
 
 ## What to measure in the project
 
-Use the [common submission bundle and comparable evidence fields](/project/#9-common-submission-bundle-and-comparable-evidence) as the stable reporting frame for all three implementations.
+Use the [common submission bundle and comparable evidence fields](/project/procedures/#submit-one-evidence-bundle-per-phase) as the stable reporting frame for all three implementations.
 The measurements below help turn that frame into an operational protocol rather than a collection of isolated numbers.
 
 Prompts:

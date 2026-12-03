@@ -3,7 +3,7 @@
 The course uses one common application contract and three phase-specific development setups:
 
 1. [Project introduction](00_introduction.md) — the three projects, group and individual responsibilities, staged submissions, class access, and shared course guidelines.
-2. [Common project specification](00_common_project.md) — required behavior, technical freedom, acceptance scenarios, shared runtime workload, transfer policy, evidence, and cross-team audit.
+2. [Common project specification](00_common_project.md) — the behavior to demonstrate in your own interpretation of the Work Activity Tracker and what to compare across builds.
 3. [Establish](01_establish.md) — implementation A with a large-model single agent.
 4. [Challenge](02_challenge.md) — implementation B with a small-model single agent.
 5. [Compare](03_compare.md) — implementation C with an agent fleet, analysis of its actual execution record, and the final comparison; importing the trace into C is optional.
@@ -12,10 +12,12 @@ The [course environment sheet](course_environment.md) defines the model, harness
 The [assessment rubric](grading.md) defines the project, participation, learning-diary, and self- and peer-assessment scoring.
 
 Begin with the project introduction, then use the **What to do and submit** checklist at the top of the current phase brief alongside the common specification.
-The common contract provides reusable [pressure-record](00_common_project.md#pressure-record-template) and [friction-audit](00_common_project.md#10-2-friction-report) templates for the existing evidence index and audit submission.
+Use the [project procedures](project_procedures.md) for shared sessions, setup, measurement, reuse, submission and independent review.
+The [pressure record](project_procedures.md#pressure-record-template) and [friction report](project_procedures.md#friction-report) fit into the existing evidence index and audit submission.
 **Required**, **When applicable**, and **Optional** labels distinguish the matched fleet probe, evidence for claims about sustained demand, and additional model-assignment experiment.
 Every phase includes an engineering session: rotating responsibilities for groups, or explicit solo passes and an instructor discussion for the [approved solo route](00_introduction.md#approved-solo-route).
-All three phase briefs define the solo equivalents, while the common contract retains independent audits and the rubric preserves points and passing requirements.
+The phase briefs describe the solo equivalents, including independent audits.
+The rubric gives the points and passing requirements.
 
 ## How chapter artifacts become submissions
 

@@ -89,7 +89,7 @@ This multiplies submissions and duplicates evidence that the course explicitly a
 
 ## Implementation and verification
 
-The [common contract's packaging instructions](../../../specifications/00_common_project.md#9-5-package-the-source) and submission interface ask for a small complete archive, document exclusions and necessary artifact exceptions, and require a supported unpack/install/initialize/run/validate path.
+The [source packaging procedure](../../../specifications/project_procedures.md#package-the-source) and submission interface ask for a small complete archive, document exclusions and necessary artifact exceptions, and require a supported unpack/install/initialize/run/validate path.
 Repository URLs are optional; archive integrity and the full implementation revision remain recorded.
 The server stores and streams uploads without executing them.
 

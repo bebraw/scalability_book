@@ -10,7 +10,7 @@ Follow the [staged submission process](00_introduction.md#submit-each-phase-in-s
 
 ## Team focus in this phase
 
-Rotate the [human responsibilities](/project/#working-as-a-three-person-team) again, now overseeing both the fleet and the final comparison:
+Rotate the [human responsibilities](/project/procedures/#working-as-a-three-person-team) again, now overseeing both the fleet and the final comparison:
 
 - **Operator:** coordinate the declared task graph, agent handoffs, and integration; retain evidence of actual attempts and human interventions.
 - **Challenger:** question task boundaries, shared assumptions, and coordination costs; examine whether model assignment or accumulated practice could explain an apparent improvement.
@@ -28,7 +28,7 @@ These are sections of the existing submission, not four new reports or repositor
 ### Implementation
 
 Build and validate fresh C through the declared fleet workflow.
-Submit the accepted C revision and [common bundle](/project/#9-common-submission-bundle-and-comparable-evidence), including the engineering session, independent audit, and author response.
+Submit the accepted C revision and [common bundle](/project/procedures/#submit-one-evidence-bundle-per-phase), including the engineering session, independent audit, and author response.
 Link the already-submitted A and B revisions and evidence.
 
 ### Fleet evidence
@@ -68,7 +68,7 @@ Begin in a new repository or clean implementation directory.
 Use:
 
 - the same common specification and acceptance scenarios;
-- the transfer policy in the common specification;
+- the [transfer policy](project_procedures.md#start-each-implementation-fresh);
 - a declared model set and assignment policy: the Challenge small model is the reference configuration, and an approved fleet may use small models, large models, or a mixture;
 - normally the same primary stack used for Challenge.
 
@@ -265,7 +265,7 @@ State whether the result supported, challenged, or left the original hypothesis 
 ### Validate one realistic deployment
 
 Select implementation A, B, or C based on the evidence collected so far.
-Deploy the revision selected after the scaling-response experiment in an instructor-approved realistic environment outside the author's development process and rerun the [shared baseline workload](/project/#7-1-shared-baseline-workload).
+Deploy the revision selected after the scaling-response experiment in an instructor-approved realistic environment outside the author's development process and rerun the [shared baseline workload](/project/procedures/#shared-baseline-workload).
 Record the environment and configuration, operational steps, result, difference from the local run, first observed constraint, and what the run does not prove about larger scale.
 
 ---

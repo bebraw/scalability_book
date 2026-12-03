@@ -39,6 +39,7 @@ const sourceFiles = [
 const contractFiles = [
   "specifications/00_introduction.md",
   "specifications/00_common_project.md",
+  "specifications/project_procedures.md",
   "specifications/01_establish.md",
   "specifications/02_challenge.md",
   "specifications/03_compare.md",

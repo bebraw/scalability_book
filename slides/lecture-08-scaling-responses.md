@@ -69,7 +69,7 @@ Preserve its accepted revision and baseline measurements.
 Run the common acceptance scenarios and the selected pressure before and after the change.
 Keep the dataset, workload, environment, warm-up and repetition rules fixed.
 
-For claims about sustained demand, queue growth or admission control, [schedule arrivals independently of completions](https://scalableweb.dev/project/#7-3-arrival-controlled-overload-and-recovery).
+For claims about sustained demand, queue growth or admission control, [schedule arrivals independently of completions](https://scalableweb.dev/project/procedures/#arrival-controlled-overload-and-recovery).
 If you claim the service recovers, show what happens after arrivals stop.
 
 Compare latency, throughput, errors, correctness and your resource-efficiency measure.

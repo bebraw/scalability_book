@@ -15,10 +15,10 @@ if (
   throw new Error(
     "Supply an authored requirement edition: node scripts/snapshot-course-requirements.ts <new-edition>",
   );
-const edition =
-  requirementEditions[version as keyof typeof requirementEditions];
+const editionId = version as keyof typeof requirementEditions;
+const edition = requirementEditions[editionId];
 const documents = await Promise.all(
-  requirementDocuments.map(async (document) => ({
+  requirementDocuments[editionId].map(async (document) => ({
     ...document,
     source: await readFile(document.file, "utf8"),
   })),

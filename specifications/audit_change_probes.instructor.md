@@ -40,7 +40,7 @@ See [the tooling guide](../docs/course-tooling.md) for private storage and relea
 3. Complete setup and the ordinary audit before starting the change-probe clock.
 4. Allow exactly thirty minutes for the probe.
 5. Do not allow implementation authors to guide the auditors during the time box.
-6. Collect the disposable patch or diff and the friction report required by the common specification.
+6. Collect the disposable patch or diff and the [friction report](project_procedures.md#friction-report).
 7. Return the report to the authors after the audit; do not merge the probe into the submitted implementation.
 
 ## Comparison rubric

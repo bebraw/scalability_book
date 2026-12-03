@@ -19,7 +19,7 @@ The [Establish project specification](/project/establish/) defines the implement
 Use its [team guidance](/project/establish/#team-focus-in-this-phase) to share the first build and baseline checks among the operator, challenger, and validator.
 Choose a domain interpretation, stack, and architecture that fit the [common contract](/concepts/#contract) and one question you want to investigate.
 Record the assumptions and [trade-offs](/concepts/#trade-off) that later builds should test.
-Follow the [shared transfer policy](/project/#8-permitted-transfer-between-implementations) when carrying material into those fresh implementations.
+Follow the [shared transfer policy](/project/procedures/#start-each-implementation-fresh) when carrying material into those fresh implementations.
 
 ### Instructor perspective — Carry the learning, not the code
 

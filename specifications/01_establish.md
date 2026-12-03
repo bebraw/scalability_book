@@ -10,7 +10,7 @@ Follow the [staged submission process](00_introduction.md#submit-each-phase-in-s
 
 ## Team focus in this phase
 
-Use the [rotating human responsibilities](/project/#working-as-a-three-person-team) to establish a baseline everyone can explain:
+Use the [rotating human responsibilities](/project/procedures/#working-as-a-three-person-team) to establish a baseline everyone can explain:
 
 - **Operator:** guide the large-model agent through one complete work-item transition and its activity event, then extend the working core in bounded steps.
 - **Challenger:** question the domain interpretation and stack assumptions; try an invalid transition or another case the proposed design may mishandle.
@@ -21,7 +21,7 @@ Use the recorded results to decide what to accept and what to revisit in B.
 
 ## What to do and submit
 
-Use one [common submission bundle](/project/#9-common-submission-bundle-and-comparable-evidence) for implementation A.
+Use one [common submission bundle](/project/procedures/#submit-one-evidence-bundle-per-phase) for implementation A.
 The checklist below indexes that bundle; it does not require a separate report for each item.
 
 - **Build and validate A:** complete the common core, harness, acceptance checks, and shared workload; document the [closed product loop and any starter decisions](#implement-the-common-core).
@@ -29,7 +29,7 @@ The checklist below indexes that bundle; it does not require a separate report f
 - **Analyze initial scalability:** include [two bounded claims and the repeatable primary pressure](#analyze-initial-scalability).
 - **Show ownership:** include a capability ownership card for the main event workflow.
 - **Reflect on the large-model workflow:** answer the questions below using the recorded evidence.
-- **Complete the shared evidence:** include the [engineering session](/project/#shared-engineering-sessions), independent audit, and author response in the same bundle.
+- **Complete the shared evidence:** include the [engineering session](/project/procedures/#shared-engineering-sessions), independent audit, and author response in the same bundle.
 
 In the workflow reflection, explain what the large model handled well; where it needed smaller tasks, more context, correction, or manual work; which limits came from the model, harness, or project; and what evidence supports those interpretations.
 
@@ -81,7 +81,7 @@ Record consequential human intervention instead of hiding it.
 
 ### Implement the common core
 
-Complete the required domain model, behavior, [harness](/concepts/#harness), and acceptance scenarios from the common specification.
+Demonstrate the [common acceptance scenarios](00_common_project.md#show-one-item-from-start-to-finish) and provide the [project harness](project_procedures.md#set-up-a-reproducible-build) so another team can run them.
 Before expanding optional scope, describe the first closed product loop and list the capabilities deliberately deferred until that loop produces evidence.
 
 If the implementation begins from a starter template, record the template source and starting revision before pruning it.
@@ -118,11 +118,11 @@ The [decision-log example](/chapters/friction/#keep-a-decision-log) shows how to
 ### Analyze initial scalability
 
 Produce two bounded scalability claims: one about runtime demand or data and one about contributors or change.
-Use the [pressure-record template](/project/#pressure-record-template) to state each claim’s goal, pressure, range, boundary, constraints, first limit and signal, candidate response, trade-off, evidence, and one excluded dimension.
+Use the [pressure-record template](/project/procedures/#pressure-record-template) to state each claim’s goal, pressure, range, boundary, constraints, first limit and signal, candidate response, trade-off, evidence, and one excluded dimension.
 
 Choose one primary pressure from the shared catalog that is likely to expose an important limit in implementation A.
 Use the runtime or data claim as the starting hypothesis for that choice, and retain the contributor or change claim for the later friction and development-workflow comparison.
-Define it as a documented transformation of the [shared baseline workload](/project/#7-1-shared-baseline-workload) that can be repeated for implementations B and C.
+Define it as a documented transformation of the [shared baseline workload](/project/procedures/#shared-baseline-workload) that can be repeated for implementations B and C.
 Run it where the available workload and environment allow; otherwise mark the result as a reasoned projection.
 
 Identify the likely first bottleneck, the resource or dependency approaching its limit, the first useful operational signal, one plausible response or recovery action, and the trade-off it introduces.

@@ -140,7 +140,7 @@ export const bookConcepts: Concept[] = [
       ],
       [
         "Project: common workload",
-        "/project/#7-1-shared-baseline-workload",
+        "/project/procedures/#shared-baseline-workload",
         "Hold logical operations constant across implementations.",
       ],
       [
@@ -224,7 +224,7 @@ export const bookConcepts: Concept[] = [
     [
       [
         "Project: change-probe protocol",
-        "/project/#10-1-change-probe-protocol",
+        "/project/procedures/#change-probe-protocol",
         "Bound the audit and preserve comparable evidence.",
       ],
       [

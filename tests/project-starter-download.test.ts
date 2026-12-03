@@ -45,6 +45,7 @@ const expectedFiles = [
 const contractFiles = [
   "00_introduction.md",
   "00_common_project.md",
+  "project_procedures.md",
   "01_establish.md",
   "02_challenge.md",
   "03_compare.md",

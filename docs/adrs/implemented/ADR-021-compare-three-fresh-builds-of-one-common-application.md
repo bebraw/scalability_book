@@ -23,7 +23,7 @@ Use three fresh implementations of the same bounded Work Activity Tracker contra
 Keep required behavior, shared measurement boundaries, and evidence categories comparable.
 Normally keep the stack across builds and the B/C base model stable when comparing orchestration; document approved exceptions and their interpretation limits.
 Allow learning, requirements, instructor tests, and generic tooling to transfer, but do not start a later implementation from earlier application code or implementation-specific tests.
-The current Common Contract owns the exact transfer rule; older direction notes are historical rationale.
+The [transfer policy](../../../specifications/project_procedures.md#start-each-implementation-fresh) owns the exact rule.
 
 Use Establish, Challenge, and Compare as the book's three-part progression, with three core chapters per part.
 Study both the application and the development workflow that produces it.

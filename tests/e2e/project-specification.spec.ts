@@ -79,20 +79,67 @@ test.describe("project specification", () => {
     }
   });
 
-  test("offers the optional runner download without the private audit source", async ({
+  test("opens the baseline protocol from each contract and offers the public runner", async ({
     page,
     request,
   }) => {
-    await page.goto("/project/");
-    const link = page.getByRole("link", {
+    const protocol = "#shared-baseline-workload";
+    for (const [common, procedures, source] of [
+      ["/project/", "/project/procedures/", "/project/source/procedures.md"],
+      [
+        "/project/requirements/2026-12-v2/common/",
+        "/project/requirements/2026-12-v2/procedures/",
+        "/project/requirements/2026-12-v2/procedures/source.md",
+      ],
+    ]) {
+      await page.goto(common);
+      await page
+        .locator(`.project-prose a[href="${procedures}${protocol}"]`)
+        .click();
+      await expect(page.locator(":target")).toHaveAttribute(
+        "id",
+        protocol.slice(1),
+      );
+      const download = page.getByRole("link", { name: /Download Markdown/ });
+      await expect(download).toHaveAttribute("href", source);
+      const markdown = await request.get(source);
+      expect(markdown.ok()).toBe(true);
+      expect(await markdown.text()).toContain(
+        "/downloads/project/benchmark-runner.zip",
+      );
+      await expect(
+        page.getByRole("link", { name: "course-provided benchmark runner" }),
+      ).toHaveAttribute("href", "/downloads/project/benchmark-runner.zip");
+    }
+
+    const previousProtocol = "7-1-shared-baseline-workload";
+    await page.goto(`/project/#${previousProtocol}`);
+    const movedSection = page.locator(":target").getByRole("link");
+    await expect(movedSection).toBeVisible();
+    await expect(movedSection).toHaveAttribute(
+      "href",
+      `/project/procedures/${protocol}`,
+    );
+    await movedSection.click();
+    await expect(page.locator(":target")).toContainText(
+      "Shared baseline workload",
+    );
+
+    await page.goto(
+      `/project/requirements/2026-12-v1/common/#${previousProtocol}`,
+    );
+    await expect(page.locator(":target")).toHaveAttribute(
+      "id",
+      previousProtocol,
+    );
+    const runner = page.getByRole("link", {
       name: "course-provided benchmark runner",
-      exact: true,
     });
-    await expect(link).toHaveAttribute(
+    await expect(runner).toHaveAttribute(
       "href",
       "/downloads/project/benchmark-runner.zip",
     );
-    const response = await request.get((await link.getAttribute("href"))!);
+    const response = await request.get((await runner.getAttribute("href"))!);
     expect(response.status()).toBe(200);
     const archive = await response.body();
     expect(
@@ -258,7 +305,7 @@ test.describe("project specification", () => {
     page,
     request,
   }) => {
-    await page.goto("/project/");
+    await page.goto("/project/procedures/");
     const pairedTask = page.getByRole("link", {
       name: "optional bounded paired task",
       exact: true,
@@ -322,8 +369,11 @@ test.describe("project specification", () => {
       page.getByRole("heading", { name: "Common Project Specification" }),
     ).toBeVisible();
     await expect(page.getByText("Canonical brief")).toBeVisible();
+    await expect(page.locator(".project-moved-section:visible")).toHaveCount(0);
     await expect(
-      page.getByRole("link", { name: /Establish/ }).first(),
+      page
+        .locator(".project-pagination")
+        .getByRole("link", { name: /Next brief Establish/ }),
     ).toHaveAttribute("href", "/project/establish/");
     await expect(
       page.getByRole("heading", { name: "Instructor Notes" }),
@@ -368,7 +418,7 @@ test.describe("project specification", () => {
       ["introduction", "choose a numbered group"],
       ["compare", "10–15 minute team reflection"],
     ]) {
-      for (const base of ["/project/", "/project/requirements/2026-12-v1/"]) {
+      for (const base of ["/project/", "/project/requirements/2026-12-v2/"]) {
         await page.goto(`${base}${brief}/`);
         const download = page.getByRole("link", { name: /Download Markdown/ });
         const response = await request.get(
@@ -431,8 +481,11 @@ test.describe("project specification", () => {
   }) => {
     await page.goto("/chapters/scalable-development/");
     await expect(
-      page.getByRole("link", { name: "common project specification" }),
-    ).toHaveAttribute("href", "/project/#6-minimum-project-harness");
+      page.getByRole("link", { name: "project harness requirements" }),
+    ).toHaveAttribute(
+      "href",
+      "/project/procedures/#set-up-a-reproducible-build",
+    );
 
     await page.goto("/parts/challenge/");
     await expect(

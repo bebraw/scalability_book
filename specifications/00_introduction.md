@@ -54,7 +54,7 @@ Any change to a deadline or passing requirement needs a separate approved arrang
 Keep the group stable across Establish, Challenge, and Compare where practical; agree membership changes with the teaching staff and record which group each student belongs to for the affected phase.
 One member submits the group bundle on behalf of the registered group, and every member remains responsible for understanding and accepting its work.
 
-Use the [three-person teamwork guide](00_common_project.md#working-as-a-three-person-team) to share planning, implementation, measurement, audit, and submission work through rotating operator, challenger, and validator responsibilities.
+Use the [three-person teamwork guide](project_procedures.md#working-as-a-three-person-team) to share planning, implementation, measurement, audit, and submission work through rotating operator, challenger, and validator responsibilities.
 Each phase brief explains how those responsibilities change focus as you move from the first baseline to the small-model build and then the fleet comparison.
 
 Each group receives one project score per phase, which every registered member receives.
@@ -104,7 +104,7 @@ The course instructions publish the deadlines and submission locations before wo
 
 Label later code corrections separately; they become assessed revisions only when the announced correction policy permits them.
 Report a missing audit or access problem to the teaching staff so they can arrange and record a fallback.
-The [Common Contract](00_common_project.md#9-common-submission-bundle-and-comparable-evidence) defines the completed technical bundle and audit protocol.
+Use the [submission bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) to assemble the technical evidence and the [audit procedure](project_procedures.md#audit-another-build) to review another team’s build.
 
 ### Browse other groups' submissions
 
@@ -117,7 +117,7 @@ Course access is sufficient; public publication is optional.
 Run checks or try changes in your own checkout, following the announced course tool policy.
 Use synthetic demonstration data and provide access without sharing personal accounts or credentials.
 For an assigned audit, declare any prior inspection of the implementation and follow the audit timing protocol.
-Looking at another submission does not authorize copying its implementation; follow the [transfer policy](00_common_project.md#8-permitted-transfer-between-implementations) and acknowledge ideas that materially inform your decisions.
+Looking at another submission does not authorize copying its implementation; follow the [transfer policy](project_procedures.md#start-each-implementation-fresh) and acknowledge ideas that materially inform your decisions.
 
 Keep learning diaries, self- and peer-assessment reports, personal support information, and scoring records in the private course submission channel.
 Share useful feedback with teammates, while confidential assessment reports go to the teaching staff.
@@ -131,7 +131,8 @@ These guidelines apply across all three implementations.
 
 Each main chapter includes a project or activity checkpoint.
 These sections are staged checkpoints for building the current phase's evidence; they do not silently create separate submissions.
-The [common project specification](00_common_project.md) and current phase specification provide the authoritative deliverable checklist, and one clearly structured artifact may satisfy several chapter checkpoints.
+Use the current phase checklist and the [shared evidence requirements](project_procedures.md#submit-one-evidence-bundle-per-phase).
+One clearly structured artifact may satisfy several chapter checkpoints.
 Maintain specifications and an evolving ADR-style decision log throughout the three fresh builds, using the standard ownership card to locate evidence.
 The required path supports full credit, including grade 5; additional pressures, trace import into C and student-run matched experiments are optional explorations within the same budget.
 The course may provide a benchmark runner for convenience, and students may build their own under the same published measurement protocol.
@@ -139,7 +140,7 @@ The course may provide a benchmark runner for convenience, and students may buil
 ### Record assistance and acceptance evidence
 
 Record material assistance and human corrections in the AI-use log, and bind checks, acceptance decisions, and known limits to the submitted revision.
-Use the [common evidence bundle](00_common_project.md#9-common-submission-bundle-and-comparable-evidence) so others can assess the work and compare workflows.
+Use the [common evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) so others can assess the work and compare workflows.
 Preserve truthful provenance and accountable ownership; avoid false claims of human-only production.
 
 ### Follow external contribution policies
@@ -158,6 +159,7 @@ Keep enough direct practice to explain and change the implementation yourself.
 
 ## Begin the first project
 
-Read the [Common Contract](00_common_project.md) for the application behavior, shared evidence, and evaluation requirements, then the [Establish brief](01_establish.md) for implementation A.
+Read the [Common Contract](00_common_project.md) for the behavior each build must demonstrate, then the [Establish brief](01_establish.md) for implementation A.
+It links to the shared procedures as you need them.
 The [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) defines the supported models, tools, access, budgets, privacy, and fallback for the current course run.
 Consult the [assessment rubric](grading.md) for the scoring and essential learning outcomes.

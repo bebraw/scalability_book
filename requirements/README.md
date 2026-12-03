@@ -20,12 +20,15 @@ Before the first run, that edition was revised in place so the Chapter 6 team en
 The team benchmarks both builds and checks an approved agent’s explanation against evidence.
 Edition `2026-12-v1` describes how to prepare and hand in the same work through the submission route announced by the instructor.
 It shares the checklist, scoring and passing rules of `2026-11-v2`.
+Edition `2026-12-v2` publishes a short common contract and a separate [project procedures](../specifications/project_procedures.md) reference for sessions, measurements, audits and submission.
+Its checklist accepts a worked walkthrough or equivalent evidence of the required behavior in the team's design.
+It retains the existing scoring and passing rules.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.
 
 The build checks SHA-256 digests of every archived document and the serialized checklist.
-It also checks the current edition against all six owning documents.
+It also checks the current edition against its owning documents, including the procedures reference.
 A changed owner or archived checklist therefore fails the build instead of silently changing a run's contract.
 The digests detect drift; they do not establish the quality or semantic completeness of an authored checklist.
 

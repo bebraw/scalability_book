@@ -220,7 +220,7 @@ In Obsidian choose **Open folder as vault**, select the project root containing 
 The group can use the same vault for Establish, Challenge and Compare while building each implementation in its own directory.
 During an engineering session, record what the team tested and decided in its decision record or AI-use log.
 Link that record from the current phase’s evidence index so a teammate can pull the changes and repeat the check.
-Keep your individual reflections and peer assessments in your personal diary. [Shared engineering sessions](/project/#shared-engineering-sessions)
+Keep your individual reflections and peer assessments in your personal diary. [Shared engineering sessions](/project/procedures/#shared-engineering-sessions)
 
 ## Update the course plugin
 

@@ -297,7 +297,7 @@ An interface that gathers several agents in one place still needs a coordination
 If you decide to try another workspace, choose one concrete difficulty to investigate: losing sessions, switching between agents, finding blocked work, or understanding changes.
 Try one representative task and record the installed versions, where work and session state live, recovery after a client disconnect, and the effort required to inspect and accept the result.
 Count interruptions, failed attempts, and review effort alongside accepted outcomes.
-Whichever workspace you use, each project implementation still needs its own [setup instructions and repeatable checks](/project/#6-minimum-project-harness).
+Whichever workspace you use, each project implementation still needs its own [setup instructions and repeatable checks](/project/procedures/#set-up-a-reproducible-build).
 
 ## The project harness
 
@@ -315,7 +315,7 @@ The **[project harness](/concepts/#harness)** is our term for the versioned inst
 
 Try the harness from a fresh checkout.
 Can a teammate find the exporter, run its checks, and make a small change using the instructions in the repository?
-The [common project specification](/project/#6-minimum-project-harness) defines the required artifacts.
+See the [project harness requirements](/project/procedures/#set-up-a-reproducible-build) for what another team should find in your repository.
 [vibe-template](https://github.com/bebraw/vibe-template) provides one example of keeping starter code, instructions, architecture rules, and validation together.
 The [Friction chapter](/chapters/friction/) develops fresh-checkout validation and the choice between focused and broader checks.
 
@@ -454,21 +454,21 @@ Finishing the agreed work can be a reason to stop, even when the agent has capac
 These choices also affect the team's future capacity to review and maintain software.
 A workflow that relies on experienced reviewers needs opportunities for people to acquire that judgment.
 Protected practice and mentoring can make room for predicting behavior, investigating failures, and explaining acceptance decisions.
-The [shared engineering sessions](/project/#shared-engineering-sessions) illustrate one approach through individual predictions and rotating responsibilities.
+The [shared engineering sessions](/project/procedures/#shared-engineering-sessions) illustrate one approach through individual predictions and rotating responsibilities.
 Check later independent explanation or repair before claiming a learning benefit, and ask separately whether people retain meaningful choice and manageable workloads.
 
 [Appendix A's optional Navigator exercise](/appendices/evaluating-agentic-workflows/#optional-exercise-write-with-an-agent-as-navigator) compares agent guidance with delegated implementation, then checks later unaided explanation and repair.
 
 ## Project artifact
 
-For [implementation A](/project/establish/), build the [required project harness](/project/#6-minimum-project-harness) alongside the application.
+For [implementation A](/project/establish/), build the [required project harness](/project/procedures/#set-up-a-reproducible-build) alongside the application.
 Use the common evidence bundle to show:
 
 - how another group can find the core event workflow, run it, and validate a change;
 - one consequential stack or storage decision and its owner;
 - one representative AI-assisted task, its configuration and checks, human correction, acceptance decision, and known limits.
 
-These are checkpoints within the [existing submission bundle](/project/#9-common-submission-bundle-and-comparable-evidence), not additional standalone deliverables.
+These are checkpoints within the [existing submission bundle](/project/procedures/#submit-one-evidence-bundle-per-phase), not additional standalone deliverables.
 
 ### Clarify a handover request
 

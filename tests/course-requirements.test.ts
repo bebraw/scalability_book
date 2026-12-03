@@ -18,7 +18,13 @@ test("run checklists link every entry to its pinned owner and reject unsupported
   const editions = await readRequirementEditions(process.cwd());
   assert.deepEqual(
     editions.map((edition) => edition.version),
-    ["2026-10-v2", "2026-11-v1", "2026-11-v2", requirementVersion],
+    [
+      "2026-10-v2",
+      "2026-11-v1",
+      "2026-11-v2",
+      "2026-12-v1",
+      requirementVersion,
+    ],
   );
   const bibliography = await readFile("bibliography.bib", "utf8");
   for (const edition of editions) {
@@ -75,6 +81,13 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-10-v2",
     ),
     "[Common](/project/requirements/2026-10-v2/common/#6-minimum-project-harness) [Compare](/project/requirements/2026-10-v2/compare/#what-to-do-and-submit)",
+  );
+  assert.equal(
+    rewriteRequirementLinks(
+      "[Workload](project_procedures.md#shared-baseline-workload) [Audit](/project/procedures/#audit-another-build)",
+      "2026-12-v2",
+    ),
+    "[Workload](/project/requirements/2026-12-v2/procedures/#shared-baseline-workload) [Audit](/project/requirements/2026-12-v2/procedures/#audit-another-build)",
   );
 });
 test("build rejects changed live owners, archived briefs and checklist digests rather than drifting a run", async (t) => {

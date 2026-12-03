@@ -1,7 +1,8 @@
 # Course preparation tooling
 
 This guide owns the optional student project starter and the operational boundary between the instructor's private audit reference and the optional public workload runner.
-The [common specification](../specifications/00_common_project.md) owns course behavior and measurements; this tooling does not prescribe student URLs, storage or architecture.
+The [common specification](../specifications/00_common_project.md) defines the application behavior.
+The [baseline procedure](../specifications/project_procedures.md#shared-baseline-workload) defines what every runner must measure.
 
 ## Ownership
 
