@@ -1,6 +1,24 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("case studies", () => {
+  test("lays out the case index in pairs on wide screens and a single column on phones", async ({
+    page,
+  }) => {
+    await page.goto("/case-studies/");
+    const cards = page.locator(".case-study-grid > li");
+    for (const [width, columns] of [
+      [1440, 2],
+      [800, 2],
+      [390, 1],
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      const leftEdges = await cards.evaluateAll((items) =>
+        items.map((item) => item.getBoundingClientRect().left),
+      );
+      expect(new Set(leftEdges).size).toBe(columns);
+    }
+  });
+
   test("keeps home-page case studies inside the mobile viewport", async ({
     page,
   }) => {
