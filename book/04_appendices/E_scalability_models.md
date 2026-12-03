@@ -48,21 +48,14 @@ When `n` independent critical steps have the same reliability `r`, this reduces 
 This product rule is commonly called [Lusser's Law](/concepts/#lusser-law) or the product law for series reliability :citep[tait1995lusser].
 It explains why a small per-step failure probability can dominate a long workflow even when no individual step looks especially risky.
 
-Redundancy within one step has a different topology.
-[Jason Gorman's compact formulation](https://bsky.app/profile/jasongorman.bsky.social/post/3mtxx4cdiqc26) uses `C` for the probability that the first prediction is correct and `P` for the conditional probability that an incorrect prediction is caught.
-To calculate completion reliability, use `P` for the share of initial errors that are both detected and successfully repaired.
-The probability of a correct completion is
-
-`r = C + (1 - C)P = 1 - (1 - C)(1 - P)`
-
-The complement expression describes the prediction-or-recovery paths within one step; Lusser's Law describes the product across serial steps.
-The distinction matters because detection alone does not complete a workflow.
-If `D` is the probability that an incorrect prediction is detected and `K` is the probability of successful repair after detection, then the completion reliability of one step is:
+Within one step, a check can catch an incorrect prediction and stop it from propagating.
+Count that attempt as a correct completion only when the workflow also repairs the error.
+Let `C` be the probability that the initial result is correct, `D` the probability of detecting an initial error, and `K` the probability of repairing a detected error.
+Counting initially correct results and successful repairs gives the probability of a correct completion in one step.
 
 `r = C + (1 - C)DK`
 
-An incorrect result that is detected but not repaired can stop safely, while an undetected result can propagate.
-Safety, liveness, and correctness should therefore be reported separately rather than collapsed into one success percentage.
+This example builds on Jason Gorman's model of errors caught before they spread. [_Agentic Horizons_](https://codemanship.wordpress.com/2026/08/27/agentic-horizons-when-the-wheels-start-to-wobble/)
 
 ### Estimate from all eligible attempts
 
@@ -76,7 +69,7 @@ For the one-step model:
 
 Consider 100 fully adjudicated attempts: 80 start correct, 20 start incorrect, 15 of those errors are detected, and 12 of the detected errors are repaired.
 Then `C = 80/100 = 0.8`, `D = 15/20 = 0.75`, and `K = 12/15 = 0.8`.
-Of the 20 initial errors, 12 reach a correct completion, so `P = 12/20 = 0.6`.
+Of the 20 initial errors, 12 reach a correct completion, so `D × K = 12/20 = 0.6`.
 Substitution gives `r = 0.8 + 0.2 × 0.75 × 0.8 = 0.92`: 92 correct completions, three detected but unrepaired errors, and five undetected errors.
 The three unrepaired attempts count as safe stops only if the workflow actually prevents their effects from propagating.
 
@@ -97,7 +90,8 @@ Measure joint outcomes or conditional rates when steps share causes of failure.
 
 ## Reliability chain lab
 
-The first preset below reproduces the compact idealization with 95% initial correctness, 90% catch-and-repair coverage, and 100 independent critical steps.
+The first preset starts with 100 independent critical steps, each with a 95% chance of being correct on the first attempt.
+It detects 90% of initial errors and repairs every error it detects.
 Before changing the controls, predict whether the workflow remains above 50% correct completion.
 Then select **Caught, not repaired** and compare correct completion with safe stopping.
 

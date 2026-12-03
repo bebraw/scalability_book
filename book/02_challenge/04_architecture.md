@@ -183,9 +183,10 @@ Imagine bookmarking the tracker's feed with the work-item creation filter select
 A teammate opens the bookmark tomorrow, after someone has created another item.
 Even if the URL preserves the filter, the new event belongs in the result.
 To reproduce yesterday's rows, what else would the tracker need to preserve?
-Try this with two browser sessions in the Lecture 4 note. [Course diary starter](/diary/) · [The dashboard example in _First Principles of the Web_](https://firstprinciplesoftheweb.org/ch04-the-factorization.html#the-four-timelines)
+The HTTP specification illustrates the distinction with two identifiers, one for the current weather report and one for the report at a particular time. [RFC 9110 §6.4.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-6.4.2)
+Try the feed bookmark in two browser sessions in the Lecture 4 note. [Course diary starter](/diary/)
 
-The author uses XSLT, a language for transforming XML, to turn selected data into a document.
+_First Principles of the Web_ uses XSLT, a language for transforming XML, to turn selected data into a document.
 Chrome 158 disables its built-in XSLT processor by default, with temporary exceptions.
 A server can still run the stylesheet and send the resulting HTML to the browser.
 Which work moves to the server, and which work does the browser still do? [The author's discussion of browser support](https://firstprinciplesoftheweb.org/ch09-the-mismatches.html#mismatch-three-the-abandoned-seam) · [Chrome's migration guide](https://developer.chrome.com/docs/web-platform/deprecating-xslt)

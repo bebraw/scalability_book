@@ -172,10 +172,11 @@ Before declaring **recovery complete**, check replica lag, cache freshness, queu
 ### Follow a fix through affected deployments
 
 A team can merge a fix, publish a release, and still have users running the affected version.
-The practitioner critique [Everybody's Lost Their Minds](https://www.netmeister.org/blog/everybodys-lost-their-minds.html) argues that getting affected systems updated can remain the limiting step even when vulnerability discovery and patch preparation become faster.
+Project Zero distinguishes installing a patch from activating it.
+A device may have the new version on disk while the old version keeps running until a restart. [How to fix a bug in a fix](https://projectzero.google/2026/10/emergency-patching.html)
 % Web edition only
 Trace one fix from release to deployment.
-Where does it wait, who owns the update, and how can they tell which systems have received it?
+Where does it wait, who owns the update, and how can they tell which systems are running the fix?
 Give your agent the [remediation starting point](/explore/verify-remediation/agent.md), or [inspect the runtime inventory yourself](/explore/verify-remediation/).
 
 ### Investigate an incident evidence packet

@@ -103,10 +103,6 @@ A worker limit bounds simultaneous execution; a work-in-progress limit bounds ho
 An owner can keep several workers on one change, or admit several changes while only some workers execute.
 Record both quantities alongside the [review queue](/concepts/#queue) and [review capacity](/concepts/#review-budget).
 
-In a practitioner essay, :citet[snyder2026feweragents] proposes improving the human feedback loop before hiding model latency with more concurrent tasks.
-He explicitly reports that one or two agents have not yet matched his many-agent net throughput.
-This motivates a local comparison, rather than establishing that fewer agents or a lower work-in-progress limit always improve results.
-
 ### Amdahl's Law and the sequential bottleneck
 
 [Amdahl's Law](/concepts/#amdahl-law) gives a simple upper bound on speedup when only part of the work can run in parallel :citep[amdahl1967validity].

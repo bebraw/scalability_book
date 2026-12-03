@@ -301,7 +301,7 @@ Keep a short adoption decision, its restrictions and remaining uncertainty in yo
 
 An agent can increase the arrival rate of candidate changes while comprehension, [review](/concepts/#review-budget), and integration remain constrained.
 The resulting backlog appears as large diffs, delayed review, shallow acceptance, rework, or [technical debt](/concepts/#technical-debt).
-Three field experiments with 4,867 developers found about 26% more completed tasks with a coding assistant :citep[cui2026effects].
+Pooling three field experiments with 4,867 developers, :citet[cui2026effects] estimated that developers who used GitHub Copilot for code completion finished about 26% more pull requests per week.
 In a separate experiment, 16 experienced developers took 19% longer on tasks in familiar repositories when they could use early-2025 AI tools :citep[becker2025productivity].
 The two studies measured different outcomes for different developers.
 In a follow-up, METR found that task selection and timing work across concurrent agents made a later estimate unreliable :citep[becker2026productivityupdate].

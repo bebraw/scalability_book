@@ -42,4 +42,4 @@
 - Students identify the first metric that would reveal overload.
 - Students explain one failure mode introduced by their own scaling design.
 - Students name one plausible saturation boundary and demonstrate or describe a prepared recovery action that does not require inventing a new tool during the incident.
-- Students use the waterbed lens to identify where a selected scaling technique displaced complexity.
+- Students identify which part of the application takes on extra work when they introduce a cache, queue, or partition.

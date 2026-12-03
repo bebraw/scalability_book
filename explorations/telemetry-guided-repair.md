@@ -46,4 +46,4 @@ Use existing evaluation notes; the activity adds no required project feature or 
 
 ## Further reading
 
-[TeleGen, version 1](https://arxiv.org/html/2610.04981v1) studies runtime evidence and repair briefs for generated web applications.
+Luo and colleagues compare task feedback alone, raw telemetry, and repair briefs when repairing the same generated WebGen-Bench applications. [TeleGen, section 5.2](https://aclanthology.org/2026.findings-emnlp.1860/)

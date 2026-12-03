@@ -451,8 +451,9 @@ Useful domain spans and attributes require conscious instrumentation, while gene
 ### Use runtime evidence during repair
 
 Telemetry can also become input to an agent repairing the application.
-The TeleGen preprint links browser actions to runtime observations and compresses them into repair briefs :citep[luo2026telegen].
-It reports gains on two web-generation benchmarks with different success measures; those results do not establish lower production maintenance cost.
+TeleGen links browser actions to runtime observations and summarizes those observations in a repair brief for the agent :citep[luo2026telegen].
+The authors report gains on two web-generation benchmarks with different success measures.
+Whether such briefs reduce the cost of maintaining a production application remains open.
 
 % Web edition only
 The [optional repair-evidence investigation](/explore/telemetry-guided-repair/) compares task feedback alone, raw telemetry, and a brief for the same failure.
@@ -512,24 +513,14 @@ Suppose you need to decide whether to assign more agents to the next indexing ch
 Splitting the same work into smaller pull requests could raise the merge count while leaving the rollout date unchanged.
 For comparable changes, measure elapsed time from assignment until a production rollout meets a target.
 For example, how soon after a repository update do the changed files appear correctly in the index?
+
 Track the wait for human decisions, the effort spent on review and rework, and the cost of the agent runs.
 The October account leaves open whether a smaller team of agents could have delivered the same improvement sooner or at lower total cost.
 
-### What did the intranet migration cost?
+::label[what-did-the-intranet-migration-cost]
 
-Westpac's chief AI officer, Dan Jermyn, reported that the bank spent US$12,000 on tokens to migrate its intranet with Amp.
-He estimated that a project of this kind would typically cost in the low seven figures :citep[crozier2026westpac].
+What would you need to measure under both approaches to show that one delivered the same indexing change for less?
 
-The token bill covers one part of the migration.
-Calculating savings would require its total cost and an estimate for delivering the same scope.
-
-:::details[Optional exercise — What evidence would show that the migration saved money?]
-
-Suppose the bank asks whether the migration saved money.
-What would show that the estimate covered the work the bank accepted, including which pages moved and who could still access them?
-Which records would you need to compare engineering, review, and rollout costs in a common currency?
-Write one sentence about cost that the two published figures alone support.
-:::
 ::label[what-would-show-migration-savings]
 
 ### Field note — Preserve accepted context, not every interaction

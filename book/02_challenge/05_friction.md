@@ -156,13 +156,10 @@ The aim is not to place every rule in one file; it is to prevent several files f
 
 ### Agents can move friction rather than remove it
 
-Agent assistance can change which technology choices appear feasible.
-In a practitioner essay, :citet[ronacher2026fasthard] argues that agents reduce language-learning and rewrite friction enough to make performance-oriented languages and low-level systems work accessible to more developers, while also noting that prior knowledge improves the result.
-Treat this as a hypothesis about the capability of a human-agent pair, not evidence that the human has retained the same skill or that an unfamiliar stack is cheaper to own.
-
-Lower entry friction can move cost into comprehension, debugging, security review, operations, and succession.
-Before adopting an unfamiliar stack, use a bounded spike to compare it with a familiar baseline under the same behavioral tests and explicit performance and resource targets; require a team member to explain and modify the result; and record the toolchain and rollback path.
-Choose the stack only when the measured benefit survives those ownership costs.
+An agent can help you try a stack your team has never used.
+Build one small feature and compare it with a familiar implementation using the same behavioral tests, performance targets, and resource limits.
+Ask a teammate to explain the code and make a change, then record the tools they needed and how they could roll back the change.
+Weigh the measured benefit against the work of maintaining and operating the stack.
 
 #### Field note — A boundary discovered across projects
 
