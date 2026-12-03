@@ -345,18 +345,27 @@ test.describe("book reading layout", () => {
     expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
   });
 
-  test("lays out the appendices in three columns", async ({ page }) => {
+  test("lists appendices A through D in reading order across three columns", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/contents/");
 
     const cards = page.locator(
       '.book-part[aria-labelledby="appendices-heading"] .chapter-grid > li',
     );
-    await expect(cards).toHaveCount(6);
-    await expect(cards.last().getByRole("link")).toHaveAttribute(
-      "href",
-      "/appendices/durable-workflows/",
-    );
+    const appendices = [
+      ["Appendix A", "/appendices/reproducible-environments/"],
+      ["Appendix B", "/appendices/advanced-web-boundaries/"],
+      ["Appendix C", "/appendices/scalability-models/"],
+      ["Appendix D", "/appendices/durable-workflows/"],
+    ] as const;
+    await expect(cards).toHaveCount(appendices.length);
+    for (const [index, [label, url]] of appendices.entries()) {
+      const link = cards.nth(index).getByRole("link");
+      await expect(link.getByText(label, { exact: true })).toBeVisible();
+      await expect(link).toHaveAttribute("href", url);
+    }
 
     const rowCounts = await cards.evaluateAll((items) => {
       const rows = new Map<number, number>();
@@ -367,7 +376,7 @@ test.describe("book reading layout", () => {
       return [...rows.values()];
     });
 
-    expect(rowCounts).toEqual([3, 3]);
+    expect(rowCounts).toEqual([3, 1]);
   });
 
   test("renders scientific citations and the chapter bibliography", async ({
@@ -403,7 +412,7 @@ test.describe("book reading layout", () => {
     );
 
     await expect(table.locator("caption")).toContainText(
-      "Table E.1. Formal scalability models",
+      "Table C.1. Formal scalability models",
     );
     await reference.click();
     await expect(page).toHaveURL(/#table:scalability-laws$/);

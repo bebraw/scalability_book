@@ -260,7 +260,7 @@ Possible elements:
 - connect pressure, failed assumption, saturation boundary, amplification, user-visible effect, response, and recovery;
 - revisit retries, idempotency, queues, backpressure, degradation, and recovery when the cases justify them;
 - use the [status-and-activity retry exercise](https://scalableweb.dev/chapters/reality/#exercise-pressure-retries): ask students to predict individually, inspect all promised effects in pairs, and explain their verdict before revealing the worked answer; change the duplicate domain event to a diagnostic request log and revisit the boundary;
-- use [Appendix C's HTTP method discussion](https://scalableweb.dev/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) when teams need the distinction between method semantics, response differences, and application-specific retry guarantees;
+- use [Appendix B's HTTP method discussion](https://scalableweb.dev/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) when teams need the distinction between method semantics, response differences, and application-specific retry guarantees;
 - apply Little's Law to a suitable queue or in-flight boundary;
 - connect the discussion to the repeated primary pressure and bounded correctness or recovery investigation required for Challenge.
 

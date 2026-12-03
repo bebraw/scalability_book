@@ -67,7 +67,8 @@ This loses useful verification detail and examples that interested readers can i
 
 [site.config.jsonc](../../../site.config.jsonc) distinguishes main chapters, appendices, and case studies.
 The [project introduction](../../../specifications/00_introduction.md) precedes the [Common Contract](../../../specifications/00_common_project.md).
-The [original appendix](https://github.com/bebraw/scalability_book/blob/530e6c6ea2f2f461052e7bc17047d642ad7d691d/book/04_appendices/A_evaluating_agentic_workflows.md) hosted Navigator. [Appendix C](../../../book/04_appendices/C_advanced_web_boundaries.md) contains the CAP proof and lab.
+The [original appendix](https://github.com/bebraw/scalability_book/blob/530e6c6ea2f2f461052e7bc17047d642ad7d691d/book/04_appendices/A_evaluating_agentic_workflows.md) hosted Navigator.
+The [advanced web boundaries appendix](../../../book/04_appendices/B_advanced_web_boundaries.md) contains the CAP proof and lab.
 The [optional hosting guide](../../hosting-the-tracker.md) accompanies the [Compare deployment task](../../../specifications/03_compare.md#validate-one-realistic-deployment) in the web and PDF editions.
 The [historical Temper case](https://github.com/bebraw/scalability_book/blob/04a10272075cedaf904bdb7cc88f67e7b01ef0b7/case-studies/temper.md) and the [Kirjolab](../../../case-studies/kirjolab.md) and [Slideotter](../../../case-studies/slideotter.md) records document the original case-study changes.
 The book's own case study is absent from the publication list.

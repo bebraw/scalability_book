@@ -1,6 +1,7 @@
 # ADR-072: Narrow the supplementary reading
 
 **Status:** Implemented
+The decision to retain published appendix letters was superseded by [ADR-073](ADR-073-letter-appendices-in-reading-order.md).
 
 **Date:** 2026-12-03
 

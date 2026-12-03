@@ -106,7 +106,7 @@ Trace:
 
 Ask where duplicate work can be recognized, which operation is safe to repeat, and how a late success is reconciled after a timeout.
 
-<!-- [Sources] book/02_challenge/06_reality.md; book/04_appendices/F_durable_workflows.md -->
+<!-- [Sources] book/02_challenge/06_reality.md; book/04_appendices/D_durable_workflows.md -->
 
 ---
 

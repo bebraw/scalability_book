@@ -94,7 +94,7 @@ Distinguish:
 
 Authentication, authorization, rate policy, data minimization, and useful error responses protect application boundaries.
 
-<!-- [Sources] book/02_challenge/04_architecture.md; book/04_appendices/C_advanced_web_boundaries.md -->
+<!-- [Sources] book/02_challenge/04_architecture.md; book/04_appendices/B_advanced_web_boundaries.md -->
 
 ---
 

@@ -24,7 +24,7 @@ A teammate asks the agent what happens if the client retries.
    If a reader has to guess, revise the sentence.
 4. In a later session, without the agent or explanation, predict what happens if the retry reaches a second worker with its own fresh recorder and the same store.
    What would have to change to support the agent's restart guarantee?
-   Keep your reasoning in your existing learning notes. [Appendix C's state-placement audit](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) examines which state must survive.
+   Keep your reasoning in your existing learning notes. [Appendix B's state-placement audit](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) examines which state must survive.
 
 ## Recorder
 

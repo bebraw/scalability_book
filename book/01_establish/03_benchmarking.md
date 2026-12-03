@@ -244,7 +244,7 @@ For the event tracker, define a milestone such as the event list becoming visibl
 Choose the signal from the product question, name its collection rule, and record the browsers and users represented.
 Paint evidence alone cannot establish that a region is interactive or correct.
 
-Use [Appendix B's browser measurement procedures](/appendices/reproducible-environments/#reproduce-browser-measurements) for repeatable page audits and a standalone Playwright journey.
+Use [Appendix A's browser measurement procedures](/appendices/reproducible-environments/#reproduce-browser-measurements) for repeatable page audits and a standalone Playwright journey.
 Choose the procedure that answers the product question and report the conditions and limits of its evidence.
 
 ### Check measurements against a model

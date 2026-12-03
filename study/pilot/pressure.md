@@ -55,7 +55,7 @@ Predict both the durable state and the caller's knowledge.
 
 [Try the status-and-activity retry exercise](./../../../chapters/reality/#exercise-pressure-retries).
 Name every promised effect before checking your answer, then explain whether the verdict would change if the extra record were only a diagnostic request log.
-Use [Appendix C](./../../../appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) for the HTTP method distinction.
+Use [Appendix B](./../../../appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) for the HTTP method distinction.
 
 ## Slide: Distinguish concurrency safety from appearance
 

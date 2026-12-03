@@ -195,7 +195,7 @@ export const conceptPages: ConceptPage[] = [
   },
   {
     url: "/appendices/reproducible-environments/",
-    title: "B · Reproducible environments",
+    title: "A · Reproducible environments",
     concepts: [
       "reproducible-environment",
       "harness",
@@ -207,7 +207,7 @@ export const conceptPages: ConceptPage[] = [
   },
   {
     url: "/appendices/advanced-web-boundaries/",
-    title: "C · Advanced web boundaries",
+    title: "B · Advanced web boundaries",
     concepts: [
       "contract",
       "state-authority",
@@ -223,7 +223,7 @@ export const conceptPages: ConceptPage[] = [
   },
   {
     url: "/appendices/scalability-models/",
-    title: "E · Scalability models",
+    title: "C · Scalability models",
     concepts: [
       "little-law",
       "amdahl-law",
@@ -235,7 +235,7 @@ export const conceptPages: ConceptPage[] = [
   },
   {
     url: "/appendices/durable-workflows/",
-    title: "F · Durable workflows",
+    title: "D · Durable workflows",
     concepts: [
       "durable-workflow",
       "idempotency",

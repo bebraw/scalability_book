@@ -77,7 +77,7 @@ The exercise's domain activity event is different: exactly one event for the tra
 A `POST` command can have an application-specific retry guarantee.
 For the tracker, one design binds a stable command key to the caller, workspace, operation, and relevant arguments, then atomically enforces that key with the state change, activity event, and reusable result.
 Specify conflicting payloads, key retention, and concurrent attempts as part of the contract.
-The key and HTTP method alone do not implement that guarantee; the state-placement audit above and [Appendix F's effect audit](/appendices/durable-workflows/#audit-the-effect-boundary) locate its enforcement.
+The key and HTTP method alone do not implement that guarantee; the state-placement audit above and [Appendix D's effect audit](/appendices/durable-workflows/#audit-the-effect-boundary) locate its enforcement.
 
 **HTTP semantics check.** Explain whether each observation contradicts idempotency: a repeated deletion returns a different status; repeated completion adds another promised domain event; repeated retrieval adds an incidental access-log entry.
 For each, name the intended effect and distinguish it from the response or diagnostic record.
@@ -209,7 +209,7 @@ Events arriving during the rebuild must be included through that cutover positio
 
 Recomputing the summary must not resend the notifications originally triggered by those events.
 Keep the projection that updates the summary separate from notification delivery.
-If delivery itself needs recovery, its durable record and receiver-enforced idempotency belong to the effect boundary described in [Appendix F](/appendices/durable-workflows/#durable-execution-preserves-coordination-progress).
+If delivery itself needs recovery, its durable record and receiver-enforced idempotency belong to the effect boundary described in [Appendix D](/appendices/durable-workflows/#durable-execution-preserves-coordination-progress).
 Rebuilding derived data and resuming a workflow are different uses of history.
 
 Record the event identities, workspace, type, schema and aggregation versions, ordering, retained starting point, and acceptable summary lag.

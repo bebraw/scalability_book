@@ -235,7 +235,7 @@ Its ongoing rates describe overlapping implementation and review; the question e
 The revised Pressure practice teaches idempotency as a property of all intended effects at the declared boundary.
 An unchanged status with a duplicate promised activity event is the misconception checked by the question.
 The adjacent ungraded prompt changes the domain event to a diagnostic request log and asks learners to justify the boundary again.
-HTTP method properties and response differences are developed in Appendix C, with links from the chapter, concept card, lecture plan, and self-study module.
+HTTP method properties and response differences are developed in Appendix B, with links from the chapter, concept card, lecture plan, and self-study module.
 
 During teaching, ask learners to explain a connection before opening its reference and to name where an analogy stops.
 Use the existing lecture notes and diary prompts to capture recurring confusions; the concept expansion adds no required submission or separate assessment.

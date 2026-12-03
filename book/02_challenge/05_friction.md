@@ -141,7 +141,7 @@ Inject secrets at runtime and name external dependencies that the declaration ca
 
 Use the cross-team audit to record setup time, failures, retries, and undocumented intervention.
 Replay repairs from fresh state.
-[Appendix B](/appendices/reproducible-environments/) develops the audit and distinguishes declared setup, isolation, and bit-for-bit reproducibility.
+[Appendix A](/appendices/reproducible-environments/) develops the audit and distinguishes declared setup, isolation, and bit-for-bit reproducibility.
 
 ### Make ownership and contracts traceable
 

@@ -349,7 +349,7 @@ Apply the same development loop to the seeded fault:
 
 A focused check can pass while the complete user journey fails.
 Repeated agent agreement can also preserve a shared blind spot; resolve findings through behavioral evidence.
-[Appendix E](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
+[Appendix C](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
 
 ### Measure accepted throughput
 

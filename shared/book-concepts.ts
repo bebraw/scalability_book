@@ -550,7 +550,7 @@ export const bookConcepts: Concept[] = [
         "Treat setup as part of the development boundary.",
       ],
       [
-        "Appendix B: choose the strength",
+        "Appendix A: choose the strength",
         "/appendices/reproducible-environments/#choose-the-required-strength",
         "Match reproducibility to the experiment.",
       ],
@@ -646,7 +646,7 @@ export const bookConcepts: Concept[] = [
         "Separate behavior from where execution happens.",
       ],
       [
-        "Appendix C: executable HTTP contracts",
+        "Appendix B: executable HTTP contracts",
         "/appendices/advanced-web-boundaries/#executable-http-contracts",
         "Make boundary expectations testable.",
       ],
@@ -667,7 +667,7 @@ export const bookConcepts: Concept[] = [
         "Compare representation delivery choices.",
       ],
       [
-        "Appendix C: activate an interface",
+        "Appendix B: activate an interface",
         "/appendices/advanced-web-boundaries/#activate-delivered-interfaces",
         "Distinguish rendering from activation.",
       ],
@@ -688,7 +688,7 @@ export const bookConcepts: Concept[] = [
         "Follow ownership before choosing placement.",
       ],
       [
-        "Appendix C: rebuild without repeating effects",
+        "Appendix B: rebuild without repeating effects",
         "/appendices/advanced-web-boundaries/#rebuild-a-view-without-repeating-its-effects",
         "Keep derived views separate from durable actions.",
       ],
@@ -712,7 +712,7 @@ export const bookConcepts: Concept[] = [
         "Explain why the state changes belong together.",
       ],
       [
-        "Appendix C: transaction guarantees",
+        "Appendix B: transaction guarantees",
         "/appendices/advanced-web-boundaries/#preserve-durable-invariants-with-transactions",
         "Test concurrency and failure assumptions.",
       ],
@@ -738,7 +738,7 @@ export const bookConcepts: Concept[] = [
         "Make invalid combinations explicit.",
       ],
       [
-        "Appendix C: durable invariants",
+        "Appendix B: durable invariants",
         "/appendices/advanced-web-boundaries/#preserve-durable-invariants-with-transactions",
         "Place enforcement at the durable boundary.",
       ],
@@ -790,12 +790,12 @@ export const bookConcepts: Concept[] = [
         "Assess the status and activity history together before choosing a retry mechanism.",
       ],
       [
-        "Appendix C: HTTP method semantics",
+        "Appendix B: HTTP method semantics",
         "/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety",
         "Separate intended effects, response differences, and incidental request logging.",
       ],
       [
-        "Appendix F: audit the effect",
+        "Appendix D: audit the effect",
         "/appendices/durable-workflows/#audit-the-effect-boundary",
         "Place deduplication at the authority for the effect.",
       ],
@@ -821,7 +821,7 @@ export const bookConcepts: Concept[] = [
         "Account for network ambiguity and retry amplification.",
       ],
       [
-        "Appendix F: retry-safe effects",
+        "Appendix D: retry-safe effects",
         "/appendices/durable-workflows/#audit-the-effect-boundary",
         "Distinguish workflow progress from effect safety.",
       ],
@@ -889,7 +889,7 @@ export const bookConcepts: Concept[] = [
         "Explain the consequences for the tracker.",
       ],
       [
-        "Appendix C: partition proof and lab",
+        "Appendix B: partition proof and lab",
         "/appendices/advanced-web-boundaries/#partitions-and-replicated-state",
         "Examine the guarantees and compare two partition policies.",
       ],
@@ -915,7 +915,7 @@ export const bookConcepts: Concept[] = [
         "Connect distance with observation guarantees.",
       ],
       [
-        "Appendix C: partition proof and lab",
+        "Appendix B: partition proof and lab",
         "/appendices/advanced-web-boundaries/#partitions-and-replicated-state",
         "Distinguish operation ordering from transaction atomicity.",
       ],
@@ -936,7 +936,7 @@ export const bookConcepts: Concept[] = [
     "Durable execution guarantees exactly-once external effects. Progress recovery and effect safety are separate guarantees.",
     [
       [
-        "Appendix F: preserve coordination progress",
+        "Appendix D: preserve coordination progress",
         "/appendices/durable-workflows/#durable-execution-preserves-coordination-progress",
         "Separate durable coordination from effect semantics.",
       ],
@@ -962,7 +962,7 @@ export const bookConcepts: Concept[] = [
         "Account for costs introduced by parallelism.",
       ],
       [
-        "Appendix E: contention curve",
+        "Appendix C: contention curve",
         "/appendices/scalability-models/#contention-curve-lab",
         "Compare a model with the observed curve.",
       ],
@@ -978,12 +978,12 @@ export const bookConcepts: Concept[] = [
     "High component reliability guarantees equally high journey reliability. Required stages accumulate failure opportunities, and common causes can change the calculation.",
     [
       [
-        "Appendix E: reliability chain",
+        "Appendix C: reliability chain",
         "/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain",
         "Declare the chain and denominator.",
       ],
       [
-        "Appendix E: test independence",
+        "Appendix C: test independence",
         "/appendices/scalability-models/#test-the-independence-assumption",
         "Inspect shared failure rather than assuming it away.",
       ],
@@ -999,7 +999,7 @@ export const bookConcepts: Concept[] = [
     "One successful run establishes reliability, or success after repeated attempts implies first-attempt reliability.",
     [
       [
-        "Appendix E: eligible attempts",
+        "Appendix C: eligible attempts",
         "/appendices/scalability-models/#estimate-from-all-eligible-attempts",
         "Preserve the denominator across the journey.",
       ],

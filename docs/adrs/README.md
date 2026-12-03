@@ -121,7 +121,8 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-068](implemented/ADR-068-count-lecture-diary-entries-across-the-course.md)                     | Require an entry for seven lectures across the course and award individual assessment points toward the total.                                              |
 | [ADR-069](implemented/ADR-069-use-the-lecture-vault-for-study-records.md)                           | Keep exercise templates, highlights and observed demo results in student-owned lecture notes grouped by phase.                                              |
 | [ADR-071](implemented/ADR-071-investigate-performance-in-an-unfamiliar-codebase.md)                 | Compare two frozen Establish builds in Challenge and check an agent’s explanation against evidence from the unfamiliar tracker.                             |
-| [ADR-072](implemented/ADR-072-narrow-the-supplementary-reading.md)                                  | Keep the course evaluation method in Chapter 3, link optional further reading and narrow the published case selection.                                      |
+| [ADR-072](implemented/ADR-072-narrow-the-supplementary-reading.md)                                  | Keep evaluation in Chapter 3 and narrow the supplementary readings and cases, with appendix lettering superseded by ADR-073.                                |
+| [ADR-073](implemented/ADR-073-letter-appendices-in-reading-order.md)                                | Letter the published appendices consecutively from A in reading order and preserve their topic URLs.                                                        |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

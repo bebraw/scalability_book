@@ -118,22 +118,22 @@ const groups = [
         "part",
       ),
       entry(
-        "B. Reproducible development environments",
+        "A. Reproducible development environments",
         "appendices/reproducible-environments",
         "build/appendices/reproducible-environments/index.html",
       ),
       entry(
-        "C. Advanced control boundaries in web applications",
+        "B. Advanced control boundaries in web applications",
         "appendices/advanced-web-boundaries",
         "build/appendices/advanced-web-boundaries/index.html",
       ),
       entry(
-        "E. Formal scalability and reliability models",
+        "C. Formal scalability and reliability models",
         "appendices/scalability-models",
         "build/appendices/scalability-models/index.html",
       ),
       entry(
-        "F. Durable workflows and retry-safe effects",
+        "D. Durable workflows and retry-safe effects",
         "appendices/durable-workflows",
         "build/appendices/durable-workflows/index.html",
       ),

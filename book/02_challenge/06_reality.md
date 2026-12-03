@@ -102,7 +102,7 @@ Cache status on the subsequent reads can explain why both events became visible 
 [Idempotency](/concepts/#idempotency) is a property of the intended effect: repeating one logical operation must have the same effect at the declared boundary as performing it once.
 First name every outcome the application contract promises, then check whether repeating the operation preserves them together.
 An unchanged work-item status is insufficient when the same command also promises one activity event for that transition.
-The [retry exercise](#exercise-pressure-retries) asks you to inspect both; [Appendix C](/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) develops the specific HTTP method semantics.
+The [retry exercise](#exercise-pressure-retries) asks you to inspect both; [Appendix B](/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) develops the specific HTTP method semantics.
 
 Give each logical operation its own idempotency key and reuse that key on retry.
 Have the authority record the key, the mutation, and the result in one transaction.

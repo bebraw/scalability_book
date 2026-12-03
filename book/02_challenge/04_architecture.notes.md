@@ -17,7 +17,7 @@
 7. Architectural maintenance and a final dimensions table.
 
 The core retains request tracing, placement, authoritative state, caching correctness, and architectural trade-offs.
-Appendix C holds detailed crawler/rate policy, query-parameter cache matching, and the worked event-view rebuild, alongside the existing implementation comparisons and labs.
+Appendix B holds detailed crawler/rate policy, query-parameter cache matching, and the worked event-view rebuild, alongside the existing implementation comparisons and labs.
 Treat placement choices as composable responses to pressure rather than a maturity ladder.
 
 ## Notes for further development

@@ -127,7 +127,7 @@ Choose the question before the equation:
 ::caption[Questions that guide the choice of a formal model.]
 ::label[table:scalability-model-questions]
 
-[Appendix E](/appendices/scalability-models/#choose-a-model) collects the equations, assumptions, and limits.
+[Appendix C](/appendices/scalability-models/#choose-a-model) collects the equations, assumptions, and limits.
 
 % Web edition only
 Before opening the concept references, choose between [Little's Law](/concepts/#little-law) and [Amdahl's Law](/concepts/#amdahl-law) for each question below.
@@ -146,7 +146,7 @@ A formula added after the design decision is not evidence that the formula guide
 ### Contention beyond Amdahl's bound
 
 Amdahl's fixed sequential share omits [coordination costs](/concepts/#contention) that grow with concurrency.
-The [contention curve in Appendix E](/appendices/scalability-models/#contention-curve-lab) makes that difference visible and examines a production case of limiting admitted work.
+The [contention curve in Appendix C](/appendices/scalability-models/#contention-curve-lab) makes that difference visible and examines a production case of limiting admitted work.
 Fit its parameters to representative throughput measurements before using it for a capacity claim.
 
 ## Three documented cases of web scaling pressure
@@ -219,7 +219,7 @@ Reconciliation can repair stored state, but it cannot retract the success alread
 A majority-quorum design can keep one accepted history by making the isolated minority delay or reject the request.
 
 Choose which operations may be stale, rejected, delayed, merged, compensated, or repaired without violating the domain.
-[Appendix C's CAP proof and partition lab](/appendices/advanced-web-boundaries/#partitions-and-replicated-state) develop the reasoning and compare the two policies.
+[Appendix B's CAP proof and partition lab](/appendices/advanced-web-boundaries/#partitions-and-replicated-state) develop the reasoning and compare the two policies.
 
 In some project themes, geography may matter very little.
 In others, a platform serving users or devices in different regions may need to consider latency, data residency, or regional failure.

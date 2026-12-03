@@ -59,7 +59,7 @@ export const demoCatalog = [
   {
     title: "Reliability chain lab",
     category: "advanced",
-    chapter: "Appendix E: Scalability models",
+    chapter: "Appendix C: Scalability models",
     include: "site/includes/lusser-law-demo.html",
     script: "/scalability-laws.js",
   },
@@ -80,7 +80,7 @@ export const demoCatalog = [
   {
     title: "Contention curve lab",
     category: "advanced",
-    chapter: "Appendix E: Scalability models",
+    chapter: "Appendix C: Scalability models",
     include: "site/includes/usl-demo.html",
     script: "/scalability-laws.js",
   },
@@ -94,14 +94,14 @@ export const demoCatalog = [
   {
     title: "Durable effect retry lab",
     category: "advanced",
-    chapter: "Appendix F: Durable workflows",
+    chapter: "Appendix D: Durable workflows",
     include: "site/includes/durable-retry-demo.html",
     script: "/durable-retry-demo.js",
   },
   {
     title: "CAP partition lab",
     category: "advanced",
-    chapter: "Appendix C: Advanced web boundaries",
+    chapter: "Appendix B: Advanced web boundaries",
     include: "site/includes/cap-partition-lab.html",
     script: "/cap-partition-lab.js",
   },

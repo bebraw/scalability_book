@@ -96,7 +96,10 @@ Each entry can point at its own Markdown introduction and contain its ordered re
 The file supports `//` and `/* ... */` comments.
 
 Markdown source files live under [book/](../book/), with each part intro next to its related chapters.
-Appendix source files use an uppercase letter prefix such as `A_topic.md`; the build labels them as appendices and publishes them below `/appendices/`.
+Give published appendix files consecutive uppercase prefixes starting at A in reading order.
+For example, `A_topic.md` appears as Appendix A at `/appendices/topic/`.
+When the order changes, update the prefixes, the configured source paths, the PDF contents and references that cite an appendix by letter.
+Keep the topic slug and named anchors stable so existing links still reach the same reading.
 The optional [tracker hosting walkthrough](hosting-the-tracker.md) accompanies the Compare deployment task.
 Its permanent URL, `/appendices/hosting/`, also identifies saved notes and peer discussions.
 Use the guide for provider instructions and the Compare brief for the deployment evidence students submit.

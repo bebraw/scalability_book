@@ -60,7 +60,7 @@ A crawler, integration, monitoring probe, agent, and abusive bot may send simila
 Keep the operation's authoritative meaning stable across consumers, then decide which reads are public, which actions require authorization, and which expensive paths need quotas or admission control.
 For the event tracker, a public summary might be cached while event writes require an authorized actor and a bounded request rate.
 Cooperative crawling rules such as `robots.txt` do not enforce access control.
-[Appendix C](/appendices/advanced-web-boundaries/#automated-consumers-change-demand-and-exposure) develops crawler policy, rate-limit identity, and an endpoint review.
+[Appendix B](/appendices/advanced-web-boundaries/#automated-consumers-change-demand-and-exposure) develops crawler policy, rate-limit identity, and an endpoint review.
 
 > **Sustainability angle**
 >
@@ -115,7 +115,7 @@ HTTP can carry several application interaction styles, including resource-orient
 Each style distributes knowledge and change pressure differently between consumers and providers, but none removes the need to define representations, errors, retries, authorization, and compatibility.
 
 For the project, choose one minimal event-creation and event-query contract, then ask how it changes when requests are retried, devices go offline, workflow states evolve, or consumers need additional data.
-[Appendix C](/appendices/advanced-web-boundaries/#choose-an-application-interaction-style) compares the interaction styles and contains annotated API exchanges and an executable HTTP example.
+[Appendix B](/appendices/advanced-web-boundaries/#choose-an-application-interaction-style) compares the interaction styles and contains annotated API exchanges and an executable HTTP example.
 
 ### Organizational boundaries shape application contracts
 
@@ -196,14 +196,14 @@ Which work moves to the server, and which work does the browser still do? [The a
 Rendering and navigation do not explain how delivered HTML becomes interactive.
 Hydration, progressive hydration, islands, and resumability move different amounts of code, state, and startup work across the server-browser boundary.
 Record which regions need behavior, when that behavior becomes available, and which state or communication constraints the approach introduces.
-[Appendix C](/appendices/advanced-web-boundaries/#activate-delivered-interfaces) compares the activation approaches and gives a sequence to inspect in one real build.
+[Appendix B](/appendices/advanced-web-boundaries/#activate-delivered-interfaces) compares the activation approaches and gives a sequence to inspect in one real build.
 
 ### Runtime generation adds a control boundary
 
 Runtime-generative UI lets model output choose data, composition, or executable behavior while the application runs.
 A descriptor needs a validated vocabulary of components and actions; executable output additionally needs isolation and tightly scoped access to host data and tools.
 Both need authorization at action time and a safe fallback.
-[Appendix C](/appendices/advanced-web-boundaries/#runtime-ui-generation-changes-the-control-boundary) develops these controls and the descriptor audit.
+[Appendix B](/appendices/advanced-web-boundaries/#runtime-ui-generation-changes-the-control-boundary) develops these controls and the descriptor audit.
 
 ## Data limits how freely responsibility can move
 
@@ -219,7 +219,7 @@ The architecture should state which data is authoritative, which is derived, whe
 
 A derived summary may be rebuilt from retained events only when that history contains the necessary facts.
 Recomputing it must not repeat external effects such as notifications, and new events must not be lost during the rebuild.
-[Appendix C](/appendices/advanced-web-boundaries/#rebuild-a-view-without-repeating-its-effects) works through a summary rebuild and cutover.
+[Appendix B](/appendices/advanced-web-boundaries/#rebuild-a-view-without-repeating-its-effects) works through a summary rebuild and cutover.
 
 ### Data placement follows authority and access
 
@@ -242,7 +242,7 @@ An interchangeable server may receive a workspace handle without sharing an earl
 It must still authenticate the caller, authorize access, and resolve authoritative state.
 A handle does not grant permission, and state available only on its originating instance still requires affinity.
 Retries after a lost response need a [stable application command identity](/concepts/#idempotency), with the mutation and reusable result stored atomically.
-[Appendix C](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) provides the two-instance state and retry audit.
+[Appendix B](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) provides the two-instance state and retry audit.
 
 ### Transactions preserve invariants across failure and concurrency
 
@@ -250,13 +250,13 @@ A transaction groups operations that must commit together and defines how concur
 For the event tracker, a successful lifecycle transition must update current state and append its activity event without allowing either write to escape alone.
 The deployed database's constraints, isolation level, acknowledgment point, and failure model determine the actual guarantee.
 
-[Appendix C](/appendices/advanced-web-boundaries/#preserve-durable-invariants-with-transactions) develops ACID, concurrent transitions, and the transaction lab.
+[Appendix B](/appendices/advanced-web-boundaries/#preserve-durable-invariants-with-transactions) develops ACID, concurrent transitions, and the transaction lab.
 
 ### Model valid data combinations
 
 Constructive data modeling uses tagged unions, sealed hierarchies, or guarded constructors to require the data belonging to each outcome.
 It reduces contradictory in-memory values; runtime parsing, authorization, and atomic persistence still enforce their own rules.
-[Appendix C](/appendices/advanced-web-boundaries/#model-valid-data-combinations) develops a transition-result example and selected-invariant exercise.
+[Appendix B](/appendices/advanced-web-boundaries/#model-valid-data-combinations) develops a transition-result example and selected-invariant exercise.
 
 ## Caching coordinates controlled copies
 
@@ -291,7 +291,7 @@ The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) defines 
 
 The cache key must distinguish requests whose responses or required processing differ.
 Query parameters can fragment reuse even when they only describe a campaign, but ignoring an authorization or content-selection parameter can make reuse incorrect.
-[Appendix C](/appendices/advanced-web-boundaries/#query-parameters-and-cache-identity) develops the optional `No-Vary-Search` mechanism and its limits.
+[Appendix B](/appendices/advanced-web-boundaries/#query-parameters-and-cache-identity) develops the optional `No-Vary-Search` mechanism and its limits.
 
 Validators avoid retransmitting an unchanged body.
 An origin can attach an `ETag`; once the stored response needs validation, a cache sends that value through `If-None-Match`.
