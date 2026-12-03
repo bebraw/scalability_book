@@ -77,20 +77,23 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 
 ## Fleet evidence
 
-- Fleet plan before implementation: _task graph, real delegated responsibilities, outputs/checks, approved model assignments and actual routing, dependencies, integration owner, approval boundaries, budgets and stop conditions, and ownership and lifetime of any state shared between agents_.
-- Actual-run record: _compact redacted tasks, actors, handoffs, validation, integration, corrections, and human interventions; link at least two supported debugging findings_.
-- Coordination observations: _delegations/parallel work, duplication, conflicts, blocked time, failed handoffs, review/integration effort, defects after agent completion, and aggregate usage/resources including retries and failures_.
-- B–C workflow comparison and formal model: _accepted work, coordination/review limits, an applicable scalability law/model with assumptions, and interpretation limits_.
-- Required supplied matched-trace analysis: _package provenance and task/configurations/checks/outcomes; what was held constant, actual observations, human/model resources, corrections, missing information, and limits_.
+- Fleet plan before implementation: _tasks, approved models, permitted changes, expected outputs, handoff, integration owner and stop conditions.
+  Record access and budgets under the assigned configuration_.
+- Actual-run record: _actual models and routes, handoff, failed check or mistaken assumption, correction, result of the rerun and who accepted the integrated revision_.
+- B–C workflow comparison: _compare accepted work, time through acceptance, human effort and model usage or cost.
+  Use waiting, integration, review or rework to explain an observed difference.
+  Include retries, failed attempts, accounting basis and limits_.
+- Supplied matched-trace activity: _link your existing comparison, including the trace source, controls, checked outcomes, human and model resources, corrections and limits_.
 
 Use a real fleet for fresh C.
 Supplied observations are not measurements of your own run; label synthetic evidence.
-Trace import into C, your own matched pair, and a model-assignment comparison are optional and cannot replace the required analysis.
+A second debugging finding and a formal workflow model are optional.
+Trace import, a live matched pair and a model-assignment comparison are also extensions.
 
 ## Scaling and deployment experiment
 
 - A–B–C primary-pressure comparison: _same procedure where practical, results, differences, and limits_.
-- Application-level formal model: _variables, assumptions, calculation/reasoning, runtime evidence, and what it does not capture; separate from the workflow model above_.
+- Application-level formal model: _design decision, variables, assumptions, calculation or reasoning, and where the measurements support or limit the model_.
 - Selected A, B, or C revision and justified scaling response: _preserved baseline, proposed effect, implemented change, and new failure/recovery obligation_.
 - Before/after checks: _same fixture, workload, correctness and measurement procedure; all repetitions, latency, throughput, errors, correctness, resource proxy, and failure/recovery result_.
 - Realistic deployment: _instructor-approved environment outside the author's development process; selected post-experiment revision, configuration/steps, rerun baseline workload, local/deployed differences, first limit, and what remains unproven_.
@@ -104,7 +107,7 @@ If your selected claim concerns sustained demand, queue growth, or admission con
 - Frozen A and B submission/evidence references: _link the existing records rather than re-uploading their archives_.
 - A–B–C evidence matrix: _accepted behavior, architecture, pressure/measurement/recovery, friction, human–agent workflow, and resources; mark missing observations_.
 - Target architecture and scaling trade-offs: _distinguish implemented results from proposals_.
-- Conditional engineering argument: _what stayed stable and differed; consequential results and debugging findings; alternative explanations and comparison limits; architecture/workflow choice, rejected alternatives, human responsibilities, operations/correction ownership, and revisit signal_.
+- Conditional engineering argument: _what stayed stable and differed, the results that informed your choice, other explanations, comparison limits, rejected alternatives, who would operate and correct the system, and when to revisit the decision_.
 - **Team recording for Aalto, spring 2027.** _After Lecture 9 and the peer audit, add the link to your 10–15 minute team reflection here before submitting this final index in MyCourses_.
 
 Label consequential claims as observed, inferred, or proposed.

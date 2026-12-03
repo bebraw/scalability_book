@@ -81,7 +81,7 @@ Did the measurements support your prediction, challenge it or leave the question
 
 ---
 
-# Choose a model for each decision
+# What can a model tell us?
 
 **Application decision**
 
@@ -90,13 +90,13 @@ Suppose 40 checkouts finish per second and each holds a connection for 0.2 secon
 In a stable interval, Little’s Law gives 8 busy connections on average.
 Check the pool limit and observed waits before resizing it.
 
-**Development-workflow decision**
+**Optional workflow example**
 
 Would another agent shorten delivery?
 If review takes 30% of a fixed task and must stay sequential, Amdahl’s Law caps ideal speedup at about 3.3×. If the question is how fast patches accumulate, model the review queue.
 
-Choose a model for each decision in your project.
-Show the reasoning and where its assumptions limit your conclusion.
+Use a model for one application decision in your project.
+For delegation, check the handoffs, waits and corrections that actually occurred.
 
 <!-- [Sources] book/03_compare/08_scaling.md; specifications/03_compare.md#compare-one-agent-with-the-fleet; specifications/03_compare.md#analyze-the-three-applications -->
 
@@ -123,7 +123,7 @@ For a cache, what does a reader see immediately after an update?
 
 - Repeat the primary pressure on C.
   Compare the result with A and B.
-- Link the application and workflow model analyses to the decisions they informed.
+- Show how one formal model informed an application decision and what your measurements support.
 - For the response you tried on A, B or C, show the before-and-after measurements and what happened when you exercised its new failure or recovery case.
 - Deploy the revision you select after the experiment in an instructor-approved, realistic environment outside your development process.
   Rerun the shared baseline workload and explain what differed from the local run.

@@ -56,8 +56,8 @@ Explain what each record establishes and what remains unknown to the caller.
 
 ### Automated consumers change demand and exposure
 
-A crawler, integration, monitoring probe, agent, and abusive bot may send similar requests while creating different value, cost, and risk.
-Keep the operation's authoritative meaning stable across consumers, then decide which reads are public, which actions require authorization, and which expensive paths need quotas or admission control.
+If a tracker exposes a public feed, a crawler and a teammate refreshing the page can make the same request at very different rates.
+An expensive public read may need a quota even when its readers all have permission to see it.
 For the event tracker, a public summary might be cached while event writes require an authorized actor and a bounded request rate.
 Cooperative crawling rules such as `robots.txt` do not enforce access control.
 [Appendix B](/appendices/advanced-web-boundaries/#automated-consumers-change-demand-and-exposure) develops crawler policy, rate-limit identity, and an endpoint review.
@@ -123,11 +123,8 @@ In 1968, [Melvin Conway](https://www.melconway.com/Home/pdf/committees.pdf) obse
 Consider two teams that deploy their services separately but share a data model.
 If one team wants to rename a field the other reads, the two have to agree on how to migrate.
 
-Choose a capability whose owners can make most changes themselves.
-Give consumers a small, explicit contract so they can tell which changes affect them.
-On the ownership card, name the code each team owns and the decisions they need to make together.
-Who may change the contract?
-How do they check compatibility, and how will consumers learn when they need to migrate?
+If different teams own the writer and reader, who can change the field?
+A small, explicit contract gives both teams a way to check compatibility and agree when the old field can be removed.
 
 :::details[Optional exercise — What do the teams mean by closed?]
 
@@ -342,8 +339,8 @@ The public project discussion should make those choices visible: different group
 Keep the architecture diagram consistent with the [project harness](/chapters/scalable-development/#the-project-harness): global rules, feature contracts, decision records, and agent instructions should describe the same implementation.
 
 A component diagram can show that two boxes exist without explaining which one owns a decision.
-For each independently evolvable capability, record its source root, composition root, authoritative state and its owner, public contracts, allowed dependency direction, and intentionally excluded responsibilities.
-The resulting ownership card is a review aid rather than a demand for one directory per feature.
+For the event workflow, the [ownership card](/project/procedures/#ownership-card) ties the diagram to the code that accepts a transition, the state it changes and the contract its callers rely on.
+If another team owns a dependency, identify which changes you can make yourself and which require agreement.
 
 File size, fan-in, churn concentration, or a crowded directory can act as structural smoke alarms, but none proves that a split is correct.
 When such a signal fires, inspect whether several authorities or change reasons have accumulated together.
@@ -375,24 +372,22 @@ Use the table to compare architectures without treating any option as a universa
 ::caption[Architectural dimensions to examine when designing or comparing web applications.]
 ::label[table:web-architectural-dimensions]
 
-Suppose the tracker serves its activity summary from an edge cache but still sends writes to a central database.
-After a user starts a work item, how long might the summary show the old state?
-The answer depends on the execution placement, the authoritative write path, and the cache's freshness policy together.
+## How fresh is the activity summary?
 
-## Project artifact
+::label[project-artifact]
 
-Review the architecture and data-flow diagrams submitted with implementation A, identify one consequential architectural choice, and write an architecture hypothesis for implementation B.
-The hypothesis should use the conceptual model and dimensions table to state:
+Suppose a team caches a workspace summary at the edge to reduce repeated database reads.
+They predict that a reader will see a newly started item in the active count within five seconds of an accepted write.
 
-- which consumer, representation, execution location, and authority the selected workflow uses,
-- which pressure justifies preserving or changing that placement,
-- what new contract, consistency rule, or operational obligation follows,
-- which automated consumers may reach the selected path and where cooperation, access control, quotas, or rate limits belong,
-- which team or organizational boundary owns the contract and which changes require coordination across it,
-- and what evidence would show whether the decision works.
+One teammate opens the summary and sees three active items.
+Another starts a fourth and confirms that the database has recorded the transition.
+Six seconds after the write was accepted, a new request to the same edge location still returns three.
+The write succeeded, but the cached summary missed the team's freshness target.
+Shortening the cache lifetime might help.
+The team can repeat the check and measure how many more requests now reach the database.
 
-Also complete an ownership card for the event workflow and identify one structural signal that would prompt another ownership review.
-Implementation B should still include its own diagrams and decision record.
+For the project, choose a prediction that matters to your own design.
+The [Challenge brief](/project/challenge/#apply-runtime-pressure) describes the pressure and correctness or recovery evidence to submit.
 
 ## Summary
 

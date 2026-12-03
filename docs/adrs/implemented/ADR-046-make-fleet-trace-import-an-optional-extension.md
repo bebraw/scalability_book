@@ -6,6 +6,8 @@
 
 **Amends:** The mandatory application-import requirement in [ADR-039](../implemented/ADR-039-sequence-model-sizes-and-permit-mixed-fleets.md), while preserving three fresh builds and the model progression.
 
+[ADR-074](ADR-074-assess-one-checked-fleet-correction.md) revises the required number of findings for runs on edition `2026-12-v6` and later.
+
 ## Context
 
 Before this review, Compare required students to transform a real fleet trace, load it into implementation C and use the application to answer debugging questions.

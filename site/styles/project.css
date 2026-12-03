@@ -154,10 +154,25 @@
   margin: 2.5rem 0;
   max-width: 66ch;
 }
-.project-prose > h2:first-of-type {
+.project-shell:not([data-project-phase="deadlines"])
+  .project-prose
+  > h2:first-of-type {
   color: var(--project-phase);
   font-size: clamp(1.45rem, 3vw, 2.15rem);
   margin-top: -1.4rem;
+}
+.project-shell[data-project-phase="deadlines"] .project-prose > table {
+  display: table;
+  inline-size: 100%;
+}
+@media (max-width: 42rem) {
+  .project-shell[data-project-phase="deadlines"]
+    .project-prose
+    > table
+    :is(th, td) {
+    min-inline-size: 0;
+    padding-inline: 0.35rem;
+  }
 }
 .project-shell[data-project-phase="grading"] .project-prose > .semantic-label {
   display: block;

@@ -4,7 +4,7 @@ This fixture supports Compare's [optional trace-import extension](https://scalab
 It illustrates a portable transformation target; another documented portable format is acceptable.
 It does not prescribe implementation C's internal storage schema.
 
-The [required actual-run analysis](https://scalableweb.dev/project/compare/#analyze-the-actual-fleet-run) accepts a compact redacted log or table with at least two supported debugging findings.
+For the [required actual-run analysis](https://scalableweb.dev/project/compare/#analyze-the-actual-fleet-run), a compact redacted log or table can show the handoff, correction, rerun and human acceptance.
 Machine-readable normalization, trace import and application-based views are not required for full credit.
 
 The example contains one accepted fleet run, two agents, one human integration owner, and three dependent tasks.

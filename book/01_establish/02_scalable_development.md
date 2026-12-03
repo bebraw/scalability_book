@@ -353,31 +353,16 @@ Ask the person who will maintain it to explain the next change.
 
 ## Project artifact
 
-For [implementation A](/project/establish/), build the [required project harness](/project/procedures/#set-up-a-reproducible-build) alongside the application.
-Use the common evidence bundle to show:
-
-- how another group can find the core event workflow, run it, and validate a change;
-- one consequential stack or storage decision and its owner;
-- one representative AI-assisted task, its configuration and checks, human correction, acceptance decision, and known limits.
-
-These are checkpoints within the [existing submission bundle](/project/procedures/#submit-one-evidence-bundle-per-phase), not additional standalone deliverables.
+For your first agent-assisted change, keep the check that convinced you to accept it or ask for a correction. [Establish brief](/project/establish/#establish-the-evidence-baseline)
 
 ### Clarify a handover request
 
-Try this when designing your workspace summary in Establish.
-A shift lead asks, “At handover, how much work is left?”
-The workspace has two items waiting to start and one in progress.
-Before consulting the agent, ask a teammate playing the shift lead what decision the number will help them make.
-Which items should count for that decision?
+A shift lead asks, “How much work is left?” Two items are waiting to start and one is in progress.
+Ask which items should count before you give the agent the task.
+If your summary counts events, what question could the number of starts answer after an item finishes?
 
-If your summary counts events by type, ask which handover question those totals could answer.
-Include an item that has both started and finished so the count of starts differs from the number of items still in progress.
-Put the agreed example and expected answer in your project specification, then use them to brief the agent.
-
-Once the summary runs, give a teammate the handover question and let them answer from the screen without coaching.
-Ask what they would do next.
-If their reading differs from what the shift lead intended, decide whether the label, the calculation or your assumption needs to change.
-If you work solo, record your question and provisional assumption before briefing the agent, then ask the instructor to try the summary during your scheduled phase discussion.
+Have a teammate or the instructor read the finished summary and explain what they would do next.
+If their reading surprises you, revisit the label, the calculation or the assumption in your brief.
 
 ## Summary
 

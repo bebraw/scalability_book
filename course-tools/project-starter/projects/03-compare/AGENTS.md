@@ -3,7 +3,9 @@
 Read [the root agent instructions](../../AGENTS.md), this phase's README, the shared specification, and the relevant decision records.
 
 Use the declared fleet under the instructor's published model, routing, isolation, tool, and aggregate-budget rules.
-Require at least two independently operating agent instances or delegated executions, real task boundaries and outputs, a handoff or integration point, and review before accepting the result.
+Start with two independent agent runs in sequence, each with a task and output.
+A parallel fleet can also qualify.
+Have the team check the integrated revision and record a correction, its rerun and human acceptance.
 Several fictional roles within one agent do not constitute a fleet.
 Record the actual model and route for each task or attempt, workers and retries, shared-state ownership, integration, correction, and unavailable measurements.
 Do not extend delegation or spending beyond the declared limits.

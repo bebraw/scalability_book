@@ -204,11 +204,14 @@ const groups = [
         "course-development-environments",
         "specifications/course_environment.md",
       ),
-      markdownEntry(
-        "Course assessment rubric",
-        "course-assessment-rubric",
-        "specifications/grading.md",
-      ),
+      {
+        ...entry(
+          "Course assessment rubric",
+          "project/grading",
+          "build/project/grading/index.html",
+        ),
+        key: "course-assessment-rubric",
+      },
     ],
   },
 ];

@@ -7,7 +7,10 @@
     data-comments-root
     &data-chapter-slug="(resolve feedbackKey)"
   >
-    <header class="project-document-header">
+    <header
+      &visibleIf="(resolve isProjectBrief)"
+      class="project-document-header"
+    >
       <div>
         <p class="project-document-kicker">
           Specification <span &children="(resolve projectSequence)"></span>
@@ -18,6 +21,7 @@
           class="project-workspaces"
           aria-label="Submissions and grades"
         >
+          <a href="/project/deadlines/">Deliverables and deadlines</a>
           <a href="https://mycourses.aalto.fi/course/view.php?id=50783"
             >Aalto spring 2027 submissions and grades (MyCourses)</a
           >
@@ -39,6 +43,7 @@
     </header>
 
     <p
+      &visibleIf="(resolve isProjectBrief)"
       class="project-document-summary"
       &children="(resolve projectSummary)"
     ></p>
@@ -47,6 +52,7 @@
 
     <div class="project-downloads">
       <a
+        &visibleIf="(resolve isProjectBrief)"
         class="project-source-link"
         href="/downloads/project/project-starter.zip"
         download

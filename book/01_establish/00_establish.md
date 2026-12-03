@@ -16,6 +16,8 @@ Bind implementation A to a declared revision and evidence package so later compa
 ## Implementation A — Work Activity Tracker
 
 The [Establish project specification](/project/establish/) defines the implementation and evidence requirements.
+If this is your first time using a coding agent, start with the [first working session](/project/establish/#your-first-session-with-a-coding-agent).
+Ask it to save one workspace, then restart the application and check what survived.
 Use its [team guidance](/project/establish/#team-focus-in-this-phase) to share the first build and baseline checks among the operator, challenger, and validator.
 Choose a domain interpretation, stack, and architecture that fit the [common contract](/concepts/#contract) and one question you want to investigate.
 Record the assumptions and [trade-offs](/concepts/#trade-off) that later builds should test.

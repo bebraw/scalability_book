@@ -35,16 +35,13 @@ Add the audit and your response to the same group record on the announced schedu
 
 # Decompose around contracts and evidence
 
-Good delegated tasks have:
+1. One agent implements a transition and hands over the revision and the expected behavior.
+2. In an independent run, a second agent tries an invalid transition.
+   The app rejects it, but the history gains an event.
+3. The first agent corrects the defect.
+   A team member reruns the valid and rejected paths and accepts the revision after checking both the item and its events.
 
-- one observable outcome;
-- a bounded change surface;
-- explicit inputs and dependencies;
-- an acceptance check;
-- a named integrator or owner;
-- a stop or escalation condition.
-
-Splitting by files alone can distribute code while leaving the real design decision shared and unresolved.
+What would the second agent need from the first to repeat that check?
 
 <!-- [Sources] book/03_compare/07_agent_fleets.md -->
 
@@ -114,10 +111,11 @@ The fleet is not complete until its outputs converge into one reviewable artifac
 
 # Launch C with a fleet plan
 
-Build the tracker afresh with at least two independently operating agents or delegated executions.
+Build the tracker afresh.
+Start with two independent agent runs in sequence.
 
 - Give each task a defined output.
-  Show where work passes between agents or joins for review.
+  Show what passes between them and who accepts the checked result.
 - Declare the approved model for each task or role and any routing or fallback rules.
   B's small model is the reference.
   C may use small models, large models, or a mixture.
@@ -130,12 +128,13 @@ Build the tracker afresh with at least two independently operating agents or del
 # Which evidence comes from which run?
 
 **Your fleet build.** Keep a compact, redacted record.
-Use it to explain at least two debugging findings, including the checks, corrections or human interventions that support them.
+Trace one correction from handoff through a failed check, repair, rerun and human acceptance.
+Compare B and C using measurements through acceptance.
 
 **The supplied matched traces.** Analyze the single-agent and fleet attempts on the same task.
 Compare accepted behavior, elapsed time, human effort, model use and corrections.
 Link the activity analysis in the fleet evidence section.
 
-Running your own matched pair and importing the trace into C are optional.
+A second finding, a formal workflow model, a live matched pair and trace import are optional.
 
 <!-- [Sources] specifications/03_compare.md#fleet-evidence; specifications/03_compare.md#supplied-matched-single-agent-fleet-analysis -->

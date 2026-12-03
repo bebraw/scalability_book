@@ -161,9 +161,9 @@ The template organizes the same four bundles; it adds no report or assessment cr
 
 ## 2. Fleet evidence
 
-- Task graph, actual run and at least two debugging findings:
-- Coordination measurements, failed attempts and human review:
-- Supplied matched-trace analysis and workflow model:
+- Plan, actual handoff, checked correction and human acceptance:
+- B–C workflow comparison using time, human effort and model usage:
+- Existing activity on the supplied matched traces:
 - Missing records and comparison limits:
 
 ## 3. Scaling and deployment experiment

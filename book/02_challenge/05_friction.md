@@ -232,15 +232,15 @@ Use your own linked observations and account for practice effects, configuration
 For an optional controlled comparison, keep the bounded request and acceptance boundary the same across implementations A and B.
 The required audits instead use phase-specific probes with different product language but an equivalent vertical slice and acceptance burden.
 Compare their recorded outcomes under the common audit protocol, accounting for familiarity with earlier probes and any differences in conditions.
-For an implemented choice, mark its commitment point or record that none was reached, name what now depends on it, and identify the evidence that would show reversal succeeded.
+If a choice became hard to reverse, what came to depend on it?
+How could the team check that a rollback worked?
 A checked improvement, unchanged or worse result, or justified follow-up can all support an honest friction finding.
 
 ## Project artifact
 
-Retain both bounded audits and one compact friction entry per phase in the existing evidence index.
-Identify the phase and revision, one concrete bottleneck and supporting observations, the response and rationale, and either a checked improvement or a justified follow-up.
-Preserve unchanged or worse results and distinguish a proposal from an improvement already achieved.
-Use the chapter's questions about protective friction, reversibility, decision history and feedback timing to investigate the finding where useful, linking existing evidence rather than creating another report.
+Use the observations you already collected for the [project friction report](/project/procedures/#friction-report).
+If your team spent most of a change waiting for review, for example, the timing record can support investigating that wait.
+It takes another observation to establish whether a new review practice helped.
 
 ## Summary
 

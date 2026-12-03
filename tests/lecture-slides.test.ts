@@ -39,7 +39,10 @@ test("the chapter moves from students’ words through the two systems and four 
     slides.at(-3)!,
     /href="\/learn\/pilot\/responses\/#slide-capacity"/,
   );
-  assert.match(slides.at(-2)!, /href="\/project\/establish\/"/);
+  assert.match(
+    slides.at(-2)!,
+    /href="\/project\/establish\/#your-first-session-with-a-coding-agent"/,
+  );
   assert.match(slides.at(-1)!, /Ask a question/i);
 
   const last = pages.find((page) => page.url === "/slides/lecture-9/")!.content;

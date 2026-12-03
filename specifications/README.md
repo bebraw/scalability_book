@@ -8,6 +8,7 @@ The course uses one common application contract and three phase-specific develop
 4. [Challenge](02_challenge.md) — implementation B with a small-model single agent.
 5. [Compare](03_compare.md) — implementation C with an agent fleet, analysis of its actual execution record, and the final comparison; importing the trace into C is optional.
 
+For Aalto CS-E4770, the [spring 2027 deliverables and deadlines](spring_2027_deadlines.md) list each team and individual hand-in and explain late deductions.
 The [course environment sheet](course_environment.md) defines the model, harness, access, budget, privacy, and fallback assignments for the current course run.
 The [assessment rubric](grading.md) defines the project, participation, learning-diary, and self- and peer-assessment scoring.
 
@@ -27,11 +28,11 @@ The project or activity checkpoint in each main chapter supports the existing ev
 The common bundle and the current phase specification are the authoritative submission contract.
 One clearly structured evidence document may satisfy several checkpoints when its headings make the required evidence easy to locate.
 
-| Phase     | Chapter checkpoints                                                                                                                                                                                                                 | Where they are submitted                                                                                                                       |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Establish | Two bounded scalability claims; project harness and representative AI-use record; measurement and observation baseline                                                                                                              | Common bundle plus the Establish ownership card and large-model workflow reflection                                                            |
-| Challenge | Architecture hypothesis and ownership card; both audits and one evidenced friction finding; primary pressure, bounded correctness or recovery case and Little's Law check                                                           | Common bundle plus one evidenced A–B difference and the [benchmark of an unfamiliar A](02_challenge.md#benchmark-an-unfamiliar-implementation) |
-| Compare   | Fleet plan, correction, actual-run debugging findings and supplied matched-trace analysis; three-way scaling comparison, implemented response, deployment evidence, and target design; final evidence matrix and decision narrative | Common bundle plus the Compare fleet evidence and final A-B-C package                                                                          |
+| Phase     | Chapter checkpoints                                                                                                                                                                     | Where they are submitted                                                                                                                       |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Establish | Two bounded scalability claims; project harness and representative AI-use record; measurement and observation baseline                                                                  | Common bundle plus the Establish ownership card and large-model workflow reflection                                                            |
+| Challenge | Architecture hypothesis and ownership card; both audits and one evidenced friction finding; primary pressure, bounded correctness or recovery case and Little's Law check               | Common bundle plus one evidenced A–B difference and the [benchmark of an unfamiliar A](02_challenge.md#benchmark-an-unfamiliar-implementation) |
+| Compare   | Fleet handoff, checked correction, measured B–C comparison and supplied trace activity; three-way scaling comparison, application model, tested response, deployment and final decision | Common bundle plus the Compare fleet evidence and final A-B-C package                                                                          |
 
 Trace import, a student-run matched pair and additional pressure scenarios are optional; the required path supports full credit.
 

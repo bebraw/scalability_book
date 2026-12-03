@@ -8,6 +8,26 @@ Freeze and submit A before lecture 4 so the class can discuss the applications, 
 
 ::label[purpose]
 
+## Your first session with a coding agent
+
+In the first week, try one small change with the approved large model and one coding agent.
+You can do this in your own stack, with or without the starter.
+
+1. Pick a workspace name that fits your tracker.
+   Agree on a check before opening the agent: after a server restart, the name should still appear in the workspace list.
+2. Give the agent a short brief: “Let a user create a workspace and list it.
+   Explain where you will store it and how I can check it after a restart.
+   Leave the other features for later.”
+3. Read the proposed changes.
+   Find where the name is saved.
+   Run the application yourself, enter a name the agent has never seen, restart the server and look for that name.
+4. If the name disappears, tell the agent what you observed and repeat the check after the correction.
+   If it persists, point to the code that explains the result and decide whether to accept the change.
+   Use that decision in your existing session note.
+
+If setup or the check stalls, bring the command you ran and what happened to the course staff.
+The [starter walkthrough](https://github.com/bebraw/scalability_book/blob/main/course-tools/project-starter/README.md#your-first-working-session) shows the same session in its repository layout.
+
 ## Work with one approved large model
 
 ::label[development-system-constraint]

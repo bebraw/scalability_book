@@ -58,17 +58,9 @@ In your existing pressure record, say which explanation the pair supports and wh
 
 ### Prepare one scaling decision
 
-Use the response patterns above to frame the existing before-and-after project experiment.
-Copy these prompts into the specification or decision record you maintain:
-
-```text
-Observed limit, revision and supporting record:
-One response to test and expected observable benefit:
-Simpler alternative and why it is insufficient:
-Same-workload comparison and acceptance checks:
-New failure, freshness or recovery obligation:
-Result, uncertainty and reversal condition:
-```
+For the feed, an index is worth testing if time goes into finding the latest events.
+It has little to offer a request that spends most of its time waiting for a connection.
+Choosing between these explanations gives the team a prediction to check on the same workload.
 
 Each accepted work-item creation or transition must preserve its state change and matching activity event together.
 Queueing may defer derived summaries after that commit; a faster acknowledgment must not conceal a pending core operation.
@@ -137,10 +129,10 @@ Explain your choice before checking the arithmetic.
 What would you still need to measure before recommending more workers?
 Connect the answer to [throughput](/concepts/#throughput), [latency](/concepts/#latency), and the assumptions of the chosen model.
 
-The project does not require every model.
-Apply at least one suitable law or formal model to an application-architecture decision and one to the development workflow.
-Each application should identify the variables, state the assumptions, show the calculation or reasoning, connect the result to a measured or proposed limit, and explain what the model leaves out.
-A formula added after the design decision is not evidence that the formula guided the decision.
+For the project, use one formal model to guide an application decision.
+State its assumptions and compare its prediction or bound with what you measure.
+When comparing development workflows, use the actual handoffs, elapsed time, effort and corrections to explain what delegation changed.
+A second model is optional when it helps answer a question about that work.
 
 ### Contention beyond Amdahl's bound
 
@@ -153,7 +145,7 @@ Fit its parameters to representative throughput measurements before using it for
 GitHub, Spotify, and Shopify each describe what their users experienced, how engineers located the pressure, and what they changed.
 Several things can change at once in a production system, which limits how confidently a company can attribute an improvement to any one intervention.
 
-Use :ref[table:documented-scaling-cases]{text="the table below"} to trace each symptom to the resource under pressure and examine what the response cost.
+If a production case in :ref[table:documented-scaling-cases]{text="the table below"} resembles your workload, compare the symptoms and evidence before borrowing its response.
 Before borrowing Shopify's response, for example, check whether any of the tracker's workers keep doing expensive work after the client disconnects and whether that work can safely stop.
 
 | Production case                                                                                                                                                 | Observed pressure                                                    | Intervention described by the source                                     | Reported evidence                                                                    | Transfer question for the tracker                                     |
@@ -179,7 +171,7 @@ In Kubernetes, a Deployment declares a replica count and pod template, while a S
 
 ### Orchestration control-loop lab
 
-The lab below runs Webernetes, a partial browser-based port of Kubernetes.
+If you are considering replicas, the lab below lets you try Webernetes, a partial browser-based port of Kubernetes.
 The [Webernetes case study](/case-studies/webernetes/) shows how its author checked readiness against a real cluster.
 Change the desired replica count, send requests through a service, terminate a pod, and inspect a rolling update.
 Watch for the distinction between the operator's instruction, the temporary mismatch, and the controller action that restores the declared state.
@@ -244,6 +236,7 @@ For each mechanism, explain what becomes simpler and what becomes harder:
 - Caching reduces repeated computation but adds freshness and invalidation decisions.
 - Moving work to a queue can let the request finish sooner while jobs wait in a backlog.
   If the queue delivers a job twice, the worker and any service it calls must protect effects the application promises to apply once.
+  If a worker calls another service, the [durable workflows appendix](/appendices/durable-workflows/#audit-the-effect-boundary) shows how to investigate a crash after that service acts but before the worker records completion.
 - Partitioning reduces shared-resource pressure but adds routing, migration, and cross-partition queries.
 
 Ask what pressure justifies the mechanism, why a simpler design is insufficient, and which new failure would make you reconsider.
@@ -270,23 +263,8 @@ The [first agent-generated version](https://github.com/bebraw/thesis-journey-tra
 A small browser script replaced that panel without a full refresh and retained ordinary navigation as a fallback.
 This provided responsiveness where it mattered without requiring a client-side application architecture for the whole system.
 
-Select implementation A, B, or C and one pressure for which the group has runtime evidence or a credibly projected limit that the available environment can exercise.
-Preserve the accepted revision and its workload result, then implement the smallest response that addresses that limit.
-Suitable experiments include a measured query index, a bounded cache, an idempotency boundary, admission control, a queue with an explicit pending state, tenant isolation, or another technique justified by the evidence.
-Distributed infrastructure is not required.
-
-Keep the workload, fixture, correctness checks, and measurement procedure unchanged where the response is intended to affect them.
-After the change:
-
-1. rerun the common acceptance scenarios and inspect for behavior displaced by the response;
-2. rerun the selected pressure and report every repetition rather than only the best result;
-3. compare latency, throughput, errors, correctness, and the chosen resource-efficiency proxy before and after;
-4. exercise one failure or recovery obligation introduced by the response, such as stale data, a duplicate retry, a full queue, a rejected request, or an unavailable worker;
-5. state whether the result supported, challenged, or left the original hypothesis unresolved.
-
-An unsuccessful intervention remains useful evidence when the baseline, change, and failure are preserved.
-Do not replace a negative result silently with a more elaborate design.
-The target architecture can retain the response, revise it, or reject it, but it should distinguish this implemented evidence from its remaining proposals.
+Keep the workload, fixture and checks comparable across revisions so that a change in the result has an interpretable cause.
+If the change makes the application slower or harder to recover, that result can justify keeping the original design.
 
 ## Prepare to be surprised
 
@@ -300,43 +278,22 @@ Rehearse a rollback while the system is healthy.
 Who can inspect recent changes and reach the deployment controls if the tracker is down?
 After the rollback, check that previously accepted events are still there and that users can submit new ones.
 
-## Project artifact
+## Would caching the feed help?
 
-Connect these three elements in the existing Compare evidence index:
+::label[project-artifact]
 
-1. **Three-way comparison.** Compare the shared primary pressure across implementations A, B, and C using the same workload and procedure where practical.
-   Link the measured results and B's bounded correctness or recovery case from the existing pressure record.
-   Further scenarios are optional; distinguish their measurements and projections from the required evidence, and make missing measurements explicit.
-2. **Implemented response.** In one selected implementation, preserve the before-and-after revisions, unchanged workload and acceptance checks, measured result, new failure or recovery obligation, and conclusion.
-   A proposed improvement does not replace this experiment; an unsuccessful measured response remains useful evidence.
-   Compare the deployed baseline with the local run of the same revision.
-   If you need a host, see the [optional hosting guide](/appendices/hosting/).
-3. **Target design.** Justify the selected responses and explain why simpler alternatives are insufficient.
+In the earlier feed example, request B spent 300 of its 400 ms running the query.
+Suppose a team tries caching the result.
+If a cache hit eliminated all 300 ms and everything else took the same time, the request would still take 100 ms.
+Amdahl's Law puts the best possible speedup for that request at 400 / 100 = 4×.
+Cache lookups take time and some requests miss, so this bound gives the team a way to interpret its measurements.
 
-Across the package:
+The team replays the same sequence of feed reads and writes on both revisions, checking the time and the returned event IDs.
+Then they stop the cache and request the feed again.
+If the cached revision now returns an error while the database can still serve the latest 20 events, fast cache hits came at the cost of a new outage.
+The team can try falling back to the database and repeat the check before deciding to keep the cache.
 
-- connect at least one pressure and proposed response to a documented production account;
-- separate what the source reports, your interpretation, and the transfer you propose for the project; do not assume that the source's scale, result, or trade-off carries over;
-- apply one formal model to an application decision and one to the development workflow.
-
-Use one trade-off table row for each response in the target design.
-Record:
-
-- the pressure and approaching limit;
-- the technique, intended benefit, cost, and new failure mode;
-- the operational signal and at least one prepared recovery action;
-- where complexity moved, such as into clients, data freshness, background operations, routing, migration, or incident response;
-- why a simpler alternative was not enough.
-
-If the target design contains asynchronous multi-step work that can perform an external side effect, include one [crash-after-side-effect audit](/appendices/durable-workflows/#audit-the-effect-boundary).
-Record:
-
-- the last durable coordination fact and the external effect that may already have occurred;
-- the timeout and retry rule;
-- the retry-safety or deduplication mechanism, its owner, and any stable key it uses;
-- the terminal-state behavior and evidence available to an operator.
-
-If the receiver cannot recognize a retry, identify which effect it might apply twice.
+The [Compare brief](/project/compare/#did-your-scaling-response-work) describes the before-and-after evidence, recovery check and deployed rerun for your chosen response.
 
 ## Summary
 

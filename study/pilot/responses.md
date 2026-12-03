@@ -81,7 +81,7 @@ study:
   explanation: |-
     Keep workload, dataset, environment, correctness criteria, and repetition rules comparable before and after an intervention. Record both revisions, errors, latency, useful throughput, resource use, and recovery.
 
-    Use an application model at its declared boundary and a separate workflow model when discussing development. A fleet speedup calculation cannot establish an application queue's behavior.
+    Apply a formal model to one application decision. For delegation, use the observed handoffs, waiting time and corrections. A separate workflow model is optional when it answers a question about those observations.
 ```
 
 | Response      | New obligation to exercise               |

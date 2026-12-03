@@ -67,7 +67,7 @@ Add the date and what you would say now.
 Keeping the earlier prediction gives you something concrete to compare.
 
 At the end of a phase, [prepare your private portfolio](04-Portfolio.md) from passages you choose.
-For spring 2027 at Aalto, open the current phase in CS-E4770 and submit your selections through its individual portfolio assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+For spring 2027 at Aalto, open the current phase in CS-E4770 and submit your selections through its individual portfolio assignment. [Deliverables and deadlines](https://scalableweb.dev/project/deadlines/) · [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
 The current rubric calls for entries from at least seven of the nine lectures.
 If your run uses an earlier rubric, follow the edition supplied by your instructor.
 Keep this folder outside the group's project repository.

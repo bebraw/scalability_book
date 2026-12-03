@@ -123,6 +123,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-071](implemented/ADR-071-investigate-performance-in-an-unfamiliar-codebase.md)                 | Compare two frozen Establish builds in Challenge and check an agent’s explanation against evidence from the unfamiliar tracker.                             |
 | [ADR-072](implemented/ADR-072-narrow-the-supplementary-reading.md)                                  | Keep evaluation in Chapter 3 and narrow the supplementary readings and cases, with appendix lettering superseded by ADR-073.                                |
 | [ADR-073](implemented/ADR-073-letter-appendices-in-reading-order.md)                                | Letter the published appendices consecutively from A in reading order and preserve their topic URLs.                                                        |
+| [ADR-074](implemented/ADR-074-assess-one-checked-fleet-correction.md)                               | Assess one checked fleet correction and a measured workflow comparison, with a second finding and formal workflow model optional.                           |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

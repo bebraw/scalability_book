@@ -124,7 +124,7 @@ Keep small samples descriptive and identify environmental differences when compa
   You may use the engineering session for it.
 - **Compare.** Repeat the pressure on C.
   Implement one justified scaling response in A, B or C, measure before and after, and check one failure or recovery obligation it introduces.
-  Follow the [Compare brief](03_compare.md) for modelling both the application and workflow, deployment and the deployed baseline.
+  Follow the [Compare brief](03_compare.md) to apply an application model, explain the workflow using measurements and rerun the baseline after deployment.
 
 Use measurements where feasible and label projections.
 Teams can choose different pressures and earn full credit with this investigation.

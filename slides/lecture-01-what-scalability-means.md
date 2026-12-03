@@ -109,13 +109,14 @@ Will the queue stop growing?
 
 # Implementation A
 
-After class, build your team’s first tracker with the approved large model and one coding agent at a time.
+Ask one approved large-model agent to let you create and list a workspace.
+Enter a name yourself, restart the server and check the list. [First working session](https://scalableweb.dev/project/establish/#your-first-session-with-a-coding-agent)
 
 What will you check as demand or data grows?
 What will you check as contributors or requirements change?
 
-Bring those two claims to your first team session.
-Submit A before Lecture 4. [Establish brief](https://scalableweb.dev/project/establish/)
+Keep those two questions for later checks on A.
+Submit A before Lecture 4.
 
 <!-- [Sources] book/01_establish/01_what_is_scalability.md#project-artifact; specifications/01_establish.md -->
 

@@ -1,12 +1,17 @@
 # When do agent fleets improve web development?
 
-One agent can build the form for changing a work item's status while another implements the API that accepts the change.
-They can work in parallel once they agree on which transitions are valid and what the form should show when the API rejects one.
-Someone still has to bring the two changes together and check what the user sees.
+Give one agent the work item transition rules and ask it to implement them.
+In a second, independent run, give another agent the revision and the same rules.
+Ask it to try finishing an item that has yet to start.
+Suppose the screen reports an error, but the history still gains an event.
+The second agent can hand the first a failing check that exposes the defect.
+After the repair, a team member repeats the rejected transition, checks that the item and history are unchanged, and tries a valid transition before accepting the revision.
+Those two sequential runs are enough to practise delegation in the [Compare project](/project/compare/#what-counts-as-a-fleet).
 
 This book uses **[agent fleet](/concepts/#agent-fleet)** for a group of agents that cooperate on a development task.
 Each agent runs in its own context and can call tools independently.
-An orchestration layer assigns work, routes results, and controls shared state.
+A person can pass work between the agents.
+Larger fleets may use software to assign tasks, route results and control shared state.
 Several roles in one prompt still share a single execution context.
 The broader term _multi-agent system_ also covers agents with different goals and agents that do not use LLMs.
 Agents running inside a delivered application have their own users, data, and operational obligations.
@@ -120,7 +125,7 @@ Predict the effect of the next agent before moving the control, then compare the
 
 {{ import "exercise:fleets-amdahl" }}
 
-Apply the calculation to one observed fleet task.
+To explore a formal model of your own workflow, apply this calculation to one observed fleet task.
 Name the sequential work and keep coordination time visible rather than hiding it inside the parallel share.
 If the run is slower than the model predicts, check how much time the agents spent [coordinating](/concepts/#contention).
 Uneven task lengths or a mistaken estimate of the parallel share could also explain the gap.
@@ -197,9 +202,9 @@ Repeatable review or debugging workflows can become small project skills, while 
 
 ### Define the web task graph
 
-The fleet produces the complete common core of implementation C rather than four unrelated features.
-Settle the domain vocabulary, lifecycle transitions, event schema, API shapes, error semantics, and browser acceptance journey before starting parallel implementation.
-Then assign bounded work such as:
+For the sequential handoff, write down the behavior the first agent will implement and how the second can check it through the running application.
+If you choose parallel implementation, agree on the transition rules, event fields, API responses and browser check before branching.
+:ref[table:web-fleet-tasks]{text="The example below"} splits that work across four roles.
 
 | Task                    | Web-specific responsibility                                                                            | Boundary and required output                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
@@ -208,7 +213,7 @@ Then assign bounded work such as:
 | Data implementer        | Implement persistence, valid transitions, event atomicity, API responses, and idempotency              | Own named server and data files; return API, migration, and invariant checks      |
 | Verifier and integrator | Integrate both branches and exercise the complete user journey                                         | May repair only assigned integration defects; return browser evidence and limits  |
 
-::caption[A minimal fleet bound to cross-layer concerns in implementation C.]
+::caption[Example roles for parallel interface and data work in implementation C.]
 ::label[table:web-fleet-tasks]
 
 Role names are illustrative.
@@ -365,8 +370,7 @@ An optional live pair uses those same controls on fresh copies and sessions with
 The full B and C builds remain case studies because their design choices and the team's experience differ.
 One matched pair supports an exploratory observation about this task; reliability or general effect claims require a justified sampling design and repeated trials.
 
-Finally, retain a compact redacted record from the actual fleet run and at least two debugging findings, linking supporting observations and their limits.
-A curated log or table is sufficient for the required analysis.
+For your own run, a short redacted log or table can show which agent handed off the work, which check exposed a problem, how you corrected it and who accepted the rerun.
 
 :::details[Optional exercise — Investigate the fleet trace with its own application]
 
@@ -394,14 +398,11 @@ Give your agent the [work-in-progress starting point](/explore/human-work-in-pro
 
 ## Project artifact
 
-In implementation C's existing [Compare evidence package](/project/compare/#what-to-do-and-submit), connect the fleet plan to what actually happened:
-
-- declared model and harness configuration, task dependencies, authority, integration ownership, and stopping rules;
-- validation and correction evidence from the actual build, with comparable measurements through acceptance;
-- the actual-run record and at least two findings about handoffs, validation, integration, correction or human intervention, with trace import into C as an optional extension.
-
-Preserve consequential changes to the plan and link acceptance to the checked revision.
-The specification defines the complete submission requirements.
+In implementation C's [evidence index](/project/compare/#what-to-do-and-submit), link your handoff plan and record of the checked correction.
+Use your measurements from B and C to explain where delegation saved time or added effort through human acceptance.
+Link the existing activity comparing the supplied traces.
+Their results describe the instructor's example.
+A second debugging finding and a formal workflow model are optional ways to investigate an open question.
 
 ## Summary
 

@@ -5,8 +5,10 @@ import {
   type Page,
   type Route,
 } from "@playwright/test";
+import { requirementVersion } from "../../shared/course-requirements.ts";
 
 const chapterPath = "/chapters/introduction/";
+const assignedGradingPath = `/project/requirements/${requirementVersion}/grading/`;
 
 async function expectDiscussionLink(container: Locator, paragraphId: string) {
   const link = container.getByRole("link", {
@@ -419,7 +421,7 @@ test.describe("paragraph feedback", () => {
 
 for (const path of [
   "/project/grading/",
-  "/project/requirements/2026-12-v5/grading/",
+  assignedGradingPath,
   "/case-studies/kirjolab/",
   "/case-studies/",
 ]) {
@@ -452,10 +454,10 @@ for (const path of [
       body,
     );
 
-    if (path === "/project/requirements/2026-12-v5/grading/") {
+    if (path === assignedGradingPath) {
       for (const otherEdition of [
         "/project/grading/",
-        "/project/requirements/2026-12-v4/grading/",
+        "/project/requirements/2026-12-v5/grading/",
       ]) {
         const pageComments = page.waitForResponse(
           (response) =>

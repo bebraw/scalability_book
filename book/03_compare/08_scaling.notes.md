@@ -3,7 +3,8 @@
 - Give students a practical vocabulary for scaling web applications.
 - Analyze documented production cases without assuming their results transfer unchanged.
 - Compare how implementations A, B, and C respond to the shared primary pressure under a comparable protocol.
-- Apply formal scalability models to application and development-workflow decisions.
+- Apply a formal model to an application decision and distinguish the prediction from measured behavior.
+  A separate model can help interpret workflow observations when relevant.
 - Show that scaling choices have costs in complexity, consistency, operations, and development speed.
 - Prepare the transition from application scaling to development-process fortification.
 

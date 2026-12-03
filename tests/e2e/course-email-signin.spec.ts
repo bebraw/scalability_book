@@ -13,6 +13,9 @@ for (const javaScriptEnabled of [true, false]) {
       });
       await page.goto("/course/");
       const main = page.getByRole("main");
+      await expect(
+        main.getByRole("link", { name: "Deliverables and deadlines" }),
+      ).toHaveAttribute("href", "/project/deadlines/");
       const link = main.getByRole("link", {
         name: "Open CS-E4770 in MyCourses",
       });

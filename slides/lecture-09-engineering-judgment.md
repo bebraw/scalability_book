@@ -124,12 +124,12 @@ Keep those results separate from your team's B–C comparison.
 C’s source was due before class.
 Once you receive the independent audit, add the report and your response to your team’s evidence index.
 
-| Evidence index         | What to link                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Implementation         | Frozen C revision, common checks, engineering session, audit and response, A and B records                               |
-| Fleet                  | Plan, run record, two debugging findings, coordination measures, B–C comparison, supplied trace analysis, workflow model |
-| Scaling and deployment | Application model, scaling change, before/after results, new failure or recovery check, deployed workload rerun          |
-| Decision               | A–B–C matrix, target architecture, trade-offs, owner, when to revisit                                                    |
+| Evidence index         | What to link                                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Implementation         | Frozen C revision, common checks, engineering session, audit and response, A and B records                      |
+| Fleet                  | Handoff, checked correction, human acceptance, measured B–C comparison, supplied trace activity                 |
+| Scaling and deployment | Application model, scaling change, before/after results, new failure or recovery check, deployed workload rerun |
+| Decision               | A–B–C matrix, target architecture, trade-offs, owner, when to revisit                                           |
 
 <!-- [Sources] specifications/00_introduction.md#submit-each-phase-in-stages; specifications/03_compare.md#what-to-do-and-submit -->
 
@@ -175,4 +175,4 @@ Link the evidence for a decision you challenged, tested or reviewed and explain 
 
 Submit your selections through the individual Compare portfolio assignment in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
 
-<!-- [Sources] specifications/grading.md#mandatory-individual-work; docs/spring-2027-course-plan.md#proposed-hand-ins-and-feedback -->
+<!-- [Sources] specifications/grading.md#mandatory-individual-work; specifications/spring_2027_deadlines.md -->

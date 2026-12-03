@@ -123,7 +123,8 @@ const projectSpecificationDefinitions = [
     slug: "introduction",
     summary: "Three projects and shared course guidelines.",
     runNote: `**Aalto, spring 2027.** Choose a numbered group in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) or ask staff privately to place you.
-One teammate submits the group project there. Each student submits their own portfolio through the separate private assignment.`,
+One teammate submits the group project there. Each student submits their own portfolio through the separate private assignment.
+See the [spring deliverables and deadlines](/project/deadlines/) for each hand-in.`,
   },
   {
     file: "specifications/00_common_project.md",
@@ -167,6 +168,8 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     sequence: "04",
     slug: "grading",
     summary: "Scoring, mandatory individual work, and final grade.",
+    runNote:
+      "**Aalto, spring 2027.** See the [late-submission policy](/project/deadlines/#late-submissions) for point deductions and extensions.",
   },
   {
     file: "specifications/project_procedures.md",
@@ -176,6 +179,15 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     slug: "procedures",
     summary:
       "How to run the shared workload, collect evidence, and audit another implementation.",
+  },
+  {
+    file: "specifications/spring_2027_deadlines.md",
+    label: "Deliverables and deadlines",
+    phase: "deadlines",
+    sequence: "Dates",
+    slug: "deadlines",
+    summary:
+      "Spring 2027 team and individual hand-ins, deadlines and late-submission policy.",
   },
 ];
 const demoScriptIncludes = demoCatalog;
@@ -639,7 +651,7 @@ for (const [destination, admin] of [
         admin
           ? "<noscript>Enable JavaScript to use the course workspace.</noscript>"
           : `<p>For Aalto’s spring 2027 course, one teammate submits the group project in MyCourses. Each student submits their own portfolio through the private individual assignment and can view their grades there.</p>
-      <p><a href="https://mycourses.aalto.fi/course/view.php?id=50783">Open CS-E4770 in MyCourses</a></p>
+      <p><a href="/project/deadlines/">Deliverables and deadlines</a> · <a href="https://mycourses.aalto.fi/course/view.php?id=50783">Open CS-E4770 in MyCourses</a></p>
       <p><a href="/downloads/project/project-starter.zip" download>Download project starter (ZIP)</a> · <a href="/diary/">Get the course diary starter</a></p>`
       }</div>
     </main>`,
@@ -1109,9 +1121,11 @@ function renderProjectPage({
   navigation = projectSpecifications,
   archivedEdition,
 }) {
+  const isProjectBrief = specification.phase !== "deadlines";
   return renderHtmlisp(templates.projectPage, {
     content,
     currentBrief: !archivedEdition,
+    isProjectBrief,
     feedbackKey: feedbackPageKey(specification.url),
     downloadUrl: specification.downloadUrl,
     movedSections: archivedEdition
@@ -1124,7 +1138,7 @@ function renderProjectPage({
       contentsHeading: "Project briefs",
       contentsClass: "project-index",
       contents: renderProjectNavigation(specification, navigation),
-      outlineHeading: "In this brief",
+      outlineHeading: isProjectBrief ? "In this brief" : "On this page",
       tableOfContents,
     }),
     projectStatus: archivedEdition

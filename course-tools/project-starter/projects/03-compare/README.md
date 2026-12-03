@@ -30,8 +30,10 @@ Check that this directory still matches the original retained starter before beg
 Start from that original version, not from A or B's application source, tests, or configuration.
 Carry forward only the shared behavioral specification, decision history, and permitted written lessons.
 
-Before implementation, record the fleet task boundaries, model assignments, integration owner, shared state, validation, budgets, and stop conditions.
-Build fresh C and preserve its actual delegation and correction evidence.
+Start with two independent agent runs in sequence.
+For example, one implements a behavior and hands the revision and expected result to a second agent to check.
+Before building, record the tasks, permitted changes, approved models, expected outputs, budget, when to stop and who accepts the result.
+Keep the handoff and a correction from the actual build, the rerun and the team member's acceptance.
 
 Open this directory as the agent workspace and supply the relevant [shared specification](../../specifications/application.md) and [decisions](../../docs/adrs/README.md).
 Follow [the phase instructions](AGENTS.md); shared documents are context, not shared application code.

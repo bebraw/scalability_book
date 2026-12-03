@@ -151,7 +151,7 @@ test("student indexes incomplete evidence, appends technical files and links ear
           name: "Run's published rubric ↗",
           exact: true,
         }),
-      ).toHaveAttribute("href", "/project/requirements/2026-12-v5/grading/");
+      ).toHaveAttribute("href", "/project/requirements/2026-12-v6/grading/");
       await form.getByText(/Common requirements ·/).click();
     }
     if (phase === "challenge") {
@@ -166,8 +166,9 @@ test("student indexes incomplete evidence, appends technical files and links ear
     }
     if (phase === "compare") {
       await form.getByText(/Compare requirements ·/).click();
-      await expect(form).toContainText("Separate application model");
-      await expect(form).toContainText("Workflow model");
+      await expect(form).toContainText("Application model");
+      await expect(form).toContainText("One checked fleet correction");
+      await expect(form).toContainText("Measured B–C workflow comparison");
       await expect(form).toContainText(
         "Supplied matched single-agent/fleet analysis",
       );

@@ -16,6 +16,8 @@ chapter: Read
 source: Course book chapter 7; adapted from lecture 07
 study:
   explanation: |-
+    Start with two independent agent runs in sequence. One hands its revision and expected behavior to the other for checking. A person reviews the integrated result after any correction and rerun.
+
     Parallel work is useful when tasks have settled inputs and can produce independently reviewable results. Ambiguous shared interfaces create waiting and rework even when many agents are active.
 
     The objective is accepted outcomes per constrained human attention. Distinguish authority to propose, implement, review, integrate, and perform external actions.

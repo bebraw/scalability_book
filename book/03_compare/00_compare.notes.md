@@ -20,8 +20,8 @@ Preserve a negative result when it is informative instead of spending the remain
   Full mixed-fleet builds compare development systems rather than isolate orchestration.
 - Show how `AGENTS.md` or equivalent project instructions make implicit project knowledge explicit.
   This should tie back to technical debt: missing instructions, unclear architecture, weak tests, and undocumented conventions are forms of friction that agents amplify.
-- Introduce a small agent fleet with roles such as `scout`, `planner`, `implementer`, and `reviewer`.
-  Keep the first version deliberately small so students learn orchestration and integration instead of trying to automate everything.
+- Introduce a sequential handoff between an implementer and an independent checker.
+  Use extra roles when a team has a concrete reason to split work further.
 - Use the assigned harness's templates or equivalent maintained instructions for repeatable workflows.
   Good examples: investigate a subsystem, implement a bounded change, review a diff, summarize architectural risks, and prepare a pull request.
 - Use the assigned harness's session history, trace export or an equivalent compact actual-run record as evidence.
@@ -78,7 +78,8 @@ The goal is not to maximize automation, but to make delegation safe, inspectable
 Suggested deliverables:
 
 - Project instructions for agents.
-- At least two independently operating agent instances or delegated executions with clearly scoped responsibilities, as required by the Compare brief.
+- Two independent agent runs with clearly scoped responsibilities.
+  A sequential handoff is the default.
 - One reusable prompt template or workflow.
 - One change implemented through the workflow.
 - Evidence of review, such as test output, a diff review, or an exported session.
@@ -88,5 +89,5 @@ Suggested deliverables:
 
 The part should leave students with three connected artifacts: an agent workflow that is bounded and reviewable, a three-way scaling comparison and target design, and a final reflection that uses evidence from the whole project arc.
 
-The artifact should culminate in implementation C, compact actual-run evidence and debugging findings, supplied matched-trace analysis, a fleet coordination analysis, a three-way implementation comparison and an evidence-based scalability analysis.
+The artifact should culminate in implementation C, one checked correction, the supplied matched-trace activity, a measured workflow comparison, a three-way implementation comparison and an evidence-based scalability analysis.
 Trace import and a student-run matched pair are optional extensions.

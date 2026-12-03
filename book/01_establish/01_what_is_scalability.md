@@ -295,19 +295,10 @@ Neither outcome identifies the slow operation or establishes where to set a perm
 
 ## Project artifact
 
-Produce two bounded scalability claims for implementation A: one about runtime demand or data, and one about contributors or change.
-For each claim, record:
-
-- the goal that must continue to hold,
-- the pressure and plausible range or scenario,
-- the system boundary and relevant constraints,
-- the likely first binding limit and signal,
-- one candidate response and its expected trade-off,
-- the evidence that would support or challenge the claim,
-- and one dimension intentionally left outside the claim.
-
-These claims become inputs to the shared measurement protocol in the [Benchmarking chapter](/chapters/benchmarking/).
-They should be revised when evidence reveals a different limit, not protected as predictions that must appear correct.
+For implementation A, make two predictions.
+What will become difficult first as demand or data grows?
+What will become difficult first as more people change the code?
+For each, say what you expect to see and what would make you revise it. [Establish brief](/project/establish/#analyze-initial-scalability)
 
 ## Summary
 

@@ -6,6 +6,8 @@
 
 **Later revision:** [ADR-039](ADR-039-sequence-model-sizes-and-permit-mixed-fleets.md) revises the phase model assignments and replaces the unused pre-course editions and legacy fallback recorded here.
 
+[ADR-074](ADR-074-assess-one-checked-fleet-correction.md) revises the Compare evidence checklist for runs on edition `2026-12-v6` and later.
+
 ## Context
 
 Students need clear requirements for each phase, and auditors need a small, usable copy of the assessed implementation.

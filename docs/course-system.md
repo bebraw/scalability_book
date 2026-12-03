@@ -29,6 +29,7 @@ Start the demonstration on the actual course Moodle page.
 Show the contact route for Juho and the TAs and where students can find the links for this run.
 For spring 2027 at Aalto, show students how to join a project group or request help in MyCourses, where one teammate submits the project and where each student submits their private portfolio.
 The run plan gives the proposed advance sign-up and first-week allocation dates. [Spring 2027 course delivery plan](spring-2027-course-plan.md#forming-project-groups) · [MyCourses decision and rehearsal](adrs/accepted/ADR-070-use-mycourses-for-aalto-submissions.md)
+Open the [spring deliverables and deadlines](../specifications/spring_2027_deadlines.md) and show one team hand-in, the private portfolio deadline and where students can find the late-submission rule.
 
 The following walkthrough describes a run using the book-hosted course workspace.
 
@@ -259,7 +260,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v5` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v6` and rubric `2026-11-individual-evidence-v3`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [project introduction](../specifications/00_introduction.md#approved-solo-route) and all three phase briefs describe the work for an allocated exception; the [assessment equivalents below](#solo-assessment-equivalents) guide the individual agreement.
 The common application, three fresh implementations, workload, points and passing minima remain required.
@@ -352,7 +353,7 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v5`.
+New runs use requirement edition `2026-12-v6`.
 Its briefs refer students to the submission route announced by their instructor.
 Teams can use a worked walkthrough or equivalent evidence to show how their design satisfies the common application behavior.
 The [project procedures](../specifications/project_procedures.md) give the shared instructions for engineering sessions, measurements, evidence and audits.
@@ -384,7 +385,10 @@ The server does not execute source or infer safety/completeness from archive fil
 
 The current Challenge checklist includes the team's small-model comparison, pressure and recovery checks, Little's Law analysis and peer benchmark.
 Establish indexes the large-model workflow and baseline claims.
-Compare indexes model assignments and fleet traces, the matched comparison, application and workflow models, deployment and the final scaling decision.
+For Compare, two independent agents may implement and verify in sequence.
+Index one checked correction, the measured B–C workflow comparison, the supplied matched traces, an application model, the scaling experiment and deployed rerun, and the final decision.
+A second debugging finding and a formal workflow model are optional.
+Runs pinned to earlier editions keep their original checklist and briefs.
 The detailed archived briefs and retained rubric remain the requirements; private individual portfolios have their separate workflow.
 Freezing retains the initial checklist; final evidence stores its own checklist without replacing the original.
 Changing final evidence creates another revision and makes prior project assessments stale until reviewed.

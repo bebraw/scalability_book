@@ -8,6 +8,8 @@
 
 **Amends:** The compulsory additional Challenge pressure in [ADR-022](../implemented/ADR-022-use-a-shared-runtime-protocol-and-bounded-pressure-experiments.md), while preserving the shared measurement protocol and three fresh builds.
 
+[ADR-074](ADR-074-assess-one-checked-fleet-correction.md) revises the requirement for a separate development-workflow model for runs on edition `2026-12-v6` and later.
+
 ## Context
 
 The earlier design repeated one primary pressure across the builds and added a secondary pressure in Challenge, alongside the engineering-session correctness question, model reasoning and final scaling experiment.

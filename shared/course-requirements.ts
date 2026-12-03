@@ -5,7 +5,7 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v5";
+export const requirementVersion = "2026-12-v6";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -407,6 +407,43 @@ const phaseBriefChecklist = {
     compare: revisedPhaseEntries("compare"),
   },
 } as const;
+const compareCoreEntries: Record<string, RequirementEntry> = {
+  "c-fresh-fleet": entry(
+    "c-fresh-fleet",
+    "Fresh C with two independent agent runs",
+    "Start C fresh. Show the output and handoff from two independent runs, the integration check and human acceptance. Sequential runs qualify. Use B's small model as the reference and declare your actual assignments.",
+    "compare",
+    "what-counts-as-a-fleet",
+  ),
+  "c-plan": entry(
+    "c-plan",
+    "Fleet plan",
+    "Name each task, approved model, permitted changes and expected output. Show who checks the handoff, when to stop and any fallback. Explain shared-state or access-control handoffs where they apply.",
+    "compare",
+    "fleet-plan",
+  ),
+  "c-trace": entry(
+    "c-trace",
+    "One checked fleet correction",
+    "Link a redacted record showing the handoff, actual models and routes, what went wrong, the correction, the rerun and who accepted the result.",
+    "compare",
+    "analyze-the-actual-fleet-run",
+  ),
+  "c-workflow-model": entry(
+    "c-workflow-comparison",
+    "Measured B–C workflow comparison",
+    "Compare accepted outcomes, elapsed time, human effort and model usage or cost. Include retries and review, state the accounting basis and gaps, and consider another explanation for the difference.",
+    "compare",
+    "compare-one-agent-with-the-fleet",
+  ),
+  "c-application-model": entry(
+    "c-application-model",
+    "Application model",
+    "Apply a law or formal model to an application design decision. Show its variables, assumptions and reasoning alongside the measurements, and explain its limits.",
+    "compare",
+    "analyze-the-three-applications",
+  ),
+};
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
@@ -415,7 +452,16 @@ export const requirementEditions = {
   "2026-12-v2": proceduresChecklist,
   "2026-12-v3": phaseBriefChecklist,
   "2026-12-v4": phaseBriefChecklist,
-  [requirementVersion]: phaseBriefChecklist,
+  "2026-12-v5": phaseBriefChecklist,
+  [requirementVersion]: {
+    ...phaseBriefChecklist,
+    phases: {
+      ...phaseBriefChecklist.phases,
+      compare: phaseBriefChecklist.phases.compare.map(
+        (item) => compareCoreEntries[item.id] ?? item,
+      ),
+    },
+  },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function requirementsFor(course: RunEdition) {

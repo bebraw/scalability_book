@@ -2,6 +2,58 @@ import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("project specification", () => {
+  test("opens spring hand-ins and late deductions from current briefs and keeps them outside earlier editions", async ({
+    page,
+    request,
+  }) => {
+    const deadlines = "/project/deadlines/";
+    await page.goto("/project/establish/");
+    await page
+      .getByRole("navigation", { name: "Submissions and grades" })
+      .getByRole("link", { name: "Deliverables and deadlines" })
+      .click();
+    await expect(page).toHaveURL(deadlines);
+    const timetable = page.getByRole("table");
+    const rows = timetable.getByRole("row");
+    await expect(rows.nth(1).getByRole("cell").nth(1)).toHaveText(
+      "Mon 1 Feb, 09:00",
+    );
+    await expect(rows.nth(2).getByRole("cell").last()).toHaveText(
+      "Thu 18 Mar, 23:59",
+    );
+    await expect(rows.nth(4).getByRole("cell").last()).toHaveText(
+      "Mon 22 Mar, 23:59",
+    );
+    await expect(page.getByText(/during the 10:15–12:00 class/)).toBeVisible();
+    await expect(
+      page.locator(".project-index [aria-current=page]"),
+    ).toHaveAttribute("href", deadlines);
+    const markdown = page.getByRole("link", { name: /Download Markdown/ });
+    await expect(markdown).toHaveAttribute(
+      "href",
+      "/project/source/deadlines.md",
+    );
+    const response = await request.get("/project/source/deadlines.md");
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toContain("## Late submissions");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await timetable.scrollIntoViewIfNeeded();
+    await expect(rows.first().getByRole("columnheader").last()).toBeInViewport({
+      ratio: 1,
+    });
+
+    await page.goto("/project/grading/");
+    await page
+      .locator("article")
+      .getByRole("link", { name: "late-submission policy" })
+      .click();
+    await expect(page).toHaveURL(deadlines + "#late-submissions");
+    await expect(page.locator("h2:target")).toContainText("Late submissions");
+
+    await page.goto("/project/requirements/2026-12-v5/grading/");
+    await expect(page.locator('a[href^="/project/deadlines/"]')).toHaveCount(0);
+  });
+
   test("opens the contribution-policy guide from current and archived introductions", async ({
     page,
   }) => {
@@ -267,6 +319,7 @@ test.describe("project specification", () => {
                 range.selectNodeContents(cell);
                 const text = range.getBoundingClientRect();
                 return {
+                  header: headers[index].textContent.trim(),
                   width: box.width,
                   leftGap: text.left - box.left,
                   rightGap: box.right - text.right,
@@ -275,8 +328,14 @@ test.describe("project specification", () => {
               });
             }),
           );
-        if (route === "/project/grading/") expect(columns).toHaveLength(6);
-        else expect(columns.length).toBeGreaterThan(20);
+        if (route === "/project/grading/") {
+          expect(
+            columns.filter((cell) => cell.header === "Up to"),
+          ).toHaveLength(6);
+          expect(
+            columns.filter((cell) => cell.header === "Points").length,
+          ).toBeGreaterThan(1);
+        } else expect(columns.length).toBeGreaterThan(20);
         for (const column of columns) {
           expect(column.width).toBeGreaterThanOrEqual(80);
           expect(column.leftGap).toBeGreaterThanOrEqual(12);

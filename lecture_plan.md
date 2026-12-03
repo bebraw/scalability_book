@@ -60,7 +60,7 @@ Protect ten minutes at the end of each for written questions on any topic.
 | 62–68   | Introduce the book’s definition, then apply it to the running tracker and the team developing it.                 |
 | 68–76   | Use one tracker example each for demand, data, contributor and change pressure.                                   |
 | 76–89   | Run the pipeline demo and ask for a prediction before each change.                                                |
-| 89–95   | Discuss what a team could test in Implementation A and what to bring to its first session.                        |
+| 89–95   | Show the first agent brief and ask how students would check a saved workspace after a restart.                    |
 | 95–105  | Take general written questions in Lecture Studio.                                                                 |
 
 For each deck, turn **Live** on and show the audience link so students can use **Ask a question** as questions occur to them.
@@ -95,7 +95,12 @@ If the controls are unavailable, draw the two stages with capacities of 110 and 
 Offer 150 events in one second and let students work out the excess before and after increasing the database capacity.
 
 After the demo, ask what the team could check about its running tracker and what it could check about changing the code.
-Teams take those two claims to their first session, build A with the approved large model and one coding agent at a time, and submit before Lecture 4.
+Show the [first agent session](specifications/01_establish.md#your-first-session-with-a-coding-agent) and where students can reach staff during the first week.
+Ask someone to choose a new workspace name and describe what they would expect to see after the server restarts.
+During the first week’s project work, help newcomers complete this create, list and restart check on their own machines.
+Have the student enter the name, inspect the change and decide whether to accept it.
+If setup fails, help the team run the application before extending the task.
+Teams keep the two scalability claims for later checks on A and submit before Lecture 4.
 Students follow the [diary setup guide](docs/course-diary.md) independently after class and keep their private cache prediction for Lecture 9.
 
 Before class, rehearse the [systems tour and Q&A controls](docs/course-system.md#prepare-the-first-lecture).
@@ -276,11 +281,14 @@ Useful presentation material includes:
 - an interpretation together with a plausible alternative explanation.
 
 Use the presentations to separate observed differences from attribution to a model, stack, workflow, or growing team experience.
-Finish with a concise launch of Compare and implementation C, including the fleet constraint, task and authority boundaries, integration and validation gates, and immediate practical questions.
-Require compact redacted actual-run evidence and at least two debugging findings; offer the portable trace example and import into C as an optional extension.
+Launch Compare with two independent agent runs in sequence.
+Demonstrate a handoff, a failed check on the integrated revision, a correction and a team member's acceptance after a rerun.
+Ask teams to capture one such correction in a compact redacted record and explain a measured difference between B and C.
+A second debugging finding and trace import are optional.
 Prepare supplied matched traces with provenance, brief, configurations, acceptance outcomes and accounting limits for the Compare activity; a student-run matched pair is optional.
 Assign the fleet chapter as preparation, including task decomposition, authority, integration, review capacity, and Amdahl's Law.
-Use Lecture 8 to work through the application and workflow models students must apply.
+Use Lecture 8 to work through the required application model.
+Offer a separate workflow model as an extension for teams investigating their review or integration time.
 
 ### 8. Scaling pressure and justified responses
 
@@ -289,7 +297,8 @@ Possible elements:
 - capture how students currently see scaling pressure and compare the answers with earlier discussions;
 - begin from observed or credibly projected limits rather than from a catalog of techniques;
 - discuss saturation, formal models, and examples of caching, indexing, queues, partitioning, rate limiting, orchestration, or geographical distribution;
-- work through one application-level model and one workflow-level model, naming variables, assumptions, evidence, and limits; use Amdahl's Law to discuss sequential integration or review work;
+- work through one application model, naming variables, assumptions, evidence and limits.
+  If time permits, illustrate how Amdahl's Law could explain sequential integration or review work;
 - use the [feature-and-review exercise](https://scalableweb.dev/chapters/agent-fleets/#exercise-fleets-amdahl): have students predict individually whether doubling agents doubles accepted output, calculate in pairs, then explain the review backlog and challenge one assumption before revealing the worked answer;
 - revisit Little's Law and Amdahl's Law through the [model-choice question](https://scalableweb.dev/chapters/scaling/#exercise-scaling-model-choice), asking students to justify the choice before opening the references;
 - examine how each response moves complexity and creates another failure or recovery obligation;

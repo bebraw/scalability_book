@@ -17,6 +17,39 @@ The CLI reserves it before starting, checkpoints completed repetitions through a
 Inspect the report rather than treating an exit code or checklist as a grade.
 Preserve reports from unsuccessful attempts and disclose why another attempt was made.
 
+## Try one create operation
+
+Start with a disposable workspace in a local test instance of your tracker.
+[The example](example-create.mjs) sends a real request and checks the receipt.
+Adapt its route, payload and response fields to the interface your team built.
+The application in this example returns HTTP 201 and a JSON item after committing its creation event and item together.
+
+From the runner directory, open `node` and enter the following.
+Substitute the URL of your test instance and the ID of your disposable workspace.
+
+```js
+const { executeCreate } = await import("./example-create.mjs");
+const { makeOperations } = await import("./protocol.mjs");
+const operations = makeOperations(20, "first-check", "first-check");
+const create = operations.find(
+  (op) => op.kind === "create" && op.workspaceKey === "workspace-01",
+);
+const workspaceIds = new Map([["workspace-01", "your-workspace-id"]]);
+await executeCreate("http://localhost:3000", workspaceIds, create, {
+  signal: AbortSignal.timeout(10_000),
+});
+```
+
+A valid result means the response contained an item ID and matched the requested workspace, title, actor and initial state.
+Open the tracker and check that the item and its creation event appear once.
+If the receipt check fails, inspect the stored outcome before trying again.
+A write can succeed even when its response is lost.
+
+For the full baseline, populate `workspaceIds` in `reset`.
+In your adapter’s `execute(operation, context)`, handle `operation.kind === "create"` by returning `executeCreate(baseUrl, workspaceIds, operation, context)`.
+The runner then times the call and records the outcome.
+Add your other operations and the checks below for the full workload. [Reading a runner observation](https://scalableweb.dev/chapters/benchmarking/#measure-one-operation-in-your-own-tracker)
+
 ## Fixed procedure
 
 The fixture is eight workspaces with fifty items each: twenty initial, fifteen active and fifteen finished, plus their implied events and four deterministically distributed actors.

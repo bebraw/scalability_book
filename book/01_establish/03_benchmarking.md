@@ -1,9 +1,71 @@
 # How can we measure web applications and development workflows?
 
-When someone clicks Create in the event tracker, should the timer stop when the server replies or when the new item appears in the activity view?
-A quick reply can still leave the person waiting to see their item.
-A benchmark lets you compare that wait across workloads, devices, or networks.
-[Observability](/concepts/#observability) helps you investigate what took the time.
+## Did the service get faster?
+
+::label[which-requests-counted]
+
+A team wants its tracker to answer in under 120 ms.
+It sends the same 20 requests before and after a change.
+The dashboard shows the [95th percentile (p95)](/concepts/#latency) of completed responses.
+It sorts their durations from shortest to longest and takes the observation at rank `ceil(0.95 × number of responses)`.
+
+| What happened to the 20 requests? |              Before |              After |
+| --------------------------------- | ------------------: | -----------------: |
+| Completed in 40 ms                |                  18 |                 18 |
+| Completed in 240 ms               |                   2 |                  0 |
+| Timed out at 300 ms               |                   0 |                  2 |
+| Dashboard p95                     | 240 ms (19th of 20) | 40 ms (18th of 18) |
+
+::caption[Illustrative timings for two runs with the same response-time goal.]
+::label[table:completed-request-latency]
+
+How many requests met the user's goal?
+Eighteen of twenty in both runs.
+The dashboard looks faster because the two timeouts disappeared from its calculation.
+The client waited at least 300 ms for each.
+Their eventual outcomes are unknown.
+
+::label[compare-completed-and-offered-requests]
+
+## Measure one operation in your own tracker
+
+Choose one operation you can already perform.
+Suppose a team creates an item through an HTTP endpoint.
+The application returns a receipt after committing the item and its creation event.
+The team wants to measure the wait from dispatch until it checks that receipt.
+
+1. **Give the runner a real target.** The course runner supplies a `create` operation with a fixture workspace key, actor and unique title.
+   When seeding the application, the team records which workspace ID its database assigned to each fixture key.
+2. **Call the application.** The adapter looks up that ID and sends the title and actor to the team's item-creation endpoint.
+   It passes along the runner's deadline signal.
+   Your own adapter can call a different interface and use your own state names.
+3. **Check the receipt.** This team checks for an item ID, the intended workspace, title, actor and initial state.
+   When these match, the adapter returns `{outcome: "valid"}` and the runner records a valid latency.
+   After the run the team checks stored items and creation events, including any writes that might have finished after a timeout.
+
+To try this against your own application, get the [course runner](/downloads/project/benchmark-runner.zip) and follow “Try one create operation” in its README.
+The included `example-create.mjs` makes the request and checks the receipt.
+
+An illustrative runner report contains this observation for one creation.
+
+```json
+{
+  "id": "steady-1-create-0",
+  "kind": "create",
+  "status": "valid",
+  "dispatchedAtMs": 12,
+  "latencyMs": 38
+}
+```
+
+The runner dispatched the operation 12 ms after the repetition began.
+It had a checked receipt 38 ms later.
+This single observation tells us how long that creation took at the team's chosen boundary.
+It leaves open how long a user waited to see the item or how the same operation behaves under load.
+
+Once one operation works, connect the remaining operations and run the [shared baseline workload](/project/procedures/#shared-baseline-workload).
+Start your report with the counts of valid operations, errors and timeouts, then read the p95 alongside them.
+Use the [Establish brief](/project/establish/#analyze-initial-scalability) to decide which limit to investigate next.
 
 ## Benchmark to test a claim
 
@@ -134,118 +196,6 @@ Synthetic benchmarks deliberately simplify reality.
 They can omit workload mixes, client behavior, cache histories, data shapes, provider quotas, dependency contention, and failure combinations that appear in production.
 A result therefore supports a claim only for its declared conditions.
 Compare synthetic evidence with field telemetry where available, and revise the protocol when real behavior exposes a missing condition.
-
-::::details[Optional exercise — Which requests counted?]
-
-The same 20 requests were offered in each of two benchmark runs.
-::label[which-requests-counted]
-
-In the first run, 18 requests finished in 40 ms and two finished in 240 ms.
-In the second run, 18 again finished in 40 ms, but the other two timed out at 300 ms without a response.
-The dashboard calculates p95 from completed responses only, using nearest rank.
-The user's goal is a response in under 120 ms.
-For each run, calculate the dashboard p95 and count how many of the 20 offered requests met the user's goal.
-
-An assistant summarizes these results as “The change improved service for users.”
-Would you publish that conclusion?
-Write one sentence the measurements support.
-
-:::details[Check your reasoning]
-In the first run, rank 19 of 20 completed responses is 240 ms.
-In the second, rank 18 of 18 completed responses is 40 ms.
-One possible report is “Among completed responses, p95 fell from 240 ms to 40 ms, but 18 of 20 requests met the 120 ms goal in each run and timeouts rose from zero to two.”
-:::
-::::
-::label[compare-completed-and-offered-requests]
-
-### Benchmark browser journeys with Playwright and Lighthouse
-
-Server latency does not describe the whole user experience.
-A browser still has to download resources, parse and execute JavaScript, calculate styles, lay out the page, paint it, and respond to input.
-Three related tools expose different parts of that work:
-
-- The browser's [Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API) can measure marks, durations, resources, and selected rendering events in the page itself.
-- [Playwright](https://playwright.dev/) drives a real browser through a repeatable user journey and checks whether the expected behavior occurred.
-- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audits a page in a controlled lab setup and reports performance metrics and diagnostics.
-
-A Playwright test can check that filtering the event list produces the expected rows.
-Its timer covers whatever steps the test runs.
-To report a Web Vital, collect it using that metric's measurement rules.
-A Lighthouse navigation audit can help explain a slow initial load.
-To audit later interactions, Lighthouse user flows require automation with browser-control privileges outside the page.
-If the question is when the reader can use a correctly filtered list, measure that interval and check the rows.
-
-#### Read two durations from one operation
-
-Consider an invented observation of creating a work item in a seeded workspace, with no other clients active.
-:ref[table:operation-timer-boundaries]{text="The checkpoints below"} use the same browser clock.
-These are illustrative values, not measured results or project targets.
-
-| Checkpoint                                                                       | Time since activation |
-| -------------------------------------------------------------------------------- | --------------------: |
-| The user activates Create                                                        |                  0 ms |
-| The browser sends the creation request                                           |                 20 ms |
-| The browser receives and validates the accepted response                         |                 80 ms |
-| The browser check finds the new item and its creation event in the activity view |                160 ms |
-
-::caption[Two timer boundaries within one authored work-item creation journey.]
-::label[table:operation-timer-boundaries]
-
-From request dispatch to response validation, the operation took `80 − 20 = 60 ms`.
-From the click until the browser check found the new item and its event, it took `160 − 0 = 160 ms`.
-Of the extra 100 ms, 20 came before dispatch and 80 after validation.
-To explain what occupied either interval, you would need more detailed timing.
-
-For this journey, the browser found the expected item by 160 ms.
-Persistence and uniqueness would need separate checks.
-To see how much that wait varies under these conditions, repeat the workload, retain failed checks, and report the distribution of durations.
-
-#### Browser performance workbench
-
-Imagine clicking a button while a page is building a long event list.
-The JavaScript that adds rows and the JavaScript that handles the click share the page's **main thread**.
-The click handler has to wait until the running code gives control back to the browser.
-
-The workbench builds a list in the DOM, the browser's tree of page elements.
-At the default setting, both strategies create the same 1,000 event rows and apply the same filter.
-
-- **One task** builds, filters, and adds all 1,000 rows in one pass before returning control to the browser.
-- **Yield between batches** adds 100 rows at a time.
-  Between groups, the code pauses until the next animation-frame callback, giving the browser a chance to handle input or draw before all ten groups finish.
-
-Which strategy do you predict will finish the whole list sooner?
-Which will keep the main thread busy for a shorter stretch at a time?
-Keep the event count at 1,000.
-Choose **Run five trials** and record two readings before switching strategies and repeating.
-**Median total** is the middle of the five elapsed times, including waits.
-For **Longest JS slice (median)**, the workbench takes the longest measured stretch of row-building JavaScript in each trial and reports the middle of those five times.
-
-{{ import "site/includes/browser-performance-workbench.html" }}
-
-Increase the event count and check whether your comparison still holds on this device.
-Total elapsed time starts when the work begins and includes the final layout calculation and two animation-frame callbacks after the list update.
-Those callbacks give the browser opportunities to draw.
-They cannot tell us exactly when the new rows appeared on screen ([HTML rendering algorithm](https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering)).
-
-A batch can occupy the main thread for less time even when the complete list takes longer.
-The slice timer covers the code that builds, filters, and adds rows.
-It excludes the layout calculation that follows.
-To find out how long a user's click actually waits, measure input delay during an interaction on the devices of interest.
-
-For client-side collection in a real application, the small [web-vitals](https://github.com/GoogleChrome/web-vitals) library implements LCP, INP, CLS, FCP, and TTFB using browser APIs and follows the same measurement rules used by Google's web-performance tools.
-Those measurements describe actual page visits.
-Lighthouse instead provides synthetic lab evidence under declared conditions.
-
-#### From page metrics to product metrics
-
-A page-level metric may describe a different element from the one the user came to see.
-For the event tracker, define a milestone such as the event list becoming visible and usable.
-[Element Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) can report rendering of a supported annotated element; application instrumentation and interaction checks can establish the remaining behavior.
-Choose the signal from the product question, name its collection rule, and record the browsers and users represented.
-Paint evidence alone cannot establish that a region is interactive or correct.
-
-Use [Appendix A's browser measurement procedures](/appendices/reproducible-environments/#reproduce-browser-measurements) for repeatable page audits and a standalone Playwright journey.
-Choose the procedure that answers the product question and report the conditions and limits of its evidence.
 
 ### Check measurements against a model
 
@@ -402,64 +352,6 @@ Keep the before/after comparison, functional checks and one limitation in your e
 :::
 ::label[measure-a-frontend-optimization]
 
-## Measurement alone cannot explain behavior
-
-Suppose the slowest event submissions now take twice as long.
-Are those requests waiting for a database connection, or does the write itself take longer?
-The benchmark can reveal the slowdown.
-To tell those explanations apart, you need evidence about what happened inside the request.
-Traces, metrics, and logs are forms of telemetry.
-Observability is the ability to use such evidence to investigate a running system, including failures you did not predict.
-
-[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/) is a vendor-neutral framework for generating, processing, and exporting telemetry.
-Its APIs, SDKs, semantic conventions, and Collector help you produce and route that evidence.
-Storing and visualizing it are jobs for a backend.
-
-Before opening a trace, choose the first signal you would inspect for a slow request, stale summary or missing event.
-State which observation could distinguish competing explanations; the name of a signal alone does not establish a cause.
-
-### Simulated OpenTelemetry trace lab
-
-The trace explorer below reuses the event-recording request from the benchmark demonstration.
-Compare requests A, B and C without revealing the authored explanation first.
-Inspect child spans for duration, status, source and attributes, then predict which work accounts for the additional server time.
-Only after inspecting the record, reveal the case reading and compare it with your explanation.
-A span represents one timed unit of work and carries its own span ID, while every span in the same trace shares a trace ID.
-The [HTTP server span](https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span) measures this server's handling of the request; it does not include the complete client-observed request or browser interaction.
-It is the root in this simulation because no incoming parent context is modeled; in a distributed trace it may be a child of an upstream span.
-The spans are not necessarily sent as separate network messages: an SDK can batch completed span records into one OTLP export request before a Collector processes and routes them.
-
-{{ import "site/includes/otel-trace-demo.html" }}
-
-A long span can localize elapsed time without establishing root cause.
-Explain what additional evidence would distinguish a saturated resource, a configuration limit, slow work or a competing workload.
-In request C's trace, find the failed attempt to store the event and the retry that succeeded.
-Then check the outcome of the whole request in the HTTP server span.
-
-:::details[Optional exercise — Trace a delay or failed attempt]
-
-Ask your model to instrument one operation in your own project and export spans to a local console or file.
-Keep the accepted behavior and workload fixed, then add one controlled delay or one fail-once dependency in a disposable setup.
-Retain the original and changed records, including the failed attempt, and check shared trace IDs, parent-child links and the timer boundary.
-Use an independent acceptance check to establish the operation's final outcome.
-A telemetry backend is unnecessary for this bounded check; the local delay does not establish the cause of an unrelated production incident.
-:::
-::label[trace-a-delay-or-failed-attempt]
-
-Useful domain spans and attributes require conscious instrumentation, while generic HTTP spans can often be produced automatically.
-
-### Use runtime evidence during repair
-
-Telemetry can also become input to an agent repairing the application.
-TeleGen links browser actions to runtime observations and summarizes those observations in a repair brief for the agent :citep[luo2026telegen].
-The authors report gains on two web-generation benchmarks with different success measures.
-Whether such briefs reduce the cost of maintaining a production application remains open.
-
-% Web edition only
-The [optional repair-evidence investigation](/explore/telemetry-guided-repair/) compares task feedback alone, raw telemetry, and a brief for the same failure.
-Start by checking what the supplied save-and-reload packet establishes.
-Keep independent acceptance cases and a plan for comparing the three repair conditions in existing notes; a paper plan is sufficient.
-
 ## Observe the agentic workflow too
 
 Observe the development workflow as well as the application.
@@ -530,14 +422,165 @@ For the course comparison, preserve the selected task's trace and correction rec
 
 ## Project artifact
 
-Add implementation A's measurement baseline to the [Establish evidence bundle](/project/establish/):
+If your p95 improves while more requests time out, keep the counts with the timing result so the next team can interpret the comparison.
+The [Establish brief](/project/establish/#analyze-initial-scalability) explains how to use the baseline in your claim.
 
-- the representative runtime workload, load, conditions, prediction, thresholds, and results, including distributions for varying measurements;
-- one explanatory telemetry signal and inspected failure, with the first warning that behavior is leaving the measured conditions;
-- one representative AI-assisted task and its configuration, trace, checks, retries, correction, cost or resource use, and acceptance decision.
+## Optional investigations
 
-Tie the records to the application revision and retain the reporting frame for B and C.
-State what each comparison leaves untested.
+If a fast response still leaves a user waiting, investigate the browser journey.
+If a slow server request has several possible causes, trace one request through the application.
+You can complete the baseline without either investigation.
+
+### Benchmark browser journeys with Playwright and Lighthouse
+
+Server latency does not describe the whole user experience.
+A browser still has to download resources, parse and execute JavaScript, calculate styles, lay out the page, paint it, and respond to input.
+Three related tools expose different parts of that work:
+
+- The browser's [Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API) can measure marks, durations, resources, and selected rendering events in the page itself.
+- [Playwright](https://playwright.dev/) drives a real browser through a repeatable user journey and checks whether the expected behavior occurred.
+- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audits a page in a controlled lab setup and reports performance metrics and diagnostics.
+
+A Playwright test can check that filtering the event list produces the expected rows.
+Its timer covers whatever steps the test runs.
+To report a Web Vital, collect it using that metric's measurement rules.
+A Lighthouse navigation audit can help explain a slow initial load.
+To audit later interactions, Lighthouse user flows require automation with browser-control privileges outside the page.
+If the question is when the reader can use a correctly filtered list, measure that interval and check the rows.
+
+#### Read two durations from one operation
+
+Consider an invented observation of creating a work item in a seeded workspace, with no other clients active.
+:ref[table:operation-timer-boundaries]{text="The checkpoints below"} use the same browser clock.
+These are illustrative values, not measured results or project targets.
+
+| Checkpoint                                                                       | Time since activation |
+| -------------------------------------------------------------------------------- | --------------------: |
+| The user activates Create                                                        |                  0 ms |
+| The browser sends the creation request                                           |                 20 ms |
+| The browser receives and validates the accepted response                         |                 80 ms |
+| The browser check finds the new item and its creation event in the activity view |                160 ms |
+
+::caption[Two timer boundaries within one authored work-item creation journey.]
+::label[table:operation-timer-boundaries]
+
+From request dispatch to response validation, the operation took `80 − 20 = 60 ms`.
+From the click until the browser check found the new item and its event, it took `160 − 0 = 160 ms`.
+Of the extra 100 ms, 20 came before dispatch and 80 after validation.
+To explain what occupied either interval, you would need more detailed timing.
+
+For this journey, the browser found the expected item by 160 ms.
+Persistence and uniqueness would need separate checks.
+To see how much that wait varies under these conditions, repeat the workload, retain failed checks, and report the distribution of durations.
+
+#### Browser performance workbench
+
+Imagine clicking a button while a page is building a long event list.
+The JavaScript that adds rows and the JavaScript that handles the click share the page's **main thread**.
+The click handler has to wait until the running code gives control back to the browser.
+
+The workbench builds a list in the DOM, the browser's tree of page elements.
+At the default setting, both strategies create the same 1,000 event rows and apply the same filter.
+
+- **One task** builds, filters, and adds all 1,000 rows in one pass before returning control to the browser.
+- **Yield between batches** adds 100 rows at a time.
+  Between groups, the code pauses until the next animation-frame callback, giving the browser a chance to handle input or draw before all ten groups finish.
+
+Which strategy do you predict will finish the whole list sooner?
+Which will keep the main thread busy for a shorter stretch at a time?
+Keep the event count at 1,000.
+Choose **Run five trials** and record two readings before switching strategies and repeating.
+**Median total** is the middle of the five elapsed times, including waits.
+For **Longest JS slice (median)**, the workbench takes the longest measured stretch of row-building JavaScript in each trial and reports the middle of those five times.
+
+{{ import "site/includes/browser-performance-workbench.html" }}
+
+Increase the event count and check whether your comparison still holds on this device.
+Total elapsed time starts when the work begins and includes the final layout calculation and two animation-frame callbacks after the list update.
+Those callbacks give the browser opportunities to draw.
+They cannot tell us exactly when the new rows appeared on screen ([HTML rendering algorithm](https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering)).
+
+A batch can occupy the main thread for less time even when the complete list takes longer.
+The slice timer covers the code that builds, filters, and adds rows.
+It excludes the layout calculation that follows.
+To find out how long a user's click actually waits, measure input delay during an interaction on the devices of interest.
+
+For client-side collection in a real application, the small [web-vitals](https://github.com/GoogleChrome/web-vitals) library implements LCP, INP, CLS, FCP, and TTFB using browser APIs and follows the same measurement rules used by Google's web-performance tools.
+Those measurements describe actual page visits.
+Lighthouse instead provides synthetic lab evidence under declared conditions.
+
+#### From page metrics to product metrics
+
+A page-level metric may describe a different element from the one the user came to see.
+For the event tracker, define a milestone such as the event list becoming visible and usable.
+[Element Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) can report rendering of a supported annotated element; application instrumentation and interaction checks can establish the remaining behavior.
+Choose the signal from the product question, name its collection rule, and record the browsers and users represented.
+Paint evidence alone cannot establish that a region is interactive or correct.
+
+Use [Appendix A's browser measurement procedures](/appendices/reproducible-environments/#reproduce-browser-measurements) for repeatable page audits and a standalone Playwright journey.
+Choose the procedure that answers the product question and report the conditions and limits of its evidence.
+
+### Measurement alone cannot explain behavior
+
+Suppose the slowest event submissions now take twice as long.
+Are those requests waiting for a database connection, or does the write itself take longer?
+The benchmark can reveal the slowdown.
+To tell those explanations apart, you need evidence about what happened inside the request.
+Traces, metrics, and logs are forms of telemetry.
+Observability is the ability to use such evidence to investigate a running system, including failures you did not predict.
+
+[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/) is a vendor-neutral framework for generating, processing, and exporting telemetry.
+Its APIs, SDKs, semantic conventions, and Collector help you produce and route that evidence.
+Storing and visualizing it are jobs for a backend.
+
+Before opening a trace, choose the first signal you would inspect for a slow request, stale summary or missing event.
+State which observation could distinguish competing explanations; the name of a signal alone does not establish a cause.
+
+#### Simulated OpenTelemetry trace lab
+
+::label[simulated-opentelemetry-trace-lab]
+
+The trace explorer below reuses the event-recording request from the benchmark demonstration.
+Compare requests A, B and C without revealing the authored explanation first.
+Inspect child spans for duration, status, source and attributes, then predict which work accounts for the additional server time.
+Only after inspecting the record, reveal the case reading and compare it with your explanation.
+A span represents one timed unit of work and carries its own span ID, while every span in the same trace shares a trace ID.
+The [HTTP server span](https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span) measures this server's handling of the request; it does not include the complete client-observed request or browser interaction.
+It is the root in this simulation because no incoming parent context is modeled; in a distributed trace it may be a child of an upstream span.
+The spans are not necessarily sent as separate network messages: an SDK can batch completed span records into one OTLP export request before a Collector processes and routes them.
+
+{{ import "site/includes/otel-trace-demo.html" }}
+
+A long span can localize elapsed time without establishing root cause.
+Explain what additional evidence would distinguish a saturated resource, a configuration limit, slow work or a competing workload.
+In request C's trace, find the failed attempt to store the event and the retry that succeeded.
+Then check the outcome of the whole request in the HTTP server span.
+
+:::details[Optional exercise — Trace a delay or failed attempt]
+
+Ask your model to instrument one operation in your own project and export spans to a local console or file.
+Keep the accepted behavior and workload fixed, then add one controlled delay or one fail-once dependency in a disposable setup.
+Retain the original and changed records, including the failed attempt, and check shared trace IDs, parent-child links and the timer boundary.
+Use an independent acceptance check to establish the operation's final outcome.
+A telemetry backend is unnecessary for this bounded check; the local delay does not establish the cause of an unrelated production incident.
+:::
+::label[trace-a-delay-or-failed-attempt]
+
+Useful domain spans and attributes require conscious instrumentation, while generic HTTP spans can often be produced automatically.
+
+#### Use runtime evidence during repair
+
+::label[use-runtime-evidence-during-repair]
+
+Telemetry can also become input to an agent repairing the application.
+TeleGen links browser actions to runtime observations and summarizes those observations in a repair brief for the agent :citep[luo2026telegen].
+The authors report gains on two web-generation benchmarks with different success measures.
+Whether such briefs reduce the cost of maintaining a production application remains open.
+
+% Web edition only
+The [optional repair-evidence investigation](/explore/telemetry-guided-repair/) compares task feedback alone, raw telemetry, and a brief for the same failure.
+Start by checking what the supplied save-and-reload packet establishes.
+Keep independent acceptance cases and a plan for comparing the three repair conditions in existing notes; a paper plan is sufficient.
 
 ## Summary
 

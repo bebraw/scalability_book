@@ -9,7 +9,9 @@ This chapter follows one practical progression:
 5. measure coordination cost through acceptance and analyze compact actual-run evidence, with trace import into C optional
 
 Use Chapter 2’s constrain–generate–validate–revise loop throughout; task-graph dependencies are an instance of the loop, not another stage vocabulary.
-Keep Amdahl’s Law, integration failure, correction, and measured coordination on the main path.
+Start with two independent runs in sequence, a handoff, a correction and a human check of the integrated revision.
+Use measured coordination costs in the project comparison.
+Teach Amdahl’s Law as a worked example for teams who want to model the workflow.
 Distinguish executing agents from started changes awaiting human acceptance; the optional work-in-progress comparison varies admission while keeping the worker limit fixed and records actual concurrency separately.
 
 Revisit the [secondary teaching intention](../00_introduction.notes.md#secondary-teaching-intention-from-prompting-to-loops): show how an existing workflow can continue, verify, and repair within a budget without a fresh human prompt for every routine step.

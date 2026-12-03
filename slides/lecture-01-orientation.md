@@ -73,6 +73,8 @@ In MyCourses, one teammate submits the group project.
 Each of you submits your assessment in the phase’s private portfolio assignment.
 Your instructor uses your portfolio and the project evidence to assign your individual score.
 
+[Deliverables and deadlines](https://scalableweb.dev/project/deadlines/)
+
 <!-- [Sources] specifications/grading.md#self--and-peer-assessment-12-points-per-phase -->
 
 ---

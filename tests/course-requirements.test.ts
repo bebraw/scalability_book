@@ -26,6 +26,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v2",
       "2026-12-v3",
       "2026-12-v4",
+      "2026-12-v5",
       requirementVersion,
     ],
   );
@@ -92,6 +93,30 @@ test("run checklists link every entry to its pinned owner and reject unsupported
     ),
     "[Workload](/project/requirements/2026-12-v2/procedures/#shared-baseline-workload) [Audit](/project/requirements/2026-12-v2/procedures/#audit-another-build)",
   );
+});
+test("Compare indexes measured workflow evidence for new runs and keeps the model for earlier runs", () => {
+  const previous = checklistEntries({ requirements: "2026-12-v5" }, "compare");
+  assert.ok(previous.some((item) => item.id === "c-workflow-model"));
+  assert.match(
+    previous.find((item) => item.id === "c-trace")!.detail,
+    /at least two debugging findings/,
+  );
+  const current = checklistEntries(
+    { requirements: requirementVersion },
+    "compare",
+  );
+  assert.ok(!current.some((item) => item.id === "c-workflow-model"));
+  for (const id of [
+    "c-workflow-comparison",
+    "c-application-model",
+    "c-pair",
+    "c-response",
+    "c-deployment",
+  ])
+    assert.ok(
+      current.some((item) => item.id === id),
+      id,
+    );
 });
 test("build rejects changed live owners, archived briefs and checklist digests rather than drifting a run", async (t) => {
   const directory = await mkdtemp(path.join(tmpdir(), "requirements-"));

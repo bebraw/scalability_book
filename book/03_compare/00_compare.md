@@ -23,8 +23,10 @@ Use B's small model as the reference configuration; an approved fleet may use sm
 When model assignment also changes, the full B–C builds compare development systems rather than isolate orchestration.
 The supplied matched-trace activity holds the small model fixed; students may optionally run their own matched pair or vary one model assignment with the task graph fixed.
 
-Analyze the actual fleet run through a compact redacted execution record and debugging findings about attempts, failures, handoffs, validation, correction and human intervention.
-A curated log excerpt or table is sufficient.
+Start with two independent runs in sequence.
+One agent can implement a behavior and hand it to another to check.
+Use a compact redacted log or table to follow one correction through the rerun and human acceptance.
+Compare time, human effort and resource use with B to explain what changed.
 As an optional extension, transform and load the trace into the Work Activity Tracker, then use its views to investigate coordination and correction.
 
 ## Compare applications and development systems

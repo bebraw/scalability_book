@@ -17,38 +17,38 @@ Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) f
 ::label[what-counts-as-a-fleet]
 
 Start C in a clean directory under the [transfer policy](project_procedures.md#start-each-implementation-fresh).
-Use at least two independent agent instances or delegated executions.
-Give each a task and an output, show where their work meets, and have a human or agent review the integrated result before acceptance.
-Sequential handoffs and parallel branches both qualify.
-Run the common acceptance checks and the shared baseline on the integrated build.
+Start with two independent agent runs in sequence.
+For example, the first agent implements a transition and hands the revision and expected behavior to the second.
+The second agent checks it through the running application and reports what it observed.
+Correct a problem found during the build, rerun the check and have a team member accept the integrated result.
+Parallel branches also qualify if their outputs come together for checking and human acceptance.
+Run the common acceptance checks and the shared baseline on the finished build.
 
 ### Fleet plan
 
-Before building, sketch the tasks and dependencies, who can change what, how each output will be checked and who accepts the integration.
-Record the model for each task, the routing and fallback rules, when to seek approval or stop, and what you expect the assignments to do for quality, time and cost.
-Keep consequential changes to the plan.
+Before building, name each agent's task, approved model, permitted changes and expected output.
+Say what passes between them, who checks the result and when to stop or ask for help.
 Use B's small model as the reference.
-Your approved fleet may use small models, large models or a mixture.
-If agents share persistent state, explain who can read and write it, how writes are attributed, and when that state is cleared.
-If separate systems dispatch work and grant access, trace one handoff.
-Show whose policy governs it, how the recipient checks identity, authority and budget, and where a worker could bypass those checks.
+Your fleet may use approved small models, large models or a mixture.
+If you choose a different assignment from B, say what you expect it to change.
+Record any fallback and consequential changes to the plan.
+If agents share persistent state, explain who can read, write and clear it and how to identify each writer.
+If one system dispatches work and another grants access, explain how the receiver checks a handoff against the agreed permissions and budget.
 
 ## What did delegation change?
 
 ::label[fleet-evidence]
 
-**Your fleet run.** Use a short redacted log or table to support **at least two debugging findings**.
-Follow one correction from a failed check or mistaken assumption through the change and its acceptance check.
-Identify the task, actor, actual model and route, handoff, and human intervention behind the findings.
-Account for time spent waiting, integrating and reviewing, and usage or cost across workers, retries and failed attempts.
-State your accounting basis and any gaps.
+**Your fleet run.** Use a short redacted log or table to trace one correction.
+Show the handoff, the failed check or mistaken assumption, what changed, the result of the rerun and who accepted it.
+Identify the actual model and route for each agent.
 
 ::label[analyze-the-actual-fleet-run]
 
-**Your B–C comparison.** Apply one scalability law or formal model to the workflow.
-For example, use the time spent in sequential review to estimate how much parallel implementation could save.
-State the model's assumptions and compare its prediction with what you observed.
-Consider what practice, scope, architecture or model assignment could also explain.
+**Your B–C comparison.** Compare what each workflow delivered, elapsed time through acceptance, human effort and model usage or cost.
+Use the time spent waiting, integrating, reviewing or correcting to explain an observed difference.
+Count all workers, retries and failed attempts, and state your accounting basis and any gaps.
+Consider whether practice, scope, architecture or model choice could also explain the result.
 
 ::label[compare-one-agent-with-the-fleet]
 
@@ -64,7 +64,7 @@ Label synthetic data and missing measurements, and explain how far one pair supp
 ::label[analyze-the-three-applications]
 
 Repeat the primary pressure on C and compare A, B and C under the same conditions.
-Apply a separate scalability law or formal model to one application design decision.
+Apply one scalability law or formal model to an application design decision.
 Show your variables, assumptions and calculation or reasoning, and where the measurements support or limit the model.
 
 Choose A, B or C and preserve its accepted revision and baseline.
@@ -97,7 +97,9 @@ In one decision narrative, state your constraints, choose an architecture and wo
 Distinguish observations, inferences and proposals.
 Identify who would operate and correct the system and the next signal or measurement that would change your choice.
 
-These four sections can earn full credit. [Compare scoring](grading.md#compare-specific-criteria-10-points) · [Optional Compare experiments](project_procedures.md#optional-compare-experiments)
+These four sections can earn full credit.
+A second debugging finding or a formal model of the development workflow is optional and carries no separate points.
+[Compare scoring](grading.md#compare-specific-criteria-10-points) · [Optional Compare experiments](project_procedures.md#optional-compare-experiments)
 
 ## Solo route
 

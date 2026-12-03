@@ -3,7 +3,7 @@
 CS-E4770 meets on nine Mondays, **10:15–12:00 Helsinki time**, from **11 January to 15 March 2027**.
 There is a break on **22 February** for Aalto's assessment week.
 The lecture dates are booked.
-Staff preparation dates, submission deadlines and feedback dates below are working targets for the first run. [January and February bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158) · [Aalto academic calendar](https://www.aalto.fi/en/student-guide/academic-calendar)
+Staff preparation and feedback dates below are working targets for the first run. [January and February bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158) · [Aalto academic calendar](https://www.aalto.fi/en/student-guide/academic-calendar)
 
 Teams build the same Work Activity Tracker three times.
 They present **Establish** and **Challenge** live when the class is about to start the next build.
@@ -67,7 +67,7 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 
 | Monday                   | In the room                                                                                                  | Work around the lecture                                                                                                     |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| 11 Jan · 1               | Introduce the tracker and grading, help students find teammates and save the opening scalability word cloud. | Students try the Establish tools and record their own response to the cache question in their diary.                        |
+| 11 Jan · 1               | Introduce the tracker and grading, help students find teammates and save the opening scalability word cloud. | Teams try their first agent session with staff support and students record their response to the cache question.            |
 | 18 Jan · 2               | Use a coding-agent example to practise deciding whether a change works.                                      | Teams get A running with one large-model agent and demonstrate a repeatable check, with TAs helping resolve setup problems. |
 | 25 Jan · 3               | Interpret benchmark results and decide which claims the measurements support.                                | Teams finish A's baseline while staff assign reviewers, arrange the live presentations and verify the small-model setup.    |
 | 1 Feb · 4                | Teams present A live and use their baseline observations to frame Challenge.                                 | Teams audit an assigned frozen A and begin a fresh build B with one small-model agent.                                      |
@@ -85,7 +85,8 @@ Have another frozen build or a runnable staff reference ready for blocked access
 This comparison uses released Establish work while teams are still building B. [Challenge activity](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation)
 
 At the start of each phase, give teams time to make one small change with the assigned model and their chosen harness and run its check.
-In Compare, use a delegated task so staff can help resolve fleet setup problems before the main build.
+In week one, help teams run the [first Establish session](../specifications/01_establish.md#your-first-session-with-a-coding-agent) and check their own workspace after a restart.
+In Compare, use two independent agent runs in sequence and help teams check the handoff.
 For the live presentations, teams can use a result or screenshot from their existing evidence index as a project card.
 
 Compare has the largest project allocation at **39 hours per student**, with two weeks from launch to source freeze.
@@ -117,15 +118,10 @@ Students can terminate a pod, watch the controller replace it and check whether 
 Teams can earn full credit on the simpler deployment route.
 If we decide to make deployment of a team's own project optional, first identify where each student will get hands-on deployment practice, for example through a guided release on a prepared service, and revise the Compare brief and rubric accordingly. [Chapter 8 orchestration lab](../book/03_compare/08_scaling.md#orchestration-control-loop-lab)
 
-## Proposed hand-ins and feedback
+## Hand-ins and staff feedback targets
 
-| Phase         | Frozen source and initial evidence due | Peer audit due | Final technical evidence and private portfolio due | Staff feedback target |
-| ------------- | -------------------------------------- | -------------- | -------------------------------------------------- | --------------------- |
-| Establish (A) | Mon 1 Feb, 09:00                       | Thu 4 Feb      | Mon 8 Feb                                          | Fri 12 Feb            |
-| Challenge (B) | Mon 1 Mar, 09:00                       | Thu 4 Mar      | Mon 8 Mar                                          | Fri 12 Mar            |
-| Compare (C)   | Mon 15 Mar, 09:00                      | Thu 18 Mar     | Mon 22 Mar, including the team recording           | Fri 2 Apr             |
-
-All times are local to Helsinki.
+Use the [spring deliverables and deadlines](../specifications/spring_2027_deadlines.md) when setting up the MyCourses assignments.
+Staff aim to return Establish feedback by **Fri 12 Feb**, Challenge by **Fri 12 Mar** and Compare by **Fri 2 Apr**.
 After each freeze, staff give the assigned reviewers the frozen source and change probe.
 Once the audit window closes, staff open the technical work for class browsing.
 The team links its response and final evidence to the frozen submission in MyCourses.
@@ -147,26 +143,11 @@ If teams struggle to explain what their measurements support, show an example fr
 
 ### Late submissions
 
-The current rubric has no point deduction for lateness.
-The course environment sheet asks staff to publish the rules for the run. [Assessment rubric](../specifications/grading.md#passing-and-final-grade) · [Course workflow](../specifications/course_environment.md#publish-the-course-workflow)
-
-**Option for discussion.** Deduct **one course point per late hand-in**, once, regardless of the length of the delay.
-The source freeze, outgoing audit and final technical bundle are three team hand-ins per phase.
-A late team hand-in would cost each team member one point.
-The Compare recording is part of the final bundle.
-A late private portfolio would cost only its author one point.
-
-For example, if the team submits its audit on Friday after a Thursday deadline, staff would score the work against the rubric and record a one-point deduction from each member's course total.
-Under this option, the project score still determines whether the team meets the **10/30 project minimum**.
-The adjusted course total determines the **50% overall minimum** and grade.
-A portfolio accepted late still counts toward the seven-lecture diary requirement.
-
-Use the approved due time for anyone with an extension.
+Mark the evidence against the rubric first.
+For each student, use the [spring late-submission rule](../specifications/spring_2027_deadlines.md#late-submissions) and the due time that applies to them, including any approved extension.
+Show the capped phase deduction as a separate line in their MyCourses grade breakdown.
 If a team misses the source freeze, staff should give its reviewers another frozen submission or adjust their audit deadline.
 Give authors time to respond if their reviewers return an audit late.
-
-Before publishing the syllabus, settle the deduction, the cutoff for accepting late work and the route for completing missing work.
-If adopted, include the deduction in the spring rubric and show it separately in the MyCourses grade breakdown. [Requirements editions](../requirements/README.md)
 
 ## Compare recording guidance for students
 
@@ -187,11 +168,12 @@ Choose the questions that best tell your team's story and take them in whatever 
 One well-explained decision can carry the recording.
 Use a demo, trace or result from your existing evidence wherever it helps the audience follow your reasoning.
 
-## Decisions before announcing deadlines
+## Before opening the assignments
 
 - Name the staff contact for each phase and confirm that the marking team can meet the feedback targets, including time to watch the Compare recordings.
 - Decide how teams attach or link their Compare recordings in MyCourses and who can view them.
-  Set the time of day for the audit, final evidence and portfolio deadlines.
+- Enter the confirmed deadlines from the student page in each MyCourses activity and check the dates and times in the student view.
+  Publish the cutoff for accepting late work, the route for completing missing work and the staff contact for extensions in MyCourses.
 - Publish the [recording guidance](#compare-recording-guidance-for-students) with the Compare group assignment in MyCourses.
 
 ## After marking Compare
