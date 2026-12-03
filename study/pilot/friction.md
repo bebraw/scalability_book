@@ -16,17 +16,13 @@ chapter: Read
 source: Course book chapter 5; adapted from lecture 05
 study:
   explanation: |-
-    Setup, comprehension, editing, testing, review, operations, and coordination all consume time. Author familiarity can conceal costs that stop someone new to the repository.
+    A reviewer tries the tracker’s new category filter. In this example, recreating an event saved before categories existed takes twelve minutes. Running the query takes seconds. With the filter off, the old event disappears.
 
-    Observe where work waits, repeats, or loses confidence. A required review may be protective friction; an undocumented setup assumption may add effort without improving acceptance.
+    The team saves an old event and a categorized event together as test data. From a fresh checkout, time how long it takes another reviewer to reproduce the failure. Keep the same check so the result remains comparable.
 ```
 
-| Observe                    | Possible evidence                                  |
-| -------------------------- | -------------------------------------------------- |
-| Setup                      | Time to first run; missing environment assumptions |
-| Comprehension and change   | Contracts found; duplicated rules                  |
-| Checks and review          | Failure messages; rework; acceptance evidence      |
-| Operation and coordination | Recovery work; handoffs and waiting                |
+With the filter off, both events should appear.
+What would the reviewer have missed with sample data in which every event already had a category?
 
 [Read the chapter](./../../../chapters/friction/)
 

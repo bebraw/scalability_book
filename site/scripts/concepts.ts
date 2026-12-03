@@ -92,6 +92,11 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
     );
     if (lookup) lookup.hidden = false;
     const params = complete ? new URLSearchParams(location.search) : null;
+    if (params?.has("topic")) {
+      const current = document.getElementById(params.get("topic")!)?.dataset
+        .conceptAlias;
+      if (current) params.set("topic", current);
+    }
     const viewTabs = [
       ...map.querySelectorAll<HTMLButtonElement>("[data-concept-view]"),
     ];

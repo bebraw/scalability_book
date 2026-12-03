@@ -30,37 +30,32 @@ Choose what to share in discussion.
 
 ---
 
-# Friction is the work around the intended change
+# Where does the filter change stall?
 
-Feature work includes more than editing code:
+The tracker now lets people filter events by category.
+A reviewer wants to check what happens to events saved before categories existed.
 
-- finding the correct boundary;
-- constructing a runnable environment;
-- understanding contracts and state;
-- choosing and running checks;
-- interpreting failures;
-- integrating and reviewing the result;
-- operating and recovering the change.
+- Recreating one old event takes twelve minutes.
+- Running the query takes seconds.
+- With the filter off, the old event disappears.
 
-Repeated friction compounds as contributors and change rate grow.
+Where did the time go?
+What would the team miss if it skipped the check?
 
 <!-- [Sources] book/02_challenge/05_friction.md -->
 
 ---
 
-# Friction prompts help locate one bottleneck
+# Make the failure easier to reproduce
 
-1. Setup
-2. Comprehension
-3. Change
-4. Testing
-5. Review
-6. Deployment
-7. Operations
-8. Coordination
+Save two events as test data.
+One predates categories and the other has a category.
 
-Use these as optional prompts to find where work slows, blocks, repeats, or loses confidence.
-One evidenced bottleneck is sufficient; measurement of every category is not required.
+- With the filter off, the check expects both events.
+- With the matching category selected, it expects only the categorized event.
+
+On the next fresh checkout, how long does it take to reproduce the original failure?
+What evidence would convince you the fixture helped?
 
 <!-- [Sources] book/02_challenge/05_friction.md -->
 

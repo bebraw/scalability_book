@@ -41,9 +41,9 @@ export const bookConcepts: Concept[] = [
     "All friction should be removed, or faster generation removes it. Validation and release gates can be protective, while generation can move effort into comprehension, review, and operation.",
     [
       [
-        "Friction: recognize the forms",
-        "/chapters/friction/#recognize-where-friction-appears",
-        "Distinguish setup, comprehension, change, and protective friction.",
+        "Friction: find where the filter change stalls",
+        "/chapters/friction/#find-where-the-filter-change-stalls",
+        "Trace the time spent reproducing a failed check and decide which work to simplify.",
       ],
       [
         "Friction: find the commitment point",
@@ -51,9 +51,6 @@ export const bookConcepts: Concept[] = [
         "Explain when a simple revert stops restoring the prior state.",
       ],
     ],
-    {
-      note: "Development friction is a descriptive umbrella for observed effort and waiting. The course's setup, comprehension, change, and protective-friction categories organize an audit; they are not a standardized productivity score.",
-    },
   ),
   concept(
     "scalability",
@@ -289,50 +286,6 @@ export const bookConcepts: Concept[] = [
     ],
   ),
   concept(
-    "loop-engineering",
-    "Loop engineering",
-    "Development",
-    "The design of control structures that repeatedly direct agent work toward a declared goal, using observations, retained state, bounded actions and resources, and explicit acceptance, stopping, and escalation rules.",
-    "Name the trigger, goal, permitted actions, state owner, evidence, budget, and human acceptance responsibility. Retain relevant progress between iterations or runs; recurrence and delegation are separate design choices.",
-    "A CSV-export repair loop gives an agent the failing input and a bounded task, records the attempted fix, and checks downloaded rows against permitted events and fields. It returns evidence for acceptance or escalates when the repair budget is exhausted.",
-    "Repeating a prompt, adding a schedule, or assigning another reviewer guarantees improvement. A loop can repeatedly pursue the wrong goal or pass checks that share its mistaken assumptions.",
-    [
-      [
-        "Development: design the loop",
-        "/chapters/scalable-development/#loop-engineering",
-        "Distinguish loop design from feedback and harness infrastructure.",
-      ],
-      [
-        "Friction: match feedback to the boundary",
-        "/chapters/friction/#match-feedback-to-the-changed-boundary",
-        "Choose useful repair feedback without weakening final acceptance.",
-      ],
-      [
-        "Fleets: choose coordination deliberately",
-        "/chapters/agent-fleets/#choose-a-coordination-structure",
-        "Add delegation only when the task and acceptance arrangement justify it.",
-      ],
-    ],
-    {
-      note: "Loop engineering is an emerging practitioner term. This book includes bounded goal-driven iteration as well as recurring agent runs. Lulla and colleagues use a narrower definition requiring scheduled or event-triggered recurrence. The label does not establish that greater autonomy improves outcomes.",
-      sources: [
-        {
-          label: "Osmani: Loop Engineering (practitioner essay)",
-          href: "https://addyosmani.com/blog/loop-engineering/",
-        },
-        {
-          label: "IBM: What is loop engineering? (industry explainer)",
-          href: "https://www.ibm.com/think/topics/loop-engineering",
-        },
-        {
-          label:
-            "Lulla et al.: building blocks and adoption (exploratory preprint)",
-          href: "https://arxiv.org/abs/2608.21884v2",
-        },
-      ],
-    },
-  ),
-  concept(
     "harness",
     "Project harness",
     "Development",
@@ -419,7 +372,7 @@ export const bookConcepts: Concept[] = [
     "Development",
     "A cycle in which a system's effects feed back into its subsequent behavior. Negative feedback counteracts a deviation; positive feedback reinforces it.",
     "Identify the causal path, signal, response, and delay. For a corrective loop, also name the desired state and owner. Negative feedback can still become unstable when delay or response strength is poorly controlled.",
-    "A failing contract check leads an agent to revise a change: corrective feedback. Overload causes timeouts, timeouts cause retries, and retries add load: reinforcing feedback.",
+    "When a CSV check finds an extra field, the agent uses the failing row to revise the exporter. If the check still fails at the retry limit, a reviewer decides what to do next. Feedback can also reinforce overload when timeouts trigger retries that cause further timeouts.",
     "More frequent feedback guarantees improvement. A delayed or misleading signal can amplify the wrong behavior.",
     [
       [

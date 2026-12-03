@@ -138,7 +138,7 @@ const figures = [
   {
     id: "coding-loop",
     title: "One iteration of a CSV export",
-    conceptIds: ["loop-engineering", "feedback-loop", "acceptance-criteria"],
+    conceptIds: ["feedback-loop", "acceptance-criteria"],
     url: "/chapters/scalable-development/#figure-coding-loop",
     caption:
       "An unquoted title, “Build, measure, learn”, splits one field into three. Quote the title and check the next download for exactly two fields.",
@@ -170,7 +170,6 @@ const figures = [
     title: "Three connected scalability loops",
     conceptIds: [
       "scalability",
-      "loop-engineering",
       "pressure",
       "agent",
       "queue",

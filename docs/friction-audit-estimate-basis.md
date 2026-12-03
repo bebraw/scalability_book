@@ -2,14 +2,12 @@
 
 The required friction entry identifies one evidenced bottleneck, a response and rationale, and a check result or justified next step.
 It belongs in the existing evidence index and can reuse task and audit records; see [the engineering evidence requirements](../specifications/project_procedures.md#engineering-explanation) and [the chapter's recording prompts](../book/02_challenge/05_friction.md#record-one-evidenced-bottleneck).
-The friction categories are optional prompts, not a required set of measurements.
-The accounting below is an optional way to investigate effort around that finding.
-It does not generate stage times, risk labels, or rework counts from friction scores or assistance presets.
+If time is part of the finding, the method below can help compare the effort before and after the change.
 
 ## Quantities and boundaries
 
 - Name the bounded task, revisions, configuration, acceptance conditions and observation boundary before comparing baseline and candidate attempts.
-- Record observed active person-minutes for the work within that boundary; categories can help locate effort but need not cover an eight-stage workflow.
+- Record observed active person-minutes for the work within that boundary.
 - Assign each person's time once, including rework.
 - Concurrent people's effort adds, but the sum is not elapsed wall time; passive waiting is recorded separately.
 - A blank or invalid entry remains missing, while an explicit zero means measured zero effort.

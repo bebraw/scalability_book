@@ -43,27 +43,24 @@ The [optional API-consumer investigation](/explore/temporary-api-consumers/) pro
 > Slow setup, flaky tests, confusing documentation, and unclear code make humans and agents rerun commands, regenerate changes, and spend more compute to reach the same result.
 > Developer experience therefore has an indirect resource cost.
 
-## Recognize where friction appears
+## Find where the filter change stalls
 
-The category change exposes several related forms of resistance:
+::label[recognize-where-friction-appears]
 
-- **Setup friction** appears when a fresh checkout cannot reach a running application and baseline checks without undocumented local state.
-- **Comprehension friction** appears when a developer cannot find where the category contract, query, or cache policy is owned.
-- **Change friction** appears when one rule must be edited in unrelated places or when hidden consumers fail after the contract changes.
-- **Testing friction** appears when checks are slow, flaky, or unable to distinguish a browser problem from an API, storage, or cache problem.
-- **Review friction** appears when generated or human-written diffs mix the category change with unrelated rewrites and configuration churn.
-- **Deployment and operational friction** appears when compatibility, rollout, signals, or recovery depend on knowledge that is not represented in the repository or platform.
-- **Coordination friction** appears when ownership is unclear and teams or agents duplicate work, wait on one another, or make incompatible assumptions.
+Suppose a reviewer wants to check whether the feed still shows events recorded before categories existed.
+From a fresh checkout, it takes twelve minutes to recreate an old event and a few seconds to run the query.
+With the filter off, the old event disappears.
+The sample data the team usually tests with gives every event a category, so the existing checks missed the regression.
 
-These categories interact.
-For example, unclear ownership increases comprehension time, produces wider changes, and sends more uncertainty into review.
-A slow or untrusted test suite encourages larger batches, making a failure harder to localize.
-An undocumented [environment](/concepts/#reproducible-environment) turns every collaborator into a separate integration experiment.
+The reviewer saves the old event alongside a categorized one in a test fixture.
+With the filter off, the check expects both events.
+With the matching category selected, it expects only the categorized event.
+A teammate can now reproduce the failure on the same query by running one command.
 
-Not all of this resistance is waste.
-Authentication, validation, compatibility checks, migration stages, review, and release gates can be **protective friction** when they control a named risk and return useful evidence.
-A flaky test, repeated manual setup, or approval that merely duplicates an automated check is **accidental friction** when it delays work without increasing confidence or control.
-Before removing a step, ask which failure it is meant to prevent and what evidence would be lost.
+Where did the review time go?
+Preparing the data took most of it.
+The compatibility check earned its place because it caught a user-visible error.
+On the next fresh checkout, time how long it takes to reproduce that error with the fixture.
 
 ## What documented web-development cases reveal
 
@@ -180,7 +177,6 @@ When you change which category values are allowed, a focused validation test can
 You still need to know whether older clients can send events, existing rows survive the migration, and users see the right events when they select a filter.
 An HTTP contract check, a migration test, and a browser check answer those questions.
 Checking the deployed service tells you what the cache actually serves during rollout.
-Choosing when to run each check is part of [loop engineering](/concepts/#loop-engineering).
 Put the quickest informative check early enough to guide the edit, and identify the checks you need before accepting the change.
 
 Agent review can keep producing candidate findings after the useful ones are exhausted.
@@ -216,7 +212,7 @@ The whole-cycle exercise tests how a local speedup contributes to total effort; 
 ### Record one evidenced bottleneck
 
 Use the existing task, setup or change-probe record to identify one concrete blockage.
-The following prompts fit in the project's existing evidence index; the eight friction categories remain optional prompts, not eight required measurements.
+Record it in the project's existing evidence index.
 
 ```text
 Phase, revision and bounded task:
@@ -244,7 +240,6 @@ A checked improvement, unchanged or worse result, or justified follow-up can all
 Retain both bounded audits and one compact friction entry per phase in the existing evidence index.
 Identify the phase and revision, one concrete bottleneck and supporting observations, the response and rationale, and either a checked improvement or a justified follow-up.
 Preserve unchanged or worse results and distinguish a proposal from an improvement already achieved.
-The eight categories are prompts; commentary on every category is optional and unnecessary for full credit.
 Use the chapter's questions about protective friction, reversibility, decision history and feedback timing to investigate the finding where useful, linking existing evidence rather than creating another report.
 
 ## Summary

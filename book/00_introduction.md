@@ -26,8 +26,7 @@ If I had written this book a few years ago, I would have focused on web technolo
 An agent can implement a feature, leaving the developer to decide what it should do, where it belongs, and whether the result is fit to maintain.
 An agent can also be a user of that feature, reaching it through a browser, an API, or a tool.
 
-[Loop engineering](/concepts/#loop-engineering) starts with decisions you face even with one coding agent.
-When a check fails, you decide what feedback the agent receives, what it carries into its next attempt, and when it must stop for a person's decision.
+When a check fails, you decide what evidence the agent receives on its next attempt and when it must stop for a person's decision.
 The same questions recur when several agents work on a change that someone must review and accept.
 
 While developing this book, I built projects whose complexity would previously have kept me from attempting them.

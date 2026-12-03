@@ -188,6 +188,25 @@ test("concept fragments reveal the list and retain a usable reference", async ({
   await expect(page).toHaveURL(/\/concepts\/#latency$/);
 });
 
+test("bookmarks for the merged concept open Feedback loop", async ({
+  page,
+}) => {
+  await page.goto("/concepts/#loop-engineering");
+  await expect(page.getByRole("tab", { name: "List" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Feedback loop", exact: true }),
+  ).toBeInViewport();
+
+  await page.goto("/concepts/?topic=loop-engineering");
+  await expect(page.locator("#reference-concepts-focus")).toHaveValue(
+    "feedback-loop",
+  );
+  await expect(page).toHaveURL(/\?topic=feedback-loop$/);
+});
+
 test("shared search and view switching remain usable on mobile", async ({
   page,
 }) => {

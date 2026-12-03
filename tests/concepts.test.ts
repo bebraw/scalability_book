@@ -192,7 +192,7 @@ test("laws live with their subject matter while keeping their explanatory role",
     conceptRelationships.filter(
       (edge) => byId.get(edge.source)!.group !== byId.get(edge.target)!.group,
     ).length,
-    45,
+    43,
   );
 });
 

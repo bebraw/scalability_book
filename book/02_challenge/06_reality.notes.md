@@ -12,7 +12,7 @@
 2. A linked table of four documented web incidents.
 3. A cross-case synthesis focused on retry amplification, data authority, global blast radius, and recovery-plane independence.
 4. One event-tracker failure traced across the web boundary.
-5. Signals, competence envelopes, and saturation.
+5. Signals that show which resource has reached saturation.
 6. Recovery modes and recovery-plane independence.
    The optional remediation fixture separates accepted fixes and successful releases from the running-instance and behavioral evidence needed to close a known exposure.
 7. Benchmark one operation on two frozen Establish builds, trace it in the unfamiliar code with an approved agent and check an explanation that could inform B.

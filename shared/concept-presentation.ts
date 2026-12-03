@@ -54,7 +54,7 @@ export const conceptSubgroups: readonly ConceptSubgroup[] = [
     id: "agent-feedback",
     group: "Development",
     title: "Agent feedback",
-    conceptIds: ["agent", "agent-harness", "loop-engineering", "feedback-loop"],
+    conceptIds: ["agent", "agent-harness", "feedback-loop"],
   },
   {
     id: "parallel-work-review",
@@ -137,7 +137,6 @@ export const conceptRoleById: Record<string, ConceptRole> = {
   "change-probe": "practice",
   agent: "mechanism",
   "agent-harness": "mechanism",
-  "loop-engineering": "practice",
   harness: "practice",
   "acceptance-criteria": "practice",
   authority: "organizing",

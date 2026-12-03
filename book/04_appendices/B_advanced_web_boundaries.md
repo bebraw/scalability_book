@@ -219,7 +219,7 @@ Name which views the retained facts support and who owns their rebuild and fresh
 ## Interface delivery
 
 A form can be visible before it is ready to submit.
-Trace when its handler becomes available, then use the [descriptor audit](#descriptor-boundary-audit) if a model chooses which controls to offer.
+Follow the form from the first HTML response to the moment a user can submit it.
 
 ### Activate delivered interfaces
 
@@ -272,84 +272,26 @@ One inspected build does not compare frameworks, and this exercise does not requ
 :::
 ::label[trace-a-form-to-submission]
 
-### Runtime UI generation changes the control boundary
-
-The earlier sections ask where a view is produced and how it becomes interactive.
-A separate question is how much of its structure and behavior model output may choose at runtime.
-A component written by a coding agent during development is not runtime-generative UI in this sense: once reviewed and committed, it is ordinary application code at runtime.
-The boundary expands as runtime output moves from filling a host-selected component to selecting component composition or executable behavior.
-
-:citet[casas2026beyondcomponents] describes a practical spectrum from fixed components, through declarative descriptions rendered from an approved catalog, to generated executable code.
-Treat this as a design lens rather than a settled taxonomy.
-:ref[table:runtime-ui-control-boundary]{text="The table below"} shows how the application's control obligation expands with the model's runtime freedom.
-
-| Runtime model output                                     | Application must control                                           | Main trade-off                                                                 |
-| -------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Data for one approved component                          | Component implementation, behavior, and prop schema                | Predictable behavior with little freedom over layout                           |
-| Declarative descriptor using approved components/actions | Schema, renderer, design system, and action registry               | Composition within a grammar, with validation and schema-evolution burden      |
-| Generated HTML, CSS, and JavaScript                      | Isolated execution boundary, mediated data/tool bridge, and limits | Broadest expressiveness with the largest failure, review, and containment load |
-
-::caption[Runtime model-output boundaries and the application controls they require.]
-::label[table:runtime-ui-control-boundary]
-
-This axis can be combined with server-side or client-side rendering, hydration, islands, or resumability.
-It does not replace those choices.
-A declarative descriptor is still untrusted input: reject unknown components and actions, validate data bindings and accessible names, bound size and nesting, and authorize an action when it is invoked.
-Resolve action identifiers through trusted application code; naming an action in generated data does not grant [authority](/concepts/#authority) to perform it.
-
-Executable generated UI expands the boundary further.
-It needs a separate-origin sandbox or equivalent isolated runtime without ambient credentials, a narrow bridge to host data and tools, explicit network, storage, navigation, and tool permissions, resource limits, observability, and a safe fallback.
-Running generated code in a browser does not by itself provide that boundary.
-
-**Descriptor boundary audit.** Use the same small event-summary fixture for the fixed component and the generated view.
-
-::label[descriptor-boundary-audit]
-
-1. Define the prop schema and payload for one fixed summary component.
-2. Define minimal prop schemas for an approved registry such as `metric`, `eventList`, and `button`, plus a small action allowlist.
-3. Express the same fixture as a declarative descriptor.
-4. Reject unknown components, raw HTML or script, unregistered actions, controls without accessible names, and excessive nesting.
-   For each rejection, name the enforcing layer, error, and test.
-5. Use the fixed read-only summary as the fallback.
-6. Identify the additional containment and evidence required before the application could execute model-generated code.
-
-The descriptor schema and action vocabulary are [API contracts](/concepts/#contract).
-When a descriptor crosses a client-server boundary, [check which parts of the contract its consumer relies on](#choose-an-application-interaction-style).
-
-**Show how a view was generated.** A generated view can satisfy its schema while concealing why particular information was selected or omitted.
-Show a compact **context receipt** that lets the user inspect the inputs and transformation behind the view.
-For example, a lecture-material selector could display:
-
-::label[show-the-context-behind-a-generated-view]
-
-> **Inputs:** aggregate counts from predefined audience choices and a named revision of the curated reading list.
->
-> **Sent to the model provider:** those counts and reading-list entries; no names, individual responses, or private notes.
->
-> **Transformation:** selected and ordered existing readings; the complete list remains available.
->
-> **External action:** none; the result only changes this view.
-
-This is an illustrative design, not a claim about a deployed system.
-Populate the receipt from application-controlled input and action records, not the model's recollection of what it used.
-Keep it accurate when context changes or a deterministic fallback replaces generation, and describe any additional data the application sends.
-Offer a route to inspect the source material and revise the selection criteria.
-
-The receipt makes data use and selection inspectable; it does not itself enforce privacy or authorize an action.
-Those boundaries still belong to the application, and the receipt should avoid exposing sensitive input values merely to demonstrate transparency.
-
 ### Field note — Constrain generation around the hard part
+
+::label[runtime-ui-generation-changes-the-control-boundary]
 
 For [Slideotter](/case-studies/slideotter/), reliable layout was essential.
 [Geometry](https://github.com/bebraw/slideotter/commit/f7d004f4), [text-fit](https://github.com/bebraw/slideotter/commit/684e4b7c), and [render-baseline](https://github.com/bebraw/slideotter/commit/79301707) checks appeared before the browser studio.
 
-The [LLM authoring plan](https://github.com/bebraw/slideotter/commit/24d335ec) assigned intent and structured content to the model, validation and approval to the server, and rendering to the existing engine.
-Its [schema-backed implementation](https://github.com/bebraw/slideotter/commit/fa56cd04) kept arbitrary executable components outside model output.
-Preview, comparison, PDF export, and validation later converged on [one DOM renderer](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0015-dom-first-rendering-and-validation.md), so checks examined the layout users saw.
-
-I let the model choose the content and select a supported layout.
+I let the model choose content and select a supported layout.
 The application controlled geometry, spacing, overflow, and media placement.
-[Declarative layout expansion](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0049-minimal-built-in-layouts-and-user-defined-layout-expansion.md) allowed variety within that contract.
+
+::label[table:runtime-ui-control-boundary]
+
+The [authoring plan](https://github.com/bebraw/slideotter/commit/24d335ec) put validation and approval on the server.
+The [implementation](https://github.com/bebraw/slideotter/commit/fa56cd04) accepted only components the renderer already supported.
+
+::label[descriptor-boundary-audit]
+
+Preview and PDF export eventually shared [one renderer](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0015-dom-first-rendering-and-validation.md), so the author could inspect the layout the audience would see.
+
+::label[show-the-context-behind-a-generated-view]
 
 ## HTTP contracts
 

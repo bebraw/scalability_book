@@ -198,12 +198,7 @@ Hydration, progressive hydration, islands, and resumability move different amoun
 Record which regions need behavior, when that behavior becomes available, and which state or communication constraints the approach introduces.
 [Appendix B](/appendices/advanced-web-boundaries/#activate-delivered-interfaces) compares the activation approaches and gives a sequence to inspect in one real build.
 
-### Runtime generation adds a control boundary
-
-Runtime-generative UI lets model output choose data, composition, or executable behavior while the application runs.
-A descriptor needs a validated vocabulary of components and actions; executable output additionally needs isolation and tightly scoped access to host data and tools.
-Both need authorization at action time and a safe fallback.
-[Appendix B](/appendices/advanced-web-boundaries/#runtime-ui-generation-changes-the-control-boundary) develops these controls and the descriptor audit.
+::label[runtime-generation-adds-a-control-boundary]
 
 ## Data limits how freely responsibility can move
 

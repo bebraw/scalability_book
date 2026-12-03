@@ -233,14 +233,12 @@ In their usual diary entry, students explain how that observation supports or ch
 If the evidence leaves the question open, identify the observation that would help settle it.
 Use the same prompt for remote reflection and invite students to share whichever example they choose in discussion.
 
-Possible elements:
-
-- discuss setup, comprehension, change, testing, review, deployment, operational, and coordination friction;
-- use experiences from Establish to distinguish protective friction from repeated work that adds little confidence;
-- trace one apparently small web change across browser, contract, validation, data, and deployment boundaries;
-- prepare teams for the cross-team audit and feedback-loop improvement in Challenge.
-
-The discussion can focus on the forms of friction that are actually appearing in the projects rather than treating every category equally.
+Trace the chapter’s filter change together.
+A reviewer spends twelve minutes recreating an old event to check whether the feed still shows it with the filter off.
+What slowed the reviewer down?
+What would they miss if they skipped that check?
+Have teams use their audit records to identify one place where work stalled and propose a change.
+Ask what observation would show that the next reviewer could make progress sooner while still catching the same failure.
 
 ### 6. Assumptions under pressure
 

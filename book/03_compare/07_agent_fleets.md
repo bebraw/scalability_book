@@ -18,9 +18,8 @@ Agents running inside a delivered application have their own users, data, and op
 
 ## Choose a coordination structure
 
-[Loop engineering](/concepts/#loop-engineering) governs how agent work starts, retains progress, uses checks, and stops or escalates.
-Those controls apply whether one agent does the work or several share it.
 Begin with the smallest coordination structure that can complete the task.
+If you split the form and API work, decide who sees a failed integration check and who can stop the run for review.
 
 The Engineering Sustainable Agents preprint compares non-agentic through multi-agent configurations on five selected developer tasks :citep[astekin2026sustainable].
 Non-agentic and single-agent configurations occupy 59 of its 66 reported Pareto-optimal points: configurations for which no tested alternative improves one measured objective without worsening another.

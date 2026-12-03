@@ -50,8 +50,8 @@ After this chapter, students should be able to:
 
 ## Secondary teaching reminder
 
-Introduce loop engineering as a step toward the [secondary teaching intention](../00_introduction.notes.md#secondary-teaching-intention-from-prompting-to-loops) of reducing repetitive prompting.
-Use the CSV-export example to distinguish a prompt supplying new judgment from one that could become a reusable instruction or verification step.
+Use the CSV-export example to explore [how to reduce repetitive prompting](../00_introduction.notes.md#secondary-teaching-intention-from-prompting-to-loops).
+Ask which decision needs a person's judgment and which instruction or check the team can reuse.
 Keep this outside the chapter's learning-goal list and the official assessment contract.
 
 ## Notes for further development

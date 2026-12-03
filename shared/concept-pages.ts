@@ -15,7 +15,7 @@ export const conceptPages: ConceptPage[] = [
       "scalability",
       "pressure",
       "agent",
-      "loop-engineering",
+      "feedback-loop",
       "harness",
       "benchmark",
       "trade-off",
@@ -44,7 +44,6 @@ export const conceptPages: ConceptPage[] = [
     concepts: [
       "agent",
       "agent-harness",
-      "loop-engineering",
       "harness",
       "decision-log",
       "authority",
@@ -63,7 +62,7 @@ export const conceptPages: ConceptPage[] = [
     title: "3 · Measurement",
     concepts: [
       "measurement-boundary",
-      "loop-engineering",
+      "feedback-loop",
       "benchmark",
       "eval",
       "decision-log",
@@ -100,7 +99,6 @@ export const conceptPages: ConceptPage[] = [
     title: "5 · Friction",
     concepts: [
       "development-friction",
-      "loop-engineering",
       "technical-debt",
       "decision-reversibility",
       "decision-log",
@@ -139,7 +137,7 @@ export const conceptPages: ConceptPage[] = [
     title: "7 · Agent fleets",
     concepts: [
       "agent-fleet",
-      "loop-engineering",
+      "feedback-loop",
       "task-graph",
       "authority",
       "decision-log",
@@ -180,7 +178,6 @@ export const conceptPages: ConceptPage[] = [
     title: "9 · Recap",
     concepts: [
       "scalability",
-      "loop-engineering",
       "feedback-loop",
       "decision-log",
       "queue",

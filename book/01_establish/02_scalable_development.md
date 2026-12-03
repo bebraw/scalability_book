@@ -62,23 +62,19 @@ How could you tell whether a change like this helped your team deliver a fix soo
 Compare the time from the report to a patch ready for review with the time from that patch to a verified fix.
 The first interval can shrink while a patch waits longer for someone who understands the affected code.
 
-## Loop engineering
+## Let a failed check guide the next attempt
 
-When the CSV check reports an extra field, should the agent repair the serializer, ask the owner to clarify the format, or stop because it has spent its retry budget?
-Designing the rules for how an agent starts, continues, and stops work on a goal is **[loop engineering](/concepts/#loop-engineering)**.
-The check closes a [feedback loop](/concepts/#feedback-loop) when its result guides the next action.
-The agent harness runs the model and its tools.
-The [project harness](/concepts/#harness) supplies the agreed format and the checks the agent can run against it.
+::label[loop-engineering]
 
-One reason to design a loop is to spare people from giving the same instructions at every step :citep[osmani2026loop].
-For the exporter, agree on what the agent may change, which checks it can run and when it should stop or ask for help.
-Record the failed check as well as the repair so the next contributor can see what changed.
+When the CSV check reports an extra field, give the agent the failing row and the agreed format so it can repair the serializer.
+If the format leaves room for interpretation, ask the person who owns it which fields belong in the download.
+Set a retry limit.
+If the check still fails at that limit, stop and give the reviewer the failing example and the attempted repairs.
 
 ### Constrain, generate, validate, revise
 
-The CSV example illustrates a corrective [feedback loop](/concepts/#feedback-loop).
-You set the export rules, the agent generates a candidate, and you use the check and the downloaded file to decide what needs revising.
-The lesson from a failed attempt can also change the guidance the next contributor finds in the repository.
+The CSV check closes a [feedback loop](/concepts/#feedback-loop) when its result guides the next edit.
+Once the exported file has the expected fields, keep the example in the repository so the next contributor can check the same behavior.
 Feedback can amplify a problem too.
 In the [Scaling chapter](/chapters/scaling/#name-the-saturation-boundary), timeouts trigger retries that add load and cause further timeouts.
 

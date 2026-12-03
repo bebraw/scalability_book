@@ -78,9 +78,8 @@ Choose one when it answers your question; completing extra exercises is not an a
 
 ## Name the saturation boundary
 
-Scaling pressure becomes operationally important when it approaches a limit.
-The competence-envelope model introduced in the Challenge part calls the boundary condition [**saturation**](/concepts/#saturation): the system can no longer absorb the disturbance with its current capabilities :citep[woods2018graceful].
-Naming the saturated resource prevents "add more servers" from becoming the default response.
+Which resource reaches [saturation](/concepts/#saturation) first as you increase the workload?
+If requests are waiting for database connections, adding more application servers could send still more requests to the same database.
 :ref[table:saturation-limit-categories]{text="The table below"} groups common limits by the evidence that reveals their approach.
 
 | Limit category       | Examples                                                                           | What approaching saturation may look like                                                       |
@@ -291,21 +290,15 @@ The target architecture can retain the response, revise it, or reject it, but it
 
 ## Prepare to be surprised
 
-Design can expand the competence envelope, but finite systems always retain another boundary.
-Graceful degradation keeps selected functions useful when capacity is constrained.
-**Graceful extensibility** is a complementary idea: when an unanticipated condition exceeds the designed envelope, the sociotechnical system can adapt its capabilities and recover :citep[woods2018graceful].
+Graceful degradation can keep part of the tracker useful under pressure.
+For example, it might pause an expensive summary refresh so users can still record activity.
+Suppose submissions keep timing out after the refresh stops.
+What else can the person on call safely change?
 
-What can responders change while the system is under pressure?
-Their options depend on what the team has prepared.
-
-- dynamic configuration and feature flags that expose understood controls;
-- fast, practiced paths to restart, scale, shed work, roll back, or fix forward;
-- diagnostic access and telemetry that remain useful under pressure;
-- people who understand the system and have authority to act;
-- exercises that keep rarely used recovery paths discoverable and safe.
-
-An undocumented switch can create another failure mode if the person on call has to guess what it does.
-Practicing with those controls gives responders options when a failure takes a form the team did not anticipate.
+When a failure surprises the team, recovery depends on the options people can still exercise :citep[woods2018graceful].
+Rehearse a rollback while the system is healthy.
+Who can inspect recent changes and reach the deployment controls if the tracker is down?
+After the rollback, check that previously accepted events are still there and that users can submit new ones.
 
 ## Project artifact
 

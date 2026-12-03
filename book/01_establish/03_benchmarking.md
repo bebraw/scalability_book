@@ -464,7 +464,7 @@ Keep independent acceptance cases and a plan for comparing the three repair cond
 
 Observe the development workflow as well as the application.
 In both, outcome checks establish what worked and traces help explain the path to that result.
-Use these evidence roles to evaluate [loop engineering](/concepts/#loop-engineering): changing a trigger, repair policy, or stop condition needs outcome and effort evidence, including unsuccessful runs.
+If you raise the retry limit, count the tasks the team accepts under each limit and the time agents and reviewers spend on every attempt, including failures.
 
 | Evidence role         | Web application                                         | Agentic development workflow                               |
 | --------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
@@ -486,20 +486,10 @@ Generated lines and transcript length can hide work shifted into review or maint
 
 If you want to design your own evaluation, two sections of Anthropic’s _Demystifying evals for AI agents_ show how to check what an agent actually changed. [The structure of an evaluation](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation) · [Evaluating coding agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#evaluating-coding-agents)
 
-> **From a coding task to software delivery**
->
-> A faster patch is only one part of getting a useful change into production.
-> DORA's five delivery metrics cover change lead time, deployment frequency, failed deployment recovery time, change fail rate, and deployment rework rate :citep[harvey2026dorametrics].
-> Interpret them together for one application or service over a declared period.
-> They describe delivery throughput and instability, while the task record above describes one attempt at producing a change.
->
-> Consider an invented timeline: work starts at 09:00, a patch is committed at 09:20, and it reaches production at 15:00.
-> The twenty-minute interval ends at a commit; DORA change lead time runs from that commit to deployment, five hours and forty minutes later.
-> If the deployment fails and service recovers at 15:30, record the thirty-minute recovery separately.
-> Failed and incident-driven deployments also belong in the period's failure and rework counts, with their denominators stated.
->
-> A short project may have too few deployments or failures for stable rates.
-> Use this timeline to interpret the measurement boundaries; individual rankings and an uncontrolled before/after chart cannot establish an AI effect.
+Suppose work on a fix starts at 09:00, the team commits the patch at 09:20, and it reaches production at 15:00.
+Writing the patch took 20 minutes.
+Another 5 hours and 40 minutes passed between commit and deployment.
+If the team always deploys at 15:00, would finishing the patch ten minutes earlier get the fix to users sooner?
 
 ### What did nearly 2,500 merges deliver?
 

@@ -10,8 +10,8 @@
 ## Implemented spine
 
 1. Trace one event-category change from the browser to production.
-2. Identify setup, comprehension, change, testing, review, deployment, operational, and coordination friction along that path.
-3. Separate protective friction from accidental friction.
+2. Use the filter check to separate time spent recreating old data from time spent running the query.
+3. Ask what risk the compatibility check controls before deciding how to shorten the review.
 4. Use a linked table of documented cases as evidence about distinct points in the change path.
 5. Identify when an API, data, queue, cache, or deployment choice crosses a commitment point.
 6. Reduce friction through versioned environments, traceable responsibilities, and explicit contracts without hiding boundaries.
@@ -24,7 +24,6 @@
 - Connect this chapter to the peer assessment process: friction is often felt by teammates first.
 - Consider including a small before/after example where a tangled event handler is split into clearer validation, storage, and presentation pieces.
 - Use the common audit protocol for every build, and retain one compact evidenced friction entry per phase.
-  Setup, comprehension, change, testing, review, deployment, operational and coordination categories are optional prompts, not mandatory measurements or separate reports.
 - Make the bounded cross-team audit the primary source of setup and comprehension evidence.
   Authors are poor judges of their own hidden context.
 - Use the defined thirty-minute change probes and audit rubric.

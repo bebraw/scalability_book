@@ -172,7 +172,7 @@ test("the fitted overview expands into stable, color-coded concepts", async ({
           0,
         ),
       ),
-  ).toBe(45);
+  ).toBe(43);
   expect(
     await graphic.evaluate((element) => {
       const svg = element.querySelector("svg")!;

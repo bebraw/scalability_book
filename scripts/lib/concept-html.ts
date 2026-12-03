@@ -135,6 +135,7 @@ function renderConceptSummary(concept: Concept): string {
     <span class="concept-summary-heading"><span class="concept-summary-title" id="summary-${concept.id}-title">${escapeHtml(concept.title)}</span><span class="concept-summary-group">${concept.group}</span><span class="concept-group-tag" data-concept-group-tag hidden>Group member</span></span>
     <span class="concept-summary-description" id="summary-${concept.id}-description">${escapeHtml(description)}</span>
   </summary>
+  ${concept.id === "feedback-loop" ? `<span id="loop-engineering" data-concept-alias="${concept.id}"></span>` : ""}
   ${renderConceptCard(concept)}
   </details></li>`;
 }

@@ -111,13 +111,10 @@ Until the consumer gets confirmation, the interface can show the operation as pe
 
 ## From failed assumptions to useful signals
 
-A system has a **competence envelope**: the range of conditions it can handle with its current resources, architecture, procedures, tools, and expertise.
-Ordinary disturbances move the system around inside that envelope.
-[Saturation](/concepts/#saturation) occurs when pressure reaches a binding limit and pushes the system to or beyond the boundary of what it can currently handle :citep[woods2018graceful].
-
-The limit is not necessarily a server at 100 percent CPU.
-It may be physical, such as memory or network bandwidth; deliberately imposed, such as a bounded queue, connection pool, quota, or rate limit; or organizational, such as responders unable to diagnose several interacting failures quickly enough.
-Software, infrastructure, operators, deployment paths, and operational tools all affect where the boundary lies :citep[hochstein2026saturation].
+A resource reaches [saturation](/concepts/#saturation) when it has no capacity left to absorb more work while meeting the goal.
+If every database connection is busy, the next request must wait or fail, even when the application server has CPU to spare.
+The people operating a system can also reach their limit :citep[hochstein2026saturation].
+If several incidents need one responder, which recovery action has to wait?
 
 A useful incident view needs several kinds of evidence:
 
