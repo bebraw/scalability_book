@@ -146,7 +146,8 @@ In an October 11, 2026 investigation of Campfire rewrites, :citet[sarnacki2026ca
 The load generator offered 100 POSTs per second in both runs.
 
 Suppose a chat notification needs to arrive within 30 seconds.
-Start with the first row of :ref[table:campfire-buffer-tradeoff]{text="the table below"}.
+You can compare the two runs using just :ref[table:campfire-buffer-tradeoff]{text="the table below"}.
+Start with the smaller buffer.
 Did the slowest delivery meet that deadline?
 What share of the expected notifications reached the client at all?
 Ask the same two questions for the larger buffer.
@@ -170,8 +171,8 @@ Check the IDs of the messages it fetches to see which missed updates it recovere
 
 :::details[Optional exercise — Run your own buffer comparison]
 
-Choose one implementation with an adjustable notification buffer.
-Record its commit and the version of your load script.
+To try this on your own system, you’ll need an implementation with an adjustable notification buffer and a load script that sends POST requests at a fixed rate.
+Record the implementation commit and the version of the script.
 
 Start with capacity 256 at 100 POSTs per second.
 Repeat the same workload from the same starting state with capacity 16,384, changing only the buffer capacity.
@@ -191,8 +192,10 @@ This is a deterministic percentile investigation; it does not model concurrency,
 
 {{ import "site/includes/benchmark-simulation-demo.html" }}
 
-Predict the default result before running the simulated workload, then compare the average with p95.
-Treat the first result as a baseline, change one condition, and predict again before recording the comparison.
+Keep the deadline at 120 ms and predict what happens to the average and p95 when the share of slow requests drops from 10% to 5%.
+At 5%, all 60 requests finish and three miss the deadline.
+Compare that run with the [opening example](#which-requests-counted), where two of the 20 requests time out.
+In each case, which requests counted toward p95, and how many of the requests sent met the deadline?
 Record the duration population, percentile convention and acceptance threshold together; a separate executed workload is needed for a capacity claim.
 
 Synthetic benchmarks deliberately simplify reality.
