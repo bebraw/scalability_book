@@ -1,6 +1,6 @@
 # Challenge
 
-- [Lecture 4 · Architecture](Lecture%204%20-%20Web%20architecture.md)
+- [Lecture 4 · Establish presentations and web architecture (Zoom)](Lecture%204%20-%20Web%20architecture.md)
 - [Lecture 5 · Development friction](Lecture%205%20-%20Development%20friction.md)
 - [Lecture 6 · Assumptions under pressure](Lecture%206%20-%20Assumptions%20under%20pressure.md)
 

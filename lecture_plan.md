@@ -1,7 +1,7 @@
 # Lecture plan
 
 This is an intentionally loose plan for the first run of the course.
-Each lecture has 105 minutes.
+The nine spring 2027 lectures meet on Mondays from 10:15 to 12:00 Helsinki time (105 minutes). [MyCourses syllabus](https://mycourses.aalto.fi/course/info.php?id=50783) · [January and February lecture bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March lecture bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158)
 The first meeting reserves time for questions at the midpoint and the end.
 Later sessions can use up to 15 minutes flexibly for questions, technical delays or extended discussion.
 
@@ -27,13 +27,14 @@ The first run should remain adaptable:
 - avoid adding presentation work that is separate from the projects;
 - record after each meeting what landed, what remained unclear, and what should change in the next lecture.
 
-Teams present Establish live in Lecture 4 and Challenge live in Lecture 7.
+The lecturer introduces Challenge at the end of Lecture 3 and Compare at the end of Lecture 6.
+Lectures 4 and 7 meet online on Zoom.
+Teams present Establish and Challenge in four parallel breakout rooms, one per TA.
 In Lecture 9, teams discuss decisions across the three builds and revisit the opening word cloud.
-Lectures 4 and 7 reserve only enough additional time to introduce the next project phase and answer immediate practical questions.
-The matching book material can be studied independently and revisited in later discussion when it helps interpret project evidence.
+For the Zoom sessions, use the teams’ own evidence and the [breakout timetable](#project-presentations).
+The architecture and fleet chapters are advance reading.
 The remaining lectures develop the ideas and practices that the teams need for the current project phase.
 The course-plan table describes the associated reading and project work as well as class activity; its evidence is not all produced during the lecture itself.
-The slide drafts are a pool of framing and discussion material, especially in presentation-led sessions.
 
 Before each phase begins, complete the [course environment sheet](specifications/course_environment.md) and confirm supported access, budget, and fallback arrangements.
 Establish uses a large-model single agent, Challenge a small-model single agent, and Compare a declared fleet that may use small models, large models, or a mixture.
@@ -45,6 +46,8 @@ Teams can use findings from the final discussion and peer audit when they record
 ## Lecture sequence
 
 ### 1. Course introduction and a common view of scalability
+
+**Monday 11 January 2027**
 
 Use the [welcome deck](slides/lecture-01-orientation.md) for the first 55 minutes and the [scalability deck](slides/lecture-01-what-scalability-means.md) for the remaining 50.
 Protect ten minutes at the end of each for written questions on any topic.
@@ -108,6 +111,8 @@ Confirm the TAs’ names and contact route, the course link and group-formation 
 If time runs short, show the prepared diary note briefly and take one prediction per change in the demo.
 
 ### 2. Coding agents and first experiences
+
+**Monday 18 January 2027**
 
 Follow the same CSV export from a colleague’s request to a file they can open.
 First have the class describe how a team would deliver it.
@@ -195,6 +200,8 @@ Someone other than the operator explains the result and the team records its dec
 
 ### 3. Measurement and observability
 
+**Monday 25 January 2027**
+
 Possible elements:
 
 - establish the practical vocabulary teams need for workloads, load, latency, throughput, errors, distributions, resource use, logs, metrics, and traces;
@@ -209,27 +216,26 @@ Possible elements:
 - connect the examples to the shared baseline workload, one repeatable primary pressure, and development-workflow evidence teams will reuse across A, B, and C.
 
 One or two live demonstrations can be used depending on time and what the teams have already managed to implement.
-The goal is to leave teams able to create and interpret a modest, repeatable evidence baseline rather than to survey every observability tool.
+By the end of the measurement activities, teams should be able to create and interpret a modest, repeatable baseline.
 
-### 4. Establish presentations and Challenge launch
+**Final 15 minutes · Introduce Challenge.** Open the [Challenge brief](specifications/02_challenge.md) and show what teams can carry forward from A when they start a fresh implementation with one small-model agent.
+Use one baseline result to ask which architectural choice the team might change in B and how it would test the effect under the same pressure.
+Take questions about the build and remind teams to freeze A and bring one result to the Zoom presentations on 1 February.
 
-Reserve most of the session for teams to present implementation A.
-The exact allocation depends on the number of teams.
+### 4. Establish presentations
 
-Presentations should draw from the project rather than require a separate polished deck.
-A team might show:
+**Monday 1 February 2027 · Zoom**
 
-- the running application or core user path;
-- one bounded scalability claim;
-- one consequential architecture or development decision;
-- one measurement, trace, failure, or surprising observation;
-- one question the group is carrying forward.
-
-Connections to web architecture can emerge through the presentations and questions, but the session does not need to teach the architecture chapter separately.
-Assign the architecture chapter as preparation and revisit unclear boundaries during Lecture 5.
-Finish with a concise introduction to Challenge, the expectations for a fresh implementation B, the architecture hypothesis, permitted transfer of artifacts, and the practical questions teams need answered before starting.
+Before the Zoom session, assign the [architecture chapter](book/02_challenge/04_architecture.md).
+In each breakout room, have each team screen-share one path through implementation A and a measurement, trace or failure that bears on its scalability claim.
+Ask the other teams which architectural decision could explain what they saw and how they would check that explanation in B.
+In the main room, ask the TAs for two contrasting decisions from their rooms.
+Have the class identify what evidence supports each choice and what the teams would need to measure in B.
+Revisit open questions in Lecture 5.
 
 ### 5. Development friction
+
+**Monday 8 February 2027**
 
 Open the discussion by asking students to find one expectation they recorded during Establish in a diary entry or project decision.
 Ask them to recall why they thought so and set that expectation beside one thing they have since observed in their own work, an audit or another team's demonstration.
@@ -246,6 +252,8 @@ Have teams use their audit records to identify one place where work stalled and 
 Ask what observation would show that the next reviewer could make progress sooner while still catching the same failure.
 
 ### 6. Assumptions under pressure
+
+**Monday 15 February 2027**
 
 Have teams reopen the frozen Establish build they audited and their own frozen A.
 Outside the timed audit probe, benchmark one common operation on both.
@@ -269,28 +277,29 @@ Possible elements:
 
 The lecture can lean toward cases, a live pressure-map exercise, or project discussion depending on which form makes the causal chain clearest to the group.
 
-### 7. Challenge presentations and Compare launch
+**Final 15 minutes · Introduce Compare.** Open the [Compare brief](specifications/03_compare.md) and demonstrate two independent agent runs in sequence.
+Show the handoff, a failed check on the integrated revision and the correction a team member accepts after rerunning the check.
+Explain how teams will record one such correction in a compact redacted record and compare a measured workflow cost with B when they start C on 1 March.
+Point out the matched-trace activity in the brief and explain what the staff handout will provide.
+Take questions about the fleet setup or the evidence to keep.
+Teams finish B and prepare one A–B comparison for the Zoom session.
 
-Reserve most of the session for teams to present implementation B and their comparison with A.
-Useful presentation material includes:
+> **Monday 22 February 2027 · Exam week.** No lecture.
 
-- a consequential difference between A and B;
-- comparable pressure or measurement evidence;
-- one architectural assumption exposed by the second implementation;
-- one friction or recovery finding;
-- an interpretation together with a plausible alternative explanation.
+### 7. Challenge presentations
 
-Use the presentations to separate observed differences from attribution to a model, stack, workflow, or growing team experience.
-Launch Compare with two independent agent runs in sequence.
-Demonstrate a handoff, a failed check on the integrated revision, a correction and a team member's acceptance after a rerun.
-Ask teams to capture one such correction in a compact redacted record and explain a measured difference between B and C.
-A second debugging finding and trace import are optional.
-Prepare supplied matched traces with provenance, brief, configurations, acceptance outcomes and accounting limits for the Compare activity; a student-run matched pair is optional.
-Assign the fleet chapter as preparation, including task decomposition, authority, integration, review capacity, and Amdahl's Law.
-Use Lecture 8 to work through the required application model.
-Offer a separate workflow model as an extension for teams investigating their review or integration time.
+**Monday 1 March 2027 · Zoom**
+
+Before the Zoom session, assign the [fleet chapter](book/03_compare/07_agent_fleets.md), including task decomposition, authority, integration, review capacity and Amdahl's Law.
+In each breakout room, have every team show evidence of one consequential A–B difference.
+Teams might compare how the two builds handled the same pressure, recovered from a failure or supported a change.
+Ask the other teams which explanations fit the result and what evidence would distinguish a model effect from a change in stack, workflow or team experience.
+Back in the main room, ask the TAs for two comparisons that drew different explanations.
+Invite students to name a measurement they could carry into C to distinguish those explanations.
 
 ### 8. Scaling pressure and justified responses
+
+**Monday 8 March 2027**
 
 Possible elements:
 
@@ -308,6 +317,8 @@ The balance between cases, interactive demonstrations, and project clinics can f
 Negative or unresolved interventions are worth discussing when the baseline, change, and uncertainty are clear.
 
 ### 9. Compare discussion and course reflection
+
+**Monday 15 March 2027**
 
 Ask teams to pair up and compare one decision each would make if it had to maintain the tracker next term.
 Each team can use a result, trace or audit finding it already has.
@@ -340,52 +351,25 @@ The [recording prompts](docs/spring-2027-course-plan.md#compare-recording-guidan
 
 ## Project presentations
 
-The live presentation format for Establish and Challenge can follow the size of the cohort.
-The number of teams will determine whether presentations are short demonstrations, longer discussions, or a mixture of stage presentations and a gallery format.
+Before Lectures 4 and 7, post the Zoom link, breakout room assignments and speaking order in MyCourses.
+Divide the teams evenly among the four TAs, with up to five teams in each TA’s room.
+The lecturer hosts the main room, opens the session and brings everyone back to compare findings across rooms.
+Teams can present directly from their running build, a screenshot or their existing evidence index.
 
-A useful default is to ask each team to show one working path, one piece of evidence, one consequential decision, and one unresolved question.
-This keeps the presentations comparable without forcing all teams into the same conclusion or creating a second deliverable.
+| Minutes | Activity                                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 0–10    | In the main room, give the question for the day, confirm the speaking order and send teams to their rooms.                |
+| 10–80   | Run the rooms in parallel, giving each team a timed slot to present its evidence and take questions from the other teams. |
+| 80–100  | In the main room, discuss two contrasting findings from the TAs and invite teams to question each other’s explanations.   |
+| 100–105 | Give students time to note one finding from another team and what they would check in their own build.                    |
 
-Questions from other students should be part of the presentation period.
-The lecturer can help by asking about boundaries, evidence, trade-offs, alternative explanations, and what the result does not prove.
+At 60 students in trios, plan for 20 teams.
+Each TA hears five presentations in the 70-minute breakout block.
+Each team has six minutes to show its work, seven for questions and one for the handover, for a total of 14 minutes.
+Rooms with fewer teams can use the remaining time to compare results.
 
-### Large-cohort option
-
-With approximately 50 students, plan for about 17 teams and adapt presentation timing to the actual cohort.
-
-Before Lectures 4 and 7, each team can share a **project card** drawn from its existing work.
-
-- Show one screenshot, diagram, trace excerpt or result students can interpret on the card.
-- State one claim or decision that evidence supports.
-- Ask classmates one question about a limitation, surprise or alternative explanation.
-
-Share the cards in one class deck, page or gallery before the lecture so students can prepare questions.
-During the audit, share each team's frozen submission with its assigned reviewers.
-Once staff open the technical work to the class, add links from the cards to the full evidence and frozen source. [Class browsing](specifications/00_introduction.md#browse-other-groups-submissions)
-
-For a live session with all teams, allow time for the following activities.
-
-1. **Team presentations, approximately 68 minutes.** Give each of about 17 teams four minutes, including a brief clarifying question or transition.
-2. **Shared interpretation, approximately 10 minutes.** Collect questions and comparisons during the presentations, then discuss recurring themes or two particularly useful contrasts rather than opening a long question period after every team.
-3. **Phase transition.** Use the remaining planned time and, when useful, part of the 15-minute margin to introduce the next project.
-
-This deliberately gives the presentation-focused lectures a different balance from the other meetings.
-Students can revisit the architecture and fleet chapters when those readings help explain a project result.
-
-If some projects need deeper discussion, rotating spotlight presentations remain an alternative.
-Every team can still provide a short update, while a few teams receive a longer question period because their results expose a useful contrast, failure, or unresolved issue.
-
-If the room supports movement, a demo gallery is another option.
-One member of each trio hosts the project while two visit; rotate through three rounds so everyone hosts and visits.
-A short plenary then brings forward contrasting results or questions that occurred across several teams.
-
-The presentation focus can change by phase:
-
-- **Lecture 4:** one working path, one bounded scalability claim or baseline observation, and one surprise from implementation A;
-- **Lecture 7:** one consequential A–B difference, the evidence for it, and one alternative explanation.
-
-Teams can rotate speakers across the three phases.
-Neither a project card nor a four-minute stage contribution is meant to summarize the whole submission; each gives the class enough shared evidence to notice patterns and decide what deserves discussion.
+During the audit window, teams screen-share the evidence they chose.
+Staff share frozen submissions with assigned reviewers and open the technical work for class browsing after the window closes. [Class browsing](specifications/00_introduction.md#browse-other-groups-submissions)
 
 ## Shared engineering sessions
 

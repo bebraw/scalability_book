@@ -227,7 +227,8 @@ The trace also retains shell-quoting failures in the single-agent attempt and a 
 
 Candidate source archives, configuration, independent validation, resource observations, screenshots and the curated student evidence packet stay under the private `label-comparison-v2/matched-2026-10-23/` directory.
 The packet includes the task, check descriptions, compact execution evidence, outcomes and accounting limits; it excludes reference source, credentials and raw prompts/tool output.
-For the spring 2027 course, staff should rehearse the fleet and prepare the student handout by **19 February 2027**.
+For spring 2027, rehearse the fleet handoff before the Compare briefing at the end of Lecture 6 on **15 February**.
+Prepare the student handout by **19 February**.
 Work through the supplied traces with the published instructions and check that students can use a compact run log to explain a fleet failure. [Spring teaching calendar](spring-2027-course-plan.md#teaching-calendar)
 
 The observations show a trade-off in this task: the fleet used more time and requests and produced a better mobile result, with an incomplete worker handoff and usage gap.

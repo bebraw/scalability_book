@@ -22,51 +22,53 @@ export function renderLectureMarkdown(source: string) {
   return injectBookDiagrams(content, bookDiagrams);
 }
 
-const chapterDecks = [
-  "what-scalability-means",
-  "agent-supported-development",
-  "measurement-and-evidence",
-  "web-architecture",
-  "development-friction",
-  "assumptions-under-pressure",
-  "agent-fleets",
-  "scaling-responses",
-  "engineering-judgment",
+const lectureFiles = [
+  "lecture-01-what-scalability-means.md",
+  "lecture-02-agent-supported-development.md",
+  "lecture-03-measurement-and-evidence.md",
+  "session-04-establish.md",
+  "lecture-05-development-friction.md",
+  "lecture-06-assumptions-under-pressure.md",
+  "session-07-challenge.md",
+  "lecture-08-scaling-responses.md",
+  "lecture-09-engineering-judgment.md",
 ];
 
-export async function readLectureDeckSources(directory: string) {
-  const decks = lectures.flatMap(({ number, phase }) => {
-    const prefix = `lecture-${String(number).padStart(2, "0")}-`;
+export async function readLectureSources(directory: string) {
+  const sources = lectures.flatMap(({ number, phase }) => {
     const url = `/slides/lecture-${number}/`;
-    const chapter = {
+    const filename = lectureFiles[number - 1]!;
+    const session = {
       number,
       phase,
-      filename: `${prefix}${chapterDecks[number - 1]}.md`,
+      filename,
+      isDeck: filename.startsWith("lecture-"),
       url,
     };
-    if (number !== 1) return [chapter];
+    if (number !== 1) return [session];
     return [
       {
         number,
         phase,
-        filename: `${prefix}orientation.md`,
+        filename: "lecture-01-orientation.md",
+        isDeck: true,
         url: `${url}orientation/`,
       },
-      chapter,
+      session,
     ];
   });
   const files = new Set(
     (await readdir(directory)).filter((name) =>
-      /^lecture-\d{2}-.+\.md$/.test(name),
+      /^(?:lecture|session)-\d{2}-.+\.md$/.test(name),
     ),
   );
-  for (const { filename } of decks) {
+  for (const { filename } of sources) {
     if (!files.delete(filename))
-      throw new Error(`Missing lecture deck: ${filename}`);
+      throw new Error(`Missing lecture material: ${filename}`);
   }
   if (files.size)
-    throw new Error(`Unmapped lecture decks: ${[...files].join(", ")}`);
-  return decks;
+    throw new Error(`Unmapped lecture material: ${[...files].join(", ")}`);
+  return sources;
 }
 
 export function renderStudentDeck(source: string, lecture: number) {
@@ -123,29 +125,27 @@ export function renderStudentDeck(source: string, lecture: number) {
 export async function readLectureSlidePages(
   directory: string,
 ): Promise<SlidePage[]> {
-  const sources = await readLectureDeckSources(directory);
-  const decks = await Promise.all(
-    sources.map(async ({ filename, number, phase, url }) => {
-      const { title, content } = renderStudentDeck(
-        await readFile(path.join(directory, filename), "utf8"),
-        number,
+  const sources = await readLectureSources(directory);
+  const pages = await Promise.all(
+    sources.map(async (entry) => {
+      const source = await readFile(
+        path.join(directory, entry.filename),
+        "utf8",
       );
-      return {
-        number,
-        phase,
-        title,
-        url,
-        content,
-      };
+      if (entry.isDeck)
+        return { ...entry, ...renderStudentDeck(source, entry.number) };
+      const title = source.match(/^# (.+)$/m)?.[1];
+      if (!title) throw new Error(`Missing session title: ${entry.filename}`);
+      return { ...entry, title, content: renderLectureMarkdown(source) };
     }),
   );
   const groups = phases.map(
     ({ name: phase }) =>
-      `<h2>${phase}</h2><ul>${decks
-        .filter((deck) => deck.phase === phase)
+      `<h2>${phase}</h2><ul>${pages
+        .filter((page) => page.phase === phase)
         .map(
-          (deck) =>
-            `<li><a href="${deck.url}">${escapeHtml(deck.title)}</a></li>`,
+          (page) =>
+            `<li><a href="${page.url}">${escapeHtml(page.title)}</a></li>`,
         )
         .join("")}</ul>`,
   );
@@ -154,20 +154,20 @@ export async function readLectureSlidePages(
       title: "Lecture slides",
       url: "/slides/",
       content:
-        "<h1>Lecture slides</h1><p>Use these draft slides to prepare for class or revisit a lecture. Reopen the same link for the latest version.</p>" +
+        "<h1>Lecture slides and Zoom sessions</h1><p>For lectures 4 and 7, open the session guide to prepare your team’s presentation. The other lectures have draft slides you can revisit after class.</p>" +
         groups.join(""),
     },
-    ...decks.map(({ number, title, url, content }) => {
-      const companionLinks = decks
+    ...pages.map(({ number, title, url, content, isDeck }) => {
+      const companionLinks = pages
         .filter((other) => other.number === number && other.url !== url)
         .map(
-          (other) => `<a href="${other.url}">${escapeHtml(other.title)}</a> · `,
+          (other) => ` · <a href="${other.url}">${escapeHtml(other.title)}</a>`,
         )
         .join("");
       return {
         title,
         url,
-        content: `<p class="chapter-kicker"><a href="/slides/">All lecture slides</a> · ${companionLinks}Draft</p>${content}`,
+        content: `<p class="chapter-kicker"><a href="/slides/">All lecture materials</a>${companionLinks}${isDeck ? " · Draft" : ""}</p>${content}`,
       };
     }),
   ];

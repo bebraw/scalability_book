@@ -125,3 +125,19 @@ Add the audit evidence, your response to the audit of A, and the completed index
 [Establish checklist](https://scalableweb.dev/project/establish/) · [Submission stages](https://scalableweb.dev/project/introduction/#submit-each-phase-in-stages)
 
 <!-- [Sources] specifications/01_establish.md; specifications/00_introduction.md#submit-each-phase-in-stages; specifications/project_procedures.md#submit-one-evidence-bundle-per-phase -->
+
+---
+
+# Challenge · What will you test in B?
+
+On **1 February**, start a fresh tracker with the approved small model and one coding agent at a time.
+Bring A’s specification and decision log.
+Build B’s code in a clean directory.
+
+Choose one design decision you want to test.
+If two clients start the same work item at once, what state and event history should you see?
+
+Repeat A’s baseline and primary pressure on B.
+Which observation would make you revise your design? [Challenge brief](https://scalableweb.dev/project/challenge/)
+
+<!-- [Sources] specifications/02_challenge.md#starting-conditions; specifications/02_challenge.md#apply-runtime-pressure; specifications/project_procedures.md#start-each-implementation-fresh -->

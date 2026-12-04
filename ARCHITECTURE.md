@@ -89,10 +89,12 @@ The [course diary guide](docs/course-diary.md) and [starter vault](docs/diary-pi
 The numbered phase folders sort in teaching order.
 Each contains a phase overview and three Markdown notes named by lecture number and topic.
 Obsidian creates `Attachments/` in the phase folder when the student first pastes an attachment into a lecture note.
-Each lecture note links to the corresponding [draft slide deck](slides/README.md) and [self-study module](study/README.md).
+Each lecture note links to its [lecture materials](slides/README.md) and [self-study module](study/README.md).
 The [core Obsidian template](docs/diary-pilot/Templates/Exercise%20note.md) lets students keep a question in its own Markdown file.
 The [Base](docs/diary-pilot/My%20exercise%20notes.base) lists tagged exercise notes with their folder, date and finding.
-The site builds the student slide pages from the versioned lecture decks at stable numbered URLs, so revising a deck requires no changes to a student's vault.
+The numbered URLs under `/slides/` stay stable for existing vaults.
+Lectures 4 and 7 open instructions for the Zoom team presentations.
+The other lectures open the student edition of the versioned slide deck.
 The site build [packages the vault and a plugin-only update](scripts/lib/course-diary-download.ts) with the same bundled [desktop Obsidian plugin](packages/obsidian-course-diary/).
 The student's files own diary entries and private portfolio drafts.
 The plugin uses the active note and selected excerpt to identify the reading for discussion and the lecture for portfolio preparation.

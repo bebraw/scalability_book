@@ -1,6 +1,10 @@
-# Lecture 4 · Architecture
+# Lecture 4 · Establish presentations and web architecture
 
 [Challenge overview](Challenge%20Overview.md)
+
+Before the Zoom session, choose a working path in implementation A and one result that surprised your team.
+In your breakout room, show the path and its evidence.
+A teaching assistant will facilitate as teams present and discuss each other's findings. [Zoom session guide](https://scalableweb.dev/slides/lecture-4/)
 
 Which observation in an A presentation would you carry into an architectural choice for B?
 What might work differently in your project? [Reading](https://scalableweb.dev/chapters/architecture/)
@@ -30,4 +34,4 @@ One possible entry follows.
 
 [Optional discussion · When two teams say “closed”](https://scalableweb.dev/chapters/architecture/#when-two-teams-say-closed)
 
-[Lecture slides (draft)](https://scalableweb.dev/slides/lecture-4/) · [Optional self-study](https://scalableweb.dev/learn/pilot/architecture/)
+[Optional self-study](https://scalableweb.dev/learn/pilot/architecture/)

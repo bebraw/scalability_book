@@ -135,4 +135,21 @@ In B, the response may still be a design hypothesis.
 
 What else could explain the difference between A and B?
 
-<!-- [Sources] lecture_plan.md#7-challenge-presentations-and-compare-launch; specifications/02_challenge.md#apply-runtime-pressure; specifications/00_introduction.md#submit-each-phase-in-stages -->
+<!-- [Sources] lecture_plan.md#7-challenge-presentations; specifications/02_challenge.md#apply-runtime-pressure; specifications/00_introduction.md#submit-each-phase-in-stages -->
+
+---
+
+# Compare · How will you check the handoff?
+
+On **1 March**, start C in a clean directory.
+Use two independent agent runs in sequence.
+
+**First run.** Implement a work-item transition.
+Hand over the revision and the expected state and event history.
+
+**Second run.** Exercise the transition through the running tracker.
+If the event is missing, correct the revision, rerun the check and have a teammate decide whether to accept it.
+
+How did time and review effort compare with B? [Compare brief](https://scalableweb.dev/project/compare/)
+
+<!-- [Sources] specifications/03_compare.md#what-did-the-fleet-build; specifications/03_compare.md#what-did-delegation-change -->

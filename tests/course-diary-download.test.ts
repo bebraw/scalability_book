@@ -21,7 +21,7 @@ const chapterSlugs = [
   "recap",
 ];
 
-test("setup, slides and self-study links open the matching lecture on the book that supplied the vault", async (t) => {
+test("setup and lecture materials open on the book that supplied the vault", async (t) => {
   const tmp = await mkdtemp(path.join(tmpdir(), "course-diary-origin-"));
   t.after(() => rm(tmp, { recursive: true, force: true }));
   const study = JSON.parse(await readFile("study/pilot/course.json", "utf8"));
@@ -47,7 +47,9 @@ test("setup, slides and self-study links open the matching lecture on the book t
       start.includes("(01%20-%20Establish/Lecture%201%20-%20Scalability.md)"),
     );
     assert.ok(start.includes("(https://obsidian.md/help/plugins/web-viewer)"));
-    assert.ok(start.includes(`[All lecture slides](${origin}/slides/)`));
+    assert.ok(
+      start.includes(`[Lecture slides and session guides](${origin}/slides/)`),
+    );
     assert.ok(
       note("01 - Establish/Lecture 1 - Scalability.md").includes(
         `[Reading](${origin}/chapters/what-is-scalability/)`,
@@ -77,7 +79,7 @@ test("setup, slides and self-study links open the matching lecture on the book t
           `${origin}/slides/lecture-${lecture.number}/`,
           `${origin}/learn/pilot/${study.modules[lecture.number - 1].id}/`,
         ]),
-        `${lecture.path} opens its own chapter, slides and self-study activity`,
+        `${lecture.path} opens its own chapter, session materials and self-study activity`,
       );
     }
   }

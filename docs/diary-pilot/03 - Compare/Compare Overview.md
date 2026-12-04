@@ -1,6 +1,6 @@
 # Compare
 
-- [Lecture 7 · Comparing A and B and planning the fleet](Lecture%207%20-%20Agent%20fleets.md)
+- [Lecture 7 · Comparing A and B (Zoom)](Lecture%207%20-%20Agent%20fleets.md)
 - [Lecture 8 · Scaling responses](Lecture%208%20-%20Scaling%20responses.md)
 - [Lecture 9 · Engineering judgment](Lecture%209%20-%20Engineering%20judgment.md)
 

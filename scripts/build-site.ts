@@ -467,7 +467,7 @@ for (const page of await readLectureSlidePages(path.join(root, "slides"))) {
     `${page.url.slice(1)}index.html`,
     renderer.renderLayout({
       title: `${page.title} - ${config.title}`,
-      description: "Draft lecture slides for preparation and review.",
+      description: "Course materials for lecture preparation and review.",
       currentUrl: page.url,
       scripts: developmentScripts,
       children: `<main id="content" class="chapter-main guide-main"><article class="prose lecture-slides">${page.content}</article></main>`,

@@ -312,7 +312,8 @@ The **Published links** workflow sets `STARTER_BOOK_ORIGIN` to `http://127.0.0.1
 When testing a preview, follow the illustrated setup guide link from the extracted starter, then open the reading, slide deck and self-study module from **01 - Establish → Lecture 1 - Scalability**.
 Open the separate welcome presentation in that note as well.
 All five links should open on the same preview.
-To check slide revisions locally, open a lecture from `/slides/`, edit its [Markdown deck](../slides/README.md) and reload the numbered page after the development build completes.
+To check a slide revision locally, open its lecture from `/slides/`, edit the [Markdown deck](../slides/README.md) and reload the numbered page after the development build completes.
+For Lectures 4 and 7, follow the corresponding diary links and check that the numbered pages show the Zoom presentation instructions.
 The book review URL appears in the plugin before the local TA starts.
 Download contents and plugin behavior have focused tests in the unit suite. [ADR-066](adrs/implemented/ADR-066-keep-course-diaries-in-obsidian.md) records diary ownership, and [ADR-067](adrs/implemented/ADR-067-use-the-diary-plugin-for-course-discussion.md) covers the desktop plugin runtime and peer handoff.
 

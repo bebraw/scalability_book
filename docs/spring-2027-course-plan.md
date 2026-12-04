@@ -6,7 +6,9 @@ The lecture dates are booked.
 Staff preparation and feedback dates below are working targets for the first run. [January and February bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158) · [Aalto academic calendar](https://www.aalto.fi/en/student-guide/academic-calendar)
 
 Teams build the same Work Activity Tracker three times.
-They present **Establish** and **Challenge** live when the class is about to start the next build.
+The lecturer introduces **Challenge** at the end of Lecture 3 and **Compare** at the end of Lecture 6.
+In Lectures 4 and 7, teams present **Establish** and **Challenge** live on Zoom.
+Each of the four TAs leads a breakout room where up to five teams present and discuss one another’s results.
 For **Compare**, each team records a **10–15 minute presentation** after the final lecture.
 That leaves Lecture 9 available to discuss what the teams learned, and gives teams time to consider the peer audit before recording. [Project introduction](../specifications/00_introduction.md)
 
@@ -17,6 +19,7 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 ## Before the first lecture
 
 - **Fri 11 Dec 2026.** Agree who handles group formation, technical support and grading.
+  Schedule all four TAs for the Zoom sessions on 1 February and 1 March.
   Prepare the Establish group assignment and private portfolio assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
   In the diary ZIP for this run, add the portfolio assignment’s published name and direct link to **Start here**, **Establish Overview** and **04-Portfolio**.
   Repeat for Challenge and Compare as their assignments open.
@@ -29,6 +32,7 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 - **Mon 21 Dec.** Publish the assessment criteria in the MyCourses syllabus, including the agreed late-work rule and how to request an extension.
   This is three weeks before Lecture 1. Explain the rule again at the opening lecture. [Aalto syllabus timing](https://www.aalto.fi/en/programme-directors-handbook/curriculum-information-about-study-units-and-study-unit-implementations) · [Aalto assessment guidance](https://www.aalto.fi/en/teachers-handbook/learning-assessment-at-aalto-university)
 - **Fri 8 Jan 2027.** Publish the teaching calendar, submission links and remote participation arrangements.
+  Identify Lectures 4 and 7 as online and post the Zoom joining details in MyCourses.
   Test the approved Establish model, access, cost policy and fallback.
   Starting from the student view of MyCourses, find the first reading, optional practice, required project evidence and next deadline.
   Walk through the first lecture using those links. [Course environment sheet](../specifications/course_environment.md) · [First-lecture preparation](course-system.md#prepare-the-first-lecture)
@@ -65,32 +69,41 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 
 ## Teaching calendar
 
-| Monday                   | In the room                                                                                                  | Work around the lecture                                                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| 11 Jan · 1               | Introduce the tracker and grading, help students find teammates and save the opening scalability word cloud. | Teams try their first agent session with staff support and students record their response to the cache question.            |
-| 18 Jan · 2               | Use a coding-agent example to practise deciding whether a change works.                                      | Teams get A running with one large-model agent and demonstrate a repeatable check, with TAs helping resolve setup problems. |
-| 25 Jan · 3               | Interpret benchmark results and decide which claims the measurements support.                                | Teams finish A's baseline while staff assign reviewers, arrange the live presentations and verify the small-model setup.    |
-| 1 Feb · 4                | Teams present A live and use their baseline observations to frame Challenge.                                 | Teams audit an assigned frozen A and begin a fresh build B with one small-model agent.                                      |
-| 8 Feb · 5                | Revisit an Establish prediction and examine a development bottleneck the teams encountered.                  | Staff return A feedback in time for teams to use it on B.                                                                   |
-| 15 Feb · 6               | Benchmark the same operation on a peer’s frozen A and the team’s own frozen A.                               | Teams check an agent’s explanation against the peer code, relate the finding to B and run B’s pressure and recovery checks. |
-| 22 Feb · Assessment week | No lecture.                                                                                                  | Teams can submit B early if they wish.                                                                                      |
-| 1 Mar · 7                | Teams present B live, explain one consequential A–B difference and hear the brief for Compare.               | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
-| 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                          | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
-| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                | Reviewers audit C and students can include the closing reflection in their private portfolios.                              |
+| Monday                   | During class                                                                                                                   | Work around the lecture                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 11 Jan · 1               | Introduce the tracker and grading, help students find teammates and save the opening scalability word cloud.                   | Teams try their first agent session with staff support and students record their response to the cache question.            |
+| 18 Jan · 2               | Use a coding-agent example to practise deciding whether a change works.                                                        | Teams get A running with one large-model agent and demonstrate a repeatable check, with TAs helping resolve setup problems. |
+| 25 Jan · 3               | Interpret benchmark results, then use the final 15 minutes to introduce Challenge and show what teams can carry from A into B. | Teams finish A’s baseline while staff assign reviewers and arrange the Zoom presentations.                                  |
+| 1 Feb · 4                | On **Zoom**, teams present their baselines and discuss which architectural decisions could explain the results.                | Teams audit an assigned frozen A and begin a fresh build B with one small-model agent.                                      |
+| 8 Feb · 5                | Revisit an Establish prediction and examine a development bottleneck the teams encountered.                                    | Staff return A feedback in time for teams to use it on B.                                                                   |
+| 15 Feb · 6               | Benchmark the two frozen A builds, then use the final 15 minutes to introduce Compare with a worked fleet handoff.             | Teams check an agent’s explanation against the peer code, relate the finding to B and run B’s pressure and recovery checks. |
+| 22 Feb · Assessment week | No lecture.                                                                                                                    | Teams can submit B early if they wish.                                                                                      |
+| 1 Mar · 7                | On **Zoom**, teams present an A–B difference and discuss what evidence could distinguish competing explanations.               | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
+| 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                                            | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
+| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                                  | Reviewers audit C and students can include the closing reflection in their private portfolios.                              |
 
 Keep the assessment week free of course deadlines.
+
+Before each Zoom session, assign every team a room and a turn.
+Publish the order and slot length in MyCourses so teams know how much time to leave for questions.
+At full enrollment, 60 students in trios means 20 teams.
+Assign five teams to each TA, giving each team 14 minutes in the 70-minute breakout block.
+With fewer teams, distribute them evenly across the four rooms.
+The lecturer hosts the main room and leads the debrief using examples the TAs bring back from their rooms. [Presentation timetable and TA prompts](../lecture_plan.md#project-presentations)
 
 Before Lecture 6, check that each team can reopen the Establish submission it audited in early February and run its own frozen A alongside it.
 Have another frozen build or a runnable staff reference ready for blocked access.
 This comparison uses released Establish work while teams are still building B. [Challenge activity](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation)
 
-At the start of each phase, give teams time to make one small change with the assigned model and their chosen harness and run its check.
+Before Lecture 3, verify the small-model setup so the lecturer can walk teams through the first steps for B.
+At the start of each build, give teams time to make one small change with the assigned model and their chosen harness and run its check.
 In week one, help teams run the [first Establish session](../specifications/01_establish.md#your-first-session-with-a-coding-agent) and check their own workspace after a restart.
 In Compare, use two independent agent runs in sequence and help teams check the handoff.
-For the live presentations, teams can use a result or screenshot from their existing evidence index as a project card.
+For the Zoom presentations, teams can share their running application or a result from their existing evidence index.
 
-Compare has the largest project allocation at **39 hours per student**, with two weeks from launch to source freeze.
-By **19 February**, staff should rehearse the fleet, prepare the matched traces and test one simple deployment route so teams can start building on 1 March.
+Compare has the largest project allocation at **39 hours per student**, with two weeks from the start of build C on **1 March** to its source freeze on **15 March**.
+Rehearse the fleet handoff before the **15 February** briefing.
+By **19 February**, prepare the matched traces and test one simple deployment route for teams to use in March.
 Check that students can use a compact run log to explain a fleet failure and can analyze the supplied traces with the published instructions. [Course workload](../course_plan.md#workload) · [Compare brief](../specifications/03_compare.md#what-to-do-and-submit)
 
 During Lecture 9, ask “What is scalability to you?” a second time and collect the new word cloud before revealing January's.
@@ -135,9 +148,9 @@ The other reports that p95 fell for completed responses, both runs served 18 of 
 Compare the marks and the feedback each marker would give.
 What evidence would the first team need to support its claim? [Lecture 3 case](https://scalableweb.dev/chapters/benchmarking/#which-requests-counted) · [Project rubric](../specifications/grading.md#common-criteria-20-points)
 
-With 50 students in about 17 teams, allow for 51 group projects and up to 450 lecture entries across 150 private portfolios.
-At that size, Lectures 4 and 7 would host 34 live presentations between them.
-The 17 Compare recordings would take 2 hours 50 minutes to 4 hours 15 minutes to watch before giving feedback.
+With 60 students in 20 trios, allow for 60 group projects and up to 540 lecture entries across 180 private portfolios.
+Each Zoom session would host 20 team presentations across its breakout rooms.
+The 20 Compare recordings would take 3 hours 20 minutes to 5 hours to watch before giving feedback.
 During the rehearsal, time how long it takes to find the evidence and give feedback on one consequential claim.
 If teams struggle to explain what their measurements support, show an example from a different domain before the next hand-in.
 

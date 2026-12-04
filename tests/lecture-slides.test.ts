@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  readLectureSources,
   readLectureSlidePages,
   renderStudentDeck,
 } from "../scripts/lib/lecture-slides.ts";
@@ -56,7 +57,6 @@ test("the chapter moves from students’ words through the two systems and four 
   for (const { url, content } of pages.slice(1)) {
     assert.ok(index.includes(`href="${url}"`));
     assert.match(content, /href="\/slides\/"/);
-    assert.match(content, /Draft/);
     assert.doesNotMatch(
       content,
       /\[Sources\]|in-class-only|<!--|paragraph-comment-button|marp: true/,
@@ -64,7 +64,7 @@ test("the chapter moves from students’ words through the two systems and four 
   }
 });
 
-test("the Lecture 1 orientation leads to the chapter while existing lecture links keep their decks", async () => {
+test("the Lecture 1 orientation leads to the chapter and the index retains every numbered lecture", async () => {
   const pages = await readLectureSlidePages("slides");
   const index = pages.find(({ url }) => url === "/slides/")!;
   const orientationUrl = "/slides/lecture-1/orientation/";
@@ -107,6 +107,34 @@ test("the Lecture 1 orientation leads to the chapter while existing lecture link
     );
   assert.match(slideSections(orientation.content).at(-1)!, /Ask a question/i);
   assert.doesNotMatch(orientation.content, /keep the cache|two starts/i);
+});
+
+test("the project briefs close lectures 3 and 6, and the Zoom presentation guides stay online", async () => {
+  const pages = await readLectureSlidePages("slides");
+  for (const [number, presenting, reading, nextPhase] of [
+    [4, "Establish", "architecture", "challenge"],
+    [7, "Challenge", "agent-fleets", "compare"],
+  ] as const) {
+    const page = pages.find(({ url }) => url === `/slides/lecture-${number}/`)!;
+    assert.ok(page.title.includes(`${presenting} presentations on Zoom`));
+    assert.match(page.content, /breakout room/);
+    assert.ok(page.content.includes(`href="/chapters/${reading}/"`));
+    assert.doesNotMatch(page.content, /Draft/);
+    const precedingDeck = pages.find(
+      ({ url }) => url === `/slides/lecture-${number - 1}/`,
+    )!;
+    const closingSlide = slideSections(precedingDeck.content).at(-1)!;
+    assert.ok(closingSlide.includes(`href="/project/${nextPhase}/"`));
+  }
+  const sources = await readLectureSources("slides");
+  assert.deepEqual(
+    sources.filter((source) => source.isDeck).map((source) => source.number),
+    [1, 1, 2, 3, 5, 6, 8, 9],
+  );
+  for (const source of sources.filter((source) => source.isDeck)) {
+    const page = pages.find(({ url }) => url === source.url)!;
+    assert.match(page.content, /Draft/);
+  }
 });
 
 test("a reused book figure reaches the student deck with its drawing and accessible description", () => {

@@ -81,18 +81,26 @@ Keep a backup of your folder and recordings. [Diary and participation criteria](
 
 ### Use the slides before and after class
 
-In your lecture note, choose **Lecture slides (draft)** to open the current deck.
+For lectures 1–3, 5, 6, 8 and 9, choose **Lecture slides (draft)** in your lecture note to open the current deck.
 The Lecture 1 note also links to the **Course welcome and project launch** presentation for grading, group formation and course links.
-For later lectures, skim the slides before class and write down one question you want to bring.
+Skim the slides before class and write down one question you want to bring.
 After class, return to that question and add one observation that helped you answer it.
-For a presentation session, that might be a measurement another team showed.
 Choose **Optional self-study** if you want to try an exercise on your own.
 
 The slides are drafts.
 Reopening the same link brings up the latest published version.
 To save a particular slide on desktop, point at its heading, right-click the **#** that appears and copy the link.
 Paste it beside your question in the diary.
-You can also choose a lecture from the slide index. [All lecture slides](/slides/)
+You can also choose a lecture by number. [Lecture slides and session guides](/slides/)
+
+### Prepare for the Zoom presentations
+
+Lectures 4 and 7 meet on Zoom.
+Open **Zoom session guide** in the corresponding lecture note.
+Your team will present to the other teams in your breakout room, with a teaching assistant facilitating the discussion.
+For Lecture 4, bring a working path and an observation from implementation A.
+For Lecture 7, bring evidence of one difference between A and B.
+After the discussion, use your lecture note to record a question another team raised or an observation that changed what you want to try next.
 
 ### Read the chapter beside your note (optional)
 

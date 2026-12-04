@@ -23,10 +23,11 @@ A few sentences in your own words, or a reference to an audio or video entry, ca
 
 ## Before and after class
 
-Each lecture note links to its draft slides and an optional self-study activity.
-For later lectures, skim the slides before class and jot down one question you want to bring.
-After class, revisit your question and add one observation from a demonstration, a team presentation or your project that helped you answer it.
-Reopen the same slide link to see revisions as the course progresses. [All lecture slides](https://scalableweb.dev/slides/)
+For lectures 4 and 7, open **Zoom session guide** in your lecture note.
+Bring evidence from your team’s project to present and discuss with other teams and a teaching assistant in your breakout room.
+For other lectures, open **Lecture slides (draft)** and jot down one question you want to bring.
+After class, add an observation from a demonstration, a team presentation or your project that helped you answer a question.
+Each note also links to an optional self-study activity. [Lecture slides and session guides](https://scalableweb.dev/slides/)
 
 ## Keep an optional exercise
 

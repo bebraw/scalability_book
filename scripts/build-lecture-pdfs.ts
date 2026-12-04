@@ -1,10 +1,10 @@
 // @ts-nocheck
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 import {
-  readLectureDeckSources,
+  readLectureSources,
   renderLectureMarkdown,
 } from "./lib/lecture-slides.ts";
 
@@ -19,7 +19,9 @@ async function main() {
   await mkdir(outputDir, { recursive: true });
 
   try {
-    const sources = await readLectureDeckSources(sourceDir);
+    const sources = (await readLectureSources(sourceDir)).filter(
+      (source) => source.isDeck,
+    );
 
     const browser = await chromium.launch({ headless: true });
     try {
@@ -90,6 +92,13 @@ async function main() {
       }
     } finally {
       await browser.close();
+    }
+    const exported = new Set(
+      sources.map(({ filename }) => filename.replace(/\.md$/, ".pdf")),
+    );
+    for (const filename of await readdir(outputDir)) {
+      if (/^lecture-\d{2}-.+\.pdf$/.test(filename) && !exported.has(filename))
+        await rm(path.join(outputDir, filename));
     }
   } finally {
     await rm(tempDir, { force: true, recursive: true });

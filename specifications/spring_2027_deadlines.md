@@ -14,7 +14,15 @@ All dates are in **2027** and all times are **Helsinki time**.
 | Team · final technical evidence and audit response | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
 | Each student · private portfolio                   | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
 
-**Presentations.** Teams present A in Lecture 4 on 1 February and B in Lecture 7 on 1 March, during the 10\:15–12\:00 class.
+**Project briefings.** The lecturer introduces Challenge at the end of Lecture 3 on **25 January** and Compare at the end of Lecture 6 on **15 February**. [Challenge briefing](/slides/lecture-3/#challenge-what-will-you-test-in-b) · [Compare briefing](/slides/lecture-6/#compare-how-will-you-check-the-handoff)
+
+**Live presentations on Zoom.** [Present A in Lecture 4](/slides/lecture-4/) on **1 February** and [present B in Lecture 7](/slides/lecture-7/) on **1 March**, both during the 10\:15–12\:00 class.
+Find the Zoom link, breakout room and presentation order in MyCourses.
+Each team takes a turn in its room and discusses its evidence with the other teams and a teaching assistant.
+For A, show one baseline result and what it tells you.
+For B, show one important difference from A and ask what else might explain it.
+You can share your running build, a diagram or a measurement from your evidence index.
+
 For C, record a **10–15 minute team reflection** after Lecture 9 and the peer audit.
 Link it from the final technical evidence due on 22 March.
 

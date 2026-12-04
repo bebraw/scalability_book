@@ -14,6 +14,8 @@ If you try the [simulated benchmark lab](https://scalableweb.dev/chapters/benchm
 Choose **Capture demo result**, review the values, then choose **Copy demo result** and paste it here.
 What did the displayed p95 tell you about the requests in this run?
 
+During the closing introduction to Challenge, look for the measurements you’ll repeat on B, the fresh build with one small-model agent. [Challenge brief](https://scalableweb.dev/project/challenge/)
+
 ## If you choose a practice exercise
 
 Try [Calculate the average and the tail](https://scalableweb.dev/chapters/benchmarking/#exercise-measurement-prediction) or another measurement question.
