@@ -33,6 +33,10 @@ export async function renderStudioHandout(file: string) {
   const content = (renderHandout(deck) as string)
     .replaceAll('href="https://scalableweb.dev/', 'href="/')
     .replace('href="/slides.css"', 'href="/slides/studio/slides.css"')
+    .replace(
+      "</head>",
+      '<link rel="stylesheet" href="/slides/studio/course.css"></head>',
+    )
     .replace('<script type="module" src="/slides.mjs"></script>', "")
     .replace(
       /<button id="print-slides"[^]*?<\/noscript>/,

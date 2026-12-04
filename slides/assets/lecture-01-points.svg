@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title description">
+  <title id="title">Where the 153 points come from</title>
+  <desc id="description">Three group projects contribute 90 points, participation and diary 27, and self- and peer-assessment 36. Bars share the same scale.</desc>
+  <g font-family="system-ui, sans-serif" font-size="34" fill="#17201d">
+    <text y="44">Three group projects</text>
+    <text x="900" y="44" text-anchor="end" font-weight="700">90</text>
+    <text y="184">Participation and diary</text>
+    <text x="900" y="184" text-anchor="end" font-weight="700">27</text>
+    <text y="324">Self- and peer-assessment</text>
+    <text x="900" y="324" text-anchor="end" font-weight="700">36</text>
+  </g>
+  <g fill="#d8ded8">
+    <rect y="64" width="900" height="26"/>
+    <rect y="204" width="900" height="26"/>
+    <rect y="344" width="900" height="26"/>
+  </g>
+  <g fill="#0f766e">
+    <rect y="64" width="900" height="26"/>
+    <rect y="204" width="270" height="26"/>
+    <rect y="344" width="360" height="26"/>
+  </g>
+</svg>

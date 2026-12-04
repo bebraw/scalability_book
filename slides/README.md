@@ -34,6 +34,10 @@ Both the student page and the offline PDF render the diagram from the book sourc
 
 Edit `lecture-01-orientation.md` and `lecture-01-what-scalability-means.md` here.
 These are the sources for the projector, PDF and HTML, with the live pipeline model and poster alongside them.
+Use `layout: split-title` to align a short heading on the teal panel with its explanation on paper.
+Leave the layout unset for wide demos that need the whole canvas.
+Literata is embedded in the PDFs; install Literata on the projection computer for the same live headings (Georgia is the fallback).
+The handout uses the site's web font and keeps a single reading column on phones.
 Keep slide IDs and published heading anchors stable.
 Use Studio's `publication.body`, `publication.explanation` or `publication.omit` for differences in the reading edition.
 Presenter notes are available in the authoring source; both student exports exclude them.
@@ -45,7 +49,7 @@ Presenter notes are available in the authoring source; both student exports excl
    The two existing Lecture 1 routes now serve Studio's static handouts and link the corresponding `slides.pdf`.
    Neither the site build nor the export reads the teaching vault.
 4. For class, copy the two reviewed sources into the teaching vault's `Lectures/Scalable Web Development/Presentations/` as `01A Course welcome and project launch.md` and `01 Course introduction and scalability.md`, respectively.
-   Copy `lecture-01-saturation.html` and `lecture-01-saturation.svg` beside them.
+   Copy `lecture-01-saturation.html`, `lecture-01-saturation.svg` and the referenced files in `assets/` beside them, preserving their relative paths.
    Edit the repository sources for the next revision.
 
 The [slide exporter pin](exporter.json) is independent of the self-study pin.

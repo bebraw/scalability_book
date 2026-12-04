@@ -7,13 +7,19 @@ version: 1
 title: "Lecture 1A: Course welcome and project launch"
 start: l01-orientation
 theme:
-  background: "#ffffff"
-  text: "#202020"
-  muted: "#616161"
-  accent: "#e6e6e6"
-  headingFont: Georgia, serif
-  bodyFont: Arial, sans-serif
-  codeFont: Menlo, monospace
+  background: "#f8f6f0"
+  text: "#17201d"
+  muted: "#53635d"
+  accent: "#134e4a"
+  headingFont: Literata, Georgia, serif
+  bodyFont: system-ui, sans-serif
+  codeFont: ui-monospace, Menlo, monospace
+  headerRule: false
+  footerRule: false
+pdf:
+  fonts:
+    - family: Literata
+      source: ./assets/literata-latin.woff2
 ```
 
 ## Slide: Designing and Building Scalable Web Applications
@@ -21,6 +27,7 @@ theme:
 ```yaml
 id: l01-orientation
 type: title
+layout: split-title
 chapter: Course welcome
 source: Course plan
 next: l01-staff
@@ -43,6 +50,7 @@ Sources: course_plan.md; specifications/00_introduction.md
 ```yaml
 id: l01-staff
 type: material
+layout: split-title
 chapter: Course welcome
 source: CS-E4770 in MyCourses
 next: l01-concept-07
@@ -68,6 +76,7 @@ Sources: site.config.jsonc; specifications/course_environment.md#publish-the-cou
 ```yaml
 id: l01-concept-07
 type: material
+layout: split-title
 chapter: Course welcome
 source: Three-project brief
 next: l01-assessment
@@ -96,21 +105,36 @@ Sources: specifications/00_introduction.md#three-projects-one-application; speci
 ```yaml
 id: l01-assessment
 type: material
+layout: split-title
+chapter: Course welcome
+source: Grading rubric
+next: l01-grade-scale
+```
+
+![Of 153 points, three group projects contribute 90, participation and diary 27, and self- and peer-assessment 36.](./assets/lecture-01-points.svg)
+
+Each project is worth 30 points.
+Each phase’s self- and peer-assessment is worth 12.
+
+<!-- speaker-notes -->
+
+Minutes 18–32 cover points, grades and individual assessment.
+Introduce the three components before explaining the two minimums.
+
+## Slide: How do points become a grade?
+
+```yaml
+id: l01-grade-scale
+type: material
+layout: split-title
 chapter: Course welcome
 source: Grading rubric
 next: l01-self-and-peer
 ```
 
-**90** · Three group projects.
-Earn at least 10/30 on each.
+Earn at least **10/30 on each project** and submit diary entries for at least **7 of 9 lectures**.
 
-**27** · Participation and diary.
-Submit entries for at least 7 of 9 lectures.
-
-**36** · Self- and peer-assessment.
-Each phase is worth up to 12 points.
-
-Once you meet both minimums, use your percentage of available points.
+Once you meet both minimums, use your percentage of available points:
 
 **1** at 50% · **2** at 60% · **3** at 70% · **4** at 80% · **5** at 90%\
 [Grading rubric](https://scalableweb.dev/project/grading/)
@@ -130,6 +154,7 @@ Sources: specifications/grading.md#passing-and-final-grade; specifications/gradi
 ```yaml
 id: l01-self-and-peer
 type: material
+layout: split-title
 chapter: Course welcome
 source: Grading rubric
 next: l01-formation
@@ -159,6 +184,7 @@ Sources: specifications/grading.md#self--and-peer-assessment-12-points-per-phase
 ```yaml
 id: l01-formation
 type: material
+layout: split-title
 chapter: Course welcome
 source: Spring 2027 course plan
 next: l01-midpoint-questions
@@ -185,6 +211,7 @@ Sources: docs/spring-2027-course-plan.md#forming-project-groups
 ```yaml
 id: l01-midpoint-questions
 type: question
+layout: split-title
 chapter: Course welcome
 source: Lecture 1 teaching plan
 publication:

@@ -95,10 +95,14 @@ test("the Lecture 1 orientation leads to the chapter and the index retains every
   const gradingSlide = slideSections(orientation.content).find((slide) =>
     slide.includes("153"),
   );
-  assert.ok(gradingSlide, "show the points breakdown with its grade scale");
-  assert.match(gradingSlide, /7 of 9/);
-  assert.match(gradingSlide, /10\/30/);
-  const scale = gradingSlide.replace(/<[^>]+>/g, "");
+  assert.ok(gradingSlide, "show the points breakdown");
+  assert.match(gradingSlide, /90.*27.*36/);
+  const scaleSlide = slideSections(orientation.content).find((slide) =>
+    slide.includes("How do points become a grade?"),
+  )!;
+  assert.match(scaleSlide, /7 of 9/);
+  assert.match(scaleSlide, /10\/30/);
+  const scale = scaleSlide.replace(/<[^>]+>/g, "");
   for (const [index, threshold] of [
     "50%",
     "60%",

@@ -1,0 +1,39 @@
+/* The Studio reading edition keeps a single text column on small screens. */
+:root {
+  --paper: var(--bg);
+  --ink: var(--text);
+  --body-font: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+.intro,
+main,
+.end {
+  width: min(calc(100% - 2.5rem), 48rem);
+}
+.intro {
+  border-color: var(--accent);
+}
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.slide {
+  border-color: var(--border);
+}
+a,
+.eyebrow {
+  color: var(--accent-strong);
+}
+.heading-anchor {
+  font: 0.6em var(--font-ui);
+  vertical-align: middle;
+}
+.slide img {
+  width: min(100%, 36rem);
+  height: auto;
+  margin-inline: 0;
+}

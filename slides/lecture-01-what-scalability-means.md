@@ -7,13 +7,19 @@ version: 1
 title: "Lecture 1B: What scalability means"
 start: l01-opening-cloud
 theme:
-  background: "#ffffff"
-  text: "#202020"
-  muted: "#616161"
-  accent: "#e6e6e6"
-  headingFont: Georgia, serif
-  bodyFont: Arial, sans-serif
-  codeFont: Menlo, monospace
+  background: "#f8f6f0"
+  text: "#17201d"
+  muted: "#53635d"
+  accent: "#134e4a"
+  headingFont: Literata, Georgia, serif
+  bodyFont: system-ui, sans-serif
+  codeFont: ui-monospace, Menlo, monospace
+  headerRule: false
+  footerRule: false
+pdf:
+  fonts:
+    - family: Literata
+      source: ./assets/literata-latin.woff2
 ```
 
 ## Slide: What is scalability to you?
@@ -21,6 +27,7 @@ theme:
 ```yaml
 id: l01-opening-cloud
 type: question
+layout: split-title
 chapter: Establish
 source: Lecture 1 teaching plan
 next: l01-concept-02
@@ -57,6 +64,7 @@ Sources: lecture_plan.md#1-course-introduction-and-a-common-view-of-scalability
 ```yaml
 id: l01-concept-02
 type: material
+layout: split-title
 chapter: Establish
 source: Chapter 1 · What is scalability?
 next: l01-application
@@ -81,6 +89,7 @@ Sources: book/01_establish/01_what_is_scalability.md
 ```yaml
 id: l01-application
 type: material
+layout: split-title
 chapter: Establish
 source: Chapter 1 · Application scalability
 next: l01-development
@@ -103,6 +112,7 @@ Sources: book/01_establish/01_what_is_scalability.md#begin-with-the-goal-that-mu
 ```yaml
 id: l01-development
 type: material
+layout: split-title
 chapter: Establish
 source: Chapter 2 · Development scalability
 next: l01-demand
@@ -125,6 +135,7 @@ Sources: book/00_introduction.md; book/01_establish/02_scalable_development.md
 ```yaml
 id: l01-demand
 type: material
+layout: split-title
 chapter: Establish
 source: Chapter 1 · Demand
 next: l01-data
@@ -148,6 +159,7 @@ Sources: book/01_establish/01_what_is_scalability.md#demand-changes-the-distribu
 ```yaml
 id: l01-data
 type: material
+layout: split-title
 chapter: Establish
 source: Chapter 1 · Data
 next: l01-contributors
@@ -170,6 +182,7 @@ Sources: book/01_establish/01_what_is_scalability.md#data-changes-paths-as-well-
 ```yaml
 id: l01-contributors
 type: material
+layout: split-title
 chapter: Establish
 source: Chapter 1 · Contributors
 next: l01-change
@@ -191,6 +204,7 @@ Sources: book/01_establish/01_what_is_scalability.md#contributors-increase-coord
 ```yaml
 id: l01-change
 type: material
+layout: split-title
 chapter: Establish
 source: Chapter 1 · Change
 next: l01-saturation-demo
@@ -249,6 +263,7 @@ Sources: study/pilot/responses.md; lecture_plan.md
 ```yaml
 id: l01-concept-06
 type: material
+layout: split-title
 chapter: Establish
 source: Establish project brief
 next: l01-final-questions
@@ -278,6 +293,7 @@ Sources: book/01_establish/01_what_is_scalability.md#project-artifact; specifica
 ```yaml
 id: l01-final-questions
 type: question
+layout: split-title
 chapter: Establish
 source: Lecture 1 teaching plan
 publication:

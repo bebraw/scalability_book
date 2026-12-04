@@ -464,6 +464,13 @@ for (const guide of [
 }
 
 const studio = await lectureStudio();
+await writePage(
+  "slides/studio/course.css",
+  [
+    await readFile(path.join(root, "site/styles/theme.css"), "utf8"),
+    await readFile(path.join(root, "slides/reading.css"), "utf8"),
+  ].join("\n"),
+);
 for (const name of ["slides.css", "reveals.css", "identity.css"]) {
   await writePage(
     `slides/studio/${name}`,
