@@ -5,7 +5,7 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v7";
+export const requirementVersion = "2026-12-v8";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -453,6 +453,36 @@ const compareCoreChecklist = {
     ),
   },
 } as const;
+const starterChecklist = {
+  ...compareCoreChecklist,
+  common: compareCoreChecklist.common.map((item) => {
+    if (item.id === "harness")
+      return {
+        ...item,
+        detail:
+          "Use the course project starter’s shared specifications, decision log and phase evidence index. In the phase README, explain setup and automated checks for your chosen stack. Link the agent instructions, specification and decision snapshots, their use in the representative task, and the phase architecture note.",
+      };
+    if (item.id === "effort")
+      return {
+        ...item,
+        detail:
+          "Include the team’s authorship note in the phase evidence index. Record elapsed and active human time, usage, costs or resource observations, gaps and consequential failures. For one task, link the brief, configuration, trace, checks, corrections and acceptance decision.",
+      };
+    return item;
+  }),
+  phases: {
+    ...compareCoreChecklist.phases,
+    establish: compareCoreChecklist.phases.establish.map((item) =>
+      item.id === "a-scope"
+        ? {
+            ...item,
+            detail:
+              "Describe the first working change and what you deferred. Identify the course starter’s source and revision, material changes and inherited assumptions. Record why you kept or replaced its application stack.",
+          }
+        : item,
+    ),
+  },
+} as const;
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
@@ -463,7 +493,8 @@ export const requirementEditions = {
   "2026-12-v4": phaseBriefChecklist,
   "2026-12-v5": phaseBriefChecklist,
   "2026-12-v6": compareCoreChecklist,
-  [requirementVersion]: compareCoreChecklist,
+  "2026-12-v7": compareCoreChecklist,
+  [requirementVersion]: starterChecklist,
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function requirementsFor(course: RunEdition) {

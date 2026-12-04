@@ -36,8 +36,10 @@ Your instructor records any approved replacement activity, adjusted individual r
 
 Every registered team member receives the same project score.
 Each project offers up to **20 points** for common criteria and **10 points** for the phase.
+Reviewers use the starter’s [phase evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase) to find and assess your work, whichever application stack you choose.
 One piece of evidence may support several criteria.
 Within each criterion an accomplishment counts once.
+Reviewers use the authorship note to identify what the team produced, checked and decided when applying these criteria. [Example notes](project_procedures.md#authorship)
 
 ### Common criteria (20 points)
 
@@ -106,6 +108,8 @@ The phase score clears the 10-point minimum.
 Passing the course also depends on the other two project scores, the seven diary entries and the overall points threshold.
 
 ## What earns my individual points?
+
+Use your private portfolio’s [authorship note](project_procedures.md#authorship) to make clear which observations, writing and decisions are yours.
 
 ### Participation and learning diary (3 points per lecture)
 

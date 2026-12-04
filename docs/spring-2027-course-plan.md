@@ -23,8 +23,10 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
   Prepare the Establish group assignment and private portfolio assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
   In the diary ZIP for this run, add the portfolio assignment’s published name and direct link to **Start here**, **Establish Overview** and **04-Portfolio**.
   Repeat for Challenge and Compare as their assignments open.
-- **During the December pilot.** Ask the pilot student to try the optional project starter, from setup to checking that a newly created workspace survives a restart.
+- **During the December pilot.** Ask the pilot student to work through the project starter, from setup to recording the workspace restart check in the Establish evidence index.
   Note where they need help understanding the task or checking the result, and use that observation to revise the first-week instructions. [Project starter](../course-tools/project-starter/README.md)
+  Try the [authorship note](../specifications/project_procedures.md#authorship) on one completed section.
+  Ask a TA to identify the student’s contribution from the note, then compare their reading with the student’s account.
 - **Fri 18 Dec.** Rehearse one Establish hand-in in MyCourses with fictional teams.
   Have one team submit, its assigned reviewers download that exact revision and return an audit, and a classmate try to open it before and after the audit window closes.
   Have a student open the distributed diary ZIP, follow its Establish link through Aalto sign-in, submit a private portfolio and check the returned staff feedback.

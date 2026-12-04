@@ -117,13 +117,13 @@ test.describe("project specification", () => {
     });
   });
 
-  test("offers a self-contained starter from the project introduction", async ({
+  test("publishes the required starter while preserving the previous edition", async ({
     page,
     request,
   }) => {
     await page.goto("/project/introduction/");
     const link = page.getByRole("link", {
-      name: /Download project starter/,
+      name: /Required reporting structure Download project starter/,
     });
     await expect(link).toHaveAttribute(
       "href",
@@ -146,6 +146,13 @@ test.describe("project specification", () => {
     ]) {
       expect(archive.includes(Buffer.from(required))).toBe(true);
     }
+
+    await page.goto("/project/requirements/2026-12-v7/introduction/");
+    const archivedLink = page.getByRole("link", {
+      name: /Download project starter/,
+    });
+    await expect(archivedLink).toBeVisible();
+    await expect(archivedLink).not.toContainText(/required/i);
   });
 
   test("opens the baseline protocol from each contract and offers the public runner", async ({

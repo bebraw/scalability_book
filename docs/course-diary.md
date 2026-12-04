@@ -213,6 +213,10 @@ If the plugin cannot identify a single lecture, choose one when prompted.
 Review the selected text and choose **Add to private draft** to keep it in a file such as **Portfolio - Establish** in your vault.
 Check what the phase requires for participation, self-assessment, feedback and a decision you influenced. [Assessment rubric](/project/grading/)
 
+Before submitting each private phase portfolio, add a short **Authorship** note.
+Say what you observed, wrote or decided yourself, how AI contributed if you used it, and what you checked or changed.
+Identify any entry you prepared differently. [Authorship examples](/project/procedures/#authorship)
+
 **Aalto, spring 2027.** Sign in with your Aalto account.
 In CS-E4770, open the current phase and choose its individual portfolio assignment by the name published by staff.
 Submit your selections and private feedback by the individual deadline, then check the submission status in MyCourses.

@@ -1,8 +1,12 @@
 # Three-project starter
 
-Start with Establish, then build the same Work Activity Tracker afresh in Challenge and Compare.
-This optional starter supplies a runnable page, a setup check, and places to keep specifications, decisions, and evidence.
-It does not implement the course application.
+Starting with requirement edition `2026-12-v8`, use this starter for all three course projects.
+If your run uses an earlier edition, follow its project brief.
+Build the Work Activity Tracker in Establish, then build it afresh in Challenge and Compare.
+Keep the shared specifications and decision records in their supplied locations.
+Graders use each phase's README, architecture note and evidence index to run your submission and review its results.
+The supplied Node server serves a static page.
+You may replace the application code and tests with your chosen stack inside each phase directory.
 
 ## Start here
 
@@ -10,12 +14,24 @@ It does not implement the course application.
    The download's `starter-manifest.json` records source and contract revisions, working-tree changes, and file hashes.
    Keep it with your evidence; if a dirty flag is true, the named Git revision alone does not reproduce that draft download.
    When starting from a source checkout instead, record its full commit and any uncommitted starter changes before editing.
-2. Read the [project introduction](https://scalableweb.dev/project/introduction/), [common contract](https://scalableweb.dev/project/), and [Establish brief](https://scalableweb.dev/project/establish/).
+2. For a downloaded copy, initialize your repository at the extracted starter root before editing.
+   Install Git if needed.
+
+   ```sh
+   git init
+   git add .
+   git commit -m "Start three fresh course projects"
+   ```
+
+   This records your pristine baseline.
+   You can run these commands without a hosted Git account.
+
+3. Read the [project introduction](https://scalableweb.dev/project/introduction/), [common contract](https://scalableweb.dev/project/), and [Establish brief](https://scalableweb.dev/project/establish/).
    Record the requirement edition assigned to your course run in [the shared specification](specifications/application.md).
    The starter's contract revision identifies its preparation context; the instructor's assigned edition remains authoritative.
-3. Install the Node version in `projects/01-establish/.nvmrc` (24.22.1) using your preferred installer or version manager.
-   Node includes npm; no package installation, account, container, model, or API key is needed to run this stub.
-4. In a terminal opened at the starter root, run:
+4. If you want to run the supplied stub, install the Node version in `projects/01-establish/.nvmrc` (24.22.1).
+   Node includes npm.
+   From the starter root, run these commands.
 
    ```sh
    cd projects/01-establish
@@ -27,17 +43,7 @@ It does not implement the course application.
    Open <http://127.0.0.1:4177> and confirm that the starter page loads.
    Stop the server with Ctrl+C.
    `npm test` checks the supplied HTTP stub only; passing it does not establish any Work Activity Tracker behavior.
-   For a downloaded copy, install Git if needed and initialize your own repository from the extracted starter root before changing the stub:
-
-   ```sh
-   cd ../..
-   git init
-   git add .
-   git commit -m "Start three fresh course projects"
-   ```
-
-   This records your pristine baseline; retain the original ZIP as well.
-   No hosted Git account is needed for these local commands.
+   If you choose a different stack, put its setup, run and validation commands in the [Establish README](projects/01-establish/README.md).
 
 5. Before AI-assisted project work, obtain your run's published model and harness assignment from the instructor through the [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md).
    The November 2026 Aalto pilot used GLM for Establish and Qwen for Challenge and Compare. [Establish setup](https://github.com/bebraw/scalability_book/blob/main/docs/course-environments/aalto-glm-codex-2026-11-16.md) · [Challenge and Compare setup](https://github.com/bebraw/scalability_book/blob/main/docs/course-environments/aalto-qwen-codex-2026-11-16.md)
@@ -47,9 +53,7 @@ It does not implement the course application.
    Verify the approved large-model route and one-agent configuration, with unapproved fallback and automatic delegation disabled or failing closed.
    A missing assignment is not permission to choose another model or pay for a service.
 
-This is a small Node default, not a required stack.
-You may choose another language or framework under the common contract.
-Record why you adopt or replace the default in [the initial stack decision](docs/adrs/ADR-001-stack.md), and give the replacement an equally clear setup and validation path.
+Record why you chose your stack in [the initial stack decision](docs/adrs/ADR-001-stack.md).
 As behavior grows, adapt or replace the supplied smoke checks for the chosen routes and stack, and add the application acceptance checks.
 
 ## Work together in Obsidian
@@ -135,7 +139,7 @@ Run one stub at a time unless you deliberately assign different ports.
 Leave the later phase directories untouched until their phases begin.
 Compare them with the same retained starter ZIP before starting; if they changed during A, restore only the unused phase from that original ZIP after reviewing the differences.
 Do not initialize B or C by copying the evolved A or B directory, its application tests, or its configuration.
-If adopting another generic starter or framework generator, retain its original version and start each build afresh from that version.
+If you use a generic scaffold or framework generator, record its version and use that version afresh inside each phase directory, keeping the course reporting files in place.
 
 Carry forward behavioral specifications, decision history, written lessons, and permitted generic tooling under the [transfer policy](https://scalableweb.dev/project/procedures/#start-each-implementation-fresh).
 While constructing a fresh implementation, keep agents focused on the active phase and share earlier reasoning without earlier source or implementation-specific tests.
@@ -149,6 +153,7 @@ Neither exception permits using earlier application source to initialize fresh C
 At each phase freeze, retain readable snapshots of the shared specification and decision records alongside that phase's evidence, identified by full commit or export date and revision.
 Later edits to shared documents must not rewrite what an earlier submission claimed.
 Use the phase evidence index to link these snapshots, the required results, and the staged audit response.
+Add the team’s authorship note to the phase evidence index and your own note to your private portfolio. [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
 Private diaries and individual portfolios stay outside the technical bundle.
 
 ## Package one phase for submission

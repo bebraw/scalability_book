@@ -4,6 +4,9 @@
 
 **Date:** 2026-11-09
 
+**Optional use superseded by [ADR-075](ADR-075-require-the-project-starter-for-reporting.md)** for runs on requirement edition `2026-12-v8` and later.
+The independent phase stubs and distribution design still apply.
+
 ## Context
 
 The pilot student had difficulty getting started with Establish.

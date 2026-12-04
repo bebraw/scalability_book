@@ -34,6 +34,8 @@ Give each workspace, item and event a unique identifier so a reviewer can follow
 
 Choose the terminology, interface, architecture and storage that suit your interpretation.
 Give a reviewer enough context to identify a workspace, follow an item and check that its current state agrees with its history.
+Use the course project starter for all three builds.
+Keep its shared specification, decision log and phase reporting structure when you replace the supplied application code, language or framework. [Setup and reporting](project_procedures.md#set-up-a-reproducible-build)
 Keep the primary language and framework family across builds unless the instructor approves a change for an experimental reason.
 Account for that change in your comparison.
 

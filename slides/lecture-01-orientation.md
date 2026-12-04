@@ -30,7 +30,8 @@ After class, follow the [diary setup guide](https://scalableweb.dev/diary/).
 
 # Why build the same tracker three times?
 
-Build the Work Activity Tracker from scratch in each phase.
+Use the course project starter to report your work.
+Choose your stack and build the Work Activity Tracker afresh in each phase.
 
 | Establish              | Challenge              | Compare        |
 | ---------------------- | ---------------------- | -------------- |

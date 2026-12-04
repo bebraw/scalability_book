@@ -11,7 +11,7 @@ Freeze and submit A before lecture 4 so the class can discuss the applications, 
 ## Your first session with a coding agent
 
 In the first week, try one small change with the approved large model and one coding agent.
-You can do this in your own stack, with or without the starter.
+Work in `projects/01-establish/` in the [course project starter](/downloads/project/project-starter.zip), using the supplied stack or one you choose.
 
 1. Agree on a check before opening the agent.
    A workspace you create should still appear in the list after a server restart.
@@ -57,7 +57,7 @@ Try a case that could break the change, then explain your acceptance decision.
 Complete the [common acceptance scenarios](00_common_project.md#show-one-item-from-start-to-finish) and [setup and checks](project_procedures.md#set-up-a-reproducible-build).
 In the browser, find two events of different types.
 Filter the feed by one type and check that the matching event stays visible and the other disappears.
-If you use a starter, record its source and revision, review planned removals, and document consequential changes and inherited assumptions.
+Record the course starter’s source and revision in A’s evidence index. Review planned removals and document consequential changes and inherited assumptions, including those from any additional template you use.
 
 ### Explain your stack choice
 

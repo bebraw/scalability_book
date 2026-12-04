@@ -36,6 +36,11 @@ A second debugging finding and a separate formal workflow model are optional.
 The point allocations and passing thresholds carry forward from `2026-12-v5`.
 Edition `2026-12-v7` clarifies how to test Establish with disposable data, check the feed filter in the browser and choose one repeatable runtime pressure after the shared baseline.
 It carries forward the evidence checklist and rubric from `2026-12-v6`.
+Edition `2026-12-v8` requires teams to use the course project starter for all three builds.
+Reviewers begin at each phase’s evidence index, which links the team’s records and results for that revision.
+Teams choose their application stack in Establish and can replace the supplied Node implementation.
+Teams add an authorship note to the evidence index, and each student includes one in their private phase portfolio.
+The scoring criteria and point allocations carry forward from `2026-12-v7`.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

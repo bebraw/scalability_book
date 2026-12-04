@@ -8,7 +8,7 @@ Freeze and submit B before lecture 7, when teams discuss their results.
 
 ### Starting conditions
 
-Build the [common project specification](00_common_project.md) in a clean repository or directory.
+Build the [common project specification](00_common_project.md) afresh in the starter’s `projects/02-challenge/` directory.
 Carry over written lessons and specifications from A under the [transfer policy](project_procedures.md#start-each-implementation-fresh).
 Keep the primary stack unless the instructor approves a change for a stated learning question.
 

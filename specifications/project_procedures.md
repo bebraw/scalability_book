@@ -28,8 +28,13 @@ Record what the independent challenge changed or left open.
 
 ## Set up a reproducible build
 
+Start from the [course project starter (ZIP)](/downloads/project/project-starter.zip).
+Keep the shared application specification in `specifications/` and the decision log in `docs/adrs/`.
+Use each phase’s directory under `projects/` for its implementation, README, architecture note and evidence index.
+You may replace the supplied Node application and tests with your chosen stack and checks.
+
 Give another team one path from a clean checkout to a working application.
-In the README, identify the stack, required prerequisites and reproducible runtime and dependency versions.
+In the phase README, identify the stack, required prerequisites and reproducible runtime and dependency versions.
 Include any example configuration, instructions to run the application, repeatable demo data, a workload adapter and an automated validation command.
 Test the lifecycle and event recording together.
 Keep secrets out of the repository.
@@ -154,9 +159,9 @@ Use the same procedure across implementations. [Worked example in Chapter 3](/ch
 
 ## Start each implementation fresh
 
-Use a separate repository or clean directory for each build.
+Begin each build in its own clean phase directory from the course starter.
 Bring course materials and checks, behavior-level specifications, decision history, terminology, user-facing copy, technology-neutral diagrams and generic tools.
-You may reuse documented third-party libraries, public starters and framework generators.
+You may use documented third-party libraries, public starters and framework generators for the implementation inside that directory.
 
 Leave earlier application source, implementation-specific tests, generated components and implementation-specific configuration in their original build.
 This applies to other teams' work and to code embedded in prompts.
@@ -164,11 +169,33 @@ Acknowledge ideas from others and disclose uncertain reuse in the evidence index
 
 ## Submit one evidence bundle per phase
 
-Identify your group, phase and frozen revision in an evidence index. Link each required result once, including the phase-specific work, and identify any gaps.
-Use any readable format.
+Use the starter’s `projects/<phase>/evidence/index.md` as the entry point for grading.
+Identify your group, phase and frozen revision there.
+Keep its reporting sections, link each required result once and identify any gaps.
+Linked evidence may use any readable format.
 Freeze the source, setup and initial evidence first, then link the independent audit and your response by the final evidence deadline.
 In Compare, link the earlier A and B submissions.
 Submit private individual portfolios separately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
+
+### Authorship
+
+Put a short **Authorship** note in the team’s evidence index for each phase.
+Include a separate note about your own work in your private phase portfolio.
+Say which parts you wrote or implemented, what AI contributed, and what you checked or changed yourself.
+One note can cover the whole submission.
+If a section, file or result was produced differently, name it in the note or add a sentence beside it.
+If you worked without AI on your portfolio, say so once.
+
+- **Team report translated with AI.** “We wrote the report from our experiment notes.
+  We used AI to translate it into English and checked the translation against our draft.”
+- **Benchmark analysis drafted by an agent.** “We ran the benchmark.
+  The agent drafted the Results section from our measurements.
+  We removed its claim about CPU saturation because we had no CPU readings.”
+- **Code and tests with different authors.** “The agent implemented workspace persistence and wrote the first test.
+  We saw that the test reused the same process, so we wrote a restart test and ran it against the frozen build.
+  The workspace was still there after the restart.”
+- **Private reflection after an AI discussion.** “The assistant suggested checking whether retries had been counted twice.
+  I checked the trace, found the duplicate entries and wrote this reflection in my own words.”
 
 ### Development setup
 

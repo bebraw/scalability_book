@@ -8,7 +8,7 @@ Freeze and submit C before lecture 9.
 
 ## What to do and submit
 
-Use the four questions below as the sections of one evidence index.
+Answer the four questions below in the starter’s Compare evidence index.
 Link the frozen A and B records, C's revision and the [common evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase).
 Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) for your source, audits, response and private individual portfolio.
 
@@ -16,7 +16,7 @@ Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) f
 
 ::label[what-counts-as-a-fleet]
 
-Start C in a clean directory under the [transfer policy](project_procedures.md#start-each-implementation-fresh).
+Start C afresh in the starter’s `projects/03-compare/` directory under the [transfer policy](project_procedures.md#start-each-implementation-fresh).
 Start with two independent agent runs in sequence.
 For example, the first agent implements a transition and hands the revision and expected behavior to the second.
 The second agent checks it through the running application and reports what it observed.

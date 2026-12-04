@@ -5,6 +5,11 @@ Fill relevant entries as work happens; do not complete this entire file before s
 Link an artifact once and reuse it where useful.
 Placeholders are not evidence, and the assigned course checklist remains authoritative.
 
+**Authorship**
+
+_In a few sentences, say what your team wrote or implemented, what AI contributed and what you checked or changed yourselves.
+If a section or artifact was produced differently, name it here or add a note beside it._ [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
+
 ## Implementation
 
 ### Setup and provenance

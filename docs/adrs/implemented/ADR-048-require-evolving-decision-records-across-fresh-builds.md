@@ -4,6 +4,8 @@
 
 **Date:** 2026-10-22
 
+[ADR-075](ADR-075-require-the-project-starter-for-reporting.md) sets a common location for shared decisions and phase evidence in runs on edition `2026-12-v8` and later.
+
 ## Context
 
 Before this review, the project harness required a stack decision record, and the book teaches a decision log for consequential choices and their revisit conditions.

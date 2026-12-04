@@ -11,7 +11,9 @@ This starter's placeholders do not waive a course requirement or authorize anoth
   Ask the student to supply permitted written lessons and behavior-level context instead.
 - Shared `specifications/` owns intended behavior and acceptance, and `docs/adrs/` owns reasoning and history.
   Do not put shared application runtime code there or create a shared application package between builds.
-- Start B and C from the original unchanged starter or a documented fresh generic scaffold, never from the previous completed implementation.
+- Start B and C in their clean phase directories from the original course starter.
+  Students may replace the supplied implementation with their chosen stack or a documented generic scaffold inside the active phase.
+  Keep the shared reporting files and each phase's README, architecture note and evidence index in their supplied locations.
 - A and B each use one coding-agent process at a time, without subagents or parallel coding agents.
   C uses a declared fleet under the published configuration.
 - Compare's scaling/deployment experiment may use a separately identified copy or branch of frozen A, B, or C, preserving the submitted baseline and its evidence.

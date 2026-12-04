@@ -12,6 +12,10 @@ Begin here for the guidelines shared by all three projects, then read the [Commo
 The required behavior remains substantially stable while the development setup changes.
 Each later phase also benefits from your growing domain knowledge, so the comparison supports a conditional engineering judgment rather than a universal model ranking.
 
+Start your group repository from the [required course project starter (ZIP)](/downloads/project/project-starter.zip).
+It gives each phase its own evidence index so that teammates, auditors and graders can find your results in the same place.
+You may replace the supplied application stack. [Common project contract](00_common_project.md#where-your-design-can-differ)
+
 ## Personal notes and learning diaries
 
 Start your learning diary with the [Obsidian course starter](/diary/).
@@ -140,8 +144,7 @@ The course may provide a benchmark runner for convenience, and students may buil
 ### Record assistance and acceptance evidence
 
 Record material assistance and human corrections in the AI-use log, and bind checks, acceptance decisions, and known limits to the submitted revision.
-Use the [common evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) so others can assess the work and compare workflows.
-Preserve truthful provenance and accountable ownership; avoid false claims of human-only production.
+Include a short authorship note in the team’s phase evidence index and in your own private phase portfolio. [Authorship instructions and examples](project_procedures.md#authorship)
 
 ### Follow external contribution policies
 

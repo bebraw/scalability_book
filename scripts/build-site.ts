@@ -652,6 +652,7 @@ for (const [destination, admin] of [
           ? "<noscript>Enable JavaScript to use the course workspace.</noscript>"
           : `<p>For Aalto’s spring 2027 course, one teammate submits the group project in MyCourses. Each student submits their own portfolio through the private individual assignment and can view their grades there.</p>
       <p><a href="/project/deadlines/">Deliverables and deadlines</a> · <a href="https://mycourses.aalto.fi/course/view.php?id=50783">Open CS-E4770 in MyCourses</a></p>
+      <p>Start your group repository from the course project starter. Keep its reporting structure for all three phases. Your team can replace the supplied technical stack.</p>
       <p><a href="/downloads/project/project-starter.zip" download>Download project starter (ZIP)</a> · <a href="/diary/">Get the course diary starter</a></p>`
       }</div>
     </main>`,
@@ -1147,6 +1148,9 @@ function renderProjectPage({
     projectSequence: specification.sequence,
     projectSummary: specification.summary,
     projectTitle: specification.label,
+    starterLabel: archivedEdition
+      ? "Reporting templates"
+      : "Required reporting structure",
     previousLink: renderProjectPaginationLink(previous, "Previous brief"),
   });
 }

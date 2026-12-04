@@ -137,7 +137,7 @@ Chapter 3's buffer comparison lets its three short columns fit side by side on a
 
 ## Course project starter
 
-The optional [student starter](../course-tools/project-starter/README.md) is separate from the book runtime and the short practice labs.
+The [student starter](../course-tools/project-starter/README.md) supplies the course’s required reporting structure and a replaceable Node implementation.
 Its three phase directories each run with Node's standard library and have no installation step or shared application dependency.
 Use the pinned `.nvmrc` runtime when rehearsing the student setup.
 

@@ -33,6 +33,14 @@ Use source links that staff can open outside your vault. [Portfolio preparation 
 - **A decision you influenced.** Which consequential decision did you challenge, test or review?
   Link the evidence and explain the outcome.
 
+## Authorship
+
+Write a short note for this private portfolio.
+What did you observe, write or decide yourself?
+What did AI suggest, draft or edit, if anything, and what did you check or change?
+One note can cover the phase.
+If you prepared a particular entry differently, identify it in the note or explain beside that entry. [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
+
 ## Submit your selections
 
 **Aalto, spring 2027.** In CS-E4770, open the individual portfolio assignment for Establish, Challenge or Compare using the name published on the course page.
