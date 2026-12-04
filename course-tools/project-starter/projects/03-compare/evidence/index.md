@@ -32,6 +32,8 @@ For one representative AI-assisted task, capture this compact record as the work
 - **Brief and starting revision.** _Name the entry in the [shared task list](../../../tasks.md) or quote the brief you used.
   Give the commit you started this task from and the relevant specification or decision._
 - Actual model/harness and attempt conditions: _link the setup above and any deviations_.
+- **Token usage.** _Which task or session did you measure?
+  Record the input and output tokens across the coordinator, workers and retries, and say which counts you could recover._ [Recording example](../../../README.md#record-token-usage)
 - Checks and observations: _commands, expected result, actual result, and compact evidence_.
 - Human intervention or correction: _include failed and abandoned attempts that matter_.
 - Acceptance decision and limits: _who accepted what; remaining gaps_.

@@ -96,7 +96,9 @@ Work in `projects/01-establish`; open that directory as your coding-agent worksp
    Adapt and commit the briefs you plan to use.
    You can reuse the same task IDs in Challenge and Compare and record the order each build actually followed.
    Keep the rest of the required application visible as unfinished work.
-3. Give the approved single agent the first brief and its check.
+3. Before you send the first brief, find your agent’s usage report.
+   If it shows a running total, take an opening reading. [How to record token usage](#record-token-usage)
+   Give the approved single agent the first brief and its check.
    Ask it to explain the intended behavior and proposed state owner before changing code, then add a focused check and update the setup instructions.
    Use a spare port and a fresh disposable store.
    For the restart task, restart the server with that same store.
@@ -104,6 +106,8 @@ Work in `projects/01-establish`; open that directory as your coding-agent worksp
    When you check persistence, enter a new name so a hardcoded fixture cannot pass.
    Ask for or make a correction if the result fails; preserve that failure in the task record.
 5. In [A's evidence index](projects/01-establish/evidence/index.md), link the brief and record the actual model/harness, commands, observed result, correction, acceptance decision, and remaining limits.
+   Record the input and output tokens you used up to that decision, including any retry.
+   If your reading covers both T1 and T2, label it that way.
    Update [A's architecture note](projects/01-establish/architecture.md) to match the state owner you actually built.
 
 This milestone is deliberately smaller than the complete product loop required by Establish.
@@ -112,6 +116,21 @@ When checking the feed, create an item and start it so both events appear.
 Choose the creation event type in the browser and confirm the creation stays visible and the transition disappears.
 Finish the remaining common behavior and validation before collecting the required baseline measurements.
 When you reach the workspace summary, try [clarifying a shift lead’s request](https://scalableweb.dev/chapters/scalable-development/#clarify-a-handover-request) before writing the agent brief.
+
+### Record token usage
+
+When you finish or stop a task, put the usage beside the check result in that phase’s evidence index.
+Use the input and output counts from your agent’s session report when it provides them.
+In OpenCode, you can run `opencode stats --project . --cost` before and after the task.
+The difference measures that task if it was the only work in the project during that interval. [OpenCode CLI reference](https://opencode.ai/docs/cli/commands#stats)
+If you only have a project or phase total, give its scope.
+Mark missing counts as unavailable.
+If departmental pricing is unavailable, you can still report tokens.
+In Compare, count each response once across the coordinator and all workers, including retries.
+
+For example, in the course’s single-agent Qwen repair check, Codex reported **52,051 input tokens and 970 output tokens across 7 completed responses**.
+The first assertion failed.
+After the repair, the independent checks passed. [Recorded run and accounting details](https://github.com/bebraw/scalability_book/blob/e078f9c1e69b9bd70901d8316b242dd83106449a/docs/course-environments/aalto-qwen-codex-2026-11-16.md#verification-and-limits)
 
 ## Where work belongs
 

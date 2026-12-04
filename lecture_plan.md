@@ -135,6 +135,9 @@ Give students who have never used a coding agent time to answer.
 If many are new, explain how a coding agent reads files, chooses a tool, edits the code and sees the result of a command.
 If many have run agents, ask for a recent change that took longer to check than to write.
 For either group, ask what would make them give the tool more or less responsibility.
+Invite one team to share its workspace restart check and the [token counts it recorded](course-tools/project-starter/README.md#record-token-usage).
+Which attempts did those counts cover?
+What would the team change in its next brief, and how would it check whether that helped?
 Students can use **Ask a question** throughout; review their written questions at the end.
 If polling is unavailable, take a show of hands, then invite someone from two different groups to explain their choices.
 
