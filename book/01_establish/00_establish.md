@@ -62,4 +62,5 @@ Explain your stack choice in the starter’s first **Architecture Decision Recor
 If the agent calls a task too small for an ADR, ask what later work will depend on the choice.
 Choosing how to store the first workspace affects every later write and belongs in that record.
 Renaming a helper that opens the store is easy to reverse and can stay in the commit.
-Revisit your hypothesis after the first check and record any consequential change. [Decision log example](/chapters/friction/#keep-a-decision-log)
+Revisit your hypothesis after the first check and record any consequential change.
+To try the same judgment on real code, consider [whether to share the starter’s three servers](/chapters/friction/#would-you-share-these-three-servers).

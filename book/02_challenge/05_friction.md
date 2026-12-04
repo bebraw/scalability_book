@@ -129,6 +129,23 @@ Acceptance and implementation status answer different questions from reversibili
 Use the project's existing decision record or log rather than creating a separate reporting bundle.
 When evidence changes the choice, record the new rationale and link the earlier decision so the history of the commitment remains visible.
 
+### Would you share these three servers?
+
+The original course starter shipped three byte-for-byte identical copies of `server.mjs`, one for each project.
+Each serves the `index.html` beside it and invites the team to replace the stub with its chosen stack. [Read one copy](https://github.com/bebraw/scalability_book/blob/714cf8625709991a2a58bdd5e67b92b8a623a01b/course-tools/project-starter/projects/01-establish/server.mjs)
+
+1. A teammate proposes extracting a shared server so a fix reaches all three projects.
+   Would you accept the change?
+   Give one consequence and say how confident you are about why the copies exist.
+2. Read the original decision, especially the alternative **Share application code across phases or evolve A into B and C**. [Read ADR-062](https://github.com/bebraw/scalability_book/blob/714cf8625709991a2a58bdd5e67b92b8a623a01b/docs/adrs/implemented/ADR-062-provide-a-course-starter-with-independent-phase-stubs.md#share-application-code-across-phases-or-evolve-a-into-b-and-c)
+3. Revisit your answer.
+   Even if your recommendation stayed the same, which reason can you now attribute to the authors?
+   Which claims would you still need to check in the code?
+
+This distinction also comes up in maintenance. :citet[karan2026architecturaldecisions] gave four models commit messages and diffs for 30 architectural decisions.
+In the authors’ review of Gemini’s answer for a Hadoop scheduler change, it identified the classes involved and missed the reason for the refactor.
+The engineer who filed the issue explained that calculating a user limit took a write lock on every heartbeat. [Hadoop issue YARN-5889](https://issues.apache.org/jira/browse/YARN-5889)
+
 ## Reduce friction without hiding the boundary
 
 ### Treat the environment as a versioned input
