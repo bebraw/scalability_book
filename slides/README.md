@@ -57,6 +57,10 @@ First use installs Studio with its lockfile in `.local/study-exporter/<revision>
 If Studio reports a missing Chromium executable, run `node .local/study-exporter/<revision>/node_modules/playwright/cli.js install chromium` with the revision from the pin.
 The normal site build uses the reviewed PDFs and needs no browser to produce the handouts.
 
+After deployment, fetch each public `slides.pdf` with the [book link checker's `User-Agent`](../scripts/lib/link-check.ts).
+Check for HTTP 200 and `application/pdf`, then compare the downloaded bytes with the corresponding reviewed file in `output/pdf/lectures/`.
+A matching file verifies the published revision; a Cloudflare challenge leaves delivery unverified.
+
 Both decks finish with written questions through Lecture Studio’s **Ask a question** control.
 Open the chapter with the moderated word cloud, then use the embedded pipeline demo to vary demand and capacity before discussing Implementation A.
 The web pages and PDFs are reading copies.
