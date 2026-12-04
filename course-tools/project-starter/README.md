@@ -87,8 +87,10 @@ Each student submits their own portfolio through the separate individual assignm
 Aim for one checked result before attempting the whole application.
 Work in `projects/01-establish`; open that directory as your coding-agent workspace and deliberately supply the shared specification and decision context.
 
-1. Fill the learning question, initial choice, risk, and revisit condition in [ADR-001](docs/adrs/ADR-001-stack.md).
-   A provisional choice is enough to begin; update it when evidence changes your view.
+1. Open your first Architecture Decision Record, [ADR-001](docs/adrs/ADR-001-stack.md).
+   Write why you chose the stack, one risk and what would make you reconsider.
+   A provisional choice is enough to begin.
+   When a small task raises a design question, ask the agent, “What later work depends on this choice, and what other option could we take?” You decide what to record. [Worked example from the restart task](docs/adrs/README.md#does-this-task-need-an-adr)
 2. Read the workspace requirements in the common contract and clarify the intended behavior in [application.md](specifications/application.md).
    The shared [tasks.md](tasks.md) shows how to split the first session into two agent handoffs: create and list a workspace, then keep it across a restart.
    Adapt and commit the briefs you plan to use.

@@ -58,4 +58,8 @@ Observation that would challenge the hypothesis:
 First small check and evidence to retain:
 ```
 
-Revisit your hypothesis after the first check and record any consequential change in your existing decision record.
+Explain your stack choice in the starter’s first **Architecture Decision Record (ADR)**, `docs/adrs/ADR-001-stack.md`, even if you keep the supplied stack.
+If the agent calls a task too small for an ADR, ask what later work will depend on the choice.
+Choosing how to store the first workspace affects every later write and belongs in that record.
+Renaming a helper that opens the store is easy to reverse and can stay in the commit.
+Revisit your hypothesis after the first check and record any consequential change. [Decision log example](/chapters/friction/#keep-a-decision-log)

@@ -1,8 +1,26 @@
 # Decision history
 
-Use this log while working to preserve consequential choices and revisit them with evidence.
-Begin with [ADR-001: stack hypothesis](ADR-001-stack.md), then copy [template.md](template.md) when another meaningful choice needs a record.
-Small reversible implementation details do not each need an ADR, and record volume earns no credit.
+An **Architecture Decision Record (ADR)** tells a future teammate what you chose, why, and what would make you reconsider.
+Begin with [ADR-001: stack hypothesis](ADR-001-stack.md), even if you keep the starter’s stack.
+
+## Does this task need an ADR?
+
+Ask **“What will later work depend on, and how hard would it be to change this choice?”** A ten-minute task can settle where all future writes go.
+
+Here is how a team choosing storage for the [restart task](../../tasks.md) could explain its choice in ADR-001.
+
+> We chose SQLite for the first single-server build.
+> A JSON file would also survive a restart, but we would have to coordinate overlapping writes ourselves.
+> We’ll revisit the choice if we need two servers on separate hosts to write to the same store.
+
+Update the existing record when a task tests a choice you have already made.
+For the storage example, put the restart result in the phase evidence index and link it from ADR-001.
+If a later task introduces a separate decision with its own alternatives and consequences, start a record from [template.md](template.md).
+For routine edits such as renaming the helper that opens the database, the commit is enough.
+
+If an agent says the task is too small for an ADR, ask it to identify the choice, a realistic alternative and who would have to adapt if you reversed it.
+Decide as a team which reasoning to keep.
+Reviewers assess how you used that reasoning.
 
 This setup borrows the separation of specifications and decision history from [vibe-template](https://github.com/bebraw/vibe-template).
 The specification describes current intent, the log preserves rationale, and each phase's architecture note describes the system that actually runs.

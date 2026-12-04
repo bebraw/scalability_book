@@ -33,7 +33,11 @@ The starter's smoke checks only establish that the stub runs; add meaningful app
 Do not weaken the specification to fit a defect or claim acceptance from an agent's completion message alone.
 
 Keep setup and architecture notes current.
-Record consequential choices in the decision log, including alternatives, assumptions, evidence, reversibility, and a revisit condition.
+The course requires a decision log starting with the team’s stack choice.
+Even on a small task, surface any choice that changes what later work can rely on, explain a credible alternative, and let the student decide.
+Use the existing ADR when it covers the choice. [First-session ADR guidance](docs/adrs/README.md#does-this-task-need-an-adr)
+Record consequential choices with their assumptions, evidence, reversibility and a revisit condition.
+Routine implementation details can stay in the commit.
 Scope implementation claims to a phase and revision; validation in A establishes nothing about B or C.
 Preserve failures, manual corrections, unknown measurements, and known gaps in the existing evidence index.
 Avoid inventing results, model assignments, rationale, or completed records to fill placeholders.
