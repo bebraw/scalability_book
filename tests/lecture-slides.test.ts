@@ -7,6 +7,7 @@ import {
 } from "../scripts/lib/lecture-slides.ts";
 
 function slideSections(content: string) {
+  if (content.includes("<main>")) content = content.split("<main>")[1]!;
   return content.split(/(?=<h[12]\b)/).slice(1);
 }
 
@@ -16,6 +17,10 @@ test("the chapter moves from students’ words through the two systems and four 
     (page) => page.url === "/slides/lecture-1/",
   )!.content;
   const slides = slideSections(first);
+  assert.match(first, /href="slides.pdf"/);
+  assert.match(first, /id="can-the-tracker-keep-up"/);
+  assert.match(first, /src="data:image\/svg\+xml;base64,/);
+  assert.doesNotMatch(first, /speaker-notes|Minutes 76–89|Responses, approve/);
   assert.match(slides[0]!, /What is scalability to you\?/);
   assert.match(slides[0]!, /word cloud/i);
 

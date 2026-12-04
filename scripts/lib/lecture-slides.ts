@@ -12,8 +12,14 @@ import {
 } from "./render-book-diagrams.ts";
 import { localizeBookLinks } from "./starter-book-links.ts";
 import { escapeHtml } from "./text.ts";
+import { renderStudioHandout } from "./studio-slides.ts";
 
-type SlidePage = { title: string; url: string; content: string };
+type SlidePage = {
+  title: string;
+  url: string;
+  content: string;
+  studioPdf?: string;
+};
 
 const bookDiagrams = renderBookDiagrams();
 
@@ -128,6 +134,11 @@ export async function readLectureSlidePages(
   const sources = await readLectureSources(directory);
   const pages = await Promise.all(
     sources.map(async (entry) => {
+      if (entry.number === 1)
+        return {
+          ...entry,
+          ...(await renderStudioHandout(path.join(directory, entry.filename))),
+        };
       const source = await readFile(
         path.join(directory, entry.filename),
         "utf8",
@@ -157,17 +168,28 @@ export async function readLectureSlidePages(
         "<h1>Lecture slides and Zoom sessions</h1><p>For lectures 4 and 7, open the session guide to prepare your team’s presentation. The other lectures have draft slides you can revisit after class.</p>" +
         groups.join(""),
     },
-    ...pages.map(({ number, title, url, content, isDeck }) => {
+    ...pages.map(({ number, title, url, content, isDeck, filename }) => {
       const companionLinks = pages
         .filter((other) => other.number === number && other.url !== url)
         .map(
           (other) => ` · <a href="${other.url}">${escapeHtml(other.title)}</a>`,
         )
         .join("");
+      const navigation = `<p class="chapter-kicker"><a href="/slides/">All lecture materials</a>${companionLinks}${isDeck ? " · Draft" : ""}</p>`;
+      if (number === 1)
+        return {
+          title,
+          url,
+          studioPdf: filename.replace(/\.md$/, ".pdf"),
+          content: content.replace(
+            '<header class="intro">',
+            `<header class="intro">${navigation}`,
+          ),
+        };
       return {
         title,
         url,
-        content: `<p class="chapter-kicker"><a href="/slides/">All lecture materials</a>${companionLinks}${isDeck ? " · Draft" : ""}</p>${content}`,
+        content: navigation + content,
       };
     }),
   ];

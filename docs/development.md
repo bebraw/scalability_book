@@ -313,6 +313,8 @@ When testing a preview, follow the illustrated setup guide link from the extract
 Open the separate welcome presentation in that note as well.
 All five links should open on the same preview.
 To check a slide revision locally, open its lecture from `/slides/`, edit the [Markdown deck](../slides/README.md) and reload the numbered page after the development build completes.
+For Lecture 1, regenerate its published PDFs with `npm run slides:pdf -- --lecture=1` before the site build and review both handouts and downloads.
+The [Lecture 1 workflow](../slides/README.md#lecture-1-studio-workflow) covers rehearsal exports and the teaching vault.
 For Lectures 4 and 7, follow the corresponding diary links and check that the numbered pages show the Zoom presentation instructions.
 The book review URL appears in the plugin before the local TA starts.
 Download contents and plugin behavior have focused tests in the unit suite. [ADR-066](adrs/implemented/ADR-066-keep-course-diaries-in-obsidian.md) records diary ownership, and [ADR-067](adrs/implemented/ADR-067-use-the-diary-plugin-for-course-discussion.md) covers the desktop plugin runtime and peer handoff.

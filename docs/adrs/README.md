@@ -125,6 +125,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-073](implemented/ADR-073-letter-appendices-in-reading-order.md)                                | Letter the published appendices consecutively from A in reading order and preserve their topic URLs.                                                        |
 | [ADR-074](implemented/ADR-074-assess-one-checked-fleet-correction.md)                               | Assess one checked fleet correction and a measured workflow comparison, with a second finding and formal workflow model optional.                           |
 | [ADR-075](implemented/ADR-075-require-the-project-starter-for-reporting.md)                         | Require the course project starter for reporting and let teams choose their application stack.                                                              |
+| [ADR-076](implemented/ADR-076-render-lecture-one-with-lecture-studio.md)                            | Use the same Lecture Studio sources for the Lecture 1 projector, public handouts and PDF downloads.                                                         |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

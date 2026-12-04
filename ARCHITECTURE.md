@@ -97,6 +97,8 @@ The [Base](docs/diary-pilot/My%20exercise%20notes.base) lists tagged exercise no
 The numbered URLs under `/slides/` stay stable for existing vaults.
 Lectures 4 and 7 open instructions for the Zoom team presentations.
 The other lectures open the student edition of the versioned slide deck.
+For Lecture 1, the [pinned Lecture Studio renderer](slides/exporter.json) owns the live deck format, public handout and fixed-canvas PDF.
+The book build adds navigation and publishes the reviewed PDFs; the teaching vault consumes copies of the repository decks. [ADR-076](docs/adrs/implemented/ADR-076-render-lecture-one-with-lecture-studio.md)
 The site build [packages the vault and a plugin-only update](scripts/lib/course-diary-download.ts) with the same bundled [desktop Obsidian plugin](packages/obsidian-course-diary/).
 The student's files own diary entries and private portfolio drafts.
 The plugin uses the active note and selected excerpt to identify the reading for discussion and the lecture for portfolio preparation.

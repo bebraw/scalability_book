@@ -1,21 +1,52 @@
----
-marp: true
-paginate: true
-title: "Lecture 1: Course welcome and project launch"
----
+# Lecture 1A: Course welcome and project launch
 
-# Designing and Building Scalable Web Applications
+## Presentation
 
-## Lecture 1 · Course welcome and project launch
+```yaml
+version: 1
+title: "Lecture 1A: Course welcome and project launch"
+start: l01-orientation
+theme:
+  background: "#ffffff"
+  text: "#202020"
+  muted: "#616161"
+  accent: "#e6e6e6"
+  headingFont: Georgia, serif
+  bodyFont: Arial, sans-serif
+  codeFont: Menlo, monospace
+```
+
+## Slide: Designing and Building Scalable Web Applications
+
+```yaml
+id: l01-orientation
+type: title
+chapter: Course welcome
+source: Course plan
+next: l01-staff
+```
 
 Your team will build the same tracker three times.
 Which version would you choose, and why?
 
-<!-- [Sources] course_plan.md; specifications/00_introduction.md -->
+<!-- speaker-notes -->
 
----
+Minutes 0–10 cover the welcome, introductions and a brief tour.
+Turn Live on and show the audience link or QR code.
+Point out Ask a question now so students can submit in writing throughout this presentation.
+Save minutes 45–55 for their questions.
 
-# Meet the people teaching the course
+Sources: course_plan.md; specifications/00_introduction.md
+
+## Slide: Meet the people teaching the course
+
+```yaml
+id: l01-staff
+type: material
+chapter: Course welcome
+source: CS-E4770 in MyCourses
+next: l01-concept-07
+```
 
 **Juho Vepsäläinen** · course instructor
 
@@ -24,11 +55,23 @@ Which version would you choose, and why?
 For spring 2027, sign in with your Aalto account to find staff contacts, group sign-up and assignments. [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
 After class, follow the [diary setup guide](https://scalableweb.dev/diary/).
 
-<!-- [Sources] site.config.jsonc; specifications/course_environment.md#publish-the-course-workflow -->
+<!-- speaker-notes -->
 
----
+Introduce yourself and invite each TA to give their name and one example of something they can help with.
+Show this run’s Moodle links and contact route, the numbered groups in MyCourses and a sample diary.
+Point out the linked setup guide for after class.
 
-# Why build the same tracker three times?
+Sources: site.config.jsonc; specifications/course_environment.md#publish-the-course-workflow
+
+## Slide: Why build the same tracker three times?
+
+```yaml
+id: l01-concept-07
+type: material
+chapter: Course welcome
+source: Three-project brief
+next: l01-assessment
+```
 
 Use the course project starter to report your work.
 Choose your stack and build the Work Activity Tracker afresh in each phase.
@@ -39,11 +82,24 @@ Choose your stack and build the Work Activity Tracker afresh in each phase.
 
 [Three-project brief](https://scalableweb.dev/project/introduction/)
 
-<!-- [Sources] specifications/00_introduction.md#three-projects-one-application; specifications/00_common_project.md -->
+<!-- speaker-notes -->
 
----
+Minutes 10–18.
+Trace the same tracker action through three fresh implementations.
+Establish uses the approved large model with one coding agent at a time, Challenge the approved small model, and Compare a fleet with declared assignments.
+Refer to this run’s environment sheet for specific models and tools.
 
-# Your grade out of 153 points
+Sources: specifications/00_introduction.md#three-projects-one-application; specifications/00_common_project.md
+
+## Slide: Your grade out of 153 points
+
+```yaml
+id: l01-assessment
+type: material
+chapter: Course welcome
+source: Grading rubric
+next: l01-self-and-peer
+```
 
 **90** · Three group projects.
 Earn at least 10/30 on each.
@@ -59,11 +115,25 @@ Once you meet both minimums, use your percentage of available points.
 **1** at 50% · **2** at 60% · **3** at 70% · **4** at 80% · **5** at 90%\
 [Grading rubric](https://scalableweb.dev/project/grading/)
 
-<!-- [Sources] specifications/grading.md#passing-and-final-grade; specifications/grading.md#mandatory-individual-work -->
+<!-- speaker-notes -->
 
----
+Minutes 18–32 cover points, grades and individual assessment.
+The three projects supply 90 points, lecture participation and diaries 27, and self- and peer-assessment 36. Show how 70% earns grade 3 when the student has at least 10/30 on every project and has submitted diary entries for at least seven distinct lectures across the course.
+A concrete idea or a connection to evidence in an entry can count with partial credit.
+Attendance alone supplies no diary entry.
+A weak self- or peer-assessment affects the total through the points earned.
 
-# How does self- and peer-assessment work?
+Sources: specifications/grading.md#passing-and-final-grade; specifications/grading.md#mandatory-individual-work
+
+## Slide: How does self- and peer-assessment work?
+
+```yaml
+id: l01-self-and-peer
+type: material
+chapter: Course welcome
+source: Grading rubric
+next: l01-formation
+```
 
 **Your work.** Link one decision you challenged, tested or reviewed.
 What happened?
@@ -76,11 +146,23 @@ Your instructor uses your portfolio and the project evidence to assign your indi
 
 [Deliverables and deadlines](https://scalableweb.dev/project/deadlines/)
 
-<!-- [Sources] specifications/grading.md#self--and-peer-assessment-12-points-per-phase -->
+<!-- speaker-notes -->
 
----
+Give one example: a teammate reproduced a duplicate completion, linked the failing check and reviewed the fix.
+Explain how to describe that contribution in the private portfolio, including what happened.
+Students supply evidence and feedback, and the instructor assigns the individual result.
 
-# Find your project group
+Sources: specifications/grading.md#self--and-peer-assessment-12-points-per-phase
+
+## Slide: Find your project group
+
+```yaml
+id: l01-formation
+type: material
+chapter: Course welcome
+source: Spring 2027 course plan
+next: l01-midpoint-questions
+```
 
 If you’ve already joined a group, arrange a first build session with your teammates.
 
@@ -91,13 +173,38 @@ Join a group with an open place or ask the teaching staff privately to match you
 
 [Open CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783)
 
-<!-- [Sources] docs/spring-2027-course-plan.md#forming-project-groups -->
+<!-- speaker-notes -->
 
----
+Minutes 32–45.
+Show the numbered groups in MyCourses and explain how to ask the teaching staff privately for help finding teammates.
 
-# Questions?
+Sources: docs/spring-2027-course-plan.md#forming-project-groups
+
+## Slide: Questions?
+
+```yaml
+id: l01-midpoint-questions
+type: question
+chapter: Course welcome
+source: Lecture 1 teaching plan
+publication:
+  body: |
+    During class, use **Ask a question** on the Lecture Studio audience page.
+    After class, bring any remaining question to the teaching staff in MyCourses.
+```
 
 Open **Ask a question** in Lecture Studio and send your question in writing.
 We’ll go through the queue together.
 
-<!-- [Sources] lecture_plan.md -->
+<!-- speaker-notes -->
+
+Minutes 45–55.
+Take general questions from the room on anything so far.
+In Responses, select Questions to read the private queue.
+Choose Discuss for a question you want to project, or read it aloud.
+Copy questions you want to retain into the dated private instructor follow-up note before choosing Done.
+Before loading the chapter deck, copy remaining questions you plan to follow up.
+Starting a new lecture clears this queue.
+Show the audience link after starting the chapter.
+
+Sources: lecture_plan.md

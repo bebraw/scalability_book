@@ -54,6 +54,7 @@ const contentTypes = new Map([
   [".md", "text/markdown; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
   [".png", "image/png"],
+  [".pdf", "application/pdf"],
   [".svg", "image/svg+xml"],
   [".woff2", "font/woff2"],
 ]);

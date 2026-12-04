@@ -36,6 +36,7 @@ import {
 } from "./lib/concept-export.ts";
 import { buildStudy } from "./lib/study-build.ts";
 import { readLectureSlidePages } from "./lib/lecture-slides.ts";
+import { lectureStudio } from "./lib/studio-slides.ts";
 import { writeConceptVisuals } from "./lib/concept-visuals.ts";
 import { build as viteBuild, transformWithOxc } from "vite";
 import {
@@ -462,7 +463,22 @@ for (const guide of [
   );
 }
 
+const studio = await lectureStudio();
+for (const name of ["slides.css", "reveals.css", "identity.css"]) {
+  await writePage(
+    `slides/studio/${name}`,
+    await readFile(path.join(studio, "public", name), "utf8"),
+  );
+}
 for (const page of await readLectureSlidePages(path.join(root, "slides"))) {
+  if (page.studioPdf) {
+    await writePage(`${page.url.slice(1)}index.html`, page.content);
+    await copyFile(
+      path.join(root, "output/pdf/lectures", page.studioPdf),
+      path.join(buildDir, page.url.slice(1), "slides.pdf"),
+    );
+    continue;
+  }
   await writePage(
     `${page.url.slice(1)}index.html`,
     renderer.renderLayout({

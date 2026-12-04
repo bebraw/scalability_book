@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
+import { exportStudioPdf } from "./lib/studio-slides.ts";
 import {
   readLectureSources,
   renderLectureMarkdown,
@@ -14,18 +15,39 @@ const tempDir = path.join(root, "tmp", "pdfs", "lectures");
 const outputDir = path.join(root, "output", "pdf", "lectures");
 
 async function main() {
+  const args = process.argv.slice(2);
+  const firstOnly = args.includes("--lecture=1");
+  const presentation = args.includes("--mode=presentation");
+  if (
+    args.some((arg) => !["--lecture=1", "--mode=presentation"].includes(arg)) ||
+    (presentation && !firstOnly)
+  )
+    throw new Error(
+      "Usage: npm run slides:pdf -- [--lecture=1 [--mode=presentation]]",
+    );
+  const sources = (await readLectureSources(sourceDir)).filter(
+    (source) => source.isDeck,
+  );
+  const destination = presentation
+    ? path.join(root, ".local/lecture-rehearsal")
+    : outputDir;
+  await mkdir(destination, { recursive: true });
+  for (const { filename } of sources.filter((source) => source.number === 1))
+    await exportStudioPdf(
+      path.join(sourceDir, filename),
+      path.join(destination, filename.replace(/\.md$/, ".pdf")),
+      presentation ? "presentation" : "publication",
+    );
+  if (firstOnly) return;
   await rm(tempDir, { force: true, recursive: true });
   await mkdir(tempDir, { recursive: true });
   await mkdir(outputDir, { recursive: true });
 
   try {
-    const sources = (await readLectureSources(sourceDir)).filter(
-      (source) => source.isDeck,
-    );
-
     const browser = await chromium.launch({ headless: true });
     try {
       for (const { filename, number } of sources) {
+        if (number === 1) continue;
         const source = await readFile(path.join(sourceDir, filename), "utf8");
         const { body, metadata } = parseFrontmatter(source);
         const slideSources = body

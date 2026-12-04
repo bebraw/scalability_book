@@ -9,7 +9,8 @@ The two session guides below point students to the evidence to bring, the readin
 Lecture 9 uses small-group comparisons and a closing word cloud.
 Teams record Compare after the lecture and peer audit. [Lecture plan](../lecture_plan.md#9-compare-discussion-and-course-reflection)
 
-Each deck uses Marp-compatible frontmatter and `---` slide separators.
+The two Lecture 1 decks use Lecture Studio's presentation format.
+The other decks use Marp-compatible frontmatter and `---` slide separators.
 The session guides use plain Markdown.
 The source comments at the end of each slide are intended to become speaker-note source blocks when the decks are converted to PowerPoint or another presentation format.
 
@@ -23,12 +24,35 @@ Keep a heading's wording when revising its body if students should be able to re
 The [self-study modules](../study/README.md) provide separate exercises for the same topics.
 
 The student pages show the slide text in teaching order and omit speaker comments.
-Put `<!-- in-class-only -->` on its own line at the top of a slide to reserve it for the session.
+In the Marp-compatible decks, put `<!-- in-class-only -->` on its own line at the top of a slide to reserve it for the session.
 To release a reserved slide for review after class, remove its marker and publish the revision.
 Run `npm run slides:pdf` to render one 16:9 PDF per deck under `output/pdf/lectures/`.
-To reuse a book diagram, copy its `{{ import "site/includes/…-figure.html" }}` line from the chapter into the slide.
+To reuse a book diagram in a Marp-compatible deck, copy its `{{ import "site/includes/…-figure.html" }}` line from the chapter into the slide.
 Both the student page and the offline PDF render the diagram from the book source.
-For Lecture 1, the instructor's Obsidian teaching vault also has separate Lecture Studio presentations for the welcome and the chapter.
+
+### Lecture 1 Studio workflow
+
+Edit `lecture-01-orientation.md` and `lecture-01-what-scalability-means.md` here.
+These are the sources for the projector, PDF and HTML, with the live pipeline model and poster alongside them.
+Keep slide IDs and published heading anchors stable.
+Use Studio's `publication.body`, `publication.explanation` or `publication.omit` for differences in the reading edition.
+Presenter notes are available in the authoring source; both student exports exclude them.
+
+1. Run `npm run slides:pdf -- --lecture=1 --mode=presentation` for rehearsal PDFs under `.local/lecture-rehearsal/`.
+2. Run `npm run slides:pdf -- --lecture=1` for the two publication PDFs in `output/pdf/lectures/`.
+   Commit these reviewed downloads with source changes.
+3. Run `npm run build`.
+   The two existing Lecture 1 routes now serve Studio's static handouts and link the corresponding `slides.pdf`.
+   Neither the site build nor the export reads the teaching vault.
+4. For class, copy the two reviewed sources into the teaching vault's `Lectures/Scalable Web Development/Presentations/` as `01A Course welcome and project launch.md` and `01 Course introduction and scalability.md`, respectively.
+   Copy `lecture-01-saturation.html` and `lecture-01-saturation.svg` beside them.
+   Edit the repository sources for the next revision.
+
+The [slide exporter pin](exporter.json) is independent of the self-study pin.
+First use installs Studio with its lockfile in `.local/study-exporter/<revision>/`.
+If Studio reports a missing Chromium executable, run `node .local/study-exporter/<revision>/node_modules/playwright/cli.js install chromium` with the revision from the pin.
+The normal site build uses the reviewed PDFs and needs no browser to produce the handouts.
+
 Both decks finish with written questions through Lecture Studio’s **Ask a question** control.
 Open the chapter with the moderated word cloud, then use the embedded pipeline demo to vary demand and capacity before discussing Implementation A.
 The web pages and PDFs are reading copies.
