@@ -217,6 +217,26 @@ Name the purpose of each stage and choose the commands accordingly.
 Measure both time-to-first-useful-failure and total readiness time.
 If a slow check repeatedly catches problems that no earlier stage sees, consider whether a cheaper focused signal can move that feedback forward without weakening the final gate.
 
+:::details[Optional exercise — Try an AI code review]
+
+Pick one small change in your team’s current build and note its revision and expected behavior.
+Give the diff to the assigned agent for a read-only review.
+Ask it to identify one case where the change could break that behavior, point to the code behind its prediction and suggest a check.
+It can also report that it found no defect.
+
+For example, your restart test passes with one workspace.
+A reviewer suspects that saving a second workspace overwrites the first.
+Before changing the code, create two workspaces with distinct names in a disposable store, restart with the same store and list them.
+If both names survive, that result challenges the finding.
+If one disappears, inspect the saved data to see whether it was overwritten or the list simply omitted it.
+
+In your phase evidence index, put the agent’s claim beside your observation and your decision to accept the change, revise it or investigate further.
+If the agent found nothing, record one case you checked yourself.
+For discussion, did the review uncover anything your existing checks missed?
+How much time did you spend verifying it, and how many tokens did the review use if your tool reports them?
+:::
+::label[optional-ai-code-review]
+
 ## Audit the event-tracker workflow
 
 Follow one [feedback loop](/concepts/#feedback-loop): frame the change, implement it, inspect tool feedback, review the result and revise the project context.

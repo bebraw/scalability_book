@@ -165,7 +165,7 @@ Other findings overstated a problem or reflected a design preference.
 To decide which ones to act on, I had to ask what the software should do and which design would get it there most simply.
 
 I usually ask the agent to implement a fix once I agree with its reasoning.
-Different reviewers can broaden the search, but I remain responsible for accepting the direction.
+Different reviewers can broaden the search, but I remain responsible for accepting the direction. [Try the optional AI code review](/chapters/friction/#optional-ai-code-review)
 
 ## Build a small web-development fleet
 

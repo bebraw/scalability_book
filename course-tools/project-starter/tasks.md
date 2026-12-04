@@ -6,7 +6,7 @@ Give the agent the selected task in its active phase directory.
 
 ## Task briefs
 
-These two example tasks split the [first workspace session](README.md#your-first-working-session) into steps.
+T1 and T2 split the [first workspace session](README.md#your-first-working-session) into steps.
 Adapt them to your tracker.
 Give a materially revised brief its own ID so you can still tell which version an earlier build used.
 
@@ -24,6 +24,19 @@ Open the list and look for that name.
 
 **Check.** Create a workspace, stop the test server, then start it again with the same test store.
 Open the list and look for the workspace you just created.
+
+### R1 — Optional AI code review
+
+After T2, give your assigned agent the diff for that change and its acceptance check.
+In Establish and Challenge, run the review after implementation with one agent at a time on the phase’s approved model.
+
+**Brief.** Review this diff without editing files.
+Is there a case where a saved workspace would disappear after a restart?
+If you find one, point to the relevant code and give me steps to check your prediction.
+If you find none, say so.
+
+**Check.** Run the suggested case yourself on the reviewed revision with a disposable store, or choose a case of your own if the agent has no finding.
+Record what you observed and whether you would change the patch. [Worked review example](https://scalableweb.dev/chapters/friction/#optional-ai-code-review)
 
 ## Steps used in each build
 
