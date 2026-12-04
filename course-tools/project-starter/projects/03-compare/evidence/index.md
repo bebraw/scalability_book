@@ -29,7 +29,8 @@ State the pricing or departmental resource-cost basis separately from personal s
 
 For one representative AI-assisted task, capture this compact record as the work happens:
 
-- Brief and relevant specification/decision context: _what the agent was asked to do_.
+- **Brief and starting revision.** _Name the entry in the [shared task list](../../../tasks.md) or quote the brief you used.
+  Give the commit you started this task from and the relevant specification or decision._
 - Actual model/harness and attempt conditions: _link the setup above and any deviations_.
 - Checks and observations: _commands, expected result, actual result, and compact evidence_.
 - Human intervention or correction: _include failed and abandoned attempts that matter_.

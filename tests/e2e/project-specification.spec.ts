@@ -137,6 +137,7 @@ test.describe("project specification", () => {
     ).toBe(true);
     for (const required of [
       "project-starter/README.md",
+      "project-starter/tasks.md",
       "project-starter/starter-manifest.json",
       "project-starter/specifications/application.md",
       "project-starter/docs/adrs/template.md",

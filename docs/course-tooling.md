@@ -39,6 +39,8 @@ Full reference validation needs the actual private app and adapter and is record
 Teams on edition `2026-12-v8` or later start from the [project starter](../course-tools/project-starter/README.md), available on the project pages at `/downloads/project/project-starter.zip`.
 They keep shared specifications and decision records, and use each phase’s README, architecture note and evidence index to report their work.
 Reviewers start at `projects/<phase>/evidence/index.md`.
+Teams can use one [tasks.md](../course-tools/project-starter/tasks.md) across the three builds to keep reusable agent briefs and record which steps each build followed.
+The phase evidence index links its representative task to the observed result.
 Each phase comes with the same dependency-free Node HTTP stub and smoke checks.
 Teams may replace these with the application stack and checks they choose in Establish.
 

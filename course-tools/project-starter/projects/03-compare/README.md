@@ -28,7 +28,7 @@ Keep a supported path from a clean checkout to the running application.
 
 Check that this directory still matches the original retained starter before beginning.
 Start from that original version, not from A or B's application source, tests, or configuration.
-Carry forward only the shared behavioral specification, decision history, and permitted written lessons.
+Carry forward the shared behavioral specification, [task briefs](../../tasks.md), decision history and permitted written lessons.
 
 Start with two independent agent runs in sequence.
 For example, one implements a behavior and hands the revision and expected result to a second agent to check.

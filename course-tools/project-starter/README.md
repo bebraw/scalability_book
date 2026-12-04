@@ -89,26 +89,19 @@ Work in `projects/01-establish`; open that directory as your coding-agent worksp
 
 1. Fill the learning question, initial choice, risk, and revisit condition in [ADR-001](docs/adrs/ADR-001-stack.md).
    A provisional choice is enough to begin; update it when evidence changes your view.
-2. Read the workspace requirements in the common contract and clarify your first task in [application.md](specifications/application.md).
-   Begin with creating a workspace, seeing it in a list, and seeing it again after an ordinary server restart.
-   You can commit that brief and point a fresh agent session to it.
+2. Read the workspace requirements in the common contract and clarify the intended behavior in [application.md](specifications/application.md).
+   The shared [tasks.md](tasks.md) shows how to split the first session into two agent handoffs: create and list a workspace, then keep it across a restart.
+   Adapt and commit the briefs you plan to use.
+   You can reuse the same task IDs in Challenge and Compare and record the order each build actually followed.
    Keep the rest of the required application visible as unfinished work.
-3. Give the approved single agent one bounded brief, for example:
-
-   > Implement the first workspace loop described in the shared specification, within this Establish directory.
-   > Before changing code, explain the intended behavior, proposed state owner, and a check that would reject a fake persistence result.
-   > Let a user create and list a workspace through the web application.
-   > For checks, start the app on a spare port with a fresh disposable store.
-   > Restart it with that same store and confirm the workspace still appears.
-   > Follow the course's workspace validation rules.
-   > Add focused checks and update setup instructions.
-   > Defer work items, events, feeds, summaries, and optional features for this task; they remain required later.
-   > Do not inspect sibling implementations or delegate to other agents.
-
-4. Inspect the change, execute its checks, and try the create/list/restart journey yourself.
-   Test with a newly entered value so a hardcoded fixture cannot pass as persistence.
+3. Give the approved single agent the first brief and its check.
+   Ask it to explain the intended behavior and proposed state owner before changing code, then add a focused check and update the setup instructions.
+   Use a spare port and a fresh disposable store.
+   For the restart task, restart the server with that same store.
+4. Inspect the change and run the first check yourself before handing off the restart task.
+   When you check persistence, enter a new name so a hardcoded fixture cannot pass.
    Ask for or make a correction if the result fails; preserve that failure in the task record.
-5. In [A's evidence index](projects/01-establish/evidence/index.md), record the brief, actual model/harness, commands, observed result, correction, acceptance decision, and remaining limits.
+5. In [A's evidence index](projects/01-establish/evidence/index.md), link the brief and record the actual model/harness, commands, observed result, correction, acceptance decision, and remaining limits.
    Update [A's architecture note](projects/01-establish/architecture.md) to match the state owner you actually built.
 
 This milestone is deliberately smaller than the complete product loop required by Establish.
@@ -123,6 +116,7 @@ When you reach the workspace summary, try [clarifying a shift lead’s request](
 | Location                                                  | What it owns                                                                          |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | [specifications/](specifications/README.md)               | Shared behavioral intent, acceptance, clarifications, and course-contract references. |
+| [tasks.md](tasks.md)                                      | Reusable agent briefs and checks, with the steps actually used in each build.         |
 | [docs/adrs/](docs/adrs/README.md)                         | Consequential reasoning and its history, with phase-specific implementation evidence. |
 | [projects/01-establish/](projects/01-establish/README.md) | Fresh A: approved large model, one coding agent at a time.                            |
 | [projects/02-challenge/](projects/02-challenge/README.md) | Fresh B: approved small model, one coding agent at a time.                            |
@@ -160,14 +154,14 @@ Private diaries and individual portfolios stay outside the technical bundle.
 
 Commit the phase’s source, setup instructions, tests and initial evidence.
 From the starter root, choose `01-establish`, `02-challenge` or `03-compare`.
-This example packages Compare with the shared specifications and decisions as they stood at the same commit.
+This example packages Compare with the shared tasks, specifications and decisions as they stood at the same commit.
 
 ```sh
 phase=03-compare
 revision=$(git rev-parse HEAD)
 archive="../$phase-$revision.zip"
 git archive --format=zip -o "$archive" "$revision" -- \
-  "projects/$phase" specifications docs/adrs README.md AGENTS.md starter-manifest.json
+  "projects/$phase" tasks.md specifications docs/adrs README.md AGENTS.md starter-manifest.json
 unzip -l "$archive"
 ```
 

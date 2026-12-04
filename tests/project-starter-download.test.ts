@@ -26,6 +26,7 @@ const runtimeFiles = [
 const expectedFiles = [
   "README.md",
   "AGENTS.md",
+  "tasks.md",
   ".gitignore",
   "specifications/README.md",
   "specifications/application.md",

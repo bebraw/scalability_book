@@ -26,6 +26,7 @@ const phaseFiles = [
 const sourceFiles = [
   "README.md",
   "AGENTS.md",
+  "tasks.md",
   ".gitignore",
   "specifications/README.md",
   "specifications/application.md",

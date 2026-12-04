@@ -11,6 +11,8 @@ This starter's placeholders do not waive a course requirement or authorize anoth
   Ask the student to supply permitted written lessons and behavior-level context instead.
 - Shared `specifications/` owns intended behavior and acceptance, and `docs/adrs/` owns reasoning and history.
   Do not put shared application runtime code there or create a shared application package between builds.
+- When given a task from the root [tasks.md](tasks.md), use its brief and check in the active phase.
+  Keep implementation details and run evidence in that phase.
 - Start B and C in their clean phase directories from the original course starter.
   Students may replace the supplied implementation with their chosen stack or a documented generic scaffold inside the active phase.
   Keep the shared reporting files and each phase's README, architecture note and evidence index in their supplied locations.

@@ -28,7 +28,7 @@ Keep a supported path from a clean checkout to the running application.
 
 Check that this directory still matches the original retained starter before beginning.
 Start from that original version, not from A's application source, tests, or configuration.
-Carry forward only the shared behavioral specification, decision history, and permitted written lessons.
+Carry forward the shared behavioral specification, [task briefs](../../tasks.md), decision history and permitted written lessons.
 
 Before implementation, state the architecture hypothesis you want to investigate using A's written lessons.
 Build fresh B, repeat the same baseline and primary pressure, and investigate the required bounded correctness or recovery case.
