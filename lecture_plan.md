@@ -55,7 +55,7 @@ Protect ten minutes at the end of each for written questions on any topic.
 | Minutes | In the room                                                                                                       |
 | ------- | ----------------------------------------------------------------------------------------------------------------- |
 | 0–10    | Introduce Juho and the TAs, then show the spring MyCourses assignments and a prepared diary note.                 |
-| 10–18   | Introduce the Work Activity Tracker and the three builds.                                                         |
+| 10–18   | Introduce the tracker and connect each build to what students will learn to measure, explain and decide.          |
 | 18–32   | Show how 153 points map to grades and explain how students assess their own work and give each teammate feedback. |
 | 32–45   | Help students check or join a numbered group in MyCourses, meet teammates or ask staff privately for a match.     |
 | 45–55   | Take general written questions in Lecture Studio.                                                                 |

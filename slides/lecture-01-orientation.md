@@ -27,14 +27,13 @@ pdf:
 ```yaml
 id: l01-orientation
 type: title
-layout: split-title
+layout: image-only
 chapter: Course welcome
 source: Course plan
 next: l01-staff
 ```
 
-Your team will build the same tracker three times.
-Which version would you choose, and why?
+![Your team will build the same tracker three times. Which version would you choose, and why?](./assets/lecture-01-cover.svg)
 
 <!-- speaker-notes -->
 
@@ -79,7 +78,7 @@ type: material
 layout: split-title
 chapter: Course welcome
 source: Three-project brief
-next: l01-assessment
+next: l01-learning-outcomes
 ```
 
 Use the course project starter to report your work.
@@ -99,6 +98,38 @@ Establish uses the approved large model with one coding agent at a time, Challen
 Refer to this run’s environment sheet for specific models and tools.
 
 Sources: specifications/00_introduction.md#three-projects-one-application; specifications/00_common_project.md
+
+## Slide: What will you be able to do?
+
+```yaml
+id: l01-learning-outcomes
+type: material
+layout: split-title
+chapter: Course welcome
+source: Course learning outcomes
+next: l01-assessment
+```
+
+**Establish.** Build a baseline.
+Run a repeatable test with more requests or more data.
+Does the tracker still meet your goal?
+
+**Challenge.** Run the same workload on your tracker and another team’s tracker.
+Which design choices might explain the results?
+
+**Compare.** Use a scalability law and evidence from all three builds to choose a change.
+Deploy it and measure again.
+
+<!-- speaker-notes -->
+
+Return to the opening question: which tracker would you choose, under what pressure, and what evidence would change your mind?
+Establish introduces dimensions of scalability (LO1) and starts the practical work of building and deploying (LO6).
+In Challenge, teams benchmark their frozen Establish build against the one they audited.
+Trace the same request through both implementations (LO5) and check a possible design explanation against the code and measurements (LO3).
+In Compare, students use a law such as Little’s Law (LO4) to inform an architectural response (LO2), then check the result after deployment (LO6).
+These outcomes recur across the phases.
+
+Sources: course_plan.md#learning-outcome-alignment
 
 ## Slide: Your grade out of 153 points
 

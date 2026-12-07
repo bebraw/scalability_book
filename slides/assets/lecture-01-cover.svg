@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">Designing and Building Scalable Web Applications</title>
+  <desc id="description">Lecture 1A: Course welcome. Your team will build the same tracker three times. Which version would you choose, and why?</desc>
+  <rect width="1280" height="720" fill="#f8f6f0"/>
+  <path d="M76 58H1204" stroke="#134e4a" stroke-width="3"/>
+  <text x="76" y="98" font-family="system-ui, sans-serif" font-size="19" font-weight="600" letter-spacing="2" fill="#134e4a">LECTURE 1A  /  COURSE WELCOME</text>
+  <g font-family="Literata, Georgia, serif" font-size="72" font-weight="500" letter-spacing="-3" fill="#17201d">
+    <text x="76" y="268">Designing and Building</text>
+    <text x="76" y="352">Scalable Web Applications</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="30" fill="#17201d">
+    <text x="76" y="454">Your team will build the same tracker three times.</text>
+    <text x="76" y="502">Which version would you choose, and why?</text>
+  </g>
+  <g aria-hidden="true">
+    <rect x="996" y="529" width="60" height="119" fill="#0f766e"/>
+    <rect x="1070" y="427" width="60" height="221" fill="#19706a"/>
+    <rect x="1144" y="308" width="60" height="340" fill="#134e4a"/>
+  </g>
+</svg>
