@@ -7,7 +7,7 @@ Lectures 3 and 6 close with the Challenge and Compare briefs, respectively.
 In Lectures 4 and 7, teams present Establish and Challenge in parallel Zoom breakout rooms with teaching staff.
 The two session guides below point students to the evidence to bring, the reading and the questions to discuss.
 Lecture 9 uses small-group comparisons and a closing word cloud.
-Teams record Compare after the lecture and peer audit. [Lecture plan](../lecture_plan.md#9-compare-discussion-and-course-reflection)
+Teams present Compare on Zoom with the TAs on 22 March, after Lecture 9 and the peer audit. [Lecture plan](../lecture_plan.md#9-compare-discussion-and-course-reflection)
 
 The two Lecture 1 decks use Lecture Studio's presentation format.
 The other decks use Marp-compatible frontmatter and `---` slide separators.

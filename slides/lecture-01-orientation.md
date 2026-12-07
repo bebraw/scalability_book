@@ -88,6 +88,7 @@ Choose your stack and build the Work Activity Tracker afresh in each phase.
 | ---------------------- | ---------------------- | -------------- |
 | One agent, large model | One agent, small model | An agent fleet |
 
+Present Compare live on Zoom with the TAs on **Monday 22 March, 10:15–12:00 Helsinki time**.
 [Three-project brief](https://scalableweb.dev/project/introduction/)
 
 <!-- speaker-notes -->

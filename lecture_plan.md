@@ -41,7 +41,7 @@ Establish uses a large-model single agent, Challenge a small-model single agent,
 Both single-agent models may be department-hosted; frame size and hosting separately, and keep supplied matched small-model trace analysis and any optional live probe distinct from an optional model-assignment comparison.
 Implementation A is submitted before Lecture 4, B before Lecture 7, and C before Lecture 9.
 Schedule the bounded cross-team audit after each source freeze within the existing project allocation.
-Teams can use findings from the final discussion and peer audit when they record Compare.
+Teams can use findings from the final discussion and peer audit when they present Compare on 22 March.
 
 ## Lecture sequence
 
@@ -348,13 +348,14 @@ Students first record their recommendation, first measurement and reason indepen
 They then open the handover observation and reconsider their answer before rereading their Lecture 1 entry.
 They can also choose an idea from the discussion for their portfolio.
 
-**After the peer audit.** Each team records a 10–15 minute reflection and links it from the final Compare evidence index in MyCourses.
+**Monday 22 March, 10:15–12:00 Helsinki time.** Teams present Compare on Zoom with the TAs.
+Use the final evidence index to show a decision and discuss what the peer audit changed.
 Teams choose their own topics and order.
-The [recording prompts](docs/spring-2027-course-plan.md#compare-recording-guidance-for-students) offer starting points.
+The [presentation prompts](docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students) offer starting points.
 
 ## Project presentations
 
-Before Lectures 4 and 7, post the Zoom link, breakout room assignments and speaking order in MyCourses.
+Before Lectures 4 and 7 and the Compare session on 22 March, post the Zoom link, breakout room assignments and speaking order in MyCourses.
 Divide the teams evenly among the four TAs, with up to five teams in each TA’s room.
 The lecturer hosts the main room, opens the session and brings everyone back to compare findings across rooms.
 Teams can present directly from their running build, a screenshot or their existing evidence index.

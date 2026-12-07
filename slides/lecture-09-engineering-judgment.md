@@ -147,18 +147,18 @@ What happened in one of your builds that explains the change?
 
 ---
 
-# Your team’s Compare recording
+# Your team’s Compare presentation
 
-After class and the peer audit, record a **10–15 minute team reflection**.
+Present live on Zoom with the TAs on **Monday 22 March, 10\:15–12\:00 Helsinki time**.
 Choose the questions that fit your experience, in any order.
 
 - Which measurement or failure made you rethink a decision?
 - Did another team’s question or an audit finding change your interpretation?
 - Which build would you maintain, and what would change your mind?
 
-Link the recording from your team’s final Compare evidence index in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
+Find the Zoom link and your team’s turn in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
 
-<!-- [Sources] docs/spring-2027-course-plan.md#compare-recording-guidance-for-students -->
+<!-- [Sources] docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students -->
 
 ---
 

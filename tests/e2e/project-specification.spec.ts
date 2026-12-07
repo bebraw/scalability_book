@@ -607,7 +607,10 @@ test.describe("project specification", () => {
   }) => {
     for (const [brief, guidance] of [
       ["introduction", "choose a numbered group"],
-      ["compare", "10–15 minute team reflection"],
+      [
+        "compare",
+        "present compare live on zoom with the tas on monday 22 march",
+      ],
     ]) {
       for (const base of ["/project/", "/project/requirements/2026-12-v2/"]) {
         await page.goto(`${base}${brief}/`);
@@ -623,6 +626,10 @@ test.describe("project specification", () => {
           expect(text).not.toMatch(
             /book-hosted|\bMy portfolio\b|\bMy progress\b/i,
           );
+          if (brief === "compare" && base === "/project/")
+            expect(text.replaceAll("\\", "")).toContain(
+              "10:15–12:00 Helsinki time",
+            );
           expect(text.toLowerCase().includes(guidance)).toBe(
             base === "/project/",
           );

@@ -1,6 +1,6 @@
 # Spring 2027 course delivery plan
 
-CS-E4770 meets on nine Mondays, **10:15–12:00 Helsinki time**, from **11 January to 15 March 2027**.
+The nine CS-E4770 lectures meet on Mondays, **10:15–12:00 Helsinki time**, from **11 January to 15 March 2027**.
 There is a break on **22 February** for Aalto's assessment week.
 The lecture dates are booked.
 Staff preparation and feedback dates below are working targets for the first run. [January and February bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158) · [Aalto academic calendar](https://www.aalto.fi/en/student-guide/academic-calendar)
@@ -9,8 +9,8 @@ Teams build the same Work Activity Tracker three times.
 The lecturer introduces **Challenge** at the end of Lecture 3 and **Compare** at the end of Lecture 6.
 In Lectures 4 and 7, teams present **Establish** and **Challenge** live on Zoom.
 Each of the four TAs leads a breakout room where up to five teams present and discuss one another’s results.
-For **Compare**, each team records a **10–15 minute presentation** after the final lecture.
-That leaves Lecture 9 available to discuss what the teams learned, and gives teams time to consider the peer audit before recording. [Project introduction](../specifications/00_introduction.md)
+For **Compare**, teams meet the TAs live on Zoom on **Monday 22 March, 10:15–12:00 Helsinki time**.
+That leaves Lecture 9 available to discuss what the teams learned, and gives teams time to consider the peer audit before presenting. [Project introduction](../specifications/00_introduction.md)
 
 **MyCourses is the submission destination for all three phases.** One teammate submits the group project on behalf of the team.
 Each student submits their own portfolio through a separate private assignment.
@@ -19,7 +19,7 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 ## Before the first lecture
 
 - **Fri 11 Dec 2026.** Agree who handles group formation, technical support and grading.
-  Schedule all four TAs for the Zoom sessions on 1 February and 1 March.
+  Schedule all four TAs for the Zoom sessions on 1 February, 1 March and 22 March.
   Prepare the Establish group assignment and private portfolio assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
   In the diary ZIP for this run, add the portfolio assignment’s published name and direct link to **Start here**, **Establish Overview** and **04-Portfolio**.
   Repeat for Challenge and Compare as their assignments open.
@@ -85,6 +85,7 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 | 1 Mar · 7                | On **Zoom**, teams present an A–B difference and discuss what evidence could distinguish competing explanations.               | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
 | 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                                            | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
 | 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                                  | Reviewers audit C and students can include the closing reflection in their private portfolios.                              |
+| 22 Mar · Compare session | Teams present their final comparison on Zoom with the TAs after the peer audit.                                                | Teams submit final technical evidence and students submit private portfolios by 23:59.                                      |
 
 Keep the assessment week free of course deadlines.
 
@@ -111,7 +112,7 @@ By **19 February**, prepare the matched traces and test one simple deployment ro
 Check that students can use a compact run log to explain a fleet failure and can analyze the supplied traces with the published instructions. [Course workload](../course_plan.md#workload) · [Compare brief](../specifications/03_compare.md#what-to-do-and-submit)
 
 During Lecture 9, ask “What is scalability to you?” a second time and collect the new word cloud before revealing January's.
-Teams can draw on the discussion and subsequent audit when they record.
+Teams can draw on the discussion and subsequent audit when they present Compare on 22 March.
 
 After Lecture 9, offer the opening cache question as a private diary prompt for the Compare portfolio.
 Students first record whether they would keep the cache and what they would measure.
@@ -154,7 +155,6 @@ What evidence would the first team need to support its claim? [Lecture 3 case](h
 
 With 60 students in 20 trios, allow for 60 group projects and up to 540 lecture entries across 180 private portfolios.
 Each Zoom session would host 20 team presentations across its breakout rooms.
-The 20 Compare recordings would take 3 hours 20 minutes to 5 hours to watch before giving feedback.
 During the rehearsal, time how long it takes to find the evidence and give feedback on one consequential claim.
 If teams struggle to explain what their measurements support, show an example from a different domain before the next hand-in.
 
@@ -166,10 +166,10 @@ Show the capped phase deduction as a separate line in their MyCourses grade brea
 If a team misses the source freeze, staff should give its reviewers another frozen submission or adjust their audit deadline.
 Give authors time to respond if their reviewers return an audit late.
 
-## Compare recording guidance for students
+## Compare presentation guidance for students
 
-Record a **10–15 minute team presentation** reflecting on what you learned across the three builds.
-Link it from the Compare evidence index your team submits in MyCourses.
+Present your comparison live to the TAs on 22 March.
+Open your evidence index and show the result behind one decision.
 Choose the questions that best tell your team's story and take them in whatever order works for you.
 
 - What did you expect when you started?
@@ -182,16 +182,16 @@ Choose the questions that best tell your team's story and take them in whatever 
 - If you had to maintain the tracker next term, which implementation would you choose and how would you develop it?
   What would change your mind?
 
-One well-explained decision can carry the recording.
+One well-explained decision can carry the presentation.
 Use a demo, trace or result from your existing evidence wherever it helps the audience follow your reasoning.
 
 ## Before opening the assignments
 
-- Name the staff contact for each phase and confirm that the marking team can meet the feedback targets, including time to watch the Compare recordings.
-- Decide how teams attach or link their Compare recordings in MyCourses and who can view them.
+- Name the staff contact for each phase and confirm that the marking team can meet the feedback targets.
+- Post the Zoom link, room and team order in MyCourses before 22 March.
 - Enter the confirmed deadlines from the student page in each MyCourses activity and check the dates and times in the student view.
   Publish the cutoff for accepting late work, the route for completing missing work and the staff contact for extensions in MyCourses.
-- Publish the [recording guidance](#compare-recording-guidance-for-students) with the Compare group assignment in MyCourses.
+- Publish the [presentation guidance](#compare-presentation-guidance-for-students) with the Compare group assignment in MyCourses.
 
 ## After marking Compare
 

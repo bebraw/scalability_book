@@ -116,7 +116,7 @@ If your selected claim concerns sustained demand, queue growth, or admission con
 - A–B–C evidence matrix: _accepted behavior, architecture, pressure/measurement/recovery, friction, human–agent workflow, and resources; mark missing observations_.
 - Target architecture and scaling trade-offs: _distinguish implemented results from proposals_.
 - Conditional engineering argument: _what stayed stable and differed, the results that informed your choice, other explanations, comparison limits, rejected alternatives, who would operate and correct the system, and when to revisit the decision_.
-- **Team recording for Aalto, spring 2027.** _After Lecture 9 and the peer audit, add the link to your 10–15 minute team reflection here before submitting this final index in MyCourses_.
+- **Live Compare session for Aalto, spring 2027.** _On Monday 22 March, 10\:15–12\:00 Helsinki time, use this index to discuss your team’s decision with the TAs on Zoom._
 
 Label consequential claims as observed, inferred, or proposed.
 Three fresh builds and one matched trace pair do not establish a general ranking of models or fleets.

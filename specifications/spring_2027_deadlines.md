@@ -23,8 +23,10 @@ For A, show one baseline result and what it tells you.
 For B, show one important difference from A and ask what else might explain it.
 You can share your running build, a diagram or a measurement from your evidence index.
 
-For C, record a **10–15 minute team reflection** after Lecture 9 and the peer audit.
-Link it from the final technical evidence due on 22 March.
+**Compare (C): Monday 22 March, 10\:15–12\:00 Helsinki time.** Present live on Zoom with the TAs.
+Use your evidence from the three builds and the peer audit to explain one decision.
+No video submission is required.
+The final technical evidence and private portfolio are still due at 23:59 that day.
 
 ## What goes in each hand-in?
 
@@ -46,7 +48,6 @@ An approved extension replaces the original deadline.
 
 A late team hand-in counts for each team member.
 A late private portfolio counts only for its author.
-The Compare recording is part of the final team hand-in.
 
 For example, an audit submitted 26 hours late costs each teammate 4 points.
 If one teammate also submits their private portfolio 3 hours late, their phase deduction reaches 6 points.

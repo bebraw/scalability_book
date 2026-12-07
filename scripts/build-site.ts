@@ -158,9 +158,9 @@ See the [spring deliverables and deadlines](/project/deadlines/) for each hand-i
     sequence: "03",
     slug: "compare",
     summary: "Implementation C · declared agent fleet.",
-    runNote: `**Aalto, spring 2027.** After Lecture 9 and the peer audit, record a 10–15 minute team reflection on the three builds.
-Link the recording from the final Compare evidence index your team submits in MyCourses.
-Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/lecture-9/#your-team-s-compare-recording) that fit your experience.`,
+    runNote: `**Aalto, spring 2027.** Present Compare live on Zoom with the TAs on Monday 22 March, 10\\:15–12\\:00 Helsinki time.
+Use the three builds and the peer audit to explain a decision. Find the Zoom link and team order in MyCourses.
+Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/lecture-9/#your-team-s-compare-presentation) that fit your experience.`,
   },
   {
     file: "specifications/grading.md",
