@@ -56,6 +56,23 @@ You may replace the application code and tests with your chosen stack inside eac
 Record why you chose your stack in [the initial stack decision](docs/adrs/ADR-001-stack.md).
 As behavior grows, adapt or replace the supplied smoke checks for the chosen routes and stack, and add the application acceptance checks.
 
+## Use a project skill
+
+In the active phase workspace, send your assigned agent one of the prompts below.
+If the agent cannot find the named skill, open its link below and paste the instructions into the same chat with the relevant shared brief or record.
+
+- [brief-task](.agents/skills/brief-task/SKILL.md): “Use `brief-task` with the restart requirement and our task list.
+  Which brief should I hand off, and how can I check it?”
+- [record-decision](.agents/skills/record-decision/SKILL.md): “Use `record-decision` to help me record why we chose this store.
+  Does ADR-001 already cover it?”
+- [check-behavior](.agents/skills/check-behavior/SKILL.md): “Use `check-behavior` to check T2 on this revision and record what happened.”
+- [review-change](.agents/skills/review-change/SKILL.md): “Use `review-change` to review this diff against T2.
+  Give me a case to check without editing files.”
+
+These skills are optional.
+Keep the same phase workspace and assigned model.
+Note the skills you used with the phase's other agent configuration.
+
 ## Work together in Obsidian
 
 Each teammate can clone the group's private project repository and choose **Open folder as vault** in Obsidian.
@@ -93,6 +110,8 @@ Work in `projects/01-establish`; open that directory as your coding-agent worksp
    When a small task raises a design question, ask the agent, “What later work depends on this choice, and what other option could we take?” You decide what to record. [Worked example from the restart task](docs/adrs/README.md#does-this-task-need-an-adr)
 2. Read the workspace requirements in the common contract and clarify the intended behavior in [application.md](specifications/application.md).
    The shared [tasks.md](tasks.md) shows how to split the first session into two agent handoffs: create and list a workspace, then keep it across a restart.
+   To try a skill here, give the agent the two briefs from `tasks.md` and the [brief-task prompt](#use-a-project-skill).
+   Look for a task ID and a check you can run yourself.
    Adapt and commit the briefs you plan to use.
    You can reuse the same task IDs in Challenge and Compare and record the order each build actually followed.
    Keep the rest of the required application visible as unfinished work.

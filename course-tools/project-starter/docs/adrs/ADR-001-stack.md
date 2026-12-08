@@ -18,9 +18,13 @@ What might a stack we rarely use help us learn?_ [Example stacks and questions](
 
 ## Decision and rationale
 
-_State our actual language, framework or rendering approach, and initial storage choice when made.
-Explain suitability, inherited assumptions, and why we expect the assigned model to handle the stack.
-Link the starter manifest or original source/version and record material adaptations in the phase evidence._
+_Which language and framework or rendering approach did we choose?
+Record the initial storage choice when we make it.
+Which project constraint does this stack address?
+What are we assuming about the stack?
+Why do we expect the assigned model to work well with it?
+Link the starter manifest or identify the original source and version.
+Record significant changes we made to the starter in the phase evidence._
 
 ## Risks, consequences, and reversibility
 
@@ -32,8 +36,10 @@ Which assumptions still need checking?_
 ## Evidence and revisit condition
 
 _What observation would support or challenge the choice?
-Name a concrete revisit trigger and link results as they become available.
-A runnable stub is setup evidence, not evidence that the application architecture is suitable._
+What result would make us reconsider the stack?
+Link results as they become available.
+Running the stub checks our setup.
+We still need application evidence to assess the architecture._
 
 ## Phase implementation and review
 
@@ -44,5 +50,6 @@ A runnable stub is setup evidence, not evidence that the application architectur
 | C     | _Revisit with A/B evidence and the fleet/scaling question._ | _Not started._                                                |
 
 Normally keep the primary language and framework family stable across builds.
-A phase-to-phase stack change requires the course's instructor approval and belongs among the comparison's interpretation limits.
+Get instructor approval before changing the stack between phases.
+Explain how the change limits the conclusions you can draw from the comparison.
 Preserve earlier rationale, phase snapshots, and any replacement decision links here.

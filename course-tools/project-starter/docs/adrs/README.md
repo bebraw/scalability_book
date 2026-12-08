@@ -25,6 +25,18 @@ Reviewers assess how you used that reasoning.
 This setup borrows the separation of specifications and decision history from [vibe-template](https://github.com/bebraw/vibe-template).
 The specification describes current intent, the log preserves rationale, and each phase's architecture note describes the system that actually runs.
 
+## How to write the record
+
+Use the [Simplified Technical English style from vibe-template](https://github.com/bebraw/vibe-template/blob/07c8ec8d7a14f6b6a37be68e17c49b03147c8c19/docs/adrs/implemented/ADR-084-use-ste-for-adr-prose.yaml).
+Start with the problem, your choice, and the reason for it.
+Give each sentence one main idea.
+Name the actor when it matters: “We chose SQLite” records a team decision. “The server listed the workspace after a restart” records an observation.
+Use the second statement only if you observed that result.
+Link the evidence for that phase and revision.
+
+When you shorten a sentence, keep the project terms and any conditions that limit the claim.
+For example, “after an ordinary restart” and “after a crash” describe different checks.
+
 ## Lifecycle
 
 1. **Proposed:** State the problem, alternatives, tentative choice, assumptions, owner, and what evidence would change it.

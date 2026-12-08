@@ -13,20 +13,25 @@ What credible alternatives did you consider?_
 
 ## Decision and rationale
 
-_What do you choose, and why does it serve the stated constraints and learning question?
-Distinguish evidence from assumptions._
+_What do you choose?
+Why does this option fit your constraints?
+What will it help you learn?
+State which claims you can support with evidence.
+Identify the assumptions you still need to check._
 
 ## Consequences and reversibility
 
 _What becomes easier or harder?
-What new correctness, failure, operational, or recovery obligation appears?
-What can be changed cheaply, and which dependencies make reversal harder?_
+What must the system do to stay correct, including when a component fails?
+What new work will the team need to do to operate or recover the system?
+What can you change cheaply?
+Which dependencies would make it hard to reverse this choice?_
 
 ## Evidence and revisit condition
 
 _Link supporting observations.
 Name the signal, failed assumption, or new constraint that would trigger review.
-Leave unavailable evidence explicit._
+Say what evidence you do not yet have._
 
 ## Phase implementation and review
 
