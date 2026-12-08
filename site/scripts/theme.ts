@@ -9,6 +9,78 @@ const feedbackAdminLink = document.querySelector<HTMLAnchorElement>(
 );
 const activeTheme = root.dataset.theme || "light";
 
+const searchLink = document.querySelector<HTMLAnchorElement>(
+  "[data-reader-search-link]",
+);
+const searchDialog = document.querySelector<HTMLDialogElement>(
+  "#reader-search-dialog",
+);
+if (searchLink && searchDialog) {
+  const input = searchDialog.querySelector("input")!;
+  const fullPage =
+    searchDialog.querySelector<HTMLAnchorElement>("[data-full-search]")!;
+  searchLink.setAttribute("aria-haspopup", "dialog");
+  searchLink.setAttribute("aria-controls", searchDialog.id);
+  searchLink.addEventListener("click", (event) => {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+    searchDialog.showModal();
+    input.focus();
+    void import(searchDialog.dataset.loader!)
+      .then(({ enableSuggestions }) => enableSuggestions(input))
+      .catch(() => {
+        /* The regular search form remains usable. */
+      });
+  });
+  input.addEventListener("input", () => {
+    fullPage.href = input.value.trim()
+      ? `/search/?${new URLSearchParams({ q: input.value.trim() })}`
+      : "/search/";
+  });
+  searchDialog
+    .querySelector(".reader-search-form")!
+    .addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+      try {
+        const { showSearch } = await import(searchDialog.dataset.loader!);
+        await showSearch(query, searchDialog);
+      } catch {
+        location.assign(`/search/?${new URLSearchParams({ q: query })}`);
+      }
+    });
+  searchDialog.addEventListener("click", (event) => {
+    // Same-page result links may change only the fragment.
+    if (event.target instanceof Element && event.target.closest("a"))
+      searchDialog.close();
+    if (event.target === searchDialog) {
+      const bounds = searchDialog.getBoundingClientRect();
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      )
+        searchDialog.close();
+    }
+  });
+  searchDialog.addEventListener("keydown", (event) => {
+    // Chromium otherwise consumes the first Escape to clear a search input.
+    if (event.key === "Escape" && !event.isComposing) {
+      event.preventDefault();
+      searchDialog.close();
+    }
+  });
+}
+
 if (picker) {
   picker.value = activeTheme;
   picker.addEventListener("change", () => {

@@ -34,9 +34,14 @@ for (const width of [390, 320]) {
       name: bookTitle,
       exact: true,
     });
-    const links = ["Contents", "Project", "Cases", "Demos", "Concepts"].map(
-      (name) => nav.getByRole("link", { name, exact: true }),
-    );
+    const links = [
+      "Contents",
+      "Project",
+      "Cases",
+      "Demos",
+      "Concepts",
+      "Search",
+    ].map((name) => nav.getByRole("link", { name, exact: true }));
     const assistant = header.getByRole("button", {
       name: "Teaching assistant",
       exact: true,

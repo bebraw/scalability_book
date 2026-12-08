@@ -1,0 +1,27 @@
+<form class="reader-search-form" role="search" action="/search/">
+  <label for="reader-search-query">Find a concept or passage</label>
+  <div>
+    <input
+      id="reader-search-query"
+      name="q"
+      type="search"
+      autocomplete="off"
+      required
+      maxlength="200"
+    />
+    <button>Search</button>
+  </div>
+  <ul
+    class="reader-search-suggestions"
+    id="reader-search-suggestions"
+    role="listbox"
+    aria-label="Suggested searches"
+    hidden
+  ></ul>
+</form>
+<div data-search-output></div>
+<template data-search-results>
+  <p role="status"></p>
+  <ol class="reader-search-results"></ol>
+  <button type="button" hidden>Show more results</button>
+</template>

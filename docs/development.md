@@ -87,6 +87,26 @@ Run `node --test tests/link-check.test.ts` when changing the checker.
 
 Coding agents must prefix shell commands with `rtk` as specified in [AGENTS.md](../AGENTS.md); use `rtk proxy` when a command needs unfiltered output.
 
+## Reader search
+
+The site build writes the search page, client, and Pagefind shards under `build/search/`.
+The main navigation's Search link opens a keyboard-accessible dialog without leaving the reading; a modified click or the dialog's full-page link opens `/search/`.
+Both surfaces share the form, result renderer and theme tokens.
+The standalone page applies the book's saved theme through the same pre-paint bootstrap.
+The index contains one record per published reading passage and concept definition.
+After two typed characters, both search forms fetch a small static list of concept names and reading headings once and filter it locally.
+Arrow keys select a suggestion, Enter searches, and Escape dismisses the suggestions.
+Free-text searches still work when the list is unavailable.
+Concept results include the registry's labeled links to teaching passages; the browser reads those links with the result fragment rather than fetching the concept graph.
+The search page has no account, analytics, or other application requests.
+Its GET form works with browser history and shareable URLs; ranking and excerpts require JavaScript.
+Submitting a nonempty query loads the search engine and matching shards; **Show more results** loads the next five fragments.
+
+Keep all search dependencies under `/search/`: `wrangler.jsonc` makes existing assets there asset-first and leaves other routes Worker-first.
+There is no search API that executes arbitrary queries there.
+Run `npx playwright test tests/e2e/reader-search.spec.ts --project=chromium` to check deferred loading, authored reading links and pagination.
+For size comparisons, distinguish the sum of generated files from the resources a cold browser requests for one query.
+
 ## Website Configuration
 
 The book website is configured through [site.config.jsonc](../site.config.jsonc).

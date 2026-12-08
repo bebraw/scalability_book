@@ -55,6 +55,7 @@ type PartMetadataCollection = {
   parts: PartMetadata[];
 };
 type Templates = {
+  readerSearch: string;
   baseLayout: string;
   bookContents: string;
   bookNavigation: string;
@@ -203,6 +204,8 @@ export function createSiteRenderer({
       description,
       learningRevision: createHash("sha256").update(children).digest("hex"),
       mainStylesheetUrl: assetUrl("/styles.css"),
+      readerSearch: templates.readerSearch,
+      searchScriptUrl: assetUrl("/search/search.js"),
       themeBootstrap,
       themeScriptUrl: assetUrl("/theme.js"),
       ogImageAlt: imageAlt,

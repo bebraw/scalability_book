@@ -231,6 +231,9 @@ Versioned grading-review presets also exercise retained work through withdrawal,
 ## State and access
 
 The public MCP server reads the deployment's graph, rendered prose index and activity Markdown through a restricted public-asset reader.
+Reader search at `/search/` uses [a separate build-time Pagefind index](scripts/lib/reader-search.ts) of the published passages and authored concepts.
+The primary navigation opens the same search inline in a native dialog, with `/search/` as the link fallback.
+The [search page](site/layouts/search.html) and its assets use static delivery; the [browser](site/scripts/search.ts) ranks results locally.
 `scripts/lib/book-passages.ts` extracts prose from published renderings into `/concepts/passages.json`; drafts, author notes, interactive UI and worked exercise answers are excluded.
 `shared/book-retrieval.ts` owns lookup and search; `worker/public-mcp.ts` adapts them to the official MCP SDK without importing companion, account or course persistence.
 The local server supplies files from its current build and the Worker supplies its `ASSETS` binding; domain behavior is shared.

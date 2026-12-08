@@ -72,11 +72,13 @@ test("rendered HTML resolves base assets and page-specific assets through the sa
   const names = [
     "styles.css",
     "theme.js",
+    "search/search.js",
     "account.js",
     "course.css",
     "course.js",
   ];
   for (const name of names) {
+    await mkdir(path.dirname(path.join(directory, name)), { recursive: true });
     await writeFile(path.join(directory, name), `compiled ${name}`);
     await assets.publish(name);
   }
@@ -96,6 +98,7 @@ test("rendered HTML resolves base assets and page-specific assets through the sa
     partMetadata: { byChapter: new Map(), parts: [] },
     templates: {
       baseLayout: await readFile("site/layouts/BaseLayout.html", "utf8"),
+      readerSearch: await readFile("site/components/ReaderSearch.html", "utf8"),
       bookContents: "",
       bookNavigation: "",
       bookPage: "",

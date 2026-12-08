@@ -15,6 +15,7 @@ import {
   exportBookPassages,
 } from "./lib/book-passages.ts";
 import type { BookPassage } from "../shared/book-retrieval.ts";
+import { writeReaderIndex } from "./lib/reader-search.ts";
 import { exercises } from "../shared/exercises.ts";
 import { exportExplorations } from "../shared/explorations.ts";
 import {
@@ -52,6 +53,7 @@ import {
 } from "./lib/render-book-diagrams.ts";
 import { renderStatechartDiagram } from "./lib/render-statechart-diagram.ts";
 import { createSiteRenderer } from "./lib/site-renderer.ts";
+import { renderThemeBootstrap } from "./lib/theme-bootstrap.ts";
 import { createSiteAssets } from "./lib/site-assets.ts";
 import { writeOpenGraphImages, type OpenGraphCard } from "./lib/open-graph.ts";
 import { writeDirectoryZip } from "./lib/zip.ts";
@@ -109,6 +111,8 @@ const templates = await loadTemplates({
   paginationLink: "components/PaginationLink.html",
   projectPage: "layouts/projectPage.html",
   siteIndex: "layouts/siteIndex.html",
+  search: "layouts/search.html",
+  readerSearch: "components/ReaderSearch.html",
 });
 const navigationScripts = ["/book-nav.js", "/toc-highlight.js"];
 const readingScripts = [...navigationScripts, "/comments.js"];
@@ -201,6 +205,7 @@ await rm(buildDir, { recursive: true, force: true });
 await mkdir(buildDir, { recursive: true });
 
 await compileSiteStylesheet("styles.css");
+await compileSiteStylesheet("search/style.css");
 await compileSiteStylesheet("styles/case-studies.css");
 await compileSiteStylesheet("styles/demos.css");
 await compileSiteStylesheet("styles/feedback-admin.css");
@@ -208,6 +213,7 @@ await compileSiteStylesheet("styles/project.css");
 await compileSiteStylesheet("styles/course.css");
 await compileSiteBundle("scripts/course.ts", "course.js", "CourseWorkspace");
 await compileSiteScript("scripts/theme.ts", "theme.js");
+await compileSiteScript("scripts/search.ts", "search/search.js");
 await compileSiteBundle("scripts/account.ts", "account.js", "BookAccount");
 await compileSiteBundle(
   "scripts/notebook-recovery.ts",
@@ -834,6 +840,17 @@ await writePage(
   JSON.stringify(exportBookPassages(publicPassages)) + "\n",
 );
 await writeLabDownloads();
+await writeReaderIndex(path.join(buildDir, "search/index"), publicPassages);
+await writePage(
+  "search/index.html",
+  renderHtmlisp(templates.search, {
+    loader: assets.url("/search/search.js"),
+    stylesheet: assets.url("/search/style.css"),
+    themeBootstrap: renderThemeBootstrap(config.themes),
+    readerSearch: templates.readerSearch,
+    siteTitle: config.title,
+  }),
+);
 await writeCourseDiaryDownloads(
   root,
   path.join(buildDir, "downloads"),

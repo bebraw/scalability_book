@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <Raw &html="(resolve themeBootstrap)"></Raw>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" &href="(resolve stylesheet)" />
+    <title>Search the book</title>
+    <script type="module" &src="(resolve loader)"></script>
+  </head>
+  <body class="reader-search-page">
+    <header>
+      <a href="/" &children="(resolve siteTitle)"></a> ·
+      <a href="/contents/">Contents</a>
+    </header>
+    <main class="reader-search" data-standalone-search>
+      <h1>Search the book</h1>
+      <Raw &html="(resolve readerSearch)"></Raw>
+      <noscript
+        >Search needs JavaScript. You can also browse the
+        <a href="/concepts/">concept explorer</a>.</noscript
+      >
+    </main>
+  </body>
+</html>

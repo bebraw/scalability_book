@@ -38,6 +38,7 @@ export default defineConfig({
         "theme-initialization.spec.ts",
         "setup-guide-navigation.spec.ts",
         "site-navigation.spec.ts",
+        "reader-search.spec.ts",
         "toc-highlight.spec.ts",
         "learning-workspace.spec.ts",
         "learning-demo-bridge.spec.ts",
