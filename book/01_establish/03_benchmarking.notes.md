@@ -133,6 +133,11 @@ Models were compared on the actual summaries, action items, and questions needed
 Since the comparison used a small task set and one pass per model, it should not be generalized into a universal ranking.
 Its defensible lesson is that product-specific output quality, latency, and cost have to be measured together.
 
+[Sagent's authors](https://rekursiv.ai/blog/neon-5x-faster/) report that on one host, median solve time fell from 8.2 minutes with batched shell calls and caching to 2.1 minutes after adding typed file tools.
+In a separate comparison on 494 paired SWE-bench Verified tasks with a 15-minute limit, they report 3 timeouts for Sagent versus 37 for the comparison harness.
+Ask: if the same correct patch arrives in minute 14 rather than minute 16, what happens to the solve rate?
+What have we learned about performance under the deadline, and what evidence would we need to claim better reasoning?
+
 ### Calibrate a rubric on actual attempts
 
 Freeze the task, shared context and rubric before inspecting two permitted attempts; retain the exact prompt, responses, configuration, source records, corrections and acceptance decisions.

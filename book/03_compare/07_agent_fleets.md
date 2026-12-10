@@ -392,6 +392,8 @@ Which attempts count toward the cost of the accepted work?
 :::details[Optional exercise — Vary human work in progress]
 
 If the fleet trace shows competing review requests, explore admitting fewer unfinished changes with the same worker limit.
+Suppose fewer changes remain unfinished at the end of the second trial.
+Compare starts, acceptances, and abandonments over equal observation periods: did the reviewer accept more work, or did less work enter the queue?
 Give your agent the [work-in-progress starting point](/explore/human-work-in-progress/agent.md) to plan the comparison, or [read the trial protocol yourself](/explore/human-work-in-progress/).
 :::
 ::label[optional-exercise-vary-human-work-in-progress]

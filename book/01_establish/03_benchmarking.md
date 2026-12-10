@@ -323,6 +323,12 @@ Before revealing the explanation, predict whether the candidate could meet the t
 
 {{ import "site/includes/coverage-target-explanation.html" }}
 
+In [TanStack's account of testing database changes](https://tanstack.com/blog/introducing-tanstack-oracles), the test subscriber silently created a row when it received an update for a missing row.
+Consider two runs that start with an empty table: one receives `insert(id=7, status=open)`, the other `update(id=7, status=open)`.
+The subscriber ends both runs with the same row.
+What must it check when the event arrives to distinguish the valid insert from the invalid update?
+Once TanStack made the subscriber reject updates for absent rows, sequences the tests already generated exposed the fault.
+
 :::details[Optional exercise — Can one assertion catch the faulty variant?]
 
 Open `concern-directed-mutation/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) and use your model and harness.
