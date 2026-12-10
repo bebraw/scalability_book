@@ -163,16 +163,13 @@ Compare the consequences for freshness, server work, navigation, client responsi
 
 ### Web architecture lens
 
-Use the same event-recording interaction across three flows: a full HTML document, an HTML fragment and a JSON response interpreted by the client.
-Predict which component owns the view update and whether replacing the document preserves an unsent draft.
-Run the trace and inspect the artifact and ownership path; the draft-restoration choice is an explicit application policy.
+Maya marks a login fix as started.
+All three examples show the same event in the tracker’s activity list.
+In the MPA example, the browser loads a new page.
+In the HDA example, the server sends the updated list as HTML.
+In the SPA example, the server sends event data and the browser builds the updated list.
 
 {{ import "site/includes/web-architecture-lens.html" }}
-
-These authored paths expose responsibility; they do not measure framework performance or establish browser state preservation in your project.
-% Web edition only
-As optional transfer, inspect one actual navigation or form submission in your implementation: preserve the network response, observe the draft, and name the code that restores or discards it.
-Document the resulting contract rather than inferring it from an architectural label.
 
 ### What does a feed link reproduce?
 

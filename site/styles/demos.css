@@ -3485,6 +3485,55 @@
 .architecture-lens-panel dd {
   margin-inline: 0;
 }
+.architecture-flow {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  border-inline: 1px dashed var(--border);
+  list-style: none;
+}
+.architecture-flow li {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.architecture-flow small {
+  display: block;
+  color: var(--architecture-primary);
+  font: bold var(--demo-font-label) var(--font-mono);
+}
+.architecture-flow
+  :is([data-direction="request"], [data-direction="response"]) {
+  border-bottom: 2px solid var(--architecture-flow);
+  position: relative;
+  text-align: center;
+}
+.architecture-flow
+  :is([data-direction="request"], [data-direction="response"])::after {
+  content: "";
+  position: absolute;
+  bottom: -0.3rem;
+  border-block: 0.25rem solid transparent;
+}
+.architecture-flow [data-direction="request"]::after {
+  right: 0;
+  border-left: 0.5rem solid var(--architecture-flow);
+}
+.architecture-flow [data-direction="response"]::after {
+  left: 0;
+  border-right: 0.5rem solid var(--architecture-flow);
+}
+.architecture-flow [data-direction="server"] {
+  justify-self: end;
+  text-align: right;
+  border-right: 3px solid var(--architecture-primary);
+}
+.architecture-flow [data-direction="browser"] {
+  justify-self: start;
+  border-left: 3px solid var(--architecture-primary);
+}
 .architecture-lens-browser {
   align-self: center;
   background: var(--panel);

@@ -270,23 +270,17 @@ const activities: Record<string, Activity> = {
       "Distinguish stored data, validation, and what the caller actually receives.",
   },
   "Web architecture lens": {
-    activityVersion: 2,
+    activityVersion: 3,
     conceptIds: ["rendering", "contract", "state-authority", "trade-off"],
     caption:
       "Compare page navigation, HTML fragments, and browser-built views for the same operation.",
-    controls: [
-      "Document, HTML fragment, or JSON update",
-      "Unsaved note",
-      "Explicit draft restoration",
-      "Reveal modeled update",
-    ],
+    controls: ["Architecture: MPA, HDA or SPA"],
     assumptions:
-      "Three representative modeled exchanges, with no network calls or payload estimates. Draft restoration is an explicit application choice, not a guarantee of an architecture.",
-    predict:
-      "Which local state might be lost when an action causes a full-page navigation?",
-    try: "Create a local draft and perform the same action in two interaction modes.",
+      "Three representative modeled exchanges after the initial page load, with no network calls or payload estimates.",
+    predict: "Which component builds the updated activity list?",
+    try: "Switch architectures to see what the server sends after Maya starts work.",
     observe:
-      "Inspect the exchanged representation, state ownership, and preserved browser state.",
+      "Compare the response, the part of the page that changes and where the view is rendered.",
   },
   "Tail latency simulator": {
     activityVersion: 2,

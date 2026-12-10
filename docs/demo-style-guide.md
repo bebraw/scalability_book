@@ -69,8 +69,8 @@ The saturation model separates offered, admitted and completed rates, queue grow
 Readers can add capacity and compare the outcome before opening the individual stage settings.
 The latency map uses neutral distances and direct hypothetical service timings; batching assumes unchanged results and query execution with at most two dependency rounds.
 Its marker key stays readable as the map scales, and the header compares sequential and batched totals.
-The web architecture lens models three exchanges—document, HTML fragment and JSON—with explicit draft restoration and no invented payload sizes.
-It shows the draft, update and outcome together, with the HTTP exchange available on demand.
+The web architecture lens uses one architecture selector to show the same tracker action as a document navigation, an HTML fragment swap or a client render from JSON.
+Its sequence diagram reads from top to bottom: arrows cross between browser and server, while local work stays on its owner's side.
 The cache lab pairs the next request with its decision, and the ACID lab shows the inputs that apply to the selected disturbance.
 The statechart opens with a RELEASE proposal.
 Its outcome appears beside the button, and the header names the current state in each active region.
