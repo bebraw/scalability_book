@@ -30,6 +30,8 @@ The final technical evidence and private portfolio are still due at 23:59 that d
 
 ## What goes in each hand-in?
 
+Open [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) and choose the assignment for the phase and hand-in below. One teammate submits items 1–3 for the group. For item 4, each student uses the private portfolio assignment; keep confidential assessments out of the team evidence index.
+
 1. **Frozen source.** Identify the exact revision and include setup instructions, runnable checks and an index linking the common and phase evidence collected so far.
 2. **Outgoing peer audit.** Review the frozen revision assigned to your team and return your report to its authors. [Audit instructions](/project/procedures/#audit-another-build)
 3. **Final technical evidence.** Complete the same index with the phase results, the audit your team received and your response.

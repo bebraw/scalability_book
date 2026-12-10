@@ -155,7 +155,7 @@ Download the [course workspace](/downloads/labs/course-workspace.zip) and open `
 Its working page supplies filtering and download handling; `TASK.md` scopes the missing serialization function and the supplied checks retain their own expected values.
 Give the task to your own permitted model, preserve the first failed check, inspect a real filtered download, and revise the specification or agent context before another attempt.
 Keep consequential decisions in your existing ADR approach.
-This replaces an existing practice activity within the agreed study time; it adds no grading criterion or separate submission.
+You can use this in place of another practice activity within your agreed study time.
 If setup or model access is unavailable, inspect the example above and specify the independent checks; record that implementation has not been exercised.
 :::
 ::label[check-a-csv-export-with-quoted-fields]
@@ -204,7 +204,7 @@ That obligation also applies to an issue or patch submitted to another project's
 What would turn a working demo into a tool someone can operate and own?
 Read the [invented CSV scenario](/explore/prototype-to-shared-use/) and first separate what the demo establishes from what remains untested.
 You can also give your agent the [prototype starting point](/explore/prototype-to-shared-use/agent.md) to discuss one decision at a time.
-Keep a proposed trial, its owner and remaining unknowns in your existing learning notes.
+If you want to keep your reasoning, note the proposed trial, its owner and the remaining unknowns in your own notes.
 The paper exercise needs no live data or deployment.
 :::
 ::label[optional-exercise-move-a-prototype-into-shared-use]
@@ -328,7 +328,7 @@ They can influence tools running with the agent's permissions. [OWASP on reviewi
 
 [Download the skill-adoption lab](/downloads/labs/skill-adoption.zip) and start with `README.md`, or [read its source](https://github.com/bebraw/scalability_book/tree/main/labs/skill-adoption).
 Review the candidate and host profile as text, without loading or executing the candidate as a skill.
-Keep a short adoption decision, its restrictions and remaining uncertainty in your existing learning notes.
+If you want to revisit your decision, note the restrictions and remaining uncertainty in your own notes.
 :::
 ::label[decide-whether-to-adopt-a-project-skill]
 
@@ -356,7 +356,7 @@ Separate what the implementation guarantees from conditions the explanation assu
 % Web edition only
 The [optional explanation challenge](/explore/challenge-an-explanation/) uses a small event recorder to practice finding and correcting an overstatement.
 Start by predicting the stored event count before and after a recorder restart.
-Keep the checked event counts and your corrected guarantee in existing learning notes.
+If useful, keep the checked event counts and your corrected guarantee in your own notes.
 
 ### Field note — When passing tests left code ownership unclear
 
@@ -393,6 +393,7 @@ Ask the person who will maintain it to explain the next change.
 ## Project artifact
 
 For your first agent-assisted change, keep the check that convinced you to accept it or ask for a correction. [Establish brief](/project/establish/#establish-the-evidence-baseline)
+Record the check and your decision in the AI-use log. Link the log from A’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
 ### Clarify a handover request
 

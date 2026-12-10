@@ -58,7 +58,7 @@ It demonstrates how one bounded retry contract behaves; it does not establish th
 For actual process and SQLite records, open `persisted-retry/README.md` in the optional [course workspace](/downloads/labs/course-workspace.zip).
 The supplied receiver, worker and interruption harness leave one atomic receiver operation to implement with your model.
 Predict the ledger counts, interrupt the worker, restart both processes and compare stable versus fresh retry keys.
-Maintain its specification and one consequential decision within existing practice time; this adds no submission or grading criterion.
+Use your practice time to update the specification and record one consequential decision in the lab project. You can keep both there for your own reference.
 :::
 ::label[local-practice-persisted-retry]
 

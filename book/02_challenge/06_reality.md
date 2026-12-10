@@ -245,7 +245,7 @@ If the assigned build is unavailable or cannot run, record the blocker and ask s
    Even a confirmed scan leaves open how much of the measured delay it explains.
    Similar timings also deserve explanation.
    What can the measurement distinguish, and what remains uncertain?
-3. Keep one short team entry in B’s evidence index, or link it there.
+3. Write one short team entry in B’s evidence index, or link it there. Include the index in the team’s [final Challenge evidence](/project/deadlines/#what-goes-in-each-hand-in).
    Include the benchmark conditions and results, the explanation you checked, and one question or decision this raises for B.
    For your individual lecture reflection, you can cite the team entry in your private diary and explain which observation changed or supported your own judgment. [Challenge brief](/project/challenge/#benchmark-an-unfamiliar-implementation)
 

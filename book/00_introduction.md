@@ -38,6 +38,11 @@ With [Thesis Journey Tracker](/case-studies/thesis-journey-tracker/), I kept the
 I wrote the chapters so you can consult them independently.
 In the course I run at Aalto University, the project gives you room to make mistakes on a small application and form your own judgment about working with agents.
 
+**What do I hand in?** Optional practice is for you: you can skip it, check an answer, or keep notes without sending them anywhere.
+For a required project task, write the result in the named phase record or link to it from the phase evidence index.
+For Aalto CS-E4770, one teammate submits the group’s technical work in the corresponding MyCourses assignment. Each student submits their own diary entries and assessment in the private portfolio assignment.
+Use the [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) to find what belongs in each submission. If your instructor assigns a practice activity for your course run, follow that assignment’s submission instructions.
+
 Terminology around coding agents and harnesses is still developing.
 The [concept reference](/concepts/) gives working definitions and sources.
 Its “Usage in this book” notes explain where a term has a particular meaning in the course.

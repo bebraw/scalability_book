@@ -300,6 +300,8 @@ What will become difficult first as demand or data grows?
 What will become difficult first as more people change the code?
 For each, say what you expect to see and what would make you revise it. [Establish brief](/project/establish/#analyze-initial-scalability)
 
+Put both predictions in A’s evidence index, or link to them there. Your team submits that index with its [Establish evidence](/project/deadlines/#what-goes-in-each-hand-in).
+
 ## Summary
 
 A scalability claim states the goal, changing pressure, constraints, and evidence.

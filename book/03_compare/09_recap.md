@@ -186,7 +186,7 @@ Explain how that would change your decision and what you would check next.
 
 ## Project artifact
 
-Complete the evidence matrix and final decision narrative within the [Compare submission](/project/compare/#what-to-do-and-submit).
+Put the evidence matrix and decision narrative in the **final decision** part of the [Compare submission](/project/compare/#what-to-do-and-submit). Link it from C’s evidence index, which one teammate submits with the [final technical evidence](/project/deadlines/#what-goes-in-each-hand-in).
 Link the other three bundles and earlier phase records, mark missing evidence and remaining risks, and defend the next decision.
 
 ## Author perspective — Learn where to look

@@ -313,7 +313,7 @@ Open `http-cache/README.md` in the [course workspace](/downloads/labs/course-wor
 It supplies a local origin and browser page, leaving one conditional-response function to implement with your model.
 Predict body versions and origin-request counts, then inspect actual browser reuse and network 200/304 records.
 It focuses on private browser caching; shared caches and CDN behavior remain separate investigations.
-Maintain its specification and one decision record within existing practice time, with no additional submission or grading criterion.
+Use your practice time to update the specification and one decision record in the lab project. You can keep both there for your own reference.
 :::
 ::label[local-practice-http-caching]
 
@@ -394,6 +394,7 @@ The team can repeat the check and measure how many more requests now reach the d
 
 For the project, choose a prediction that matters to your own design.
 The [Challenge brief](/project/challenge/#apply-runtime-pressure) describes the pressure and correctness or recovery evidence to submit.
+Link your architecture hypothesis, ownership card and observed result from B’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Summary
 

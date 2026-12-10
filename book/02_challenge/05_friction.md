@@ -129,7 +129,7 @@ Acceptance and implementation status answer different questions from reversibili
 Use the project's existing decision record or log rather than creating a separate reporting bundle.
 When evidence changes the choice, record the new rationale and link the earlier decision so the history of the commitment remains visible.
 
-### Would you share these three servers?
+:::details[Optional exercise — Would you share these three servers?]
 
 The original course starter shipped three byte-for-byte identical copies of `server.mjs`, one for each project.
 Each serves the `index.html` beside it and invites the team to replace the stub with its chosen stack. [Read one copy](https://github.com/bebraw/scalability_book/blob/714cf8625709991a2a58bdd5e67b92b8a623a01b/course-tools/project-starter/projects/01-establish/server.mjs)
@@ -140,9 +140,15 @@ Each serves the `index.html` beside it and invites the team to replace the stub 
 2. Read the original decision, especially the alternative **Share application code across phases or evolve A into B and C**. [Read ADR-062](https://github.com/bebraw/scalability_book/blob/714cf8625709991a2a58bdd5e67b92b8a623a01b/docs/adrs/implemented/ADR-062-provide-a-course-starter-with-independent-phase-stubs.md#share-application-code-across-phases-or-evolve-a-into-b-and-c)
 3. Revisit your answer.
    Even if your recommendation stayed the same, which reason can you now attribute to the authors?
-   Which claims would you still need to check in the code?
+    Which claims would you still need to check in the code?
+4. Suppose all three servers need the same bug fix tomorrow. What would be easier with one shared server?
+   Now suppose only the Challenge implementation needs to change. What would you check to make sure Establish still provides an independent comparison?
+   Given those two cases, would you share the code, keep the copies, or change only how you test them? Explain your choice.
 
-This distinction also comes up in maintenance. :citet[karan2026architecturaldecisions] gave four models commit messages and diffs for 30 architectural decisions.
+:::
+::label[would-you-share-these-three-servers]
+
+A diff can show what changed without explaining why. :citet[karan2026architecturaldecisions] gave four models commit messages and diffs for 30 architectural decisions.
 In the authors’ review of Gemini’s answer for a Hadoop scheduler change, it identified the classes involved and missed the reason for the refactor.
 The engineer who filed the issue explained that calculating a user limit took a write lock on every heartbeat. [Hadoop issue YARN-5889](https://issues.apache.org/jira/browse/YARN-5889)
 
@@ -171,9 +177,15 @@ The aim is not to place every rule in one file; it is to prevent several files f
 ### Agents can move friction rather than remove it
 
 An agent can help you try a stack your team has never used.
+The cost of that choice includes the work someone else will have to do to maintain it.
+
+:::details[Optional exercise — Compare a new stack with a familiar one]
+
 Build one small feature and compare it with a familiar implementation using the same behavioral tests, performance targets, and resource limits.
 Ask a teammate to explain the code and make a change, then record the tools they needed and how they could roll back the change.
 Weigh the measured benefit against the work of maintaining and operating the stack.
+:::
+::label[compare-a-new-stack]
 
 #### Field note — A boundary discovered across projects
 
@@ -200,7 +212,7 @@ Agent review can keep producing candidate findings after the useful ones are exh
 Count the findings you can independently confirm and the time you spend checking them.
 Decide whether another review is worth that time given the remaining risk.
 
-For one representative change, map the project's feedback ladder.
+For the category change, a validation test gives early feedback; a migration check tells the team whether existing events survive deployment.
 :ref[table:feedback-ladder]{text="The table below"} separates the evidence needed during implementation from the more expensive evidence needed at a changed boundary or release decision.
 
 | Stage             | Evidence returned                                                             | Typical cost          | When it is required                                          |
@@ -230,7 +242,7 @@ Before changing the code, create two workspaces with distinct names in a disposa
 If both names survive, that result challenges the finding.
 If one disappears, inspect the saved data to see whether it was overwritten or the list simply omitted it.
 
-In your phase evidence index, put the agent’s claim beside your observation and your decision to accept the change, revise it or investigate further.
+If you use this review as phase evidence, put the agent’s claim beside your observation and your decision to accept the change, revise it or investigate further.
 If the agent found nothing, record one case you checked yourself.
 For discussion, did the review uncover anything your existing checks missed?
 How much time did you spend verifying it, and how many tokens did the review use if your tool reports them?
@@ -246,10 +258,14 @@ The whole-cycle exercise tests how a local speedup contributes to total effort; 
 
 {{ import "exercise:friction-cycle" }}
 
-### Record one evidenced bottleneck
+### Exercise — Identify one bottleneck
+
+::label[record-one-evidenced-bottleneck]
+
+**Required for the [project friction report](/project/procedures/#friction-report).** Describe the first difficulty in your outgoing audit report and link the observation that shows where progress slowed. Return the report to the authors and submit it in the team’s [outgoing peer audit hand-in](/project/deadlines/#what-goes-in-each-hand-in). You don’t submit a separate answer to this exercise.
 
 Use the existing task, setup or change-probe record to identify one concrete blockage.
-Record it in the project's existing evidence index.
+You can use the prompts below to organize the evidence for that finding.
 
 ```text
 Phase, revision and bounded task:
@@ -266,18 +282,28 @@ For example, in an illustrative pair of accepted changes, 18 baseline person-min
 Neither number establishes future savings or a causal benefit from the intervention.
 Use your own linked observations and account for practice effects, configuration changes and ongoing maintenance.
 
-For an optional controlled comparison, keep the bounded request and acceptance boundary the same across implementations A and B.
-The required audits instead use phase-specific probes with different product language but an equivalent vertical slice and acceptance burden.
+The required audits use phase-specific probes with different product language but an equivalent vertical slice and acceptance burden.
 Compare their recorded outcomes under the common audit protocol, accounting for familiarity with earlier probes and any differences in conditions.
 If a choice became hard to reverse, what came to depend on it?
 How could the team check that a rollback worked?
 A checked improvement, unchanged or worse result, or justified follow-up can all support an honest friction finding.
+
+:::details[Optional exercise — Compare the same change in two implementations]
+
+Use the category filter from the opening example or choose another bounded request.
+Keep the request and acceptance check the same across implementations A and B. Where did the work differ, and how much of that difference might be due to familiarity with the task?
+:::
+::label[compare-the-same-change]
 
 ## Project artifact
 
 Use the observations you already collected for the [project friction report](/project/procedures/#friction-report).
 If your team spent most of a change waiting for review, for example, the timing record can support investigating that wait.
 It takes another observation to establish whether a new review practice helped.
+
+On the approved solo route, use your own change record or the independent reviewer’s audit.
+For example, if the reviewer had to ask how to run a check, cite that exchange as evidence of setup friction.
+To find out whether revised instructions helped, check whether someone can now run it without asking.
 
 ## Summary
 

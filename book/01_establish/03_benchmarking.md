@@ -360,7 +360,7 @@ Run one bounded optimization experiment in a working project you control:
    For a run-varying measure, report the median and range.
 6. Re-run the functional checks, inspect for visual or accessibility regressions, note rejected suggestions or regressions, and state what the comparison cannot establish.
 
-Keep the before/after comparison, functional checks and one limitation in your existing learning notes; this practice adds no separate submission.
+If you want to keep the result, write the before/after comparison, functional checks and one limitation in your own notes.
 :::
 ::label[measure-a-frontend-optimization]
 
@@ -436,6 +436,7 @@ For the course comparison, preserve the selected task's trace and correction rec
 
 If your p95 improves while more requests time out, keep the counts with the timing result so the next team can interpret the comparison.
 The [Establish brief](/project/establish/#analyze-initial-scalability) explains how to use the baseline in your claim.
+Link the baseline measurements and the conditions you measured from A’s evidence index. Submit them as part of the [team’s phase evidence](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Optional investigations
 

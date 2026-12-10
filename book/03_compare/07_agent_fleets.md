@@ -403,6 +403,7 @@ Give your agent the [work-in-progress starting point](/explore/human-work-in-pro
 In implementation C's [evidence index](/project/compare/#what-to-do-and-submit), link your handoff plan and record of the checked correction.
 Use your measurements from B and C to explain where delegation saved time or added effort through human acceptance.
 Link the existing activity comparing the supplied traces.
+One teammate submits the index with the [final Compare evidence](/project/deadlines/#what-goes-in-each-hand-in).
 Their results describe the instructor's example.
 A second debugging finding and a formal workflow model are optional ways to investigate an open question.
 

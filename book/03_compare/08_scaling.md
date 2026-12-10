@@ -294,6 +294,7 @@ If the cached revision now returns an error while the database can still serve t
 The team can try falling back to the database and repeat the check before deciding to keep the cache.
 
 The [Compare brief](/project/compare/#did-your-scaling-response-work) describes the before-and-after evidence, recovery check and deployed rerun for your chosen response.
+Link those results from C’s evidence index for the [final Compare hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Summary
 
