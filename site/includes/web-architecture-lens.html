@@ -63,12 +63,19 @@
         <dd data-architecture-lens-response></dd>
         <dt>Replacement scope</dt>
         <dd data-architecture-lens-scope></dd>
+        <dt>Body bytes for this update</dt>
+        <dd data-architecture-lens-bytes></dd>
       </dl>
+      <details>
+        <summary>Inspect the downloaded body</summary>
+        <code data-architecture-lens-body></code>
+      </details>
     </section>
   </div>
   <p class="demo-note">
-    Read each exchange from top to bottom. These are representative updates to
-    an already loaded page; the diagrams do not show the initial load or measure
-    performance.
+    All three send the same form body (<code>event=login-fix-started</code>)
+    from an already loaded page. Counts are uncompressed UTF-8 bytes for these
+    example bodies only. The redirect has headers but no body. Initial HTML and
+    scripts, headers and transport overhead are outside this comparison.
   </p>
 </section>

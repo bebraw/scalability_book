@@ -1,0 +1,77 @@
+<section
+  id="demo-editor-loading"
+  data-demo-anchor
+  class="architecture-lens editor-loading"
+  aria-labelledby="editor-loading-heading"
+>
+  <div class="architecture-lens-header demo-header">
+    <div>
+      <p class="demo-kicker">Editor loading</p>
+      <h3 id="editor-loading-heading">Who waits for the editor?</h3>
+    </div>
+    <div class="demo-summary">
+      <span>One chapter, two journeys</span
+      ><small
+        >Both students receive the definition in HTML. Only one writes a
+        note.</small
+      >
+    </div>
+  </div>
+  <fieldset class="architecture-lens-controls">
+    <legend>When should the browser load the editor?</legend>
+    <label
+      ><input type="radio" name="editor-loading" value="open" checked /> On page
+      open</label
+    >
+    <label
+      ><input type="radio" name="editor-loading" value="annotate" /> On
+      selecting Annotate</label
+    >
+  </fieldset>
+  <div class="editor-origin">
+    <strong>Open chapter</strong>
+    <span>Download 20 kB of HTML</span>
+    <span class="editor-at-open">Also start the 80 kB editor download</span>
+    <span class="editor-on-demand">Leave the editor on the server</span>
+  </div>
+  <div class="architecture-lens-workbench editor-branches">
+    <section class="architecture-lens-panel">
+      <h4>Read a definition</h4>
+      <ol class="editor-trace">
+        <li>Read the definition in the HTML.</li>
+        <li>Leave without opening the editor.</li>
+        <li>
+          <span class="editor-at-open"
+            ><strong>100 kB downloaded</strong><br />80 kB of editor code went
+            unused.</span
+          ><span class="editor-on-demand"
+            ><strong>20 kB downloaded</strong><br />No editor request.</span
+          >
+        </li>
+      </ol>
+    </section>
+    <section class="architecture-lens-panel">
+      <h4>Annotate a passage</h4>
+      <ol class="editor-trace">
+        <li>Read the passage and select <strong>Annotate</strong>.</li>
+        <li class="editor-at-open">
+          No new request. If the editor finished starting while the student
+          read, type immediately.
+        </li>
+        <li class="editor-on-demand">
+          Download 80 kB of editor code now. Once it starts, type the note.
+        </li>
+        <li>
+          <strong>100 kB downloaded</strong><br />Same bytes for the annotator;
+          different wait.
+        </li>
+      </ol>
+    </section>
+  </div>
+  <p class="demo-note">
+    Example response-body sizes with an empty cache (1 kB = 1,000 bytes). Count
+    only the chapter and editor, assuming each requested download finishes.
+    Starting both together can compete with reading; the HTML does not depend on
+    the editor.
+  </p>
+</section>

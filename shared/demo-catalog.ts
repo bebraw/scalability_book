@@ -29,6 +29,12 @@ export const demoCatalog = [
     script: "/web-architecture-lens.js",
   },
   {
+    title: "Editor loading",
+    category: "reading",
+    chapter: "Architecture",
+    include: "site/includes/editor-loading.html",
+  },
+  {
     title: "Tail latency simulator",
     category: "reading",
     chapter: "Benchmarking",

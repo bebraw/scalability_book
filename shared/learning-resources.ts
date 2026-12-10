@@ -270,17 +270,29 @@ const activities: Record<string, Activity> = {
       "Distinguish stored data, validation, and what the caller actually receives.",
   },
   "Web architecture lens": {
-    activityVersion: 3,
+    activityVersion: 4,
     conceptIds: ["rendering", "contract", "state-authority", "trade-off"],
     caption:
       "Compare page navigation, HTML fragments, and browser-built views for the same operation.",
     controls: ["Architecture: MPA, HDA or SPA"],
     assumptions:
-      "Three representative modeled exchanges after the initial page load, with no network calls or payload estimates.",
+      "One update after initial load. Counts use the uncompressed UTF-8 sample bodies, excluding headers, scripts and transport overhead.",
     predict: "Which component builds the updated activity list?",
     try: "Switch architectures to see what the server sends after Maya starts work.",
     observe:
       "Compare the response, the part of the page that changes and where the view is rendered.",
+  },
+  "Editor loading": {
+    activityVersion: 2,
+    conceptIds: ["rendering", "latency", "trade-off"],
+    caption: "Compare editor startup for a reader and an annotator.",
+    controls: ["Load on page open or on selecting Annotate"],
+    assumptions:
+      "An empty cache, 20 kB of HTML and 80 kB of editor code. Each requested download completes; no elapsed times are modeled.",
+    predict: "Which student needs the editor before finishing their task?",
+    try: "Switch when the editor loads and follow both journeys.",
+    observe:
+      "Find unused editor work, work that can overlap with reading, and work that must finish before typing.",
   },
   "Tail latency simulator": {
     activityVersion: 2,

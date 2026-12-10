@@ -3485,12 +3485,61 @@
 .architecture-lens-panel dd {
   margin-inline: 0;
 }
+.editor-origin {
+  display: grid;
+  justify-items: center;
+  margin: 1rem auto 0;
+  padding: 0.75rem;
+  width: fit-content;
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  text-align: center;
+}
+.editor-branches {
+  padding-block-start: 1rem;
+  background: linear-gradient(var(--accent), var(--accent)) center top / 2px
+    1rem no-repeat;
+}
+.editor-branches > section {
+  border-block-start: 2px solid var(--accent);
+}
+.editor-trace {
+  list-style: none;
+  padding: 0;
+}
+.editor-trace li {
+  position: relative;
+  margin: 0 0 1.4rem;
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+}
+.editor-trace li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 1rem;
+  color: var(--accent-strong);
+}
+.editor-trace li:last-child {
+  margin-block-end: 0;
+}
+.editor-loading:has(input[value="open"]:checked) .editor-on-demand,
+.editor-loading:has(input[value="annotate"]:checked) .editor-at-open {
+  display: none;
+}
 .architecture-flow {
   display: grid;
   gap: 0.6rem;
   padding: 0;
   border-inline: 1px dashed var(--border);
   list-style: none;
+}
+[data-architecture-lens-body] {
+  display: block;
+  padding: 0.6rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 .architecture-flow li {
   margin: 0;

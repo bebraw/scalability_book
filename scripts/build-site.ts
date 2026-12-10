@@ -819,7 +819,7 @@ await writePage(
     scripts: [
       "/demo-anchors.js",
       "/exercises.js",
-      ...new Set(demoScriptIncludes.map(({ script }) => script)),
+      ...getDemoScripts(demoScriptIncludes),
       ...developmentScripts,
     ],
     children: renderDemoGalleryPage(demoGallery),
@@ -867,13 +867,13 @@ async function writePage(relativePath, content) {
 }
 
 function getDemoScriptsForSource(source) {
-  return [
-    ...new Set(
-      demoScriptIncludes
-        .filter(({ include }) => source.includes(include))
-        .map(({ script }) => script),
-    ),
-  ];
+  return getDemoScripts(
+    demoScriptIncludes.filter(({ include }) => source.includes(include)),
+  );
+}
+
+function getDemoScripts(demos: typeof demoCatalog) {
+  return [...new Set(demos.flatMap(({ script }) => (script ? [script] : [])))];
 }
 
 function hasDemoInclude(source) {

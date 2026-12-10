@@ -194,6 +194,15 @@ Record which regions need behavior, when that behavior becomes available, and wh
 
 ::label[runtime-generation-adds-a-control-boundary]
 
+Both students visit exactly one page.
+Would you choose the same time to load the editor for both?
+
+{{ import "site/includes/editor-loading.html" }}
+
+[Alex Russell recommends testing critical journeys on a device and network representative of the people a design might otherwise exclude](https://infrequently.org/2026/12/contemporary-web-architecture-guidance/).
+To test the two strategies on a modest phone and a slow connection, start each trial with an empty browser cache.
+Measure from opening the link until the definition is readable, then from selecting **Annotate** until the editor accepts the first keystroke.
+
 ## Data limits how freely responsibility can move
 
 Compute and representations can often be duplicated or replaced more easily than authoritative data.
