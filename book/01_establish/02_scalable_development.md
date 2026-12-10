@@ -216,6 +216,36 @@ The harness runs the model's tools.
 If you disconnect, whether the work continues depends on where that process runs.
 A separate checkout keeps edits apart, while the runtime's permissions determine which files and services the agent can access.
 
+I've found [OpenChamber](https://openchamber.dev/) useful for building projects with coding agents.
+You can keep a project plan across sessions, give an agent its own checkout to try an idea, and preview the running application before deciding which changes to keep.
+
+:ref[table:coding-agent-workspaces]{text="The table below"} gives examples of how a workspace can fit the way you build and review a project.
+
+| Workspace                                                                | Example workflow                                                                                           |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| [OpenChamber](https://openchamber.dev/)                                  | Return to a saved project plan when starting the next feature in a fresh session.                          |
+| [T3 Code](https://t3.codes/)                                             | Use Claude Code for one task and Codex for another while keeping the same interface for reviewing edits.   |
+| [Conductor](https://www.conductor.build/)                                | On a Mac, give independent tasks separate checkouts, then review each agent's changes before merging them. |
+| [Visual Studio Code](https://code.visualstudio.com/docs/agents/overview) | Work with an agent beside the code, then use the editor's tests and debugger to check its changes.         |
+| [Paradev](https://paradev.com/)                                          | Select an element in the running web app and send it to the agent with a note about what should change.    |
+| [Zed](https://zed.dev/docs/ai/external-agents)                           | Start a conversation in the editor's Agent Panel and choose which external agent handles it.               |
+
+::caption[Examples of coding-agent workspaces and the workflows they support.]
+::label[table:coding-agent-workspaces]
+
+If you choose Pi in Zed, Zed displays the conversation while Pi determines which model and tools the agent can use.
+You can also run Pi directly in a terminal.
+:ref[table:terminal-coding-harnesses]{text="The following examples"} show how the choice of harness shapes the work even without a graphical workspace.
+
+| Terminal harness                                     | Example workflow                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [Pi](https://pi.dev/)                                | Give the agent a project-specific tool through a TypeScript extension, then reload it in the current session. |
+| [Codex CLI](https://developers.openai.com/codex/cli) | Ask for a change in your checkout and set which commands the agent needs approval to run.                     |
+| [Aider](https://aider.chat/)                         | Pair on a change, inspect the Git commit Aider makes for it, and undo it if the result misses the mark.       |
+
+::caption[Examples of coding-agent harnesses you can run from a terminal.]
+::label[table:terminal-coding-harnesses]
+
 For your first coding agent, the [guided project launcher](/notebook/setup/#start-a-course-coding-project) sets up and checks Codex for your chosen phase and directory.
 If you use another harness, follow the [model and agent rules for your phase](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record the configuration you used.
 
