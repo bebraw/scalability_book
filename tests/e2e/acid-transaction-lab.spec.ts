@@ -8,7 +8,7 @@ test.describe("ACID transaction lab", () => {
     await page.goto("/demos/#demo-acid-transaction-lab");
     const lab = page.locator("[data-acid-lab]");
     await lab.locator("[data-acid-scenario]").selectOption("concurrent");
-    await expect(lab.locator("[data-acid-program]")).toBeVisible();
+    await lab.locator("[data-acid-program] summary").click();
     const layout = await lab.evaluate((root) => {
       const bounds = root.getBoundingClientRect();
       const program = root
@@ -37,13 +37,11 @@ test.describe("ACID transaction lab", () => {
 
     await expect(lab.locator("[data-acid-reply-timing]")).toBeHidden();
     await expect(lab.locator("[data-acid-isolation]")).toBeHidden();
-    await lab.locator("[data-acid-run]").click();
     await expect(lab).toHaveAttribute("data-acid-result", "broken");
     await expect(lab.locator("[data-acid-item-state]")).toHaveText("Finished");
     await expect(lab.locator("[data-acid-event]")).toHaveCount(0);
 
     await lab.locator("[data-acid-mode]").selectOption("transaction");
-    await lab.locator("[data-acid-run]").click();
     await expect(lab).toHaveAttribute("data-acid-result", "protected");
     await expect(lab.locator("[data-acid-item-state]")).toHaveText("Active");
     await expect(lab.locator("[data-acid-event]")).toHaveCount(0);
@@ -59,7 +57,7 @@ test.describe("ACID transaction lab", () => {
     const lab = page.locator("[data-acid-lab]");
 
     await lab.locator("[data-acid-scenario]").selectOption("concurrent");
-    await expect(lab.locator("[data-acid-program]")).toBeVisible();
+    await lab.locator("[data-acid-program] summary").click();
     await expect(lab.locator("[data-acid-program] code").first()).toContainText(
       "SET state = 'active' WHERE id = :id",
     );
@@ -68,11 +66,9 @@ test.describe("ACID transaction lab", () => {
     );
     await lab.locator("[data-acid-mode]").selectOption("transaction");
     await expect(lab.locator("[data-acid-isolation]")).toBeEnabled();
-    await lab.locator("[data-acid-run]").click();
     await expect(lab.locator("[data-acid-event]")).toHaveCount(2);
 
     await lab.locator("[data-acid-isolation]").selectOption("serializable");
-    await lab.locator("[data-acid-run]").click();
     await expect(lab).toHaveAttribute("data-acid-result", "protected");
     await expect(lab.locator("[data-acid-event]")).toHaveCount(1);
     await expect(lab.locator("[data-acid-acknowledgement]")).toContainText(
@@ -90,7 +86,6 @@ test.describe("ACID transaction lab", () => {
     await expect(lab.locator("[data-acid-mode]")).toBeHidden();
     await expect(lab.locator("[data-acid-isolation]")).toBeHidden();
     await expect(lab.locator("[data-acid-reply-timing]")).toBeVisible();
-    await lab.locator("[data-acid-run]").click();
     await expect(lab.locator("[data-acid-item-state]")).toHaveText("Initial");
     await expect(lab.locator("[data-acid-acknowledgement]")).toContainText(
       "before commit",
@@ -101,7 +96,6 @@ test.describe("ACID transaction lab", () => {
       "same durable transaction",
     );
     await lab.locator("[data-acid-reply-timing]").selectOption("after");
-    await lab.locator("[data-acid-run]").click();
     await expect(lab.locator("[data-acid-item-state]")).toHaveText("Active");
     await expect(lab.locator("[data-acid-event='work_started']")).toHaveCount(
       1,

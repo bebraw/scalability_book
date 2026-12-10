@@ -115,39 +115,10 @@ function initializeOtelTraceDemo(root: HTMLElement) {
 
   let scenario = traceScenarios.slow;
   let selectedSpanId = scenario.spans[0]!.id;
-  let evidenceSelected = false;
-  let revealed = false;
-  const reveal = root.querySelector<HTMLButtonElement>(
-    "[data-otel-demo-reveal]",
-  );
-  const reading = root.querySelector<HTMLElement>(
-    "[data-otel-demo-case-reading]",
-  );
-
-  const render = () => {
-    renderTrace(root, scenario, selectedSpanId);
-    setText(
-      root,
-      "[data-otel-demo-verdict]",
-      revealed ? scenario.verdict : "Select a child span to investigate",
-    );
-    if (reveal) {
-      reveal.disabled = !evidenceSelected;
-      reveal.setAttribute("aria-expanded", String(revealed));
-      reveal.textContent = revealed
-        ? "Hide authored case reading"
-        : "Reveal authored case reading";
-    }
-    if (reading) reading.hidden = !revealed;
-    setText(root, "[data-otel-demo-case-verdict]", scenario.verdict);
-  };
-
   select.addEventListener("change", () => {
     scenario = traceScenarios[readTraceScenario(select.value)];
     selectedSpanId = scenario.spans[0]!.id;
-    evidenceSelected = false;
-    revealed = false;
-    render();
+    renderTrace(root, scenario, selectedSpanId);
   });
 
   root.addEventListener("click", (event) => {
@@ -159,23 +130,17 @@ function initializeOtelTraceDemo(root: HTMLElement) {
     }
 
     selectedSpanId = button.dataset.otelDemoSpan ?? scenario.spans[0]!.id;
-    evidenceSelected ||= Boolean(
-      scenario.spans.find((span) => span.id === selectedSpanId)?.parentId,
-    );
-    render();
-  });
-
-  reveal?.addEventListener("click", () => {
-    if (!evidenceSelected) return;
-    revealed = !revealed;
-    render();
-    if (revealed && reading) {
-      reading.focus({ preventScroll: true });
-      reading.scrollIntoView({ block: "nearest", behavior: "instant" });
+    for (const row of root.querySelectorAll<HTMLButtonElement>(
+      "[data-otel-demo-span]",
+    )) {
+      row.classList.toggle("is-selected", row === button);
+      row.setAttribute("aria-pressed", String(row === button));
     }
+    const span = scenario.spans.find(({ id }) => id === selectedSpanId)!;
+    renderSpanInspector(root, scenario, span);
   });
 
-  render();
+  renderTrace(root, scenario, selectedSpanId);
 }
 
 function renderTrace(
@@ -246,7 +211,6 @@ function renderSpanInspector(
   setText(root, "[data-otel-demo-span-duration]", `${span.duration} ms`);
   setText(root, "[data-otel-demo-span-status]", span.status);
   setText(root, "[data-otel-demo-span-source]", span.source);
-  setText(root, "[data-otel-demo-case-span]", span.name);
   setText(root, "[data-otel-demo-span-note]", span.note);
 
   const attributes = root.querySelector<HTMLElement>(

@@ -45,8 +45,8 @@ It is the user's evolving presentation intent and the portions of the candidate 
 
 ## Durable effect retry lab
 
-The lab below stops a worker after a webhook receiver applies its effect but before the workflow records completion.
-Predict the outcome, inject the crash, then compare retry keys and receiver enforcement while keeping the logical command, physical attempts, outbound calls, effects, and durable completions separate.
+The same webhook reaches a subscriber twice because the worker crashes before recording the first delivery.
+Compare what appears in the subscriber's inbox when the receiver ignores the key, recognizes it, or sees a new one.
 
 {{ import "site/includes/durable-retry-demo.html" }}
 

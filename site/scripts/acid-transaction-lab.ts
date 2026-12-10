@@ -38,7 +38,6 @@
     const mode = query<HTMLSelectElement>(root, "[data-acid-mode]");
     const isolation = query<HTMLSelectElement>(root, "[data-acid-isolation]");
     const timing = query<HTMLSelectElement>(root, "[data-acid-reply-timing]");
-    const reset = query<HTMLButtonElement>(root, "[data-acid-reset]");
     const controlNote = query<HTMLElement>(root, "[data-acid-control-note]");
     const program = query<HTMLDetailsElement>(root, "[data-acid-program]");
 
@@ -52,24 +51,14 @@
       const usesTransaction = readMode(mode.value) === "transaction";
       isolation.disabled = !isConcurrent || !usesTransaction;
       program.hidden = !isConcurrent;
-      program.open = isConcurrent;
+      if (!isConcurrent) program.open = false;
       controlNote.textContent = isRestart
         ? "Both restart traces use the same durable transaction. Only the reply timing changes: before or after commit. No database executes here."
         : isConcurrent
           ? usesTransaction
             ? "Both requests read initial before either commits, then write unconditionally as shown below. Vary isolation for this program; compare the conditional-write alternative separately."
             : "Separate application-managed writes do not share an isolation boundary."
-          : "Isolation is not varied in this disturbance; the experiment focuses on the selected failure boundary.";
-      resetOutput(root);
-    };
-
-    scenario.addEventListener("change", updateControls);
-    mode.addEventListener("change", updateControls);
-    isolation.addEventListener("change", () => resetOutput(root));
-    timing.addEventListener("change", () => resetOutput(root));
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+          : "The tracker marks the item finished, then loses its connection before it can record the completion event.";
       const result = evaluateAcidScenario(
         readScenario(scenario.value),
         readMode(mode.value),
@@ -77,13 +66,9 @@
         timing.value === "after" ? "after" : "before",
       );
       renderAcidResult(root, result);
-    });
+    };
 
-    reset.addEventListener("click", () => {
-      form.reset();
-      updateControls();
-    });
-
+    form.addEventListener("change", updateControls);
     updateControls();
   }
 
@@ -332,29 +317,6 @@
       item.append(label, detail);
       target.append(item);
     });
-  }
-
-  function resetOutput(root: HTMLElement) {
-    root.dataset.acidResult = "ready";
-    query<HTMLElement>(root, "[data-acid-verdict]").textContent =
-      "Choose a failure boundary";
-    query<HTMLElement>(root, "[data-acid-summary]").textContent =
-      "One lifecycle transition must produce exactly one activity event.";
-    query<HTMLElement>(root, "[data-acid-item-state]").textContent = "Initial";
-    query<HTMLElement>(root, "[data-acid-acknowledgement]").textContent =
-      "Not run";
-    query<HTMLElement>(root, "[data-acid-invariant]").textContent =
-      "Awaiting an operation";
-    query<HTMLElement>(root, "[data-acid-explanation]").textContent =
-      "The lifecycle state and activity ledger have not changed.";
-    query<HTMLElement>(root, ".acid-lab-invariant-mark").textContent = "?";
-    renderEvents(
-      query<HTMLTableSectionElement>(root, "[data-acid-events]"),
-      [],
-    );
-    renderTrace(query<HTMLOListElement>(root, "[data-acid-trace]"), [
-      trace("idle", "Ready", "Select a scenario and run it."),
-    ]);
   }
 
   function trace(status: AcidStatus, label: string, detail: string): AcidTrace {

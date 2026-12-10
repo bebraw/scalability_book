@@ -7,231 +7,48 @@
 >
   <header class="durable-retry-header demo-header">
     <div>
-      <p class="durable-retry-kicker demo-kicker">Durable retry orientation</p>
-      <h3 id="durable-retry-heading">See when a retry duplicates an effect</h3>
+      <p class="demo-kicker">Durable effect retry lab</p>
+      <h3 id="durable-retry-heading">
+        Will the subscriber get two notifications?
+      </h3>
     </div>
     <div class="durable-retry-summary demo-summary" aria-live="polite">
-      <span data-durable-retry-verdict>Predict the recovery outcome</span>
-      <small data-durable-retry-summary>
-        One command can produce more than one physical attempt.
-      </small>
+      <span data-retry-count>2 notifications</span>
+      <small>One delivery command, two webhook attempts.</small>
     </div>
   </header>
-
-  <p class="demo-note">
-    Browser simulation: counts and ledgers below are held in memory. No worker
-    process crashes and no durable storage is written. Predict the effect count,
-    stop at the missing-completion boundary, then recover.
+  <p>
+    The subscriber’s inbox already contains the first notification. The worker
+    crashed before it recorded delivery, so it sends the webhook again.
   </p>
-  <form class="durable-retry-form" data-durable-retry-form>
-    <div class="durable-retry-workbench">
-      <section
-        class="durable-retry-panel durable-retry-controls"
-        aria-labelledby="durable-retry-controls-heading"
+  <label
+    >Retry trace
+    <select data-retry-case>
+      <option value="none">Same key · no deduplication</option>
+      <option value="same">Same key · atomic deduplication</option>
+      <option value="fresh">Fresh key · atomic deduplication</option>
+    </select>
+  </label>
+  <ol aria-label="Webhook delivery sequence">
+    <li>
+      <strong>First delivery:</strong> The receiver adds notification #1 for
+      delivery key <code>K</code>.
+    </li>
+    <li>
+      <strong>Crash:</strong> The worker’s history shows a scheduled delivery
+      but no completion.
+    </li>
+    <li>
+      <strong>Retry:</strong>
+      <span data-retry-outcome
+        >The receiver gets key K again. It does not check keys, so it adds
+        notification #2.</span
       >
-        <div class="durable-retry-section-heading">
-          <span aria-hidden="true">01</span>
-          <div>
-            <h4 id="durable-retry-controls-heading">Set the retry contract</h4>
-            <p>Choose the facts that survive the worker.</p>
-          </div>
-        </div>
-
-        <div class="durable-retry-control-grid">
-          <label>
-            <span>Retry after timeout</span>
-            <select data-durable-retry-policy>
-              <option value="retry" selected>Retry the activity</option>
-              <option value="stop">Stop after the timeout</option>
-            </select>
-          </label>
-
-          <label>
-            <span>Key on retry</span>
-            <select data-durable-retry-key-mode>
-              <option value="stable" selected>Reuse the business key</option>
-              <option value="fresh">Generate a fresh attempt key</option>
-            </select>
-          </label>
-
-          <label>
-            <span>Webhook receiver</span>
-            <select data-durable-retry-dedupe>
-              <option value="none" selected>No deduplication</option>
-              <option value="atomic">Atomic key + effect record</option>
-            </select>
-          </label>
-        </div>
-
-        <fieldset class="durable-retry-prediction">
-          <legend>After recovery, how many webhook effects exist?</legend>
-          <label>
-            <input
-              type="radio"
-              name="durable-retry-prediction"
-              value="1"
-              data-durable-retry-prediction
-            />
-            <span>One effect</span>
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="durable-retry-prediction"
-              value="2"
-              data-durable-retry-prediction
-            />
-            <span>Two effects</span>
-          </label>
-        </fieldset>
-
-        <div class="durable-retry-actions">
-          <button type="button" data-durable-retry-crash>
-            <span>1</span>
-            Send, then crash
-          </button>
-          <button type="button" data-durable-retry-recover disabled>
-            <span>2</span>
-            Recover workflow
-          </button>
-          <button
-            type="button"
-            class="durable-retry-reset"
-            data-durable-retry-reset
-          >
-            Reset
-          </button>
-        </div>
-      </section>
-    </div>
-    <div class="durable-retry-fault-note" data-durable-retry-fault-note>
-      <span>Modeled failure window</span>
-      <p>
-        Receiver applies effect → worker stops before recording completion →
-        completion is absent from workflow history.
-      </p>
-    </div>
-
-    <dl class="durable-retry-metrics" aria-label="Scenario totals">
-      <div>
-        <dt>Activity attempts</dt>
-        <dd data-durable-retry-metric="attempts">0</dd>
-      </div>
-      <div>
-        <dt>Webhook effects</dt>
-        <dd data-durable-retry-metric="effects">0</dd>
-      </div>
-      <div>
-        <dt>Durable completions</dt>
-        <dd data-durable-retry-metric="completion">0</dd>
-      </div>
-    </dl>
-
-    <p>
-      Modeled workflow state:
-      <strong data-durable-retry-app-status>Ready</strong>. Last recorded fact:
-      <code data-durable-retry-last-fact>None</code>.
-    </p>
-    <details>
-      <summary>Inspect the simulated workflow and receiver records</summary>
-      <div class="durable-retry-ledgers">
-        <section
-          class="durable-retry-ledger durable-retry-history"
-          aria-labelledby="durable-retry-history-heading"
-        >
-          <header>
-            <span aria-hidden="true">H</span>
-            <div>
-              <h4 id="durable-retry-history-heading">Workflow history</h4>
-              <p>Only durable orchestration facts appear here.</p>
-            </div>
-          </header>
-          <div class="durable-retry-table-wrap" tabindex="0">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Seq</th>
-                  <th scope="col">History event</th>
-                  <th scope="col">Replay knows</th>
-                </tr>
-              </thead>
-              <tbody data-durable-retry-history>
-                <tr class="is-empty">
-                  <td colspan="3">Run the first attempt to create history.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section
-          class="durable-retry-ledger durable-retry-receiver"
-          aria-labelledby="durable-retry-receiver-heading"
-        >
-          <header>
-            <span aria-hidden="true">R</span>
-            <div>
-              <h4 id="durable-retry-receiver-heading">
-                Webhook receiver ledger
-              </h4>
-              <p>Attempts and externally visible effects.</p>
-            </div>
-          </header>
-          <div class="durable-retry-table-wrap" tabindex="0">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Try</th>
-                  <th scope="col">Idempotency key</th>
-                  <th scope="col">Receiver reply</th>
-                  <th scope="col">Effect</th>
-                </tr>
-              </thead>
-              <tbody data-durable-retry-receiver-ledger>
-                <tr class="is-empty">
-                  <td colspan="4">No webhook attempts yet.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </details>
-    <section class="durable-retry-result" aria-live="polite">
-      <div class="durable-retry-result-mark" aria-hidden="true">?</div>
-      <div>
-        <span data-durable-retry-result-label>Awaiting experiment</span>
-        <p data-durable-retry-result>
-          Make a prediction, then stop the worker inside the failure window.
-        </p>
-      </div>
-    </section>
-
-    <details class="durable-retry-artifact">
-      <summary>Copy model notes</summary>
-      <div class="durable-retry-artifact-body">
-        <div>
-          <h4>Simulated failure-window notes</h4>
-          <p>
-            These notes describe the selected in-memory model, not executed
-            recovery evidence.
-          </p>
-        </div>
-        <button type="button" data-durable-retry-copy>Copy model notes</button>
-        <textarea
-          rows="13"
-          readonly
-          aria-label="Durable retry simulated model notes"
-          data-durable-retry-artifact
-        ></textarea>
-      </div>
-    </details>
-  </form>
+    </li>
+  </ol>
   <p class="demo-note">
-    For actual process loss and persisted records, use
-    <code>persisted-retry/</code> in the
-    <a href="/downloads/labs/course-workspace.zip">course workspace</a>. Compare
-    worker attempts/completions with receiver effects/receipts, including the
-    fresh-key negative control.
+    In the atomic cases, the receiver saves the key and result with the
+    notification in one transaction. These are illustrated traces; no webhooks
+    are sent.
   </p>
 </section>

@@ -547,9 +547,8 @@ State which observation could distinguish competing explanations; the name of a 
 ::label[simulated-opentelemetry-trace-lab]
 
 The trace explorer below reuses the event-recording request from the benchmark demonstration.
-Compare requests A, B and C without revealing the authored explanation first.
-Inspect child spans for duration, status, source and attributes, then predict which work accounts for the additional server time.
-Only after inspecting the record, reveal the case reading and compare it with your explanation.
+Select a span to see what happened during that part of the request.
+In request B, for example, the server spent 67 ms waiting for a database connection before it could store the event.
 A span represents one timed unit of work and carries its own span ID, while every span in the same trace shares a trace ID.
 The [HTTP server span](https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span) measures this server's handling of the request; it does not include the complete client-observed request or browser interaction.
 It is the root in this simulation because no incoming parent context is modeled; in a distributed trace it may be a child of an upstream span.

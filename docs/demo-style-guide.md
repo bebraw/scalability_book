@@ -89,8 +89,9 @@ The contention and reliability models retain their explicit assumptions and corr
 
 ACID, retry and telemetry are short orientations.
 ACID separates acknowledgement timing from transaction choice on restart; its ledgers and concurrency programs are authored rather than executed SQL.
-Retry qualifies displayed and copied counts as modeled, then links to persisted process evidence.
-Telemetry starts at a root span, asks for child-span evidence before revealing an interpretation, then offers a bounded instrumentation recipe for an existing project.
+The retry selector compares three receiver traces at the same crash point; the appendix links to persisted process evidence.
+Telemetry starts at a root span and explains each selected span in its inspector.
+The project instrumentation exercise lives in the chapter.
 Do not require a local implementation of every model or add telemetry infrastructure for this orientation.
 
 The [local practice workspace](../labs/README.md) supplies one setup and four independent exercises: CSV serialization, concern-directed mutation, persisted retry and HTTP cache.

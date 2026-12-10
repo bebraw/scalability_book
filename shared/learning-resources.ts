@@ -227,7 +227,7 @@ const activities: Record<string, Activity> = {
       "Which patch was approved? Which patch passed its checks? Compare that evidence with the actions the statechart now permits.",
   },
   "ACID transaction lab": {
-    activityVersion: 3,
+    activityVersion: 4,
     conceptIds: [
       "transaction",
       "invariant",
@@ -238,7 +238,7 @@ const activities: Record<string, Activity> = {
     caption:
       "Inspect lifecycle and ledger records under failed writes, concurrency, and restart.",
     controls: [
-      "Disturbance",
+      "Example: failed write, concurrent starts, or restart",
       "Separate writes or transaction",
       "Read committed or serializable isolation",
       "Reply before or after durable commit on restart",
@@ -318,20 +318,16 @@ const activities: Record<string, Activity> = {
       "Compare distributions and timer boundaries before claiming an improvement in user-visible response.",
   },
   "OpenTelemetry trace explorer": {
-    activityVersion: 3,
+    activityVersion: 4,
     conceptIds: ["observability", "latency", "measurement-boundary", "retry"],
     caption:
       "Inspect spans, timing, and retries within a simulated server request trace.",
-    controls: [
-      "Request A, B, or C",
-      "Span selection",
-      "Reveal or hide authored case reading",
-    ],
+    controls: ["Request A, B, or C", "Span selection"],
     assumptions:
       "The timeline covers server handling, excluding browser work and time outside the server span. No incoming parent context is modeled. Literal OTLP uses typed values and a more verbose envelope; a trace is not proof of every user-visible outcome.",
     predict:
       "Which span would account for the additional time in the slow or retried request?",
-    try: "Compare unlabeled request cases, select a child span as evidence, then reveal the authored interpretation. Instrument one operation in your own project for actual trace evidence.",
+    try: "Select a span to read its explanation beside the timeline. Compare the failed and successful storage attempts in request C.",
     observe:
       "Relate span timing, parentage, and events to the declared request boundary.",
   },
@@ -464,7 +460,7 @@ const activities: Record<string, Activity> = {
       "Separate replica convergence from useful HTTP responses; retain failed responses in the request log.",
   },
   "Durable effect retry lab": {
-    activityVersion: 2,
+    activityVersion: 3,
     conceptIds: [
       "durable-workflow",
       "retry",
@@ -473,18 +469,15 @@ const activities: Record<string, Activity> = {
       "recovery",
     ],
     caption:
-      "Stop a worker after an external effect but before its completion enters durable history.",
+      "Compare webhook retries after the receiver adds a notification but the worker fails to record completion.",
     controls: [
-      "Retry policy",
-      "Reused business key or fresh attempt key",
-      "Receiver deduplication",
-      "Prediction and failure window",
+      "Retry trace: no deduplication, same key with atomic deduplication, or fresh key with atomic deduplication",
     ],
     assumptions:
       "All counts and history here are an in-memory model; the persisted-retry workspace exercise supplies real SQLite/process evidence. The failure is outside the workflow history boundary. Retry safety depends on the receiver atomically preserving operation identity with the effect.",
     predict:
       "If the receiver applied the effect but completion was not recorded, what could make a retry apply it twice?",
-    try: "Stop in the failure window, then compare key reuse and receiver deduplication choices.",
+    try: "Compare the three traces. Look at which key arrives on the second attempt and whether the receiver adds another notification.",
     observe:
       "Count external effects separately from attempts and preserved workflow progress.",
   },

@@ -13,7 +13,7 @@
       <h3 id="otel-trace-demo-heading">Follow one request, span by span</h3>
     </div>
     <div class="scaling-demo-summary demo-summary" aria-live="polite">
-      <span data-otel-demo-verdict>Select a child span</span>
+      <span data-otel-demo-verdict>Slow storage path found</span>
       <small>
         This simulated trace covers one server handling an HTTP request.
       </small>
@@ -49,6 +49,7 @@
         <p class="benchmark-demo-eyebrow">Selected span</p>
         <h4 data-otel-demo-span-name>POST /events</h4>
       </div>
+      <p data-otel-demo-span-note></p>
       <dl class="otel-demo-span-facts">
         <div>
           <dt>Duration</dt>
@@ -80,33 +81,6 @@
           contain several spans.
         </p>
       </details>
-      <div class="otel-demo-controls">
-        <p class="demo-note">
-          What can you infer from this span’s duration and status?
-        </p>
-        <button
-          type="button"
-          data-otel-demo-reveal
-          aria-expanded="false"
-          aria-controls="otel-demo-case-reading"
-          disabled
-        >
-          Reveal authored case reading
-        </button>
-        <section
-          id="otel-demo-case-reading"
-          class="otel-demo-case-reading"
-          data-otel-demo-case-reading
-          aria-labelledby="otel-demo-case-reading-heading"
-          tabindex="-1"
-          hidden
-        >
-          <h4 id="otel-demo-case-reading-heading">Authored case reading</h4>
-          <p><strong data-otel-demo-case-verdict></strong></p>
-          <p>Selected span: <strong data-otel-demo-case-span></strong></p>
-          <p data-otel-demo-span-note></p>
-        </section>
-      </div>
     </aside>
   </div>
   <details class="otel-demo-record">
@@ -126,10 +100,4 @@
       time outside the server span are excluded.
     </p>
   </details>
-  <p class="demo-note">
-    Try this in your project: instrument one operation, record a normal request
-    and a deliberately delayed or failed attempt, then inspect the exported
-    spans. Preserve the request result and explain what a missing span would
-    prevent you from concluding. The records above are authored examples.
-  </p>
 </section>

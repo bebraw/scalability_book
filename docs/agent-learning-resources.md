@@ -51,10 +51,8 @@ Those remain the companion's separate, explicitly selected-context boundary.
 Every demo returns its shared `activity` contract: stable ID/version, source reading, authored phases, adaptation guidance and bounded browser-observation semantics.
 The catalog currently has 16 demos in reading investigations and optional depth.
 Authored activity versions follow changes to controls or interpretation independently of the browser snapshot schema.
-The trace explorer (activity version 3) requires a child-span selection before **Reveal authored case reading** opens a labelled reading beside the control.
-Opening it moves keyboard focus to the reading and brings it into view; **Hide authored case reading** closes it without discarding the selected evidence.
-The reading identifies the request's authored verdict and the selected span's interpretation, updating as another span is selected.
-Choosing another request hides the reading and requires new child-span evidence before revealing it again.
+The trace explorer (activity version 4) shows the request's interpretation in the header and the selected span's explanation in the inspector.
+Changing requests selects the new root span; selecting another span keeps focus on its timeline button.
 Its expanded conceptual span record stays within the inspector, retaining the complete literal JSON in a named, keyboard-focusable viewer with internal horizontal and vertical scrolling when needed.
 All demos describe bounded named controls and displayed text with the same generic snapshot contract.
 Retired widgets and their specialized contracts are removed; their useful questions remain as chapter evidence activities and project templates.

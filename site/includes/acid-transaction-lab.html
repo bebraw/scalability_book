@@ -20,15 +20,14 @@
   </header>
 
   <p class="acid-lab-intro">
-    Predict the stored state and client result, then reveal an authored trace.
-    These examples execute no database operations. Transaction scope, the
-    concurrent program and acknowledgement timing answer different questions.
+    The tracker must finish a work item and record its completion together.
+    Compare what survives when the second write fails.
   </p>
 
   <form class="acid-lab-form" data-acid-form>
     <div class="acid-lab-controls">
       <label>
-        <span>Disturbance</span>
+        <span>Example</span>
         <select data-acid-scenario>
           <option value="failure" selected>Failure between two writes</option>
           <option value="concurrent">Concurrent start requests</option>
@@ -61,10 +60,6 @@
           <option value="after">After durable commit</option>
         </select></label
       >
-      <div class="acid-lab-actions">
-        <button type="submit" data-acid-run>Reveal modeled trace</button>
-        <button type="button" data-acid-reset>Reset</button>
-      </div>
     </div>
 
     <p class="acid-lab-control-note" data-acid-control-note>

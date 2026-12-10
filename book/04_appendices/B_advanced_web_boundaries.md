@@ -99,8 +99,9 @@ The same invariant is threatened when two requests make a decision from the same
 
 ### ACID transaction lab
 
-Choose one question at a time.
-For a failed second write, compare application-managed writes with one transaction and inspect whether state and event commit together.
+The tracker marks an item finished but fails before it can record the completion event.
+With separate writes, the item says “Finished” and the completion is missing from its history.
+Switch to one transaction and compare the two records.
 For concurrent requests, inspect the displayed stale-check program before comparing its read-committed and serializable histories; compare the conditional-write alternative separately.
 For restart, keep the transaction fixed and change only whether acknowledgment precedes or follows the durable commit.
 
