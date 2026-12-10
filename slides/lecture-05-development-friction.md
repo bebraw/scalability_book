@@ -1,20 +1,52 @@
----
-marp: true
-paginate: true
+# Lecture 5: Development friction
+
+## Presentation
+
+```yaml
+version: 1
 title: "Lecture 5: Development friction"
----
+start: l05-slide-01
+theme:
+  background: "#f8f6f0"
+  text: "#17201d"
+  muted: "#53635d"
+  accent: "#134e4a"
+  headingFont: Literata, Georgia, serif
+  bodyFont: system-ui, sans-serif
+  codeFont: ui-monospace, Menlo, monospace
+  headerRule: false
+  footerRule: false
+pdf:
+  fonts:
+    - family: Literata
+      source: ./assets/literata-latin.woff2
+```
 
-# How does development friction limit web projects?
+## Slide: How does development friction limit web projects?
 
-## Lecture 5 · Challenge
+```yaml
+id: l05-slide-01
+type: material
+chapter: Challenge
+next: l05-slide-02
+```
+
+Lecture 5 · Challenge
 
 Change capacity is constrained by the slowest feedback and coordination paths.
 
-<!-- [Sources] course_plan.md; book/02_challenge/05_friction.md -->
+<!-- speaker-notes -->
 
----
+Sources: course_plan.md; book/02_challenge/05_friction.md
 
-# What did you expect a newcomer to do?
+## Slide: What did you expect a newcomer to do?
+
+```yaml
+id: l05-slide-02
+type: material
+chapter: Challenge
+next: l05-slide-03
+```
 
 Reopen an Establish diary entry or project decision about setting up, changing or checking A.
 
@@ -26,11 +58,18 @@ Reopen an Establish diary entry or project decision about setting up, changing o
 Record your response in your private lecture diary.
 Choose what to share in discussion.
 
-<!-- [Sources] lecture_plan.md#5-development-friction; specifications/grading.md#participation-and-learning-diary-3-points-per-lecture -->
+<!-- speaker-notes -->
 
----
+Sources: lecture_plan.md#5-development-friction; specifications/grading.md#participation-and-learning-diary-3-points-per-lecture
 
-# Where does the filter change stall?
+## Slide: Where does the filter change stall?
+
+```yaml
+id: l05-slide-03
+type: material
+chapter: Challenge
+next: l05-slide-04
+```
 
 The tracker now lets people filter events by category.
 A reviewer wants to check what happens to events saved before categories existed.
@@ -42,11 +81,18 @@ A reviewer wants to check what happens to events saved before categories existed
 Where did the time go?
 What would the team miss if it skipped the check?
 
-<!-- [Sources] book/02_challenge/05_friction.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/02_challenge/05_friction.md
 
-# Make the failure easier to reproduce
+## Slide: Make the failure easier to reproduce
+
+```yaml
+id: l05-slide-04
+type: material
+chapter: Challenge
+next: l05-slide-05
+```
 
 Save two events as test data.
 One predates categories and the other has a category.
@@ -57,11 +103,18 @@ One predates categories and the other has a category.
 On the next fresh checkout, how long does it take to reproduce the original failure?
 What evidence would convince you the fixture helped?
 
-<!-- [Sources] book/02_challenge/05_friction.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/02_challenge/05_friction.md
 
-# The newcomer path is an architectural test
+## Slide: The newcomer path is an architectural test
+
+```yaml
+id: l05-slide-05
+type: material
+chapter: Challenge
+next: l05-slide-06
+```
 
 In the assigned audit, start from the other implementation’s frozen revision and submitted instructions.
 
@@ -76,11 +129,18 @@ Observe:
 
 Author familiarity can hide structural costs.
 
-<!-- [Sources] book/02_challenge/05_friction.md; specifications/project_procedures.md#audit-another-build -->
+<!-- speaker-notes -->
 
----
+Sources: book/02_challenge/05_friction.md; specifications/project_procedures.md#audit-another-build
 
-# A change probe turns friction into evidence
+## Slide: A change probe turns friction into evidence
+
+```yaml
+id: l05-slide-06
+type: material
+chapter: Challenge
+next: l05-slide-07
+```
 
 The instructor releases a different probe after each phase freezes.
 Record setup time separately.
@@ -94,11 +154,18 @@ Start the **30-minute probe** when you have the prompt and a runnable checkout.
 
 If setup blocks you, report the probe as **not attempted because setup blocked it**.
 
-<!-- [Sources] book/02_challenge/05_friction.md; specifications/00_common_project.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/02_challenge/05_friction.md; specifications/00_common_project.md
 
-# Improve the feedback path with the largest justified payoff
+## Slide: Improve the feedback path with the largest justified payoff
+
+```yaml
+id: l05-slide-07
+type: material
+chapter: Challenge
+next: l05-slide-08
+```
 
 Possible responses include:
 
@@ -113,11 +180,17 @@ Possible responses include:
 Check the response against the bottleneck you observed.
 If you defer the change, explain why and record the next check.
 
-<!-- [Sources] book/02_challenge/05_friction.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/02_challenge/05_friction.md
 
-# Challenge checkpoint
+## Slide: Challenge checkpoint
+
+```yaml
+id: l05-slide-08
+type: material
+chapter: Challenge
+```
 
 **While building B**, keep one concrete friction finding in the evidence index. Record what you observed, how you responded and what happened, or why you chose a follow-up.
 An unchanged or worse result still counts as evidence.
@@ -125,4 +198,6 @@ An unchanged or worse result still counts as evidence.
 **After B freezes**, complete the phase record with the audit you performed and the one you received.
 Preserve the actual setup and probe outcomes and add your response to the incoming report.
 
-<!-- [Sources] specifications/00_introduction.md#submit-each-phase-in-stages; specifications/project_procedures.md#engineering-explanation; specifications/02_challenge.md -->
+<!-- speaker-notes -->
+
+Sources: specifications/00_introduction.md#submit-each-phase-in-stages; specifications/project_procedures.md#engineering-explanation; specifications/02_challenge.md

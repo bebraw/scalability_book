@@ -1,6 +1,6 @@
 # Lecture slide drafts
 
-These Markdown decks are the student reading editions for seven lectures.
+These Lecture Studio decks are the projector and student reading editions for all nine lectures.
 Lecture 1 has two presentations.
 They follow the topic sequence in `course_plan.md`, use the matching book chapter as their primary source, and end with the project evidence students should produce.
 Lectures 3 and 6 close with the Challenge and Compare briefs, respectively.
@@ -9,26 +9,40 @@ The two session guides below point students to the evidence to bring, the readin
 Lecture 9 uses small-group comparisons and a closing word cloud.
 Teams present Compare on Zoom with the TAs on 22 March, after Lecture 9 and the peer audit. [Lecture plan](../lecture_plan.md#9-compare-discussion-and-course-reflection)
 
-The two Lecture 1 decks use Lecture Studio's presentation format.
-The other decks use Marp-compatible frontmatter and `---` slide separators.
-The session guides use plain Markdown.
-The source comments at the end of each slide are intended to become speaker-note source blocks when the decks are converted to PowerPoint or another presentation format.
+The Zoom sessions each use a one-slide Studio guide.
+Source references and operating instructions belong below `<!-- speaker-notes -->`.
 
 ## Publish a revision
 
-Edit the relevant deck or guide below and run the normal site build.
+Edit the relevant deck or guide below, regenerate its publication PDF and run the normal site build.
 The [student slide index](https://scalableweb.dev/slides/) groups both by phase.
 Each Obsidian lecture note links to its own numbered page, such as `/slides/lecture-3/`, so students can reopen it after class to see the latest published revision.
 Students can also save the link beside a slide heading in their notes.
 Keep a heading's wording when revising its body if students should be able to return to the same passage.
 The [self-study modules](../study/README.md) provide separate exercises for the same topics.
 
-The student pages show the slide text in teaching order and omit speaker comments.
-In the Marp-compatible decks, put `<!-- in-class-only -->` on its own line at the top of a slide to reserve it for the session.
-To release a reserved slide for review after class, remove its marker and publish the revision.
-Run `npm run slides:pdf` to render one 16:9 PDF per deck under `output/pdf/lectures/`.
-To reuse a book diagram in a Marp-compatible deck, copy its `{{ import "site/includes/…-figure.html" }}` line from the chapter into the slide.
-Both the student page and the offline PDF render the diagram from the book source.
+In a Lecture Studio checkout with the deck editor, start Studio with `npm start`,
+open `/editor` in desktop Chrome or Edge, and choose **Open slides folder**.
+Select this repository’s `slides/` directory and choose a lecture.
+Click a title,
+paragraph or list on the slide to edit it in place.
+Select body text to apply
+bold, italic or a link.
+Use **Slide Markdown** for tables and image references;
+the Lecture 1 cover is an SVG, so its lettering belongs to the artwork.
+**Save** updates its Markdown file.
+The editor previews text, images and layout;
+use Studio rehearsal for the interactive demos and polls.
+
+Run `npm run slides:pdf -- --lecture=3 --mode=presentation` for a rehearsal of Lecture 3,
+then `npm run slides:pdf -- --lecture=3` for its student PDF.
+Substitute any lecture
+number or omit `--lecture` to export all ten decks.
+Commit the reviewed publication
+PDFs in `output/pdf/lectures/` alongside the source and run `npm run build`.
+Every numbered lecture page links its own `slides.pdf`.
+For live teaching, copy the reviewed deck and referenced assets into the teaching
+vault's presentation folder, preserving their relative paths, and load it in Studio.
 
 ### Lecture 1 Studio workflow
 

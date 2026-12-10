@@ -1,20 +1,52 @@
----
-marp: true
-paginate: true
+# Lecture 8: Scaling responses
+
+## Presentation
+
+```yaml
+version: 1
 title: "Lecture 8: Scaling responses"
----
+start: l08-slide-01
+theme:
+  background: "#f8f6f0"
+  text: "#17201d"
+  muted: "#53635d"
+  accent: "#134e4a"
+  headingFont: Literata, Georgia, serif
+  bodyFont: system-ui, sans-serif
+  codeFont: ui-monospace, Menlo, monospace
+  headerRule: false
+  footerRule: false
+pdf:
+  fonts:
+    - family: Literata
+      source: ./assets/literata-latin.woff2
+```
 
-# How should web applications respond to scaling pressure?
+## Slide: How should web applications respond to scaling pressure?
 
-## Lecture 8 · Compare
+```yaml
+id: l08-slide-01
+type: material
+chapter: Compare
+next: l08-slide-02
+```
+
+Lecture 8 · Compare
 
 Implement the smallest response that can be justified and remeasured.
 
-<!-- [Sources] course_plan.md; book/03_compare/08_scaling.md -->
+<!-- speaker-notes -->
 
----
+Sources: course_plan.md; book/03_compare/08_scaling.md
 
-# Which limit justifies a change?
+## Slide: Which limit justifies a change?
+
+```yaml
+id: l08-slide-02
+type: material
+chapter: Compare
+next: l08-slide-03
+```
 
 Start with an observed limit or a credible projection you can test.
 
@@ -25,11 +57,18 @@ Start with an observed limit or a credible projection you can test.
 
 If the limit is projected, say what observation would confirm or challenge it.
 
-<!-- [Sources] book/03_compare/08_scaling.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/08_scaling.md
 
-# Different bottlenecks justify different mechanisms
+## Slide: Different bottlenecks justify different mechanisms
+
+```yaml
+id: l08-slide-03
+type: material
+chapter: Compare
+next: l08-slide-04
+```
 
 | Observed boundary             | Candidate response                           |
 | ----------------------------- | -------------------------------------------- |
@@ -41,11 +80,18 @@ If the limit is projected, say what observation would confirm or challenge it.
 | Unequal tenants or consumers  | Quotas, admission control, and isolation     |
 | Geographical latency          | Move suitable reads or computation closer    |
 
-<!-- [Sources] book/03_compare/08_scaling.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/08_scaling.md
 
-# Choose the smallest justified response
+## Slide: Choose the smallest justified response
+
+```yaml
+id: l08-slide-04
+type: material
+chapter: Compare
+next: l08-slide-05
+```
 
 Prefer a bounded change such as:
 
@@ -60,11 +106,18 @@ Prefer a bounded change such as:
 Choose A, B, or C.
 Preserve its accepted revision and baseline measurements.
 
-<!-- [Sources] book/03_compare/08_scaling.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/08_scaling.md
 
-# Did the change relieve the pressure?
+## Slide: Did the change relieve the pressure?
+
+```yaml
+id: l08-slide-05
+type: material
+chapter: Compare
+next: l08-slide-06
+```
 
 Run the common acceptance scenarios and the selected pressure before and after the change.
 Keep the dataset, workload, environment, warm-up and repetition rules fixed.
@@ -77,11 +130,18 @@ Link every repetition to its revision, including runs where the change made thin
 
 Did the measurements support your prediction, challenge it or leave the question open?
 
-<!-- [Sources] book/03_compare/08_scaling.md; specifications/03_compare.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/08_scaling.md; specifications/03_compare.md
 
-# What can a model tell us?
+## Slide: What can a model tell us?
+
+```yaml
+id: l08-slide-06
+type: material
+chapter: Compare
+next: l08-slide-07
+```
 
 **Application decision**
 
@@ -98,11 +158,18 @@ If review takes 30% of a fixed task and must stay sequential, Amdahl’s Law cap
 Use a model for one application decision in your project.
 For delegation, check the handoffs, waits and corrections that actually occurred.
 
-<!-- [Sources] book/03_compare/08_scaling.md; specifications/03_compare.md#compare-one-agent-with-the-fleet; specifications/03_compare.md#analyze-the-three-applications -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/08_scaling.md; specifications/03_compare.md#compare-one-agent-with-the-fleet; specifications/03_compare.md#analyze-the-three-applications
 
-# Every response creates a new operational obligation
+## Slide: Every response creates a new operational obligation
+
+```yaml
+id: l08-slide-07
+type: material
+chapter: Compare
+next: l08-slide-08
+```
 
 Examples:
 
@@ -115,11 +182,17 @@ Examples:
 Exercise one failure or recovery case the change introduces.
 For a cache, what does a reader see immediately after an update?
 
-<!-- [Sources] book/03_compare/08_scaling.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/08_scaling.md
 
-# Compare checkpoint
+## Slide: Compare checkpoint
+
+```yaml
+id: l08-slide-08
+type: material
+chapter: Compare
+```
 
 - Repeat the primary pressure on C.
   Compare the result with A and B.
@@ -131,4 +204,6 @@ For a cache, what does a reader see immediately after an update?
 Use this evidence in your [final matrix and decision narrative](https://scalableweb.dev/project/compare/#final-comparison).
 Which architecture and workflow would you choose, and what measurement would change your mind?
 
-<!-- [Sources] course_plan.md; specifications/03_compare.md -->
+<!-- speaker-notes -->
+
+Sources: course_plan.md; specifications/03_compare.md

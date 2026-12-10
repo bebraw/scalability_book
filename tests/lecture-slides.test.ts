@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { renderStudioHandout } from "../scripts/lib/studio-slides.ts";
 import {
   readLectureSources,
   readLectureSlidePages,
-  renderStudentDeck,
 } from "../scripts/lib/lecture-slides.ts";
 
 function slideSections(content: string) {
@@ -61,6 +64,11 @@ test("the chapter moves from students’ words through the two systems and four 
   const index = pages.find((page) => page.url === "/slides/")!.content;
   for (const { url, content } of pages.slice(1)) {
     assert.ok(index.includes(`href="${url}"`));
+    assert.match(content, /href="slides.pdf"/);
+    assert.doesNotMatch(
+      content,
+      /<!-- speaker-notes -->|Sources: book\/|Sources: lecture_plan/,
+    );
     assert.match(content, /href="\/slides\/"/);
     assert.doesNotMatch(
       content,
@@ -146,47 +154,45 @@ test("the project briefs close lectures 3 and 6, and the Zoom presentation guide
   }
 });
 
-test("a reused book figure reaches the student deck with its drawing and accessible description", () => {
-  const source = [
-    "---",
-    "title: Candidate review",
-    "---",
-    "# How was the export checked?",
-    "",
-    '{{ import "site/includes/coding-loop-figure.html" }}',
-  ].join("\n");
-  const { content } = renderStudentDeck(source, 2);
-  assert.match(content, /<svg[^>]+role="img"[^>]+aria-labelledby=/);
-  assert.match(content, /<desc[^>]*>[^<]*CSV reader finds four fields/);
-  assert.match(content, /data-diagram-node="Validate"/);
-  assert.doesNotMatch(content, /data-book-diagram-placeholder/);
+test("the Studio handout embeds the CSV figure and links the release demo without exposing operating notes", async () => {
+  const { content } = (await readLectureSlidePages("slides")).find(
+    (p) => p.url === "/slides/lecture-2/",
+  )!;
+  assert.match(content, /id="what-did-the-csv-test-catch"/);
+  assert.match(content, /src="data:image\/svg\+xml;base64,/);
+  assert.match(content, /first output splits into four fields/);
+  assert.match(
+    content,
+    /href="\/learn\/pilot\/agent-development\/#slide-gates"/,
+  );
+  assert.doesNotMatch(content, /0–12 min|console\.log|Sources:|speaker-notes/);
 });
 
-test("title links survive slide reordering and count only visible headings", () => {
-  const first = "# Reordering";
-  const measure =
-    "# Measure twice\n\nA useful [reference](https://example.org/).";
-  const privateSlide =
-    "<!-- in-class-only -->\n\n# Measure twice\n\nClassroom answer.";
-  const record =
-    "# Record it\n\n~~~txt\n---\n~~~\n\n<!--\nSpeaker note\n---\ncontinued\n-->";
-  for (const slides of [
-    [first, privateSlide, measure, record, measure],
-    [first, record, measure, measure, privateSlide],
-  ]) {
-    const source =
-      '---\ntitle: "Lecture 1: Reordering"\n---\n\n' +
-      slides.join("\n\n---\n\n");
-    const { content } = renderStudentDeck(source, 1);
-    for (const id of ["measure-twice", "measure-twice-2", "record-it"]) {
-      assert.ok(content.includes(`id="${id}"`));
-      assert.ok(content.includes(`href="#${id}"`));
+test("reordering slides preserves heading links and unpublished slides do not consume an anchor", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "lecture-links-"));
+  const file = path.join(directory, "deck.md");
+  const header =
+    "## Presentation\n\n```yaml\nversion: 1\ntitle: Measurement\n```\n\n";
+  const slide = (id: string, title: string, hidden = false) =>
+    `## Slide: ${title}\n\n\`\`\`yaml\nid: ${id}\n${hidden ? "publication:\n  omit: true\n" : ""}\`\`\`\n\n${hidden ? "Classroom answer" : "Evidence"}\n\n`;
+  const first = slide("one", "Measure twice");
+  const repeated = slide("two", "Measure twice");
+  const omitted = slide("three", "Measure twice", true);
+  const different = slide("four", "Record it");
+  try {
+    for (const sequence of [
+      [first, omitted, different, repeated],
+      [different, first, repeated, omitted],
+    ]) {
+      await writeFile(file, header + sequence.join(""));
+      const { content } = await renderStudioHandout(file);
+      for (const anchor of ["measure-twice", "measure-twice-2", "record-it"]) {
+        assert.ok(content.includes(`id="${anchor}"`));
+        assert.ok(content.includes(`href="#${anchor}"`));
+      }
+      assert.doesNotMatch(content, /Classroom answer|measure-twice-3/);
     }
-    assert.match(content, /href="https:\/\/example\.org\/"/);
-    assert.match(content, /<code[^>]*>---/);
-    assert.doesNotMatch(
-      content,
-      /measure-twice-3|Speaker note|continued|Classroom answer/,
-    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
   }
 });

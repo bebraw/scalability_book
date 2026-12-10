@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="875" height="520" class="book-diagram" data-book-diagram="coding-loop" viewBox="0 0 350 208" role="img" aria-labelledby="coding-loop-title coding-loop-description">
+  <title id="coding-loop-title">One iteration of a CSV export</title>
+  <desc id="coding-loop-description">Read clockwise. The export should contain a title and a location. The first candidate leaves commas in the title unquoted, so a CSV reader finds four fields. Quote the title and carry that example into the next pass as a test.</desc>
+  <style>
+
+.book-diagram text {
+  fill: #17201d;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+
+.book-diagram-title {
+  font-size: 20px;
+  font-weight: 850;
+}
+
+
+.book-diagram-detail {
+  fill: #53635d !important;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+
+.book-diagram-node > rect {
+  fill: #f8f6f0;
+  stroke: #d8ded8;
+  stroke-width: 1.5;
+}
+
+
+.book-diagram-marker path {
+  fill: #134e4a;
+}
+
+
+.linear-flow-connectors path,
+.linear-flow-feedback path {
+  fill: none;
+  stroke: #134e4a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}</style>
+  <rect width="350" height="208" fill="#fff"/>
+  <defs>
+    <marker id="coding-loop-arrow" class="book-diagram-marker" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z"></path>
+    </marker>
+  </defs>
+  <g class="linear-flow-connectors" marker-end="url(#coding-loop-arrow)" aria-hidden="true">
+    <path d="M162 46 H187"></path>
+    <path d="M269 92 V114"></path>
+    <path d="M187 162 H162"></path>
+    <path d="M80 114 V92"></path>
+  </g>
+  <g class="book-diagram-node" data-diagram-container="Constrain" data-diagram-node="Constrain" transform="translate(2 2)">
+    <rect width="157" height="88" rx="7"></rect>
+    <text class="book-diagram-title" x="10" y="28">1. Constrain</text>
+    <text class="book-diagram-detail" x="10" y="53">Export title</text>
+    <text class="book-diagram-detail" x="10" y="73">and location.</text>
+  </g>
+<g class="book-diagram-node" data-diagram-container="Generate" data-diagram-node="Generate" transform="translate(191 2)">
+    <rect width="157" height="88" rx="7"></rect>
+    <text class="book-diagram-title" x="10" y="28">2. Generate</text>
+    <text class="book-diagram-detail" x="10" y="53">The first draft</text>
+    <text class="book-diagram-detail" x="10" y="73">omits the quotes.</text>
+  </g>
+<g class="book-diagram-node" data-diagram-container="Validate" data-diagram-node="Validate" transform="translate(191 118)">
+    <rect width="157" height="88" rx="7"></rect>
+    <text class="book-diagram-title" x="10" y="28">3. Validate</text>
+    <text class="book-diagram-detail" x="10" y="53">Expected 2 fields.</text>
+    <text class="book-diagram-detail" x="10" y="73">Found 4.</text>
+  </g>
+<g class="book-diagram-node" data-diagram-container="Revise" data-diagram-node="Revise" transform="translate(2 118)">
+    <rect width="157" height="88" rx="7"></rect>
+    <text class="book-diagram-title" x="10" y="28">4. Revise</text>
+    <text class="book-diagram-detail" x="10" y="53">Quote the title.</text>
+    <text class="book-diagram-detail" x="10" y="73">Keep the test.</text>
+  </g>
+</svg>

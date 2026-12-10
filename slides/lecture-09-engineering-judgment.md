@@ -1,22 +1,54 @@
----
-marp: true
-paginate: true
+# Lecture 9: Engineering judgment
+
+## Presentation
+
+```yaml
+version: 1
 title: "Lecture 9: Engineering judgment"
----
+start: l09-slide-01
+theme:
+  background: "#f8f6f0"
+  text: "#17201d"
+  muted: "#53635d"
+  accent: "#134e4a"
+  headingFont: Literata, Georgia, serif
+  bodyFont: system-ui, sans-serif
+  codeFont: ui-monospace, Menlo, monospace
+  headerRule: false
+  footerRule: false
+pdf:
+  fonts:
+    - family: Literata
+      source: ./assets/literata-latin.woff2
+```
 
-# What do three implementations teach us about scalability?
+## Slide: What do three implementations teach us about scalability?
 
-## Lecture 9 · Compare
+```yaml
+id: l09-slide-01
+type: material
+chapter: Compare
+next: l09-slide-02
+```
+
+Lecture 9 · Compare
 
 Pair up with another team.
 If you had to maintain the tracker next term, which build would each team choose?
 Which observation most influenced your choice?
 
-<!-- [Sources] lecture_plan.md#9-compare-discussion-and-course-reflection; specifications/03_compare.md#final-comparison -->
+<!-- speaker-notes -->
 
----
+Sources: lecture_plan.md#9-compare-discussion-and-course-reflection; specifications/03_compare.md#final-comparison
 
-# Three builds create contrast, not a controlled ranking
+## Slide: Three builds create contrast, not a controlled ranking
+
+```yaml
+id: l09-slide-02
+type: material
+chapter: Compare
+next: l09-slide-03
+```
 
 Between A, B, and C, several things may change:
 
@@ -29,11 +61,18 @@ Between A, B, and C, several things may change:
 
 The shared specification and protocol make differences discussable, not perfectly attributable.
 
-<!-- [Sources] book/00_introduction.md; book/03_compare/09_recap.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/00_introduction.md; book/03_compare/09_recap.md
 
-# Build one evidence matrix across both systems
+## Slide: Build one evidence matrix across both systems
+
+```yaml
+id: l09-slide-03
+type: material
+chapter: Compare
+next: l09-slide-04
+```
 
 Compare each implementation across:
 
@@ -47,11 +86,18 @@ Compare each implementation across:
 
 Missing evidence should remain visible.
 
-<!-- [Sources] book/03_compare/09_recap.md; specifications/03_compare.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/09_recap.md; specifications/03_compare.md
 
-# Separate observation, inference, and proposal
+## Slide: Separate observation, inference, and proposal
+
+```yaml
+id: l09-slide-04
+type: material
+chapter: Compare
+next: l09-slide-05
+```
 
 **Observation**
 
@@ -67,11 +113,18 @@ What should be changed or chosen next, given the goal and constraints?
 
 Do not write an inference as though it were measured fact.
 
-<!-- [Sources] book/03_compare/09_recap.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/09_recap.md
 
-# Name the threats to attribution
+## Slide: Name the threats to attribution
+
+```yaml
+id: l09-slide-05
+type: material
+chapter: Compare
+next: l09-slide-06
+```
 
 Before claiming that a tool or architecture caused a result, consider:
 
@@ -85,11 +138,18 @@ Before claiming that a tool or architecture caused a result, consider:
 
 A narrower claim is often the more useful engineering claim.
 
-<!-- [Sources] book/03_compare/09_recap.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/09_recap.md
 
-# Defend a conditional decision
+## Slide: Defend a conditional decision
+
+```yaml
+id: l09-slide-06
+type: material
+chapter: Compare
+next: l09-slide-07
+```
 
 Use this structure:
 
@@ -99,11 +159,18 @@ Use this structure:
 
 The decision should name who owns its operational and correction obligations.
 
-<!-- [Sources] book/03_compare/09_recap.md -->
+<!-- speaker-notes -->
 
----
+Sources: book/03_compare/09_recap.md
 
-# What did the fleet record explain?
+## Slide: What did the fleet record explain?
+
+```yaml
+id: l09-slide-07
+type: material
+chapter: Compare
+next: l09-slide-08
+```
 
 - Think of one debugging finding from the fleet run that produced C.
   What would a reader of the final code have missed?
@@ -115,11 +182,18 @@ The decision should name who owns its operational and correction obligations.
 Use the supplied matched pair to discuss what changed under its recorded conditions.
 Keep those results separate from your team's B–C comparison.
 
-<!-- [Sources] lecture_plan.md#9-compare-discussion-and-course-reflection; specifications/03_compare.md#final-comparison -->
+<!-- speaker-notes -->
 
----
+Sources: lecture_plan.md#9-compare-discussion-and-course-reflection; specifications/03_compare.md#final-comparison
 
-# Complete the Compare record
+## Slide: Complete the Compare record
+
+```yaml
+id: l09-slide-08
+type: material
+chapter: Compare
+next: l09-slide-09
+```
 
 C’s source was due before class.
 Once you receive the independent audit, add the report and your response to your team’s evidence index.
@@ -131,11 +205,19 @@ Once you receive the independent audit, add the report and your response to your
 | Scaling and deployment | Application model, scaling change, before/after results, new failure or recovery check, deployed workload rerun |
 | Decision               | A–B–C matrix, target architecture, trade-offs, owner, when to revisit                                           |
 
-<!-- [Sources] specifications/00_introduction.md#submit-each-phase-in-stages; specifications/03_compare.md#what-to-do-and-submit -->
+<!-- speaker-notes -->
 
----
+Sources: specifications/00_introduction.md#submit-each-phase-in-stages; specifications/03_compare.md#what-to-do-and-submit
 
-# Which idea changed for you?
+## Slide: Which idea changed for you?
+
+```yaml
+id: l09-slide-09
+type: material
+chapter: Compare
+next: l09-slide-10
+wordCloud: true
+```
 
 **What is scalability to you?** Send a word or short phrase to the class cloud.
 
@@ -143,11 +225,18 @@ When both clouds are on screen, compare today’s words with January’s.
 Which word means something different to you now?
 What happened in one of your builds that explains the change?
 
-<!-- [Sources] lecture_plan.md#9-compare-discussion-and-course-reflection -->
+<!-- speaker-notes -->
 
----
+Sources: lecture_plan.md#9-compare-discussion-and-course-reflection
 
-# Your team’s Compare presentation
+## Slide: Your team’s Compare presentation
+
+```yaml
+id: l09-slide-10
+type: material
+chapter: Compare
+next: l09-slide-11
+```
 
 Present live on Zoom with the TAs on **Monday 22 March, 10\:15–12\:00 Helsinki time**.
 Choose the questions that fit your experience, in any order.
@@ -158,11 +247,17 @@ Choose the questions that fit your experience, in any order.
 
 Find the Zoom link and your team’s turn in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
 
-<!-- [Sources] docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students -->
+<!-- speaker-notes -->
 
----
+Sources: docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students
 
-# Your private Compare portfolio
+## Slide: Your private Compare portfolio
+
+```yaml
+id: l09-slide-11
+type: material
+chapter: Compare
+```
 
 After class, your Lecture 9 diary note offers a two-part cache question.
 You can also use an idea from today’s discussion or a connection to your project.
@@ -175,4 +270,6 @@ Link the evidence for a decision you challenged, tested or reviewed and explain 
 
 Submit your selections through the individual Compare portfolio assignment in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
 
-<!-- [Sources] specifications/grading.md#mandatory-individual-work; specifications/spring_2027_deadlines.md -->
+<!-- speaker-notes -->
+
+Sources: specifications/grading.md#mandatory-individual-work; specifications/spring_2027_deadlines.md

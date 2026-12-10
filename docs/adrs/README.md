@@ -43,9 +43,9 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 
 ## Accepted
 
-| ADR                                                                | Summary                                                                                  |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| [ADR-070](accepted/ADR-070-use-mycourses-for-aalto-submissions.md) | Collect spring 2027 Aalto group projects and private individual portfolios in MyCourses. |
+| ADR                                                                      | Summary                                                                                        |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| [ADR-070](accepted/ADR-070-use-mycourses-for-aalto-submissions.md)       | Collect spring 2027 Aalto group projects and private individual portfolios in MyCourses.       |
 | [ADR-078](accepted/ADR-078-count-diaries-for-seven-teaching-sessions.md) | Require diaries for five of seven teaching sessions, excluding three team project discussions. |
 
 ## Implemented
@@ -128,6 +128,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-075](implemented/ADR-075-require-the-project-starter-for-reporting.md)                         | Require the course project starter for reporting and let teams choose their application stack.                                                              |
 | [ADR-076](implemented/ADR-076-render-lecture-one-with-lecture-studio.md)                            | Use the same Lecture Studio sources for the Lecture 1 projector, public handouts and PDF downloads.                                                         |
 | [ADR-077](implemented/ADR-077-serve-reader-search-as-static-assets.md)                              | Search published passages and concepts in the browser with on-demand static assets.                                                                         |
+| [ADR-079](implemented/ADR-079-use-lecture-studio-for-every-session.md)                              | Extend the Lecture Studio source and rendering contract to all nine sessions.                                                                               |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 
