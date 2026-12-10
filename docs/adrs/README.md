@@ -46,6 +46,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | ADR                                                                | Summary                                                                                  |
 | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | [ADR-070](accepted/ADR-070-use-mycourses-for-aalto-submissions.md) | Collect spring 2027 Aalto group projects and private individual portfolios in MyCourses. |
+| [ADR-078](accepted/ADR-078-count-diaries-for-seven-teaching-sessions.md) | Require diaries for five of seven teaching sessions, excluding three team project discussions. |
 
 ## Implemented
 

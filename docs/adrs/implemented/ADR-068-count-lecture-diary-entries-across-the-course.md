@@ -1,6 +1,6 @@
 # ADR-068: Count lecture diary entries across the course
 
-**Status:** Implemented
+**Status:** Implemented; diary threshold and point maximum superseded for the ten-session course by [ADR-078](../accepted/ADR-078-count-diaries-for-seven-teaching-sessions.md).
 
 **Date:** 2026-11-26
 
