@@ -50,9 +50,10 @@ The route and retry contract are examples; the project permits another interface
 {{ import "exercise:architecture-outcome" }}
 
 % Web edition only
-For an optional executable check, open `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
-Its receiver and worker use separate records, so a process interruption can leave the effect committed while the worker's completion record is absent.
-Explain what each record establishes and what remains unknown to the caller.
+For an optional implementation lab, open `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
+Here the receiver owns the effect and its receipt; the worker, like the browser above, is the caller. The worker keeps its own completion record.
+Predict what each side will have on disk if the worker stops after receiving confirmation but before recording completion.
+Implement the missing receiver function, then inspect both records before restarting the worker. Which record tells you whether the effect happened?
 
 ### Automated consumers change demand and exposure
 
