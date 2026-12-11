@@ -204,7 +204,7 @@ const pilotConcepts: Concept[] = [
     group: "Development",
     title: "Amdahl's Law",
     definition:
-      "Of data-management overhead, Amdahl wrote: “The nature of this overhead appears to be sequential so that it is unlikely to be amenable to parallel processing techniques” (AFIPS Spring Joint Computer Conference, 1967, p. 483). In modern notation, if p is the fraction of a fixed workload’s one-processor time that n processors can divide evenly, ideal speedup is S(n) = 1 / ((1 − p) + p/n).",
+      "S(n) = 1 / ((1 − p) + p/n) in modern notation. For a fixed workload, p is the fraction of one-processor time that n processors can divide evenly; the remaining fraction 1 − p is sequential. Of data-management overhead, Amdahl wrote: “The nature of this overhead appears to be sequential so that it is unlikely to be amenable to parallel processing techniques” (AFIPS Spring Joint Computer Conference, 1967, p. 483).",
     assumptions:
       "Hold the workload and sequential fraction fixed. Assume ideal division of parallel work with no added coordination cost. The result is an upper bound under those assumptions.",
     example:
