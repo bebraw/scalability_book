@@ -219,9 +219,30 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
 }
 
 .coding-loop-figure,
-.arrival-models-figure {
+.arrival-models-figure,
+.little-law-figure {
   inline-size: 100%;
   max-width: 31rem;
+}
+
+.little-law-diagram {
+  font-size: 15px;
+}
+.little-law-grid path {
+  stroke: var(--border);
+}
+.little-law-events rect,
+.little-law-occupancy rect {
+  fill: var(--accent-strong);
+}
+.little-law-occupancy rect {
+  stroke: var(--bg);
+}
+.little-law-cutoff {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
 }
 
 .arrival-serving {

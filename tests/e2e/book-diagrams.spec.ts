@@ -10,6 +10,10 @@ const diagrams = [
     route: "/chapters/benchmarking/#figure-arrival-models",
   },
   {
+    id: "little-law",
+    route: "/chapters/benchmarking/#figure-little-law",
+  },
+  {
     id: "coding-loop",
     route: "/chapters/scalable-development/#figure-coding-loop",
   },
@@ -129,6 +133,7 @@ for (const { id, route } of diagrams) {
     const fitsOnMobile =
       id === "coding-loop" ||
       id === "arrival-models" ||
+      id === "little-law" ||
       id === "commit-boundary";
     expect(mobile.hasInternalOverflow).toBe(!fitsOnMobile);
     expect(mobile.pageOverflow).toBeLessThanOrEqual(1);

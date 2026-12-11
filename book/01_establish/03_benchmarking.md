@@ -233,6 +233,10 @@ Times are seconds on the same clock; the boundary includes both waiting and proc
 ::label[table:queue-observation-record]
 
 For the window from 0 inclusive to 6 exclusive, calculate the arrival rate, each event's time inside the boundary, and the time-weighted number of unfinished events.
+Pick a one-second interval in the figure and count the event bars above it. How does that count compare with the column below?
+
+{{ import "site/includes/little-law-figure.html" }}
+
 The successive one-second occupancy intervals contain `1, 2, 2, 2, 1, 0` events: eight event-seconds in total.
 Thus `L = 8/6` events, `λ = 4/6` events/s and mean `W = 2` seconds agree.
 This exact accounting for an empty-to-empty cohort does not establish that a running service has reached a stable long-run regime.

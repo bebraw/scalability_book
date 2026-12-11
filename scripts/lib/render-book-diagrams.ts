@@ -7,6 +7,7 @@ import {
   renderLinearFlowDiagram,
 } from "./render-linear-flow-diagram.ts";
 import { renderKnowledgeBoundaryDiagram } from "./render-knowledge-boundary-diagram.ts";
+import { renderLittleLawDiagram } from "./render-little-law-diagram.ts";
 import {
   courseProgressionDiagram,
   renderProgressionDiagram,
@@ -29,6 +30,7 @@ export function renderBookDiagrams(): ReadonlyMap<string, string> {
     ],
     ["coding-loop", renderCodingLoopDiagram()],
     ["arrival-models", renderArrivalModelsDiagram()],
+    ["little-law", renderLittleLawDiagram()],
     ["commit-boundary", renderCommitBoundaryDiagram()],
     ["shared-knowledge-boundary", renderKnowledgeBoundaryDiagram()],
     ["three-connected-loops", renderThreeLoopsDiagram()],

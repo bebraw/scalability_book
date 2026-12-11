@@ -156,6 +156,16 @@ const figures = [
       "Each run starts empty with four service slots. Service takes one second, dispatch is on time, and every request is admitted. Closed-loop workers send again on reply. Open-loop sends are 50 milliseconds apart.",
   },
   {
+    id: "little-law",
+    title: "Event lifetimes and occupancy on the same clock",
+    conceptIds: ["little-law", "measurement-boundary", "queue"],
+    url: "/chapters/benchmarking/#figure-little-law",
+    caption:
+      "Four two-second event lifetimes and six one-second occupancy columns both sum to eight event-seconds. Five event-seconds fall before the cutoff at three seconds.",
+    assumptions:
+      "One arrival and one completion per event, no retries, and no work present before time zero. The observation windows include their start and exclude their end.",
+  },
+  {
     id: "commit-boundary",
     title: "A start-work request commits before the response is lost",
     conceptIds: ["state-authority", "transaction", "idempotency"],
