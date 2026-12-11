@@ -4,14 +4,15 @@ A web application can become hard to change long before it runs out of capacity.
 A user asks for a filter on the activity page.
 From the browser it looks like one new control.
 For the developer, the change can reach all the way back to records written before the filter existed.
+Which steps help the team ship that change safely, and which just make it take longer?
+
+## Trace one web change from the browser to production
 
 **[Development friction](/concepts/#development-friction)** is the resistance a team feels when trying to set up, understand, change, test, review, deploy, or operate that system.
 [Technical debt](/concepts/#technical-debt), hidden dependencies, and slow feedback all contribute.
 Some steps earn their cost.
 A compatibility check can reveal that old records disappear even when the filter is off.
 A day spent reconstructing an undocumented test environment delays that discovery.
-
-## Trace one web change from the browser to production
 
 To support the filter, the event tracker needs an optional category for each event.
 Follow the change from the form to the running service.

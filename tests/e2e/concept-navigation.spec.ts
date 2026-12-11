@@ -74,6 +74,7 @@ test("students can enlarge and scroll the chapter map on a narrow screen", async
   const reading = page.getByRole("navigation", {
     name: "Concepts in this reading",
   });
+  await reading.getByText(/^Follow an idea/).click();
   await reading
     .getByText("Explore concept connections", { exact: true })
     .click();

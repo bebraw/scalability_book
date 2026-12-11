@@ -303,6 +303,7 @@ test("reading links open their concepts and reflection without a new choice", as
   page,
 }) => {
   await page.goto("/chapters/benchmarking/");
+  await page.getByText(/^Follow an idea ·/).click();
   await page.locator(".concept-reference-link").click();
   await expect(page).toHaveURL(/reading=/);
   const context = page.locator("[data-concept-context]");
@@ -313,7 +314,8 @@ test("reading links open their concepts and reflection without a new choice", as
     "Which quantities transfer through Little's Law",
   );
   await expect(page.locator("[data-concept-result]:not([hidden])")).toHaveCount(
-    10,
+    conceptPages.find((reading) => reading.url === "/chapters/benchmarking/")!
+      .concepts.length,
   );
   await expect(
     page.getByRole("button", { name: "Filters", exact: true }),
@@ -942,6 +944,7 @@ test("connection labels stay local while following concepts across graph views",
   const index = page.getByRole("navigation", {
     name: "Concepts in this reading",
   });
+  await index.getByText(/^Follow an idea/).click();
   await index.getByText("Explore concept connections", { exact: true }).click();
   const chapterMap = index.locator("[data-concept-map]");
   const chapterToggle = chapterMap.getByRole("checkbox", {
@@ -961,6 +964,7 @@ test("connection labels stay local while following concepts across graph views",
   );
   await chapterToggle.check();
   await page.reload();
+  await index.getByText(/^Follow an idea/).click();
   await index.getByText("Explore concept connections", { exact: true }).click();
   await expect(chapterToggle).toBeChecked();
   expect(
@@ -1099,6 +1103,7 @@ test("graph labels keep contrast during hover and keyboard focus in every theme"
     const index = page.getByRole("navigation", {
       name: "Concepts in this reading",
     });
+    await index.getByText(/^Follow an idea/).click();
     await index
       .getByText("Explore concept connections", { exact: true })
       .click();
@@ -1443,10 +1448,11 @@ test("every published reading has scoped discovery and a usable pane", async ({
       name: "Concepts in this reading",
     });
     await expect(index, reading.url).toBeVisible();
-    await expect(index.locator("ul").first().locator("a")).toHaveCount(
-      reading.concepts.length,
-    );
-    const link = index.locator("ul").first().locator("a").first();
+    const links = index.locator("ul").first().locator("a");
+    await expect(links.first()).toBeHidden();
+    await index.getByText(/^Follow an idea · \d+ concepts?$/).click();
+    await expect(links).toHaveCount(reading.concepts.length);
+    const link = links.first();
     const title = (await link.innerText()).trim();
     await link.click();
     const pane = page.getByRole("dialog", { name: title, exact: true });
@@ -1462,6 +1468,7 @@ test("a failed lazy library request falls back to the static reference", async (
 }) => {
   await page.route("**/concepts/library.html", (route) => route.abort());
   await page.goto("/chapters/architecture/");
+  await page.getByText(/^Follow an idea ·/).click();
   await page
     .getByRole("navigation", { name: "Concepts in this reading" })
     .getByRole("link", { name: "Cache", exact: true })
@@ -1480,6 +1487,7 @@ test("a topic leads through the graph and returns to the reading position", asyn
   const index = page.getByRole("navigation", {
     name: "Concepts in this reading",
   });
+  await index.getByText(/^Follow an idea/).click();
   await index.getByText("Explore concept connections", { exact: true }).click();
   const map = index.locator("[data-concept-map]");
   await map.getByLabel("Focus on").selectOption("little-law");
@@ -1599,6 +1607,7 @@ test("static graph and curated chapter links remain usable without JavaScript", 
   const index = page.getByRole("navigation", {
     name: "Concepts in this reading",
   });
+  await index.getByText(/^Follow an idea/).click();
   await index.getByText("Explore concept connections", { exact: true }).click();
   await index
     .getByRole("link", { name: "Explore Queue", exact: true })

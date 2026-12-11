@@ -1,5 +1,11 @@
 # When do agent fleets improve web development?
 
+One coding agent can implement a change while another independently tries to break it.
+The second agent earns its place if it catches a mistake worth the extra time spent handing off, checking, and repairing the work.
+How would you tell whether the team would have done better with one agent?
+
+## Choose a coordination structure
+
 Give one agent the work item transition rules and ask it to implement them.
 In a second, independent run, give another agent the revision and the same rules.
 Ask it to try finishing an item that has yet to start.
@@ -21,8 +27,6 @@ Agents running inside a delivered application have their own users, data, and op
 > Across five developer tasks, the multi-agent workflows tested by :citet[astekin2026sustainable] used an estimated 6.36 times as much process energy on average as the single-query baseline; accuracy gains depended on the task.
 > Human time is a separate cost. In a randomized study of 16 experienced developers working in familiar repositories, tasks took 19% longer on average when early-2025 AI tools were allowed :citep[becker2025productivity]. That result measures task completion time, not time spent reviewing a fleet.
 > Compare a fleet with a single agent on the same change: once the result passes the same acceptance checks, how much compute did all the attempts use, and how much time did people spend checking and correcting the work?
-
-## Choose a coordination structure
 
 Begin with the smallest coordination structure that can complete the task.
 If you split the form and API work, decide who sees a failed integration check and who can stop the run for review.

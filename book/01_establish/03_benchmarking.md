@@ -1,5 +1,9 @@
 # How can we measure web applications and development workflows?
 
+A dashboard can report faster responses when slow requests time out.
+An agent can write patches faster while users wait longer for a fix.
+To tell whether either system improved, compare the same work and count what never finished.
+
 ## Did the service get faster?
 
 ::label[which-requests-counted]

@@ -175,19 +175,34 @@
   .project-callout > a {
     justify-self: start;
   }
-  .cover-panel {
-    align-items: stretch;
-    grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
-  }
-  .cover-panel img {
-    align-self: start;
-    border-radius: 0.35rem;
+  .cover-panel img,
+  .home-section-header .home-text-link {
+    display: none;
   }
   .course-panel {
-    align-self: stretch;
+    background: transparent;
+    border: 0;
     box-shadow: none;
-    display: grid;
-    padding: 0.8rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 0;
+  }
+  .course-panel dt,
+  .course-panel dd {
+    display: inline;
+  }
+  .course-panel dt::after {
+    content: ": ";
+  }
+  .course-panel dd {
+    font-weight: 400;
+  }
+  .demo-gallery-index summary,
+  .demo-gallery-index li a {
+    padding-block: 0.7rem;
+  }
+  .demo-gallery-index li a {
+    display: block;
   }
   .chapter-pagination {
     grid-template-columns: 1fr;

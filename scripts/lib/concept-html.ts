@@ -55,7 +55,7 @@ export function renderConceptIndex(url = ""): string {
   const items = page ? page.concepts.map((id) => byId.get(id)!) : concepts;
   if (items.some((item) => !item)) throw new Error(`Unknown concept in ${url}`);
   return `<nav class="concept-index" aria-label="Concepts in this reading">
-  <p class="concept-index-label">Follow an idea</p>
+  <details><summary class="concept-index-label">Follow an idea · ${items.length} ${items.length === 1 ? "concept" : "concepts"}</summary>
   <p>Revisit a definition, compare examples, or check a common mistake.</p>
   <ul>${items.map((concept) => `<li>${conceptLink(concept)}</li>`).join("")}</ul>
   ${page?.prompt ? `<p class="concept-connection-prompt"><strong>Try a connection.</strong> ${escapeHtml(page.prompt)}</p>` : ""}
@@ -64,7 +64,7 @@ export function renderConceptIndex(url = ""): string {
     items.map((item) => item.id),
   )}</details>
   <a class="concept-reference-link" href="/concepts/${page ? `?reading=${encodeURIComponent(page.url)}` : "?view=all"}">Explore these topics together →</a>
-</nav>`;
+</details></nav>`;
 }
 
 export function attachConceptIndex(content: string, url: string): string {

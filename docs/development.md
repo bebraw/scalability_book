@@ -128,6 +128,10 @@ HTMLisp templates live under [site/](../site/): page-level templates are in `sit
 Put static book-diagram styles in [figures.css](../site/styles/figures.css).
 The website, reading PDF, and standalone figure downloads all use this stylesheet.
 
+Open each numbered chapter with a short, unheaded paragraph: give the reader a concrete situation and the question or decision it raises.
+Put worked examples, research notes, and extended definitions under the first relevant section heading.
+The website inserts the collapsed **Follow an idea** concept list between the opening and the first section; write the opening in the chapter source so it also reads naturally in the PDF.
+
 Chapter pages show their creation and latest-update dates from Git author history.
 On phones, the labels and dates line up in two columns, with one date per row.
 The build follows file renames and omits the dates when Git history is unavailable.
