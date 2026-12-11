@@ -312,6 +312,7 @@ Then inspect whether the request is served fresh, served stale while validation 
 Open `http-cache/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
 It supplies a local origin and browser page, leaving one conditional-response function to implement with your model.
 Predict body versions and origin-request counts, then inspect actual browser reuse and network 200/304 records.
+Suppose the browser shows the same body twice. Did it reuse a fresh copy without contacting the origin, or did it first ask the origin whether the copy was still valid? What would the origin log show for the second read in each case?
 It focuses on private browser caching; shared caches and CDN behavior remain separate investigations.
 Use your practice time to update the specification and one decision record in the lab project. You can keep both there for your own reference.
 :::

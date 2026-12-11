@@ -88,6 +88,7 @@ Telling the second agent lets it skip a database check and go straight to the br
 To test whether sharing findings helps on this task, compare runs with messaging enabled and disabled, holding the agent count, total token budget, and acceptance check fixed.
 Count messages and context summaries against that budget.
 Record which checks both agents repeated, how long either waited for a finding, and when the corrected feed passed the browser check.
+Suppose the feed passes sooner with messaging enabled. Did the second agent skip a check because it received the first agent’s finding, or had it already moved on? Which events in the trace would let you tell?
 If you use this bug to choose a setup, freeze the settings before trying a second bug that neither the agents nor the person choosing the setup has seen.
 :::
 ::label[does-sharing-findings-reduce-repeated-work]

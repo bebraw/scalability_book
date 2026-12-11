@@ -33,6 +33,8 @@ Increment the version when changing what the question asks, and keep its stable 
 
 ## Optional exercises in chapter prose
 
+When the evidence supports more than one explanation, ask students what observation would distinguish their hypothesis from a plausible alternative.
+
 When a chapter asks readers to perform a task, identify the exercise, its course status, and where the result goes before the instructions. For a required exercise, use a visible `Exercise — …` heading and link the existing submission in the first sentence; check the requirement against the phase brief or project procedures. Keep worked examples and questions answered by the surrounding explanation in the reading flow.
 
 For optional work, the exercise label is enough. If a course run assigns a practice activity, its assignment must say what to turn in, who submits it, where it goes and how to submit it. For required project evidence, distinguish where students record a result (for example, the phase evidence index) from where they hand it in; link to the current course instructions for the latter.

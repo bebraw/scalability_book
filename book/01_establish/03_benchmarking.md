@@ -360,6 +360,8 @@ Run one bounded optimization experiment in a working project you control:
    For a run-varying measure, report the median and range.
 6. Re-run the functional checks, inspect for visual or accessibility regressions, note rejected suggestions or regressions, and state what the comparison cannot establish.
 
+Suppose the browser transfers fewer bytes on the second run. Did the edit shrink an asset, or did the browser reuse a cached copy? What would you expect to see in the network record for that asset in each case?
+
 If you want to keep the result, write the before/after comparison, functional checks and one limitation in your own notes.
 :::
 ::label[measure-a-frontend-optimization]
