@@ -386,12 +386,11 @@ Use the table to compare architectures without treating any option as a universa
 Suppose a team caches a workspace summary at the edge to reduce repeated database reads.
 They predict that a reader will see a newly started item in the active count within five seconds of an accepted write.
 
-One teammate opens the summary and sees three active items.
-Another starts a fourth and confirms that the database has recorded the transition.
-Six seconds after the write was accepted, a new request to the same edge location still returns three.
-The write succeeded, but the cached summary missed the team's freshness target.
-Shortening the cache lifetime might help.
-The team can repeat the check and measure how many more requests now reach the database.
+One teammate opens the summary and sees three active items. Another starts a fourth.
+Six seconds after the application accepts the write, the same edge location still reports three. Before changing the cache lifetime, how would you tell whether the fourth item was ever stored or whether the summary is behind?
+
+The team reads the item from the authoritative database: it is active. The edge response at six seconds therefore missed the freshness target. That pair of observations does not yet tell the team whether the edge reused an old response or received an old count from upstream.
+If the origin already returns four and the edge is still serving its earlier response, a shorter cache lifetime is worth testing. Repeat the six-second check and measure how many more requests reach the database.
 
 For the project, choose a prediction that matters to your own design.
 The [Challenge brief](/project/challenge/#apply-runtime-pressure) describes the pressure and correctness or recovery evidence to submit.

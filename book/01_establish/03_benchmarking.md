@@ -557,7 +557,7 @@ State which observation could distinguish competing explanations; the name of a 
 
 The trace explorer below reuses the event-recording request from the benchmark demonstration.
 Select a span to see what happened during that part of the request.
-In request B, for example, the server spent 67 ms waiting for a database connection before it could store the event.
+Request B took 286 ms at the server. If you could shorten just one step, would you start with acquiring a connection or storing the event? Which two span durations would you compare before deciding?
 A span represents one timed unit of work and carries its own span ID, while every span in the same trace shares a trace ID.
 The [HTTP server span](https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span) measures this server's handling of the request; it does not include the complete client-observed request or browser interaction.
 It is the root in this simulation because no incoming parent context is modeled; in a distributed trace it may be a child of an upstream span.
@@ -565,6 +565,7 @@ The spans are not necessarily sent as separate network messages: an SDK can batc
 
 {{ import "site/includes/otel-trace-demo.html" }}
 
+In B, acquiring a connection took 67 ms and storing the event took 184 ms. Storage accounts for more of this request, so it is worth investigating first. Neither duration tells you how much time a proposed fix would save.
 A long span can localize elapsed time without establishing root cause.
 Explain what additional evidence would distinguish a saturated resource, a configuration limit, slow work or a competing workload.
 In request C's trace, find the failed attempt to store the event and the retry that succeeded.

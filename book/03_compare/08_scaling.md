@@ -289,9 +289,9 @@ Amdahl's Law puts the best possible speedup for that request at 400 / 100 = 4×.
 Cache lookups take time and some requests miss, so this bound gives the team a way to interpret its measurements.
 
 The team replays the same sequence of feed reads and writes on both revisions, checking the time and the returned event IDs.
-Then they stop the cache and request the feed again.
-If the cached revision now returns an error while the database can still serve the latest 20 events, fast cache hits came at the cost of a new outage.
-The team can try falling back to the database and repeat the check before deciding to keep the cache.
+Before stopping the cache, predict what the reader will see if the database is healthy: a slower feed with the same 20 events, or an error? What would each result tell you about whether the cache is required to serve a read?
+
+In this example, the team stops the cache. The feed returns an error, but a direct database query still returns the expected 20 event IDs in order. Fast cache hits have come at the cost of a new outage. If the team adds a fallback, repeat the cache-off run at the same request rate: can the database sustain those reads, and do readers get the right events?
 
 The [Compare brief](/project/compare/#did-your-scaling-response-work) describes the before-and-after evidence, recovery check and deployed rerun for your chosen response.
 Link those results from C’s evidence index for the [final Compare hand-in](/project/deadlines/#what-goes-in-each-hand-in).
