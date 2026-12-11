@@ -36,7 +36,7 @@ During the incident, I debugged the behavior with LLM assistance and found one f
 After the quota reset, traffic exposed a second path with the same problem, causing another period of downtime.
 
 We eventually removed the GitHub dependency because it had also become unstable for our needs.
-In retrospect, a load test comparing page requests with calls to GitHub could have shown us how quickly we would exhaust the quota.
+In retrospect, a load test could have shown whether the [cached copy](/chapters/architecture/#caching-coordinates-controlled-copies) was doing its job: how many GitHub API calls did each page request trigger, and how quickly would we exhaust the quota at production traffic levels?
 An alert on the remaining quota could have given us time to act.
 
 {{ import "site/includes/dependency-failure-figure.html" }}
