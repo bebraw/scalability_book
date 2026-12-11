@@ -53,6 +53,27 @@ export const bookConcepts: Concept[] = [
     ],
   ),
   concept(
+    "commitment-point",
+    "Commitment point",
+    "Development",
+    "The first point at which reverting a code change is no longer enough to restore the prior state or behavior.",
+    "Name what a safe reversal must preserve, then look for data, consumers or queued work that will outlive the code change.",
+    "Before anyone saves an event category, removing the filter may undo the whole trial. Once a user saves a category, reverting the filter code leaves that value in the database. The team must decide how the old code should handle it.",
+    "Deployment is always the commitment point. The decisive event may come later, when the first durable write occurs or another application starts relying on the new contract.",
+    [
+      [
+        "Friction: find the commitment point",
+        "/chapters/friction/#find-the-commitment-point",
+        "Identify what survives an ordinary revert of the category filter.",
+      ],
+      [
+        "Friction: plan soft and hard decisions",
+        "/chapters/friction/#plan-soft-and-hard-decisions",
+        "Compare an isolated trial with a choice that other software now depends on.",
+      ],
+    ],
+  ),
+  concept(
     "scalability",
     "Scalability",
     "Operations",

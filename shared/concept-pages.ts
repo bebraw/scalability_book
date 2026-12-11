@@ -99,6 +99,7 @@ export const conceptPages: ConceptPage[] = [
     title: "5 · Friction",
     concepts: [
       "development-friction",
+      "commitment-point",
       "technical-debt",
       "decision-reversibility",
       "decision-log",

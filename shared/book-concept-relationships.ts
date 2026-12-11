@@ -66,6 +66,20 @@ const connections: [
     "Technical debt can reduce future options, but a hard decision is not automatically debt; its dependencies and reversal cost may be necessary and justified.",
   ],
   [
+    "commitment-point",
+    "decision-reversibility",
+    "directed",
+    "marks a change in",
+    "Before the first category is saved, reverting the code may suffice. Afterward, reversing the decision also requires a plan for the stored values.",
+  ],
+  [
+    "commitment-point",
+    "development-friction",
+    "directed",
+    "can increase",
+    "Once an independent consumer relies on the category field, removing it can mean coordinating two releases rather than reverting one change.",
+  ],
+  [
     "decision-reversibility",
     "development-friction",
     "undirected",

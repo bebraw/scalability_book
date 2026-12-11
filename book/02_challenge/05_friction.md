@@ -86,7 +86,7 @@ If you remove the filter tomorrow, what happens to the categories users entered 
 
 In a study of ten open-source database applications, researchers found that schema revisions often went hand in hand with changes to the code that depended on them :citep[qiu2013coevolution].
 
-For the category change, the **commitment point** is the first moment when an ordinary code revert no longer restores the prior state.
+For the category change, the **[commitment point](/concepts/#commitment-point)** is the first moment when an ordinary code revert no longer restores the prior state.
 This may occur when persistent production data adopts the new representation, an independently deployed consumer relies on the extended contract, a queued job carries the new value, or a cached artifact can outlive the deployment.
 Beyond that point, reversal becomes a coordinated change involving compatibility, migration, invalidation, reconciliation, or communication.
 
