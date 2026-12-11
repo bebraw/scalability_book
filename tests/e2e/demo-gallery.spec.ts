@@ -1,6 +1,6 @@
 import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
-import { expectedDemoCount } from "./demo-fixtures.ts";
+import { expectedDemoCount, expectedDemoTitles } from "./demo-fixtures.ts";
 import { exercises } from "../../shared/exercises.ts";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -199,7 +199,17 @@ test.describe("demo showcase", () => {
 
     await gallery.getByText(`Find a demo (${expectedDemoCount})`).click();
     const index = gallery.getByRole("navigation", { name: "Find a demo" });
-    await expect(index.getByRole("link")).toHaveCount(expectedDemoCount);
+    const links = index.getByRole("link");
+    expect((await links.allTextContents()).sort()).toEqual(expectedDemoTitles);
+    const targets = await links.evaluateAll((elements) =>
+      elements.map((link) => link.getAttribute("href")).sort(),
+    );
+    expect(new Set(targets).size).toBe(expectedDemoCount);
+    expect(targets).toEqual(
+      await gallery
+        .locator("[data-demo-anchor]")
+        .evaluateAll((demos) => demos.map((demo) => `#${demo.id}`).sort()),
+    );
     await index.getByRole("link", { name: "ACID transaction lab" }).click();
     await expect(page).toHaveURL(/#demo-acid-transaction-lab$/);
     const acidReading = gallery

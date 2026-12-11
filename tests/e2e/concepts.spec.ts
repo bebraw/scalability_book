@@ -930,11 +930,24 @@ test("connection labels stay local while following concepts across graph views",
     name: "Show connection labels",
   });
   await expect(nextToggle).toBeChecked();
-  await expect(nextPane.locator(".concept-edge-label:visible")).toHaveCount(7);
+  const reversibilityRelations = conceptRelationships.filter(
+    ({ source, target }) =>
+      source === "decision-reversibility" ||
+      target === "decision-reversibility",
+  );
+  const labels = nextPane.locator(".concept-edge-label:visible");
+  await expect(labels).toHaveCount(reversibilityRelations.length);
+  for (const { source, target, label } of reversibilityRelations) {
+    await expect(
+      nextPane.locator(
+        `[data-concept-edge-label="${source} ${target}"]:visible`,
+      ),
+    ).toHaveText(label);
+  }
   await nextToggle.check();
   await expect(
     page.locator(".concept-pane .concept-edge-label:visible"),
-  ).toHaveCount(7);
+  ).toHaveCount(reversibilityRelations.length);
   await expect(toggle).toBeChecked();
   expect(await backgroundView()).toEqual(beforePane);
   await page.keyboard.press("Escape");
@@ -1311,7 +1324,11 @@ test("the complete map supports discovery, filtering, zoom, and shared views", a
     beforeDrag.y - 40 / beforeDrag.scale,
     1,
   );
-  await page.getByLabel("Find a concept").fill("change probe");
+  const lookup = page.getByRole("searchbox", {
+    name: "Find a concept",
+    exact: true,
+  });
+  await lookup.fill("change probe");
   await expect(map.locator("[data-concept-node]:visible")).toHaveCount(1);
   await assertDirectoryMatches();
   await map
@@ -1337,7 +1354,7 @@ test("the complete map supports discovery, filtering, zoom, and shared views", a
     }),
   ).toBe(true);
   await page.keyboard.press("Escape");
-  await page.getByLabel("Find a concept").fill("ADR");
+  await lookup.fill("ADR");
   await expect(map.locator("[data-concept-node]:visible")).toHaveCount(1);
   await map
     .getByRole("link", { name: "Explore Decision log", exact: true })
@@ -1354,12 +1371,12 @@ test("the complete map supports discovery, filtering, zoom, and shared views", a
     page.getByRole("dialog", { name: "Decision reversibility", exact: true }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByLabel("Find a concept").fill("Lusser");
+  await lookup.fill("Lusser");
   await expect(map.locator("[data-concept-node]:visible")).toHaveCount(1);
   await expect(
     map.getByRole("link", { name: "Explore Lusser's Law", exact: true }),
   ).toBeVisible();
-  await page.getByLabel("Find a concept").fill("nonexistent-topic");
+  await lookup.fill("nonexistent-topic");
   await expect(status).toContainText("No topics match");
   await expect(graphic).not.toBeVisible();
   await assertDirectoryMatches();
