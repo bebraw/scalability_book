@@ -78,6 +78,34 @@ test.describe("scalability law labs", () => {
     await expect(demo.locator("[data-usl-verdict]")).toContainText("rising");
   });
 
+  test("shows both worker counts at a tied peak", async ({ page }) => {
+    await page.goto("/demos/#demo-contention-curve-lab");
+    const demo = page.locator("[data-usl-demo]");
+    await demo.locator('[data-usl-input="alpha"]').fill("0.01");
+    await demo.locator('[data-usl-input="beta"]').fill("0.009");
+    await demo.locator('[data-usl-input="concurrency"]').fill("10");
+    await expect(demo.locator('[data-usl-metric="peak-n"]')).toHaveText(
+      "10–11",
+    );
+    await expect(demo.locator(".usl-peak-point")).toHaveCount(2);
+    await expect(demo.locator(".usl-peak-label")).toContainText("10–11");
+    await expect(demo.locator("[data-usl-chart]")).toHaveAttribute(
+      "aria-label",
+      /at 10–11 workers/,
+    );
+    await expect(demo.locator('[data-usl-metric="next"]')).toHaveText(
+      "unchanged",
+    );
+    await demo.locator('[data-usl-input="concurrency"]').fill("11");
+    await expect(demo.locator("[data-usl-verdict]")).toContainText(
+      "peaks here",
+    );
+    await expect(demo.locator("[data-usl-reading]")).toContainText(
+      "peaks at 10–11",
+    );
+    await expect(demo.locator('[data-usl-metric="next"]')).toHaveText("hurts");
+  });
+
   test("finds the declining side of a USL capacity curve", async ({ page }) => {
     await page.goto("/demos/#demo-contention-curve-lab");
     const demo = page.locator("[data-usl-demo]");

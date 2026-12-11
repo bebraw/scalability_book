@@ -380,16 +380,22 @@ function initializeUsl(root: HTMLElement) {
     }));
     const fallbackPoint = { concurrency: 1, capacity: 1 };
     const selected = points[selectedN - 1] ?? points[0] ?? fallbackPoint;
-    const peak = points.reduce(
-      (best, point) => (point.capacity > best.capacity ? point : best),
-      fallbackPoint,
+    const peakCapacity = Math.max(...points.map((point) => point.capacity));
+    const peaks = points.filter((point) =>
+      sameUslCapacity(point.capacity, peakCapacity),
     );
+    const firstPeak = peaks[0]!;
+    const lastPeak = peaks[peaks.length - 1]!;
+    const peakLabel =
+      peaks.length === 1
+        ? String(firstPeak.concurrency)
+        : `${firstPeak.concurrency}–${lastPeak.concurrency}`;
     const next = points[selectedN] ?? selected;
     const change = next.capacity - selected.capacity;
-    const tied = Math.abs(change) <= Number.EPSILON * selected.capacity * 2;
+    const tied = sameUslCapacity(next.capacity, selected.capacity);
     const nextHelps = !tied && change > 0;
-    const hasInteriorPeak = peak.concurrency < points.length;
-    const atPeak = hasInteriorPeak && selected.concurrency === peak.concurrency;
+    const hasInteriorPeak = firstPeak.concurrency < points.length;
+    const atPeak = hasInteriorPeak && peaks.includes(selected);
     const verdict = root.querySelector<HTMLElement>("[data-usl-verdict]");
     const reading = root.querySelector<HTMLElement>("[data-usl-reading]");
 
@@ -405,11 +411,11 @@ function initializeUsl(root: HTMLElement) {
       "[data-usl-metric='selected']",
       `${selected.capacity.toFixed(2)}×`,
     );
-    lawSetText(root, "[data-usl-metric='peak-n']", String(peak.concurrency));
+    lawSetText(root, "[data-usl-metric='peak-n']", peakLabel);
     lawSetText(
       root,
       "[data-usl-metric='peak-capacity']",
-      `${peak.capacity.toFixed(2)}×`,
+      `${peakCapacity.toFixed(2)}×`,
     );
     lawSetText(
       root,
@@ -422,7 +428,7 @@ function initializeUsl(root: HTMLElement) {
             ? "helps"
             : "hurts",
     );
-    renderUslChart(root, points, selected, peak, hasInteriorPeak);
+    renderUslChart(root, points, selected, peaks, peakLabel, hasInteriorPeak);
 
     root.classList.toggle("is-law-warning", !tied && !nextHelps && !atPeak);
     if (selectedN === 32) {
@@ -447,10 +453,10 @@ function initializeUsl(root: HTMLElement) {
             ? beta === 0
               ? "This curve keeps rising beyond the displayed range; no finite peak exists with these costs."
               : "No interior peak is shown. The largest displayed value is at 32; inspect a wider range before locating the optimum."
-            : `The curve peaks at ${peak.concurrency}; ${
-                selectedN < peak.concurrency
+            : `The curve peaks at ${peakLabel}; ${
+                selectedN < firstPeak.concurrency
                   ? "additional concurrency still helps, but with diminishing return."
-                  : selectedN === peak.concurrency
+                  : atPeak
                     ? "this is the modeled balance point for the chosen costs."
                     : "contention and coherency costs now outweigh the added worker."
               }`;
@@ -460,6 +466,10 @@ function initializeUsl(root: HTMLElement) {
 
   form.addEventListener("input", update);
   update();
+}
+
+function sameUslCapacity(left: number, right: number) {
+  return Math.abs(left - right) <= Number.EPSILON * Math.max(left, right) * 2;
 }
 
 function uslCapacity(concurrency: number, alpha: number, beta: number) {
@@ -473,7 +483,8 @@ function renderUslChart(
   root: HTMLElement,
   points: UslPoint[],
   selected: UslPoint,
-  peak: UslPoint,
+  peaks: UslPoint[],
+  peakLabel: string,
   hasInteriorPeak: boolean,
 ) {
   const chart = root.querySelector<SVGElement>("[data-usl-chart]");
@@ -484,6 +495,7 @@ function renderUslChart(
   const left = 20;
   const top = 20;
   const maximum = Math.max(...points.map(({ capacity }) => capacity), 1);
+  const peak = peaks[0]!;
   const x = (point: UslPoint) =>
     left + ((point.concurrency - 1) / (points.length - 1)) * width;
   const y = (point: UslPoint) =>
@@ -504,12 +516,12 @@ function renderUslChart(
   chart.innerHTML = `<g class="usl-grid">${grid}</g>
 <path class="usl-capacity-path" d="${path}" />
 <line class="usl-selected-guide" x1="${x(selected)}" y1="${top}" x2="${x(selected)}" y2="${top + height}" />
-<circle class="usl-peak-point" cx="${x(peak)}" cy="${y(peak)}" r="6" />
+${peaks.map((point) => `<circle class="usl-peak-point" cx="${x(point)}" cy="${y(point)}" r="6" />`).join("")}
 <circle class="usl-selected-point" cx="${x(selected)}" cy="${y(selected)}" r="7" />
-<text class="usl-peak-label" x="${Math.min(x(peak) + 10, 560)}" y="${Math.max(y(peak) - 10, 15)}">${hasInteriorPeak ? "peak" : "best shown"} N=${peak.concurrency}</text>`;
+<text class="usl-peak-label" x="${Math.min(x(peak) + 10, 560)}" y="${Math.max(y(peak) - 10, 15)}">${hasInteriorPeak ? "peak" : "best shown"} N=${peakLabel}</text>`;
   chart.setAttribute(
     "aria-label",
-    `Relative capacity curve from 1 to ${points.length} workers. Selected concurrency ${selected.concurrency} has ${selected.capacity.toFixed(2)} times capacity. ${hasInteriorPeak ? "Peak is" : "Largest displayed value is"} ${peak.capacity.toFixed(2)} times at ${peak.concurrency} workers.`,
+    `Relative capacity curve from 1 to ${points.length} workers. Selected concurrency ${selected.concurrency} has ${selected.capacity.toFixed(2)} times capacity. ${hasInteriorPeak ? "Peak is" : "Largest displayed value is"} ${maximum.toFixed(2)} times at ${peakLabel} workers.`,
   );
 }
 
