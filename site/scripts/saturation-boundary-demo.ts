@@ -244,22 +244,26 @@ function analyzeSaturationBoundary(
 }
 
 function buildSaturationPipeline(
-  demand: number,
+  admitted: number,
   capacities: Record<SaturationStageId, number>,
 ) {
   const minimumCapacity = Math.min(...Object.values(capacities));
+  let arrivals = admitted;
 
   return saturationStages
     .map((stage, index) => {
       const capacity = capacities[stage.id];
-      const utilization = capacity === 0 ? 0 : demand / capacity;
+      const localArrivals = arrivals;
+      arrivals = Math.min(localArrivals, capacity);
+      const utilization = capacity === 0 ? 0 : localArrivals / capacity;
       const state =
         utilization > 1
           ? "saturated"
           : utilization === 1
             ? "at-limit"
             : "healthy";
-      const isBoundary = capacity === minimumCapacity;
+      const isBoundary =
+        capacity === minimumCapacity && localArrivals >= capacity;
       const utilizationPercent = Math.round(utilization * 100);
       const pressure = Math.min(100, utilizationPercent);
 
@@ -274,10 +278,10 @@ function buildSaturationPipeline(
           <strong>${escapeSaturationHtml(stage.label)}</strong>
           <small>${capacity} ev/s capacity</small>
         </div>
-        <div class="saturation-boundary-meter" role="img" aria-label="Admitted rate is ${utilizationPercent}% of this declared limit">
+        <div class="saturation-boundary-meter" role="img" aria-label="Local arrival rate is ${utilizationPercent}% of this declared limit">
           <i></i>
         </div>
-        <b>${demand} admitted/s</b>
+        <b>${localArrivals} arriving/s</b>
         <em data-active="${isBoundary ? "true" : "false"}">Binding limit</em>
       </article>`;
     })

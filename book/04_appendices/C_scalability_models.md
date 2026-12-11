@@ -115,6 +115,8 @@ The curve can rise, flatten, and eventually fall: adding workers may reduce tota
 
 {{ import "site/includes/usl-demo.html" }}
 
+At the default settings (`α = 0.03`, `β = 0.002`), eight workers give `C(8) = 8 / (1 + 0.03 × 7 + 0.002 × 8 × 7) ≈ 6.05` times single-worker capacity.
+The next-worker verdict compares capacities before rounding; a small gain can leave the displayed value unchanged.
 First set both costs to zero and inspect the ideal linear curve.
 Then add contention, add coherency cost, and find the first concurrency level after the modeled peak.
 The parameters should ultimately be fitted from measured throughput at several concurrency levels; arbitrary sliders illustrate the model's shape but do not predict a real deployment.

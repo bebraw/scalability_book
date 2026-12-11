@@ -199,11 +199,10 @@
   </form>
 
   <p class="demo-note saturation-boundary-caveat">
-    A steady-rate model with one visit per stage, successful work and one buffer
-    before the pipeline. Completion is the minimum of admitted load and all
-    declared capacities. Admission limiting rejects excess immediately; without
-    it the buffer grows. Bars compare admitted rate with limits, not measured
-    stage utilization. There are no latency, transient queue or production
-    capacity predictions.
+    Each admitted event visits each stage once, in order. A stage passes on only
+    what it can complete; excess arrivals queue at that stage. Admission
+    limiting rejects excess at the entrance instead. Bars compare local arrivals
+    per second with stage capacity, not measured stage utilization. There are no
+    latency, transient queue or production capacity predictions.
   </p>
 </section>

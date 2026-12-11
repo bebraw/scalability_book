@@ -421,7 +421,7 @@ const activities: Record<string, Activity> = {
       "Limit admission to bottleneck rate",
     ],
     assumptions:
-      "Steady rates, one visit per stage, successful work, and a buffer before the pipeline. Completion is the minimum admitted rate and stage capacity. Bars compare admitted rates to limits, not measured utilization.",
+      "Steady rates, one visit per stage, and successful work. Each stage receives the previous stage’s output; excess arrivals queue locally unless admission is limited at the entrance. Bars compare local arrival rates with capacity, not measured utilization.",
     predict:
       "If you raise only the database capacity, which stage will limit completion next?",
     try: "Predict the next limit, expand the current one and compare the recorded before/after. Enable admission limiting and compare admitted, completed, queued and rejected work.",

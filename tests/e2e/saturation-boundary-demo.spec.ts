@@ -10,6 +10,13 @@ test.describe("saturation boundary demo", () => {
     page,
   }) => {
     const demo = page.locator("[data-saturation-boundary-demo]");
+    const stageRates = demo.locator(".saturation-boundary-stage b");
+    await expect(stageRates).toHaveText([
+      "140 arriving/s",
+      "140 arriving/s",
+      "110 arriving/s",
+      "110 arriving/s",
+    ]);
     await expect(
       demo.locator('[data-saturation-boundary-metric="admitted"]'),
     ).toHaveText("140 ev/s");
@@ -20,6 +27,7 @@ test.describe("saturation boundary demo", () => {
       demo.locator('[data-saturation-boundary-metric="backlog"]'),
     ).toHaveText("30 ev/s");
     await demo.locator("[data-saturation-boundary-expand]").click();
+    await expect(stageRates.last()).toHaveText("140 arriving/s");
     await expect(
       demo.locator("[data-saturation-boundary-verdict]"),
     ).toContainText("Downstream quota saturated");
@@ -64,7 +72,7 @@ test.describe("saturation boundary demo", () => {
     ).toHaveText("30 ev/s");
     await expect(
       demo.locator("[data-saturation-boundary-pipeline]"),
-    ).toContainText("110 admitted/s");
+    ).toContainText("110 arriving/s");
     await expect(
       demo.locator("[data-saturation-boundary-diagnosis]"),
     ).toContainText("rejecting 30");

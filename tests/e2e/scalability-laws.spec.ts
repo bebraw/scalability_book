@@ -68,11 +68,27 @@ test.describe("scalability law labs", () => {
     );
   });
 
+  test("a small USL gain is still a gain", async ({ page }) => {
+    await page.goto("/demos/#demo-contention-curve-lab");
+    const demo = page.locator("[data-usl-demo]");
+    await demo.locator('[data-usl-input="alpha"]').fill("0.005");
+    await demo.locator('[data-usl-input="beta"]').fill("0.001");
+    await demo.locator('[data-usl-input="concurrency"]').fill("31");
+    await expect(demo.locator('[data-usl-metric="next"]')).toHaveText("helps");
+    await expect(demo.locator("[data-usl-verdict]")).toContainText("rising");
+  });
+
   test("finds the declining side of a USL capacity curve", async ({ page }) => {
     await page.goto("/demos/#demo-contention-curve-lab");
     const demo = page.locator("[data-usl-demo]");
 
     await expect(demo.locator('[data-usl-metric="peak-n"]')).toHaveText("22");
+    await expect(demo.locator('[data-usl-metric="selected"]')).toHaveText(
+      "6.05×",
+    );
+    await expect(demo.locator('[data-usl-metric="peak-capacity"]')).toHaveText(
+      "8.61×",
+    );
     await demo.locator('[data-usl-input="concurrency"]').fill("28");
     await expect(demo.locator("[data-usl-verdict]")).toContainText(
       "reduces capacity",

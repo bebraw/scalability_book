@@ -385,7 +385,9 @@ function initializeUsl(root: HTMLElement) {
       fallbackPoint,
     );
     const next = points[selectedN] ?? selected;
-    const nextHelps = next.capacity > selected.capacity + 0.001;
+    const change = next.capacity - selected.capacity;
+    const tied = Math.abs(change) <= Number.EPSILON * selected.capacity * 2;
+    const nextHelps = !tied && change > 0;
     const hasInteriorPeak = peak.concurrency < points.length;
     const atPeak = hasInteriorPeak && selected.concurrency === peak.concurrency;
     const verdict = root.querySelector<HTMLElement>("[data-usl-verdict]");
@@ -412,13 +414,22 @@ function initializeUsl(root: HTMLElement) {
     lawSetText(
       root,
       "[data-usl-metric='next']",
-      selectedN === 32 ? "not shown" : nextHelps ? "helps" : "hurts",
+      selectedN === 32
+        ? "not shown"
+        : tied
+          ? "unchanged"
+          : nextHelps
+            ? "helps"
+            : "hurts",
     );
     renderUslChart(root, points, selected, peak, hasInteriorPeak);
 
-    root.classList.toggle("is-law-warning", !nextHelps && !atPeak);
+    root.classList.toggle("is-law-warning", !tied && !nextHelps && !atPeak);
     if (selectedN === 32) {
       if (verdict) verdict.textContent = "Inspect the curve, not one endpoint";
+    } else if (tied) {
+      if (verdict)
+        verdict.textContent = "The next worker leaves capacity unchanged";
     } else if (atPeak) {
       if (verdict) verdict.textContent = "Modeled capacity peaks here";
     } else if (nextHelps) {

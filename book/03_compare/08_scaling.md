@@ -93,6 +93,7 @@ These dynamics explain why a locally sensible mechanism can worsen a system-wide
 ### Saturation boundary lab
 
 The model below follows offered, admitted and completed rates through four declared stage limits.
+Follow one event through the stages in order: the database can send the processors only as many events per second as it completes.
 Increase demand until a boundary becomes binding, expand that limit, and observe which constraint becomes visible next.
 Then enable [backpressure](/concepts/#backpressure) and distinguish the excess that queues from the excess explicitly rejected.
 Name a real observation that could confirm the limiting stage; the model's entered capacities do not establish it.
