@@ -81,6 +81,42 @@ async function advertiseProvider(page: import("@playwright/test").Page) {
   });
 }
 
+test("the incident discussion keeps the next clue out of the draft, including through connection setup", async ({
+  page,
+}) => {
+  await advertiseProvider(page);
+  await page.goto("/chapters/reality/#investigate-an-incident");
+  await page.getByText("GitHub · October 21–22, 2018", { exact: true }).click();
+  const active = page.locator(".incident-discussion:visible");
+  await active.getByRole("textbox").fill("Did either site accept writes?");
+  await active.getByText("Preview assistant message").click();
+  const first = await active.locator("pre").innerText();
+  expect(first).toContain("43 seconds");
+  expect(first).toContain("Did either site accept writes?");
+  expect(first).not.toMatch(/23:02|West Coast primaries|webhook|Discord/);
+  const incident = page.locator("details").filter({ has: active }).last();
+  await incident
+    .getByText("Reveal the next observation", { exact: true })
+    .click();
+  await active.getByText("Preview assistant message").click();
+  const second = await active.locator("pre").innerText();
+  expect(second).toContain("43 seconds");
+  expect(second).toContain("23:02");
+  expect(second).not.toMatch(
+    /Did either site accept writes|West Coast primaries|webhook/,
+  );
+  await active.getByRole("button", { name: "Discuss the next check" }).click();
+  const panel = assistantPanel(page);
+  await openStandaloneConnection(panel);
+  await panel.getByLabel("Companion address").fill(companionAddress);
+  await panel
+    .getByRole("button", { name: "Connect companion", exact: true })
+    .click();
+  await expect(
+    panel.getByLabel("Message to the teaching assistant"),
+  ).toHaveValue(second);
+});
+
 for (const width of [1440, 390]) {
   test(`expanded assistant observations and code stay inside the panel at ${width}px`, async ({
     page,

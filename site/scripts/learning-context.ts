@@ -4,7 +4,7 @@ import { explorations } from "../../shared/explorations.ts";
 import type { LearningSource } from "../../shared/learning-workspace.ts";
 import type { ReadingSelection } from "./learning-selection.ts";
 
-function textOf(element: Element): string {
+export function textOf(element: Element): string {
   const clone = element.cloneNode(true) as Element;
   for (const control of clone.querySelectorAll(
     "button, input, select, textarea, form, script, style, [data-learning-capture], .paragraph-feedback-actions, [data-paragraph-feedback-panel], a[aria-label^='Link to']",

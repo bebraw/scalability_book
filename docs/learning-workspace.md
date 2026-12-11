@@ -39,6 +39,7 @@ Checked chapter exercises offer **Discuss my answer** and a preview of the exact
 The handoff prepares an editable assistant message with no notebook notes selected; it neither sends the message nor saves the attempt as a note.
 The student reviews and sends it, then can use the existing reviewed takeaway actions.
 An unfinished assistant message is protected by the existing replacement confirmation.
+The Reality chapter’s incident investigations use the same editable handoff. Each question includes the case observations up to the selected reveal and the student’s text at that stage. Later clues, other cases and earlier draft answers are excluded. The chapter supplies the next observation; an assistant reply is a discussion of the evidence, not a new incident record.
 The source and prepared message survive companion connection recovery and book navigation in tab state.
 
 The local companion stores private conversations and earlier Notebook records.

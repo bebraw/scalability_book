@@ -249,7 +249,15 @@ await compileSiteBundle(
   "BookFeedbackAdmin",
 );
 await compileSiteScript("scripts/demo-anchors.ts", "demo-anchors.js");
-await compileSiteScript("scripts/event-retry-figure.ts", "event-retry-figure.js");
+await compileSiteScript(
+  "scripts/event-retry-figure.ts",
+  "event-retry-figure.js",
+);
+await compileSiteBundle(
+  "scripts/incident-investigation.ts",
+  "incident-investigation.js",
+  "IncidentInvestigation",
+);
 await compileSiteBundle(
   "scripts/statechart-boundary-demo.ts",
   "statechart-boundary-demo.js",
@@ -519,6 +527,9 @@ for (const [index, page] of readingPages.entries()) {
     ...(page.source.includes('import "exercise:') ? ["/exercises.js"] : []),
     ...(hasDemoInclude(page.source) ? ["/demo-anchors.js"] : []),
     ...getDemoScriptsForSource(page.source),
+    ...(page.source.includes("::label[investigate-an-incident]")
+      ? ["/incident-investigation.js"]
+      : []),
     ...(page.source.includes('import "site/includes/event-retry-figure.html"')
       ? ["/event-retry-figure.js"]
       : []),

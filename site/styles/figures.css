@@ -1,4 +1,26 @@
 /* Static pedagogical figures generated as SVG during the book build. */
+.incident-discussion {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-block: 0.85rem;
+}
+.incident-discussion label,
+.incident-discussion textarea {
+  display: block;
+  width: 100%;
+}
+.incident-discussion textarea {
+  box-sizing: border-box;
+  font: inherit;
+}
+.incident-discussion pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+details:has(> details[open]) > .incident-discussion:not(:focus-within) {
+  display: none;
+}
 .retry-sequence .book-diagram {
   min-width: 32rem;
   font-size: 15px;

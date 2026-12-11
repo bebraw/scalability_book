@@ -57,6 +57,94 @@ The four accounts below were published by the organizations that experienced the
 They provide concrete timelines, observations, and recovery choices, but they are not controlled experiments or independent audits.
 Treat each reported number as evidence about that system and use the transfer question to decide what, if anything, applies to the event tracker.
 
+:::::::details[Optional exercise — Investigate an incident before reading its outcome]
+
+Pick a case before reading the comparison table. At each reveal, use the teaching assistant as a second investigator: offer a hypothesis or ask for a starting question. **Discuss** prepares a message with the clues so far. Review it in the assistant and send it when you’re ready.
+
+Which observation would help you choose between two explanations? Open the next clue to test your reasoning. At the last decision, choose a recovery action and say how you would know it helped. Then compare your plan with the operator’s account.
+
+::::::details[Discord · November 6, 2023]
+
+**09\:16 PST, during a database upgrade.** Taking one zone offline for ten minutes had produced no visible degradation. Now, with that zone offline for the upgrade, latency and errors still look normal, but one node is rebuilding its disk array much more slowly than its partner. What might explain the difference? What would you want to see before taking the next zone offline?
+
+:::::details[Reveal the next observation]
+
+**10\:52.** Connections drain from the next zone. The share of HTTP requests returning a successful response immediately falls to about 25%. Which measurement would help separate a problem at the API from time spent waiting on authentication?
+
+::::details[Reveal what the responders found]
+
+The downstream timing graph points to authentication. Its database is saturated and queries are slow. The upgrade has already detached the disks; bringing the zone back will take about 45 minutes. What traffic could you shed while preserving sign-in? What would you measure before restarting a remaining node?
+
+:::details[Compare your recovery plan with Discord’s]
+
+Discord disabled typing events and read receipts. About half of users could then use the service, but the database was still overloaded. With five minutes left on the rebuild, responders waited rather than risk losing quorum with another restart. Once the zone returned, they restarted the two troubled nodes one at a time. Activity returned to normal at 11\:43. The earlier test had used warm caches; the restarted nodes had cold caches, one had a degraded disk, and retries added load. [Read Discord’s account](https://discord.com/blog/authentication-outage).
+:::
+::::
+:::::
+::::::
+
+::::::details[GitHub · October 21–22, 2018]
+
+**22\:52 UTC.** During network maintenance, a US East Coast data center loses connectivity to its network hub. The link returns after 43 seconds. Two minutes after the interruption began, fault alerts are coming in. What could have changed during those 43 seconds that restoring the link would not undo?
+
+:::::details[Reveal the next observation]
+
+**23\:02.** The database failover tool lists only West Coast servers in the replication topology. Before directing writes back east, what would you compare at the two sites? Which result would rule out a simple switch back?
+
+::::details[Reveal what the responders found]
+
+The East Coast databases contain writes that never reached the west. The new West Coast primaries have also accepted writes absent from the east. Leaving the applications in the east writing across the country makes many requests too slow. Which work would you pause, and what must your recovery plan preserve at *both* sites?
+
+:::details[Compare your recovery plan with GitHub’s]
+
+GitHub kept the new West Coast writes, captured logs for reconciling East Coast writes, and paused webhook deliveries and Pages builds. Responders rebuilt replicas and waited for them to catch up before restoring the original topology. Faster writes alone did not mean users were reading current data; GitHub also kept its status degraded while it processed the backlog. [Read GitHub’s account](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/).
+:::
+::::
+:::::
+::::::
+
+::::::details[Fastly · June 8, 2021]
+
+**09\:47–09\:48 UTC.** A global disruption begins; Fastly’s monitoring detects it within a minute. What could make requests fail in many locations at nearly the same time? Name a competing explanation that doesn’t require every location to have failed independently.
+
+:::::details[Reveal the scope]
+
+Fastly reports that 85% of its network returned errors. If you could compare an affected location with an unaffected one, which deployment or configuration records would help narrow the search? What difference would you look for?
+
+::::details[Reveal what the responders found]
+
+**10\:27.** Engineers have identified a particular customer configuration. It is valid. Would you disable it, roll back platform software, or wait for a fix? Say what you expect to see if your first action isolates the trigger but leaves the underlying defect in place.
+
+:::details[Compare your recovery plan with Fastly’s]
+
+Fastly disabled the configuration. Services began recovering at 10\:36, well before deployment of a permanent fix began at 17\:25. The configuration had triggered a bug introduced in a software rollout that began on May 12. Recovery after disabling it supported the choice of mitigation; it did not show that customers had supplied invalid configurations. [Read Fastly’s account](https://www.fastly.com/blog/summary-of-june-8-outage).
+:::
+::::
+:::::
+::::::
+
+::::::details[Cloudflare · October 30, 2023]
+
+**18\:58–19\:40 UTC.** A progressive release of Workers KV begins. Alerts fire when the rollout advances. Is the new build failing while handling requests, or are requests going somewhere unintended? What would you compare before increasing the rollout percentage?
+
+:::::details[Reveal the next observation]
+
+**19\:54.** An attempted rollback is followed by failures at scale. KV operations return HTTP 401 instead of data. Existing Workers that do not use KV continue serving requests. Which build identifier and environment would you check against the actual production route? Why isn’t the 401 alone evidence that customers’ credentials changed?
+
+::::details[Reveal the recovery constraint]
+
+The dashboard and access to the continuous integration system depend on services that themselves use KV. The team has previously tested an automated rollback. What must still work to use it *now*? Propose a way to restore a known-good route and a check that a dependent application has also recovered.
+
+:::details[Compare your recovery plan with Cloudflare’s]
+
+The deployment tool had returned a staging build identifier among production builds. At 20\:15 engineers used an emergency access route to direct most traffic to the previous working build. KV errors returned to normal at 20\:29; affected services recovered within the following minute. A working rollback command had not guaranteed access to the tools needed to run it. [Read Cloudflare’s account](https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/).
+:::
+::::
+:::::
+::::::
+:::::::
+::label[investigate-an-incident]
+
 | Incident                                                                                                  | Failure chain                                                                                           | Assumption exposed                                                                      | First useful signal and recovery                                                                                          | Transfer question for the tracker                                               |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | [Discord authentication outage](https://discord.com/blog/authentication-outage)                           | Zonal maintenance, a degraded disk, cold row caches, limited capacity, timeouts, and retries compounded | Zonal redundancy and a successful short test provided enough margin to continue         | HTTP success collapsed; downstream-service time and saturation led to load shedding while capacity returned               | Which optional actions can stop before retries overwhelm a shared dependency?   |
@@ -66,9 +154,6 @@ Treat each reported number as evidence about that system and use the transfer qu
 
 ::caption[Documented web incidents interpreted as failed assumptions and recovery questions.]
 ::label[table:documented-web-reality-cases]
-
-% Web edition only
-For optional practice, choose an incident and identify where a prepared control could first have interrupted propagation.
 
 :citet[yuan2014failures] examined 198 severe, developer-confirmed failures in five distributed data systems, including 48 classified as catastrophic.
 Incorrect handling of explicitly signaled errors featured in 92% of that catastrophic subset.
