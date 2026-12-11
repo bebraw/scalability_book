@@ -153,6 +153,7 @@
             aria-label="Editorial tools"
           >
             <a
+              &visibleIf="(not (resolve isHome))"
               class="edit-toggle"
               href="/admin/feedback/"
               data-feedback-admin-link
@@ -220,6 +221,13 @@
         </select>
       </label>
       <p role="status" data-account-status></p>
+      <a
+        &visibleIf="(resolve isHome)"
+        href="/admin/feedback/"
+        data-feedback-admin-link
+        hidden
+        >Feedback overview</a
+      >
       <div data-account-body></div>
     </dialog>
     <Raw &html="(resolve children)"></Raw>

@@ -8,6 +8,11 @@ for (const width of [390, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 844 });
     const gate = Promise.withResolvers<void>();
+    const permissions = Promise.withResolvers<void>();
+    await page.route("**/api/auth/status", async (route) => {
+      await permissions.promise;
+      await route.fulfill({ json: { admin: true, user: { login: "editor" } } });
+    });
     await page.route(
       /\/(?:account|learning-loader)(?:\.[a-f0-9]+)?\.js$/,
       async (route) => {
@@ -38,9 +43,14 @@ for (const width of [390, 1440]) {
       before = await geometry();
     } finally {
       gate.resolve();
+      permissions.resolve();
     }
     await expect(account).toBeEnabled();
     await expect(assistant).toBeEnabled();
+    await expect(page.locator("[data-feedback-admin-link]")).toHaveJSProperty(
+      "hidden",
+      false,
+    );
     expect(await geometry()).toEqual(before);
   });
 }

@@ -9,7 +9,10 @@ test("links an authenticated admin to the feedback overview", async ({
     page.getByRole("button", { name: "Editorial tools" }),
   ).toBeHidden();
 
-  const overviewLink = page.getByRole("link", { name: /feedback overview/i });
+  await page.getByRole("button", { name: "Account & settings" }).click();
+  const overviewLink = page
+    .getByRole("dialog", { name: "Account & settings" })
+    .getByRole("link", { name: /feedback overview/i });
   await expect(overviewLink).toHaveAttribute("href", "/admin/feedback/");
   await overviewLink.click();
 
