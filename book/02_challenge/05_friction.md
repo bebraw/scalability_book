@@ -31,7 +31,6 @@ Inspecting the query result helps distinguish the two.
 
 Friction becomes visible when the path is hard to trace, the same rule has several unsynchronized definitions, a local check cannot exercise the changed boundary, or a deployment makes earlier assumptions costly to recover.
 The category change is an illustration and can serve as an optional controlled comparison: ask what the same request costs in implementations A and B.
-For the required course audits, use the [assigned phase-specific probes](/project/procedures/#change-probe-protocol), whose exact prompts, fields and values are released only after the implementation is submitted.
 
 An independently built client can expose assumptions that the provider's own tests share with its implementation.
 % Web edition only
@@ -282,7 +281,7 @@ For example, in an illustrative pair of accepted changes, 18 baseline person-min
 Neither number establishes future savings or a causal benefit from the intervention.
 Use your own linked observations and account for practice effects, configuration changes and ongoing maintenance.
 
-The required audits use phase-specific probes with different product language but an equivalent vertical slice and acceptance burden.
+The required audits use [phase-specific probes](/project/procedures/#change-probe-protocol) with different product language but an equivalent vertical slice and acceptance burden.
 Compare their recorded outcomes under the common audit protocol, accounting for familiarity with earlier probes and any differences in conditions.
 If a choice became hard to reverse, what came to depend on it?
 How could the team check that a rollback worked?
