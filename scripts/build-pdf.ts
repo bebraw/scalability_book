@@ -622,18 +622,15 @@ const printCss = String.raw`
   .document > :first-child { margin-top: 0; }
   .document > .chapter-kicker + h1 { margin-top: 0.12em; }
   .chapter-history {
-    display: grid;
-    grid-template-columns: max-content max-content;
-    align-items: baseline;
-    gap: 1.5pt 8pt;
+    border: 0;
+    padding: 0;
+    color: var(--muted);
     break-inside: avoid;
     break-before: avoid;
     font: 9pt/1.26 var(--font-ui);
     margin: 0 0 12pt;
   }
-  .chapter-history > div { display: contents; }
-  .chapter-history dt { color: var(--muted); font-size: 7.5pt; font-weight: bold; letter-spacing: 0.045em; text-transform: uppercase; }
-  .chapter-history dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .chapter-history summary { display: block; font: inherit; }
   .part { border-top: 8px solid #0f766e; padding-top: 0.28in; }
   .part > h1 { font-size: 34pt; }
   .part > .chapter-kicker { margin-top: 0; }

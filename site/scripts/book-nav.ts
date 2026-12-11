@@ -7,6 +7,10 @@ if (panel) enableBookNavigation(panel);
 
 function enableBookNavigation(panel: HTMLDetailsElement) {
   const summary = panel.querySelector("summary")!;
+  const label = summary.querySelector<HTMLElement>(".book-panel-label")!;
+  const lists = panel.querySelector<HTMLElement>(".book-navigation-lists")!;
+  const outline = lists.querySelector<HTMLElement>(".local-toc")!;
+  const chapterOutline = lists.firstElementChild === outline;
   const wide = matchMedia("(min-width: 76.0625rem)");
   let desktopOpen = true;
   try {
@@ -16,12 +20,17 @@ function enableBookNavigation(panel: HTMLDetailsElement) {
   }
 
   function applyLayout() {
+    if (chapterOutline) {
+      label.textContent = wide.matches ? "Navigation" : "Chapter outline";
+      if (wide.matches) lists.append(outline);
+      else lists.prepend(outline);
+    }
     panel.open = wide.matches && desktopOpen;
     updateDisclosure();
   }
 
   function updateDisclosure() {
-    const action = panel.open ? "Hide navigation" : "Show navigation";
+    const action = `${panel.open ? "Hide" : "Show"} ${label.textContent.toLowerCase()}`;
     summary.setAttribute("aria-label", action);
     summary.title = action;
     if (panel.open) {

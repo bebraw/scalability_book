@@ -5,13 +5,14 @@
 >
   <details data-book-navigation>
     <summary>
-      <span class="book-panel-label">Navigation</span>
+      <span class="book-panel-label" &children="(resolve toggleLabel)"></span>
       <svg class="book-panel-icon" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3.5" y="4" width="17" height="16" rx="1.5" />
         <path d="M8.5 4v16M5.8 8h.01M5.8 12h.01M5.8 16h.01" />
       </svg>
     </summary>
     <div class="book-navigation-lists">
+      <Raw &html="(resolve leadingOutline)"></Raw>
       <nav
         &class="(resolve contentsPanelClass)"
         id="book-contents-panel"
@@ -27,23 +28,7 @@
           <Raw &html="(resolve contents)"></Raw>
         </div>
       </nav>
-      <nav
-        class="book-navigation-panel local-toc"
-        id="page-outline-panel"
-        aria-labelledby="page-outline-heading"
-        data-book-navigation-panel="page"
-      >
-        <h2
-          id="page-outline-heading"
-          class="book-navigation-heading"
-          &children="(resolve outlineHeading)"
-        ></h2>
-        <ol class="book-navigation-links" &foreach="(resolve headings)">
-          <li &class="(resolve className)">
-            <a &href="(resolve href)" &children="(resolve text)"></a>
-          </li>
-        </ol>
-      </nav>
+      <Raw &html="(resolve trailingOutline)"></Raw>
     </div>
   </details>
 </aside>

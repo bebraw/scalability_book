@@ -1,0 +1,17 @@
+<nav
+  class="book-navigation-panel local-toc"
+  id="page-outline-panel"
+  aria-labelledby="page-outline-heading"
+  data-book-navigation-panel="page"
+>
+  <h2
+    id="page-outline-heading"
+    class="book-navigation-heading"
+    &children="(resolve outlineHeading)"
+  ></h2>
+  <ol class="book-navigation-links" &foreach="(resolve headings)">
+    <li &class="(resolve className)">
+      <a &href="(resolve href)" &children="(resolve text)"></a>
+    </li>
+  </ol>
+</nav>

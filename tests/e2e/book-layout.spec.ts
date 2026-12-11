@@ -66,8 +66,14 @@ test.describe("book reading layout", () => {
     const heading = page.locator(".prose > h1");
     const history = page.locator(".prose > .chapter-history");
 
-    await expect(history).toHaveAttribute("aria-label", "Chapter history");
-    await expect(history.locator("dt")).toHaveText(["Created", "Updated"]);
+    await expect(history.locator("summary")).toHaveText(
+      /^Updated \w+ \d+, \d{4}$/,
+    );
+    await expect(history.locator("div")).toBeHidden();
+    await history.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(history.locator("div")).toBeVisible();
+    await expect(history.locator("div")).toHaveText(/^Created \w+ \d+, \d{4}$/);
     await expect(history.locator("time")).toHaveCount(2);
     await expect(history.locator("time").first()).toHaveAttribute(
       "datetime",
@@ -82,30 +88,30 @@ test.describe("book reading layout", () => {
     );
   });
 
-  test("aligns chapter history labels and dates in two rows on phones", async ({
+  test("opens the chapter outline before book contents on phones", async ({
     page,
   }) => {
     await page.goto("/chapters/benchmarking/");
-    const dates = page.locator(".chapter-history");
-
-    for (const width of [320, 390, 430]) {
-      await page.setViewportSize({ width, height: 900 });
-      const [created, updated] = await dates.locator("dt").all();
-      const [createdDate, updatedDate] = await dates.locator("time").all();
-      const left = await dates.evaluate(
-        (list) => list.getBoundingClientRect().left,
-      );
-      const createdBox = (await created.boundingBox())!;
-      const updatedBox = (await updated.boundingBox())!;
-      expect(createdBox.x).toBe(left);
-      expect(updatedBox.x).toBe(left);
-      expect((await updatedDate.boundingBox())!.x).toBe(
-        (await createdDate.boundingBox())!.x,
-      );
-      expect(updatedBox.y).toBeGreaterThanOrEqual(
-        createdBox.y + createdBox.height,
-      );
-    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    const navigation = page.locator("#book-navigation");
+    const toggle = navigation.locator("summary");
+    await expect(toggle).toHaveAccessibleName("Show chapter outline");
+    await toggle.click();
+    await expect(
+      navigation.getByRole("navigation").first(),
+    ).toHaveAccessibleName("On this page");
+    await expect(
+      navigation.getByRole("navigation").nth(1),
+    ).toHaveAccessibleName("Book contents");
+    await page.keyboard.press("Tab");
+    await expect(navigation.locator(".local-toc a").first()).toBeFocused();
+    await navigation
+      .getByRole("link", { name: /Observe the agentic workflow too/ })
+      .click();
+    await expect(page.locator("h2:focus")).toContainText(
+      "Observe the agentic workflow too",
+    );
+    await expect(toggle).toHaveAccessibleName("Show chapter outline");
   });
 
   test("keeps body copy within a readable line length", async ({ page }) => {

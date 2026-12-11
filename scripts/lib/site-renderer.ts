@@ -59,6 +59,7 @@ type Templates = {
   baseLayout: string;
   bookContents: string;
   bookNavigation: string;
+  pageOutline: string;
   bookPage: string;
   paginationLink: string;
   siteIndex: string;
@@ -155,6 +156,7 @@ export function createSiteRenderer({
   }: RenderBookPageOptions): string {
     return renderHtmlisp(templates.bookPage, {
       bookNavigation: renderNavigation({
+        chapterOutline: page.url?.startsWith("/chapters/") ?? false,
         label: "Book navigation",
         contentsHeading: "Book contents",
         contentsClass: "book-sidebar",
@@ -242,6 +244,7 @@ export function createSiteRenderer({
   }
 
   function renderNavigation({
+    chapterOutline = false,
     label,
     contentsHeading,
     contentsClass,
@@ -249,6 +252,7 @@ export function createSiteRenderer({
     outlineHeading,
     tableOfContents,
   }: {
+    chapterOutline?: boolean;
     label: string;
     contentsHeading: string;
     contentsClass: string;
@@ -260,17 +264,23 @@ export function createSiteRenderer({
       (item) => item.level > 1 && item.level < 4,
     );
 
-    return renderHtmlisp(templates.bookNavigation, {
-      label,
-      contentsHeading,
-      contentsPanelClass: `book-navigation-panel ${contentsClass}`,
-      contents,
+    const outline = renderHtmlisp(templates.pageOutline, {
       outlineHeading,
       headings: headings.map((item) => ({
         ...item,
         className: `toc-level-${item.level}`,
         href: `#${item.slug}`,
       })),
+    });
+    const outlineFirst = chapterOutline && headings.length > 0;
+    return renderHtmlisp(templates.bookNavigation, {
+      label,
+      contentsHeading,
+      contentsPanelClass: `book-navigation-panel ${contentsClass}`,
+      contents,
+      toggleLabel: outlineFirst ? "Chapter outline" : "Navigation",
+      leadingOutline: outlineFirst ? outline : "",
+      trailingOutline: outlineFirst ? "" : outline,
     });
   }
 
@@ -426,10 +436,10 @@ function insertChapterHistory(content: string, page: BookPage): string {
     return content;
   }
 
-  const history = `<dl class="chapter-history" aria-label="Chapter history" title="Dates derived from Git history">
-  <div><dt>Created</dt><dd><time datetime="${escapeAttribute(page.createdAt)}">${escapeHtml(formatGitDate(page.createdAt))}</time></dd></div>
-  <div><dt>Updated</dt><dd><time datetime="${escapeAttribute(page.updatedAt)}">${escapeHtml(formatGitDate(page.updatedAt))}</time></dd></div>
-</dl>`;
+  const history = `<details class="chapter-history">
+  <summary>Updated <time datetime="${escapeAttribute(page.updatedAt)}">${escapeHtml(formatGitDate(page.updatedAt))}</time></summary>
+  <div>Created <time datetime="${escapeAttribute(page.createdAt)}">${escapeHtml(formatGitDate(page.createdAt))}</time></div>
+</details>`;
   const headingEnd = content.indexOf("</h1>");
 
   if (headingEnd === -1) {

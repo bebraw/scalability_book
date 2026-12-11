@@ -133,7 +133,9 @@ Put worked examples, research notes, and extended definitions under the first re
 The website inserts the collapsed **Follow an idea** concept list between the opening and the first section; write the opening in the chapter source so it also reads naturally in the PDF.
 
 Chapter pages show their creation and latest-update dates from Git author history.
-On phones, the labels and dates line up in two columns, with one date per row.
+The updated date appears on one line below the title.
+Expand it to see the creation date.
+The reading PDF shows both dates.
 The build follows file renames and omits the dates when Git history is unavailable.
 If a deployment checkout is shallow, the build fetches the full history before calculating dates.
 The build fails if that fetch cannot complete, so it cannot publish misleading dates.
@@ -285,11 +287,13 @@ Case studies use it for the collection, source project and case outline.
 On wide screens both lists scroll independently in the sidebar.
 Folding the sidebar gives figures and demos more room.
 The [navigation script](../site/scripts/book-nav.ts) remembers the reader's desktop fold choice across chapters.
-At 76rem and below, **Navigation** opens the same lists from a button in the lower left.
+At 76rem and below, **Chapter outline** opens the current chapter's sections first, followed by the book contents.
+Other reading pages retain the **Navigation** button.
+Both controls sit in the lower left.
 When a learning tool occupies the bottom of a phone screen, the button sits just above it.
 Opening navigation keeps the learning tool available after a section is selected.
 Following a section link closes the panel and moves keyboard focus to its heading.
-Escape returns focus to **Navigation**.
+Escape returns focus to the button.
 With JavaScript disabled, the native disclosure and both sets of links still work.
 The [shared layout](../site/layouts/BaseLayout.html) disables smooth scrolling on pages with reading navigation when JavaScript is disabled.
 This lets a reader follow a second section link immediately, even after opening a deep link near the end of a chapter.

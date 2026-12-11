@@ -101,6 +101,7 @@ test("rendered HTML resolves base assets and page-specific assets through the sa
       readerSearch: await readFile("site/components/ReaderSearch.html", "utf8"),
       bookContents: "",
       bookNavigation: "",
+      pageOutline: "",
       bookPage: "",
       paginationLink: "",
       siteIndex: "",

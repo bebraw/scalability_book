@@ -105,6 +105,7 @@ const templates = await loadTemplates({
   baseLayout: "layouts/BaseLayout.html",
   bookContents: "layouts/bookContents.html",
   bookNavigation: "components/BookNavigation.html",
+  pageOutline: "components/PageOutline.html",
   bookPage: "layouts/bookPage.html",
   caseStudyIndex: "layouts/caseStudyIndex.html",
   caseStudyPage: "layouts/caseStudyPage.html",
