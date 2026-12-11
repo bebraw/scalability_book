@@ -2,6 +2,41 @@ import { expect, test } from "@playwright/test";
 
 const bookTitle = "Elements of Scalable Web Development";
 
+test("a late reading font does not replace painted homepage headings", async ({
+  page,
+}) => {
+  const gate = Promise.withResolvers<void>();
+  const font = "**/assets/fonts/**/latin.woff2";
+  await page.route(font, async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const requested = page.waitForRequest(font);
+  const headingWidths = () =>
+    page.locator(".hero h1, .home-main h2").evaluateAll((headings) =>
+      headings.map((heading) => {
+        const range = document.createRange();
+        range.selectNodeContents(heading);
+        return range.getBoundingClientRect().width;
+      }),
+    );
+  let before;
+  try {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await requested;
+    await expect(
+      page.getByRole("heading", { name: bookTitle, exact: true }),
+    ).toBeVisible();
+    // Keep the response late enough to miss the browser's optional font window.
+    await page.waitForTimeout(500);
+    before = await headingWidths();
+  } finally {
+    gate.resolve();
+  }
+  await page.evaluate(() => document.fonts.ready);
+  expect(await headingWidths()).toEqual(before);
+});
+
 for (const width of [390, 1440]) {
   test(`header links keep their position during startup at ${width}px`, async ({
     page,

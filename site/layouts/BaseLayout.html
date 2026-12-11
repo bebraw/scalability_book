@@ -25,6 +25,14 @@
     <meta name="twitter:image" &content="(resolve ogImageUrl)" />
     <meta name="twitter:image:alt" &content="(resolve ogImageAlt)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      &visibleIf="(resolve isHome)"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/literata-v40/latin.woff2"
+      crossorigin="anonymous"
+    />
     <link rel="stylesheet" &href="(resolve mainStylesheetUrl)" />
     <Raw &html="(resolve stylesheetTags)"></Raw>
     <noscript>
