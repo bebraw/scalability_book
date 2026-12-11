@@ -37,6 +37,7 @@
     <noscript>
       <style>
         .site-header [data-account-toggle],
+        .site-header [data-tools-toggle],
         .site-header [data-learning-toggle] {
           display: none;
         }
@@ -136,11 +137,13 @@
             class="tools-toggle"
             type="button"
             data-tools-toggle
+            aria-label="Editorial tools"
             aria-controls="site-tools-panel"
             aria-expanded="false"
             hidden
           >
-            <span>Editorial tools</span>
+            <span class="tools-label">Editorial tools</span>
+            <span class="tools-label-short">Tools</span>
             <svg
               class="tools-toggle-chevron"
               aria-hidden="true"
@@ -160,7 +163,6 @@
             aria-label="Editorial tools"
           >
             <a
-              &visibleIf="(not (resolve isHome))"
               class="edit-toggle"
               href="/admin/feedback/"
               data-feedback-admin-link
@@ -228,13 +230,6 @@
         </select>
       </label>
       <p role="status" data-account-status></p>
-      <a
-        &visibleIf="(resolve isHome)"
-        href="/admin/feedback/"
-        data-feedback-admin-link
-        hidden
-        >Feedback overview</a
-      >
       <div data-account-body></div>
     </dialog>
     <Raw &html="(resolve children)"></Raw>

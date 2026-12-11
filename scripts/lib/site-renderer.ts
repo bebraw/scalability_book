@@ -209,7 +209,6 @@ export function createSiteRenderer({
         )),
     );
     return renderHtmlisp(templates.baseLayout, {
-      isHome: currentUrl === "/",
       hasAssistant,
       authorName: config.author.name,
       authorUrl: config.author.url,

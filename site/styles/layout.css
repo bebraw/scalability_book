@@ -100,8 +100,8 @@
 [data-tools-open="true"] .site-tools-panel {
   display: flex;
 }
-.site-tools-panel[data-single-tool] {
-  display: contents;
+.tools-label-short {
+  display: none;
 }
 .tools-toggle,
 .edit-toggle,
@@ -117,11 +117,13 @@
   text-decoration: none;
 }
 .tools-toggle {
+  display: inline-flex;
   align-items: center;
   gap: 0.4rem;
 }
-.tools-toggle:not([hidden]) {
+.tools-toggle[hidden] {
   display: inline-flex;
+  visibility: hidden;
 }
 .tools-toggle-chevron {
   fill: none;

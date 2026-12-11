@@ -108,17 +108,8 @@ if (toolsPanel && toolsToggle) {
   };
 
   const updateToolsAvailability = () => {
-    const available = toolControls.filter((control) => !control.hidden);
-    const wasSingle = toolsPanel.hasAttribute("data-single-tool");
-    const toggleFocused = document.activeElement === toolsToggle;
-    toolsPanel.toggleAttribute("data-single-tool", available.length === 1);
-    toolsToggle.hidden = available.length < 2;
-    if (toolsToggle.hidden) {
-      setToolsOpen(false);
-      if (toggleFocused) available[0]?.focus();
-    } else if (wasSingle && toolsPanel.contains(document.activeElement)) {
-      setToolsOpen(true);
-    }
+    toolsToggle.hidden = !toolControls.some((control) => !control.hidden);
+    if (toolsToggle.hidden) setToolsOpen(false);
   };
 
   toolsToggle.addEventListener("click", () => {

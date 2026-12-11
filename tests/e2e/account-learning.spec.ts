@@ -69,10 +69,8 @@ async function checkAccountSignOut(page: Page, route: string) {
     }),
   );
   await page.goto(route);
-  const tools = page.locator(
-    route === chapter ? "[data-tools-toggle]" : "[data-feedback-admin-link]",
-  );
-  if (route === chapter) await expect(tools).toBeVisible();
+  const tools = page.locator("[data-tools-toggle]");
+  await expect(tools).toBeVisible();
   await page
     .getByRole("button", { name: "Account & settings", exact: true })
     .click();
@@ -81,7 +79,6 @@ async function checkAccountSignOut(page: Page, route: string) {
     exact: true,
   });
   await expect(account).toContainText("Signed in as reader");
-  if (route === "/") await expect(tools).toBeVisible();
   await expect(account.getByText("Saved exercises")).toHaveCount(0);
   await account
     .getByRole("button", { name: "Sign out of GitHub", exact: true })

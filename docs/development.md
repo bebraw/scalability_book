@@ -375,9 +375,7 @@ Assistant and account buttons occupy their final positions from first paint and 
 Without JavaScript, the header omits both controls.
 The theme picker is at the top of **Account & settings** and works while signed out or while account status is loading.
 Feedback sign-in is available from the same dialog and from a paragraph’s feedback control.
-On the homepage, admins open **Feedback overview** from **Account & settings**, so loading permissions cannot shift the header.
-On other pages, a lone **Edit page** action or **Feedback overview** link appears directly in the header.
-When several actions are available, **Editorial tools** groups them.
+Across the site, **Editorial tools** (shown as **Tools** on phones) groups the available actions, even when **Feedback overview** or **Edit page** is the only one. The header reserves its space from first paint; readers with no editorial actions do not see the button.
 The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the single-row chapter header at 1104 pixels, the 390-pixel homepage height budget, keyboard access and theme selection.
 
 ### Site footer
