@@ -12,6 +12,8 @@ You have not inspected its requests or output IDs.
 A second client is intended to count all authorized events for a workspace summary.
 The provider revision and public contract remain fixed while clients are built and investigated.
 
+**When discussing the CSV with an agent:** If the student is unsure why there are two rows, start with “What do you know from the row count alone?” and wait. If they’re still unsure, ask “What would you look for in the client’s request log?” Let them predict what the log would show before interpreting it together. The log hasn’t been inspected, so leave the cause open.
+
 ## Investigate
 
 1. Predict what the CSV client's successful exit and two-row output establish.

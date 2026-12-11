@@ -84,6 +84,7 @@ Students can give an activity URL directly to their agent without first using th
 The guide and both graph formats link to the catalog; concepts carry `explorationIds`.
 The first response introduces the chosen scenario and asks one relevant question, then waits.
 Hints, evidence checks, and changed assumptions support the student's reasoning; agreement with the discussion is not a grade.
+When a student is unsure, the agent asks a smaller question about one observation and waits. An explicit request for an explanation gets a direct answer.
 Trials must actually be performed within granted scope, and an agent must distinguish plans from observations.
 These instructions guide the student's external agent; client behavior needs test drives and is not enforced by the site.
 The resources are public, and separation of the discussion supports pacing rather than concealing answers.
