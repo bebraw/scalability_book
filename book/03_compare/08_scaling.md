@@ -59,7 +59,8 @@ In your existing pressure record, say which explanation the pair supports and wh
 ### Prepare one scaling decision
 
 For the feed, an index is worth testing if time goes into finding the latest events.
-It has little to offer a request that spends most of its time waiting for a connection.
+If a request spends most of its time waiting for a connection, inspect the requests holding connections.
+If they run the same query, an index could shorten their holding time and reduce the wait for the next request.
 Choosing between these explanations gives the team a prediction to check on the same workload.
 
 Each accepted work-item creation or transition must preserve its state change and matching activity event together.
@@ -299,5 +300,7 @@ Link those results from C’s evidence index for the [final Compare hand-in](/pr
 ## Summary
 
 Choose a scaling response from the pressure and first binding limit.
-Use a suitable model to bound expectations, implement the smallest justified change, and repeat the workload through the real deployment.
+Use a suitable model to bound expectations and implement the smallest justified change.
+Repeat the common walkthrough and the selected pressure on the changed revision with the same fixture, workload, and checks as before.
+Then deploy that revision and rerun the shared baseline there.
 Judge both the improvement and the consistency, recovery, resource, and ownership costs it introduces.

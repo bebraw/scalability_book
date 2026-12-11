@@ -226,9 +226,11 @@ Use Little's Law from the [Benchmarking chapter](/chapters/benchmarking/#check-m
 If a stable event-processing stage contains an average of 120 waiting or active events and completes an average of 8 events per second, the implied average time in the stage is `W = L / λ = 120 / 8 = 15 seconds`.
 If a dashboard reports that the same events finished in two seconds on average, check where its timer starts.
 It may omit time spent waiting.
-If arrivals and completions are not approximately balanced during the observation window, record the system as changing or overloaded instead of forcing the averages into the law.
+Record how much work was unfinished at the start and end of the window.
+Even in a stable system, a short window can count a request’s arrival and miss its completion.
+If arrivals outnumber completions, check whether the backlog keeps growing under sustained demand before concluding that the stage is overloaded.
 
-For implementations A and B, select one queue, pool, request path, or other conserved-work boundary.
+For the [Challenge project](/project/challenge/#apply-runtime-pressure), select one queue, pool, request path, or other conserved-work boundary in either A or B.
 Over the same observation window, estimate or measure average work in progress, completion rate, and average time inside that boundary.
 Explain whether the three averages fit `L = λW` and what the relationship leaves unexplained.
 [Chapter 8's response guide](/chapters/scaling/#start-with-the-pressure) connects the pressure you identify to the operating obligations of each response.

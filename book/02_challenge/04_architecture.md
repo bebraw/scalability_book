@@ -276,7 +276,9 @@ Each case creates a controlled copy whose identity, lifetime, and relationship t
 ### HTTP cache control is application policy
 
 An HTTP cache can avoid an origin request, reduce transferred bytes, and hide network latency only when reuse is correct for the response and its consumers.
-The response must communicate who may store it, how long it remains fresh, how it can be validated, and whether stale reuse is acceptable.
+When the application depends on a particular storage or freshness policy, express it in the response.
+Without an explicit freshness lifetime, a cache may estimate one for eligible responses under [RFC 9111 §4.2.2](https://httpwg.org/specs/rfc9111.html#heuristic.freshness).
+Validators are optional: if a stored response needs validation but has neither an `ETag` nor a `Last-Modified` value, the cache may need to fetch the full response again.
 
 The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) defines the core directives and freshness model:
 
@@ -391,7 +393,11 @@ One teammate opens the summary and sees three active items. Another starts a fou
 Six seconds after the application accepts the write, the same edge location still reports three. Before changing the cache lifetime, how would you tell whether the fourth item was ever stored or whether the summary is behind?
 
 The team reads the item from the authoritative database: it is active. The edge response at six seconds therefore missed the freshness target. That pair of observations does not yet tell the team whether the edge reused an old response or received an old count from upstream.
-If the origin already returns four and the edge is still serving its earlier response, a shorter cache lifetime is worth testing. Repeat the six-second check and measure how many more requests reach the database.
+If the origin already returns four and the edge is still serving its earlier response, a shorter cache lifetime is worth testing.
+On the next trial, warm the edge cache with the old count again.
+Start the timer when the write is acknowledged and record when a read from that edge first returns the updated count.
+A correct response by five seconds meets the target for that trial; seeing four for the first time at six seconds does not establish that it was visible by five.
+Measure how many more requests reach the database under the same read schedule.
 
 For the project, choose a prediction that matters to your own design.
 The [Challenge brief](/project/challenge/#apply-runtime-pressure) describes the pressure and correctness or recovery evidence to submit.
