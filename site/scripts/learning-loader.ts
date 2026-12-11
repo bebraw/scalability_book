@@ -62,7 +62,7 @@ const requestedSection = search.has("inquiry")
     ? "agent"
     : undefined;
 if (assistant) {
-  assistant.hidden = false;
+  assistant.disabled = false;
   assistant.addEventListener("click", () => void openAssistant());
   if (!legacyRecovery) {
     if (requestedSection) void openAssistant(false, requestedSection);

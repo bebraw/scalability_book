@@ -295,7 +295,7 @@ function initialize(toggle: HTMLButtonElement, dialog: HTMLDialogElement) {
           : "Could not load account status.";
     }
   }
-  toggle.hidden = false;
+  toggle.disabled = false;
   toggle.addEventListener("click", () => {
     course = currentCourse();
     returnTo = location.pathname + location.search + location.hash;

@@ -287,6 +287,7 @@ Case studies use it for the collection, source project and case outline.
 On wide screens both lists scroll independently in the sidebar.
 Folding the sidebar gives figures and demos more room.
 The [navigation script](../site/scripts/book-nav.ts) remembers the reader's desktop fold choice across chapters.
+It runs inline immediately after the disclosure markup so the saved width and list order are in place before the chapter is painted.
 At 76rem and below, **Chapter outline** opens the current chapter's sections first, followed by the book contents.
 Other reading pages retain the **Navigation** button.
 Both controls sit in the lower left.
@@ -370,6 +371,8 @@ The header uses the book’s favicon as its home link, with the full book title 
 At 48rem and below, the smaller logo and primary navigation share a row when there is room.
 The next row contains **Assistant** on learning pages and **Account & settings** across the site, followed by any available editorial actions.
 The controls can wrap and their labels stay visible.
+Assistant and account buttons occupy their final positions from first paint and remain disabled until their handlers are ready.
+Without JavaScript, the header omits both controls.
 The theme picker is at the top of **Account & settings** and works while signed out or while account status is loading.
 Feedback sign-in is available from the same dialog and from a paragraph’s feedback control.
 A lone **Edit page** action or **Feedback overview** link appears directly in the header.

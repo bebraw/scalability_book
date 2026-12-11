@@ -78,6 +78,7 @@ type CreateSiteRendererOptions = {
   templates: Templates;
   assetUrl?: (url: string) => string;
   learningScript?: string;
+  bookNavigationScript?: string;
   onOpenGraphCard?: (card: OpenGraphCard) => void;
 };
 type RenderBookPageOptions = {
@@ -105,6 +106,7 @@ export function createSiteRenderer({
   templates,
   assetUrl = (url) => url,
   learningScript,
+  bookNavigationScript,
   onOpenGraphCard,
 }: CreateSiteRendererOptions) {
   const themeBootstrap = renderThemeBootstrap(config.themes);
@@ -198,7 +200,16 @@ export function createSiteRenderer({
       title: cardTitle,
     });
 
+    const hasAssistant = Boolean(
+      learningScript &&
+      currentUrl &&
+      (currentUrl === "/" ||
+        /^\/(contents|chapters|appendices|parts|concepts|explore|demos|case-studies|project|notebook|course)\//.test(
+          currentUrl,
+        )),
+    );
     return renderHtmlisp(templates.baseLayout, {
+      hasAssistant,
       authorName: config.author.name,
       authorUrl: config.author.url,
       canonicalUrl,
@@ -216,14 +227,7 @@ export function createSiteRenderer({
         ...new Set([
           "/account.js",
           ...scripts,
-          ...(learningScript &&
-          currentUrl &&
-          (currentUrl === "/" ||
-            /^\/(contents|chapters|appendices|parts|concepts|explore|demos|case-studies|project|notebook|course)\//.test(
-              currentUrl,
-            ))
-            ? [learningScript]
-            : []),
+          ...(hasAssistant && learningScript ? [learningScript] : []),
         ]),
       ]
         .map(
@@ -274,6 +278,7 @@ export function createSiteRenderer({
     });
     const outlineFirst = chapterOutline && headings.length > 0;
     return renderHtmlisp(templates.bookNavigation, {
+      bookNavigationScript,
       label,
       contentsHeading,
       contentsPanelClass: `book-navigation-panel ${contentsClass}`,

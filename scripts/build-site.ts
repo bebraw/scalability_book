@@ -115,8 +115,7 @@ const templates = await loadTemplates({
   search: "layouts/search.html",
   readerSearch: "components/ReaderSearch.html",
 });
-const navigationScripts = ["/book-nav.js", "/toc-highlight.js"];
-const readingScripts = [...navigationScripts, "/comments.js"];
+const readingScripts = ["/toc-highlight.js", "/comments.js"];
 const demoStylesheet = "/styles/demos.css";
 const editorScripts = ["/vendor/easymde/easymde.min.js", "/editor.js"];
 const developmentScripts = includeEditor ? ["/dev-reload.js"] : [];
@@ -434,6 +433,7 @@ const renderer = createSiteRenderer({
   templates,
   assetUrl: assets.url,
   learningScript: "/learning-loader.js",
+  bookNavigationScript: `<script>${await readFile(path.join(buildDir, "book-nav.js"), "utf8")}</script>`,
   onOpenGraphCard: (card) => openGraphCards.push(card),
 });
 

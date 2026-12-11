@@ -29,6 +29,10 @@
     <Raw &html="(resolve stylesheetTags)"></Raw>
     <noscript>
       <style>
+        .site-header [data-account-toggle],
+        .site-header [data-learning-toggle] {
+          display: none;
+        }
         @view-transition {
           navigation: none;
         }
@@ -85,12 +89,13 @@
             type="button"
             class="learning-toggle"
             data-learning-toggle="assistant"
+            &visibleIf="(resolve hasAssistant)"
             aria-label="Teaching assistant"
             aria-controls="learning-assistant"
             aria-expanded="false"
             aria-haspopup="dialog"
             title="Teaching assistant"
-            hidden
+            disabled
           >
             <svg
               class="learning-launcher-icon"
@@ -116,7 +121,7 @@
             aria-controls="site-account"
             aria-expanded="false"
             aria-haspopup="dialog"
-            hidden
+            disabled
           >
             Account & settings
           </button>

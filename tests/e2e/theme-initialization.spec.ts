@@ -2,6 +2,82 @@ import { expect, test } from "@playwright/test";
 
 const bookTitle = "Elements of Scalable Web Development";
 
+for (const width of [390, 1440]) {
+  test(`header links keep their position during startup at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const gate = Promise.withResolvers<void>();
+    await page.route(
+      /\/(?:account|learning-loader)(?:\.[a-f0-9]+)?\.js$/,
+      async (route) => {
+        await gate.promise;
+        await route.continue();
+      },
+    );
+    const header = page.locator(".site-header");
+    const navigation = header.getByRole("navigation", { name: "Primary" });
+    const account = header.getByRole("button", { name: "Account & settings" });
+    const assistant = header.getByRole("button", {
+      name: "Teaching assistant",
+    });
+    const geometry = () =>
+      Promise.all(
+        [header, navigation, account, assistant].map((element) =>
+          element.boundingBox(),
+        ),
+      );
+    let before;
+    try {
+      await page.goto("/", { waitUntil: "commit" });
+      await expect(header).toHaveCSS("border-bottom-width", "1px");
+      await expect(account).toBeVisible();
+      await expect(assistant).toBeVisible();
+      await expect(account).toBeDisabled();
+      await expect(assistant).toBeDisabled();
+      before = await geometry();
+    } finally {
+      gate.resolve();
+    }
+    await expect(account).toBeEnabled();
+    await expect(assistant).toBeEnabled();
+    expect(await geometry()).toEqual(before);
+  });
+}
+
+for (const collapsed of [false, true]) {
+  test(`first chapter layout respects desktop sidebar collapsed=${collapsed}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    if (collapsed)
+      await page.addInitScript(() =>
+        localStorage.setItem("book-navigation-collapsed", "true"),
+      );
+    const gate = Promise.withResolvers<void>();
+    await page.route("**/*.js", async (route) => {
+      await gate.promise;
+      await route.continue();
+    });
+    try {
+      await page.goto("/chapters/benchmarking/", { waitUntil: "commit" });
+      await expect(page.locator(".chapter-main")).toBeVisible();
+      const sidebar = page.locator("[data-book-navigation]");
+      await expect(sidebar).toHaveJSProperty("open", !collapsed);
+      await expect(sidebar.locator("summary")).toHaveAccessibleName(
+        collapsed ? "Show navigation" : "Hide navigation",
+      );
+      if (!collapsed)
+        await expect(
+          sidebar.getByRole("navigation").first(),
+        ).toHaveAccessibleName("Book contents");
+    } finally {
+      gate.resolve();
+      await page.waitForLoadState("load");
+    }
+  });
+}
+
 for (const width of [390, 320]) {
   test(`public header and settings are keyboard accessible at ${width}px`, async ({
     page,
