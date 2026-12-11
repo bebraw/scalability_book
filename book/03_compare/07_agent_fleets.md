@@ -18,8 +18,9 @@ Agents running inside a delivered application have their own users, data, and op
 
 > **Sustainability angle**
 >
-> Count the fleet's total compute and human review cost.
-> Parallel work earns that cost when it improves accepted outcomes, reduces rework, or saves scarce human time.
+> Across five developer tasks, the multi-agent workflows tested by :citet[astekin2026sustainable] used an estimated 6.36 times as much process energy on average as the single-query baseline; accuracy gains depended on the task.
+> Human time is a separate cost. In a randomized study of 16 experienced developers working in familiar repositories, tasks took 19% longer on average when early-2025 AI tools were allowed :citep[becker2025productivity]. That result measures task completion time, not time spent reviewing a fleet.
+> Compare a fleet with a single agent on the same change: once the result passes the same acceptance checks, how much compute did all the attempts use, and how much time did people spend checking and correcting the work?
 
 ## Choose a coordination structure
 
