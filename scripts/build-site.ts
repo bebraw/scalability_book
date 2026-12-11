@@ -975,9 +975,21 @@ function getDemoGalleryHtml() {
             ...practice.map(([id]) => chapterLink(id)),
           ].filter(Boolean);
 
+          const demoImport = `{{ import "${include}" }}`;
+          const exerciseImports = practice.map(
+            ([id]) => `{{ import "exercise:${id}" }}`,
+          );
+          const pairedId = practice[0]?.[0];
+          const content = pairedId
+            ? `<div class="exercise-tabs" data-exercise-tabs="${escapeAttribute(pairedId)}">
+<div class="exercise-tab-list"><a href="#${escapeAttribute(demoId)}">Explore</a><a href="#exercise-${escapeAttribute(pairedId)}">Practice</a></div>
+${demoImport}
+${exerciseImports[0]}
+</div>
+${exerciseImports.slice(1).join("\n")}`
+            : demoImport;
           return `<section class="demo-gallery-item" id="${escapeAttribute(galleryId)}">
-{{ import "${include}" }}
-${practice.map(([id]) => `{{ import "exercise:${id}" }}`).join("\n")}
+${content}
 ${links.length ? `<footer class="demo-gallery-chapter-link">${links.join("\n")}</footer>` : ""}
 </section>`;
         })

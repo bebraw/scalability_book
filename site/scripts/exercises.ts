@@ -103,24 +103,33 @@ function initializeExerciseTabs() {
     const demo = document.getElementById(demoId!);
     if (!exercise || !demo || exercise.parentElement !== demo.parentElement)
       continue;
-    const group = document.createElement("div");
-    group.className = "exercise-tabs";
-    group.dataset.exerciseTabs = exerciseId;
-    const first =
-      exercise.compareDocumentPosition(demo) & Node.DOCUMENT_POSITION_FOLLOWING
-        ? exercise
-        : demo;
-    first.before(group);
-    const list = document.createElement("div");
-    list.className = "exercise-tab-list";
+    const galleryGroup = exercise.parentElement?.closest<HTMLElement>(
+      "[data-exercise-tabs]",
+    );
+    const group = galleryGroup ?? document.createElement("div");
+    const list =
+      group.querySelector<HTMLElement>(".exercise-tab-list") ??
+      document.createElement("div");
+    if (!galleryGroup) {
+      group.className = "exercise-tabs";
+      group.dataset.exerciseTabs = exerciseId;
+      const first =
+        exercise.compareDocumentPosition(demo) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+          ? exercise
+          : demo;
+      first.before(group);
+      list.className = "exercise-tab-list";
+      group.append(list);
+    }
     list.setAttribute("role", "tablist");
     list.setAttribute("aria-label", label + " exploration and practice");
-    group.append(list);
-    const buttons: HTMLButtonElement[] = [];
+    const links = Array.from(list.querySelectorAll("a"));
+    const buttons: HTMLAnchorElement[] = [];
     const panels: HTMLElement[] = [];
     for (const [index, content] of [demo, exercise].entries()) {
-      const button = document.createElement("button");
-      button.type = "button";
+      const button = links[index] ?? document.createElement("a");
+      button.href = `#${content.id}`;
       button.id = `${exerciseId}-tab-${index}`;
       button.setAttribute("role", "tab");
       button.textContent = index === 0 ? "Explore" : "Practice";
@@ -134,7 +143,7 @@ function initializeExerciseTabs() {
       panel.append(content);
       buttons.push(button);
       panels.push(panel);
-      list.append(button);
+      if (!button.parentElement) list.append(button);
       group.append(panel);
     }
     function select(index: number, focus = false) {
@@ -162,7 +171,10 @@ function initializeExerciseTabs() {
         requestAnimationFrame(() => target!.scrollIntoView({ block: "start" }));
     }
     buttons.forEach((button, index) => {
-      button.addEventListener("click", () => {
+      button.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
         select(index);
         history.pushState(
           null,
@@ -171,6 +183,11 @@ function initializeExerciseTabs() {
         );
       });
       button.addEventListener("keydown", (event) => {
+        if (event.key === " ") {
+          event.preventDefault();
+          button.click();
+          return;
+        }
         let next: number;
         if (event.key === "ArrowRight" || event.key === "ArrowLeft")
           next = 1 - index;

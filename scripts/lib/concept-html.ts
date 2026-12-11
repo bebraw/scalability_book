@@ -147,9 +147,18 @@ export function renderConceptPage(
   return `<main class="concept-reference" id="content">
   <header class="concept-reference-header">
     <h1>Concept explorer</h1>
-    <form class="concept-lookup" role="search" aria-label="Concept lookup" data-concept-lookup hidden><label for="concept-lookup">Find a concept</label><div><input id="concept-lookup" type="search" placeholder="Name or keyword" data-concept-lookup-input><button type="submit">Search</button></div></form>
+    <form class="concept-lookup" role="search" aria-label="Concept lookup" data-concept-lookup><label for="concept-lookup">Find a concept</label><div><input id="concept-lookup" type="search" placeholder="Name or keyword" data-concept-lookup-input disabled><button type="submit" disabled>Search</button></div></form>
+    <noscript><style>.concept-lookup { display: none; }</style></noscript>
   </header>
   <details class="concept-explorer" id="concept-explorer" data-concept-explorer><summary><span data-concept-explorer-title>Explore the whole book</span><span class="concept-explorer-description" data-concept-explorer-description>${concepts.length} concepts and their connections</span></summary>
+  <script>{
+    const view = new URLSearchParams(location.search).get("view");
+    if (view === "all" || view === "list") {
+      const explorer = document.currentScript.parentElement;
+      explorer.open = true;
+      explorer.dataset.initialView = view;
+    }
+  }</script>
   <section class="concept-exploration-context" data-concept-context hidden aria-labelledby="concept-context-title"><div class="concept-exploration-heading"><div><p class="concept-context-label" data-concept-context-label></p><h2 id="concept-context-title" tabindex="-1" data-concept-context-title></h2></div><button type="button" data-concept-all>Explore the whole book →</button></div><p class="concept-prediction" data-concept-context-prompt></p><a data-concept-context-reading></a></section>
   <section id="concept-graph" aria-label="Explore concept connections">${renderConceptGraph("reference-concepts")}</section>
   <section class="concept-directory" id="concept-directory" aria-labelledby="concept-directory-title">

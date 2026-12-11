@@ -397,3 +397,30 @@ async function readShellPalette(
 
   return { header: headerPalette, summary: summaryPalette };
 }
+test("the first gallery card offers Explore and Practice before scripts load", async ({
+  page,
+}) => {
+  const gate = Promise.withResolvers<void>();
+  await page.route(/\/exercises(?:\.[a-f0-9]+)?\.js$/, async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const card = page.locator("#demo-deterministic-boundary-lab-gallery");
+  const practice = card.locator("[data-exercise]");
+  try {
+    await page.goto("/demos/", { waitUntil: "commit" });
+    await expect(
+      card.getByRole("link", { name: "Explore", exact: true }),
+    ).toBeVisible();
+    await expect(practice).toBeHidden();
+    await card.getByRole("link", { name: "Practice", exact: true }).click();
+    await expect(practice).toBeVisible();
+    await expect(card.locator("[data-demo-anchor]")).toBeHidden();
+  } finally {
+    gate.resolve();
+  }
+  await expect(
+    card.getByRole("tab", { name: "Practice", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  await expect(practice).toBeVisible();
+});

@@ -400,3 +400,32 @@ for (const device of ["iPhone 13", "iPad (gen 7)"])
     await expect(pane).toBeVisible();
     await context.close();
   });
+test("the lookup and requested graph occupy their final positions before initialization", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const gate = Promise.withResolvers<void>();
+  await page.route(/\/concepts(?:\.[a-f0-9]+)?\.js$/, async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const lookup = page.getByRole("searchbox", {
+    name: "Find a concept",
+    exact: true,
+  });
+  const explorer = page.locator("[data-concept-explorer]");
+  const graphic = page.locator("#concept-graph .concept-map-graphic");
+  let before;
+  try {
+    await page.goto("/concepts/?view=all", { waitUntil: "commit" });
+    await expect(lookup).toBeVisible();
+    await expect(lookup).toBeDisabled();
+    await expect(explorer).toHaveJSProperty("open", true);
+    await expect(graphic).toBeInViewport();
+    before = await graphic.boundingBox();
+  } finally {
+    gate.resolve();
+  }
+  await expect(lookup).toBeEnabled();
+  expect(await graphic.boundingBox()).toEqual(before);
+});

@@ -153,7 +153,7 @@
   border-bottom: 1px solid var(--border);
   gap: 0.25rem;
 }
-.exercise-tab-list button {
+.exercise-tab-list a {
   padding: 0.85rem 1rem;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -161,17 +161,32 @@
   color: var(--muted);
   font: 600 0.9rem var(--font-ui);
   cursor: pointer;
+  text-decoration: none;
 }
-.exercise-tab-list button[aria-selected="true"] {
+.exercise-tab-list [aria-selected="true"],
+.exercise-tabs:not(:has(> .book-exercise:target, > .book-exercise :target))
+  > .exercise-tab-list:not([role])
+  a:first-child,
+.exercise-tabs:has(> .book-exercise:target, > .book-exercise :target)
+  > .exercise-tab-list:not([role])
+  a:last-child {
   border-bottom-color: var(--accent);
   background: var(--panel);
   color: var(--text);
+}
+@media screen {
+  .exercise-tabs > .book-exercise:not(:target):not(:has(:target)),
+  .exercise-tabs:has(> .book-exercise:target, > .book-exercise :target)
+    > [data-demo-anchor] {
+    display: none;
+  }
 }
 .exercise-tabs :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .exercise-tab-panel > .book-exercise,
+.exercise-tabs > [data-demo-anchor],
 .exercise-tab-panel > section {
   margin-block: 0;
 }

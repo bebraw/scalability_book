@@ -90,7 +90,10 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
     const lookup = page?.querySelector<HTMLFormElement>(
       "[data-concept-lookup]",
     );
-    if (lookup) lookup.hidden = false;
+    if (lookup && search) {
+      search.disabled = false;
+      lookup.querySelector("button")!.disabled = false;
+    }
     const params = complete ? new URLSearchParams(location.search) : null;
     if (params?.has("topic")) {
       const current = document.getElementById(params.get("topic")!)?.dataset
@@ -884,6 +887,7 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
       }
     });
     update();
+    if (explorer) delete explorer.dataset.initialView;
   }
 
   for (const map of document.querySelectorAll<HTMLElement>(
