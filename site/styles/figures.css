@@ -1,4 +1,32 @@
 /* Static pedagogical figures generated as SVG during the book build. */
+.retry-sequence .book-diagram {
+  min-width: 32rem;
+  font-size: 15px;
+}
+.retry-sequence .book-diagram-canvas {
+  max-height: 23rem;
+  overflow: auto;
+  margin-block: 0.75rem;
+}
+.retry-sequence :is(select, button) {
+  font: inherit;
+  padding: 0.45em;
+}
+.retry-sequence-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+}
+.retry-sequence-controls label,
+.retry-sequence-controls select {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+}
+.retry-sequence-controls [data-next] {
+  min-inline-size: 8em;
+}
 .book-diagram-figure {
   inline-size: calc(100% + var(--book-demo-inline-extension, 0rem));
   margin: 2.15rem 0 2.4rem;

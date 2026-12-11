@@ -82,6 +82,8 @@ Checking that an error was detected establishes less than checking how the appli
 The [Architecture chapter](/chapters/architecture/) separated consumer, representation, execution, and authority.
 A production failure becomes understandable when the same roles are traced over time rather than inspected as a static diagram.
 
+{{ import "site/includes/event-retry-figure.html" }}
+
 Consider a deliberately small event-tracker scenario:
 
 1. A browser sends `POST /events` without a stable [idempotency key](/concepts/#idempotency).
@@ -165,6 +167,7 @@ Before choosing how to recover, find out what the system has already committed a
 If the normal deployment tool depends on the service that just failed, how will the operator reach a known-good build?
 An operator can report **service restored** once requests succeed again, even while users see old data or wait for notifications.
 Before declaring **recovery complete**, check replica lag, cache freshness, queued work, and outstanding reconciliation.
+An empty queue tells you the backlog has cleared; it doesn’t tell you why processing stopped or whether it could stop again.
 
 ### Follow a fix through affected deployments
 

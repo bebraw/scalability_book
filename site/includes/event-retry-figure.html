@@ -1,0 +1,55 @@
+<figure
+  id="event-retry-sequence"
+  class="book-diagram-figure retry-sequence"
+  hidden
+>
+  <figcaption><strong>One timeout, two possible histories</strong></figcaption>
+  <p>
+    One click creates one event. The feed starts empty. In this simulation the
+    browser retries once without an idempotency key, and the cache serves its
+    old snapshot until refreshed.
+  </p>
+  <div class="retry-sequence-controls">
+    <label
+      >First attempt:
+      <select data-loss>
+        <option value="response">Lose the response after the commit</option>
+        <option value="request">
+          Lose the request before it reaches the server
+        </option>
+      </select>
+    </label>
+    <button type="button" data-next>Next step</button>
+    <button type="button" data-reset>Start over</button>
+  </div>
+  <p data-result role="status"></p>
+  <div
+    class="book-diagram-canvas"
+    tabindex="0"
+    role="region"
+    aria-label="Scrollable sequence diagram"
+  >
+    <svg
+      class="book-diagram"
+      role="img"
+      aria-labelledby="retry-title retry-description"
+    >
+      <title id="retry-title">Event creation, retry and feed refresh</title>
+      <desc id="retry-description"></desc>
+      <defs>
+        <marker
+          id="retry-arrow"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0L10 5L0 10z" fill="currentColor" />
+        </marker>
+      </defs>
+      <g data-trace></g>
+    </svg>
+  </div>
+</figure>

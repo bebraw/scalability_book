@@ -61,6 +61,7 @@ Give an investigation a concrete prediction or decision, inspectable consequence
 Use an explicit mechanism or stated formal model; keep capacity, productivity and risk claims tied to observed evidence.
 The project direction, friction, fleet delegation and scaling prompts are now editable chapter templates rather than form-driven widgets.
 Boundary traces, API exchanges, activation steps, the Goodhart case and changed-assumption incident are static evidence activities.
+The Reality chapter pairs its written retry scenario with a step-through figure. It contrasts a lost request with a lost response after commit, pauses before retry, and tracks durable events separately from the cached feed.
 The Little’s Law exercise includes timestamped arrivals/completions and competing observation boundaries; numerical equality alone is not a measurement validation.
 Model evaluation uses the learner’s actual preserved attempts, a frozen rubric and attributed observations; missing elapsed time or cost stays unknown.
 
