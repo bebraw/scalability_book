@@ -29,6 +29,7 @@ export default defineConfig({
     {
       name: "webkit",
       testMatch: [
+        "benchmark-simulation-demo.spec.ts",
         "browser-compatibility-demo.spec.ts",
         "orchestration-demo.spec.ts",
         "course-workspace.spec.ts",

@@ -1,5 +1,38 @@
 import { expect, test, type Locator } from "@playwright/test";
 
+test("keeps a prediction selected before the chapter simulator loads", async ({
+  page,
+}) => {
+  const script = /\/benchmark-simulation-demo(?:\.[a-f0-9]+)?\.js(?:\?|$)/;
+  const gate = Promise.withResolvers<void>();
+  await page.route(script, async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const requested = page.waitForRequest(script);
+  const demo = page.locator("#demo-tail-latency-simulator");
+  const run = demo.getByRole("button", {
+    name: "Test prediction on 60 requests",
+  });
+  try {
+    await page.goto("/chapters/benchmarking/#demo-tail-latency-simulator", {
+      waitUntil: "commit",
+    });
+    await requested;
+    await clickPrediction(demo, "Average passes; p95 fails");
+    await expect(demo.getByLabel("Average passes; p95 fails")).toBeChecked();
+    await expect(run).toBeDisabled();
+  } finally {
+    gate.resolve();
+  }
+  await page.waitForLoadState("load");
+  await expect(run).toBeEnabled();
+  await run.click();
+  await expect(demo.locator("[data-benchmark-demo-verdict]")).toHaveText(
+    "Prediction confirmed — average passes; p95 fails",
+  );
+});
+
 test.describe("benchmark simulation demo", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/demos/#demo-tail-latency-simulator");

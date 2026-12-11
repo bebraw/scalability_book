@@ -392,6 +392,7 @@ Its overview links to the introductions for Establish, Challenge and Compare.
 Saved links to `/#contents-heading` land on that overview, where readers can open the full contents.
 
 The homepage invites readers to try Chapter 3’s tail latency simulator and links students to the course project.
+If a reader selects a prediction before the simulator script loads, the run button becomes available at startup without a second selection.
 It features the first case study listed in `site.config.jsonc` and links to the complete collection at `/case-studies/`.
 When a published page moves into a chapter, [reading redirects](../shared/reading-redirects.ts) take readers from the old URL to the relevant passage in both the local development server and the deployed Worker.
 

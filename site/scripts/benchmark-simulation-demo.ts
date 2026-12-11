@@ -61,6 +61,7 @@ function initializeBenchmarkSimulation(root: HTMLElement) {
   let hasPendingChanges = false;
 
   updateBenchmarkOutputs(root, readBenchmarkSettings(root));
+  runButton.disabled = !readPrediction(root);
   chart.classList.add("is-awaiting");
 
   form.addEventListener("input", (event) => {
