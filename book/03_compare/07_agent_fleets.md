@@ -6,13 +6,13 @@ How would you tell whether the team would have done better with one agent?
 
 ## Choose a coordination structure
 
-Give one agent the work item transition rules and ask it to implement them.
-In a second, independent run, give another agent the revision and the same rules.
+Suppose a task manager requires work to start before anyone can mark it complete.
+Ask one agent to implement the rule.
+In a second, independent run, give another agent the revision and the same rule.
 Ask it to try finishing an item that has yet to start.
 Suppose the screen reports an error, but the history still gains an event.
 The second agent can hand the first a failing check that exposes the defect.
 After the repair, a team member repeats the rejected transition, checks that the item and history are unchanged, and tries a valid transition before accepting the revision.
-Those two sequential runs are enough to practise delegation in the [Compare project](/project/compare/#what-counts-as-a-fleet).
 
 This book uses **[agent fleet](/concepts/#agent-fleet)** for a group of agents that cooperate on a development task.
 Each agent runs in its own context and can call tools independently.
@@ -55,18 +55,16 @@ When evaluating a workspace, find out where each agent's tools run and which pro
 Check separate execution contexts and workspace isolation, result return and inter-agent messaging, shared task state, permission inheritance, cancellation, and recovery.
 Labels such as "subagent" or "team" do not establish which controls are available.
 [Claude Code's delegation guide](https://code.claude.com/docs/en/agent-teams#compare-with-subagents) documents one arrangement; verify the capabilities and limits of the configuration you actually run.
-The [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) defines what the instructor must publish before each phase; use your course run's completed assignment to identify the configuration and its limitations.
 
 Some handoffs have to happen in order.
 A read-only scout can follow a request through the relevant routes, components, and tests, then hand the implementer a short account of what it found.
 The implementer can use those findings to make its assigned change without rereading the whole search.
 A reviewer who follows the implementer can inspect the actual diff and its validation results.
 
-In implementation C, a shared contract can open up two branches of work.
+Once the agents agree on what the API will return, the interface and data work can proceed in parallel.
 
 `reconnaissance → shared domain and API contract → interface work ∥ data work → integration → browser acceptance`
 
-The interface and data branches may run together because both depend on the same contract.
 Both branches must finish before the integrator can check the complete browser journey against its [acceptance criteria](/concepts/#acceptance-criteria).
 If both agents need to change the same schema or ask the same person what a transition means, expect one to wait or the integrator to reconcile two interpretations.
 
@@ -84,16 +82,19 @@ Over nine days, the PyBot team scaled up to 1,000 agents building a chatbot in P
 The agents spent about 6% of their output tokens writing to a shared message board and 23% summarizing earlier work to make room in their contexts.
 The workers could not see the conversational benchmark, but the authors used its scores to choose the swarm configuration after six earlier runs :citep[patino2026swarms].
 
-Suppose two agents investigate a stale activity feed.
-The first confirms that the API already returns the new event.
-Telling the second agent lets it skip a database check and go straight to the browser's handling of the response.
+Suppose a reader saves a change, but the page still shows the old value.
+One agent confirms that the API returns the new value and sends the response to a second agent investigating the browser.
+Did the message save any work?
+If the second agent had already checked the API, the message arrived too late to prevent that duplication.
+Look for the first action the recipient changed in response to the finding.
 
 :::details[Optional exercise — Does sharing findings reduce repeated work?]
 
-To test whether sharing findings helps on this task, compare runs with messaging enabled and disabled, holding the agent count, total token budget, and acceptance check fixed.
+Choose a bug you have investigated and a check that shows when it is fixed.
+Compare runs from the same revision with messaging enabled and disabled, holding the agent count, total token budget, and acceptance check fixed.
 Count messages and context summaries against that budget.
-Record which checks both agents repeated, how long either waited for a finding, and when the corrected feed passed the browser check.
-Suppose the feed passes sooner with messaging enabled. Did the second agent skip a check because it received the first agent’s finding, or had it already moved on? Which events in the trace would let you tell?
+Record which checks both agents repeated, how long either waited for a finding, and when the fix passed review.
+Which messages changed the next action, and how much work did you still have to check yourself?
 If you use this bug to choose a setup, freeze the settings before trying a second bug that neither the agents nor the person choosing the setup has seen.
 :::
 ::label[does-sharing-findings-reduce-repeated-work]
@@ -161,7 +162,7 @@ The transfer questions identify what to inspect in the event tracker.
 Observe whether project guidance was loaded before judging whether it was followed.
 Vercel's separate [Next.js evaluation](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) illustrates this retrieval check; its result applies to the tested setup.
 
-For implementation C, connect each delegated task to its acceptance check and integration owner.
+When examining your own workflow, connect each delegated task to its acceptance check and integration owner.
 The comparison with a single agent must include failed attempts and human review, which the published activity counts do not always expose.
 
 ### Field note — Different reviewers expose different blind spots
@@ -175,13 +176,12 @@ Different reviewers can broaden the search, but I remain responsible for accepti
 
 ## Build a small web-development fleet
 
-Use the completed course-run assignment described by the [environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record its version, model routes, delegation settings, and tool permissions.
-The lab requires bounded child tasks, inspectable results, and an explicit integration owner.
+Start with a change you know how to verify.
+Which part could another agent complete independently, and who will check that the pieces work together?
 
 ### Prepare the project before adding agents
 
-Follow the setup instructions published for the assigned harness and start in a version-controlled project.
-Confirm that the single-agent baseline has delegation disabled before enabling the declared fleet configuration.
+Start in a version-controlled project so you can inspect each change and return to the same starting point.
 Before adding subagents, ask one agent to locate the project's existing instructions and identify any missing essentials:
 
 > Inspect this project's README, development guide, architecture, and existing agent instructions; do not edit yet.
@@ -219,17 +219,18 @@ If you choose parallel implementation, agree on the transition rules, event fiel
 | Data implementer        | Implement persistence, valid transitions, event atomicity, API responses, and idempotency              | Own named server and data files; return API, migration, and invariant checks      |
 | Verifier and integrator | Integrate both branches and exercise the complete user journey                                         | May repair only assigned integration defects; return browser evidence and limits  |
 
-::caption[Example roles for parallel interface and data work in implementation C.]
+::caption[Example roles for parallel interface and data work on a web application.]
 ::label[table:web-fleet-tasks]
 
 Role names are illustrative.
 Before assigning a task, specify its objective, allowed files and tools, expected output, validation commands, non-goals, owner, and stopping condition.
 If two roles must edit the same shared contract, resolve that decision before they branch or reduce the fleet.
 Use separate workspaces or worktrees for concurrent writers.
-The Challenge small model is the reference configuration; an approved C fleet may assign small models, large models, or a mixture to its roles or tasks.
-State the quality, time, or cost hypothesis behind each assignment, preserve the actual model and route used for each attempt, and record substitutions and fallback.
-For supplied matched traces and any optional live single-agent/fleet pair, pin the same small-model configuration and routing policy so the contrast examines orchestration.
-An optional model-assignment pair keeps the fleet's task graph fixed while assigning a large model to one named role; the [optional experiment](/project/procedures/#compare-model-assignments) defines the limits.
+
+If you change both the model and the way you divide the work, which change deserves credit for a better result?
+To study delegation, keep the model and routing policy fixed and disable delegation in the single-agent run.
+To study model choice, keep the task graph fixed and change the model for one role.
+Check which model actually handled each attempt, including any fallback after a failure.
 
 ### Research note — A clean merge is not a correct integration
 
@@ -280,8 +281,9 @@ For a worked example of restricting file access, see [OWASP’s guide to tool pe
 
 ## Practice failure and correction
 
-Use the actual build to examine where delegated work diverges from its contract and how the workflow responds.
-Retain validation, diagnosis and any corrections as part of the required fleet evidence.
+In the opening example, the screen displayed the right error while the application recorded an event it should have rejected.
+If the reviewer had checked only the screen, both agents could have agreed the change was ready.
+What would you inspect in your own application to catch a similar mistake?
 % Web edition only
 The optional correction lab below offers further practice with a small mismatch whose effect can be checked through the application.
 
@@ -299,8 +301,7 @@ That remains a direction I am exploring, but it could make correction less depen
 
 ### Prepare a delegation packet
 
-Use one editable packet for the next bounded task in the actual project.
-Place it with the specifications or decision notes that the agents already read; this is preparation for existing fleet work, not another submission.
+For the next task you delegate, put the instructions alongside the specifications or decision notes the agents already read.
 
 ```text
 Task, source revision and expected observable outcome:
@@ -317,17 +318,13 @@ For a bottleneck investigation, allow read-only inspection and require a falsifi
 For a code change, name the editing boundary and the behavior the independent reviewer must check.
 Do not infer completion from a worker's files alone: retain its handoff, unfinished work and failed checks.
 Translate the packet into a [task graph](/concepts/#task-graph) rather than launching every named role automatically.
-Analyze the [supplied matched single-agent/fleet traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) to examine one bounded task under both workflows.
-Running your own matched pair is an optional extension.
 % Web edition only
 For optional practice, rehearse a coordination pattern such as scout then plan, implement then review, or parallel scouts over independent subsystems.
 State why the tasks are sequential or independent and who integrates the result.
 
-The required fleet evidence can use validation and correction from the actual build; there is no requirement to introduce another defect.
-
 :::details[Optional exercise — Find and correct a fleet integration fault]
 
-After the fleet integrates implementation C, select one seeded defect from the table below.
+Once the integrated application passes its checks, select one defect from the table below.
 For this lab, the instructor can supply a faulty branch, or you can introduce the fault after saving a known-good baseline.
 Do not reveal the chosen fault to the diagnosing agent.
 
@@ -365,12 +362,15 @@ Repeated agent agreement can also preserve a shared blind spot; resolve findings
 
 ::label[measure-accepted-throughput]
 
-Think back to the work you did with one agent in A and B.
+Think back to a change you made with one agent.
 Where did you expect a second agent to help?
 What would you have to measure to tell whether it did?
 
-Use your [records from B and C](/project/compare/#compare-one-agent-with-the-fleet) to compare the single agent and the fleet.
-Start with what each implementation delivered and which checks it passed.
+Start with what each workflow delivered and which checks it passed.
+In the task manager, when did someone first verify that the application rejected the action **without recording an event**?
+If one run stopped at the error message, you have a gap in the evidence.
+You cannot tell from the message alone whether that version worked.
+
 For comparable work, look at three costs:
 
 - **Elapsed time:** How long did it take from the start of the work until someone accepted the result?
@@ -381,13 +381,12 @@ Compare the result with your prediction.
 Did delegation shorten a wait, or did the work pile up at [review](/concepts/#review-budget)?
 Could a change in scope, architecture, model or your own familiarity with the application explain what you saw?
 
-The [supplied matched traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) let you compare the workflows on the same task.
-One pair can tell you what happened on that occasion.
+One pair of runs can tell you what happened on that occasion.
 For the next change in your own project, which parts of the work would you still delegate?
 
 :::details[Optional exercise — Investigate the fleet trace with its own application]
 
-Transform the execution trace into implementation C.
+If you are building the course project’s Work Activity Tracker, try importing the fleet’s execution trace into the tracker itself.
 The fleet run maps to a workspace, delegated tasks to work items, agents and humans to actors, and attempts, validations, failures, reviews, and interventions to activity events.
 Use the application's history, filters, summaries, and relationships to answer two questions: where did coordination first fail, and which correction produced accepted behavior?
 A [portable fleet-trace example](/downloads/project/fleet-trace-example.zip) provides a small transformation target, mapping guide, redaction record, and repeat-import contract.
@@ -413,9 +412,19 @@ Give your agent the [work-in-progress starting point](/explore/human-work-in-pro
 
 ## Project artifact
 
-In implementation C's [evidence index](/project/compare/#what-to-do-and-submit), link your handoff plan and record of the checked correction.
-Use your measurements from B and C to explain where delegation saved time or added effort through human acceptance.
-Link the existing activity comparing the supplied traces and distinguish those results from your team's observations.
+In the [Compare project](/project/compare/#what-counts-as-a-fleet), you build the Work Activity Tracker with a fleet (C) after building it with one small-model agent (B).
+The sequential handoff at the start of this chapter is enough to practise delegation.
+Use your course’s completed [environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record its version, model routes, delegation settings and tool permissions.
+Use B’s small model as the reference for C, which can use approved small models, large models or a mixture.
+Explain what you expect each assignment to change in quality, time or cost.
+
+Use your [records from B and C](/project/compare/#compare-one-agent-with-the-fleet) to explain where delegation saved time or added effort through human acceptance.
+In C’s [evidence index](/project/compare/#what-to-do-and-submit), link your handoff plan and trace one correction from the build through the failed check or mistaken assumption, the repair, the rerun and human acceptance.
+You need not introduce an extra defect.
+
+Link your existing analysis of the [supplied matched traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) separately from your own observations.
+These compare the same task under the same small-model configuration and routing policy.
+Running your own matched pair or [varying the model for one role](/project/procedures/#compare-model-assignments) is optional.
 One teammate submits the index with the [final Compare evidence](/project/deadlines/#what-goes-in-each-hand-in).
 A second debugging finding and a formal workflow model are optional ways to investigate an open question.
 
