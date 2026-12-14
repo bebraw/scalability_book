@@ -44,14 +44,14 @@ export const demoCatalog = [
   {
     title: "Browser performance workbench",
     category: "reading",
-    chapter: "Benchmarking",
+    chapter: "Appendix A: Reproducible environments",
     include: "site/includes/browser-performance-workbench.html",
     script: "/browser-performance-workbench.js",
   },
   {
     title: "OpenTelemetry trace explorer",
     category: "reading",
-    chapter: "Benchmarking",
+    chapter: "Appendix E: Observability and request tracing",
     include: "site/includes/otel-trace-demo.html",
     script: "/otel-trace-demo.js",
   },

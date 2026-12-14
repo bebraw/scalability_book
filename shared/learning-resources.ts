@@ -159,7 +159,7 @@ const figures = [
     id: "little-law",
     title: "Event lifetimes and occupancy on the same clock",
     conceptIds: ["little-law", "measurement-boundary", "queue"],
-    url: "/chapters/benchmarking/#figure-little-law",
+    url: "/appendices/scalability-models/#figure-little-law",
     caption:
       "Four two-second event lifetimes and six one-second occupancy columns both sum to eight event-seconds. Five event-seconds fall before the cutoff at three seconds.",
     assumptions:

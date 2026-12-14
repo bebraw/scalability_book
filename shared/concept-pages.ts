@@ -244,6 +244,11 @@ export const conceptPages: ConceptPage[] = [
     ],
   },
   {
+    url: "/appendices/observability/",
+    title: "E · Observability and request tracing",
+    concepts: ["observability", "latency", "measurement-boundary", "retry"],
+  },
+  {
     url: "/parts/establish/",
     title: "Part I · Establish",
     concepts: [

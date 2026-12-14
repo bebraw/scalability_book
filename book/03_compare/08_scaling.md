@@ -245,7 +245,7 @@ Ask what pressure justifies the mechanism, why a simpler design is insufficient,
 
 > **Sustainability angle**
 >
-> Suppose the [activity feed](/chapters/benchmarking/#benchmark-to-test-a-claim) returns the same 20 events in the same order with half the data: 10 kB per read instead of 20 kB.
+> Suppose the [activity feed](/chapters/benchmarking/#what-should-a-feed-read-return) returns the same 20 events in the same order with half the data: 10 kB per read instead of 20 kB.
 > At 10,000 reads a day, that cuts daily response traffic from 200 MB to 100 MB.
 > How much can demand grow before the saving disappears?
 >

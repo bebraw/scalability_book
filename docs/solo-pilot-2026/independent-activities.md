@@ -45,7 +45,7 @@ Link any consequential design choice to the evolving ADR-style decision log.
 
 Read [Chapter 3](../../book/01_establish/03_benchmarking.md).
 Predict a latency result and investigate it with the [simulated benchmark lab](../../book/01_establish/03_benchmarking.md#simulated-benchmark-lab).
-Use the [worked queue observation window](../../book/01_establish/03_benchmarking.md#derive-averages-from-one-observation-window) to calculate a Little's Law relationship with explicit units and assumptions.
+Use the [worked queue observation window](../../book/04_appendices/C_scalability_models.md#derive-averages-from-one-observation-window) to calculate a Little's Law relationship with explicit units and assumptions.
 Compare the lesson with A's existing baseline: identify the measured boundary, workload, distributions, errors and one conclusion the evidence cannot support.
 Keep the calculation and a link to the baseline, distinguishing simulated observations from application measurements.
 

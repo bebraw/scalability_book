@@ -58,8 +58,11 @@ test.describe("case studies", () => {
       }),
     ).toHaveAttribute("href", "/case-studies/");
     await expect(
-      page.getByRole("link", { name: "Slideotter" }).first(),
-    ).toHaveAttribute("href", "/case-studies/slideotter/");
+      page.getByRole("link", { name: "Slideotter case study" }),
+    ).toHaveAttribute(
+      "href",
+      "/case-studies/slideotter/#field-note-slideotter",
+    );
     await page.goto("/chapters/scaling/");
     await expect(
       page.getByRole("link", { name: "Webernetes case study" }),

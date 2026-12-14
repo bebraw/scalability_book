@@ -441,10 +441,10 @@ function insertChapterHistory(content: string, page: BookPage): string {
     return content;
   }
 
-  const history = `<details class="chapter-history">
-  <summary>Updated <time datetime="${escapeAttribute(page.updatedAt)}">${escapeHtml(formatGitDate(page.updatedAt))}</time></summary>
-  <div>Created <time datetime="${escapeAttribute(page.createdAt)}">${escapeHtml(formatGitDate(page.createdAt))}</time></div>
-</details>`;
+  const history = `<div class="chapter-history">
+  <span>Updated <time datetime="${escapeAttribute(page.updatedAt)}">${escapeHtml(formatGitDate(page.updatedAt))}</time></span> ·
+  <span>Created <time datetime="${escapeAttribute(page.createdAt)}">${escapeHtml(formatGitDate(page.createdAt))}</time></span>
+</div>`;
   const headingEnd = content.indexOf("</h1>");
 
   if (headingEnd === -1) {
@@ -466,7 +466,7 @@ function formatGitDate(value: string): string {
 
   return new Intl.DateTimeFormat("en", {
     day: "numeric",
-    month: "long",
+    month: "short",
     timeZone: "UTC",
     year: "numeric",
   }).format(date);

@@ -84,13 +84,12 @@
 }
 .prose .chapter-history {
   color: var(--muted);
-  font: 500 0.82rem/1.5 var(--font-ui);
+  font: 500 clamp(0.75rem, 3.5vw, 0.82rem)/1.5 var(--font-ui);
   margin: -1.45rem 0 1.4rem;
-}
-.chapter-history summary {
-  cursor: pointer;
-  width: fit-content;
   padding-block: 0.35rem;
+}
+.chapter-history span {
+  white-space: nowrap;
 }
 .prose img {
   max-width: 100%;

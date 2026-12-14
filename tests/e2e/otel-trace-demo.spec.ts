@@ -25,7 +25,7 @@ test.describe("OpenTelemetry trace orientation", () => {
   });
 });
 
-for (const path of ["/chapters/benchmarking/", "/demos/"]) {
+for (const path of ["/appendices/observability/", "/demos/"]) {
   for (const width of [1440, 390, 320]) {
     test(`contains the complete scrollable span record on ${path} at ${width}px`, async ({
       page,

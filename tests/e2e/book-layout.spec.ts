@@ -66,20 +66,26 @@ test.describe("book reading layout", () => {
     const heading = page.locator(".prose > h1");
     const history = page.locator(".prose > .chapter-history");
 
-    await expect(history.locator("summary")).toHaveText(
-      /^Updated \w+ \d+, \d{4}$/,
+    await expect(history).toHaveText(
+      /^Updated \w+ \d+, \d{4}\s*·\s*Created \w+ \d+, \d{4}$/,
+      { useInnerText: true },
     );
-    await expect(history.locator("div")).toBeHidden();
-    await history.locator("summary").focus();
-    await page.keyboard.press("Enter");
-    await expect(history.locator("div")).toBeVisible();
-    await expect(history.locator("div")).toHaveText(/^Created \w+ \d+, \d{4}$/);
-    await expect(history.locator("time")).toHaveCount(2);
-    await expect(history.locator("time").first()).toHaveAttribute(
+    const dates = history.locator("time");
+    await expect(dates).toHaveCount(2);
+    for (const width of [1280, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(dates.first()).toBeVisible();
+      await expect(dates.last()).toBeVisible();
+      const [updated, created] = await dates.evaluateAll((items) =>
+        items.map((item) => item.getBoundingClientRect().top),
+      );
+      expect(updated).toBe(created);
+    }
+    await expect(dates.first()).toHaveAttribute(
       "datetime",
       /^\d{4}-\d{2}-\d{2}T/,
     );
-    await expect(history.locator("time").last()).toHaveAttribute(
+    await expect(dates.last()).toHaveAttribute(
       "datetime",
       /^\d{4}-\d{2}-\d{2}T/,
     );
@@ -106,10 +112,10 @@ test.describe("book reading layout", () => {
     await page.keyboard.press("Tab");
     await expect(navigation.locator(".local-toc a").first()).toBeFocused();
     await navigation
-      .getByRole("link", { name: /Observe the agentic workflow too/ })
+      .getByRole("link", { name: /Why do we need observability/ })
       .click();
     await expect(page.locator("h2:focus")).toContainText(
-      "Observe the agentic workflow too",
+      "Why do we need observability?",
     );
     await expect(toggle).toHaveAccessibleName("Show chapter outline");
   });
@@ -351,7 +357,7 @@ test.describe("book reading layout", () => {
     expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
   });
 
-  test("lists appendices A through D in reading order across three columns", async ({
+  test("lists appendices A through E in reading order across three columns", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
@@ -365,6 +371,7 @@ test.describe("book reading layout", () => {
       ["Appendix B", "/appendices/advanced-web-boundaries/"],
       ["Appendix C", "/appendices/scalability-models/"],
       ["Appendix D", "/appendices/durable-workflows/"],
+      ["Appendix E", "/appendices/observability/"],
     ] as const;
     await expect(cards).toHaveCount(appendices.length);
     for (const [index, [label, url]] of appendices.entries()) {
@@ -382,7 +389,7 @@ test.describe("book reading layout", () => {
       return [...rows.values()];
     });
 
-    expect(rowCounts).toEqual([3, 1]);
+    expect(rowCounts).toEqual([3, 2]);
   });
 
   test("renders scientific citations and the chapter bibliography", async ({

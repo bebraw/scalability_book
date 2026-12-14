@@ -133,9 +133,7 @@ Put worked examples, research notes, and extended definitions under the first re
 The website inserts the collapsed **Follow an idea** concept list between the opening and the first section; write the opening in the chapter source so it also reads naturally in the PDF.
 
 Chapter pages show their creation and latest-update dates from Git author history.
-The updated date appears on one line below the title.
-Expand it to see the creation date.
-The reading PDF shows both dates.
+The website and reading PDF show both dates together below the title, with the update first and abbreviated month names.
 The build follows file renames and omits the dates when Git history is unavailable.
 If a deployment checkout is shallow, the build fetches the full history before calculating dates.
 The build fails if that fetch cannot complete, so it cannot publish misleading dates.

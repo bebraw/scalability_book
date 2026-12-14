@@ -35,7 +35,41 @@ Use the question to select a model, then check that its assumptions fit the obse
 ::label[table:scalability-laws]
 
 For each use, identify the variables, calculation, observation boundary, and what remains unexplained.
-The [Benchmarking chapter](/chapters/benchmarking/#check-measurements-against-a-model) works through Little's Law, and the [Agent Fleets chapter](/chapters/agent-fleets/#amdahl-s-law-and-the-sequential-bottleneck) introduces Amdahl's bound.
+The [Benchmarking chapter](/chapters/benchmarking/#check-measurements-against-a-model) introduces Little's Law, and the [Agent Fleets chapter](/chapters/agent-fleets/#amdahl-s-law-and-the-sequential-bottleneck) introduces Amdahl's bound.
+
+## Derive averages from one observation window
+
+Little's Law relates three averages: work in progress (`L`), arrival rate (`λ`) and time in the system (`W`).
+How can we measure each one independently and check whether `L = λW`?
+
+:ref[table:queue-observation-record]{text="The record below"} is an authored example with one arrival and one terminal completion per event, no retries and no work present before time zero.
+Times are seconds on the same clock; the boundary includes both waiting and processing.
+
+| Event | Arrives | Completes |
+| ----- | ------: | --------: |
+| A     |       0 |         2 |
+| B     |       1 |         3 |
+| C     |       2 |         4 |
+| D     |       3 |         5 |
+
+::caption[An event cohort with explicit arrival and completion times.]
+::label[table:queue-observation-record]
+
+For the window from 0 inclusive to 6 exclusive, calculate the arrival rate, each event's time inside the boundary, and the time-weighted number of unfinished events.
+Pick a one-second interval in the figure and count the event bars above it. How does that count compare with the column below?
+
+{{ import "site/includes/little-law-figure.html" }}
+
+The successive one-second occupancy intervals contain `1, 2, 2, 2, 1, 0` events: eight event-seconds in total.
+Thus `L = 8/6` events, `λ = 4/6` events/s and mean `W = 2` seconds agree.
+This exact accounting for an empty-to-empty cohort does not establish that a running service has reached a stable long-run regime.
+
+Now shorten the window to 0 inclusive through 3 exclusive.
+Which events have arrived but not completed, and which portions of their residence times lie outside the window?
+The occupancy area is five event-seconds, while the only completion strictly inside the window is A.
+Multiplying the arrival rate by A's two-second residence time does not recover `5/3` events.
+Explain the incomplete population before interpreting that mismatch as overload.
+Finally, state what would change if the timer measured only processing but occupancy included queued events.
 
 ## Lusser's Law and the reliability chain
 

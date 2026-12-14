@@ -1,15 +1,21 @@
 # How can we measure web applications and development workflows?
 
-A dashboard can report faster responses when slow requests time out.
-An agent can write patches faster while users wait longer for a fix.
-To tell whether either system improved, compare the same work and count what never finished.
+After a software update, a dashboard shows that response times have fallen sharply.
+The support team hears from customers who never got a reply.
+How could both reports be accurate?
 
-## Did the service get faster?
+## Why benchmark?
 
 ::label[which-requests-counted]
 
-A team wants its tracker to answer in under 120 ms.
+The team has to decide whether to keep the update.
+To find out if the service got faster, it needs a way to compare what customers experienced before and after the change.
+
+::label[did-the-service-get-faster]
+
+The team's goal is a correct answer in under 120 ms.
 It sends the same 20 requests before and after a change.
+Every reply it receives is correct.
 The dashboard shows the [95th percentile (p95)](/concepts/#latency) of completed responses.
 It sorts their durations from shortest to longest and takes the observation at rank `ceil(0.95 × number of responses)`.
 
@@ -31,74 +37,149 @@ Their eventual outcomes are unknown.
 
 ::label[compare-completed-and-offered-requests]
 
-## Measure one operation in your own tracker
-
-Choose one operation you can already perform.
-Suppose a team creates an item through an HTTP endpoint.
-The application returns a receipt after committing the item and its creation event.
-The team wants to measure the wait from dispatch until it checks that receipt.
-
-1. **Give the runner a real target.** The course runner supplies a `create` operation with a fixture workspace key, actor and unique title.
-   When seeding the application, the team records which workspace ID its database assigned to each fixture key.
-2. **Call the application.** The adapter looks up that ID and sends the title and actor to the team's item-creation endpoint.
-   It passes along the runner's deadline signal.
-   Your own adapter can call a different interface and use your own state names.
-3. **Check the receipt.** This team checks for an item ID, the intended workspace, title, actor and initial state.
-   When these match, the adapter returns `{outcome: "valid"}` and the runner records a valid latency.
-   After the run the team checks stored items and creation events, including any writes that might have finished after a timeout.
-
-To try this against your own application, get the [course runner](/downloads/project/benchmark-runner.zip) and follow “Try one create operation” in its README.
-The included `example-create.mjs` makes the request and checks the receipt.
-
-An illustrative runner report contains this observation for one creation.
-
-```json
-{
-  "id": "steady-1-create-0",
-  "kind": "create",
-  "status": "valid",
-  "dispatchedAtMs": 12,
-  "latencyMs": 38
-}
-```
-
-The runner dispatched the operation 12 ms after the repetition began.
-It had a checked receipt 38 ms later.
-This single observation tells us how long that creation took at the team's chosen boundary.
-It leaves open how long a user waited to see the item or how the same operation behaves under load.
-
-Once one operation works, connect the remaining operations and run the [shared baseline workload](/project/procedures/#shared-baseline-workload).
-Start your report with the counts of valid operations, errors and timeouts, then read the p95 alongside them.
-Use the [Establish brief](/project/establish/#analyze-initial-scalability) to decide which limit to investigate next.
-
-## Benchmark to test a claim
+### Benchmark to test a claim
 
 A **measurement** records a value for a property using a stated procedure.
 A **[benchmark](/concepts/#benchmark)** uses declared conditions to compare that property across workloads, systems, or revisions.
-Start with a decision the result could change.
-Suppose a tracker displays the latest 20 events but downloads the whole history.
-Should the server return just the 20 events the reader needs?
-Keep concurrency fixed, grow the history and compare response bytes and [latency](/concepts/#latency) for both designs.
+The first run gives us a **baseline**, a result against which to judge the update.
 
-Now filter the [same feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed) to show **only** completions, newest first.
-This time the reader wants to exclude other events, not just move them down the page.
-Friday's completion moves from position 21 to position 1 because all 20 newer events are starts.
-If the server takes the latest 20 events before applying the filter, it returns an empty page.
-That response might be the smallest and fastest of the run.
-Count it as a wrong result, even if it beats the deadline.
+Suppose the team will keep the update only if more requests get a correct answer in under 120 ms.
+Now we know what to count: correct replies that beat the deadline, divided by **all requests sent**.
+The result is 90% in both runs.
+The dashboard's p95 fell from 240 ms to 40 ms, yet the update gave no additional customer a timely reply.
+The value of benchmarking here is that the team can reject a change that looks like an improvement.
+It can also repeat the comparison when someone proposes a better fix.
 
-Define the protocol before selecting a runner:
+### Worked case — A larger buffer changes the result
 
-- **Decision and claim:** What comparison or threshold would change an engineering decision?
-- **Workload:** Which event-recording, querying, filtering, or browser actions are performed, and in what mix?
-- **Load:** Do arrivals follow previous completions or an independent schedule, at what concurrency or rate, and for how long?
-- **Boundary and conditions:** Which application revision, environment, data volume, cache state, dependencies, and client conditions are included?
-- **Metrics and distribution:** Which latency, [throughput](/concepts/#throughput), error, resource, or queue measurements answer the question, and which percentiles or ranges preserve important variation?
-- **Acceptance and limits:** What result would support or challenge the claim, and what does the setup leave untested?
+The same counting problem arises when a chat service delivers notifications.
+In an October 11, 2026 investigation of Campfire rewrites, :citet[sarnacki2026campfire] varied how many recent notifications the Rust implementation could hold for clients catching up.
+The load generator sent 100 POST requests per second in both runs.
 
-Tools such as [Artillery](https://www.npmjs.com/package/artillery) and [k6](https://k6.io/) can generate load, schedule scenarios, and collect observations from that protocol.
-They cannot decide whether the workload represents real use, whether the boundary matches the question, or whether the comparison supports a statistically defensible conclusion.
-An agent can help draft a script, but the generated workload, metrics, thresholds, and interpretation still have to be reviewed against the intended decision.
+Suppose a notification is useful only if it arrives within 30 seconds.
+Which buffer delivered a larger share of the expected notifications on time?
+
+| Buffer capacity | Notifications delivered | Longest delivery time |
+| --------------- | ----------------------- | --------------------- |
+| 256             | About 14%               | 11 seconds            |
+| 16,384          | About 90%               | More than 130 seconds |
+
+::caption[Live notification delivery as reported by Sarnacki. The article does not identify the exact implementation commits used for these runs.]
+::label[table:campfire-buffer-tradeoff]
+
+With the smaller buffer, every notification that arrived beat the deadline, but only about 14% arrived.
+With the larger buffer, about 90% arrived and at least one was late.
+We still need to know how many arrived within 30 seconds.
+Unlike the [opening example](#which-requests-counted), the published figures alone cannot settle our comparison.
+
+:::details[Optional exercise — Run your own buffer comparison]
+
+If you can adjust the buffer, repeat the workload above from the same starting state, changing only the capacity.
+For each run, record admissions, errors, and memory use.
+Match message IDs and timestamps to count notifications delivered by your deadline, then check which missed IDs the client fetches on reconnect.
+:::
+::label[run-your-own-buffer-comparison]
+
+## What can you benchmark?
+
+Suppose readers say that search is slow.
+Do they wait for the page to open, for the server to answer, or for the browser to display the results?
+Each question puts the [measurement boundary](/concepts/#measurement-boundary) in a different place.
+
+### Choose a tool for the question
+
+| Area                | What could you compare?                                                                 | Tool and procedure                                                                                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page load           | How soon does the largest visible content element appear?                               | [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) — compare Largest Contentful Paint across navigation audits with the same device and network settings.                  |
+| Browser interaction | How long from submitting a search to opening the right result?                          | [Playwright](https://playwright.dev/docs/test-assertions) — time the journey and check that the expected document opens.                                                                     |
+| Client energy       | Does a repeat visit use less energy?                                                    | [Firefox Profiler](https://profiler.firefox.com/) — use the Power preset on supported hardware and compare the same journey with a cold and a warm cache.                                    |
+| HTTP service        | At the same arrival rate, how many searches return correct results within the deadline? | [k6](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/) — schedule one search per iteration and count missed starts as well as late or invalid replies. |
+| Database            | Does an index speed up searches at the expense of writes?                               | [pgbench](https://www.postgresql.org/docs/current/pgbench.html) — replay the same mix of custom PostgreSQL search and update scripts with and without the index.                             |
+| Kubernetes cluster  | How long do new pods take to start as the search service scales out?                    | [ClusterLoader2](https://github.com/kubernetes/perf-tests/tree/master/clusterloader2) — vary the number of pods requested and compare pod startup latency.                                   |
+| Coding agent        | Which setup passes the checks for more issues under the same budget?                    | [SWE-bench](https://www.swebench.com/SWE-bench/guides/evaluation/) — evaluate patches on the same tasks and record the time and cost of each attempt separately.                             |
+
+::caption[Examples of benchmark questions and procedures. The tool links lead to the documentation for each method.]
+::label[table:benchmark-areas]
+
+A faster page load can leave the wait after clicking Search unchanged.
+Likewise, starting more pods quickly helps only if the service can use that capacity.
+To find out whether readers benefit, repeat the browser journey under the same load.
+
+### Design a repeatable comparison
+
+To find out whether search will stay responsive during the busiest hour, the team needs a **workload** that represents that hour: which operations people perform, how often and in what order.
+
+Before running the comparison, agree on a protocol:
+
+- **Claim:** What result would change the decision?
+- **Workload and load:** Which operations arrive, at what rate or concurrency, and for how long?
+- **Boundary:** When does the clock start and stop?
+  What counts as a correct result?
+- **Conditions:** What changes between runs?
+  Which data, resources, cache state and client environment stay the same?
+- **Variation:** How will you warm up the system, repeat the runs and report the spread of the results?
+- **Outcomes:** Alongside [latency](/concepts/#latency) and [throughput](/concepts/#throughput), how will you account for errors, rejected requests and unfinished work?
+
+An agent can help draft a load script.
+Before running it, check what the script would count if the service returned an empty page for every search.
+
+### Observe the agentic workflow too
+
+An agentic workflow lets a software agent take actions, inspect the results and decide what to try next.
+Suppose you let the agent retry a failed change more often.
+Compare how many tasks the team accepts under each limit and how much time agents and reviewers spend on all attempts, including failures.
+
+| Evidence role         | Web application                                         | Agentic development workflow                               |
+| --------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
+| Outcome to protect    | Useful user and operational behavior                    | Accepted implementation and maintained project goal        |
+| Controlled comparison | Benchmark run under a declared workload                 | Bounded task or evaluation trial                           |
+| Diagnostic evidence   | Logs, metrics, request traces, and profiles             | Prompts, tool calls, diffs, checks, and retries            |
+| Configuration         | Revision, deployment, dependencies, and resource limits | Model, agent harness, tools, starting revision, and limits |
+| Intervention          | Operator diagnosis, mitigation, and recovery            | Human review, correction, approval, and escalation         |
+
+::caption[Parallel evidence roles in a running web application and its agentic development workflow.]
+::label[table:application-agent-workflow-evidence]
+
+Keep the **task**, one attempted **trial**, its actual **outcome**, and the **trace** that led there distinct :citep[grace2026demystifying].
+Grade the outcome; use the trace to diagnose failures, account for cost and intervention, and check requirements such as permission compliance.
+Bind the result to the model and runtime where exposed, harness, tools, starting revision, resource limits, and routing or fallback.
+
+Use the same reporting categories across workflows: accepted outcome, checks, elapsed time, retries, cost or resource use, human correction, and known limits.
+Generated lines and transcript length can hide work shifted into review or maintenance; they do not replace these outcome measures.
+
+If you want to design your own evaluation, two sections of Anthropic’s _Demystifying evals for AI agents_ show how to check what an agent actually changed. [The structure of an evaluation](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation) · [Evaluating coding agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#evaluating-coding-agents)
+
+Suppose work on a fix starts at `09:00`, the team commits the patch at `09:20`, and it reaches production at `15:00`.
+Writing the patch took 20 minutes.
+Another 5 hours and 40 minutes passed between commit and deployment.
+If the team always deploys at `15:00`, would finishing the patch ten minutes earlier get the fix to users sooner?
+
+### What did nearly 2,500 merges deliver?
+
+GitHits co-founder Juha Litola reports merging nearly 2,500 agent-written pull requests from his account in the GitHits organization in October 2026 :citep[litola2026githits].
+About one in five contributed to a single effort to speed up indexing when a repository changes.
+Most of that work landed behind feature flags.
+The production rollout began on November 12, and Litola reported 30–46% faster incremental indexing in the first runs.
+In a random sample of 500 October pull requests, Litola judged that about one in nine made a change users could clearly notice.
+
+Suppose you need to decide whether to assign more agents to the next indexing change.
+Splitting the same work into smaller pull requests could raise the merge count while leaving the rollout date unchanged.
+For comparable changes, measure elapsed time from assignment until a production rollout meets a target.
+For example, how soon after a repository update do the changed files appear correctly in the index?
+
+Track the wait for human decisions, the effort spent on review and rework, and the cost of the agent runs.
+The October account leaves open whether a smaller team of agents could have delivered the same improvement sooner or at lower total cost.
+
+::label[what-did-the-intranet-migration-cost]
+
+What would you need to measure under both approaches to show that one delivered the same indexing change for less?
+
+::label[what-would-show-migration-savings]
+
+## What makes benchmarking difficult?
+
+The [Campfire comparison](#worked-case-a-larger-buffer-changes-the-result) held the request rate steady.
+Whether a benchmark can do that when the service slows down depends on how it generates requests.
 
 ### Check whether the generator hides overload
 
@@ -121,9 +202,7 @@ If the open-loop run continues at 20 arrivals per second and the service complet
 With a bounded queue, some of those arrivals may be rejected once it fills.
 The [open-versus-closed workload study by Schroeder, Wierman, and Harchol-Balter](https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale) examines how the arrival model changes the interpretation of a benchmark.
 
-The [shared project baseline](/project/procedures/#shared-baseline-workload) uses a small closed-loop workload and fixes the timing boundary, deadlines, outcome counts, and percentile rule.
-Its higher-concurrency profile is not evidence of sustaining an independent production arrival rate.
-For [project claims about sustained demand, queue growth, or admission control](/project/procedures/#arrival-controlled-overload-and-recovery), schedule arrivals independently of completions.
+To test whether a service can sustain a given arrival rate, schedule arrivals independently of completions.
 Count offered, admitted, and completed work separately.
 Successful requests can get faster even as more work is rejected or left unfinished.
 If the client times out after 300 ms, you know it waited that long without receiving a response.
@@ -132,7 +211,7 @@ Report how many requests timed out alongside the response-time distribution for 
 
 ### Worked example — Measure overload and recovery
 
-Suppose a pilot run of the tracker completes about five requests per second when all its workers are busy.
+Suppose a pilot run of a service completes about five requests per second when all its workers are busy.
 Try three consecutive 30-second stages.
 Schedule three requests per second for the first stage, five for the second, and six for the third.
 Switch rates without pausing.
@@ -140,55 +219,14 @@ At 90 seconds, stop scheduling arrivals and give the service up to 60 seconds to
 Use the same rates, fixture, and operation mix when you repeat the comparison.
 
 The schedule calls for 90 + 150 + 180 = 420 requests.
-Suppose the generator sends all 420 on time, the tracker admits them all, and 390 have completed when arrivals stop.
+Suppose the generator sends all 420 on time, the service admits them all, and 390 have completed when arrivals stop.
 That leaves 30 waiting or in progress.
 At five completions per second, you would expect them to finish in about six seconds.
 In your own run, count any requests the generator missed separately.
-Only requests that reached the tracker could have joined its queue.
+Only requests that reached the service could have joined its queue.
 
-Record when the last outstanding request finishes, then try an ordinary tracker operation and compare its result and latency with the baseline.
+Record when the last outstanding request finishes, then try an ordinary request and compare its result and latency with the baseline.
 If work remains at the drain deadline, keep the request IDs so you can check for late or duplicate writes.
-
-### Worked case — A larger buffer changes the result
-
-In an October 11, 2026 investigation of Campfire rewrites, :citet[sarnacki2026campfire] changed how many recent chat notifications the Rust implementation's buffer holds for clients catching up.
-The load generator offered 100 POSTs per second in both runs.
-
-Suppose a chat notification needs to arrive within 30 seconds.
-You can compare the two runs using just :ref[table:campfire-buffer-tradeoff]{text="the table below"}.
-Start with the smaller buffer.
-Did the slowest delivery meet that deadline?
-What share of the expected notifications reached the client at all?
-Ask the same two questions for the larger buffer.
-
-| Buffer capacity | Notifications delivered | Longest delivery time |
-| --------------- | ----------------------- | --------------------- |
-| 256             | About 14%               | 11 seconds            |
-| 16,384          | About 90%               | More than 130 seconds |
-
-::caption[Live notification delivery as reported by Sarnacki. The article does not identify the exact implementation commits used for these runs.]
-::label[table:campfire-buffer-tradeoff]
-
-With the smaller buffer, every delivered notification arrived within 11 seconds.
-Those deliveries made up only about 14% of the expected notifications.
-With the larger buffer, about 90% arrived and at least one took more than 130 seconds.
-To tell which buffer delivered a larger share on time, we still need to know how many of those deliveries arrived within 30 seconds.
-
-A client can miss a live notification for a message that was stored successfully.
-In the reported system, a reconnecting client fetches the latest messages.
-Check the IDs of the messages it fetches to see which missed updates it recovered.
-
-:::details[Optional exercise — Run your own buffer comparison]
-
-To try this on your own system, you’ll need an implementation with an adjustable notification buffer and a load script that sends POST requests at a fixed rate.
-Record the implementation commit and the version of the script.
-
-Start with capacity 256 at 100 POSTs per second.
-Repeat the same workload from the same starting state with capacity 16,384, changing only the buffer capacity.
-For each run, record admissions, errors, and memory use.
-Match message IDs and timestamps to count notifications delivered by your deadline, then check which missed IDs the client fetches on reconnect.
-:::
-::label[run-your-own-buffer-comparison]
 
 ### Simulated benchmark lab
 
@@ -221,37 +259,8 @@ Measurements become more useful when they can be checked against a model.
 
 For an event pipeline, `L` can be the average number of events waiting or being processed, `λ` the average arrival rate, and `W` the average time from arrival to completion.
 If 20 events arrive per second and each spends half a second in the system, the expected average work in progress is 10 events.
-
-#### Derive averages from one observation window
-
-:ref[table:queue-observation-record]{text="The record below"} is an authored example with one arrival and one terminal completion per event, no retries and no work present before time zero.
-Times are seconds on the same clock; the boundary includes both waiting and processing.
-
-| Event | Arrives | Completes |
-| ----- | ------: | --------: |
-| A     |       0 |         2 |
-| B     |       1 |         3 |
-| C     |       2 |         4 |
-| D     |       3 |         5 |
-
-::caption[An event cohort with explicit arrival and completion times.]
-::label[table:queue-observation-record]
-
-For the window from 0 inclusive to 6 exclusive, calculate the arrival rate, each event's time inside the boundary, and the time-weighted number of unfinished events.
-Pick a one-second interval in the figure and count the event bars above it. How does that count compare with the column below?
-
-{{ import "site/includes/little-law-figure.html" }}
-
-The successive one-second occupancy intervals contain `1, 2, 2, 2, 1, 0` events: eight event-seconds in total.
-Thus `L = 8/6` events, `λ = 4/6` events/s and mean `W = 2` seconds agree.
-This exact accounting for an empty-to-empty cohort does not establish that a running service has reached a stable long-run regime.
-
-Now shorten the window to 0 inclusive through 3 exclusive.
-Which events have arrived but not completed, and which portions of their residence times lie outside the window?
-The occupancy area is five event-seconds, while the only completion strictly inside the window is A.
-Multiplying the arrival rate by A's two-second residence time does not recover `5/3` events.
-Explain the incomplete population before interpreting that mismatch as overload.
-Finally, state what would change if the timer measured only processing but occupancy included queued events.
+What if the observation ends while some events are still waiting?
+[Appendix C follows four events across two observation windows](/appendices/scalability-models/#derive-averages-from-one-observation-window).
 
 {{ import "exercise:measurement-boundary" }}
 
@@ -272,7 +281,7 @@ Explain one difference between the event pipeline and human review that could ma
 % Web edition only
 The numerical check establishes the stated relationship; your explanation should also identify its limits.
 
-## Measurements can lead you astray
+### Measurements can lead you astray
 
 [Goodhart's law](/concepts/#goodhart-law) describes how a metric can stop tracking the desired outcome when it becomes a target :citep[goodhart1975monetary].
 Software dashboards and quality gates make such proxies easy to optimize.
@@ -297,7 +306,7 @@ Revisit the proxy when the workload, system, incentives, or development process 
 
 ### Should the tracker rank contributors?
 
-A team lead asks the Work Activity Tracker to rank each person's contribution by counting the items they marked finished.
+A team lead wants to use the team's issue tracker to rank each person's contribution by counting the items they marked finished.
 In a fictional week, Ari marked three items finished and Kim marked one.
 Kim also reviewed all three of Ari's items and helped unblock them.
 Those reviews took place outside the tracker.
@@ -315,19 +324,6 @@ An item that has spent two days in progress might be blocked or might be going a
 Its age tells the lead where to ask first.
 :::
 
-### Field note — What the slide checks missed
-
-::label[field-note-slideotter]
-
-[Slideotter](/case-studies/slideotter/) let me test whether a local language model could support presentation authoring.
-Using Qwen3.5-9B through the project's generation harness, I found that it could usually produce semantically sensible drafts: the slides contained information related to the requested topic and formed a recognizable presentation.
-That established adequacy, not excellence.
-Some slides remained weak or misunderstood my intent.
-
-This conclusion came from my editorial review rather than a separate evaluation.
-The observed result belonged to the complete configuration—model, prompts, schemas, validators, and review workflow—so I could not confidently attribute poor outputs to the model rather than the harness.
-Structural and rendering checks could establish that a deck was valid; they could not establish that it was a good response to what I meant.
-
 ### Challenge a coverage target
 
 In this authored case, a team requires at least 95% line coverage.
@@ -336,13 +332,15 @@ Before revealing the explanation, predict whether the candidate could meet the t
 
 {{ import "site/includes/coverage-target-explanation.html" }}
 
+The [Slideotter case study](/case-studies/slideotter/#field-note-slideotter) shows a similar gap between a slide passing layout checks and getting the author's point across.
+
+:::details[Optional exercise — Can one assertion catch the faulty variant?]
+
 In [TanStack's account of testing database changes](https://tanstack.com/blog/introducing-tanstack-oracles), the test subscriber silently created a row when it received an update for a missing row.
 Consider two runs that start with an empty table: one receives `insert(id=7, status=open)`, the other `update(id=7, status=open)`.
 The subscriber ends both runs with the same row.
 What must it check when the event arrives to distinguish the valid insert from the invalid update?
 Once TanStack made the subscriber reject updates for absent rows, sequences the tests already generated exposed the fault.
-
-:::details[Optional exercise — Can one assertion catch the faulty variant?]
 
 Open `concern-directed-mutation/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) and use your model and harness.
 Strengthen one black-box assertion so that it passes the baseline, rejects a named faulty variant with an ordinary assertion failure, and still passes the harmless storage refactor.
@@ -353,11 +351,23 @@ Preserve the first result and explain the behavior it distinguishes in your exis
 Monitoring coverage can remain useful; the independent behavior check tests a different claim.
 One detected fault and one tolerated refactor do not establish a complete acceptance gate.
 
-### Resource proxies are not the outcome
+### Does a smaller download save energy?
 
-Energy use is harder to measure than latency or transferred bytes, and neither of those proxies is an automatic substitute for it :citep[kalliola2025energy].
+::label[resource-proxies-are-not-the-outcome]
 
-An optimization must preserve the intended behavior as well as improve the selected resource measure.
+A browser can reuse a cached script without downloading it again and still spend energy executing it.
+Transferred bytes and elapsed time alone cannot tell us how much energy a visit used :citep[kalliola2025energy].
+
+In a study of 100 websites across five countries, :citet[kalliola2026frontend] used Firefox Profiler on a MacBook with an M3 Pro chip.
+Across the sites, they report an average of 4.36 milliwatt-hours (mWh) for a fresh front-page load and 3.23 mWh for a subsequent load.
+Those are front-end measurements on that machine, not the energy cost of the network and servers or a prediction for every device.
+
+To try the comparison, select **Power** in [Firefox Profiler](https://profiler.firefox.com/) on a supported device.
+Record a visit with an empty cache and repeat it with the cache warm.
+Keep the page, cookie choices and scrolling behavior the same.
+Select the interval from navigation to the same visible milestone in each recording and inspect the [power track](https://www.thegreenwebfoundation.org/news/carbon-emissions-in-browser-devtools-firefox-profiler-and-co2-js/).
+Compare **energy over the interval** in mWh, rather than peak power in watts.
+Record which components the track covers, minimize other activity on the machine and repeat both conditions.
 
 :::details[Optional exercise — Measure a frontend optimization]
 
@@ -367,70 +377,94 @@ Run one bounded optimization experiment in a working project you control:
 2. Make one targeted AI-assisted frontend optimization.
 3. Run the same journey under the same declared conditions before and after the change.
    If the chosen signal varies, repeat each condition at least five times.
-4. Record direct energy only if the platform exposes a defensible measure.
+4. Report energy only if you can identify what the platform's counters cover.
    Otherwise label transferred bytes, JavaScript or asset size, CPU time, or long-task time as **resource proxies**, not energy or carbon.
 5. For a deterministic measure such as built asset size, report one value per condition.
    For a run-varying measure, report the median and range.
 6. Re-run the functional checks, inspect for visual or accessibility regressions, note rejected suggestions or regressions, and state what the comparison cannot establish.
 
-Suppose the browser transfers fewer bytes on the second run. Did the edit shrink an asset, or did the browser reuse a cached copy? What would you expect to see in the network record for that asset in each case?
+Suppose the browser transfers fewer bytes on the second run.
+Did the edit shrink an asset, or did the browser reuse a cached copy?
+What would you expect to see in the network record for that asset in each case?
 
 If you want to keep the result, write the before/after comparison, functional checks and one limitation in your own notes.
 :::
 ::label[measure-a-frontend-optimization]
 
-## Observe the agentic workflow too
+{{ import "exercise:measurement-experiment" }}
 
-Observe the development workflow as well as the application.
-In both, outcome checks establish what worked and traces help explain the path to that result.
-If you raise the retry limit, count the tasks the team accepts under each limit and the time agents and reviewers spend on every attempt, including failures.
+## Why do we need observability?
 
-| Evidence role         | Web application                                         | Agentic development workflow                               |
-| --------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
-| Outcome to protect    | Useful user and operational behavior                    | Accepted implementation and maintained project goal        |
-| Controlled comparison | Benchmark run under a declared workload                 | Bounded task or evaluation trial                           |
-| Diagnostic evidence   | Logs, metrics, request traces, and profiles             | Prompts, tool calls, diffs, checks, and retries            |
-| Configuration         | Revision, deployment, dependencies, and resource limits | Model, agent harness, tools, starting revision, and limits |
-| Intervention          | Operator diagnosis, mitigation, and recovery            | Human review, correction, approval, and escalation         |
+::label[measurement-alone-cannot-explain-behavior]
 
-::caption[Parallel evidence roles in a running web application and its agentic development workflow.]
-::label[table:application-agent-workflow-evidence]
+A benchmark can tell us that fewer requests met a deadline after an update.
+It can even reproduce the slowdown on demand.
+Where should we look for a fix?
 
-Keep the **task**, one attempted **trial**, its actual **outcome**, and the **trace** that led there distinct :citep[grace2026demystifying].
-Grade the outcome; use the trace to diagnose failures, account for cost and intervention, and check requirements such as permission compliance.
-Bind the result to the model and runtime where exposed, harness, tools, starting revision, resource limits, and routing or fallback.
+**[Observability](/concepts/#observability)** is the ability to investigate what happened inside a running system, including failures we didn't anticipate.
+The evidence a system emits is called _telemetry_.
+Metrics can show when a slowdown began and how many requests it affected.
+A trace connects the steps of one request and shows where it spent its time.
+Logs can explain what happened at a particular step, such as a failed write that triggered a retry.
+[Appendix E](/appendices/observability/#simulated-opentelemetry-trace-lab) lets you inspect such a request.
 
-Use the same reporting categories across A, B, and C: accepted outcome, checks, elapsed time, retries, cost or resource use, human correction, and known limits.
-Generated lines and transcript length can hide work shifted into review or maintenance; they do not replace these outcome measures.
+### What should an agent try next?
 
-If you want to design your own evaluation, two sections of Anthropic’s _Demystifying evals for AI agents_ show how to check what an agent actually changed. [The structure of an evaluation](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation) · [Evaluating coding agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#evaluating-coding-agents)
+Imagine an application that says “Saved” while the new entry is still missing from the list.
+A browser benchmark that times how soon the message appears could give this version an excellent score.
+A check that also looks for the new entry would catch the defect.
+An agent trying to fix it still needs to know where to start.
 
-Suppose work on a fix starts at `09:00`, the team commits the patch at `09:20`, and it reaches production at `15:00`.
-Writing the patch took 20 minutes.
-Another 5 hours and 40 minutes passed between commit and deployment.
-If the team always deploys at `15:00`, would finishing the patch ten minutes earlier get the fix to users sooner?
+In this [illustrative investigation](/explore/telemetry-guided-repair/), we can connect three observations from the same workspace:
 
-### What did nearly 2,500 merges deliver?
+1. The server answers the save request with `201 Created` and the new entry's ID, `E7`.
+2. The browser reports success but still displays only `E1` and `E2`.
+3. After a manual reload, the server returns all three entries and the browser displays them.
 
-GitHits co-founder Juha Litola reports merging nearly 2,500 agent-written pull requests from his account in the GitHits organization in October 2026 :citep[litola2026githits].
-About one in five contributed to a single effort to speed up indexing when a repository changes.
-Most of that work landed behind feature flags.
-The production rollout began on November 12, and Litola reported 30–46% faster incremental indexing in the first runs.
-In a random sample of 500 October pull requests, Litola judged that about one in nine made a change users could clearly notice.
+Given only “the entry is missing,” an agent might try to repeat the write and risk creating a duplicate.
+The later read gives it a better lead: inspect how the browser updates the list after a successful save.
+The evidence narrows the search without identifying a faulty line of code or establishing that the entry would survive a restart.
 
-Suppose you need to decide whether to assign more agents to the next indexing change.
-Splitting the same work into smaller pull requests could raise the merge count while leaving the rollout date unchanged.
-For comparable changes, measure elapsed time from assignment until a production rollout meets a target.
-For example, how soon after a repository update do the changed files appear correctly in the index?
+### From observation to automatic repair
 
-Track the wait for human decisions, the effort spent on review and rework, and the cost of the agent runs.
-The October account leaves open whether a smaller team of agents could have delivered the same improvement sooner or at lower total cost.
+A team can automate the next steps for a narrow class of failures.
+When the browser check fails, a test harness can give an agent the failed check, the relevant trace and a fresh copy of the failing revision.
+The agent can reproduce the problem, change the code and rerun the same checks.
+For instance, if the list still shows only two entries, the agent can check whether the browser requested an updated list and which IDs came back.
+Seeing three IDs in the response but two on screen points to a different repair than seeing no request at all.
 
-::label[what-did-the-intranet-migration-cost]
+What would keep the agent from making the list look right by displaying every submission, even one the server rejected?
+The team can define independent checks before the repair begins.
+A valid entry must appear before the success message and survive a restart.
+A rejected entry must never appear.
+The agent may change the implementation, but it cannot relax those checks.
+If the checks still fail when the attempt limit is reached, the harness stops and passes the evidence to a person.
 
-What would you need to measure under both approaches to show that one delivered the same indexing change for less?
+The agent's actions need to be observable too.
+If the third attempt passes, which new observation changed the agent's approach?
+Connecting each patch to the checks it ran and their results helps a reviewer distinguish a correction from a lucky rerun.
 
-::label[what-would-show-migration-savings]
+### Does runtime evidence improve repairs?
+
+We can benchmark the repair loop itself.
+Give one run the failure report alone and another the same report with runtime observations.
+Keep the starting revision, model, tools, checks and budget fixed.
+Across repeated trials, how often does each approach produce a correct repair, and how much review does it require?
+
+**What did browser telemetry add?** :citet[luo2026telegen] compared two ways to repair generated web applications on WebGen-Bench.
+After repair without telemetry, the applications passed 438 of 647 tasks (67.7%).
+When TeleGen summarized runtime observations from the browser session for the repair agent, they passed 493 (76.2%).
+That is 55 additional task successes, not a measure of how much maintenance time a team would save.
+
+**Did the traces help, or was it the extra agents?** In TraceRepair, several agents compare proposed fixes against variable values recorded during execution.
+:citet[wu2026tracerepair] kept the agents' debate but removed the traces.
+On single-function bugs in Defects4J v1.2, the authors counted 154 correct fixes without traces and 177 with them.
+This comparison isolates the contribution of the traces within that setup.
+
+**What counted as a fix?** :citet[wang2026patchdiff] studied patches that passed the SWE-bench Verified checks.
+They ran a broader set of developer tests on the patches produced by three tools.
+On average, 7.8% of those passing patches failed the broader suite.
+For our missing entry, this is the difference between checking that a saved entry appears and also checking that a rejected one stays out.
 
 ### Field note — Preserve accepted context, not every interaction
 
@@ -443,175 +477,88 @@ I let agents draft records, but negotiate important choices carefully; implement
 
 Those records preserve the rationale I accepted, not every prompt, disagreement, retry, or abandoned path.
 They cannot reconstruct the complete agent workflow.
-For the course comparison, preserve the selected task's trace and correction record while the work happens, rather than trying to infer them later from the accepted repository.
+If you want to compare two workflows, capture the attempts and corrections as they happen.
 
-{{ import "exercise:measurement-experiment" }}
+## Apply the benchmark to the Work Activity Tracker
 
-## Project artifact
+The [course project](/project/introduction/) asks teams to build the same application three times.
+People create work items, change their status and read a feed of those changes.
+The first implementation, A, gives the team a baseline for comparing the later two, B and C.
 
-If your p95 improves while more requests time out, keep the counts with the timing result so the next team can interpret the comparison.
+### What should a feed read return?
+
+Suppose the tracker displays the latest 20 events but downloads the whole history.
+Should the server return just the 20 events the reader needs?
+Keep concurrency fixed, grow the history and compare response bytes and latency for both designs.
+
+To check the result, put a completion just outside the first page of the [activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
+Friday's last event records a completion and the 20 newer events all record starts.
+When the reader asks for **only** completions, newest first, Friday's event moves from position 21 to position 1.
+If the server takes the latest 20 events before applying the filter, it returns an empty page.
+That response might be the smallest and fastest of the run.
+Count it as a wrong result, even if it beats the deadline.
+
+### Measure one operation in your own tracker
+
+For a write, the team needs a different check.
+Suppose the application returns a receipt after committing a work item and its creation event.
+The team wants to measure the wait from dispatch until it checks that receipt.
+
+1. **Give the runner a real target.** The course runner supplies a `create` operation with a fixture workspace key, actor and unique title.
+   When seeding the application, the team records which workspace ID its database assigned to each fixture key.
+2. **Call the application.** The adapter looks up that ID and sends the title and actor to the team's item-creation endpoint.
+   It passes along the runner's deadline signal.
+   Your own adapter can call a different interface and use your own state names.
+3. **Check the receipt.** This team checks for an item ID, the intended workspace, title, actor and initial state.
+   When these match, the adapter returns `{outcome: "valid"}` and the runner records a valid latency.
+   After the run the team checks stored items and creation events, including any writes that might have finished after a timeout.
+
+To try this against your own application, get the [course runner](/downloads/project/benchmark-runner.zip) and follow “Try one create operation” in its README.
+The included `example-create.mjs` makes the request and checks the receipt.
+
+An illustrative runner report contains this observation for one creation.
+
+```json
+{
+  "id": "steady-1-create-0",
+  "kind": "create",
+  "status": "valid",
+  "dispatchedAtMs": 12,
+  "latencyMs": 38
+}
+```
+
+The runner dispatched the operation 12 ms after the repetition began.
+It had a checked receipt 38 ms later.
+That tells us how long the creation took at the team's chosen boundary.
+It leaves open how long a user waited to see the item or how the same operation behaves under load.
+[Appendix A compares two timers for a single creation](/appendices/reproducible-environments/#read-two-durations-from-one-operation).
+
+### Read your first baseline
+
+Once one operation works, connect the remaining operations and run the [shared baseline workload](/project/procedures/#shared-baseline-workload).
+Read one repetition in this order:
+
+1. **What finished?** Start with the scheduled count.
+   How many operations never started, remained unfinished, timed out, failed or passed their checks?
+2. **How long did valid operations take?** The 38 ms creation belongs in this distribution.
+   A quick response with the wrong workspace does not.
+3. **What does the p95 leave out?** In the [opening example](#which-requests-counted), the clearest way to report the second run is “18 of 20 met the goal; two timed out.”
+   The 40 ms p95 describes only the 18 replies.
+
+The baseline uses a [closed-loop workload](#check-whether-the-generator-hides-overload).
+Its higher-concurrency profile cannot establish that the tracker sustains an independent arrival rate.
+For claims about sustained demand, queue growth or admission control, use the [arrival-controlled procedure](/project/procedures/#arrival-controlled-overload-and-recovery).
+
+### Project artifact
+
 The [Establish brief](/project/establish/#analyze-initial-scalability) explains how to use the baseline in your claim.
-Link the baseline measurements and the conditions you measured from A’s evidence index. Submit them as part of the [team’s phase evidence](/project/deadlines/#what-goes-in-each-hand-in).
-
-## Optional investigations
-
-If a fast response still leaves a user waiting, investigate the browser journey.
-If a slow server request has several possible causes, trace one request through the application.
-You can complete the baseline without either investigation.
-
-### Benchmark browser journeys with Playwright and Lighthouse
-
-Server latency does not describe the whole user experience.
-A browser still has to download resources, parse and execute JavaScript, calculate styles, lay out the page, paint it, and respond to input.
-Three related tools expose different parts of that work:
-
-- The browser's [Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API) can measure marks, durations, resources, and selected rendering events in the page itself.
-- [Playwright](https://playwright.dev/) drives a real browser through a repeatable user journey and checks whether the expected behavior occurred.
-- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audits a page in a controlled lab setup and reports performance metrics and diagnostics.
-
-A Playwright test can check that filtering the event list produces the expected rows.
-Its timer covers whatever steps the test runs.
-To report a Web Vital, collect it using that metric's measurement rules.
-A Lighthouse navigation audit can help explain a slow initial load.
-To audit later interactions, Lighthouse user flows require automation with browser-control privileges outside the page.
-If the question is when the reader can use a correctly filtered list, measure that interval and check the rows.
-
-#### Read two durations from one operation
-
-Consider an invented observation of creating a work item in a seeded workspace, with no other clients active.
-:ref[table:operation-timer-boundaries]{text="The checkpoints below"} use the same browser clock.
-These are illustrative values, not measured results or project targets.
-
-| Checkpoint                                                                       | Time since activation |
-| -------------------------------------------------------------------------------- | --------------------: |
-| The user activates Create                                                        |                  0 ms |
-| The browser sends the creation request                                           |                 20 ms |
-| The browser receives and validates the accepted response                         |                 80 ms |
-| The browser check finds the new item and its creation event in the activity view |                160 ms |
-
-::caption[Two timer boundaries within one authored work-item creation journey.]
-::label[table:operation-timer-boundaries]
-
-From request dispatch to response validation, the operation took `80 − 20 = 60 ms`.
-From the click until the browser check found the new item and its event, it took `160 − 0 = 160 ms`.
-Of the extra 100 ms, 20 came before dispatch and 80 after validation.
-To explain what occupied either interval, you would need more detailed timing.
-
-For this journey, the browser found the expected item by 160 ms.
-Persistence and uniqueness would need separate checks.
-To see how much that wait varies under these conditions, repeat the workload, retain failed checks, and report the distribution of durations.
-
-#### Browser performance workbench
-
-Imagine clicking a button while a page is building a long event list.
-The JavaScript that adds rows and the JavaScript that handles the click share the page's **main thread**.
-The click handler has to wait until the running code gives control back to the browser.
-
-The workbench builds a list in the DOM, the browser's tree of page elements.
-At the default setting, both strategies create the same 1,000 event rows and apply the same filter.
-
-- **One task** builds, filters, and adds all 1,000 rows in one pass before returning control to the browser.
-- **Yield between batches** adds 100 rows at a time.
-  Between groups, the code pauses until the next animation-frame callback, giving the browser a chance to handle input or draw before all ten groups finish.
-
-Which strategy do you predict will finish the whole list sooner?
-Which will keep the main thread busy for a shorter stretch at a time?
-Keep the event count at 1,000.
-Choose **Run five trials** and record two readings before switching strategies and repeating.
-**Median total** is the middle of the five elapsed times, including waits.
-For **Longest JS slice (median)**, the workbench takes the longest measured stretch of row-building JavaScript in each trial and reports the middle of those five times.
-
-{{ import "site/includes/browser-performance-workbench.html" }}
-
-Increase the event count and check whether your comparison still holds on this device.
-Total elapsed time starts when the work begins and includes the final layout calculation and two animation-frame callbacks after the list update.
-Those callbacks give the browser opportunities to draw.
-They cannot tell us exactly when the new rows appeared on screen ([HTML rendering algorithm](https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering)).
-
-A batch can occupy the main thread for less time even when the complete list takes longer.
-The slice timer covers the code that builds, filters, and adds rows.
-It excludes the layout calculation that follows.
-To find out how long a user's click actually waits, measure input delay during an interaction on the devices of interest.
-
-For client-side collection in a real application, the small [web-vitals](https://github.com/GoogleChrome/web-vitals) library implements LCP, INP, CLS, FCP, and TTFB using browser APIs and follows the same measurement rules used by Google's web-performance tools.
-Those measurements describe actual page visits.
-Lighthouse instead provides synthetic lab evidence under declared conditions.
-
-#### From page metrics to product metrics
-
-A page-level metric may describe a different element from the one the user came to see.
-For the event tracker, define a milestone such as the event list becoming visible and usable.
-[Element Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) can report rendering of a supported annotated element; application instrumentation and interaction checks can establish the remaining behavior.
-Choose the signal from the product question, name its collection rule, and record the browsers and users represented.
-Paint evidence alone cannot establish that a region is interactive or correct.
-
-Use [Appendix A's browser measurement procedures](/appendices/reproducible-environments/#reproduce-browser-measurements) for repeatable page audits and a standalone Playwright journey.
-Choose the procedure that answers the product question and report the conditions and limits of its evidence.
-
-### Measurement alone cannot explain behavior
-
-Suppose the slowest event submissions now take twice as long.
-Are those requests waiting for a database connection, or does the write itself take longer?
-The benchmark can reveal the slowdown.
-To tell those explanations apart, you need evidence about what happened inside the request.
-Traces, metrics, and logs are forms of telemetry.
-Observability is the ability to use such evidence to investigate a running system, including failures you did not predict.
-
-[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/) is a vendor-neutral framework for generating, processing, and exporting telemetry.
-Its APIs, SDKs, semantic conventions, and Collector help you produce and route that evidence.
-Storing and visualizing it are jobs for a backend.
-
-Before opening a trace, choose the first signal you would inspect for a slow request, stale summary or missing event.
-State which observation could distinguish competing explanations; the name of a signal alone does not establish a cause.
-
-#### Simulated OpenTelemetry trace lab
-
-::label[simulated-opentelemetry-trace-lab]
-
-The trace explorer below reuses the event-recording request from the benchmark demonstration.
-Select a span to see what happened during that part of the request.
-Request B took 286 ms at the server. If you could shorten just one step, would you start with acquiring a connection or storing the event? Which two span durations would you compare before deciding?
-A span represents one timed unit of work and carries its own span ID, while every span in the same trace shares a trace ID.
-The [HTTP server span](https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span) measures this server's handling of the request; it does not include the complete client-observed request or browser interaction.
-It is the root in this simulation because no incoming parent context is modeled; in a distributed trace it may be a child of an upstream span.
-The spans are not necessarily sent as separate network messages: an SDK can batch completed span records into one OTLP export request before a Collector processes and routes them.
-
-{{ import "site/includes/otel-trace-demo.html" }}
-
-In B, acquiring a connection took 67 ms and storing the event took 184 ms. Storage accounts for more of this request, so it is worth investigating first. Neither duration tells you how much time a proposed fix would save.
-A long span can localize elapsed time without establishing root cause.
-Explain what additional evidence would distinguish a saturated resource, a configuration limit, slow work or a competing workload.
-In request C's trace, find the failed attempt to store the event and the retry that succeeded.
-Then check the outcome of the whole request in the HTTP server span.
-
-:::details[Optional exercise — Trace a delay or failed attempt]
-
-Ask your model to instrument one operation in your own project and export spans to a local console or file.
-Keep the accepted behavior and workload fixed, then add one controlled delay or one fail-once dependency in a disposable setup.
-Retain the original and changed records, including the failed attempt, and check shared trace IDs, parent-child links and the timer boundary.
-Use an independent acceptance check to establish the operation's final outcome.
-A telemetry backend is unnecessary for this bounded check; the local delay does not establish the cause of an unrelated production incident.
-:::
-::label[trace-a-delay-or-failed-attempt]
-
-Useful domain spans and attributes require conscious instrumentation, while generic HTTP spans can often be produced automatically.
-
-#### Use runtime evidence during repair
-
-::label[use-runtime-evidence-during-repair]
-
-Telemetry can also become input to an agent repairing the application.
-TeleGen links browser actions to runtime observations and summarizes those observations in a repair brief for the agent :citep[luo2026telegen].
-The authors report gains on two web-generation benchmarks with different success measures.
-Whether such briefs reduce the cost of maintaining a production application remains open.
-
-% Web edition only
-The [optional repair-evidence investigation](/explore/telemetry-guided-repair/) compares task feedback alone, raw telemetry, and a brief for the same failure.
-Start by checking what the supplied save-and-reload packet establishes.
-Keep independent acceptance cases and a plan for comparing the three repair conditions in existing notes; a paper plan is sufficient.
+Link the baseline measurements and the conditions you measured from A’s evidence index.
+Submit them as part of the [team’s phase evidence](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Summary
 
-A benchmark tests a claim under declared conditions; telemetry helps investigate the behavior it reveals.
-Preserve variation and check that an improved proxy still represents the desired outcome.
-For agent-assisted work, evaluate the accepted artifact and use configuration, attempts, and interventions to explain how it arose.
+A benchmark gives a team a basis for deciding whether a change helped.
+The answer depends on the work represented, where measurement begins and ends, and which failures the comparison counts.
+Observability helps people and agents investigate the result and choose a repair.
+Running the original comparison again closes the loop: did the change improve the outcome that mattered?

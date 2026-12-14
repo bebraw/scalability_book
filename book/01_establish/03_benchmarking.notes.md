@@ -4,12 +4,13 @@ In this chapter, we will discuss topics like why systems behave different during
 
 ## Implemented spine
 
-1. Benchmarking turns a web-system question into a bounded comparison.
-2. Goodhart's law, variation, and proxy measures show why measurements can lead students astray.
-3. Telemetry and observability help explain where and why measured behavior occurred.
-4. The same outcome-versus-trace distinction is then applied to the agentic workflow that produced the application.
+1. Why benchmark? A baseline and a decision rule let us test a claim about improvement.
+2. What can we benchmark? Compare components, services, user journeys and the workflows that change them.
+3. What makes benchmarking difficult? Workload design, incomplete samples and incentives can change what a number means.
+4. Why do we need observability? Runtime evidence can guide automatic repair; independent checks and a fresh comparison tell us whether it worked.
 
-Keep the event tracker visible across all four stages.
+Develop these ideas without assuming familiarity with the course.
+Use the timeout puzzle and Campfire case to motivate the protocol, then apply it to the Work Activity Tracker in the closing project section.
 The accepted application behavior or implementation is the outcome; request traces and agent transcripts are diagnostic evidence rather than proof of correctness.
 
 Possible event tracking benchmarks:
@@ -182,12 +183,12 @@ Important distinction:
 
 ### Choose evidence before inspecting a trace
 
-Use the chapter's prediction prompt to choose evidence for a concrete operational symptom before opening the simulated OpenTelemetry trace explorer.
+Use [Appendix E's prediction prompt](../04_appendices/E_observability.md) to choose evidence for a concrete operational symptom before opening the simulated OpenTelemetry trace explorer.
 The useful signal depends on the question: the right first signal for stale summaries is not always the right first signal for missing events or a slow dashboard.
 
 Ask which specific log, metric or trace observation could distinguish the proposed explanations.
 Inspect the trace and its parent-child relationships before choosing a response; retain the earlier failed attempt even when the final HTTP response succeeds.
-For optional local practice, instrument one operation, retain original and changed records, and check trace IDs, links and timer boundaries as described in the chapter.
+For optional local practice, instrument one operation, retain original and changed records, and check trace IDs, links and timer boundaries as described in the appendix.
 
 Use the result as a starting point for an observability plan.
 A good plan names the symptom, the first signal to inspect, and what that signal can or cannot prove.

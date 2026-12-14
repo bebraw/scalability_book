@@ -26,6 +26,7 @@
     "book/04_appendices/B_advanced_web_boundaries.md",
     "book/04_appendices/C_scalability_models.md",
     "book/04_appendices/D_durable_workflows.md",
+    "book/04_appendices/E_observability.md",
   ],
 
   // Optional guides retain their published reading URLs and feedback identifiers.
@@ -112,6 +113,7 @@
         "book/04_appendices/B_advanced_web_boundaries.md",
         "book/04_appendices/C_scalability_models.md",
         "book/04_appendices/D_durable_workflows.md",
+        "book/04_appendices/E_observability.md",
       ],
     },
   ],

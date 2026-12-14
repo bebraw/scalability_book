@@ -54,7 +54,7 @@ export const explorations: Exploration[] = [
     },
     reading: {
       title: "Use runtime evidence during repair",
-      href: "/chapters/benchmarking/#use-runtime-evidence-during-repair",
+      href: "/chapters/reality/#use-runtime-evidence-during-repair",
     },
   },
   {

@@ -8,5 +8,6 @@ Open an appendix when its question matches the decision in front of you.
 - [**C · Scalability models**](/appendices/scalability-models/) — How do failures across several steps or contention for a shared resource change what your system can deliver?
 - [**D · Durable workflows**](/appendices/durable-workflows/) — A worker crashes after an external service has acted.
   How can it resume safely?
+- [**E · Observability and request tracing**](/appendices/observability/) — Where did a slow request spend its time, and what happened when one step failed?
 
 For help deploying the course tracker and checking that its data survives a restart, see the [optional hosting guide](/appendices/hosting/).

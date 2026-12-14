@@ -218,6 +218,19 @@ This framing turns “Will it scale?” into four more useful questions:
 3. What failure or feedback loop begins at saturation?
 4. Which prepared recovery actions can return the system to a useful state?
 
+### Use runtime evidence during repair
+
+The [request traces in Appendix E](/appendices/observability/) show how a successful request can hide a failed attempt.
+Which parts of that history would help an agent repair the application?
+TeleGen links browser actions to runtime observations and summarizes those observations in a repair brief for the agent :citep[luo2026telegen].
+The authors report gains on two web-generation benchmarks with different success measures.
+Whether such briefs reduce the cost of maintaining a production application remains open.
+
+% Web edition only
+The [optional repair-evidence investigation](/explore/telemetry-guided-repair/) compares task feedback alone, raw telemetry, and a brief for the same failure.
+Start by checking what the supplied save-and-reload packet establishes.
+Keep independent acceptance cases and a plan for comparing the three repair conditions in existing notes; a paper plan is sufficient.
+
 ## Connect failed assumptions to response patterns
 
 For a duplicate event, comparing the command identity and the committed effects can show where a retry went wrong.

@@ -33,6 +33,15 @@ The [repository instructions](https://github.com/bebraw/slideotter/blob/ab84d4ff
 A slide can pass every geometry check and still give more room to a minor result than to the paper's main finding.
 That is a decision for the author at the [acceptance step](/concepts/#acceptance-criteria).
 
+### What the slide checks missed
+
+::label[field-note-slideotter]
+
+With Qwen3.5-9B running locally through Slideotter's generation harness, I usually got a recognizable presentation on the requested topic.
+Some slides still missed my point.
+That judgment came from reading the drafts, not from a separate evaluation.
+I had tried the model, prompts, schemas and validators together, so I couldn't tell how much of the problem belonged to the model alone.
+
 ## Capability breadth arrived before a stable first use
 
 In the first month I explored outline and theme generation, slide variants, media workflows and two export formats.

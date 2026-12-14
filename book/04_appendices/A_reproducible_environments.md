@@ -80,6 +80,92 @@ Use these optional procedures when a browser journey is part of the project's be
 State the journey, workload, environment, metric, and acceptance condition before choosing a tool.
 Reuse the results in the existing benchmark evidence.
 
+### Benchmark browser journeys with Playwright and Lighthouse
+
+Server latency does not describe the whole user experience.
+A browser still has to download resources, parse and execute JavaScript, calculate styles, lay out the page, paint it, and respond to input.
+Three related tools expose different parts of that work:
+
+- The browser's [Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API) can measure marks, durations, resources, and selected rendering events in the page itself.
+- [Playwright](https://playwright.dev/) drives a real browser through a repeatable user journey and checks whether the expected behavior occurred.
+- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audits a page in a controlled lab setup and reports performance metrics and diagnostics.
+
+A Playwright test can check that filtering the event list produces the expected rows.
+Its timer covers whatever steps the test runs.
+To report a Web Vital, collect it using that metric's measurement rules.
+A Lighthouse navigation audit can help explain a slow initial load.
+To audit later interactions, Lighthouse user flows require automation with browser-control privileges outside the page.
+If the question is when the reader can use a correctly filtered list, measure that interval and check the rows.
+
+### Read two durations from one operation
+
+Consider an invented observation of creating a work item in a seeded workspace, with no other clients active.
+:ref[table:operation-timer-boundaries]{text="The checkpoints below"} use the same browser clock.
+These are illustrative values, not measured results or project targets.
+
+| Checkpoint                                                                       | Time since activation |
+| -------------------------------------------------------------------------------- | --------------------: |
+| The user activates Create                                                        |                  0 ms |
+| The browser sends the creation request                                           |                 20 ms |
+| The browser receives and validates the accepted response                         |                 80 ms |
+| The browser check finds the new item and its creation event in the activity view |                160 ms |
+
+::caption[Two timer boundaries within one authored work-item creation journey.]
+::label[table:operation-timer-boundaries]
+
+From request dispatch to response validation, the operation took `80 − 20 = 60 ms`.
+From the click until the browser check found the new item and its event, it took `160 − 0 = 160 ms`.
+Of the extra 100 ms, 20 came before dispatch and 80 after validation.
+To explain what occupied either interval, you would need more detailed timing.
+
+For this journey, the browser found the expected item by 160 ms.
+Persistence and uniqueness would need separate checks.
+To see how much that wait varies under these conditions, repeat the workload, retain failed checks, and report the distribution of durations.
+
+### Browser performance workbench
+
+Imagine clicking a button while a page is building a long event list.
+The JavaScript that adds rows and the JavaScript that handles the click share the page's **main thread**.
+The click handler has to wait until the running code gives control back to the browser.
+
+The workbench builds a list in the DOM, the browser's tree of page elements.
+At the default setting, both strategies create the same 1,000 event rows and apply the same filter.
+
+- **One task** builds, filters, and adds all 1,000 rows in one pass before returning control to the browser.
+- **Yield between batches** adds 100 rows at a time.
+  Between groups, the code pauses until the next animation-frame callback, giving the browser a chance to handle input or draw before all ten groups finish.
+
+Which strategy do you predict will finish the whole list sooner?
+Which will keep the main thread busy for a shorter stretch at a time?
+Keep the event count at 1,000.
+Choose **Run five trials** and record two readings before switching strategies and repeating.
+**Median total** is the middle of the five elapsed times, including waits.
+For **Longest JS slice (median)**, the workbench takes the longest measured stretch of row-building JavaScript in each trial and reports the middle of those five times.
+
+{{ import "site/includes/browser-performance-workbench.html" }}
+
+Increase the event count and check whether your comparison still holds on this device.
+Total elapsed time starts when the work begins and includes the final layout calculation and two animation-frame callbacks after the list update.
+Those callbacks give the browser opportunities to draw.
+They cannot tell us exactly when the new rows appeared on screen ([HTML rendering algorithm](https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering)).
+
+A batch can occupy the main thread for less time even when the complete list takes longer.
+The slice timer covers the code that builds, filters, and adds rows.
+It excludes the layout calculation that follows.
+To find out how long a user's click actually waits, measure input delay during an interaction on the devices of interest.
+
+For client-side collection in a real application, the small [web-vitals](https://github.com/GoogleChrome/web-vitals) library implements LCP, INP, CLS, FCP, and TTFB using browser APIs and follows the same measurement rules used by Google's web-performance tools.
+Those measurements describe actual page visits.
+Lighthouse instead provides synthetic lab evidence under declared conditions.
+
+### From page metrics to product metrics
+
+A page-level metric may describe a different element from the one the user came to see.
+For the event tracker, define a milestone such as the event list becoming visible and usable.
+[Element Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) can report rendering of a supported annotated element; application instrumentation and interaction checks can establish the remaining behavior.
+Choose the signal from the product question, name its collection rule, and record the browsers and users represented.
+Paint evidence alone cannot establish that a region is interactive or correct.
+
 ### Audit a representative page
 
 Use [PageSpeed Insights](https://pagespeed.web.dev/) for the lowest-setup version of the exercise.

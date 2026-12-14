@@ -11,7 +11,7 @@ const diagrams = [
   },
   {
     id: "little-law",
-    route: "/chapters/benchmarking/#figure-little-law",
+    route: "/appendices/scalability-models/#figure-little-law",
   },
   {
     id: "coding-loop",
