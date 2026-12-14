@@ -166,7 +166,12 @@ At each stage of the loop, make **[action authorization](/concepts/#authority)**
 For each decision, an agent may **propose** an option, **prepare** an action for approval, or **execute** within explicit limits.
 Ambiguous intent, weak evidence, [irreversible commitments](/concepts/#decision-reversibility), and material external effects should narrow that [authority](/concepts/#authority).
 
-The teammate reviewing the CSV export could give the agent this brief.
+Consider the [introduction's request](/chapters/introduction/) to show completed work first.
+In [Chapter 1's feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed), Friday's completion sits just outside the latest 20 events.
+An agent could sort those 20 and leave the page unchanged, or search the whole history for completions and put Friday's event at the top.
+Before changing the query, the agent can ask the person who requested the change a concrete question: “Should Friday's completion appear on the first page?”
+
+For the CSV export, the reviewer already knows which decisions the agent can make and can spell them out in the brief.
 
 > You may edit the CSV serializer and run its checks on synthetic events.
 > If the fix needs another field or changes who can export, stop and ask the export owner for approval.

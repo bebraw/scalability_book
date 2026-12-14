@@ -79,8 +79,13 @@ Start with a decision the result could change.
 Suppose a tracker displays the latest 20 events but downloads the whole history.
 Should the server return just the 20 events the reader needs?
 Keep concurrency fixed, grow the history and compare response bytes and [latency](/concepts/#latency) for both designs.
-Check the result too.
-A filter must still find an older matching event when the 20 newest events are all of another type, and the matches must appear in the promised order.
+
+Now filter the [same feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed) to show **only** completions, newest first.
+This time the reader wants to exclude other events, not just move them down the page.
+Friday's completion moves from position 21 to position 1 because all 20 newer events are starts.
+If the server takes the latest 20 events before applying the filter, it returns an empty page.
+That response might be the smallest and fastest of the run.
+Count it as a wrong result, even if it beats the deadline.
 
 Define the protocol before selecting a runner:
 

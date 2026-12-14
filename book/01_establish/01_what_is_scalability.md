@@ -41,7 +41,10 @@ The following is a hypothesis to test; its numbers are illustrative, not measure
 Here the pressure is **data volume**, while the client count and deployment stay fixed.
 The timer starts when a client sends a request and stops when it validates the response, before any browser rendering.
 Seed each history with known events so you can identify the latest 20 independently of the feed query.
-Even the fastest response fails the correctness check if an event is missing.
+Suppose Friday's last event records a completed task and 20 newer events all record tasks starting.
+With the newest event first, Friday's completion is in position 21.
+The first page should leave it out.
+If the page includes it at the expense of a newer event, even a response in 10 ms fails the check.
 A million events, a fifth client, or a database failure would each call for another test.
 
 ## Four pressures organize the course
