@@ -13,30 +13,23 @@ What would you measure before accepting the change?
 
 ## Implementation A — Work Activity Tracker
 
-In the course project, build the first version of the tracker with one agent using an approved large model.
-Record the revision you measured alongside the results so you can repeat the comparison later.
-The [Establish project specification](/project/establish/) defines the implementation and evidence requirements.
-If this is your first time using a coding agent, start with the [first working session](/project/establish/#your-first-session-with-a-coding-agent).
-Ask it to save one workspace, then restart the application and check what survived.
-Use its [team guidance](/project/establish/#team-focus-in-this-phase) to share the first build and baseline checks among the operator, challenger, and validator.
-Choose a domain interpretation, stack, and architecture that fit the [common contract](/concepts/#contract) and one question you want to investigate.
-Record the assumptions and [trade-offs](/concepts/#trade-off) that later builds should test.
-Follow the [shared transfer policy](/project/procedures/#start-each-implementation-fresh) when carrying material into those fresh implementations.
+In the [Establish project](/project/establish/), build the first version of the tracker with one coding agent using an approved large model.
+Before your [first session](/project/establish/#your-first-session-with-a-coding-agent), agree on a check you can run yourselves.
+For example, create a workspace, restart the test server with the same data store and look for the workspace in the list.
+If it survives, can a teammate point to the code that explains why?
+In your [session note](/project/establish/#team-focus-in-this-phase), explain how the check helped you decide whether to accept the change or ask for a correction.
 
 ### Instructor perspective — Carry the learning, not the code
 
-Building the application three times lets you compare development setups and see how growing domain knowledge changes your decisions.
-That learning is part of the course, even though it complicates causal attribution.
-
-Agents can make a fresh implementation inexpensive enough to abandon a weak product interpretation or architecture.
-Carry forward the permitted specifications, acceptance material, evidence, and lessons instead of protecting code merely because it took effort to produce.
-By the third build, you should be better able to judge both the application and the workflow that produced it.
+When you build the tracker three times, the first attempt changes what you know to ask for.
+If you lost a workspace on restart, you might specify what must survive before the next agent chooses how to store it.
+That [written lesson can travel to the next build](/project/procedures/#start-each-implementation-fresh) even though each implementation starts from scratch.
 
 ## Choose an implementation direction
 
 Which part of your tracker would you like to understand better?
-Here are three stacks a team could try with the same [shared behavior](/project/).
-You can adapt one or bring your own.
+Before settling on a familiar stack, consider one you would rarely choose.
+What could it teach you about the same [shared behavior](/project/)?
 
 - **Elixir, Phoenix LiveView and PostgreSQL.** How much browser code would we have to write ourselves to keep two people’s views in sync?
   Change an item in one browser and watch what updates in the other.
@@ -47,16 +40,6 @@ You can adapt one or bring your own.
 
 Share your tentative stack and question with the other teams.
 If several teams have the same idea, that’s a chance for someone to explore another direction and bring back a comparison.
-Use these prompts in the specification you already maintain.
-
-```text
-Product interpretation and intended user:
-One state or ownership boundary to keep visible:
-Language, persistence and supported run command:
-Hypothesis about this implementation:
-Observation that would challenge the hypothesis:
-First small check and evidence to retain:
-```
 
 Explain your stack choice in the starter’s first **Architecture Decision Record (ADR)**, `docs/adrs/ADR-001-stack.md`, even if you keep the supplied stack.
 If the agent calls a task too small for an ADR, ask what later work will depend on the choice.
@@ -64,3 +47,17 @@ Choosing how to store the first workspace affects every later write and belongs 
 Renaming a helper that opens the store is easy to reverse and can stay in the commit.
 Revisit your hypothesis after the first check and record any consequential change.
 To try the same judgment on real code, consider [whether to share the starter’s three servers](/chapters/friction/#would-you-share-these-three-servers).
+
+## What makes the first build a useful baseline?
+
+Could another team run the same check and tell whether the result changed?
+When you run the [shared baseline](/project/procedures/#shared-baseline-workload), keep the revision, data, workload and checks with the results.
+Then [investigate two limits](/project/establish/#investigate-two-limits):
+
+- **Using the application.** What might slow down first as the history grows?
+  For example, keep the number of readers fixed and check whether opening the same 20 entries transfers more data or takes longer.
+- **Changing the application.** Where might a new contributor need help?
+  If you asked them to add a new task state, how would they find every place that decides which transitions are allowed?
+
+For each prediction, what would make you reconsider?
+You can repeat the workload on your next two builds and compare your prediction about changing the code with the difficulties an independent reviewer actually encountered.
