@@ -60,6 +60,70 @@ The practical ceiling matters as much as the reading path.
 The shared event-tracking behavior should stay modest; only one scaling response is implemented and remeasured; and distributed infrastructure, extra product workflows, and broad visual polish are optional.
 When the available time becomes tight, reduce optional features and extension reading before weakening acceptance checks, measurement, recovery, review, or reflection.
 
+## Editorial review — 2026-12-14
+
+The strongest openings give the reader a decision to make: did the service get faster, should the browser retry, would a second agent help?
+The main gap is seeing how the answer to one question changes the next decision.
+
+1. **Carry the activity feed through the book.** Reuse the existing examples and let a finding from one chapter become the starting point for another.
+   See the first pass below.
+2. **Work through a decision in Chapter 9.** Answer the opening question twice: once for doubled traffic and once for monthly rule changes.
+   Give the reader the evidence before revealing the author's choice, including one result that would reverse it.
+3. **Show the cost of accepting an agent's work.** Walk through one correction in the supplied matched traces.
+   Compare elapsed time, active review, model use and accepted behavior where recorded.
+   Mark gaps and explain what a single pair cannot establish.
+4. **Quantify one sustainability trade-off.** Compare bytes transferred per correct feed read and total bytes over a day.
+   How much would demand have to grow to erase the saving?
+   Keep network traffic distinct from energy or emissions.
+5. **Give Chapter 3 a shorter first pass.** Trace the opening timeout puzzle through one checked operation and an interpretation of the baseline.
+   Point readers studying sustained demand to the arrival and recovery examples when they need them.
+6. **Support independent reading.** Keep each engineering decision understandable without the phase briefs.
+   Collect submission instructions at the chapter's project handoff and link to the owning brief.
+
+### First pass — Carry the activity feed through the book
+
+Draft the ending first.
+A team has a fast cached feed that fails when the cache stops.
+Should it keep the cache, use an indexed query alone, or maintain both paths?
+Ask what the team can defend today and what it needs to measure before traffic doubles.
+The [scaling chapter](03_compare/08_scaling.md) supplies a cache outage and a separate SQLite query plan.
+Neither tells us how fast the indexed application would be under doubled traffic.
+
+Keep one reader question in view: **Did I get the right 20 events for this workspace, in the promised order, soon enough?**
+Use the latest 20 as the original rule.
+Treat the [introduction's](00_introduction.md) completed-first request as a proposed change: does it reorder those 20 or select a different 20 from the whole history?
+Put a completed event just outside the original page so the two interpretations produce visibly different answers.
+
+Work these connections into existing examples.
+Give each return enough context to stand alone.
+
+- [1 — Scalability](01_establish/01_what_is_scalability.md): Keep the 1,000- and 10,000-event histories, four waiting clients, five minutes and 95% within 200 ms.
+  Preserve the separate requirement that every request finishes correctly.
+- [2 — Development](01_establish/02_scalable_development.md): After the CSV example, ask which event IDs an agent should expect for the proposed ordering.
+  Have the agent stop for a decision when the two interpretations disagree.
+- [3 — Benchmarking](01_establish/03_benchmarking.md): Reuse the older matching event to expose filtering after pagination.
+  Count wrong pages separately from slow ones.
+  Keep the client validation timer distinct from browser rendering time.
+- [4 — Architecture](02_challenge/04_architecture.md): Warm the cache under the old rule.
+  Change the rule and compare the cached IDs with the origin's result.
+  Which copy still needs to change?
+- [5 — Friction](02_challenge/05_friction.md): Extend the existing category example with an old event that has no category.
+  Check that it remains eligible with the filter off and that switching filters cannot reuse the wrong page.
+- [6 — Reality](02_challenge/06_reality.md): After the lost reply and retry, check the committed event count before inspecting the feed.
+  A duplicate in storage and a stale page call for different repairs.
+- [7 — Fleets](03_compare/07_agent_fleets.md): Give the two agents investigating the stale feed the same expected IDs.
+  Trace which finding changed the other agent's next action and how much review remained.
+- [8 — Scaling](03_compare/08_scaling.md): Return to the original workload before changing demand.
+  Separate the single-request speedup bound from the distribution across all reads.
+  Repeat the correctness check with the cache unavailable.
+- [9 — Recap](03_compare/09_recap.md): Choose a read path and a way to review the next rule change.
+  Name the owner, the strongest rejected alternative and the observation that would reopen the decision.
+
+Read the revised examples in sequence.
+Can a reader explain why a fast response might fail, why a correct response might still be too slow, and why the preferred design might change next month?
+Keep the running example illustrative and separate from the three fresh project builds.
+Label any invented results and preserve the existing course workload and submission requirements.
+
 ## Notes for further development
 
 - Preserve the traditional scalability thread explicitly.
