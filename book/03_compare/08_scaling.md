@@ -6,8 +6,9 @@ Choosing a response to that [pressure](/concepts/#pressure) starts with finding 
 
 ## Start with the pressure
 
-Return to the primary pressure you tested in Challenge and the correctness or recovery behavior you checked.
-Which limit did the workload expose, and what must still work after you change the system?
+Does the feed slow down when one reader opens a long history, or only when many readers open it at once?
+Try varying the history size and the number of readers separately.
+In both cases, check that the feed still returns the latest entries in the right order.
 :ref[table:scaling-response-patterns]{text="The table below"} connects common pressures to the contracts each response adds.
 
 | Pressure or failed assumption                               | Response pattern worth considering                                   | New obligation and evidence                                                                  |
@@ -53,8 +54,8 @@ To see whether users would benefit, repeat the workload and compare browser and 
 Also measure what the index costs in storage and write time. [SQLite query plan guide](https://sqlite.org/eqp.html)
 
 % Web edition only
-**Optional for teams.** If a request slows during your pressure experiment and a log or trace already records time spent inside it, match that duration to the browser or API timing for the same request.
-In your existing pressure record, say which explanation the pair supports and what you would check next.
+**Try it with a slow request of your own.** Match a browser timing to a server trace for the same request.
+How much of the wait can you account for, and where would you look for the rest?
 
 ### Prepare one scaling decision
 
@@ -63,11 +64,12 @@ If a request spends most of its time waiting for a connection, inspect the reque
 If they run the same query, an index could shorten their holding time and reduce the wait for the next request.
 Choosing between these explanations gives the team a prediction to check on the same workload.
 
-Each accepted work-item creation or transition must preserve its state change and matching activity event together.
-Queueing may defer derived summaries after that commit; a faster acknowledgment must not conceal a pending core operation.
+What if the team wants to speed up writes by moving work to a queue?
+Suppose a task manager promises that marking a task complete also records the change in its history.
+The application can save both together and update a dashboard count later.
+If it queues the history entry instead, a reader can see a completed task with no record of who finished it.
 % Web edition only
 For optional practice with a particular mechanism, the [course workspace](/downloads/labs/course-workspace.zip) contains `http-cache/` and `persisted-retry/` with fixed checks.
-Choose one when it answers your question; completing extra exercises is not an additional grading requirement.
 
 ## Name the saturation boundary
 
@@ -131,11 +133,6 @@ Explain your choice before checking the arithmetic.
 What would you still need to measure before recommending more workers?
 Connect the answer to [throughput](/concepts/#throughput), [latency](/concepts/#latency), and the assumptions of the chosen model.
 
-For the project, use one formal model to guide an application decision.
-State its assumptions and compare its prediction or bound with what you measure.
-When comparing development workflows, use the actual handoffs, elapsed time, effort and corrections to explain what delegation changed.
-A second model is optional when it helps answer a question about that work.
-
 ### Contention beyond Amdahl's bound
 
 Amdahl's fixed sequential share omits [coordination costs](/concepts/#contention) that grow with concurrency.
@@ -148,15 +145,16 @@ GitHub, Spotify, and Shopify each describe what their users experienced, how eng
 Several things can change at once in a production system, which limits how confidently a company can attribute an improvement to any one intervention.
 
 If a production case in :ref[table:documented-scaling-cases]{text="the table below"} resembles your workload, compare the symptoms and evidence before borrowing its response.
-Before borrowing Shopify's response, for example, check whether any of the tracker's workers keep doing expensive work after the client disconnects and whether that work can safely stop.
+For example, do your workers keep doing expensive work after the client disconnects?
+Which of those operations could you safely stop?
 
-| Production case                                                                                                                                                 | Observed pressure                                                    | Intervention described by the source                                     | Reported evidence                                                                    | Transfer question for the tracker                                     |
+| Production case                                                                                                                                                 | Observed pressure                                                    | Intervention described by the source                                     | Reported evidence                                                                    | Question for your application                                         |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | [GitHub Issues navigation](https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/) | Repeated page visits still paid network and rendering costs          | Persistent client cache, stale-while-revalidate, controlled preheating   | More React navigations became instant, with measured cache divergence                | Which repeated read can tolerate controlled staleness?                |
 | [Spotify podcast-video ingestion](https://engineering.atspotify.com/2026/7/content-ingestion-and-podcast-video-incident-report)                                 | Transcoding capacity saturated and queued publication work aged      | More capacity, work prioritization, earlier alerts, planned backpressure | Publication moved from minutes to hours during the incident                          | What does acceptance mean, and how will users see pending work?       |
 | [Shopify flash-sale request processing](https://shopify.engineering/17489012-what-does-your-webserver-do-when-a-user-hits-refresh) (2013)                       | Slow requests and browser refreshes consumed application-worker time | Detect and discard requests whose clients had already disconnected       | Tenfold spikes, full request queues, and client disconnects logged by nginx as `499` | Which work should be refused, cancelled, or shed before adding hosts? |
 
-::caption[Documented production pressures and the questions they raise for the project.]
+::caption[Production pressures and the questions to ask before adopting the same response.]
 ::label[table:documented-scaling-cases]
 
 > **Sustainability angle**
@@ -206,17 +204,17 @@ For a distributed read-write object in an asynchronous network, a network [parti
 **Linearizability** requires one operation order that respects real time: a read starting after a completed write must see that value or a later write.
 **Availability** requires every request to a non-failing node eventually to return a response allowed by the object's contract; it sets no latency bound.
 
-For the tracker, suppose Alice and Bob send different start commands for the same initial work item to regions that cannot communicate.
-If both regions accept the transition locally, both clients receive success even though the lifecycle permits only one initial-to-active transition.
+Suppose Alice and Bob each try to reserve the last seat on a flight through regions that cannot communicate.
+If both regions confirm the booking independently, both passengers have a reservation for the same seat.
 Reconciliation can repair stored state, but it cannot retract the success already observed by either client.
 A majority-quorum design can keep one accepted history by making the isolated minority delay or reject the request.
 
 Choose which operations may be stale, rejected, delayed, merged, compensated, or repaired without violating the domain.
 [Appendix B's CAP proof and partition lab](/appendices/advanced-web-boundaries/#partitions-and-replicated-state) develop the reasoning and compare the two policies.
 
-In some project themes, geography may matter very little.
-In others, a platform serving users or devices in different regions may need to consider latency, data residency, or regional failure.
-Justify multi-region architecture against the project's latency, availability, and operating requirements.
+Which requirement would justify running your application in several regions?
+Serving distant readers faster might only require distributing copies of public content.
+Accepting reservations during a regional outage also requires a way to decide who can sell each seat.
 
 ### Latency budget lab
 
@@ -256,9 +254,8 @@ Ask what pressure justifies the mechanism, why a simpler design is insufficient,
 
 ## Implement the smallest justified response
 
-A target diagram shows that a group can reason about a possible architecture.
-It does not yet show that the response works in the selected application, preserves required behavior, or moves the expected limit.
-Complete one bounded implementation experiment before finalizing the target design.
+Before redesigning an application, try one change that should move the limit you observed.
+What would convince you to keep the simpler design?
 
 ### Field note — Updating one dashboard panel without a full reload
 
@@ -276,38 +273,49 @@ If the change makes the application slower or harder to recover, that result can
 
 ## Prepare to be surprised
 
-Graceful degradation can keep part of the tracker useful under pressure.
-For example, it might pause an expensive summary refresh so users can still record activity.
+An application can degrade gracefully by pausing an expensive dashboard refresh so users can still record activity.
 Suppose submissions keep timing out after the refresh stops.
 What else can the person on call safely change?
 
 When a failure surprises the team, recovery depends on the options people can still exercise :citep[woods2018graceful].
 Rehearse a rollback while the system is healthy.
-Who can inspect recent changes and reach the deployment controls if the tracker is down?
+Who can inspect recent changes and reach the deployment controls if the application is down?
 After the rollback, check that previously accepted events are still there and that users can submit new ones.
 
 ## Would caching the feed help?
 
-::label[project-artifact]
-
-In the earlier feed example, request B spent 300 of its 400 ms running the query.
+In :ref[table:feed-request-timings]{text="the opening comparison"}, request B spent 300 of its 400 ms running the query.
 Suppose a team tries caching the result.
 If a cache hit eliminated all 300 ms and everything else took the same time, the request would still take 100 ms.
 Amdahl's Law puts the best possible speedup for that request at 400 / 100 = 4×.
-Cache lookups take time and some requests miss, so this bound gives the team a way to interpret its measurements.
+What would that mean for the slowest requests?
+
+Suppose 100 requests each took 400 ms before the change.
+Now 90 hit the cache and take 100 ms each.
+The other 10 miss and still take 400 ms each.
+Even ignoring lookup costs, the median falls to 100 ms while the 95th percentile stays at 400 ms.
+If the goal was to bring 95% of requests below 200 ms, the change falls short.
 
 The team replays the same sequence of feed reads and writes on both revisions, checking the time and the returned event IDs.
-Before stopping the cache, predict what the reader will see if the database is healthy: a slower feed with the same 20 events, or an error? What would each result tell you about whether the cache is required to serve a read?
+Before stopping the cache, predict what the reader will see if the database is healthy: a slower feed with the same 20 events, or an error?
 
-In this example, the team stops the cache. The feed returns an error, but a direct database query still returns the expected 20 event IDs in order. Fast cache hits have come at the cost of a new outage. If the team adds a fallback, repeat the cache-off run at the same request rate: can the database sustain those reads, and do readers get the right events?
+In this example, the feed returns an error even though a direct database query still returns the expected 20 event IDs in order.
+The cache has become a requirement for serving reads.
+If the team adds a fallback, repeat the test with the cache offline at the same request rate.
+Can the database sustain those reads, and do readers get the right events?
+
+## Project artifact
+
+For the course project, compare the three implementations under the same pressure.
+Use one formal model to guide an application decision and compare its prediction or bound with your measurements.
+Choose one implementation, make a small change and repeat the walkthrough and pressure test with the same data, workload and checks.
+Test a failure the change could introduce, then deploy the selected revision and rerun the shared baseline.
 
 The [Compare brief](/project/compare/#did-your-scaling-response-work) describes the before-and-after evidence, recovery check and deployed rerun for your chosen response.
-Link those results from C’s evidence index for the [final Compare hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+Link those results from the third implementation’s evidence index for the [final Compare hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Summary
 
-Choose a scaling response from the pressure and first binding limit.
-Use a suitable model to bound expectations and implement the smallest justified change.
-Repeat the common walkthrough and the selected pressure on the changed revision with the same fixture, workload, and checks as before.
-Then deploy that revision and rerun the shared baseline there.
-Judge both the improvement and the consistency, recovery, resource, and ownership costs it introduces.
+Two readers can wait just as long for different reasons.
+Find out where the time goes before choosing what to change.
+Then repeat the workload and ask who benefited, who still has to wait, and what happens when the new dependency fails.
