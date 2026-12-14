@@ -1,40 +1,69 @@
 # Observability and request tracing
 
-Suppose the slowest event submissions now take twice as long.
-Are those requests waiting for a database connection, or does the write itself take longer?
-Observability is the ability to investigate questions like this, even when you didn't anticipate the failure.
-Traces, metrics and logs provide the evidence.
+Two people check in at a conference.
+The server takes 48 ms to record one check-in and 286 ms to record the other.
+Did the second request spend the extra time waiting for a database connection or writing the event?
 
-[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/) helps generate, process and export telemetry to a backend for storage and visualization.
-Before opening a trace, which two durations would you compare to distinguish the explanations above?
+[Observability](/concepts/#observability) is the ability to investigate questions like this, even when you didn’t anticipate the problem.
+A latency metric can tell you how often check-ins are slow.
+A **trace** shows the steps recorded for one request.
+A log entry with the same trace ID can tell you what the application reported during one of those steps.
 
 ## Simulated OpenTelemetry trace lab
 
-The explorer traces the same operation as the [benchmark demonstration](/chapters/benchmarking/#simulated-benchmark-lab).
-Here, request B took 286 ms at the server.
-Select a span to inspect one timed step.
-Each span has its own ID and shares a trace ID with the other steps in the request.
-The [HTTP server span](https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span) measures this server's handling of the request; it does not include the complete client-observed request or browser interaction.
-It is the root in this simulation because no incoming parent context is modeled; in a distributed trace it may be a child of an upstream span.
-An SDK can batch several spans into one export request to a Collector.
+The explorer simulates three requests to `POST /events`.
+Where the [benchmark demonstration](/chapters/benchmarking/#simulated-benchmark-lab) summarizes many requests, here you can inspect one at a time.
+Each bar represents a **span**, a timed operation with its own ID.
+The [HTTP server span](https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span) covers the time the server spent handling the request.
+The shorter bars beneath it are child spans for work done during that interval.
+
+Compare **Request A** with **Request B**.
+Select **acquire connection** and **store event** in each trace.
+How much of the extra 238 ms can you account for with those two spans?
 
 {{ import "site/includes/otel-trace-demo.html" }}
 
-In B, acquiring a connection took 67 ms and storing the event took 184 ms.
-Storage is worth investigating first, but the duration alone tells us neither why it was slow nor how much time a fix would save.
-In request C's trace, find the failed attempt to store the event and the retry that succeeded.
-Then check the outcome of the whole request in the HTTP server span.
+### Where did the extra time go?
+
+Acquiring a connection took 5 ms in A and 67 ms in B, an increase of 62 ms.
+Storing the event took 24 ms in A and 184 ms in B, an increase of 160 ms.
+Together those steps account for 222 of the extra 238 ms, leaving 16 ms elsewhere in the request.
+
+We can add those two differences because the steps ran one after the other in both requests.
+Adding a parent span to its children would count the same time twice.
+For child spans that run in parallel, check the timeline for overlap before adding their durations.
+
+I’d look at the write first.
+Before changing the database, I’d compare more traces to see whether slow writes and long waits for connections tend to occur together.
+Could one request be holding a connection that another needs?
+
+### Can a successful request contain a failure?
+
+Select **Request C** and inspect the two attempts to store the event.
+What would you have missed if you had recorded only the HTTP response code?
+
+The first attempt reports `connection_timeout` after 82 ms.
+The second succeeds in 48 ms, and the server reports `201 Created` for the request as a whole.
+The trace shows two attempts.
+To check whether the application recorded exactly one check-in, look up the event in the authoritative store using the check-in’s identifier.
+
+### What should you instrument?
+
+[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/) provides tools for collecting and exporting traces, metrics and logs.
+Automatic HTTP instrumentation can give you the server span.
+To separate waiting for a connection from writing an event, instrument those operations separately.
+To measure how long someone at the door waits for confirmation, [time the interaction in the browser](/appendices/reproducible-environments/#read-two-durations-from-one-operation).
 
 :::details[Optional exercise — Trace a delay or failed attempt]
 
-Ask your model to instrument one operation in your own project and export spans to a local console or file.
-Keep the accepted behavior and workload fixed, then add one controlled delay or one fail-once dependency in a disposable setup.
-Retain the original and changed records, including the failed attempt, and check shared trace IDs, parent-child links and the timer boundary.
-Use an independent acceptance check to establish the operation's final outcome.
-A telemetry backend is unnecessary for this bounded check; the local delay does not establish the cause of an unrelated production incident.
+Choose an operation in your own project and export its spans to a local console or file.
+In a disposable setup, delay one step or make it fail once.
+Which span do you expect to change, and what should the user see?
+Repeat the same workload and compare the two traces.
+Within each trace, use the shared trace ID and the parent span IDs to follow the work.
+Check the final result independently of the trace.
 :::
 ::label[trace-a-delay-or-failed-attempt]
 
-Generic HTTP spans can often be produced automatically.
-To distinguish waiting for a connection from writing an event, instrument those operations separately.
-[Chapter 6](/chapters/reality/#use-runtime-evidence-during-repair) considers which observations can help an agent repair a failure.
+If you asked a coding agent to investigate the retry, which observation would you give it first?
+[Chapter 6](/chapters/reality/#use-runtime-evidence-during-repair) considers how that evidence can guide a repair.
