@@ -1,20 +1,27 @@
 # Advanced control boundaries in web applications
 
-The [Architecture chapter](/chapters/architecture/) introduces the decisions that every project faces.
-Start with [state and retries](#state-and-retries) for a change that must survive failure, [interface delivery](#interface-delivery) for a control a user acts on, or [HTTP contracts](#http-contracts) for a promise made to a client.
+Where would you look if a retry recorded the same action twice, a button appeared before it worked, or a cache returned the wrong page?
+Start with [state and retries](#state-and-retries), [interface delivery](#interface-delivery) or [HTTP contracts](#http-contracts), depending on what went wrong.
 
 ## State and retries
 
-Suppose a client times out while starting a work item.
-Trace the command across requests to the [transaction that records the transition](#preserve-durable-invariants-with-transactions).
-If several replicas can accept the write, examine [what happens when they lose contact](#partitions-and-replicated-state).
+Alice clicks **Start** on a task.
+One server records the change, but its reply never reaches her browser.
+The browser retries and a different server receives the request.
+What would that server need to know to return the original result without recording a second start?
 
 ### Stateless requests still depend on state
 
-Statelessness describes what a service needs to process one request, not whether the application remembers anything.
-The final `2026-07-28` revision of the Model Context Protocol (MCP) removes the initialization handshake and the Streamable HTTP `Mcp-Session-Id` header.
-Servers must not infer protocol context from earlier requests on the same connection; the core carries no protocol session across calls :citep[modelcontextprotocol2026spec].
-This is a versioned protocol example, not a requirement that the course project expose MCP or that older MCP traffic use the same design.
+A stateless server can process Alice’s retry without remembering an earlier conversation with her browser.
+It can still consult a shared database.
+Three identifiers answer different questions:
+
+- **Which task?** The task ID tells the server what to look up.
+- **Which attempt?** A new request ID lets the team trace the retry separately from the original request.
+- **Which action?** The browser sends the same command ID on both attempts so the server can recognize one click.
+
+None of these identifiers tells the server whether Alice may start the task.
+It must authenticate the caller and check access to the task on each request.
 
 :ref[table:continuity-designs]{text="The table below"} compares what a client carries forward and what the deployment must still provide.
 
@@ -26,38 +33,31 @@ This is a versioned protocol example, not a requirement that the course project 
 ::caption[Continuity designs and the deployment obligations they retain.]
 ::label[table:continuity-designs]
 
-An explicit handle moves continuity rather than deleting it.
-An application may select state from the authenticated principal and ordinary request parameters; when workflow state cannot be derived from them, a service can mint a handle and require later calls to return it.
-The service still has to store or reconstruct the referenced state and define its owner, lifecycle, concurrency rules, expiry, and cleanup.
-A handle is an address, not authorization: authenticate the caller, then authorize that principal to perform the requested operation on the referenced tenant or workspace on every request.
-If the state remains available only on the instance that minted the handle, affinity has merely moved behind a new identifier.
+The distinction matters for agent tools too.
+The `2026-07-28` revision of the Model Context Protocol (MCP) removed the initialization handshake and the Streamable HTTP `Mcp-Session-Id` header.
+Servers must not infer protocol context from earlier requests on the same connection :citep[modelcontextprotocol2026spec].
+An agent can still pass a workspace ID to a tool.
+If only the server that created the workspace can resolve that ID, the next call still depends on reaching that server.
 
-Retries add another state boundary.
-If a mutation commits but its response is lost, a retry may reach a different instance and apply the mutation again.
-Do not assume that a protocol request identifier makes a domain operation idempotent.
-Use an application-level command identifier or [idempotency](/concepts/#idempotency) key, bind it to the caller, handle, operation, and relevant arguments, and store the mutation and reusable result atomically in the [authoritative](/concepts/#state-authority) application state.
+### What survives a retry on another server?
 
-**State placement audit.** Assume two interchangeable server instances, `A` and `B`, share one application store.
-Alice's validated token identifies principal `alice` in tenant `T1` with `events:write`; creating a workspace grants her access to it.
-Bob's token identifies principal `bob` in the same tenant with the same scope, but he has no access to Alice's workspace.
-The server derives these identities from the validated tokens, not from client metadata or a resource handle.
+Suppose Alice’s first request carries command ID `C7`.
+The server saves the task’s new state, its activity event and the result for `C7` in [one transaction](#preserve-durable-invariants-with-transactions).
+The second server can now look up `C7` in the shared store, verify that the caller, workspace, operation and arguments match, and return the saved result.
+What would happen if the first server kept the result only in memory?
 
-1. Alice calls `create_workspace` and receives `W1`.
-2. Alice calls `record_event(W1, work_item_id=I42, command_id=C7, type=work_started)`; instance `A` commits the event, but the response stream breaks.
-3. The client retries on instance `B` with a new protocol request identifier and the same `C7`.
-4. Bob calls `record_event(W1, work_item_id=I42, command_id=C8, ...)`.
-5. The workspace is now `archived`, which makes it read-only.
-   Alice tries to record a new event for `I42` using command ID `C9`.
-   Predict the response and how many events these calls have added for that item.
+The second server could see that the task had started.
+It couldn’t tell from that fact alone whether Alice’s first attempt succeeded or someone else started the task.
+That distinction matters if the application promises to tell Alice whose action succeeded.
 
-For each request, record the authenticated principal and scope, authoritative state before the request, decision to apply, return, or reject, and the invariant or evidence supporting that decision.
-Design the flow so `C7` produces one event and its retry returns the original result, Bob cannot act merely by knowing `W1`, and the archived write returns a defined application error such as `workspace_archived` rather than silently recreating state.
-Finish by naming which information is carried by the client and which state remains authoritative on the server.
+Now suppose Bob has permission to record events elsewhere in the same organization but has no access to Alice’s workspace.
+Knowing its ID doesn’t let him write there.
+If the workspace is later archived and becomes read-only, even Alice’s **new** command should fail with a result such as `workspace_archived`.
+Across the original request, the retry and both rejected writes, the history should show one start.
 
 ### Distinguish HTTP method semantics from domain retry safety
 
-The [Pressure chapter's exercise](/chapters/reality/#exercise-pressure-retries) starts from the domain contract: inspect all promised effects of one logical command.
-HTTP adds standardized method semantics that clients and intermediaries can use.
+What can a client infer about retries from the HTTP method alone?
 In [RFC 9110, sections 9.2.1–9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2), **safe** means the client requests no state change, while **idempotent** means repeating the request preserves its intended server effect.
 
 | Method          | Safe? | Idempotent by method semantics? |
@@ -72,16 +72,19 @@ In [RFC 9110, sections 9.2.1–9.2.2](https://www.rfc-editor.org/rfc/rfc9110.htm
 Identical responses are unnecessary.
 For example, an API could return `204` after deletion and `404` on a retry because the resource is already absent; the intended removal still happened once.
 The RFC also permits incidental effects such as an access-log entry per request.
-The exercise's domain activity event is different: exactly one event for the transition is a promised application outcome.
+In Alice’s case, recording exactly one activity event for the transition is part of the promise to the user.
 
 A `POST` command can have an application-specific retry guarantee.
-For the tracker, one design binds a stable command key to the caller, workspace, operation, and relevant arguments, then atomically enforces that key with the state change, activity event, and reusable result.
-Specify conflicting payloads, key retention, and concurrent attempts as part of the contract.
-The key and HTTP method alone do not implement that guarantee; the state-placement audit above and [Appendix D's effect audit](/appendices/durable-workflows/#audit-the-effect-boundary) locate its enforcement.
+For Alice’s command ID to work as an [idempotency key](/concepts/#idempotency), the server must also handle two attempts arriving at once.
+If both check for `C7` before either saves it, what prevents both from applying the change?
+One option is to enforce uniqueness in the shared store as part of the transaction.
+Specify how long the server retains the result and what happens if a caller reuses the key with different arguments.
+[Appendix D](/appendices/durable-workflows/#audit-the-effect-boundary) follows a retry across a service boundary where the caller’s transaction cannot protect the receiver.
 
-**HTTP semantics check.** Explain whether each observation contradicts idempotency: a repeated deletion returns a different status; repeated completion adds another promised domain event; repeated retrieval adds an incidental access-log entry.
-For each, name the intended effect and distinguish it from the response or diagnostic record.
-Then explain what evidence a client would need before automatically retrying the application's `POST` command.
+**Try it with a request from your own application.**
+Which effects should happen once, and which records would you expect to see for every attempt?
+What would the client need to know before retrying automatically?
+The [retry exercise](/chapters/reality/#exercise-pressure-retries) lets you check that distinction on a task transition.
 
 ### Preserve durable invariants with transactions
 
@@ -96,6 +99,7 @@ The work-item lifecycle contains a useful transaction boundary.
 A successful transition changes the current state and records the corresponding activity event.
 If either write escapes alone, the activity feed and work item disagree.
 The same invariant is threatened when two requests make a decision from the same old state or when the application returns success before persistence is durable.
+If several replicas can accept the write, examine [what happens when they lose contact](#partitions-and-replicated-state).
 
 ### ACID transaction lab
 
