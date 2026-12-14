@@ -1,20 +1,20 @@
 # Establish — Build and measure a baseline
 
-Establish creates implementation A and a baseline for the later comparisons.
-Define what should remain true under pressure, build the common behavior through the approved large-model single-agent workflow, and record what the first implementation actually does.
+Your team’s activity feed feels slow on Monday mornings.
+An agent offers to cache the first page.
+What would you measure before accepting the change?
 
 ## From scalability claims to comparable evidence
 
-The three chapters form one progression:
-
-1. [What does scalability mean for web development?](/chapters/what-is-scalability/) identifies the maintained goal, relevant pressures, constraints, and evidence a scalability claim would need.
-2. [How can coding agents support scalable development?](/chapters/scalable-development/) treats the application and its development system as connected systems, with explicit constraints, validation, correction, and ownership.
-3. [How can we measure web applications and development workflows?](/chapters/benchmarking/) turns runtime behavior and the development process into a repeatable evidence baseline.
-
-Bind implementation A to a declared revision and evidence package so later comparisons can use recorded results.
+1. [What does scalability mean for web development?](/chapters/what-is-scalability/) Decide how long readers can wait and which entries they should see as the history grows.
+2. [How can coding agents support scalable development?](/chapters/scalable-development/) Give the agent a way to check the entries and decide when it should ask you about an ambiguous rule.
+3. [How can we measure web applications and development workflows?](/chapters/benchmarking/) Replay the same feed requests with and without the cache.
+   Count stale replies as well as slow ones, and record the work it took to verify the change.
 
 ## Implementation A — Work Activity Tracker
 
+In the course project, build the first version of the tracker with one agent using an approved large model.
+Record the revision you measured alongside the results so you can repeat the comparison later.
 The [Establish project specification](/project/establish/) defines the implementation and evidence requirements.
 If this is your first time using a coding agent, start with the [first working session](/project/establish/#your-first-session-with-a-coding-agent).
 Ask it to save one workspace, then restart the application and check what survived.

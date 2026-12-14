@@ -1,18 +1,22 @@
 # Challenge — Expose architectural assumptions
 
-Challenge examines the architecture behind implementation A, the cost of changing it, and the assumptions that fail under production pressure.
-Build implementation B afresh with a small-model single agent and compare its behavior and development effort with the baseline.
+Your team changes the activity feed to show completed work first.
+The database query returns the right entries, but some readers still see the old order.
+Where would you look before changing the query again?
 
 ## From hidden assumptions to comparable evidence
 
-The three chapters form one progression:
-
-1. [How does web architecture shape scalability?](/chapters/architecture/) separates responsibilities from locations, traces how web placement choices accumulated, and turns one implementation A decision into an architecture hypothesis.
-2. [How does development friction limit web projects?](/chapters/friction/) follows one browser-visible change across setup, code, contracts, validation, review, and deployment to expose where the project resists change.
-3. [Which web application assumptions fail under pressure?](/chapters/reality/) connects documented production failures, application signals, degradation, and recovery to assumptions that local correctness left untested.
+1. [How does web architecture shape scalability?](/chapters/architecture/) Follow a request from the browser to the database.
+   Which cache could answer it before it reaches the new query?
+2. [How does development friction limit web projects?](/chapters/friction/) Trace a small change through the code, tests and deployment.
+   Where could the old rule survive a release?
+3. [Which web application assumptions fail under pressure?](/chapters/reality/) Suppose a reader marks an item complete and the reply never arrives.
+   How would you distinguish a lost update from a stale view?
 
 ## Implementation B — Work Activity Tracker
 
+In the course project, build a second tracker from scratch with one agent using an approved small model.
+Compare its behavior and the effort it took to build with your first implementation, A.
 Use the [Challenge specification](/project/challenge/) and [shared transfer policy](/project/procedures/#start-each-implementation-fresh).
 Rotate the operator, challenger, and validator responsibilities using the [Challenge team guidance](/project/challenge/#team-focus-in-this-phase) to examine assumptions and compare B with A.
 Keep the common behavior, pressures, and reporting categories stable while testing a revised architecture hypothesis.

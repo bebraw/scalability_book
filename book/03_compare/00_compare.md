@@ -1,21 +1,22 @@
 # Compare — Evaluate workflows and scaling responses
 
-Implementations A and B expose what changed across two single-agent development systems, but they do not yet show what orchestration adds or costs.
-Build implementation C with a declared [agent fleet](/concepts/#agent-fleet) and run the primary pressure you selected in Establish.
-Compare C's result with the earlier records when choosing a target architecture and development workflow.
+Caching the activity feed cuts the wait for readers, but every change to the ordering rule now takes extra testing.
+Would you keep the cache if traffic doubled?
+What if traffic stayed flat and the rule changed every month?
 
 ## From orchestration to an evidence-based decision
 
-The three chapters form one progression:
-
-1. [When do agent fleets improve web development?](/chapters/agent-fleets/) grows one agent into a bounded fleet, makes authority and integration explicit, and treats failure correction as part of implementation C.
-2. [How should web applications respond to scaling pressure?](/chapters/scaling/) identifies approaching limits, applies formal models, and compares possible responses without treating a technique catalog as a design.
-3. [What do three agent-assisted implementations teach us about web scalability?](/chapters/recap/) connects the application, development, and agentic loops and turns the three evidence packages into a final decision.
-
-Complete Compare with implementation C and its fleet trace, a three-way application and workflow comparison, and a target design whose claims distinguish observation, inference, and proposal.
+1. [When do agent fleets improve web development?](/chapters/agent-fleets/) Would a second agent checking the cached result save review time or give you two reports to reconcile?
+2. [How should web applications respond to scaling pressure?](/chapters/scaling/) Find out how much traffic the cache keeps off the database and what happens when the cache goes offline.
+3. [What do three agent-assisted implementations teach us about web scalability?](/chapters/recap/) Choose a design and a way to review the next change.
+   What evidence would make you reconsider?
 
 ## Implementation C — Work Activity Tracker
 
+In the course project, build a third tracker with a declared [agent fleet](/concepts/#agent-fleet).
+Test C under the same pressure you chose in Establish and compare it with the two single-agent builds, A and B.
+Include the fleet trace and compare both the applications and the work it took to build them.
+In your proposed design, distinguish what you observed from what you inferred and what you still need to test.
 The [Compare project specification](/project/compare/) defines the third fresh implementation and its bounded fleet workflow.
 Use its [team guidance](/project/compare/#team-focus-in-this-phase) to rotate human responsibility for coordinating the fleet, challenging its decisions, and checking the integrated result.
 The common behavior, permitted acceptance material, pressures, and reporting categories remain stable while delegation, orchestration, authority allocation, integration, and fleet controls vary deliberately.

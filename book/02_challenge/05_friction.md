@@ -262,9 +262,9 @@ The whole-cycle exercise tests how a local speedup contributes to total effort; 
 
 ::label[record-one-evidenced-bottleneck]
 
-**Required for the [project friction report](/project/procedures/#friction-report).** Describe the first difficulty in your outgoing audit report and link the observation that shows where progress slowed. Return the report to the authors and submit it in the team’s [outgoing peer audit hand-in](/project/deadlines/#what-goes-in-each-hand-in). You don’t submit a separate answer to this exercise.
-
-Use the existing task, setup or change-probe record to identify one concrete blockage.
+Think back to the last change you made or reviewed.
+Where did progress first slow down, and what in the task record shows that?
+If you’re doing the course project, use your existing setup or change-probe record for the [required friction report](#project-artifact).
 You can use the prompts below to organize the evidence for that finding.
 
 ```text
@@ -282,8 +282,6 @@ For example, in an illustrative pair of accepted changes, 18 baseline person-min
 Neither number establishes future savings or a causal benefit from the intervention.
 Use your own linked observations and account for practice effects, configuration changes and ongoing maintenance.
 
-The required audits use [phase-specific probes](/project/procedures/#change-probe-protocol) with different product language but an equivalent vertical slice and acceptance burden.
-Compare their recorded outcomes under the common audit protocol, accounting for familiarity with earlier probes and any differences in conditions.
 If a choice became hard to reverse, what came to depend on it?
 How could the team check that a rollback worked?
 A checked improvement, unchanged or worse result, or justified follow-up can all support an honest friction finding.
@@ -291,13 +289,20 @@ A checked improvement, unchanged or worse result, or justified follow-up can all
 :::details[Optional exercise — Compare the same change in two implementations]
 
 Use the category filter from the opening example or choose another bounded request.
-Keep the request and acceptance check the same across implementations A and B. Where did the work differ, and how much of that difference might be due to familiarity with the task?
+Keep the request and acceptance check the same across both implementations.
+Where did the work differ, and how much of that difference might be due to familiarity with the task?
 :::
 ::label[compare-the-same-change]
 
 ## Project artifact
 
-Use the observations you already collected for the [project friction report](/project/procedures/#friction-report).
+The required audits use [phase-specific probes](/project/procedures/#change-probe-protocol) with different product language but an equivalent vertical slice and acceptance burden.
+Compare their recorded outcomes under the common audit protocol, accounting for familiarity with earlier probes and any differences in conditions.
+
+For the [project friction report](/project/procedures/#friction-report), describe the first difficulty in your outgoing audit report and link the observation that shows where progress slowed.
+Return the report to the authors and submit it in the team’s [outgoing peer audit hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+You don’t submit a separate answer to the exercise.
+
 If your team spent most of a change waiting for review, for example, the timing record can support investigating that wait.
 It takes another observation to establish whether a new review practice helped.
 

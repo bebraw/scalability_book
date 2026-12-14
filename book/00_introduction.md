@@ -36,12 +36,8 @@ They gave me less help deciding where the next change belonged.
 With [Thesis Journey Tracker](/case-studies/thesis-journey-tracker/), I kept the scope small enough to put a tool to work in my own thesis supervision.
 
 I wrote the chapters so you can consult them independently.
-In the course I run at Aalto University, the project gives you room to make mistakes on a small application and form your own judgment about working with agents.
-
-**What do I hand in?** Optional practice is for you: you can skip it, check an answer, or keep notes without sending them anywhere.
-For a required project task, write the result in the named phase record or link to it from the phase evidence index.
-For Aalto CS-E4770, one teammate submits the group’s technical work in the corresponding MyCourses assignment. Each student submits their own diary entries and assessment in the private portfolio assignment.
-Use the [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) to find what belongs in each submission. If your instructor assigns a practice activity for your course run, follow that assignment’s submission instructions.
+If you’re wondering why the feed still shows the old order, start with [where the application keeps copies of the data](/chapters/architecture/).
+If you’re wondering how to tell whether the cache was worth adding, start with [benchmarking](/chapters/benchmarking/).
 
 Terminology around coding agents and harnesses is still developing.
 The [concept reference](/concepts/) gives working definitions and sources.
@@ -56,9 +52,36 @@ I reviewed the arguments, checked how the text used its sources, and read the ma
 Measuring the effect of that collaboration on productivity or student learning would take a separate study.
 Readers can use the online edition's feedback tools to flag passages that still need work.
 
+## How the argument develops
+
+### [Establish — Build and measure a baseline](/parts/establish/)
+
+1. [What does scalability mean for web development?](/chapters/what-is-scalability/) Specify how quickly a growing feed must return the right entries and what evidence would convince you that it does.
+2. [How can coding agents support scalable development?](/chapters/scalable-development/) Follow an agent's change from the first instructions through review and correction.
+3. [How can we measure web applications and development workflows?](/chapters/benchmarking/) See how a load generator can hide the slowdown you set out to measure, and how counting completed tasks can mislead you about a development workflow.
+
+### [Challenge — Expose architectural assumptions](/parts/challenge/)
+
+4. [How does web architecture shape scalability?](/chapters/architecture/) Trace a request from the browser to the service that decides which data is current.
+5. [How does development friction limit web projects?](/chapters/friction/) Follow one optional category field from a browser form through storage, filtering, and deployment.
+6. [Which web application assumptions fail under pressure?](/chapters/reality/) Work through a lost response.
+   The user may be about to retry a write that already succeeded.
+
+### [Compare — Evaluate workflows and scaling responses](/parts/compare/)
+
+7. [When do agent fleets improve web development?](/chapters/agent-fleets/) Split a feature among agents and check that their changes work together.
+8. [How should web applications respond to scaling pressure?](/chapters/scaling/) Find the first limit under load, try one response, and measure the cost it introduces.
+9. [What do three agent-assisted implementations teach us about web scalability?](/chapters/recap/) Compare three ways to build the same application and decide which design and workflow you would use next.
+   Identify the result that would make you reconsider.
+
+The main chapters provide the shortest path through the argument.
+Let your current task or question guide deeper exploration through the [concept graph](/concepts/) and [curated starting points](/explore/).
+Each starting point has a URL you can give directly to your agent, with a scenario to investigate one question at a time; you can also work through it yourself.
+The [appendices](/parts/appendices/) preserve deeper evaluation methods, implementation details, security controls, and formal models for readers who need them.
+
 ## One application, three development systems
 
-In the [course project](/project/introduction/), you build the same [Work Activity Tracker](/project/) three times.
+In the [course project](/project/introduction/) I run at Aalto University, you build the same [Work Activity Tracker](/project/) three times.
 What users must be able to do through the browser stays much the same.
 You choose how to represent their work, where to store it, and how to serve it.
 Each phase starts with a fresh implementation.
@@ -84,29 +107,11 @@ If a change comes more easily this time, experience is one possible explanation.
 Your design, model, or tools may also have changed.
 The shared specification, acceptance checks, pressures, and reporting categories give you a way to examine which explanation fits the evidence you collected.
 
-## How the argument develops
+### What do I hand in?
 
-### [Establish — Build and measure a baseline](/parts/establish/)
-
-1. [What does scalability mean for web development?](/chapters/what-is-scalability/) Specify how quickly a growing feed must return the right entries and what evidence would convince you that it does.
-2. [How can coding agents support scalable development?](/chapters/scalable-development/) Follow an agent's change from the first instructions through review and correction.
-3. [How can we measure web applications and development workflows?](/chapters/benchmarking/) See how a load generator can hide the slowdown you set out to measure, and how counting completed tasks can mislead you about a development workflow.
-
-### [Challenge — Expose architectural assumptions](/parts/challenge/)
-
-4. [How does web architecture shape scalability?](/chapters/architecture/) Trace a request from the browser to the service that decides which data is current.
-5. [How does development friction limit web projects?](/chapters/friction/) Follow one optional category field from a browser form through storage, filtering, and deployment.
-6. [Which web application assumptions fail under pressure?](/chapters/reality/) Work through a lost response.
-   The user may be about to retry a write that already succeeded.
-
-### [Compare — Evaluate workflows and scaling responses](/parts/compare/)
-
-7. [When do agent fleets improve web development?](/chapters/agent-fleets/) Split a feature among agents and check that their changes work together.
-8. [How should web applications respond to scaling pressure?](/chapters/scaling/) Find the first limit under load, try one response, and measure the cost it introduces.
-9. [What do three agent-assisted implementations teach us about web scalability?](/chapters/recap/) Use the three builds to choose an architecture and a way of working.
-   Identify the result that would make you reconsider.
-
-The main chapters provide the shortest path through the argument.
-Let your current task or question guide deeper exploration through the [concept graph](/concepts/) and [curated starting points](/explore/).
-Each starting point has a URL you can give directly to your agent, with a scenario to investigate one question at a time; you can also work through it yourself.
-The [appendices](/parts/appendices/) preserve deeper evaluation methods, implementation details, security controls, and formal models for readers who need them.
+You can skip optional practice or keep your answers to yourself.
+If your instructor assigns an activity, follow their submission instructions.
+For required project work, record the result in the named phase record or link to it from the phase evidence index.
+In Aalto CS-E4770, one teammate submits the group’s technical work in MyCourses.
+Each student submits their own diary entries and assessment in a private portfolio.
+The [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) lists what goes in each submission.
