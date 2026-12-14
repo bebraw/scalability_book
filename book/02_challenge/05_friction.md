@@ -1,4 +1,4 @@
-# How does development friction limit web projects?
+# Why are simple changes sometimes so hard?
 
 A web application can become hard to change long before it runs out of capacity.
 A user asks for a filter on the activity page.

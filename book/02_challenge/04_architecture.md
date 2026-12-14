@@ -1,4 +1,4 @@
-# How does web architecture shape scalability?
+# Where should work happen and state live?
 
 Two people open a task tracker.
 One reads the latest activity while the other starts a task.

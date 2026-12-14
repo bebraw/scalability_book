@@ -1,4 +1,4 @@
-# What does scalability mean for web development?
+# What does it mean to scale?
 
 You mark a task complete and get an immediate confirmation.
 Your teammate opens the activity feed and waits ten seconds to see what changed.

@@ -50,7 +50,7 @@ for (const width of [390, 1024, 1440]) {
       await expect(contents).toBeInViewport({ ratio: 1 });
       await page
         .getByRole("main")
-        .getByRole("link", { name: /What does scalability mean/ })
+        .getByRole("link", { name: /What does it mean to scale\?/ })
         .click();
       await expect(page).toHaveURL("/chapters/what-is-scalability/");
     }

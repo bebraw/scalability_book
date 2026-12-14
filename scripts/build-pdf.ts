@@ -40,17 +40,17 @@ const groups = [
         "part",
       ),
       entry(
-        "1. What does scalability mean for web development?",
+        "1. What does it mean to scale?",
         "chapters/what-is-scalability",
         "build/chapters/what-is-scalability/index.html",
       ),
       entry(
-        "2. How can coding agents support scalable development?",
+        "2. Where do coding agents help?",
         "chapters/scalable-development",
         "build/chapters/scalable-development/index.html",
       ),
       entry(
-        "3. How can we measure web applications and development workflows?",
+        "3. What can a benchmark tell you?",
         "chapters/benchmarking",
         "build/chapters/benchmarking/index.html",
       ),
@@ -66,17 +66,17 @@ const groups = [
         "part",
       ),
       entry(
-        "4. How does web architecture shape scalability?",
+        "4. Where should work happen and state live?",
         "chapters/architecture",
         "build/chapters/architecture/index.html",
       ),
       entry(
-        "5. How does development friction limit web projects?",
+        "5. Why are simple changes sometimes so hard?",
         "chapters/friction",
         "build/chapters/friction/index.html",
       ),
       entry(
-        "6. Which web application assumptions fail under pressure?",
+        "6. What breaks in production?",
         "chapters/reality",
         "build/chapters/reality/index.html",
       ),
@@ -92,17 +92,17 @@ const groups = [
         "part",
       ),
       entry(
-        "7. When do agent fleets improve web development?",
+        "7. When are multiple agents better than one?",
         "chapters/agent-fleets",
         "build/chapters/agent-fleets/index.html",
       ),
       entry(
-        "8. How should web applications respond to scaling pressure?",
+        "8. Which bottleneck should you tackle first?",
         "chapters/scaling",
         "build/chapters/scaling/index.html",
       ),
       entry(
-        "9. What do three agent-assisted implementations teach us?",
+        "9. What would you build differently next time?",
         "chapters/recap",
         "build/chapters/recap/index.html",
       ),

@@ -1,4 +1,4 @@
-# How should web applications respond to scaling pressure?
+# Which bottleneck should you tackle first?
 
 Suppose a workspace feed takes longer to open as its history grows.
 From the browser, a request that spends a second waiting for a database connection can look just like one that spends a second running a query.

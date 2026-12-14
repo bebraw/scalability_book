@@ -632,7 +632,7 @@ test("the conversation picker immediately follows new discussions and retains a 
   const first = await start();
   await expect(picker).toHaveValue(first.id);
   await expect(picker.getByRole("option", { selected: true })).toHaveText(
-    /^\d.+ · How can we measure web applications and development workflows\?$/,
+    /^\d.+ · What can a benchmark tell you\?$/,
   );
   const second = await start();
   await expect(picker).toHaveValue(second.id);

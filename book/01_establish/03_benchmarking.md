@@ -1,4 +1,4 @@
-# How can we measure web applications and development workflows?
+# What can a benchmark tell you?
 
 After a software update, a dashboard shows that response times have fallen sharply.
 The support team hears from customers who never got a reply.

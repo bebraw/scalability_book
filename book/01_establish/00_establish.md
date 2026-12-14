@@ -6,9 +6,9 @@ What would you measure before accepting the change?
 
 ## From scalability claims to comparable evidence
 
-1. [What does scalability mean for web development?](/chapters/what-is-scalability/) Decide how long readers can wait and which entries they should see as the history grows.
-2. [How can coding agents support scalable development?](/chapters/scalable-development/) Give the agent a way to check the entries and decide when it should ask you about an ambiguous rule.
-3. [How can we measure web applications and development workflows?](/chapters/benchmarking/) Replay the same feed requests with and without the cache.
+1. [What does it mean to scale?](/chapters/what-is-scalability/) Decide how long readers can wait and which entries they should see as the history grows.
+2. [Where do coding agents help?](/chapters/scalable-development/) Give the agent a way to check the entries and decide when it should ask you about an ambiguous rule.
+3. [What can a benchmark tell you?](/chapters/benchmarking/) Replay the same feed requests with and without the cache.
    Count stale replies as well as slow ones, and record the work it took to verify the change.
 
 ## Implementation A — Work Activity Tracker

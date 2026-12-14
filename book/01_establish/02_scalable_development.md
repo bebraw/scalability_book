@@ -1,4 +1,4 @@
-# How can coding agents support scalable development?
+# Where do coding agents help?
 
 A coding agent can write a patch in less time than it takes a teammate to decide whether to merge it.
 How quickly the team can deliver changes depends on who can check the work, explain how it fits the application, and maintain it once it is accepted.

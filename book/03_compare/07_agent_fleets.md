@@ -1,4 +1,4 @@
-# When do agent fleets improve web development?
+# When are multiple agents better than one?
 
 One coding agent can implement a change while another independently tries to break it.
 The second agent earns its place if it catches a mistake worth the extra time spent handing off, checking, and repairing the work.

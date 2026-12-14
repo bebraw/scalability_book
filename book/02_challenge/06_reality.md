@@ -1,4 +1,4 @@
-# Which web application assumptions fail under pressure?
+# What breaks in production?
 
 The browser times out just after the server records an event.
 Should it [retry](/concepts/#retry)?

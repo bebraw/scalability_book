@@ -6,11 +6,11 @@ Where would you look before changing the query again?
 
 ## From hidden assumptions to comparable evidence
 
-1. [How does web architecture shape scalability?](/chapters/architecture/) Follow a request from the browser to the database.
+1. [Where should work happen and state live?](/chapters/architecture/) Follow a request from the browser to the database.
    Which cache could answer it before it reaches the new query?
-2. [How does development friction limit web projects?](/chapters/friction/) Trace a small change through the code, tests and deployment.
+2. [Why are simple changes sometimes so hard?](/chapters/friction/) Trace a small change through the code, tests and deployment.
    Where could the old rule survive a release?
-3. [Which web application assumptions fail under pressure?](/chapters/reality/) Suppose a reader marks an item complete and the reply never arrives.
+3. [What breaks in production?](/chapters/reality/) Suppose a reader marks an item complete and the reply never arrives.
    How would you distinguish a lost update from a stale view?
 
 ## Technical debt reduces optionality

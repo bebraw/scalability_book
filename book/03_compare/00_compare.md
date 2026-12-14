@@ -6,9 +6,9 @@ What if traffic stayed flat and the rule changed every month?
 
 ## From orchestration to an evidence-based decision
 
-1. [When do agent fleets improve web development?](/chapters/agent-fleets/) Would a second agent checking the cached result save review time or give you two reports to reconcile?
-2. [How should web applications respond to scaling pressure?](/chapters/scaling/) Find out how much traffic the cache keeps off the database and what happens when the cache goes offline.
-3. [What do three agent-assisted implementations teach us about web scalability?](/chapters/recap/) Choose a design and a way to review the next change.
+1. [When are multiple agents better than one?](/chapters/agent-fleets/) Would a second agent checking the cached result save review time or give you two reports to reconcile?
+2. [Which bottleneck should you tackle first?](/chapters/scaling/) Find out how much traffic the cache keeps off the database and what happens when the cache goes offline.
+3. [What would you build differently next time?](/chapters/recap/) Choose a design and a way to review the next change.
    What evidence would make you reconsider?
 
 ## Implementation C — Work Activity Tracker

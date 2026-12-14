@@ -56,22 +56,22 @@ Readers can use the online edition's feedback tools to flag passages that still 
 
 ### [Establish — Build and measure a baseline](/parts/establish/)
 
-1. [What does scalability mean for web development?](/chapters/what-is-scalability/) Specify how quickly a growing feed must return the right entries and what evidence would convince you that it does.
-2. [How can coding agents support scalable development?](/chapters/scalable-development/) Follow an agent's change from the first instructions through review and correction.
-3. [How can we measure web applications and development workflows?](/chapters/benchmarking/) See how a load generator can hide the slowdown you set out to measure, and how counting completed tasks can mislead you about a development workflow.
+1. [What does it mean to scale?](/chapters/what-is-scalability/) Specify how quickly a growing feed must return the right entries and what evidence would convince you that it does.
+2. [Where do coding agents help?](/chapters/scalable-development/) Follow an agent's change from the first instructions through review and correction.
+3. [What can a benchmark tell you?](/chapters/benchmarking/) See how a load generator can hide the slowdown you set out to measure, and how counting completed tasks can mislead you about a development workflow.
 
 ### [Challenge — Expose architectural assumptions](/parts/challenge/)
 
-4. [How does web architecture shape scalability?](/chapters/architecture/) Trace a request from the browser to the service that decides which data is current.
-5. [How does development friction limit web projects?](/chapters/friction/) Follow one optional category field from a browser form through storage, filtering, and deployment.
-6. [Which web application assumptions fail under pressure?](/chapters/reality/) Work through a lost response.
+4. [Where should work happen and state live?](/chapters/architecture/) Trace a request from the browser to the service that decides which data is current.
+5. [Why are simple changes sometimes so hard?](/chapters/friction/) Follow one optional category field from a browser form through storage, filtering, and deployment.
+6. [What breaks in production?](/chapters/reality/) Work through a lost response.
    The user may be about to retry a write that already succeeded.
 
 ### [Compare — Evaluate workflows and scaling responses](/parts/compare/)
 
-7. [When do agent fleets improve web development?](/chapters/agent-fleets/) Split a feature among agents and check that their changes work together.
-8. [How should web applications respond to scaling pressure?](/chapters/scaling/) Find the first limit under load, try one response, and measure the cost it introduces.
-9. [What do three agent-assisted implementations teach us about web scalability?](/chapters/recap/) Compare three ways to build the same application and decide which design and workflow you would use next.
+7. [When are multiple agents better than one?](/chapters/agent-fleets/) Split a feature among agents and check that their changes work together.
+8. [Which bottleneck should you tackle first?](/chapters/scaling/) Find the first limit under load, try one response, and measure the cost it introduces.
+9. [What would you build differently next time?](/chapters/recap/) Compare three ways to build the same application and decide which design and workflow you would use next.
    Identify the result that would make you reconsider.
 
 The main chapters provide the shortest path through the argument.

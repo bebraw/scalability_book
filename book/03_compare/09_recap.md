@@ -1,4 +1,4 @@
-# What do three agent-assisted implementations teach us about web scalability?
+# What would you build differently next time?
 
 It's Monday morning again.
 You open the [activity feed](/chapters/introduction/) to see what changed since Friday.
