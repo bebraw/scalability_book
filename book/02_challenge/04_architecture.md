@@ -1,10 +1,9 @@
 # How does web architecture shape scalability?
 
-One user opens the Work Activity Tracker to read recent events.
-Another marks an item as started.
-A nearby cache might answer the first request.
-To confirm the second, the application must record what changed.
-Where can the application handle each request, and which promises to users must still hold if the work moves?
+Two people open a task tracker.
+One reads the latest activity while the other starts a task.
+A nearby cache might serve the activity list without contacting the database.
+Who can confirm that the task has started, and what must happen before the application tells the user it succeeded?
 
 ## A conceptual model: separate roles from locations
 
@@ -51,9 +50,11 @@ The route and retry contract are examples; the project permits another interface
 
 % Web edition only
 For an optional implementation lab, open `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
-Here the receiver owns the effect and its receipt; the worker, like the browser above, is the caller. The worker keeps its own completion record.
+Here the receiver owns the effect and its receipt; the worker, like the browser above, is the caller.
+The worker keeps its own completion record.
 Predict what each side will have on disk if the worker stops after receiving confirmation but before recording completion.
-Implement the missing receiver function, then inspect both records before restarting the worker. Which record tells you whether the effect happened?
+Implement the missing receiver function, then inspect both records before restarting the worker.
+Which record tells you whether the effect happened?
 
 ### Automated consumers change demand and exposure
 
@@ -115,7 +116,9 @@ Application identity, continuity, and durable state still need explicit owners; 
 HTTP can carry several application interaction styles, including resource-oriented messages, hypermedia controls, GraphQL operations, and RPC calls.
 Each style distributes knowledge and change pressure differently between consumers and providers, but none removes the need to define representations, errors, retries, authorization, and compatibility.
 
-For the project, choose one minimal event-creation and event-query contract, then ask how it changes when requests are retried, devices go offline, workflow states evolve, or consumers need additional data.
+Suppose a phone goes offline just after sending a request to start a task.
+When it reconnects, how can it tell whether the first request succeeded?
+What would the server need to recognize a retry?
 [Appendix B](/appendices/advanced-web-boundaries/#choose-an-application-interaction-style) compares the interaction styles and contains annotated API exchanges and an executable HTTP example.
 
 ### Organizational boundaries shape application contracts
@@ -179,7 +182,10 @@ A teammate opens the bookmark tomorrow, after someone has created another item.
 Even if the URL preserves the filter, the new event belongs in the result.
 To reproduce yesterday's rows, what else would the tracker need to preserve?
 The HTTP specification illustrates the distinction with two identifiers, one for the current weather report and one for the report at a particular time. [RFC 9110 §6.4.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-6.4.2)
-Try the feed bookmark in two browser sessions in the Lecture 4 note. [Course diary starter](/diary/)
+
+Try this with a filtered list you use often.
+Open its URL in a second browser session with the same access.
+Which settings travelled with the link, and which did the first browser remember for you?
 
 _First Principles of the Web_ uses XSLT, a language for transforming XML, to turn selected data into a document.
 Chrome 158 disables its built-in XSLT processor by default, with temporary exceptions.
@@ -317,9 +323,12 @@ Which version does the reader see, and how much work does the origin do in each 
 Open `http-cache/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
 It supplies a local origin and browser page, leaving one conditional-response function to implement with your model.
 Predict body versions and origin-request counts, then inspect actual browser reuse and network 200/304 records.
-Suppose the browser shows the same body twice. Did it reuse a fresh copy without contacting the origin, or did it first ask the origin whether the copy was still valid? What would the origin log show for the second read in each case?
+Suppose the browser shows the same body twice.
+Did it reuse a fresh copy without contacting the origin, or did it first ask the origin whether the copy was still valid?
+What would the origin log show for the second read in each case?
 It focuses on private browser caching; shared caches and CDN behavior remain separate investigations.
-Use your practice time to update the specification and one decision record in the lab project. You can keep both there for your own reference.
+Use your practice time to update the specification and one decision record in the lab project.
+You can keep both there for your own reference.
 :::
 ::label[local-practice-http-caching]
 
@@ -345,13 +354,15 @@ If the prototype proves useful, its architecture, maintainability, and my abilit
 
 ### Make the implementation architecture reviewable
 
-By this point, you have already made architecture choices in implementation A, even if you did not yet have a complete vocabulary for them.
-The public project discussion should make those choices visible: different groups received the same behavioral specification but chose different stacks, boundaries, storage models, and request paths.
+Pick an action in an application you know and follow it from the browser to the code that decides whether to accept it.
+Can someone else find that decision from your architecture diagram?
 
-Keep the architecture diagram consistent with the [project harness](/chapters/scalable-development/#the-project-harness): global rules, feature contracts, decision records, and agent instructions should describe the same implementation.
+For example, a diagram might show a browser, an API and a database connected by arrows.
+If two people try to start the same task at once, which component prevents both attempts from succeeding?
+Point to the check that settles the race and the result each caller sees.
+If the browser simply disables the button after a click, what stops a second browser from submitting the same action?
 
-A component diagram can show that two boxes exist without explaining which one owns a decision.
-For the event workflow, the [ownership card](/project/procedures/#ownership-card) ties the diagram to the code that accepts a transition, the state it changes and the contract its callers rely on.
+Compare what you found with the instructions, contracts and decision records in the [project harness](/chapters/scalable-development/#the-project-harness).
 If another team owns a dependency, identify which changes you can make yourself and which require agreement.
 
 File size, fan-in, churn concentration, or a crowded directory can act as structural smoke alarms, but none proves that a split is correct.
@@ -386,24 +397,32 @@ Use the table to compare architectures without treating any option as a universa
 
 ## How fresh is the activity summary?
 
-::label[project-artifact]
-
 Suppose a team caches a workspace summary at the edge to reduce repeated database reads.
 They predict that a reader will see a newly started item in the active count within five seconds of an accepted write.
 
-One teammate opens the summary and sees three active items. Another starts a fourth.
-Six seconds after the application accepts the write, the same edge location still reports three. Before changing the cache lifetime, how would you tell whether the fourth item was ever stored or whether the summary is behind?
+One teammate opens the summary and sees three active items.
+Another starts a fourth.
+Six seconds after the application accepts the write, the same edge location still reports three.
+Before changing the cache lifetime, how would you tell whether the fourth item was ever stored or whether the summary is behind?
 
-The team reads the item from the authoritative database: it is active. The edge response at six seconds therefore missed the freshness target. That pair of observations does not yet tell the team whether the edge reused an old response or received an old count from upstream.
+The team reads the item from the authoritative database: it is active.
+The edge response at six seconds therefore missed the freshness target.
+That pair of observations does not yet tell the team whether the edge reused an old response or received an old count from upstream.
 If the origin already returns four and the edge is still serving its earlier response, a shorter cache lifetime is worth testing.
 On the next trial, warm the edge cache with the old count again.
 Start the timer when the write is acknowledged and record when a read from that edge first returns the updated count.
 A correct response by five seconds meets the target for that trial; seeing four for the first time at six seconds does not establish that it was visible by five.
 Measure how many more requests reach the database under the same read schedule.
 
-For the project, choose a prediction that matters to your own design.
-The [Challenge brief](/project/challenge/#apply-runtime-pressure) describes the pressure and correctness or recovery evidence to submit.
-Link your architecture hypothesis, ownership card and observed result from B’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+## Project artifact
+
+Think back to the class discussion of your first tracker (A).
+Which architectural decision would you revisit in your second build (B)?
+Use the [ownership card](/project/procedures/#ownership-card) to connect the decision to the code, the state it changes and the promise it makes to callers.
+Predict what will happen under pressure and [check the prediction](/project/challenge/#apply-runtime-pressure).
+Link your hypothesis, ownership card and observed result from B’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+
+The Lecture 4 note in the [course diary starter](/diary/) lets you try the [bookmark comparison](#what-does-a-feed-link-reproduce) with the tracker.
 
 ## Summary
 
