@@ -55,7 +55,8 @@ If diagnosis remained equally difficult or required more coordination, that woul
 
 The four accounts below were published by the organizations that experienced the incidents.
 They provide concrete timelines, observations, and recovery choices, but they are not controlled experiments or independent audits.
-Treat each reported number as evidence about that system and use the transfer question to decide what, if anything, applies to the event tracker.
+Treat each reported number as evidence about that system.
+Which assumption in the incident does your own application rely on?
 
 :::::::details[Optional exercise — Investigate an incident before reading its outcome]
 
@@ -145,7 +146,7 @@ The deployment tool had returned a staging build identifier among production bui
 :::::::
 ::label[investigate-an-incident]
 
-| Incident                                                                                                  | Failure chain                                                                                           | Assumption exposed                                                                      | First useful signal and recovery                                                                                          | Transfer question for the tracker                                               |
+| Incident                                                                                                  | Failure chain                                                                                           | Assumption exposed                                                                      | First useful signal and recovery                                                                                          | Question for your application                                                   |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | [Discord authentication outage](https://discord.com/blog/authentication-outage)                           | Zonal maintenance, a degraded disk, cold row caches, limited capacity, timeouts, and retries compounded | Zonal redundancy and a successful short test provided enough margin to continue         | HTTP success collapsed; downstream-service time and saturation led to load shedding while capacity returned               | Which optional actions can stop before retries overwhelm a shared dependency?   |
 | [GitHub database partition](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) | A network partition triggered failover, leaving writes in two data-center histories                     | Automated database failover would produce a topology the application could safely use   | Replication topology and faults exposed divergence; GitHub degraded features, failed forward, rebuilt, and drained queues | Which state must remain authoritative even if availability has to be reduced?   |
@@ -247,9 +248,7 @@ Record how much work was unfinished at the start and end of the window.
 Even in a stable system, a short window can count a request’s arrival and miss its completion.
 If arrivals outnumber completions, check whether the backlog keeps growing under sustained demand before concluding that the stage is overloaded.
 
-For the [Challenge project](/project/challenge/#apply-runtime-pressure), select one queue, pool, request path, or other conserved-work boundary in either A or B.
-Over the same observation window, estimate or measure average work in progress, completion rate, and average time inside that boundary.
-Explain whether the three averages fit `L = λW` and what the relationship leaves unexplained.
+If the dashboard starts timing when a worker picks up an event, which earlier timestamp would let you check whether the other thirteen seconds went into waiting?
 [Chapter 8's response guide](/chapters/scaling/#start-with-the-pressure) connects the pressure you identify to the operating obligations of each response.
 
 ## Recovery is part of the architecture
@@ -300,10 +299,19 @@ Read each record as evidence with a boundary; do not assume it establishes the c
 ::caption[An incident packet separating workload, waiting, attempts and applied effects.]
 ::label[table:incident-evidence-packet]
 
-Choose one point in the packet and write four short statements in your existing notes: a hypothesis, its supporting record, a plausible alternative, and the next observation that would distinguish them.
-Then propose one bounded response and name its new obligation.
-For example, limiting admitted work makes some rejection explicit; it does not create capacity or establish which requests should receive priority.
-Deduplication can prevent another duplicate under its key and transaction contract; it does not undo damage already committed.
+At `09:10`, the organizer asks whether the attendance count is safe to use again.
+What would you say?
+
+The four new check-ins each took effect once.
+That tells us how the fix handled those retries.
+It tells us nothing about whether the dashboard still counts all fourteen earlier attempts.
+If the dashboard counts distinct check-in IDs, it could already show the right total.
+If it counts every applied effect, those earlier attempts alone inflate the total by ten.
+Compare the dashboard with the event store for the same check-ins before deciding what to correct.
+
+Now look at `09:14`.
+Even if the count is right, how long are people at the door waiting for their check-ins to appear?
+Which observation would distinguish a delay in accepting a check-in from a delay in updating the dashboard?
 
 % Web edition only
 For optional execution, use `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) to inspect a failure after the effect but before the worker records completion.
@@ -316,27 +324,24 @@ Before revealing the worked answer, explain which promised effect your verdict d
 Then change one assumption: suppose the second record is only a diagnostic request log, while the contract's activity event is recorded once.
 Would your verdict change, and what makes those records different?
 
-## Challenge assumptions without changing the common core
-
-Implementation B should not be framed as “make the app bigger” or as an extension of implementation A.
-Repeat A's primary pressure against B using the same workload and procedure where practical, and investigate one bounded correctness or recovery case.
-Keep the required behavior stable across the two independent implementations.
-The broader catalog offers optional investigations within the phase budget:
-
-- many concurrent tenants, projects, groups, locations, or other domain instances,
-- tens or hundreds of thousands of users,
-- high and bursty event volume,
-- client retries and dependency failure,
-- eventual correctness where immediate accuracy is unnecessary,
-- and a deployment or configuration change that must be stopped or reversed.
-
-Explain which assumptions differ between implementations A and B and which remain shared.
-Use that diagnosis to choose and test a response in the [Scaling chapter](/chapters/scaling/).
-
 ## Activity and project evidence
 
-**How does another team’s tracker behave under the same workload as yours?** During Challenge, revisit the frozen Establish build your team audited and your own frozen A.
-Use separate checkouts for these investigations and keep both codebases out of your fresh B implementation.
+::label[challenge-assumptions-without-changing-the-common-core]
+
+**What changed between your two builds?**
+In the [Challenge project](/project/challenge/#apply-runtime-pressure), repeat the primary pressure from your first tracker (A) on your second (B).
+Keep the workload and procedure the same where practical and explain any differences.
+Test one assumption about B with a correctness or recovery check.
+You can use your engineering session for this.
+
+For one queue, pool or request path in A or B, measure average work in progress (`L`), completion rate (`λ`) and average time in the system (`W`) for the same work and time window.
+Check whether `L ≈ λW`.
+Were arrivals and completions balanced enough for the comparison?
+In your pressure record, propose one response to a limit you found and explain what you would now have to monitor or recover.
+
+**How does another team’s tracker behave under the same workload as yours?**
+After the Establish audit closes, revisit your frozen A and the frozen A you audited.
+Use separate checkouts and keep both codebases out of your fresh B implementation.
 If the assigned build is unavailable or cannot run, record the blocker and ask staff for another frozen build or a runnable reference.
 
 1. Pick one operation, such as reading a workspace summary.
@@ -344,7 +349,7 @@ If the assigned build is unavailable or cannot run, record the blocker and ask s
    Use the same machine where practical.
    Record the two revisions, successful responses, errors or timeouts, and a measure such as latency.
    Note any setup differences that could affect the result.
-2. Use an agent under the course’s tool and data policy to trace that operation in the unfamiliar code, read-only.
+2. In a separate session, ask the approved Challenge agent to trace that operation in the unfamiliar code, read-only, under the course’s tool and data policy.
    Check the agent’s explanation yourself against the cited code, a query trace or a focused rerun.
    For example, an agent might say a workspace summary is slow because its handler scans every work item.
    Check the query plan or trace for that request.
@@ -352,16 +357,15 @@ If the assigned build is unavailable or cannot run, record the blocker and ask s
    Even a confirmed scan leaves open how much of the measured delay it explains.
    Similar timings also deserve explanation.
    What can the measurement distinguish, and what remains uncertain?
-3. Write one short team entry in B’s evidence index, or link it there. Include the index in the team’s [final Challenge evidence](/project/deadlines/#what-goes-in-each-hand-in).
+3. Write one short team entry in B’s evidence index, or link it there.
+   Include the index in the team’s [final Challenge evidence](/project/deadlines/#what-goes-in-each-hand-in).
    Include the benchmark conditions and results, the explanation you checked, and one question or decision this raises for B.
    For your individual lecture reflection, you can cite the team entry in your private diary and explain which observation changed or supported your own judgment. [Challenge brief](/project/challenge/#benchmark-an-unfamiliar-implementation)
 
-In the existing A–B project pressure record, repeat the primary pressure and investigate one bounded correctness or recovery case, reusing the engineering session where appropriate.
-Apply Little's Law to one declared conserved-work boundary and connect a failed assumption or limit to a justified response and its new obligation.
-Use the same required acceptance core; further pressure scenarios are optional explorations.
-
 ## Summary
 
-Trace a failure from trigger and latent condition through propagation, user effect, and recovery.
-Use the first useful signal to locate the broken assumption and evaluate a response with its new obligations.
-Recovery must protect authoritative state and remain possible when ordinary tools fail; successful requests can resume before reconciliation and deferred work are complete.
+The browser timed out.
+Did the server record the event?
+Before retrying, find out how the application recognizes an operation it has already performed.
+After a fix, check both the next request and the work left behind by earlier ones.
+Which observation would convince you that users can trust the result again?
