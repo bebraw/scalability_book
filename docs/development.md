@@ -373,7 +373,8 @@ Assistant and account buttons occupy their final positions from first paint and 
 Without JavaScript, the header omits both controls.
 The theme picker is at the top of **Account & settings** and works while signed out or while account status is loading.
 Feedback sign-in is available from the same dialog and from a paragraph’s feedback control.
-Across the site, **Editorial tools** (shown as **Tools** on phones) groups the available actions, even when **Feedback overview** or **Edit page** is the only one. The header reserves its space from first paint; readers with no editorial actions do not see the button.
+Across the site, **Editorial tools** (shown as **Tools** on phones) groups the available actions, even when **Feedback overview** or **Edit page** is the only one.
+The header reserves its space from first paint; readers with no editorial actions do not see the button.
 The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the single-row chapter header at 1104 pixels, the 390-pixel homepage height budget, keyboard access and theme selection.
 
 ### Site footer
@@ -395,6 +396,9 @@ The homepage invites readers to try Chapter 3’s tail latency simulator and lin
 The demo gallery renders Explore and Practice as fragment links before its script runs.
 The script enhances the same controls with keyboard tab navigation and completion status.
 Shared practice links and the gallery remain usable without JavaScript.
+When a demo slider changes, keep the track, surrounding controls and following content in place.
+Reserve space for longer values and explanations at the available panel width, allowing text to wrap rather than clipping it.
+The slider check in `tests/e2e/demo-gallery.spec.ts` exercises the shared embeds at phone and desktop widths.
 The concept explorer reserves space for lookup from first paint and opens explicit graph (`?view=all`) and list (`?view=list`) links during parsing.
 If a reader selects a prediction before the simulator script loads, the run button becomes available at startup without a second selection.
 It features the first case study listed in `site.config.jsonc` and links to the complete collection at `/case-studies/`.

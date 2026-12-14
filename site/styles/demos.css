@@ -268,6 +268,11 @@
 .scaling-demo-tradeoff-step {
   grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.8fr);
 }
+.latency-demo .demo-summary b {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 4.5em;
+}
 .latency-demo-pair {
   display: grid;
   gap: 0.75rem;
@@ -286,7 +291,11 @@
 }
 .latency-demo-pair label:has(input[type="range"]) {
   align-items: center;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 3rem;
+}
+.latency-demo-pair output {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 .latency-demo-pair label:has(input[type="range"]) > span {
   grid-column: 1 / -1;
@@ -470,7 +479,7 @@
 }
 .saturation-boundary-summary span {
   align-items: center;
-  min-block-size: 2.8rem;
+  min-block-size: 2lh;
   display: flex;
 }
 .saturation-boundary-summary small {
@@ -567,6 +576,8 @@
   font-variant-numeric: tabular-nums;
   grid-row: span 2;
   line-height: 1;
+  min-inline-size: 4.6em;
+  text-align: end;
 }
 .saturation-boundary-pipeline {
   display: grid;
@@ -707,6 +718,7 @@
   line-height: 1.2;
 }
 .saturation-boundary-diagnosis {
+  container-type: inline-size;
   display: grid;
   gap: 0.7rem;
   padding: 0.8rem;
@@ -719,7 +731,20 @@
   line-height: 1.4;
   margin: 0;
   max-width: none;
-  min-block-size: 2.45rem;
+  min-block-size: 2lh;
+}
+@container (width < 35rem) {
+  .prose .saturation-boundary-diagnosis > p {
+    min-block-size: 3lh;
+  }
+}
+@container (width < 24rem) {
+  .prose .saturation-boundary-diagnosis > p {
+    min-block-size: 5lh;
+  }
+}
+[data-saturation-boundary-signal] {
+  min-block-size: 2lh;
 }
 .saturation-boundary-diagnosis dl {
   display: grid;
@@ -1632,6 +1657,7 @@
 }
 .benchmark-demo-controls {
   align-content: start;
+  container-type: inline-size;
 }
 .prose .benchmark-demo-eyebrow {
   color: var(--muted);
@@ -1722,6 +1748,11 @@
   font-weight: 850;
   min-height: 2.65rem;
   padding: 0.65rem 0.8rem;
+}
+@container (width < 17rem) {
+  .prose [data-demo-anchor] .benchmark-demo-run {
+    min-block-size: calc(2lh + 1.3rem + 2px);
+  }
 }
 .benchmark-demo-run:not([disabled]):hover {
   filter: brightness(1.08);
@@ -4391,7 +4422,7 @@
   align-items: center;
   display: grid;
   gap: 0.55rem;
-  grid-template-columns: auto minmax(5rem, 1fr) minmax(4.5rem, auto);
+  grid-template-columns: auto minmax(5rem, 1fr) 5.5rem;
   padding: 0.62rem 0.72rem;
 }
 .cache-control-lab-age > span,
@@ -4528,7 +4559,7 @@
   text-align: right;
 }
 .cache-control-lab-route {
-  align-items: center;
+  align-items: stretch;
   display: grid;
   gap: 0.45rem;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
@@ -4579,6 +4610,7 @@
   border-color: var(--cache-fresh);
 }
 .cache-control-lab-route > i {
+  align-self: center;
   border-block-start: 1px dashed var(--border);
   display: block;
   position: relative;
@@ -4593,6 +4625,7 @@
   top: -0.2rem;
 }
 .cache-control-lab-decision {
+  container-type: inline-size;
   margin-block-start: 0.65rem;
 }
 .cache-control-lab-decision .cache-control-lab-panel-heading {
@@ -4600,11 +4633,31 @@
   gap: 0.4rem 0.75rem;
 }
 .cache-control-lab-decision ol {
+  align-content: start;
   display: grid;
   gap: 0;
   list-style: none;
   margin: 0;
+  /* The origin path needs a third step even when a fresh hit only needs two. */
+  min-block-size: 10.75rem;
   padding: 0;
+}
+@container (width < 29rem) {
+  .cache-control-lab-decision .cache-control-lab-panel-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .cache-control-lab-decision ol {
+    min-block-size: 12rem;
+  }
+}
+@container (width < 20rem) {
+  [data-cache-decision-code] {
+    min-block-size: 2lh;
+  }
+  .cache-control-lab-decision ol {
+    min-block-size: 14rem;
+  }
 }
 .cache-control-lab-decision li {
   align-items: start;
@@ -4778,7 +4831,7 @@
     border-inline-start: 0;
   }
   .cache-control-lab-age {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr 5.5rem;
   }
   .cache-control-lab-age input {
     grid-column: 1 / -1;
@@ -4796,6 +4849,9 @@
   }
   .cache-control-node strong {
     margin-block-start: 0;
+  }
+  .cache-control-node small {
+    min-block-size: 2lh;
   }
   .cache-control-lab-route > i {
     border-block-start: 0;
@@ -5440,6 +5496,7 @@
 
 .law-demo-workspace {
   border-inline-start: 1px solid var(--border);
+  container-type: inline-size;
   display: grid;
   gap: 1rem;
 }
@@ -5500,6 +5557,7 @@
   font-family: var(--font-serif);
   font-size: clamp(1rem, 2.2vw, 1.35rem);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   margin: 0.2rem 0 0;
   white-space: nowrap;
 }
@@ -5512,7 +5570,35 @@
   line-height: 1.52;
   margin: 0;
   max-width: none;
+  min-block-size: calc(var(--reading-lines, 2) * 1lh + 1.44rem);
   padding: 0.72rem;
+}
+
+/* Reserve space for changing explanations without clipping larger text. */
+.law-demo-lusser,
+.law-demo-usl {
+  --reading-lines: 4;
+}
+.prose :is(.law-demo-lusser, .law-demo-usl) .law-demo-verdict {
+  min-block-size: calc(2lh + 1.6rem + 2px);
+}
+@container (width < 36rem) {
+  .law-demo-reading {
+    --reading-lines: 3;
+  }
+  .law-demo-lusser .law-demo-reading,
+  .law-demo-usl .law-demo-reading {
+    --reading-lines: 6;
+  }
+}
+@container (width < 24rem) {
+  .law-demo-reading {
+    --reading-lines: 4;
+  }
+  .law-demo-lusser .law-demo-reading,
+  .law-demo-usl .law-demo-reading {
+    --reading-lines: 8;
+  }
 }
 
 .law-demo.is-law-warning .law-demo-reading {
@@ -5647,6 +5733,8 @@
 }
 
 .lusser-chart-heading strong {
+  min-inline-size: 6ch;
+  text-align: end;
   color: var(--law-accent);
   font-family: var(--font-serif);
   font-size: 1.05rem;
@@ -5778,6 +5866,17 @@
   }
 }
 
+@container (width < 37rem) {
+  [data-lusser-step-equation] {
+    min-block-size: 2lh;
+  }
+}
+@container (width < 17rem) {
+  .law-demo-lusser .law-demo-reading {
+    --reading-lines: 10;
+  }
+}
+
 .amdahl-timeline {
   background: color-mix(in srgb, var(--bg) 78%, var(--panel));
   border: 1px solid var(--border);
@@ -5791,7 +5890,8 @@
   align-items: center;
   display: grid;
   gap: 0;
-  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  grid-template-columns: 10ch minmax(0, 1fr) 8ch;
+  font: var(--demo-font-label) var(--font-mono);
   min-block-size: 1.5rem;
 }
 
@@ -5812,6 +5912,7 @@
 .amdahl-parallel > strong {
   color: var(--text);
   padding-inline-start: 0.5rem;
+  text-align: end;
 }
 
 .amdahl-baseline i,
@@ -5842,7 +5943,8 @@
 .amdahl-legend {
   display: flex;
   gap: 1rem;
-  padding-inline-start: 4rem;
+  font: var(--demo-font-label) var(--font-mono);
+  padding-inline-start: 10ch;
 }
 
 .amdahl-legend span {
@@ -5959,15 +6061,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .amdahl-baseline,
-  .amdahl-parallel {
-    grid-template-columns: 3.6rem minmax(0, 1fr) auto;
-  }
-
   .amdahl-legend {
     flex-direction: column;
     gap: 0.25rem;
-    padding-inline-start: 3.6rem;
   }
 
   .lusser-equations {

@@ -5,6 +5,48 @@ import { exercises } from "../../shared/exercises.ts";
 import AxeBuilder from "@axe-core/playwright";
 
 test.describe("demo showcase", () => {
+  test("moving sliders keeps tracks and following content in place", async ({
+    page,
+  }) => {
+    await page.goto("/demos/");
+    await page.evaluate(async () => {
+      document
+        .querySelectorAll<HTMLDetailsElement>(
+          '[data-demo-anchor] details:has(input[type="range"])',
+        )
+        .forEach((details) => (details.open = true));
+      await document.fonts.ready;
+    });
+    const sliders = page.locator('[data-demo-anchor] input[type="range"]');
+    await expect(sliders.first()).toBeVisible();
+    for (const width of [1280, 900, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const shifts = await sliders.evaluateAll((inputs) => {
+        const changes = new Set<string>();
+        for (const input of inputs as HTMLInputElement[]) {
+          const demo = input.closest("[data-demo-anchor]")!;
+          const original = input.value;
+          const measure = () => {
+            const box = demo.getBoundingClientRect();
+            const track = input.getBoundingClientRect();
+            return [box.height, track.top - box.top, track.left, track.width];
+          };
+          const before = measure();
+          for (const value of [input.min, input.max, original]) {
+            input.value = value;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            const after = measure();
+            if (after.some((size, i) => Math.abs(size - before[i]!) > 1)) {
+              changes.add(`${demo.id} at ${value}: ${before} → ${after}`);
+            }
+          }
+        }
+        return [...changes];
+      });
+      expect(shifts, `Viewport: ${width}px`).toEqual([]);
+    }
+  });
+
   test("every defined exercise appears exactly once", async ({ page }) => {
     await page.goto("/demos/");
     const renderedIds = await page
