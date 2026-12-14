@@ -64,18 +64,28 @@ Looking at the work behind one useful result makes that cost easier to see.
 
 ## Turn comparison into a decision
 
-By the third implementation, the team knows to ask questions it may never have thought of during the first.
-That makes it hard to credit a faster change to the model, the fleet, or the architecture alone.
-It also tells us something worth carrying forward: the team has learned where a plausible solution can go wrong.
+In the [course project](/chapters/introduction/#one-application-three-development-systems), teams build the same application three times from scratch.
+They work first with one agent using a large model, then with one using a smaller model, and finally with a fleet of agents.
+The code starts fresh each time, but the people don’t.
 
-I would be inclined to keep the simpler feed query if it still met the reader's needs and we expected the ordering rules to change every month.
-I would reconsider if the history grew and readers began to wait.
-Even then, [Chapter 8's two equally slow requests](/chapters/scaling/#where-did-the-feed-request-spend-its-400-ms) would give me pause.
-One spent most of its time running the query, the other waiting for a database connection.
-Only one of those timings tells me the query itself was slow.
+Think of a change you’ve had to make twice.
+What did you know to check the second time?
+Once you’ve seen a completion disappear from a feed, you might think to put one just outside the first page before an agent writes a line of code.
+That makes it hard to credit a faster change to the model, the fleet, or the architecture alone.
+
+If the ordering rules changed every month and the query alone still served readers on time, I’d keep the simpler design.
+There would be one fewer place for an old rule to survive.
+
+What if traffic doubled instead?
+I’d try the same mix of reads and writes at twice the rate before adding a cache.
+Recall the [two requests that each took 400 ms](/chapters/scaling/#where-did-the-feed-request-spend-its-400-ms).
+One spent most of that time running the query, the other waiting for a database connection.
+If the same expensive query kept running for many readers, I’d try reusing its result.
+If requests held connections while waiting for another service, I’d first ask whether they could release those connections sooner.
 
 The same caution applies to choosing how to work.
-An **observation** might be that the reviewer caught the missing completion in C.
+Suppose the second agent caught the missing completion in the third build.
+That’s an **observation** we could check against the review record.
 Crediting the fleet for making the mistake easier to find is an **inference**.
 Keeping an independent reviewer for the next change is a **proposal**.
 I can act on that proposal and still be curious about what a single agent with the same example would have caught.
@@ -87,7 +97,7 @@ I can act on that proposal and still be curious about what a single agent with t
 ::label[build-the-evidence-matrix]
 
 The [Compare brief](/project/compare/#final-comparison) uses this matrix to bring together the team's existing evidence.
-Each row can link to the relevant records for A, B and C, with `not measured` where evidence is missing.
+Each row can link to the relevant records for the large-model agent (A), the small-model agent (B) and the fleet (C), with `not measured` where evidence is missing.
 
 | Evidence dimension             | What the three builds can tell us                                             |
 | ------------------------------ | ----------------------------------------------------------------------------- |
