@@ -1,5 +1,9 @@
 ## Chapter purpose
 
+- Let the reader revisit Monday's feed and notice what they would ask now.
+  Keep this a reflective ending rather than a new worked assignment.
+- Retain the evidence matrix as a course reference linked from Compare.
+  Leave submission instructions in the brief.
 - Reconnect the main ideas of the book.
 - Help students explain what changed between implementations A, B, and C.
 - Turn the final project discussion into evidence-based reflection.
