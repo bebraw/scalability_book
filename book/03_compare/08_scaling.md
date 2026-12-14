@@ -245,8 +245,14 @@ Ask what pressure justifies the mechanism, why a simpler design is insufficient,
 
 > **Sustainability angle**
 >
-> Retaining raw data, precomputing summaries, and reserving peak capacity consume resources even when they protect a useful goal.
-> State that goal and measure the recurring cost.
+> Suppose the [activity feed](/chapters/benchmarking/#benchmark-to-test-a-claim) returns the same 20 events in the same order with half the data: 10 kB per read instead of 20 kB.
+> At 10,000 reads a day, that cuts daily response traffic from 200 MB to 100 MB.
+> How much can demand grow before the saving disappears?
+>
+> At 20,000 reads a day, the smaller responses add up to the original 200 MB.
+> At 30,000, they add up to 300 MB.
+> Each read still transfers half as much, even as the daily total rises by 50% over the original.
+> These figures tell us how much data the server sent, not how much energy it used or what emissions resulted.
 
 ## Implement the smallest justified response
 
