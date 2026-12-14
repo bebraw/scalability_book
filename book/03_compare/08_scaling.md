@@ -294,7 +294,8 @@ Suppose 100 requests each took 400 ms before the change.
 Now 90 hit the cache and take 100 ms each.
 The other 10 miss and still take 400 ms each.
 Even ignoring lookup costs, the median falls to 100 ms while the 95th percentile stays at 400 ms.
-If the goal was to bring 95% of requests below 200 ms, the change falls short.
+Only 90% of requests finished within 200 ms, short of the [feed’s 95% target](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
+Even if all 100 had met the deadline, we’d still need to check that each returned the right events in order.
 
 The team replays the same sequence of feed reads and writes on both revisions, checking the time and the returned event IDs.
 Before stopping the cache, predict what the reader will see if the database is healthy: a slower feed with the same 20 events, or an error?

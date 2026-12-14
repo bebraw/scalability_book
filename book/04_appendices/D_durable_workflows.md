@@ -1,8 +1,9 @@
 # Durable workflows and retry-safe effects
 
-Use this appendix when an asynchronous operation spans several steps, must survive process failure, or can repeat an external side effect.
-The [Scaling chapter](/chapters/scaling/) keeps the essential design warning: durable coordination does not make external effects exactly-once.
-This appendix develops explicit state machines, replay-based workflows, [retry](/concepts/#retry) boundaries, [idempotency](/concepts/#idempotency), compensation, cancellation, and operator evidence.
+A subscriber sees a notification in their inbox.
+The worker that sent it crashes before recording the delivery.
+When the worker restarts, its list of unfinished jobs still includes that notification.
+Should it send it again?
 
 ## Durable execution preserves coordination progress
 
@@ -12,15 +13,19 @@ A replay-based workflow engine instead persists scheduling decisions and task re
 In the replay-based design, calls to databases, APIs, models, and tools sit behind external-work boundaries; replay reuses results that reached workflow history rather than issuing those calls again :citep[burckhardt2021durablefunctions].
 
 [Durable orchestration](/concepts/#durable-workflow) does not guarantee exactly-once external effects.
-Suppose the worker sends a subscriber webhook for event `E42`, the receiver accepts it, and the worker crashes before recording completion.
-A timeout and retry may send the webhook again.
+Suppose the worker delivers the notification by sending a webhook for event `E42` to the subscriber’s service.
+From the worker’s records alone, a crash just before sending looks the same as a crash just after the receiver accepts the webhook.
+Skipping the [retry](/concepts/#retry) risks losing the notification in the first case.
+Retrying risks a duplicate in the second.
 Temporal documents this boundary explicitly for Activities: an Activity may be retried and should therefore tolerate repeated execution, and a stable business idempotency key enforced by the called service is one way to make a non-idempotent effect safe to repeat :citep[temporal2026activitydefinition].
 The caller must reuse that key across attempts, and the called service must apply the effect and record the key atomically.
 The receiver may get two requests for `E42` even when it applies the effect only once.
 If it cannot recognize the retry, it may apply the effect a second time.
 Identify what an operator could compensate or repair if that happens.
 
-For the event project, the event store remains [authoritative](/concepts/#state-authority) for domain events, while state-machine state or workflow history records coordination progress.
+The event store is [authoritative](/concepts/#state-authority) for whether `E42` happened.
+The workflow history tells you what the worker recorded.
+Only the subscriber’s service can confirm what reached its inbox.
 Bound total retry time and resource cost, classify permanent errors, and expose terminal states.
 Cancellation is a request to stop: it may not preempt an in-flight external effect and does not by itself undo one that already completed.
 Every approach adds durable state and operational ownership; replay-based engines also require replay-compatible code evolution and management of history growth and retention.
@@ -58,12 +63,17 @@ It demonstrates how one bounded retry contract behaves; it does not establish th
 For actual process and SQLite records, open `persisted-retry/README.md` in the optional [course workspace](/downloads/labs/course-workspace.zip).
 The supplied receiver, worker and interruption harness leave one atomic receiver operation to implement with your model.
 Predict the ledger counts, interrupt the worker, restart both processes and compare stable versus fresh retry keys.
-Use your practice time to update the specification and record one consequential decision in the lab project. You can keep both there for your own reference.
+Use your practice time to update the specification and record one consequential decision in the lab project.
+You can keep both there for your own reference.
 :::
 ::label[local-practice-persisted-retry]
 
 ## Audit the effect boundary
 
-The critical question is not only whether the workflow resumes.
-Identify the last durable coordination fact, the external effect that may already have occurred, the stable identity reused across attempts, the component that enforces deduplication, and the terminal state exposed to an operator.
-If two requests can produce two effects, record the possible second effect and explain how an operator could detect it and what they could repair.
+Pick an operation in your own application that calls another service.
+Imagine the caller stops just after the other service acts.
+Which record would tell you what happened, and could you look it up after a restart?
+
+For the notification, a delivery key identifies one intended delivery of `E42` to one subscriber.
+With that same key and [atomic deduplication](/concepts/#idempotency) at the receiver, the worker can retry and recover the original result without adding another inbox entry.
+If the receiver offers neither a way to look up the result nor a way to recognize a retry, what would you show an operator before asking them to resend?

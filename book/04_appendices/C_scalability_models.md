@@ -1,7 +1,9 @@
 # Formal scalability and reliability models
 
-Use this appendix when a scaling or workflow decision needs more than the introductory [Little's Law](/chapters/benchmarking/#check-measurements-against-a-model) or [Amdahl's Law](/chapters/agent-fleets/#amdahl-s-law-and-the-sequential-bottleneck) treatment in the main chapters.
-The models below expose two different ways that adding work can reduce success: serial [reliability](/concepts/#reliability) compounds across critical steps, while [contention](/concepts/#contention) and coordination can flatten or reverse throughput gains.
+A team lets more requests use the database at once, yet fewer queries finish each second.
+Where did the extra work go?
+[Little’s Law](#derive-averages-from-one-observation-window) can help you check how long queries spend in the system.
+The [contention curve](#contention-curve-lab) shows how workers competing for the same resources can slow one another down.
 
 ## Author perspective — Use models to see the limits
 
@@ -56,7 +58,8 @@ Times are seconds on the same clock; the boundary includes both waiting and proc
 ::label[table:queue-observation-record]
 
 For the window from 0 inclusive to 6 exclusive, calculate the arrival rate, each event's time inside the boundary, and the time-weighted number of unfinished events.
-Pick a one-second interval in the figure and count the event bars above it. How does that count compare with the column below?
+Pick a one-second interval in the figure and count the event bars above it.
+How does that count compare with the column below?
 
 {{ import "site/includes/little-law-figure.html" }}
 
@@ -177,5 +180,7 @@ The parameters should ultimately be fitted from measured throughput at several c
 
 ## Treat the model as a challenge to the design
 
-A formula is useful only when its boundary, variables, assumptions, and evidence are explicit.
-Use measured inputs where the model requires them, keep recovery and correlated failures visible, and do not extrapolate beyond the observed workload merely because the fitted curve is convenient.
+Suppose you reduce the connection pool and queries finish sooner inside the database.
+Did the application get faster, or did the wait move outside the database?
+Compare the time spent waiting for a connection with the time spent running the query, then check the full request from the client’s point of view.
+Which of those observations could change your decision about the pool size?

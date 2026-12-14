@@ -25,7 +25,9 @@ Agents running inside a delivered application have their own users, data, and op
 > **Sustainability angle**
 >
 > Across five developer tasks, the multi-agent workflows tested by :citet[astekin2026sustainable] used an estimated 6.36 times as much process energy on average as the single-query baseline; accuracy gains depended on the task.
-> Human time is a separate cost. In a randomized study of 16 experienced developers working in familiar repositories, tasks took 19% longer on average when early-2025 AI tools were allowed :citep[becker2025productivity]. That result measures task completion time, not time spent reviewing a fleet.
+> Human time is a separate cost.
+> In a randomized study of 16 experienced developers working in familiar repositories, tasks took 19% longer on average when early-2025 AI tools were allowed :citep[becker2025productivity].
+> That result measures task completion time, not time spent reviewing a fleet.
 > Compare a fleet with a single agent on the same change: once the result passes the same acceptance checks, how much compute did all the attempts use, and how much time did people spend checking and correcting the work?
 
 Begin with the smallest coordination structure that can complete the task.
@@ -82,11 +84,12 @@ Over nine days, the PyBot team scaled up to 1,000 agents building a chatbot in P
 The agents spent about 6% of their output tokens writing to a shared message board and 23% summarizing earlier work to make room in their contexts.
 The workers could not see the conversational benchmark, but the authors used its scores to choose the swarm configuration after six earlier runs :citep[patino2026swarms].
 
-Suppose a reader saves a change, but the page still shows the old value.
-One agent confirms that the API returns the new value and sends the response to a second agent investigating the browser.
-Did the message save any work?
-If the second agent had already checked the API, the message arrived too late to prevent that duplication.
-Look for the first action the recipient changed in response to the finding.
+Suppose a reader renames a task from “Draft” to “Review”.
+After a refresh, the page still says “Draft”.
+One agent sends the other the response captured during that refresh: the API returned “Review”.
+The second agent skips a planned database check and looks at how the browser updates the page.
+The message saved a check, but someone still has to reproduce the failure and verify the fix.
+If the finding had arrived after both agents had checked the database, what work would it have saved?
 
 :::details[Optional exercise — Does sharing findings reduce repeated work?]
 
@@ -147,7 +150,7 @@ Which rates and waiting times would you measure again, and what evidence would j
 
 The company-authored accounts below show different ways to organize agentic web development.
 Read each account as a snapshot of its stated tasks and configuration, not a current estimate of agent productivity.
-The transfer questions identify what to inspect in the event tracker.
+Which of these questions would you ask about your own team’s workflow?
 
 | Documented case                                                                                                                        | Practice in the web-development workflow                                          | Reported evidence and important limit                                                  | Transfer question                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -164,6 +167,43 @@ Vercel's separate [Next.js evaluation](https://vercel.com/blog/agents-md-outperf
 
 When examining your own workflow, connect each delegated task to its acceptance check and integration owner.
 The comparison with a single agent must include failed attempts and human review, which the published activity counts do not always expose.
+
+### Which change would you accept?
+
+In a [matched comparison on 23 October 2026](https://github.com/bebraw/scalability_book/blob/9645489e7b7ac09ceb8a64a63fb6fd1037ad4dc1/docs/course-tooling.md#completed-matched-pair), one agent and a coordinator with two workers each added optional labels to a web application.
+Someone entering a long label through the form should be able to retrieve the same text through the API.
+Both runs used fresh copies of the same revision, the same model and the same 24 independent checks.
+Each had 20 minutes and 80 model requests, counting every worker and retry.
+
+The single agent twice tried to edit the page through a shell command.
+Both commands failed because the shell interpreted parts of the edit as instructions.
+The agent put the edit in a separate Python script, ran it successfully and inspected the diff.
+Those failed attempts count toward the time and requests in :ref[table:label-comparison]{text="the comparison below"}.
+Neither run received a human repair.
+
+| Observation                             | Single agent | Coordinator and two workers |
+| --------------------------------------- | -----------: | --------------------------: |
+| Elapsed time through integration        |   8 min 38 s |                  9 min 36 s |
+| Model requests                          |           33 |                          64 |
+| Output tokens                           |       11,585 |             At least 18,019 |
+| Independent checks passed after the run |     24 of 24 |                    24 of 24 |
+| Active human review time                |   Unmeasured |                  Unmeasured |
+
+::caption[Two attempts at the same label change. One worker request had no final usage record, so the fleet’s token count is a lower bound.]
+::label[table:label-comparison]
+
+Would you accept the faster change?
+An independent browser check entered a 161-character label in each version.
+Both preserved the text, but on a screen 390 pixels wide the single agent’s page stretched to 1,229 pixels.
+The fleet’s version wrapped the text and fit the screen.
+
+If readers need to use the page on a phone, I’d ask for a correction to the first version and repeat the narrow-screen check on both.
+Truncating the saved label might make the page fit, but it would break the original promise.
+What would you check after reloading the page?
+
+The single agent finished 58 seconds sooner.
+The clock stopped before independent testing and browser review, and we have no timing for a layout repair.
+We can’t tell which version would have taken less human work to accept, or whether another fleet would catch the same issue.
 
 ### Field note — Different reviewers expose different blind spots
 
@@ -375,7 +415,8 @@ For comparable work, look at three costs:
 
 - **Elapsed time:** How long did it take from the start of the work until someone accepted the result?
 - **Human effort:** How much time did your team spend guiding, integrating, reviewing and correcting the work?
-- **Model use:** How much did all the agents consume, including retries and failed attempts? State how you counted and where the records are incomplete.
+- **Model use:** How much did all the agents consume, including retries and failed attempts?
+  State how you counted and where the records are incomplete.
 
 Compare the result with your prediction.
 Did delegation shorten a wait, or did the work pile up at [review](/concepts/#review-budget)?
