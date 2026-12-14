@@ -23,16 +23,15 @@ Its **[agent harness](/concepts/#agent-harness)** gives the model context, runs 
 ::caption[Parts of a coding agent and the development choices that shape them.]
 ::label[table:coding-agent-anatomy]
 
-Suppose you ask an agent to add CSV export to the event tracker.
+Suppose you ask an agent to let readers download a calendar of events as a CSV file.
 You specify which events a reader may export and which fields belong in each row.
 The model might ask to read the serializer, edit it, and run the project's check.
 The harness carries out the permitted actions and reports the results.
 The check compares the exported fields with the values the project expects under the agreed format.
 
-If the check reports an extra field, preserve that failed result and revise the candidate against the agreed format.
-You still inspect the actual download and decide whether to accept the change.
-[The worked export example](#constraint-feedback-through-an-actual-export) follows such a failure.
-Incomplete observations or failed tools may call for better context or checks as well as a different model.
+If the check fails, the agent can use the result to revise its code.
+You still decide whether to accept the change.
+[The worked export example](#constraint-feedback-through-an-actual-export) shows how a patch can pass a check while silently changing the data.
 
 ## What changes when agents implement code?
 
@@ -49,7 +48,7 @@ The change is that a probabilistic tool-using system can perform more of the imp
 ::caption[Three development patterns that can coexist in one project.]
 ::label[table:development-approaches-history]
 
-The event tracker could use an executable example to define acceptance, generate an API client from a schema and delegate implementation to an agent.
+For the calendar, you could use an executable example to define acceptance, generate an API client from a schema and delegate implementation to an agent.
 A teammate still has to check the change and decide whether to accept it.
 
 Consider a support report about a duplicate record.
@@ -66,7 +65,7 @@ The first interval can shrink while a patch waits longer for someone who underst
 
 ::label[loop-engineering]
 
-When the CSV check reports an extra field, give the agent the failing row and the agreed format so it can repair the serializer.
+Give the agent the failing row and the agreed format so it can investigate why the two differ.
 If the format leaves room for interpretation, ask the person who owns it which fields belong in the download.
 Set a retry limit.
 If the check still fails at that limit, stop and give the reviewer the failing example and the attempted repairs.
@@ -81,7 +80,16 @@ In the [Scaling chapter](/chapters/scaling/#name-the-saturation-boundary), timeo
 To measure the loop's [throughput](/concepts/#throughput), count each **accepted change** in the period when the team has both accepted and integrated it.
 The person accepting the change takes responsibility for it and should be able to explain how it fits the architecture and show which checks confirmed the intended behavior.
 
-The exporter writes `Build, measure, learn,Main hall` for an event titled `Build, measure, learn` at `Main hall`.
+### Constraint feedback through an actual export
+
+The calendar lists an event titled `Build, measure, learn` at `Main hall`.
+Here is a proposed export:
+
+```csv
+title,location
+Build, measure, learn,Main hall
+```
+
 Before you run a check or ask the agent, predict how many fields a CSV parser will read.
 Which two values should it return?
 
@@ -112,6 +120,25 @@ If they agree, update the expected header before changing the exporter.
 
 **Validate.** Parse the file that the user downloads.
 Compare its rows with the fields and events you agreed the reader could export.
+Each comma in the unquoted data row starts another field, so the parser finds four fields instead of two.
+
+**Revise.** Suppose the agent removes the commas from the title.
+The row now has two fields.
+Would you accept it?
+
+The title has changed.
+Quoting it instead preserves both the field boundary and the original text:
+
+```csv
+title,location
+"Build, measure, learn",Main hall
+```
+
+Check that the parsed values match the original title and location, then run the broader checks for quotation marks, line breaks, filtering and empty results.
+Leave the expected values and the command for the next contributor who changes the export format.
+
+### What would the check miss?
+
 Ask two questions about the test itself.
 Where did the expected result come from?
 Which wrong implementation would it reject?
@@ -127,36 +154,17 @@ Those strings can occur in code that never runs.
 In a browser that needs the fallback, try all three clicks and observe which one closes the dialog. [Dialog checks](https://github.com/GoogleChrome/modern-web-guidance-src/blob/888035b5f606f5366e6c9226e6782ce49af83a6f/guides/ui-behaviors/light-dismiss-a-dialog/grader.ts)
 ::label[checking-a-logout-dialog]
 
-You can try the same reasoning on the tracker.
+Try the same reasoning on a check in a project you know.
 Introduce a reversible fault, see whether the test catches it, then check whether the test accepts a different implementation with the same correct behavior.
 The `concern-directed-mutation` lab in the [course workspace](/downloads/labs/course-workspace.zip) provides both variants.
-
-**Revise.** Fix the exporter, repeat the failed check and run the broader checks before accepting the change.
-Leave the expected row and the command for the next contributor who changes the export format.
-
-### Constraint feedback through an actual export
-
-Consider this authored candidate for exporting an event whose title is `Build, measure, learn` and location is `Main hall`:
-
-```csv
-title,location
-Build, measure, learn,Main hall
-```
-
-Read the data row as a CSV parser would.
-Each comma in this unquoted row starts another field, so the parser finds four where you expected two.
-Quoting the title as `"Build, measure, learn"` keeps its commas inside the first field.
-Write down the two expected fields before asking the model to repair the serializer, then parse the downloaded file and compare the values.
-Quotation marks, line breaks, filtering, and empty results each need their own checks.
 
 :::details[Optional exercise — Check a CSV export with quoted fields]
 
 Download the [course workspace](/downloads/labs/course-workspace.zip) and open `csv-export/README.md`.
 Its working page supplies filtering and download handling; `TASK.md` scopes the missing serialization function and the supplied checks retain their own expected values.
-Give the task to your own permitted model, preserve the first failed check, inspect a real filtered download, and revise the specification or agent context before another attempt.
-Keep consequential decisions in your existing ADR approach.
-You can use this in place of another practice activity within your agreed study time.
-If setup or model access is unavailable, inspect the example above and specify the independent checks; record that implementation has not been exercised.
+Give the task to your agent and inspect a filtered download.
+If a check fails, what evidence would help the agent correct the next attempt?
+If you’re working on paper, choose a title that would expose a different mistake and write down what the parser should return.
 :::
 ::label[check-a-csv-export-with-quoted-fields]
 
@@ -166,8 +174,8 @@ At each stage of the loop, make **[action authorization](/concepts/#authority)**
 For each decision, an agent may **propose** an option, **prepare** an action for approval, or **execute** within explicit limits.
 Ambiguous intent, weak evidence, [irreversible commitments](/concepts/#decision-reversibility), and material external effects should narrow that [authority](/concepts/#authority).
 
-Consider the [introduction's request](/chapters/introduction/) to show completed work first.
-In [Chapter 1's feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed), Friday's completion sits just outside the latest 20 events.
+Suppose a team asks an agent to show completed work first in an [activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
+The feed shows the latest 20 events, all task starts, and Friday's completion sits just outside that page.
 An agent could sort those 20 and leave the page unchanged, or search the whole history for completions and put Friday's event at the top.
 Before changing the query, the agent can ask the person who requested the change a concrete question: “Should Friday's completion appear on the first page?”
 
@@ -251,9 +259,6 @@ You can also run Pi directly in a terminal.
 ::caption[Examples of coding-agent harnesses you can run from a terminal.]
 ::label[table:terminal-coding-harnesses]
 
-For your first coding agent, the [guided project launcher](/notebook/setup/#start-a-course-coding-project) sets up and checks Codex for your chosen phase and directory.
-If you use another harness, follow the [model and agent rules for your phase](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record the configuration you used.
-
 ## The project harness
 
 When a new contributor takes over the export task, where can they find the agreed format and the command that checks it?
@@ -270,7 +275,7 @@ The **[project harness](/concepts/#harness)** is our term for the versioned inst
 
 Try the harness from a fresh checkout.
 Can a teammate find the exporter, run its checks, and make a small change using the instructions in the repository?
-See the [project harness requirements](/project/procedures/#set-up-a-reproducible-build) for what another team should find in your repository.
+Where did they need to ask you for something the repository could have told them?
 [vibe-template](https://github.com/bebraw/vibe-template) provides one example of keeping starter code, instructions, architecture rules, and validation together.
 The [Friction chapter](/chapters/friction/) develops fresh-checkout validation and the choice between focused and broader checks.
 
@@ -390,15 +395,20 @@ Choose assistance according to the result you need, the skills you need to retai
 In a randomized study of 52 programmers learning the Trio library, the group with AI access scored lower on an immediate test of understanding :citep[shen2026skill].
 If the purpose of a session is to learn a tool, try explaining or changing the code unaided later.
 
-In the project's [shared engineering sessions](/project/procedures/#shared-engineering-sessions), teammates predict behavior and rotate responsibilities.
-Decide which parts each person wants to practise and which to delegate.
-A passing patch can tell you whether the software works.
-Ask the person who will maintain it to explain the next change.
+Think back to a change you accepted from an agent.
+Which part could you explain to a teammate today?
+Which part would you want to practise yourself before delegating the next change?
 
 ## Project artifact
 
-For your first agent-assisted change, keep the check that convinced you to accept it or ask for a correction. [Establish brief](/project/establish/#establish-the-evidence-baseline)
-Record the check and your decision in the AI-use log. Link the log from A’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+For the first course implementation (A), the [guided project launcher](/notebook/setup/#start-a-course-coding-project) sets up and checks Codex in your chosen directory.
+Follow the [model and agent rules for your phase](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record your configuration.
+The [project harness requirements](/project/procedures/#set-up-a-reproducible-build) describe what another team should find in your repository.
+
+In [shared engineering sessions](/project/procedures/#shared-engineering-sessions), predict behavior and rotate responsibilities.
+For your [first agent-assisted change](/project/establish/#establish-the-evidence-baseline), which check convinced you to accept the change or ask for a correction?
+Record the check and your decision in the AI-use log.
+Link the log from A’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
 ### Clarify a handover request
 
