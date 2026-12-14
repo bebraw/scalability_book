@@ -107,6 +107,12 @@ If a change comes more easily this time, experience is one possible explanation.
 Your design, model, or tools may also have changed.
 The shared specification, acceptance checks, pressures, and reporting categories give you a way to examine which explanation fits the evidence you collected.
 
+How much of what you learned could someone else discover from the repository?
+In each phase, your team [audits another team’s frozen revision](/project/procedures/#audit-another-build) and receives an independent review of its own.
+You time setup separately.
+Once you have a running application and the change request, you have 30 minutes to try the change without the authors’ help.
+If the edit takes two minutes but finding the right test takes twenty, what would you tell the authors?
+
 ### What do I hand in?
 
 You can skip optional practice or keep your answers to yourself.
