@@ -299,7 +299,7 @@ This lets a reader follow a second section link immediately, even after opening 
 The [outline](../site/scripts/toc-highlight.ts) marks the current section as the reader scrolls.
 Any scrolling needed to reveal the active link belongs to its own list.
 Run `npx playwright test tests/e2e/toc-highlight.spec.ts` for the chapter and section journeys, including keyboard and native disclosure use.
-The native keyboard check opens the chapter at **Summary**, selects **Four pressures organize the course** and checks that the heading is on screen with both default and reduced motion.
+The native keyboard check opens the chapter at **Summary**, selects **Four pressures on a web application** and checks that the heading is on screen with both default and reduced motion.
 
 ### Course diary starter
 

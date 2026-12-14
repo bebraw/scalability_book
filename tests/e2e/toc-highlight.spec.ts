@@ -332,7 +332,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       ).toBe(reducedMotion === "reduce");
       const navigation = page.locator("#book-navigation");
       const sectionLink = navigation.getByRole("link", {
-        name: "Four pressures organize the course",
+        name: "Four pressures on a web application",
       });
       const toggle = navigation.locator("summary");
       await expect(sectionLink).toBeHidden();
@@ -341,7 +341,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       await toggle.press("Enter");
       await sectionLink.press("Enter");
       await expect(page).toHaveURL(
-        chapter + "#four-pressures-organize-the-course",
+        chapter + "#four-pressures-on-a-web-application",
       );
       // Sample the first position after the native jump, before any polling.
       expect(await headingIsUncovered(page.locator("h2:target"))).toBe(true);

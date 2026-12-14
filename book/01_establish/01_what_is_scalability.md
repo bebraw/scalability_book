@@ -1,17 +1,18 @@
 # What does scalability mean for web development?
 
-An event tracker might keep accepting writes as its history grows, even as readers wait longer to see the latest events.
-Its developers can face a similar problem when agents produce patches faster than the team can review them.
+You mark a task complete and get an immediate confirmation.
+Your teammate opens the activity feed and waits ten seconds to see what changed.
+As the team’s history grows, would you say the application still scales?
+
+The developers face a similar question when coding agents produce patches faster than the team can review them.
 In this book, **[scalability](/concepts/#scalability)** means a system's ability to continue meeting a stated goal as a named [pressure](/concepts/#pressure) grows or changes.
 To evaluate a claim, you also need to know which part of the system it covers and what evidence would show that the goal still holds.
 
 ## Begin with the goal that must continue to hold
 
-Follow one event through the course project.
-A user marks a work item as finished.
-The tracker checks that the item is active, then saves the new state and its completion event together.
-Later, someone opens the activity view and expects to find that event.
-Which of those promises should your baseline check?
+Suppose the task tracker checks that a task is active, then saves its new status and a completion event together.
+Timing the confirmation tells you how long you waited to save the change.
+What would you measure to find out how long your teammate waited to see it?
 
 Different goals produce different scalability claims:
 
@@ -47,11 +48,17 @@ The first page should leave it out.
 If the page includes it at the expense of a newer event, even a response in 10 ms fails the check.
 A million events, a fifth client, or a database failure would each call for another test.
 
-## Four pressures organize the course
+## Four pressures on a web application
 
-We use four pressures to compare the three independent implementations of the event tracker.
-Demand and data raise questions such as how quickly the feed loads and how much history it can hold.
-Contributors and change raise different questions, such as whether a new teammate can safely revise a contract while older clients still use it.
+::label[four-pressures-organize-the-course]
+
+Would the feed slow down if twice as many people opened it at once?
+What if the same people opened it after another year of activity?
+The first question is about **demand**, the second about **data**.
+
+Now imagine the traffic and history stay the same.
+Twice as many **contributors** are editing the code, or the rules for who can see an event **change** every week.
+Where would you first notice the strain?
 
 | Pressure     | What grows or changes                                                                   | Goal that may need to hold                                             | Early signals in a web project                                                     |
 | ------------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -254,9 +261,8 @@ Premature scaling begins when a solution is selected before the pressure, goal, 
 Preparation is still valuable when it preserves a cheap path to learn: keep authority clear, avoid irreversible coupling without a reason, collect a baseline, and identify the signal that would justify the next move.
 Use that evidence to decide when the current architecture needs to change.
 
-For the course project, time, available hardware, privacy, model access, team expertise, and implementation scope are legitimate design inputs.
-A bounded local implementation can be a strong baseline precisely because its constraints are visible.
-Later implementations can test different hypotheses without pretending that newer or more distributed means better.
+The time, hardware and expertise available to a team constrain what it can operate.
+If a single process and a local database meet the goal, they give you a baseline for judging whether a more complex design earns its cost.
 
 ## Connect a pressure to a scalability claim
 
@@ -298,15 +304,16 @@ Neither outcome identifies the slow operation or establishes where to set a perm
 
 ## Project artifact
 
-For implementation A, make two predictions.
+For the first version of the course project’s Work Activity Tracker (implementation A), make two predictions.
 What will become difficult first as demand or data grows?
 What will become difficult first as more people change the code?
 For each, say what you expect to see and what would make you revise it. [Establish brief](/project/establish/#analyze-initial-scalability)
 
-Put both predictions in A’s evidence index, or link to them there. Your team submits that index with its [Establish evidence](/project/deadlines/#what-goes-in-each-hand-in).
+Put both predictions in A’s evidence index, or link to them there.
+Your team submits that index with its [Establish evidence](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Summary
 
-A scalability claim states the goal, changing pressure, constraints, and evidence.
-Demand, data, contributors, and change help locate the first binding limit; architecture and infrastructure supply possible responses.
-Trace the response's trade-off and name an observation that could challenge it.
+The confirmation can stay fast while the feed slows down.
+The application can serve more readers while its developers fall behind on reviews.
+When someone says a system scales, ask what grew, whose goal still held, and how they checked.

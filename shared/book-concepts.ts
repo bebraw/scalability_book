@@ -108,7 +108,7 @@ export const bookConcepts: Concept[] = [
     [
       [
         "Scalability: four pressures",
-        "/chapters/what-is-scalability/#four-pressures-organize-the-course",
+        "/chapters/what-is-scalability/#four-pressures-on-a-web-application",
         "Distinguish demand, data, contributors, and change.",
       ],
       [
