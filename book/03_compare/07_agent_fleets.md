@@ -361,22 +361,29 @@ A focused check can pass while the complete user journey fails.
 Repeated agent agreement can also preserve a shared blind spot; resolve findings through behavioral evidence.
 [Appendix C](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
 
-### Measure accepted throughput
+### How did your fleet compare with one agent?
 
-Measure time and cost through acceptance, including failed runs, duplicated exploration, handoffs, merge conflicts, retries, model use, and active human integration and review.
-Record [reviewer backlog](/concepts/#review-budget) alongside completed tasks to see whether the fleet is exceeding the team's acceptance capacity.
-For mixed fleets, report usage by model and count every worker, retry, and failed attempt in the total.
-State the pricing or departmental resource-cost basis; department-provided access does not establish zero inference cost.
-Compare accepted behavior and defects, time through integration and human acceptance, and total cost rather than treating a faster model reply as a completed change.
+::label[measure-accepted-throughput]
 
-Treat one end-to-end fleet attempt as one trial.
-The internal agents, retries, and handoffs are parts of that trial rather than independent samples.
-For a narrower workflow contrast, analyze the [supplied matched traces](/project/compare/#supplied-matched-single-agent-fleet-analysis): the frozen revision, brief, model, checks, environment, intervention policy and aggregate resource limits should be comparable.
-An optional live pair uses those same controls on fresh copies and sessions within the published time and resource bounds.
-The full B and C builds remain case studies because their design choices and the team's experience differ.
-One matched pair supports an exploratory observation about this task; reliability or general effect claims require a justified sampling design and repeated trials.
+Think back to the work you did with one agent in A and B.
+Where did you expect a second agent to help?
+What would you have to measure to tell whether it did?
 
-For your own run, a short redacted log or table can show which agent handed off the work, which check exposed a problem, how you corrected it and who accepted the rerun.
+Use your [records from B and C](/project/compare/#compare-one-agent-with-the-fleet) to compare the single agent and the fleet.
+Start with what each implementation delivered and which checks it passed.
+For comparable work, look at three costs:
+
+- **Elapsed time:** How long did it take from the start of the work until someone accepted the result?
+- **Human effort:** How much time did your team spend guiding, integrating, reviewing and correcting the work?
+- **Model use:** How much did all the agents consume, including retries and failed attempts? State how you counted and where the records are incomplete.
+
+Compare the result with your prediction.
+Did delegation shorten a wait, or did the work pile up at [review](/concepts/#review-budget)?
+Could a change in scope, architecture, model or your own familiarity with the application explain what you saw?
+
+The [supplied matched traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) let you compare the workflows on the same task.
+One pair can tell you what happened on that occasion.
+For the next change in your own project, which parts of the work would you still delegate?
 
 :::details[Optional exercise — Investigate the fleet trace with its own application]
 
@@ -408,9 +415,8 @@ Give your agent the [work-in-progress starting point](/explore/human-work-in-pro
 
 In implementation C's [evidence index](/project/compare/#what-to-do-and-submit), link your handoff plan and record of the checked correction.
 Use your measurements from B and C to explain where delegation saved time or added effort through human acceptance.
-Link the existing activity comparing the supplied traces.
+Link the existing activity comparing the supplied traces and distinguish those results from your team's observations.
 One teammate submits the index with the [final Compare evidence](/project/deadlines/#what-goes-in-each-hand-in).
-Their results describe the instructor's example.
 A second debugging finding and a formal workflow model are optional ways to investigate an open question.
 
 ## Summary

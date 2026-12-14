@@ -405,10 +405,10 @@ Generated lines and transcript length can hide work shifted into review or maint
 
 If you want to design your own evaluation, two sections of Anthropic’s _Demystifying evals for AI agents_ show how to check what an agent actually changed. [The structure of an evaluation](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation) · [Evaluating coding agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#evaluating-coding-agents)
 
-Suppose work on a fix starts at 09:00, the team commits the patch at 09:20, and it reaches production at 15:00.
+Suppose work on a fix starts at `09:00`, the team commits the patch at `09:20`, and it reaches production at `15:00`.
 Writing the patch took 20 minutes.
 Another 5 hours and 40 minutes passed between commit and deployment.
-If the team always deploys at 15:00, would finishing the patch ten minutes earlier get the fix to users sooner?
+If the team always deploys at `15:00`, would finishing the patch ten minutes earlier get the fix to users sooner?
 
 ### What did nearly 2,500 merges deliver?
 
