@@ -31,7 +31,7 @@ If a filtered view shows the wrong events, the query might have selected the wro
 Inspecting the query result helps distinguish the two.
 
 Friction becomes visible when the path is hard to trace, the same rule has several unsynchronized definitions, a local check cannot exercise the changed boundary, or a deployment makes earlier assumptions costly to recover.
-The category change is an illustration and can serve as an optional controlled comparison: ask what the same request costs in implementations A and B.
+If you’ve worked on a similar filter, which step took longer than you expected?
 
 An independently built client can expose assumptions that the provider's own tests share with its implementation.
 % Web edition only
@@ -67,9 +67,9 @@ On the next fresh checkout, time how long it takes to reproduce that error with 
 
 The accounts below were published by the organizations that performed the work.
 They are useful evidence about particular systems, not controlled comparisons or transferable performance promises.
-Follow the links for the architecture and migration details, then use the transfer question to examine the event tracker.
+Which of these teams faced a delay you recognize from your own work?
 
-| Documented case                                                                                                                                     | Friction exposed                                                                                                                  | Intervention and reported result                                                                                                                                                     | Transfer question for the event tracker                                                                    |
+| Documented case                                                                                                                                     | Friction exposed                                                                                                                  | Intervention and reported result                                                                                                                                                     | Question for your team                                                                                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | [Spotify Golden Paths, Backstage, and Tingle](https://engineering.atspotify.com/2020/8/how-we-improved-developer-productivity-for-our-devops-teams) | Creating a web project required manual coordination across a repository, cloud project, CI/CD, documentation, and other engineers | Spotify automated a common path for websites and backend services and reports reducing setup to a first build and deployment from about 14 days to under five minutes                | Which repeated setup and deployment decisions can become a maintained project path?                        |
 | [GitHub.com development in Codespaces](https://github.blog/engineering/infrastructure/githubs-engineering-team-moved-codespaces/)                   | Local environments and branch changes became brittle as dependencies, services, and schemas changed                               | GitHub used declared environments, cached dependencies, and prebuilds, reporting that GitHub.com environment creation fell from 45 minutes to 10 seconds                             | Which environment assumptions should be versioned, rebuilt, or replaced instead of repaired by hand?       |
@@ -80,7 +80,7 @@ Follow the links for the architecture and migration details, then use the transf
 ::caption[Documented cases interpreted as forms of web-development friction.]
 ::label[table:documented-web-friction-cases]
 
-Take the migration question back to the tracker.
+Consider Stripe’s migration question on a smaller scale.
 If you remove the filter tomorrow, what happens to the categories users entered today?
 
 ## Find the commitment point
@@ -115,7 +115,7 @@ Preserve that reasoning in a **[decision log](/concepts/#decision-log)** so a fu
 An **Architecture Decision Record (ADR)** is one format for a consequential architecture choice.
 [Michael Nygard's ADR approach](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) records context, decision, status, and consequences, retaining superseded records with a link to their replacement.
 
-For this course, also record the alternatives considered, supporting evidence, owner, current reversibility, and a condition for revisiting the choice.
+The example below also records the alternatives considered, supporting evidence, owner, current reversibility and a condition for revisiting the choice.
 Acceptance and implementation status answer different questions from reversibility: an accepted decision can remain soft, and implementing it may create dependencies that make it hard.
 
 | Record field               | Illustrative category decision                                                                                                         |
@@ -141,10 +141,12 @@ Each serves the `index.html` beside it and invites the team to replace the stub 
 2. Read the original decision, especially the alternative **Share application code across phases or evolve A into B and C**. [Read ADR-062](https://github.com/bebraw/scalability_book/blob/714cf8625709991a2a58bdd5e67b92b8a623a01b/docs/adrs/implemented/ADR-062-provide-a-course-starter-with-independent-phase-stubs.md#share-application-code-across-phases-or-evolve-a-into-b-and-c)
 3. Revisit your answer.
    Even if your recommendation stayed the same, which reason can you now attribute to the authors?
-    Which claims would you still need to check in the code?
-4. Suppose all three servers need the same bug fix tomorrow. What would be easier with one shared server?
-   Now suppose only the Challenge implementation needs to change. What would you check to make sure Establish still provides an independent comparison?
-   Given those two cases, would you share the code, keep the copies, or change only how you test them? Explain your choice.
+   Which claims would you still need to check in the code?
+4. Suppose all three servers need the same bug fix tomorrow.
+   What would be easier with one shared server?
+   Now suppose only the second implementation needs to change.
+   How would you check that the first still provides an independent baseline?
+   Would you share the code, keep the copies or change only how you test them?
 
 :::
 ::label[would-you-share-these-three-servers]
@@ -250,42 +252,41 @@ How much time did you spend verifying it, and how many tokens did the review use
 :::
 ::label[optional-ai-code-review]
 
-## Audit the event-tracker workflow
+## Did the change save work?
 
-Follow one [feedback loop](/concepts/#feedback-loop): frame the change, implement it, inspect tool feedback, review the result and revise the project context.
-Predict which stage an intervention should improve and which work still needs human judgment.
-% Web edition only
-The whole-cycle exercise tests how a local speedup contributes to total effort; use observed records in the audit afterward.
+::label[audit-the-event-tracker-workflow]
+
+Suppose an agent writes the filter in half the time you would have taken.
+How much sooner can you release it?
+Follow the whole [feedback loop](/concepts/#feedback-loop), from clarifying the request through editing, checking, review and any corrections.
 
 {{ import "exercise:friction-cycle" }}
+
+Finishing sooner and spending less effort are different outcomes.
+If two people review a change together for ten minutes, ten minutes pass and the team spends twenty person-minutes.
+If the change then waits an hour for a test machine, that hour delays the release even if nobody works on it.
+
+What if the team automates part of its setup?
+Suppose the same review takes 18 person-minutes with manual setup and 12 with a script.
+Writing the script took another eight person-minutes.
+Was it worth doing?
+
+The first run cost 20 person-minutes, two more than before.
+If the saving holds and the script needs no maintenance, two runs cost 32 person-minutes instead of 36.
+What would you need to observe on the next run to tell whether the script helped or the reviewer simply knew where to look?
 
 ### Exercise — Identify one bottleneck
 
 ::label[record-one-evidenced-bottleneck]
 
 Think back to the last change you made or reviewed.
-Where did progress first slow down, and what in the task record shows that?
-If you’re doing the course project, use your existing setup or change-probe record for the [required friction report](#project-artifact).
-You can use the prompts below to organize the evidence for that finding.
+Where did progress first slow down?
+Find one record that shows what happened, such as a failed command, a review comment or a gap between a test request and its start.
+What does it tell you about time spent working, redoing work or waiting?
+If the record shows only elapsed time, leave the effort unknown.
 
-```text
-Phase, revision and bounded task:
-Observed bottleneck and linked evidence:
-Response and why it might help:
-Acceptance check and actual result:
-Introduction cost, changed conditions and unknowns:
-Next check or reversal condition:
-```
-
-Distinguish active person-minutes from elapsed time and passive waiting; assign each person's effort once, including rework.
-Leave unmeasured effort unknown.
-For example, in an illustrative pair of accepted changes, 18 baseline person-minutes and 12 candidate person-minutes give a difference of -6; an eight-minute setup investment makes the first comparison +2 person-minutes overall.
-Neither number establishes future savings or a causal benefit from the intervention.
-Use your own linked observations and account for practice effects, configuration changes and ongoing maintenance.
-
-If a choice became hard to reverse, what came to depend on it?
-How could the team check that a rollback worked?
-A checked improvement, unchanged or worse result, or justified follow-up can all support an honest friction finding.
+Which step would you change next time, and which check would you keep even if it took longer?
+How would you tell whether the change saved work or passed it on to someone else?
 
 :::details[Optional exercise — Compare the same change in two implementations]
 
@@ -297,8 +298,8 @@ Where did the work differ, and how much of that difference might be due to famil
 
 ## Project artifact
 
-The required audits use [phase-specific probes](/project/procedures/#change-probe-protocol) with different product language but an equivalent vertical slice and acceptance burden.
-Compare their recorded outcomes under the common audit protocol, accounting for familiarity with earlier probes and any differences in conditions.
+In the course project, use your existing setup or [change-probe record](/project/procedures/#change-probe-protocol) for the exercise.
+When comparing audits across phases, consider how familiarity with earlier tasks or differences in setup might explain the results.
 
 For the [project friction report](/project/procedures/#friction-report), describe the first difficulty in your outgoing audit report and link the observation that shows where progress slowed.
 Return the report to the authors and submit it in the team’s [outgoing peer audit hand-in](/project/deadlines/#what-goes-in-each-hand-in).
@@ -313,6 +314,6 @@ To find out whether revised instructions helped, check whether someone can now r
 
 ## Summary
 
-Follow one change from the browser through contracts, data, validation, and deployment to locate its largest source of friction.
-Preserve checks that protect accepted behavior, expose the point where reversal becomes a coordinated operation, and move useful feedback earlier where possible.
-Compare bounded audit outcomes under equivalent conditions to assess whether the next implementation makes this kind of change easier, while accounting for practice and other changed conditions.
+The reviewer spent twelve minutes recreating an old event and a few seconds running the query that exposed the bug.
+The check was worth keeping.
+What could you make easier to reproduce so the next reviewer gets that feedback sooner?
