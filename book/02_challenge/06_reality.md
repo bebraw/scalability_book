@@ -184,7 +184,11 @@ The store can tell you which writes committed.
 To connect those observations, you need to recognize two attempts at the same command.
 Record the command ID in each [request trace](/concepts/#observability) and with each committed event so you can find all the records for that command.
 To tell which attempt wrote an event, give each attempt its own ID and include that ID in its trace and in the event it commits.
-Cache status on the subsequent reads can explain why both events became visible together.
+
+If the activity view still shows no change after the retry, how would you tell whether the command succeeded?
+Count the events committed for that command before checking the cache.
+Refreshing a stale view can reveal a missing event.
+If the store already contains two events for the same action, refreshing the view only makes the duplicate visible.
 
 [Idempotency](/concepts/#idempotency) is a property of the intended effect: repeating one logical operation must have the same effect at the declared boundary as performing it once.
 First name every outcome the application contract promises, then check whether repeating the operation preserves them together.

@@ -305,8 +305,10 @@ Personalization, authorization, invalidation, and the cache key are correctness 
 ### Cache decision lab
 
 The lab below follows a second request through browser cache, shared cache, and origin.
-Change the response profile, move time forward, and decide whether the origin representation changed.
-Then inspect whether the request is served fresh, served stale while validation happens, conditionally revalidated, or fetched in full.
+Choose a page you use often.
+How long would you be willing to see an old version?
+Try two cache policies with the same time between requests and the same change at the origin.
+Which version does the reader see, and how much work does the origin do in each case?
 
 {{ import "site/includes/cache-control-lab.html" }}
 

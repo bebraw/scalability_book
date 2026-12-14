@@ -53,9 +53,10 @@ With the filter off, the old event disappears.
 The sample data the team usually tests with gives every event a category, so the existing checks missed the regression.
 
 The reviewer saves the old event alongside a categorized one in a test fixture.
-With the filter off, the check expects both events.
-With the matching category selected, it expects only the categorized event.
-A teammate can now reproduce the failure on the same query by running one command.
+Selecting the category should hide the old event, and clearing the filter should bring it back.
+Why test the whole sequence?
+Both queries can return the right results while the browser keeps showing the filtered list.
+A teammate can now repeat the check from a fresh checkout without recreating the data by hand.
 
 Where did the review time go?
 Preparing the data took most of it.

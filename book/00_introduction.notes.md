@@ -104,14 +104,13 @@ Give each return enough context to stand alone.
 - [3 — Benchmarking](01_establish/03_benchmarking.md): Reuse the older matching event to expose filtering after pagination.
   Count wrong pages separately from slow ones.
   Keep the client validation timer distinct from browser rendering time.
-- [4 — Architecture](02_challenge/04_architecture.md): Warm the cache under the old rule.
-  Change the rule and compare the cached IDs with the origin's result.
-  Which copy still needs to change?
+- [4 — Architecture](02_challenge/04_architecture.md): Let readers compare cache policies for a page they know.
+  Keep the interval and origin change fixed and compare freshness with origin work.
 - [5 — Friction](02_challenge/05_friction.md): Extend the existing category example with an old event that has no category.
   Check that it remains eligible with the filter off and that switching filters cannot reuse the wrong page.
 - [6 — Reality](02_challenge/06_reality.md): After the lost reply and retry, check the committed event count before inspecting the feed.
   A duplicate in storage and a stale page call for different repairs.
-- [7 — Fleets](03_compare/07_agent_fleets.md): Give the two agents investigating the stale feed the same expected IDs.
+- [7 — Fleets](03_compare/07_agent_fleets.md): Give the two agents investigating the stale feed the same expected result, defined within the example.
   Trace which finding changed the other agent's next action and how much review remained.
 - [8 — Scaling](03_compare/08_scaling.md): Return to the original workload before changing demand.
   Separate the single-request speedup bound from the distribution across all reads.
