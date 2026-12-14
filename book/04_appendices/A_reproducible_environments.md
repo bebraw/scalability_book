@@ -76,9 +76,8 @@ Give agents fast, trustworthy local feedback, and widen validation when the chan
 
 ## Reproduce browser measurements
 
-Use these optional procedures when a browser journey is part of the project's benchmark.
-State the journey, workload, environment, metric, and acceptance condition before choosing a tool.
-Reuse the results in the existing benchmark evidence.
+Suppose a page opens faster after a redesign, but readers still wait just as long to filter a list.
+Where would you start and stop the clock to check each claim?
 
 ### Benchmark browser journeys with Playwright and Lighthouse
 
@@ -154,35 +153,51 @@ The slice timer covers the code that builds, filters, and adds rows.
 It excludes the layout calculation that follows.
 To find out how long a user's click actually waits, measure input delay during an interaction on the devices of interest.
 
-For client-side collection in a real application, the small [web-vitals](https://github.com/GoogleChrome/web-vitals) library implements LCP, INP, CLS, FCP, and TTFB using browser APIs and follows the same measurement rules used by Google's web-performance tools.
-Those measurements describe actual page visits.
-Lighthouse instead provides synthetic lab evidence under declared conditions.
-
 ### From page metrics to product metrics
 
-A page-level metric may describe a different element from the one the user came to see.
-For the event tracker, define a milestone such as the event list becoming visible and usable.
-[Element Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) can report rendering of a supported annotated element; application instrumentation and interaction checks can establish the remaining behavior.
-Choose the signal from the product question, name its collection rule, and record the browsers and users represented.
-Paint evidence alone cannot establish that a region is interactive or correct.
+Suppose the largest element on the page is a banner above the list.
+Compressing the banner image might improve the page’s loading score without changing when readers can use the filter.
+
+| Reader’s question                        | Metric                                                          | What it measures                                                                                                |
+| ---------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| When did the main content appear?        | [Largest Contentful Paint (LCP)](https://web.dev/articles/lcp)  | Time from navigation until the browser renders the largest eligible image, video or text block in the viewport. |
+| Did the page move under my finger?       | [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls)   | The highest unitless score for a burst of unexpected layout shifts during the visit.                            |
+| How quickly did the page react to input? | [Interaction to Next Paint (INP)](https://web.dev/articles/inp) | Time from input to the next paint for one of the slowest qualifying interactions during the visit.              |
+
+::caption[Three Core Web Vitals and the questions they help investigate.]
+::label[table:browser-vitals]
+
+You can collect these metrics during real visits with the [web-vitals library](https://github.com/GoogleChrome/web-vitals).
+A standard Lighthouse navigation audit has no reader clicking the filter.
+Instead, [Total Blocking Time (TBT)](https://web.dev/articles/tbt) adds up the part of each long main-thread task that exceeds 50 ms during the measurement window.
+For example, a 120 ms task contributes 70 ms to TBT.
+Those 70 ms count even if nobody clicked during the task.
+
+Even a quick response to a click can be misleading.
+The browser might paint a spinner immediately and display the filtered rows a second later.
+To measure the reader’s wait, start when they apply the filter and stop when the expected rows are visible and usable.
+[Element Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) can report when a supported, annotated element renders.
+Check the rows and try opening a result to verify that the filter worked.
 
 ### Audit a representative page
 
-Use [PageSpeed Insights](https://pagespeed.web.dev/) for the lowest-setup version of the exercise.
-It runs Lighthouse remotely, so the target page must be deployed at a publicly reachable URL; a development server at `localhost` is not reachable by the service.
+For a public page, [PageSpeed Insights](https://pagespeed.web.dev/) runs Lighthouse remotely.
+For a private page or a development server at `localhost`, open the page in Chrome and select **Developer Tools → Lighthouse**.
+Use the same tool for both sides of the comparison.
 
-1. Choose one representative public route and state why it matters to a user.
+1. Choose a page and name the task a reader wants to complete there.
 2. Select the mobile profile and run the same URL five times without changing the application.
 3. Record LCP, TBT, CLS, transferred bytes, and the overall performance score for every run.
-4. Report the median and the fastest-to-slowest range for each time-based metric.
-5. Select one Lighthouse diagnostic, make one change, deploy it, and repeat the five runs under the same conditions.
-6. State the narrow conclusion supported by the comparison and at least one factor it does not control.
+4. Compare the median and range of each metric across the five runs.
+5. If you control the page, choose one diagnostic, predict which metric should change and make one change.
+   Repeat the five runs under the same conditions.
+6. Did the result stand out from the variation between runs?
+   What would you still need to measure to tell whether the reader’s task got easier?
 
 The PageSpeed Insights result can include Lighthouse lab data and, for sufficiently popular public pages, field data derived from real Chrome visits.
 Keep those sources separate: lab and field measurements use different populations and conditions.
 
-If the application is not public, open it in Chrome, select **Developer Tools → Lighthouse**, choose the mobile profile, and generate a report locally.
-Close unrelated applications where practical, do not run audits concurrently, and keep the browser version, profile, URL, application version, and machine consistent.
+For local audits, close unrelated applications where practical, run one audit at a time and keep the browser version, profile, URL and machine consistent.
 
 Performance values vary even when the application has not changed because the browser, client hardware, resource contention, network, and server introduce noise.
 :citet[hericko2021representative] found that five consecutive Lighthouse runs aggregated with the median greatly reduced variability in their experiment.
