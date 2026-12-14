@@ -13,23 +13,16 @@ Where would you look before changing the query again?
 3. [Which web application assumptions fail under pressure?](/chapters/reality/) Suppose a reader marks an item complete and the reply never arrives.
    How would you distinguish a lost update from a stale view?
 
-## Implementation B — Work Activity Tracker
-
-In the course project, build a second tracker from scratch with one agent using an approved small model.
-Compare its behavior and the effort it took to build with your first implementation, A.
-Use the [Challenge specification](/project/challenge/) and [shared transfer policy](/project/procedures/#start-each-implementation-fresh).
-Rotate the operator, challenger, and validator responsibilities using the [Challenge team guidance](/project/challenge/#team-focus-in-this-phase) to examine assumptions and compare B with A.
-Keep the common behavior, pressures, and reporting categories stable while testing a revised architecture hypothesis.
-Record what you learned from A's public discussion and distinguish that practice effect from model or workflow differences where the evidence permits.
-
 ## Technical debt reduces optionality
 
 [Technical debt](/concepts/#technical-debt) names earlier choices that make later change harder.
-A shortcut can be rational while a team is learning or time is limited; the problem begins when its future cost stays invisible, unpriced, or allowed to compound.
-A system with high debt may still run, pass tests, and satisfy users today while giving the team fewer safe choices tomorrow.
+Suppose the first version of the feed let readers sort a short list in the browser.
+When the server began returning one page at a time, it took over sorting the full history.
+The browser still sorts each page by the old rule.
 
-Architecture makes those commitments visible, friction reveals their daily cost, and production pressure shows which ones restrict recovery or growth.
-Challenge therefore treats debt as one supporting lens for comparing the two implementations rather than as a synonym for defects or for every simple design.
+Sorting in the browser made sense when it had the whole list.
+Now every change to the ordering rule means finding and updating two copies of it.
+If you removed the browser sort, which views would you check before releasing the change?
 
 ### Field note — Codify the development system
 
@@ -44,3 +37,22 @@ Revise those controls as the projects, models, and your judgment change.
 >
 > Inefficient design can become sustainability debt.
 > Unbounded logs, poor retention policies, N+1 queries, heavy dependencies, and wasteful background jobs may not break the system immediately, but they compound infrastructure cost and resource use over time.
+
+## Implementation B — Work Activity Tracker
+
+In the [Challenge project](/project/challenge/), build a second tracker from scratch with one agent using an approved small model.
+Carry forward [written lessons and specifications](/project/procedures/#start-each-implementation-fresh) from your first build (A).
+The two comparisons in this phase answer different questions.
+
+**Your A and another team’s A: what can you learn from an unfamiliar design?**
+After the Establish audit closes, [benchmark one operation](/project/challenge/#benchmark-an-unfamiliar-implementation) on your frozen A and the frozen A you audited.
+Use the same data, workload and time window.
+In a separate checkout and agent session, ask the agent to explain a result you observed in the unfamiliar build.
+Check its explanation against the code, a log or another run.
+What did you learn that you could test in B?
+
+**Your A and your B: what changed the second time?**
+Repeat the baseline and [apply the same pressure](/project/challenge/#apply-runtime-pressure) to see whether B behaves as you predicted.
+In your [engineering session](/project/challenge/#team-focus-in-this-phase), have each teammate predict the outcome of a correctness or recovery check before testing the assumption behind it.
+When you [compare the two workflows](/project/challenge/#compare-the-two-single-agent-workflows), consider what you already knew on the second attempt.
+If a change went faster, how much could you explain by knowing where to look?
