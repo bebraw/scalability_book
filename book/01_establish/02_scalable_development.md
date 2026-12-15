@@ -382,10 +382,21 @@ The case study records the development history and the structural feedback I car
 
 ### Choose what to participate in
 
-A workflow can produce acceptable software and leave its owner able to explain it, while removing an activity they wanted to experience.
-Choose assistance according to the result you need, the skills you need to retain, and the activities you want to take part in.
+Suppose an agent fixes the calendar export and explains why the commas in `Build, measure, learn` split the title into three fields.
+You follow the explanation and verify the download.
+What did you learn to do yourself?
 
-:ref[table:assistance-outcomes]{text="The table below"} separates three outcomes when choosing an assistance mode.
+A week later, someone imports a calendar into another application and sees an extra event.
+One of the exported titles spans two lines.
+Before reopening the conversation, what small example would you try?
+How would you tell whether the exporter wrote the file incorrectly or the importer treated every line break as the start of a new event?
+
+If you want to practise diagnosing faults, you could ask the agent to run the importer on your example: “Show me the file and what the importer displayed.
+Let me investigate before you suggest a cause.”
+If tracking down the fault is the part you enjoy, you might keep it for yourself even when you already know how to do it.
+You could still ask the agent to turn your example into a regression test.
+
+:ref[table:assistance-outcomes]{text="The table below"} separates three outcomes of the same session.
 
 | Outcome              | Question                                                    | Evidence                                            |
 | -------------------- | ----------------------------------------------------------- | --------------------------------------------------- |
@@ -397,11 +408,12 @@ Choose assistance according to the result you need, the skills you need to retai
 ::label[table:assistance-outcomes]
 
 In a randomized study of 52 programmers learning the Trio library, the group with AI access scored lower on an immediate test of understanding :citep[shen2026skill].
-If the purpose of a session is to learn a tool, try explaining or changing the code unaided later.
+That test didn’t measure what the programmers could still do a week later.
 
-Think back to a change you accepted from an agent.
-Which part could you explain to a teammate today?
-Which part would you want to practise yourself before delegating the next change?
+Think of a change you made with an agent and a similar one you made without it.
+When you next had to change the code, what could you work out on your own in each case?
+Where did the agent help you notice something you would have missed?
+Which part would you keep for yourself next time, and why?
 
 ## Project artifact
 
