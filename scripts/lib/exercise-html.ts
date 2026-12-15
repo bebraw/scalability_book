@@ -23,9 +23,9 @@ export function renderExercise(id: string): string {
     })
     .join("");
   return `<section class="book-exercise" id="exercise-${id}" data-exercise="${id}" data-version="${exercise.version}" aria-labelledby="${id}-title">
-  <p class="exercise-kicker">Optional practice</p>
+  <p class="exercise-kicker">Optional exercise</p>
   <h3 id="${id}-title">${escape(exercise.title)}</h3>
-  <p class="exercise-guidance">Use Check answer or Show worked answer to compare your reasoning. If you want to keep your work, copy the exercise template into your own notes.</p>
+  <p class="exercise-guidance">Try the question, then compare your reasoning with the worked answer.</p>
   ${prompt}
   <div class="exercise-template" hidden><button type="button">Copy exercise template</button> <span role="status"></span></div>
   <div class="exercise-work" hidden>

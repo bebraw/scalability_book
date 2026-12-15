@@ -34,8 +34,14 @@ Friction becomes visible when the path is hard to trace, the same rule has sever
 If you’ve worked on a similar filter, which step took longer than you expected?
 
 An independently built client can expose assumptions that the provider's own tests share with its implementation.
-% Web edition only
-The [optional API-consumer investigation](/explore/temporary-api-consumers/) probes a fixed contract with temporary CSV and summary clients, then separates provider defects from consumer mistakes and confusing documentation.
+
+:::details[Optional exercise — Probe an API with temporary clients]
+
+A CSV export reports success but contains only two rows.
+Use the [temporary clients](/explore/temporary-api-consumers/) to check the API independently of the application.
+Which observation would distinguish a server defect from a client that stopped after the first page?
+:::
+::label[probe-an-api-with-temporary-clients]
 
 > **Sustainability angle**
 >
@@ -162,8 +168,9 @@ The engineer who filed the issue explained that calculating a user limit took a 
 Declare a path from a fresh checkout to a running application and its baseline checks, including toolchain versions, services, configuration names, supported platforms, and resource limits.
 Inject secrets at runtime and name external dependencies that the declaration cannot reconstruct.
 
-Use the cross-team audit to record setup time, failures, retries, and undocumented intervention.
-Replay repairs from fresh state.
+Ask someone new to the project to follow the instructions.
+Where did they need your help?
+Try the revised instructions from a fresh checkout.
 [Appendix A](/appendices/reproducible-environments/) develops the audit and distinguishes declared setup, isolation, and bit-for-bit reproducibility.
 
 ### Make ownership and contracts traceable
@@ -275,18 +282,20 @@ The first run cost 20 person-minutes, two more than before.
 If the saving holds and the script needs no maintenance, two runs cost 32 person-minutes instead of 36.
 What would you need to observe on the next run to tell whether the script helped or the reviewer simply knew where to look?
 
-### Exercise — Identify one bottleneck
-
-::label[record-one-evidenced-bottleneck]
+:::details[Optional exercise — Identify one bottleneck]
 
 Think back to the last change you made or reviewed.
 Where did progress first slow down?
+::label[record-one-evidenced-bottleneck]
+
 Find one record that shows what happened, such as a failed command, a review comment or a gap between a test request and its start.
 What does it tell you about time spent working, redoing work or waiting?
 If the record shows only elapsed time, leave the effort unknown.
 
 Which step would you change next time, and which check would you keep even if it took longer?
 How would you tell whether the change saved work or passed it on to someone else?
+:::
+::label[exercise-identify-one-bottleneck]
 
 :::details[Optional exercise — Compare the same change in two implementations]
 
@@ -298,12 +307,11 @@ Where did the work differ, and how much of that difference might be due to famil
 
 ## Project artifact
 
-In the course project, use your existing setup or [change-probe record](/project/procedures/#change-probe-protocol) for the exercise.
-When comparing audits across phases, consider how familiarity with earlier tasks or differences in setup might explain the results.
-
-For the [project friction report](/project/procedures/#friction-report), describe the first difficulty in your outgoing audit report and link the observation that shows where progress slowed.
+**Required for the course: friction report.**
+Use your existing setup or [change-probe record](/project/procedures/#change-probe-protocol) to describe the first difficulty in your [audit report](/project/procedures/#friction-report).
+Link the observation that shows where progress slowed.
 Return the report to the authors and submit it in the team’s [outgoing peer audit hand-in](/project/deadlines/#what-goes-in-each-hand-in).
-You don’t submit a separate answer to the exercise.
+When comparing audits across phases, consider how familiarity with earlier tasks or differences in setup might explain the results.
 
 If your team spent most of a change waiting for review, for example, the timing record can support investigating that wait.
 It takes another observation to establish whether a new review practice helped.

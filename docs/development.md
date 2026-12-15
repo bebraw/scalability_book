@@ -396,6 +396,9 @@ The homepage invites readers to try Chapter 3’s tail latency simulator and lin
 The demo gallery renders Explore and Practice as fragment links before its script runs.
 The script enhances the same controls with keyboard tab navigation and completion status.
 Shared practice links and the gallery remain usable without JavaScript.
+For optional investigations, use `:::details[Optional exercise — Title]` followed by a stable `::label[...]` after the closing `:::`.
+The website labels both expandable and checked exercises “Optional exercise”; the reading PDF omits them.
+Keep required course evidence outside the disclosure, naming the existing hand-in in the chapter’s project section.
 When a demo slider changes, keep the track, surrounding controls and following content in place.
 Reserve space for longer values and explanations at the available panel width, allowing text to wrap rather than clipping it.
 The slider check in `tests/e2e/demo-gallery.spec.ts` exercises the shared embeds at phone and desktop widths.

@@ -231,10 +231,13 @@ TeleGen links browser actions to runtime observations and summarizes those obser
 The authors report gains on two web-generation benchmarks with different success measures.
 Whether such briefs reduce the cost of maintaining a production application remains open.
 
-% Web edition only
-The [optional repair-evidence investigation](/explore/telemetry-guided-repair/) compares task feedback alone, raw telemetry, and a brief for the same failure.
-Start by checking what the supplied save-and-reload packet establishes.
-Keep independent acceptance cases and a plan for comparing the three repair conditions in existing notes; a paper plan is sufficient.
+:::details[Optional exercise — Compare evidence for an agent repair]
+
+What does the [save-and-reload example](/explore/telemetry-guided-repair/) tell you about the failure?
+Sketch how you would compare three ways to brief an agent: task feedback alone, raw telemetry or a short summary of the observations.
+Which independent check would you use to judge all three repairs?
+:::
+::label[compare-evidence-for-an-agent-repair]
 
 ## Connect failed assumptions to response patterns
 
@@ -277,10 +280,15 @@ An empty queue tells you the backlog has cleared; it doesn’t tell you why proc
 A team can merge a fix, publish a release, and still have users running the affected version.
 Project Zero distinguishes installing a patch from activating it.
 A device may have the new version on disk while the old version keeps running until a restart. [How to fix a bug in a fix](https://projectzero.google/2026/10/emergency-patching.html)
-% Web edition only
-Trace one fix from release to deployment.
-Where does it wait, who owns the update, and how can they tell which systems are running the fix?
-Give your agent the [remediation starting point](/explore/verify-remediation/agent.md), or [inspect the runtime inventory yourself](/explore/verify-remediation/).
+
+:::details[Optional exercise — Which servers are running the fix?]
+
+The release passed its checks and every server reports that it’s healthy.
+Would you close the incident?
+Inspect the [runtime inventory](/explore/verify-remediation/) or give your agent the [remediation starting point](/explore/verify-remediation/agent.md).
+Which observation would change your decision?
+:::
+::label[which-servers-are-running-the-fix]
 
 ### Investigate an incident evidence packet
 
@@ -327,6 +335,9 @@ Would your verdict change, and what makes those records different?
 ## Activity and project evidence
 
 ::label[challenge-assumptions-without-changing-the-common-core]
+
+**Required for the course: a pressure record and a peer benchmark.**
+Include both in your Challenge evidence index or link to them there.
 
 **What changed between your two builds?**
 In the [Challenge project](/project/challenge/#apply-runtime-pressure), repeat the primary pressure from your first tracker (A) on your second (B).

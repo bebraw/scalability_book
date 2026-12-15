@@ -48,13 +48,16 @@ The route and retry contract are examples; the project permits another interface
 
 {{ import "exercise:architecture-outcome" }}
 
-% Web edition only
-For an optional implementation lab, open `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
+:::details[Optional exercise — Check what survives a worker restart]
+
+Open `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
 Here the receiver owns the effect and its receipt; the worker, like the browser above, is the caller.
 The worker keeps its own completion record.
 Predict what each side will have on disk if the worker stops after receiving confirmation but before recording completion.
 Implement the missing receiver function, then inspect both records before restarting the worker.
 Which record tells you whether the effect happened?
+:::
+::label[check-what-survives-a-worker-restart]
 
 ### Automated consumers change demand and exposure
 

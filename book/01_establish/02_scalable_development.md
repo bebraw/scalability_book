@@ -363,10 +363,14 @@ Its explanation can repeat the same mistaken assumption as its patch.
 
 For a consequential claim, predict an observable result, inspect the complete relevant code, and check that prediction against behavior.
 Separate what the implementation guarantees from conditions the explanation assumes, such as a worker staying alive or a request reaching the same instance.
-% Web edition only
-The [optional explanation challenge](/explore/challenge-an-explanation/) uses a small event recorder to practice finding and correcting an overstatement.
-Start by predicting the stored event count before and after a recorder restart.
-If useful, keep the checked event counts and your corrected guarantee in your own notes.
+
+:::details[Optional exercise — Challenge an explanation]
+
+In the [event recorder example](/explore/challenge-an-explanation/), an agent claims that a retry cannot create a duplicate.
+Predict the stored event count before and after a restart.
+How would you rewrite the agent’s claim to match what the recorder can guarantee?
+:::
+::label[challenge-an-explanation]
 
 ### Field note — When passing tests left code ownership unclear
 

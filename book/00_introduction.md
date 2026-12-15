@@ -115,7 +115,8 @@ If the edit takes two minutes but finding the right test takes twenty, what woul
 
 ### What do I hand in?
 
-You can skip optional practice or keep your answers to yourself.
+**Optional demos and exercises** are for practice.
+You can skip them or keep your answers to yourself.
 If your instructor assigns an activity, follow their submission instructions.
 For required project work, record the result in the named phase record or link to it from the phase evidence index.
 In Aalto CS-E4770, one teammate submits the group’s technical work in MyCourses.

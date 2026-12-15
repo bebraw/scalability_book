@@ -8,9 +8,9 @@
 }
 .book-exercise .exercise-kicker {
   color: var(--accent-strong);
-  font: 0.75rem var(--font-mono);
+  font: 800 0.75rem/1.4 var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   margin: 0 0 0.8rem;
 }
 .book-exercise h3 {
@@ -109,8 +109,9 @@
   outline-offset: 4px;
 }
 .optional-exercise {
-  border-inline-start: 2px solid var(--border);
-  padding-inline-start: 0.85rem;
+  background: var(--panel);
+  border-inline-start: 3px solid var(--accent);
+  padding: 0.85rem 1rem;
   position: relative;
 }
 .optional-exercise[open] > summary {
