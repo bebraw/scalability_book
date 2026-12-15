@@ -468,6 +468,32 @@ test.describe("book reading layout", () => {
     }
   });
 
+  test("wide screens fit both navigation lists beside each other without moving the reading column", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto("/chapters/benchmarking/");
+    const navigation = page.locator("#book-navigation");
+    const contents = navigation.locator("#book-contents-panel");
+    const outline = navigation.locator(".local-toc");
+    const paragraph = page.locator(".prose > p:not(.chapter-kicker)").first();
+    const book = (await contents.boundingBox())!;
+    const sections = (await outline.boundingBox())!;
+    const reading = (await paragraph.boundingBox())!;
+    expect(book.x).toBeGreaterThan(0);
+    expect(book.x + book.width).toBeLessThan(sections.x);
+    expect(book.y).toBe(sections.y);
+    expect(sections.x + sections.width).toBeLessThan(reading.x);
+    await navigation.locator("summary").click();
+    expect((await paragraph.boundingBox())!.x).toBeCloseTo(reading.x, 0);
+    await navigation.locator("summary").click();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const stacked = (await contents.boundingBox())!;
+    expect(stacked.y + stacked.height).toBeLessThan(
+      (await outline.boundingBox())!.y,
+    );
+  });
+
   test("shows both navigation lists and expands demos when folded", async ({
     page,
   }) => {

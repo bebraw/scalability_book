@@ -607,6 +607,15 @@
   gap: 0.8rem;
   block-size: calc(100dvh - 8rem);
 }
+@media (min-width: 118rem) {
+  .book-navigation details[open]:has(.local-toc li) {
+    /* Use the outer margin of the 92rem shell, keeping 2rem clear. */
+    margin-inline-start: max(-17rem, 48rem - 50vw);
+  }
+  .book-navigation-lists:has(.local-toc li) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .book-navigation-panel {
   display: flex;
   flex-direction: column;
