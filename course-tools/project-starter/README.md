@@ -186,9 +186,12 @@ Work in a separately identified experimental copy or branch, preserve the submit
 The [optional matched-pair probe](https://scalableweb.dev/project/procedures/#run-a-matched-single-agent-and-fleet-probe) likewise permits experimental copies of a frozen revision under its specific controls.
 Neither exception permits using earlier application source to initialize fresh C.
 
-At each phase freeze, retain readable snapshots of the shared specification and decision records alongside that phase's evidence, identified by full commit or export date and revision.
-Later edits to shared documents must not rewrite what an earlier submission claimed.
-Use the phase evidence index to link these snapshots, the required results, and the staged audit response.
+The [packaging example below](#package-one-phase-for-submission) includes the shared specification and decision records at the frozen commit.
+Open the phase evidence index in the extracted ZIP and follow its relative links to check that reviewers can read both.
+Those files are your snapshots; you don’t need separate copies in `evidence/`.
+For documents stored elsewhere, use a link reviewers can open at a specific commit or a dated export with its revision.
+A link to `main` alone can show later changes.
+Link each required result once and add the audit and your response at the final evidence stage.
 Add the team’s authorship note to the phase evidence index and your own note to your private portfolio. [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
 Private diaries and individual portfolios stay outside the technical bundle.
 

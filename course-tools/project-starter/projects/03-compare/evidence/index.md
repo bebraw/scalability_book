@@ -56,8 +56,7 @@ Preserve failed checks and incomplete outcomes.
 ### Engineering explanation
 
 - Current architecture and core-event data flow: [architecture.md](../architecture.md).
-- Shared intent and decision history: [specification](../../../specifications/application.md) and [ADRs](../../../docs/adrs/README.md).
-- Readable phase snapshots of those documents: _link retained copies/exports and identify revision; live shared files alone are not a frozen snapshot_.
+- Frozen [specification](../../../specifications/application.md) and [ADRs](../../../docs/adrs/README.md): _check these links in the extracted ZIP or replace them with links to the exact revisions._
 - One evidenced development bottleneck: _phase/revision, observation, response and rationale, check result or justified next step_.
 - Reflection: _separate observation from possible explanation and unsupported inference_.
 
