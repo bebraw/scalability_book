@@ -176,6 +176,20 @@ class Review extends Modal {
     this.titleEl.setText(this.title);
     this.draw(this.contentEl, this);
   }
+  field(text, tag, attr = {}) {
+    const label = this.contentEl.createEl("label", {
+      text,
+      attr: { style: "display: block; margin-block: 0.75em;" },
+    });
+    return label.createEl(tag, {
+      attr: {
+        ...attr,
+        style:
+          "display: block; width: 100%; box-sizing: border-box; margin-top: 0.4em;" +
+          (tag === "textarea" ? " resize: vertical;" : ""),
+      },
+    });
+  }
   action(label, perform) {
     const button = this.contentEl.createEl("button", { text: label });
     button.addEventListener("click", async () => {
@@ -345,10 +359,11 @@ class CourseDiary extends Plugin {
             ? `Lecture ${lecture.number} · ${destination.href}`
             : destination.href,
         });
-        const label = el.createEl("label", {
-          text: "Review your excerpt and add a question",
-        });
-        const writing = label.createEl("textarea", { attr: { rows: "6" } });
+        const writing = modal.field(
+          "Review your excerpt and add a question",
+          "textarea",
+          { rows: "6" },
+        );
         writing.value = selected ? selected + "\n\n" : "";
         el.createEl("p", {
           text: "Both options copy your draft and open the reading in your browser. Paste it there and choose Send message when ready.",
@@ -393,12 +408,11 @@ class CourseDiary extends Plugin {
         await navigator.clipboard.writeText(draft);
       } catch {
         new Review(this.app, "Copy your reviewed question", (el, modal) => {
-          const label = el.createEl("label", {
-            text: "Copy this text manually, then open the reading and paste it into the assistant.",
-          });
-          const field = label.createEl("textarea", {
-            attr: { rows: "6", readonly: true },
-          });
+          const field = modal.field(
+            "Copy this text manually, then open the reading and paste it into the assistant.",
+            "textarea",
+            { rows: "6", readonly: true },
+          );
           field.value = draft;
           field.focus();
           field.select();
@@ -429,11 +443,9 @@ class CourseDiary extends Plugin {
 
     new Review(this.app, "Use as my initial thinking", (el, modal) => {
       el.createEl("blockquote", { text: selected });
-      const field = el.createEl("label", {
-        text: "Book passage for this discussion",
-      });
-      const address = field.createEl("input", {
-        attr: { type: "url", placeholder: "Paste the book passage URL" },
+      const address = modal.field("Book passage for this discussion", "input", {
+        type: "url",
+        placeholder: "Paste the book passage URL",
       });
       address.value = matchingBookSource(this.app, source)?.href ?? "";
       el.createEl("p", {

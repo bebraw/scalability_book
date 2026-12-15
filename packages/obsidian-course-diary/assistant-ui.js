@@ -36,15 +36,13 @@ class DiaryAssistant {
       el.createEl("p", {
         text: `The TA will accept connections from ${url.origin} while this vault is open. OpenAI receives your selected context when you send a message and bills your API account for usage.`,
       });
-      const model = el
-        .createEl("label", { text: "OpenAI model" })
-        .createEl("input");
+      const model = modal.field("OpenAI model", "input");
       model.value = previous?.taModel ?? "";
-      const key = el
-        .createEl("label", { text: "OpenAI API key" })
-        .createEl("input", {
-          attr: { type: "password", autocomplete: "off", spellcheck: "false" },
-        });
+      const key = modal.field("OpenAI API key", "input", {
+        type: "password",
+        autocomplete: "off",
+        spellcheck: "false",
+      });
       el.createEl("p", {
         text: "Enter a Chat Completions model ID from your account. Obsidian saves the key in its secret storage. Leave the key blank to reuse your saved key.",
       });

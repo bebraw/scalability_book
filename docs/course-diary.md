@@ -240,7 +240,7 @@ Keep your individual reflections and peer assessments in your personal diary. [S
 
 ## Update the course plugin
 
-[Download Course diary plugin 0.7.0 (.zip)](/downloads/course-diary-plugin-0.7.0.zip) and unzip it outside your vault.
+[Download Course diary plugin 0.7.1 (.zip)](/downloads/course-diary-plugin-0.7.1.zip) and unzip it outside your vault.
 Close Obsidian.
 In your vault’s `.obsidian/plugins/scalableweb-course-diary/` folder, replace just `main.js` and `manifest.json` with the two files from the download.
 Reopen the vault and check the version of **Course diary** under **Settings → Community plugins**.
