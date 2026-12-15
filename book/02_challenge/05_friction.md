@@ -189,6 +189,13 @@ The aim is not to place every rule in one file; it is to prevent several files f
 An agent can help you try a stack your team has never used.
 The cost of that choice includes the work someone else will have to do to maintain it.
 
+Two changes can pass the same tests yet take different amounts of work to produce.
+:citet[trivedi2026cleanliness] ran Claude Code with Sonnet 4.6 on 33 tasks across six pairs of repositories, for 660 trials.
+Each pair had a cleaner and a messier version with the same external behavior.
+The share of hidden tests that passed differed by less than one percentage point overall.
+On the cleaner versions, the agent used 7.1% fewer input tokens and 8.5% fewer output tokens.
+It also reread files it had already edited about 34% less often.
+
 :::details[Optional exercise — Compare a new stack with a familiar one]
 
 Build one small feature and compare it with a familiar implementation using the same behavioral tests, performance targets, and resource limits.
@@ -205,10 +212,6 @@ Slideotter now uses Kirjolab’s paper-import package to read a paper and keeps 
 Sharing a library settled who maintains the import code.
 Sharing a researcher’s annotations across a manuscript and a presentation would require a further decision about who stores the annotations and which revision each author approved.
 The [Kirjolab case study](/case-studies/kirjolab/#what-i-would-do-differently) follows that distinction.
-
-:citet[trivedi2026cleanliness] compared matched clean and deliberately degraded repositories across 660 agent trials.
-Cleanliness did not change the task pass rate, but agents working in cleaner repositories used 7–8% fewer tokens and revisited files 34% less often.
-In those trials, looking only at completed tasks would have missed the extra work agents did in the degraded repositories.
 
 ## Match feedback to the changed boundary
 
