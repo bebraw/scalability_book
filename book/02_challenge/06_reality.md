@@ -301,8 +301,8 @@ Read each record as evidence with a boundary; do not assume it establishes the c
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `09:02` | Offered demand rose from 75 to 140 events/s; completed throughput flattened near 110 events/s.                                          | Are these the same population and observation window?                                                                                  |
 | `09:02` | API CPU is 44%; database pool occupancy is 100%; p95 pool wait is 180 ms.                                                               | Work waits for a connection; is the pool too small, or is slow downstream work holding connections?                                    |
-| `09:08` | Four logical check-in IDs appear in fourteen physical attempts; the effect ledger contains fourteen applied effects for those four IDs. | Ten effects are duplicates; which receiver operation failed to preserve logical identity?                                              |
-| `09:10` | After atomic receiver deduplication is enabled, twelve new attempts with four new logical IDs produce four effects.                     | No new duplicate is seen in this cohort; the ten earlier duplicate effects still exist and need reconciliation.                        |
+| `09:08` | Four check-ins generate fourteen attempts. The event store shows 4, 4, 3 and 3 events for the four check-in IDs.                      | Each check-in should produce one event. How many extra events did the retries produce?                                                 |
+| `09:10` | The team enables duplicate detection. Twelve attempts for four new check-in IDs produce four events in total.                         | Could the total be right even if one check-in is missing?                                                                             |
 | `09:14` | Importer work is 94 s old; interactive work is 12 s old and rising; global worker CPU is 58%.                                           | Per-class waiting differs; what service-rate or scheduler evidence would distinguish unfair scheduling from a shared downstream limit? |
 
 ::caption[An incident packet separating workload, waiting, attempts and applied effects.]
@@ -311,12 +311,14 @@ Read each record as evidence with a boundary; do not assume it establishes the c
 At `09:10`, the organizer asks whether the attendance count is safe to use again.
 What would you say?
 
-The four new check-ins each took effect once.
-That tells us how the fix handled those retries.
-It tells us nothing about whether the dashboard still counts all fourteen earlier attempts.
-If the dashboard counts distinct check-in IDs, it could already show the right total.
-If it counts every applied effect, those earlier attempts alone inflate the total by ten.
-Compare the dashboard with the event store for the same check-ins before deciding what to correct.
+Start with the four new IDs from the requests and count the stored events for each, including zeros.
+Both `1, 1, 1, 1` and `2, 1, 1, 0` add up to four.
+In the second case, one person is counted twice and another is missing.
+
+Even if each new ID appears once, the earlier four check-ins still account for fourteen events.
+A dashboard counting every event would overstate attendance by ten for those check-ins.
+One counting distinct check-in IDs would show four.
+Compare the IDs behind the dashboard total with the expected check-ins before declaring recovery complete.
 
 Now look at `09:14`.
 Even if the count is right, how long are people at the door waiting for their check-ins to appear?
