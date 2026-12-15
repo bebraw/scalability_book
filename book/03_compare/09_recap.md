@@ -53,6 +53,10 @@ The person who made the change could get confirmation sooner while a teammate wa
 One might say the application got faster, the other that it got slower.
 Both could be right.
 
+What if the server stopped after committing the event but before putting the update on the queue?
+The event would survive, but the worker could have nothing to process.
+Could the team find the missing update by comparing the summary with the event history?
+
 The queue also gave the team a worker to maintain.
 Someone had to decide what a retry could safely repeat, how to spot a growing backlog, and when to call the system recovered.
 Those decisions became part of the instructions and checks needed to delegate the next change.
@@ -98,6 +102,8 @@ I can act on that proposal and still be curious about what a single agent with t
 
 The [Compare brief](/project/compare/#final-comparison) uses this matrix to bring together the team's existing evidence.
 Each row can link to the relevant records for the large-model agent (A), the small-model agent (B) and the fleet (C), with `not measured` where evidence is missing.
+Use those records to show the trade-offs of your preferred design in the matrix.
+For example, a faster feed might come with a longer wait for a recent change to appear.
 
 | Evidence dimension             | What the three builds can tell us                                             |
 | ------------------------------ | ----------------------------------------------------------------------------- |
@@ -111,6 +117,10 @@ Each row can link to the relevant records for the large-model agent (A), the sma
 
 ::caption[Evidence matrix for comparing the three implementations.]
 ::label[table:final-evidence-matrix]
+
+In your decision, name the alternative you rejected and explain which constraint tipped the balance.
+Who would operate the system and correct a mistake?
+What observation would make you reconsider?
 
 ## Learning where to look
 

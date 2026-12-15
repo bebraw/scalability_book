@@ -82,10 +82,13 @@ What if you gave four agents trained to work alone the same search and counted a
 Those independent attempts succeeded as a group in 80.2% of trials.
 After the authors adjusted for multiple comparisons, the advantage over teams without messaging remained statistically significant, but the advantage over four independent attempts did not.
 
-In a separate study, a team of specialists reporting to a coordinator and a single-agent Claude Code baseline each made eight agent calls on an e-commerce build.
-Both earned a functional completion score of 87.1%.
-The team took 171.8 seconds and the baseline took 161.2 seconds :citep[wu2026structured].
-Those timings cover the whole build, including model execution and code generation.
+Did the team finish the build sooner?
+:citet[wu2026structured] compared a coordinator and specialists with a single Claude Code agent on five builds.
+On the e-commerce build, each workflow made eight agent calls and scored 87.1% for the required functionality it implemented and validated.
+The team took 171.8 seconds and the single agent took 161.2 seconds.
+Across all five builds, the team scored higher on average (85.7% versus 82.0%) but also took longer (214.5 versus 159.7 seconds).
+The timings cover the whole build.
+They don’t tell us how much of the difference came from communication.
 
 Over nine days, the PyBot team scaled up to 1,000 agents building a chatbot in Python.
 The agents spent about 6% of their output tokens writing to a shared message board and 23% summarizing earlier work to make room in their contexts.
@@ -105,7 +108,7 @@ Compare runs from the same revision with messaging enabled and disabled, holding
 Count messages and context summaries against that budget.
 Record which checks both agents repeated, how long either waited for a finding, and when the fix passed review.
 Which messages changed the next action, and how much work did you still have to check yourself?
-If you use this bug to choose a setup, freeze the settings before trying a second bug that neither the agents nor the person choosing the setup has seen.
+If you use this bug to choose a setup, what would you keep fixed when trying it on an unfamiliar bug?
 :::
 ::label[does-sharing-findings-reduce-repeated-work]
 
@@ -127,7 +130,8 @@ Record both quantities alongside the [review queue](/concepts/#queue) and [revie
 ### Amdahl's Law and the sequential bottleneck
 
 [Amdahl's Law](/concepts/#amdahl-law) gives a simple upper bound on speedup when only part of the work can run in parallel :citep[amdahl1967validity].
-If `p` is the parallelizable share and `N` agents execute that share, the idealized speedup is:
+Let `p` be the fraction of the original elapsed time spent on work that `N` equally fast agents can divide evenly.
+For the same task with no coordination overhead, the idealized speedup is:
 
 `S(N) = 1 / ((1 - p) + p / N)`
 
@@ -135,8 +139,10 @@ If half of a workflow is inherently sequential, unlimited agents cannot make the
 In web development, framing the feature, settling a shared interface, integrating overlapping edits, reviewing risk, and accepting the browser-visible result often remain sequential.
 Real fleets perform below the ideal bound because communication, duplicated exploration, conflicts, and waiting add overhead that the formula does not model.
 
-The lab below keeps the workflow at 100 units of work and changes only the parallelizable share and number of agents.
-Predict the effect of the next agent before moving the control, then compare the ideal speedup with the infinite-agent ceiling.
+Suppose one agent takes 80 minutes to implement a feature and a reviewer needs another 20 minutes to accept it.
+If two agents split implementation perfectly, the feature takes `80 / 2 + 20 = 60` minutes.
+How much of that hour could you save by adding agents?
+Which part of the wait would remain?
 
 {{ import "site/includes/amdahl-law-demo.html" }}
 
@@ -148,10 +154,8 @@ If the run is slower than the model predicts, check how much time the agents spe
 Uneven task lengths or a mistaken estimate of the parallel share could also explain the gap.
 
 % Web edition only
-Before revealing the worked answer, explain why completion time for one feature and [accepted throughput](/concepts/#throughput) over many features can change differently.
-Trace the result through [review capacity](/concepts/#review-budget), the [queue](/concepts/#queue), and [saturation](/concepts/#saturation).
-Then change one assumption: suppose some candidates are rejected, or review times vary.
-Which rates and waiting times would you measure again, and what evidence would justify adding agents, changing review capacity, or bounding admission?
+Now suppose some changes need a second review.
+How would you tell from the [review queue](/concepts/#queue) whether adding agents improved [accepted throughput](/concepts/#throughput)?
 
 ## What documented web-development cases show
 
@@ -164,7 +168,7 @@ Which of these questions would you ask about your own team’s workflow?
 | [GitHub assigns Copilot work in github.com](https://github.blog/ai-and-ml/github-copilot/how-copilot-helps-build-the-github-platform/) | Issues become proposed changes to UI, APIs, migrations, and production code       | One month of task examples; no counts, review time, or defect rate                     | Which decisions may an agent execute, and who accepts the result?        |
 | [Vercel teaches agents product design](https://vercel.com/blog/teaching-agents-product-design-at-vercel)                               | Repository skills, linters, and review carry UI and interaction decisions forward | June 2026 workflow account; no general product-quality effect established              | How does a web project make product judgment available and maintainable? |
 | [Stripe runs parallel Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)                              | Unattended agents produce pull requests in isolated development environments      | February 2026 workflow account; activity counts lack an attempt or quality denominator | What infrastructure makes parallel work bounded and reviewable?          |
-| [Stripe evaluates web integrations](https://stripe.com/blog/can-ai-agents-build-real-stripe-integrations)                              | Agents modify frontends, backends, databases, and live payment flows              | March 2026 suite with UI and API graders; limited task coverage                        | What evidence establishes that the resulting web behavior is correct?    |
+| [Stripe evaluates web integrations](https://stripe.com/blog/can-ai-agents-build-real-stripe-integrations)                              | Agents build payment flows using test API keys                                    | Graders check the UI and the Stripe objects created during a run                       | What should you verify after the checkout page reports success?          |
 
 ::caption[Documented agentic-development cases and their transfer questions.]
 ::label[table:documented-agentic-development-cases]
@@ -371,8 +375,7 @@ State why the tasks are sequential or independent and who integrates the result.
 
 :::details[Optional exercise — Find and correct a fleet integration fault]
 
-Once the integrated application passes its checks, select one defect from the table below.
-For this lab, the instructor can supply a faulty branch, or you can introduce the fault after saving a known-good baseline.
+Use a fault you encountered during integration, or try one example from the table in a disposable copy of a working revision.
 Do not reveal the chosen fault to the diagnosing agent.
 
 | Seeded defect                                       | Why local work may look correct                      | Web-visible or state-visible failure                                     |
@@ -386,17 +389,12 @@ Do not reveal the chosen fault to the diagnosing agent.
 ::caption[Small faults that expose fleet integration and correction problems.]
 ::label[table:fleet-correction-faults]
 
-Apply the same development loop to the seeded fault:
-
-1. **Constrain:** preserve the known-good baseline, settled contract, and expected user journey; name the integration owner and correction scope.
-2. **Generate:** integrate the candidate containing the seeded defect and retain the contributing agents' focused results.
-3. **Validate:** rerun those checks, then create a workspace and work item, perform valid lifecycle transitions, confirm activity and summary, and filter the feed.
-   Clear the filter, refresh the page, and check that the item and its events still appear.
-   Then restart the application, reopen the same workspace, and check that the item, its state, and its events survived.
-   Attempt an invalid transition and verify that it changes neither current state nor event history.
-4. **Revise:** use the diff and fleet trace to locate the first divergence from the contract, then assign one bounded correction with an explicit hypothesis.
-   Avoid several speculative fixers against the same files.
-   Preserve the failed attempt and repair in the trace, update the relevant check or contract, and return to validation: both the focused regression check and complete browser journey must pass before acceptance.
+Which check passed even though the application was wrong?
+Reproduce the failure through the browser and inspect the resulting state.
+For example, after a rejected transition, check both the item and its activity history.
+Ask the agent to explain where the behavior first diverged from the contract and propose one correction.
+Run the same check before and after the repair, then repeat the original user journey.
+What did the integrated check reveal that the agents’ separate checks missed?
 
 :::
 ::label[correction-lab]
@@ -478,6 +476,8 @@ A second debugging finding and a formal workflow model are optional ways to inve
 
 ## Summary
 
-A fleet needs independent tasks, settled shared contracts, isolated work, and a path to one checked application.
+Some agents can work in parallel.
+Others need a result from the previous agent before they can start.
+In either case, decide what passes between them and who checks the integrated application.
 Its trace should explain failures and corrections as well as successful delegation.
 Compare accepted outcomes, latency, total cost, and human review effort with the single-agent workflow before increasing concurrency.

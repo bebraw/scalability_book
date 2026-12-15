@@ -45,12 +45,8 @@ Its “Usage in this book” notes explain where a term has a particular meaning
 
 ## How this book was made
 
-I developed this book with GPT-5.5 and GPT-5.6 through the iterative human–agent workflow it studies.
-The collaboration let me explore more material and build interactive demonstrations.
-I used type and browser checks to verify the publishing system.
-I reviewed the arguments, checked how the text used its sources, and read the material as it appeared on the page.
-Measuring the effect of that collaboration on productivity or student learning would take a separate study.
-Readers can use the online edition's feedback tools to flag passages that still need work.
+Writing this book and building its interactive demonstrations gave me a chance to try the human–agent workflow it describes.
+I worked with GPT-5.5 and GPT-5.6 early on and used GPT-6.3 Astra extensively during revision.
 
 ## How the argument develops
 

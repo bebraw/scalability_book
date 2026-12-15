@@ -60,11 +60,12 @@ It demonstrates how one bounded retry contract behaves; it does not establish th
 
 :::details[Optional exercise — Compare retry keys after a worker restarts]
 
-For actual process and SQLite records, open `persisted-retry/README.md` in the optional [course workspace](/downloads/labs/course-workspace.zip).
-The supplied receiver, worker and interruption harness leave one atomic receiver operation to implement with your model.
-Predict the ledger counts, interrupt the worker, restart both processes and compare stable versus fresh retry keys.
-Use your practice time to update the specification and record one consequential decision in the lab project.
-You can keep both there for your own reference.
+Reuse your receiver from the [worker restart exercise](/chapters/architecture/#check-what-survives-a-worker-restart), or follow `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) to implement the missing receiver operation.
+Suppose the worker stops after the receiver commits but before the worker records completion.
+How many effects do you expect after a retry with the original key?
+What if the worker generates a new key?
+Compare your predictions with the two sets of SQLite records from the process tests.
+Why can a receiver that passed every atomicity check still record two effects?
 :::
 ::label[local-practice-persisted-retry]
 

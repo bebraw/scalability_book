@@ -132,7 +132,8 @@ At the default setting, both strategies create the same 1,000 event rows and app
 
 - **One task** builds, filters, and adds all 1,000 rows in one pass before returning control to the browser.
 - **Yield between batches** adds 100 rows at a time.
-  Between groups, the code pauses until the next animation-frame callback, giving the browser a chance to handle input or draw before all ten groups finish.
+  After each group, including the last, the code waits for an animation-frame callback.
+  Between groups the browser has a chance to handle input or draw.
 
 Which strategy do you predict will finish the whole list sooner?
 Which will keep the main thread busy for a shorter stretch at a time?
@@ -144,7 +145,8 @@ For **Longest JS slice (median)**, the workbench takes the longest measured stre
 {{ import "site/includes/browser-performance-workbench.html" }}
 
 Increase the event count and check whether your comparison still holds on this device.
-Total elapsed time starts when the work begins and includes the final layout calculation and two animation-frame callbacks after the list update.
+The total includes any waits between batches and after the last batch.
+Both strategies then read the list’s height to bring layout up to date and wait for two more animation-frame callbacks before stopping the clock.
 Those callbacks give the browser opportunities to draw.
 They cannot tell us exactly when the new rows appeared on screen ([HTML rendering algorithm](https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering)).
 

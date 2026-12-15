@@ -325,8 +325,9 @@ Even if the count is right, how long are people at the door waiting for their ch
 Which observation would distinguish a delay in accepting a check-in from a delay in updating the dashboard?
 
 % Web edition only
-For optional execution, use `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) to inspect a failure after the effect but before the worker records completion.
-That experiment addresses the retry boundary; it does not reproduce the invented service's load or tenant scheduling.
+If you tried the [worker restart exercise](/chapters/architecture/#check-what-survives-a-worker-restart), reuse the records from just before the restart.
+Would you count that operation as complete from the receiver’s point of view?
+What evidence was the worker still missing?
 
 {{ import "exercise:pressure-retries" }}
 

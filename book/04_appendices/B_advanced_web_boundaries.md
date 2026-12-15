@@ -112,8 +112,8 @@ For restart, keep the transaction fixed and change only whether acknowledgment p
 {{ import "site/includes/acid-transaction-lab.html" }}
 
 The program traces execute no SQL and do not imply that every database implements an isolation level or durable commit in the same way.
-For actual atomicity and restart practice, open `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip).
-Its checks concern the receiver's SQLite transaction and process failure; they do not compare PostgreSQL isolation levels.
+In `persisted-retry/` in the [course workspace](/downloads/labs/course-workspace.zip), find the SQLite transaction that should save the effect and its receipt together.
+What would the partial-write check catch that restarting a worker after a successful commit would miss?
 For an implementation-specific claim, identify the real transaction boundary, constraints, isolation setting, acknowledgment point and documented failure model, then test the claimed property against that storage path.
 
 ### Model valid data combinations

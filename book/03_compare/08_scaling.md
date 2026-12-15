@@ -69,7 +69,7 @@ Suppose a task manager promises that marking a task complete also records the ch
 The application can save both together and update a dashboard count later.
 If it queues the history entry instead, a reader can see a completed task with no record of who finished it.
 % Web edition only
-For optional practice with a particular mechanism, the [course workspace](/downloads/labs/course-workspace.zip) contains `http-cache/` and `persisted-retry/` with fixed checks.
+If you tried `http-cache/` or `persisted-retry/` in the [course workspace](/downloads/labs/course-workspace.zip), which of its checks would catch a regression after your change?
 
 ## Name the saturation boundary
 
@@ -94,7 +94,7 @@ These dynamics explain why a locally sensible mechanism can worsen a system-wide
 
 ### Saturation boundary lab
 
-The model below follows offered, admitted and completed rates through four declared stage limits.
+The saturation model follows offered, admitted and completed rates through four declared stage limits.
 Follow one event through the stages in order: the database can send the processors only as many events per second as it completes.
 Increase demand until a boundary becomes binding, expand that limit, and observe which constraint becomes visible next.
 Then enable [backpressure](/concepts/#backpressure) and distinguish the excess that queues from the excess explicitly rejected.
@@ -145,14 +145,14 @@ GitHub, Spotify, and Shopify each describe what their users experienced, how eng
 Several things can change at once in a production system, which limits how confidently a company can attribute an improvement to any one intervention.
 
 If a production case in :ref[table:documented-scaling-cases]{text="the table below"} resembles your workload, compare the symptoms and evidence before borrowing its response.
-For example, do your workers keep doing expensive work after the client disconnects?
-Which of those operations could you safely stop?
+For example, Shopify checked whether the client was still connected before asking the application to render a page.
+Would you make the same decision halfway through recording a payment?
 
-| Production case                                                                                                                                                 | Observed pressure                                                    | Intervention described by the source                                     | Reported evidence                                                                    | Question for your application                                         |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| [GitHub Issues navigation](https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/) | Repeated page visits still paid network and rendering costs          | Persistent client cache, stale-while-revalidate, controlled preheating   | More React navigations became instant, with measured cache divergence                | Which repeated read can tolerate controlled staleness?                |
-| [Spotify podcast-video ingestion](https://engineering.atspotify.com/2026/7/content-ingestion-and-podcast-video-incident-report)                                 | Transcoding capacity saturated and queued publication work aged      | More capacity, work prioritization, earlier alerts, planned backpressure | Publication moved from minutes to hours during the incident                          | What does acceptance mean, and how will users see pending work?       |
-| [Shopify flash-sale request processing](https://shopify.engineering/17489012-what-does-your-webserver-do-when-a-user-hits-refresh) (2013)                       | Slow requests and browser refreshes consumed application-worker time | Detect and discard requests whose clients had already disconnected       | Tenfold spikes, full request queues, and client disconnects logged by nginx as `499` | Which work should be refused, cancelled, or shed before adding hosts? |
+| Production case                                                                                                                                                 | Observed pressure                                                    | Intervention described by the source                                          | Reported evidence                                                                                  | Question for your application                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [GitHub Issues navigation](https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/) | Repeat visits still paid network and rendering costs                 | Cache data in the browser, fetch likely next issues and refresh stale entries | The share of React navigations rendering primary content in under 200 ms rose from 4% to about 22% | How often does the cached view differ from the server’s?              |
+| [Spotify podcast-video ingestion](https://engineering.atspotify.com/2026/7/content-ingestion-and-podcast-video-incident-report)                                 | Video processing fell behind; repeat uploads added load              | Stop a batch job, fix resource allocation and add processing capacity         | Some episodes took hours instead of minutes to appear                                              | How will creators know an upload is still being processed?            |
+| [Shopify flash-sale request processing](https://shopify.engineering/17489012-what-does-your-webserver-do-when-a-user-hits-refresh) (2013)                       | Slow requests and browser refreshes consumed application-worker time | Detect and discard requests whose clients had already disconnected            | Tenfold spikes, full request queues, and client disconnects logged by nginx as `499`               | Which work should be refused, cancelled, or shed before adding hosts? |
 
 ::caption[Production pressures and the questions to ask before adopting the same response.]
 ::label[table:documented-scaling-cases]
@@ -171,7 +171,7 @@ In Kubernetes, a Deployment declares a replica count and pod template, while a S
 
 ### Orchestration control-loop lab
 
-If you are considering replicas, the lab below lets you try Webernetes, a partial browser-based port of Kubernetes.
+The online lab uses Webernetes, a partial browser-based port of Kubernetes.
 The [Webernetes case study](/case-studies/webernetes/) shows how its author checked readiness against a real cluster.
 Change the desired replica count, send requests through a service, terminate a pod, and inspect a rolling update.
 Watch for the distinction between the operator's instruction, the temporary mismatch, and the controller action that restores the declared state.
@@ -309,7 +309,10 @@ Can the database sustain those reads, and do readers get the right events?
 
 For the course project, compare the three implementations under the same pressure.
 Use one formal model to guide an application decision and compare its prediction or bound with your measurements.
-Choose one implementation, make a small change and repeat the walkthrough and pressure test with the same data, workload and checks.
+Choose one implementation and preserve its accepted revision and baseline before making a small change.
+Repeat the walkthrough and pressure test with the same data, workload and checks.
+Keep every run, including any regression.
+Did the change help enough to justify the extra work of operating it?
 Test a failure the change could introduce, then deploy the selected revision and rerun the shared baseline.
 
 The [Compare brief](/project/compare/#did-your-scaling-response-work) describes the before-and-after evidence, recovery check and deployed rerun for your chosen response.

@@ -381,8 +381,9 @@ export const bookConcepts: Concept[] = [
       note: "The book also calls this action authority. Authorization concerns permission to act; accountability concerns ownership of the consequences. Keep both separate from which stored state is authoritative.",
       sources: [
         {
-          label: "NIST: authorization definitions and their contexts",
-          href: "https://csrc.nist.gov/glossary/term/authorization",
+          label:
+            "NIST SP 800-162: how policies authorize operations on objects",
+          href: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-162.pdf",
         },
       ],
     },
