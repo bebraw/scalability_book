@@ -91,7 +91,10 @@ For a write, identify which component commits the change and how it can recover 
 ::label[table:web-placement-choices]
 
 These choices can coexist in one application.
-The [NIST cloud definition](https://csrc.nist.gov/pubs/sp/800/145/final) emphasizes pooled resources, rapid provisioning, elasticity, and measured service; these change how capacity is acquired, not how quickly a database can accept writes.
+The [NIST definition of cloud computing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf) describes how you can draw on a shared pool of resources and release them as demand changes.
+Which resource needs to grow?
+If the database is already committing writes as fast as it can, adding application servers may just leave more requests waiting for a commit.
+
 A session, upload, or job kept only on one replaceable instance can disappear or become unreachable from the next request.
 Show where that state survives and which dependency saturates first.
 
