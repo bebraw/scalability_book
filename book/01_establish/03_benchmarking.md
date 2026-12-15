@@ -123,6 +123,25 @@ Before running the comparison, agree on a protocol:
 An agent can help draft a load script.
 Before running it, check what the script would count if the service returned an empty page for every search.
 
+### Do you need to run the benchmark again?
+
+Suppose your team agrees to repeat the peak-hour search workload three times and report the median of the three p95 latencies.
+The runs give you 80, 90 and 190 ms, but the report says 120 ms.
+An agent offers to repeat all three runs.
+What would you check first?
+
+The reporting script took the mean.
+If the run records confirm that all three used the intended workload and revision, fix the script and regenerate the report.
+The median is 90 ms.
+Keep all three values visible: what happened during the 190 ms run is still worth investigating.
+
+Now suppose the report labels the last run “peak hour”, but the load generator’s log shows that it sent only half the planned traffic.
+Changing the label can’t tell you how the service would have behaved at peak load.
+Keep that run as a separate observation and repeat the missing trial under the agreed conditions.
+
+What if the script counted empty responses as successful searches even when you expected a match?
+Which records would let you correct the count without sending another request?
+
 ### Observe the agentic workflow too
 
 An agentic workflow lets a software agent take actions, inspect the results and decide what to try next.
