@@ -24,21 +24,24 @@ Agents running inside a delivered application have their own users, data, and op
 
 > **Sustainability angle**
 >
-> Across five developer tasks, the multi-agent workflows tested by :citet[astekin2026sustainable] used an estimated 6.36 times as much process energy on average as the single-query baseline; accuracy gains depended on the task.
-> Human time is a separate cost.
-> In a randomized study of 16 experienced developers working in familiar repositories, tasks took 19% longer on average when early-2025 AI tools were allowed :citep[becker2025productivity].
-> That result measures task completion time, not time spent reviewing a fleet.
-> Compare a fleet with a single agent on the same change: once the result passes the same acceptance checks, how much compute did all the attempts use, and how much time did people spend checking and correcting the work?
+> Across five developer tasks, :citet[astekin2026sustainable] estimated average process energy relative to a single model query without an agent: 1.20× for one agent, 3.06× for two and 6.36× for four.
+> Accuracy gains depended on the task.
+> In a separate randomized study, 16 experienced developers working in familiar repositories took 19% longer on average when early-2025 AI tools were allowed :citep[becker2025productivity].
+> That measures task time, not fleet review time.
 
 Begin with the smallest coordination structure that can complete the task.
 If you split the form and API work, decide who sees a failed integration check and who can stop the run for review.
 
-The Engineering Sustainable Agents preprint compares non-agentic through multi-agent configurations on five selected developer tasks :citep[astekin2026sustainable].
-Non-agentic and single-agent configurations occupy 59 of its 66 reported Pareto-optimal points: configurations for which no tested alternative improves one measured objective without worsening another.
-This supports including simpler baselines; it does not establish a generally optimal agent count.
+Suppose another workflow gives you the same accuracy just as quickly but uses less energy.
+On those three measures, you have a reason to switch.
+For each task and hardware combination, :citet[astekin2026sustainable] identified the *Pareto-optimal* configurations: no tested alternative improved accuracy, latency or energy use without making at least one of the others worse.
+Of the 66 configurations that met this condition, 36 used a single query without an agent and 23 used one agent.
+That makes both useful baselines for a fleet comparison.
+
 Runs start cold with agent caching disabled, and energy is estimated for the process rather than the whole machine or its lifecycle.
 Most configurations have three repetitions; the GPT-OSS configurations have one and cover only one server.
 When comparing your own workflows, separate cold and warm operation and distinguish resources spent producing software from resources consumed by the resulting application.
+Once the same change passes the same acceptance checks, how much compute did all the attempts use, and how much time did people spend checking and correcting the work?
 
 :ref[table:fleet-coordination-options]{text="The table below"} compares options by the work they support and the costs they introduce.
 
