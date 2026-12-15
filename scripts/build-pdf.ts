@@ -415,6 +415,10 @@ function connectReadingLinks({ siteUrl, sourcePages }) {
 }
 
 function renderBody(groupDefinitions, documents, coverSvg, figureCss) {
+  const exportDate = new Date().toLocaleDateString("en-GB", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
   const documentsByKey = new Map(documents.map((item) => [item.key, item]));
   const toc = groupDefinitions
     .map(
@@ -465,7 +469,7 @@ function renderBody(groupDefinitions, documents, coverSvg, figureCss) {
       <p class="subtitle">Architecture, measurement, scaling pressure, and agentic workflows</p>
       <div class="title-meta">
         <strong>Juho Vepsäläinen</strong>
-        <span>Travel edition - 5 October 2026</span>
+        <span>Reading edition · Generated ${exportDate}</span>
         <a href="${website}">scalableweb.dev</a>
       </div>
     </section>

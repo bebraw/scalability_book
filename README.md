@@ -27,6 +27,8 @@ See [the review guide](docs/reviewing-changes.md) for options and requirements.
 ## PDF edition
 
 Run `npm run pdf` to build the site and create an iPad-friendly reading edition at `output/pdf/elements-of-scalable-web-development.pdf`.
+The title page shows when the PDF was generated (UTC).
+Each chapter lists its own revision dates.
 The PDF includes the main chapters, appendices, case studies, and course project guide.
 Links to material included in the PDF jump to the relevant page or passage.
 Interactive labs link to the activity in the web edition, where readers can also find the optional exercises and concept maps.
