@@ -666,6 +666,37 @@ test("the conversation picker immediately follows new discussions and retains a 
   );
 });
 
+test("readers can resize the assistant from its anchored corner and restore it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/chapters/benchmarking/?assistant=1");
+  const panel = assistantPanel(page);
+  const grip = panel.getByRole("button", { name: "Resize teaching assistant" });
+  await expect(grip).toBeVisible();
+  const initial = (await panel.boundingBox())!;
+  const corner = (await grip.boundingBox())!;
+  await page.mouse.move(corner.x + 10, corner.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(corner.x - 110, corner.y - 70);
+  await page.mouse.up();
+  expect(await panel.boundingBox()).toEqual({
+    x: initial.x - 120,
+    y: initial.y - 80,
+    width: initial.width + 120,
+    height: initial.height + 80,
+  });
+  await grip.press("ArrowRight");
+  expect((await panel.boundingBox())!.width).toBeLessThan(initial.width + 120);
+  await grip.press("Enter");
+  expect(await panel.boundingBox()).toEqual(initial);
+  await grip.click();
+  expect((await panel.boundingBox())!.width).toBeGreaterThan(initial.width);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(grip).toBeHidden();
+  await expect(panel).toBeInViewport({ ratio: 1 });
+});
+
 test("first connection offers Obsidian, with terminal setup available on request", async ({
   page,
   baseURL,

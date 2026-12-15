@@ -51,6 +51,9 @@ Selecting a passage on a reading offers **Copy highlight**, which copies a Markd
 Readers paste it where they want it in their open lecture note or other editor.
 This also works in Obsidian’s Restricted Mode.
 The **Teaching assistant** launcher opens discussion in the book.
+On desktop, drag the panel’s upper-left corner or focus it and use the arrow keys to resize it.
+Click the grip or press Enter to expand the default panel or restore a resized panel to its default size.
+The size lasts for the current page; phones use the bottom sheet.
 A public reading URL with `?assistant=1` opens the same panel without sending a question or reading the vault.
 The student chooses a source and provider context before sending.
 The plugin opens the reviewed question’s public reading in the default browser.

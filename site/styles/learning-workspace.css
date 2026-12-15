@@ -2,8 +2,8 @@
   position: fixed;
   inset: auto 1rem 1rem auto;
   margin: 0;
-  width: min(29rem, calc(100vw - 2rem));
-  height: min(38rem, calc(100dvh - 6rem));
+  width: min(var(--assistant-width, 29rem), calc(100vw - 2rem));
+  height: min(var(--assistant-height, 38rem), calc(100dvh - 6rem));
   max-height: calc(100vh - 6rem);
   max-height: calc(100dvh - 6rem);
   box-sizing: border-box;
@@ -303,6 +303,39 @@
 }
 .learning-note details {
   margin: 0.5rem 0;
+}
+.learning-workspace .learning-resize {
+  display: none;
+}
+@media (width > 640px) {
+  .learning-workspace {
+    min-width: min(23rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    min-height: min(24rem, calc(100dvh - 6rem));
+  }
+  .learning-workspace .learning-resize {
+    display: block;
+    position: absolute;
+    inset: 0.25rem auto auto 0.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    cursor: nwse-resize;
+    touch-action: none;
+    background: linear-gradient(
+        135deg,
+        transparent 30%,
+        currentColor 30% 37%,
+        transparent 37% 50%,
+        currentColor 50% 57%,
+        transparent 57%
+      )
+      center / 1rem 1rem no-repeat;
+  }
+  .learning-heading {
+    padding-left: 2.25rem;
+  }
 }
 @media (max-width: 640px) {
   body {

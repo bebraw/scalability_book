@@ -52,6 +52,58 @@ export interface LearningPaneServices {
   close: () => void;
   write: (value: DiaryTakeaway) => void;
 }
+function enablePanelResize(panel: HTMLDialogElement) {
+  const grip = document.createElement("button");
+  grip.type = "button";
+  grip.className = "learning-resize";
+  grip.title = "Drag or use arrow keys to resize. Click to expand or reset.";
+  grip.setAttribute("aria-label", "Resize teaching assistant");
+  panel.append(grip);
+
+  function resize(width: number, height: number) {
+    panel.style.setProperty("--assistant-width", `${width}px`);
+    panel.style.setProperty("--assistant-height", `${height}px`);
+  }
+  let dragged = false;
+  grip.onpointerdown = (event) => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    dragged = false;
+    const { clientX, clientY, pointerId } = event;
+    const { width, height } = panel.getBoundingClientRect();
+    grip.setPointerCapture(pointerId);
+    grip.onpointermove = (move) => {
+      if (move.pointerId !== pointerId) return;
+      const dx = clientX - move.clientX;
+      const dy = clientY - move.clientY;
+      if (!dragged && Math.hypot(dx, dy) < 4) return;
+      dragged = true;
+      resize(width + dx, height + dy);
+    };
+  };
+  grip.onlostpointercapture = () => {
+    grip.onpointermove = null;
+  };
+  grip.onkeydown = (event) => {
+    const dx =
+      Number(event.key === "ArrowLeft") - Number(event.key === "ArrowRight");
+    const dy =
+      Number(event.key === "ArrowUp") - Number(event.key === "ArrowDown");
+    if (!dx && !dy) return;
+    event.preventDefault();
+    resize(panel.offsetWidth + dx * 32, panel.offsetHeight + dy * 32);
+  };
+  grip.onclick = (event) => {
+    if (dragged && event.detail) return;
+    if (panel.style.getPropertyValue("--assistant-width")) {
+      panel.style.removeProperty("--assistant-width");
+      panel.style.removeProperty("--assistant-height");
+    } else {
+      panel.style.setProperty("--assistant-width", "44rem");
+      panel.style.setProperty("--assistant-height", "100dvh");
+    }
+  };
+}
+
 export function createLearningPane(services: LearningPaneServices) {
   const client = services.client;
   const panel = document.createElement("dialog");
@@ -63,6 +115,7 @@ export function createLearningPane(services: LearningPaneServices) {
   <nav class="learning-tabs" aria-label="Teaching assistant sections"></nav></div><div class="learning-content"><p class="learning-status" role="status" aria-live="polite"></p><div class="learning-selection" hidden><p></p><button type="button" data-learning-selection>Discuss selected text</button></div><div class="learning-body"></div></div>`;
   panel.querySelector("h2")!.textContent = currentReading().title;
   panel.setAttribute("aria-describedby", "learning-assistant-purpose");
+  enablePanelResize(panel);
   document.body.append(panel);
   const container = panel.querySelector<HTMLDivElement>(".learning-body")!;
   const status = panel.querySelector<HTMLElement>(".learning-status")!;
