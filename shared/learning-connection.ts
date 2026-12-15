@@ -6,7 +6,7 @@ export const obsidianCompanionAddress = `http://127.0.0.1:${obsidianCompanionPor
 /** Release and connection metadata, independent of a provider or rendering. */
 export const companionRelease = {
   name: "@scalableweb/companion",
-  version: "0.4.0",
+  version: "0.4.1",
   protocol: 2,
   notebookSchema: 1,
   conversationSchema: 1,
