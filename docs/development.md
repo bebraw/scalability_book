@@ -285,6 +285,8 @@ The current introduction and Compare brief include the same spring instructions 
 Archived headers omit submission links, and their brief navigation stays within the selected edition.
 Case studies use it for the collection, source project and case outline.
 On wide screens both lists scroll independently in the sidebar.
+The desktop reading column uses up to 46rem, with body copy capped at 66ch.
+It reserves the open sidebar’s space even when folded so paragraphs keep their position and line breaks.
 Folding the sidebar gives figures and demos more room.
 The [navigation script](../site/scripts/book-nav.ts) remembers the reader's desktop fold choice across chapters.
 It runs inline immediately after the disclosure markup so the saved width and list order are in place before the chapter is painted.
