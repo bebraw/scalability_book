@@ -394,26 +394,48 @@ export const exercises: Record<string, Exercise> = {
     ],
   },
   "friction-cycle": {
-    version: 1,
-    title: "Calculate the whole change cycle",
+    version: 2,
+    title: "Will the filter make the next review?",
     prompt:
-      "A change passes through four sequential stages with no overlap: clarification 10 minutes, editing 10, checks 15, and review 25. A tool halves editing time; every other stage stays unchanged. Calculate the new total and the time saved.",
+      "Your team reviews changes on the hour and half hour. A change enters the first review after its checks pass. Review takes 10 minutes, then you can release immediately.\n\nYou start editing a filter at 09:00. Editing takes 10 minutes by hand or 5 minutes with a coding agent. Either way, the same automated checks run for 15 minutes immediately after editing. Both versions pass all checks and the first review.\n\nWhat if you start at 09:08 instead? Predict when each version will be ready for review before comparing release times.",
     discussion:
-      "The original cycle takes 60 minutes. Editing falls from 10 to 5 minutes, so the new cycle takes 55 minutes and saves 5 minutes. A local speedup affects only its share of the full cycle.",
+      "At 09:00, both versions make the 09:30 review and ship at 09:40. The five minutes saved editing become five more minutes waiting.\n\nAt 09:08, the agent’s version clears the checks at 09:28 and ships at 09:40. The manual version clears them at 09:33 and ships at 10:10. Five minutes of editing now make a 30-minute difference to release time. How often do changes on your team just miss a review, test run or deployment?",
     fields: [
       {
-        id: "total",
-        label: "New cycle time (minutes)",
+        id: "early",
+        label:
+          "09:00 start: how many minutes earlier can you release with the agent?",
         kind: "number",
-        correct: "55",
-        explanation: "10 + 5 + 15 + 25 = 55 minutes.",
+        correct: "0",
+        explanation:
+          "Checks finish at 09:20 and 09:25. Both changes wait for the 09:30 review.",
       },
       {
-        id: "saved",
-        label: "Time saved (minutes)",
+        id: "late",
+        label:
+          "09:08 start: how many minutes earlier can you release with the agent?",
         kind: "number",
-        correct: "5",
-        explanation: "60 − 55 = 5 minutes.",
+        correct: "30",
+        explanation:
+          "At 09:28 the agent’s version qualifies for the 09:30 review. At 09:33 the manual version must wait until 10:00.",
+      },
+      {
+        id: "decision",
+        label:
+          "What would help you estimate the release time saved across a month of changes?",
+        kind: "choice",
+        options: [
+          { value: "average", label: "The average time spent editing" },
+          {
+            value: "timing",
+            label:
+              "When checks finished relative to each review slot, with and without the agent",
+          },
+          { value: "count", label: "The number of changes that passed review" },
+        ],
+        correct: "timing",
+        explanation:
+          "For the same review schedule and duration, the saving depends on how often earlier completion moves a comparable change into an earlier review.",
       },
     ],
   },

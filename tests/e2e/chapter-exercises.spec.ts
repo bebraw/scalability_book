@@ -404,7 +404,7 @@ const chapterPractice = [
   {
     chapter: "friction",
     id: "friction-cycle",
-    answers: { total: "55", saved: "5" },
+    answers: { early: "0", late: "30", decision: "timing" },
   },
   {
     chapter: "reality",
@@ -468,6 +468,16 @@ for (const fixture of chapterPractice) {
       await exercise
         .locator('[data-field="claim"]')
         .selectOption("faster-only");
+    }
+    if (fixture.id === "friction-cycle") {
+      const late = exercise.locator('[data-field="late"]');
+      await late.fill("5");
+      await exercise.getByRole("button", { name: "Check answer" }).click();
+      await expect(exercise.locator("[data-result]")).toContainText("Not yet");
+      await expect(exercise.locator('[data-feedback="late"]')).toContainText(
+        "10:00",
+      );
+      await late.fill("30");
     }
     if (fixture.id === "pressure-retries") {
       await expect(
