@@ -55,6 +55,14 @@ The following commands use the existing repository tools; they are not new autom
 When changing PDF navigation, follow a chapter link and a cross-chapter section link in the exported book.
 Poppler’s `pdfinfo -dests` lists internal destinations and `pdfinfo -url` lists links that leave the PDF.
 
+After `npm run pdf`, run `uv run scripts/check-pdf-layout.py` to flag tables and captioned figures that span pages in the tagged reading PDF.
+The optional check uses the script’s pinned Python dependency and accepts another PDF path for comparison.
+It reports positions in document order, not chapter numbers.
+Keep ordinary tables and figures with their captions, as in [LaTeX floats](https://latexref.xyz/Floats.html).
+For a table taller than the printable area, review the flagged pages for intact rows and repeated headers, following the [longtable](https://ctan.org/pkg/longtable) convention.
+Use horizontal rules and space rather than a grid of cells in print ([booktabs](https://ctan.org/pkg/booktabs)).
+Inspect the rendered pages at reading size as well: tags cannot detect crowded labels, faint arrows or excessive white space.
+
 Check formatting with `npx prettier --check <changed-files>` and apply it with `npx prettier --write <changed-files>`.
 Use `npm run format:check` for a repository-wide formatting check when appropriate.
 Broaden verification when a new failure, dependency, or unresolved concern justifies it; a passing check does not replace reviewing the changed contract.

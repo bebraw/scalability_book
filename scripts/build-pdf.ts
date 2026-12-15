@@ -563,7 +563,7 @@ const printCss = String.raw`
   p { margin: 0.54em 0; }
   li + li { margin-top: 0.2em; }
   ul, ol { margin: 0.55em 0; padding-left: 1.35em; }
-  h1, h2, h3, h4 { color: #17201d; font-family: Arial, Helvetica, sans-serif; line-height: 1.14; }
+  h1, h2, h3, h4 { break-inside: avoid; color: #17201d; font-family: Arial, Helvetica, sans-serif; line-height: 1.14; }
   h1 { font-size: 25pt; letter-spacing: -0.025em; margin: 0 0 0.5em; }
   h2 { break-after: avoid; font-size: 17pt; letter-spacing: -0.015em; margin: 1.45em 0 0.48em; }
   h3 { break-after: avoid; font-size: 13.2pt; margin: 1.25em 0 0.42em; }
@@ -586,12 +586,18 @@ const printCss = String.raw`
   .book-diagram-figure { inline-size: 100%; margin: 1em 0; max-width: 100%; }
   .book-diagram-canvas { background: #f6f8f7; overflow: visible; padding: 0.5em; }
   figcaption, caption { color: #52635d; font-size: 8.6pt; line-height: 1.35; }
-  table { border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 7.75pt; line-height: 1.3; margin: 0.9em 0; width: 100%; }
-  thead { display: table-header-group; }
+  /* Keep short tables intact. Oversized tables can still break between rows. */
+  table { break-inside: avoid; border-collapse: collapse; font-family: var(--font-ui); font-size: 8pt; line-height: 1.3; margin: 1.2em 0; width: 100%; }
+  caption { break-after: avoid; text-align: left; padding-bottom: 0.5em; }
+  .semantic-table-number { color: var(--text); font-weight: bold; }
+  thead { display: table-header-group; break-after: avoid; }
   tr { break-inside: avoid; }
-  th, td { border: 0.5px solid #aab8b3; padding: 0.36em 0.44em; text-align: left; vertical-align: top; }
-  th { background: #e5eeea; font-weight: 700; }
-  tbody tr:nth-child(even) td { background: #f6f8f7; }
+  th, td { padding: 0.45em 0.5em; text-align: left; vertical-align: top; }
+  tr > :first-child { padding-left: 0; }
+  tr > :last-child { padding-right: 0; }
+  thead th { border-top: 1pt solid var(--text); border-bottom: 0.5pt solid var(--muted); }
+  tbody tr + tr { border-top: 0.35pt solid var(--border); }
+  tbody tr:last-child { border-bottom: 1pt solid var(--text); }
   details { border: 1px solid #c7d2ce; border-radius: 0.3em; break-inside: avoid; margin: 0.8em 0; padding: 0.55em 0.7em; }
   summary { font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
 
