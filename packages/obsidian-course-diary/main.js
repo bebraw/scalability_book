@@ -9,6 +9,7 @@ const {
 } = require("obsidian");
 const { isInquiryReadingPath } = require("../../shared/concept-pages.ts");
 const {
+  assistantReading,
   isBookOrigin,
   matchingBookSource,
   onBookOrigin,
@@ -337,10 +338,12 @@ class CourseDiary extends Plugin {
         throw new Error(
           "Add a public course reading link to the lecture to open its TA.",
         );
-      url.searchParams.set("assistant", "1");
+      const destination = assistantReading(this.app, url);
       new Review(this.app, "Discuss with the course TA", (el, modal) => {
         el.createEl("p", {
-          text: lecture ? `Lecture ${lecture.number} · ${url.href}` : url.href,
+          text: lecture
+            ? `Lecture ${lecture.number} · ${destination.href}`
+            : destination.href,
         });
         const label = el.createEl("label", {
           text: "Review your excerpt and add a question",
@@ -348,28 +351,40 @@ class CourseDiary extends Plugin {
         const writing = label.createEl("textarea", { attr: { rows: "6" } });
         writing.value = selected ? selected + "\n\n" : "";
         el.createEl("p", {
-          text: "Open the reading in your browser and paste the reviewed text. Choose Send message in the book when you are ready.",
+          text: "Both options copy your draft and open the reading in your browser. Paste it there and choose Send message when ready.",
         });
-        modal.action("Open course TA", async () => {
+        el.createEl("p", {
+          text: "The built-in TA uses your OpenAI API key. OpenAI bills API usage separately from ChatGPT.",
+        });
+        modal.action("Use OpenAI in Obsidian", async () => {
           const { DiaryAssistant } = require("./assistant-ui.js");
           this.diaryAssistant ??= new DiaryAssistant(this, Review);
           const draft = writing.value;
-          await this.diaryAssistant.review(url, (destination) =>
-            this.openAssistantReading(destination, draft),
+          await this.diaryAssistant.review(destination, (reading) =>
+            this.openAssistantReading(
+              reading,
+              draft,
+              this.diaryAssistant.running,
+            ),
           );
+        });
+        el.createEl("p", {
+          text: "For Codex with ChatGPT, another API provider or a local model, use the separate companion. Setup instructions open in the book.",
+        });
+        modal.action("Use a standalone companion", () => {
+          destination.searchParams.set("diaryTA", "standalone");
+          return this.openAssistantReading(destination, writing.value);
         });
       }).open();
     };
     if (lecture || reading) await launch(lecture);
     else this.choose(launch);
   }
-  async openAssistantReading(destination, draft) {
-    const session = this.diaryAssistant.running;
+  async openAssistantReading(destination, draft, session) {
     const open = async () => {
       if (
         !this.taUnloaded &&
-        session &&
-        this.diaryAssistant.running === session
+        (!session || this.diaryAssistant.running === session)
       )
         await require("electron").shell.openExternal(destination.href);
     };

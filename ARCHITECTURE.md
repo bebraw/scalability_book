@@ -107,7 +107,8 @@ The book’s [highlight toolbar](site/scripts/learning-highlight.ts) offers **Co
 In desktop Obsidian the plugin reads those quotes from Markdown notes in the current vault and matches them against the cited passages in book Web viewers.
 The Web viewer paints matching text ranges.
 The vault owns the saved quotes, and the plugin sends neither note text nor filenames to the book service.
-The plugin’s **Discuss with the course TA** command previews the selected question and public reading. **Open course TA** opens the reading in the default browser.
+The plugin’s **Discuss with the course TA** command previews the selected question and public reading.
+It opens the reading in the default browser with `diaryTA=1` for the built-in OpenAI host or `diaryTA=standalone` for the separate companion.
 Students use Chrome for the connection and choose when to send.
 The student’s selection stays out of the URL.
 For class discussion, the plugin can supply two opaque identifiers for a saved selection in the URL fragment.

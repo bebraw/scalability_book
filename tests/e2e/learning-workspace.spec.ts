@@ -1071,6 +1071,33 @@ test("only the explicit recovery route exposes notebook exports", async ({
   await expect(recovery).toHaveCount(0);
 });
 
+test("standalone diary handoff offers setup rather than the previous Obsidian port", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem(
+      "book-learning-connection",
+      JSON.stringify({
+        base: "http://127.0.0.1:17888",
+        token: "",
+      }),
+    );
+  });
+  await page.goto(
+    "/chapters/benchmarking/?assistant=1&diaryTA=standalone#which-requests-counted",
+  );
+  const panel = assistantPanel(page);
+  await expect(
+    panel.getByRole("link", { name: "Companion setup guide" }),
+  ).toBeVisible();
+  await expect(panel.getByLabel("Companion address")).toHaveValue(
+    "http://127.0.0.1:8788",
+  );
+  await expect(
+    panel.getByRole("button", { name: "Connect companion" }),
+  ).toBeVisible();
+});
+
 test("the diary assistant link opens the requested passage and preserves an unfinished question on cancellation", async ({
   page,
 }) => {

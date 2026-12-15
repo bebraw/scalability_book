@@ -321,8 +321,9 @@ Reload the reading, switch chapters and return, then remove the quote and source
 Check that a phrase repeated in the cited paragraph and a quote whose words have changed both leave the passage unmarked.
 Open the same page in Chrome to verify that the vault’s highlights are visible only in its Web viewer.
 Select synthetic writing alongside an unrelated private sentence.
-Open **Discuss with the course TA**, review the selection and choose **Open course TA**.
+Open **Discuss with the course TA**, review the selection and choose **Use OpenAI in Obsidian**.
 Check that the plugin offers model setup on first use and routes a running TA to the selected reading.
+Repeat with **Use a standalone companion** and check that the reading offers standalone setup without requesting an Obsidian API key.
 Use **Use as my initial thinking** with a saved selection and review its passage.
 Choose **Prepare portfolio excerpt** twice for the same text.
 Confirm that the local draft contains only one copy of the approved excerpt.

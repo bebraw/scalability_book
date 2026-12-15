@@ -187,17 +187,21 @@ Use an Aalto-approved service for AI assistance with student work.
 
 To try the optional desktop assistant with a public book example, select a few lines in your diary, right-click and choose **Discuss with the course TA**.
 Review the excerpt and add your question, for example, “Would my measurement catch slow cache misses?”
-Choose **Open course TA**.
-Keep this vault open while you use the assistant.
-The first time, enter the ID of a Chat Completions model available to your account and your OpenAI API key.
-The plugin uses Obsidian’s secret storage for the key.
-Review the reading address and choose **Start TA and open reading**.
-Use that reading in Chrome on the same computer.
-Choose **Connect to Obsidian** and allow local network access if asked.
+Choose how to connect:
+
+- **Use OpenAI in Obsidian** runs the TA while this vault is open.
+  [OpenAI bills API usage separately from ChatGPT](https://help.openai.com/en/articles/8156019-how-can-i-move-my-chatgpt-subscription-to-the-api).
+  The first time, enter a Chat Completions model ID and your OpenAI API key, which the plugin saves in Obsidian’s secret storage.
+  Choose **Start TA and open reading**, then **Connect to Obsidian** in Chrome on the same computer.
+  Allow local network access if asked.
+- **Use a standalone companion** opens the reading without asking for a key in Obsidian.
+  Follow the [companion setup guide](/notebook/setup/#start-on-your-computer) for Codex with ChatGPT access, another API provider or a local model in LM Studio.
+  Keep the companion running and choose **Connect companion** in the book.
+
 Paste the reviewed text and choose **Send message** when ready.
-OpenAI receives the context you choose to send and bills your API account for usage.
-You can choose **Stop Obsidian TA** in the command palette when finished.
-The same vault and book website reopen their previous TA conversations on this computer.
+The selected provider receives the context you send.
+For the built-in TA, choose **Stop Obsidian TA** in the command palette when finished.
+The same vault and book website reopen their previous built-in TA conversations on this computer.
 
 Back in your lecture entry, record which part of your explanation changed and what you will try next.
 Identify any assistant wording you keep.
@@ -236,7 +240,7 @@ Keep your individual reflections and peer assessments in your personal diary. [S
 
 ## Update the course plugin
 
-[Download Course diary plugin 0.6.0 (.zip)](/downloads/course-diary-plugin-0.6.0.zip) and unzip it outside your vault.
+[Download Course diary plugin 0.7.0 (.zip)](/downloads/course-diary-plugin-0.7.0.zip) and unzip it outside your vault.
 Close Obsidian.
 In your vault’s `.obsidian/plugins/scalableweb-course-diary/` folder, replace just `main.js` and `manifest.json` with the two files from the download.
 Reopen the vault and check the version of **Course diary** under **Settings → Community plugins**.

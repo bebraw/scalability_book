@@ -10,8 +10,9 @@ export class LearningConnectionError extends Error {
     this.reason = reason;
   }
 }
+export const standaloneCompanionAddress = "http://127.0.0.1:8788";
 export class LearningClient {
-  base = "http://127.0.0.1:8788";
+  base = standaloneCompanionAddress;
   token = "";
   constructor() {
     try {

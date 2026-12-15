@@ -1,21 +1,6 @@
-const { isBookOrigin, matchingBookSource } = require("./book-origin.js");
 const { startObsidianAssistant } = require("./assistant-runtime.ts");
 
 const keyName = "scalableweb-course-ta-openai";
-
-function allowedReading(url) {
-  return isBookOrigin(url) && (url.protocol !== "http:" || url.port === "3000");
-}
-
-function assistantReading(app, reading) {
-  if (!allowedReading(reading))
-    throw new Error("Choose a reading from the course book.");
-  const matched = matchingBookSource(app, reading);
-  const url = new URL(allowedReading(matched) ? matched.href : reading.href);
-  url.searchParams.set("assistant", "1");
-  url.searchParams.set("diaryTA", "1");
-  return url;
-}
 
 /** A controller owns only the host it started for this vault's plugin instance. */
 class DiaryAssistant {
@@ -33,7 +18,8 @@ class DiaryAssistant {
       throw new Error(
         "Update the Obsidian desktop installer for the built-in TA, or open the reading with the separate companion.",
       );
-    const url = assistantReading(app, reading);
+    const url = new URL(reading.href);
+    url.searchParams.set("diaryTA", "1");
     if (this.running) {
       if (this.origin !== url.origin)
         throw new Error(

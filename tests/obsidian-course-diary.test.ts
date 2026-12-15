@@ -90,6 +90,29 @@ test("ambiguous or stale citations never mark a different passage that happens t
   );
 });
 
+test("standalone discussion opens the cited passage without starting the built-in provider", async () => {
+  const h = diary();
+  const reading = "/chapters/benchmarking/";
+  h.webViewer(previewOrigin + reading);
+  h.select(
+    "01 - Establish/Lecture 3 - Measurement and evidence.md",
+    "Which requests count?",
+    `> Which requests count?\n\n[Book source](https://scalableweb.dev${reading}#which-requests-counted)\n\nPrivate notes`,
+  );
+  await h.run("discuss");
+  h.ui.get("textarea").value = "My reviewed question";
+  await h.click("Use a standalone companion");
+  assert.deepEqual(h.external, [
+    previewOrigin +
+      reading +
+      "?assistant=1&diaryTA=standalone#which-requests-counted",
+  ]);
+  assert.equal(h.clipboard, "My reviewed question");
+  assert.equal(h.inputs.size, 0);
+  assert.equal(h.run("stop-obsidian-ta"), false);
+  h.unload();
+});
+
 test("the distributed desktop plugin connects a reviewed reading and retains a first TA reply in private storage", async (t) => {
   const home = await mkdtemp(path.join(tmpdir(), "obsidian-ta-"));
   const model = "synthetic-course-model";
@@ -177,7 +200,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   assert.equal(h.ui.get("textarea").value.trim(), question);
   const reviewed = question + " How would I check them?";
   h.ui.get("textarea").value = reviewed;
-  await h.click("Open course TA");
+  await h.click("Use OpenAI in Obsidian");
   h.inputs.get("OpenAI model")!.value = model;
   h.inputs.get("OpenAI API key")!.value = key;
   await h.click("Start TA and open reading");
@@ -283,7 +306,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   h.blockClipboard();
   await h.run("discuss");
   h.ui.get("textarea").value = "A second, reviewed question.";
-  await h.click("Open course TA");
+  await h.click("Use OpenAI in Obsidian");
   assert.equal(h.ui.get("title"), "Copy your reviewed question");
   assert.equal(h.ui.get("textarea").value, "A second, reviewed question.");
   assert.equal(h.external.length, 1);
@@ -296,7 +319,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   await stop();
   assert.equal(h.run("stop-obsidian-ta"), false);
   await h.run("discuss");
-  await h.click("Open course TA");
+  await h.click("Use OpenAI in Obsidian");
   assert.equal(h.inputs.get("OpenAI model")!.value, model);
   h.inputs.get("OpenAI API key")!.value = "";
   await h.click("Start TA and open reading");
@@ -311,7 +334,7 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
   // Unloading while the provider is still checking this account must release
   // the lock, discard pending settings and leave the reading closed.
   await h.run("discuss");
-  await h.click("Open course TA");
+  await h.click("Use OpenAI in Obsidian");
   h.inputs.get("OpenAI model")!.value = "pending-model";
   h.inputs.get("OpenAI API key")!.value = "pending-key";
   const discovering = new Promise<void>((resolve) => {

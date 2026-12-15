@@ -1,4 +1,8 @@
-import { LearningClient, LearningConnectionError } from "./learning-client.ts";
+import {
+  LearningClient,
+  LearningConnectionError,
+  standaloneCompanionAddress,
+} from "./learning-client.ts";
 import { mountLearningAssistant } from "./learning-assistant.ts";
 import {
   readDiaryAttempt,
@@ -425,13 +429,15 @@ export function createLearningPane(services: LearningPaneServices) {
     if (!connected) {
       const address = node("input");
       address.type = "url";
-      address.value = obsidian ? "http://127.0.0.1:8788" : client.base;
+      address.value = obsidian ? standaloneCompanionAddress : client.base;
       standalone.append(
         field("Companion address", address),
         button("Connect companion", () => connect(address.value)),
       );
     }
-    container.append(standalone);
+    if (!connected && standaloneOpen && assistantView !== "peers")
+      container.prepend(standalone);
+    else container.append(standalone);
   }
   async function connect(address: string) {
     await client.connect(address);
@@ -472,8 +478,15 @@ export function createLearningPane(services: LearningPaneServices) {
         assistantView = "peers";
         view = "peers";
       } else if (section === "agent") {
-        if (
-          new URLSearchParams(location.search).get("diaryTA") === "1" &&
+        const diaryTA = new URLSearchParams(location.search).get("diaryTA");
+        if (diaryTA === "standalone") {
+          standaloneOpen = true;
+          if (client.base === obsidianCompanionAddress) {
+            client.setBase(standaloneCompanionAddress);
+            setConnected(false);
+          }
+        } else if (
+          diaryTA === "1" &&
           client.base !== obsidianCompanionAddress
         ) {
           client.setBase(obsidianCompanionAddress);

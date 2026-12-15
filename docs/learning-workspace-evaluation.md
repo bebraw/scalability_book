@@ -122,7 +122,9 @@ Record where each needed help and how long they spent setting up before reasonin
 ### Try discussion and portfolio preparation
 
 Select a question beside an unrelated private remark and choose **Discuss with the course TA**.
-Review the excerpt, add a question and choose **Open course TA**.
+Review the excerpt and add a question.
+Can the learner explain which option uses separately billed OpenAI API access and which can use a local model?
+Choose **Use OpenAI in Obsidian** for the built-in session.
 Can the learner start the assistant from the vault, find the matching reading in Chrome and explain what the provider will receive if they paste their question and send it?
 Ask them to return to the same lecture and record their own conclusion. [Diary and TA setup](course-diary.md#discuss-a-question-with-the-ta)
 

@@ -58,4 +58,21 @@ function matchingBookSource(app, source) {
   return onBookOrigin(source, [...origins][0]);
 }
 
-export { isBookOrigin, matchingBookSource, onBookOrigin, readingPath };
+function assistantReading(app, reading) {
+  const allowed = (url) =>
+    isBookOrigin(url) && (url.protocol !== "http:" || url.port === "3000");
+  if (!allowed(reading))
+    throw new Error("Choose a reading from the course book.");
+  const matched = matchingBookSource(app, reading);
+  const url = new URL(allowed(matched) ? matched.href : reading.href);
+  url.searchParams.set("assistant", "1");
+  return url;
+}
+
+export {
+  assistantReading,
+  isBookOrigin,
+  matchingBookSource,
+  onBookOrigin,
+  readingPath,
+};

@@ -83,8 +83,9 @@ You can share an observation or question in the forum your instructor announces 
 To try the optional desktop assistant with a public book example, select the passage you want to discuss.
 With the course plugin, right-click the selection, choose **Discuss with the course TA** and review your question.
 For example, “What observation would challenge my explanation?”
-Choose **Open course TA**.
-The first time, enter your OpenAI model ID and API key to use the assistant with your account.
+Choose **Use OpenAI in Obsidian** if you have an OpenAI API key.
+API usage is billed separately from ChatGPT.
+For Codex with ChatGPT access, another provider or a local model, choose **Use a standalone companion**.
 In the book, paste the reviewed excerpt and choose **Send message** when you are ready. [TA setup](https://scalableweb.dev/diary/#discuss-a-question-with-the-ta)
 
 Back in your diary, add what you now think or what you still want to check.
