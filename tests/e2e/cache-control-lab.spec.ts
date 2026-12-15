@@ -41,15 +41,15 @@ test.describe("cache control lab", () => {
     await expect(demo.locator("[data-cache-steps]")).not.toContainText(
       "forwards",
     );
-    await demo.locator("[data-cache-age]").fill("12"); // 29 seconds
+    await demo.locator("[data-cache-age]").fill("29");
     await expect(demo.locator('[data-cache-fact="source"]')).toHaveText(
       "browser cache",
     );
-    await demo.locator("[data-cache-age]").fill("13"); // 31 seconds
+    await demo.locator("[data-cache-age]").fill("30");
     await expect(demo.locator("[data-cache-outcome]")).toHaveText(
       "Fresh shared hit",
     );
-    await demo.locator("[data-cache-age]").fill("50"); // exactly the shared 120-second lifetime
+    await demo.locator("[data-cache-age]").fill("120");
     await expect(demo.locator("[data-cache-outcome]")).toHaveText(
       "Serve stale, revalidate",
     );
@@ -72,7 +72,7 @@ test.describe("cache control lab", () => {
     );
     await expect(demo.locator('[data-cache-fact="bytes"]')).toHaveText("0 KB");
 
-    await demo.locator("[data-cache-age]").fill("100");
+    await demo.locator("[data-cache-age]").fill("365");
     await expect(demo.locator("[data-cache-outcome]")).toHaveText(
       "Origin fetch after expiry",
     );
@@ -102,7 +102,7 @@ test.describe("cache control lab", () => {
     expect(headers).toMatch(
       /^CDN-Cache-Control: max-age=120, stale-while-revalidate=60$/m,
     );
-    await demo.locator("[data-cache-age]").fill("63");
+    await demo.locator("[data-cache-age]").fill("151");
 
     await expect(demo.locator("[data-cache-outcome]")).toHaveText(
       "Serve stale, revalidate",
@@ -126,7 +126,7 @@ test.describe("cache control lab", () => {
   }) => {
     const demo = page.locator("[data-cache-control-lab]");
     await demo.locator('label:has([value="summary"])').click();
-    await demo.locator("[data-cache-age]").fill("90");
+    await demo.locator("[data-cache-age]").fill("181");
     await expect(demo.locator("[data-cache-outcome]")).toHaveText(
       "Revalidated with 304",
     );
@@ -142,6 +142,30 @@ test.describe("cache control lab", () => {
     await expect(demo.locator("[data-cache-shared-state]")).toContainText(
       "bypassed",
     );
+  });
+
+  test("holds time and origin change constant across policies", async ({
+    page,
+  }) => {
+    const demo = page.locator("[data-cache-control-lab]");
+    const age = demo.locator("[data-cache-age]");
+    await demo.locator('label:has([value="summary"])').click();
+    await age.fill("45");
+    await demo.locator("[data-cache-origin-change]").check();
+    await expect(demo.locator("[data-cache-origin-state]")).toHaveText(
+      "not contacted",
+    );
+    await demo.locator('label:has([value="private"])').click();
+    await expect(demo.locator("[data-cache-age-label]")).toHaveText(
+      "45 seconds",
+    );
+    await expect(demo.locator("[data-cache-outcome]")).toHaveText(
+      "Revalidated with 200",
+    );
+    await demo.locator('label:has([value="asset"])').click();
+    await expect(age).toHaveAttribute("aria-valuetext", "100 days");
+    await demo.locator('label:has([value="summary"])').click();
+    await expect(age).toHaveAttribute("aria-valuetext", "45 seconds");
   });
 
   test("prevents normal reuse for no-store responses", async ({ page }) => {

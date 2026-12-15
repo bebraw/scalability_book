@@ -244,6 +244,6 @@ test("every authored demo declares live observations and bounded controls", asyn
     ).BookLearningWorkspace;
     return bridge.observeLearningDemo("demo-cache-decision-lab");
   });
-  expect(cache.assumptions).toContain("Warm browser and shared entries");
+  expect(cache.assumptions).toContain("Only the CDN uses the stale window");
   expect(cache.visibleText).toContain("Cache-Control");
 });

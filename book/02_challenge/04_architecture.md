@@ -350,7 +350,8 @@ It uses that policy instead: 120 seconds of freshness, then up to 60 seconds dur
 
 Choose a page you use often.
 How long would you be willing to see an old version?
-Try two cache policies with the same time between requests and the same change at the origin.
+Set the time between requests to 60 seconds and mark the representation as changed.
+Switch between the public summary and the private dashboard, keeping both settings the same.
 Which version does the reader see, and how much work does the origin do in each case?
 
 {{ import "site/includes/cache-control-lab.html" }}

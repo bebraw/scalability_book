@@ -11,7 +11,6 @@ type CacheStep = {
 
 type CacheProfileModel = {
   bodySize: string;
-  defaultPercent: number;
   etag?: string;
   freshFor: string;
   headers: string;
@@ -22,8 +21,6 @@ type CacheProfileModel = {
   ruleTitle: string;
   summary: string;
   swr: number;
-  timeline: number;
-  timelineLabel: string;
   title: string;
   unit: "days" | "seconds";
 };
@@ -44,7 +41,6 @@ type CacheDecision = {
 const cacheProfiles: Record<CacheProfile, CacheProfileModel> = {
   asset: {
     bodySize: "86 KB",
-    defaultPercent: 25,
     freshFor: "365 days",
     headers: `GET /assets/app.9f3a.js
 
@@ -59,14 +55,11 @@ Content-Type: text/javascript`,
     summary:
       "The browser can reuse a fresh copy without contacting the shared cache or the origin.",
     swr: 0,
-    timeline: 400,
-    timelineLabel: "400 days",
     title: "Reuse the fingerprinted response",
     unit: "days",
   },
   summary: {
     bodySize: "24 KB",
-    defaultPercent: 19,
     etag: '"summary-v7"',
     freshFor: "browser 30 s · CDN 120 s",
     headers: `GET /activity/summary
@@ -84,14 +77,11 @@ Vary: Accept-Encoding`,
     summary:
       "A public aggregate can trade bounded staleness for fewer origin requests and lower response latency. The policy makes that tolerance explicit.",
     swr: 60,
-    timeline: 240,
-    timelineLabel: "240 seconds",
     title: "Bound the age of a shared answer",
     unit: "seconds",
   },
   private: {
     bodySize: "18 KB",
-    defaultPercent: 34,
     etag: '"dashboard-u9-v4"',
     freshFor: "validate before every reuse",
     headers: `GET /dashboard
@@ -108,14 +98,11 @@ Vary: Cookie`,
     summary:
       "The browser may retain the personalized body, but it has to ask whether that stored representation is still current before showing it again.",
     swr: 0,
-    timeline: 60,
-    timelineLabel: "60 seconds",
     title: "Store privately, validate every reuse",
     unit: "seconds",
   },
   sensitive: {
     bodySize: "9 KB",
-    defaultPercent: 34,
     freshFor: "not stored",
     headers: `GET /account/export-token
 
@@ -130,8 +117,6 @@ Content-Type: application/json`,
     summary:
       "The response is fetched from the origin for each request because the policy does not permit a reusable stored response.",
     swr: 0,
-    timeline: 60,
-    timelineLabel: "60 seconds",
     title: "Return to the origin every time",
     unit: "seconds",
   },
@@ -363,8 +348,10 @@ for (const root of document.querySelectorAll<HTMLElement>(
     if (element) element.textContent = value;
   };
 
-  const currentAge = (model: CacheProfileModel): number =>
-    Math.round((Number(ageInput.value) / 100) * model.timeline);
+  const timelines = {
+    days: { age: 100, limit: 400 },
+    seconds: { age: 60, limit: 240 },
+  };
 
   const renderSteps = (decision: CacheDecision): void => {
     steps.replaceChildren(
@@ -399,8 +386,14 @@ for (const root of document.querySelectorAll<HTMLElement>(
     resetTrace();
     const profile = getProfile();
     const model = cacheProfiles[profile];
-    if (profileChanged) ageInput.value = String(model.defaultPercent);
-    const age = currentAge(model);
+    const timeline = timelines[model.unit];
+    if (profileChanged) {
+      ageInput.max = String(timeline.limit);
+      ageInput.valueAsNumber = timeline.age;
+    }
+    const age = ageInput.valueAsNumber;
+    timeline.age = age;
+    ageInput.setAttribute("aria-valuetext", formatAge(age, model.unit));
     const decision = decideCache(profile, model, age, changedInput.checked);
     root.dataset.cacheProfile = profile;
     root.dataset.cacheOutcome = decision.outcome;
@@ -408,7 +401,10 @@ for (const root of document.querySelectorAll<HTMLElement>(
     setText("[data-cache-headers]", model.headers);
     setText("[data-cache-age-label]", formatAge(age, model.unit));
     setText("[data-cache-fresh-label]", `fresh: ${model.freshFor}`);
-    setText("[data-cache-limit-label]", `timeline: ${model.timelineLabel}`);
+    setText(
+      "[data-cache-limit-label]",
+      `timeline: ${formatAge(timeline.limit, model.unit)}`,
+    );
     setText("[data-cache-browser-state]", decision.browserState);
     setText("[data-cache-shared-state]", decision.sharedState);
     setText("[data-cache-origin-state]", decision.originState);
@@ -425,8 +421,9 @@ for (const root of document.querySelectorAll<HTMLElement>(
     setText("[data-cache-rule]", model.rule);
     const fill = root.querySelector<HTMLElement>("[data-cache-clock-fill]");
     const marker = root.querySelector<HTMLElement>("[data-cache-clock-marker]");
-    fill?.style.setProperty("--cache-clock-position", `${ageInput.value}%`);
-    marker?.style.setProperty("--cache-clock-position", `${ageInput.value}%`);
+    const position = `${(age / timeline.limit) * 100}%`;
+    fill?.style.setProperty("--cache-clock-position", position);
+    marker?.style.setProperty("--cache-clock-position", position);
     renderSteps(decision);
   };
 

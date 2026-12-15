@@ -114,7 +114,7 @@ test("both agent formats carry graphics, demo assumptions, and a prediction befo
     lab.experiment!.predict,
     /reuse a response without contacting the origin/,
   );
-  assert.match(lab.assumptions, /Warm browser and shared entries/);
+  assert.match(lab.assumptions, /Only the CDN uses the stale window/);
   const markdown = renderConceptGraphMarkdown(graph);
   for (const resource of graph.learningResources) {
     assert.ok(markdown.includes(resource.images.png));

@@ -35,9 +35,7 @@ const observation = {
   kind: "browser-demo-snapshot",
   demoId: "demo-cache-decision-lab",
   observedAt: "2026-10-09T10:00:00.000Z",
-  controls: [
-    { label: "Time since response was stored", type: "range", value: "25" },
-  ],
+  controls: [{ label: "Time between requests", type: "range", value: "100" }],
   visibleText:
     "Versioned asset: 100 days old; fresh for 365 days. Fresh cache hit.",
 };

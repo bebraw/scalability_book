@@ -32,12 +32,12 @@ for (const native of [false, true])
       const result = JSON.parse(last.content);
       if (previous.function.name === "observe_demo") {
         const age = result.controls.find((control: any) =>
-          /Time since response was stored/i.test(control.label),
+          /Time between requests/i.test(control.label),
         );
         return localCall("change_demo", {
           demoId: "demo-cache-decision-lab",
           controlId: age.id,
-          value: 100,
+          value: 400,
         });
       }
       return localAnswer(
@@ -150,7 +150,7 @@ for (const native of [false, true])
         ),
       ).toBeVisible();
       if (native) {
-        await expect(page.locator("[data-cache-age]")).toHaveValue("25");
+        await expect(page.locator("[data-cache-age]")).toHaveValue("100");
         await expect(
           assistant.getByText(
             "The student declined the proposed change; no changed result was observed.",
@@ -164,7 +164,7 @@ for (const native of [false, true])
             "Observe again and propose the same change; I will approve it.",
           );
         await assistant.getByRole("button", { name: "Send message" }).click();
-        await expect(page.locator("[data-cache-age]")).toHaveValue("100", {
+        await expect(page.locator("[data-cache-age]")).toHaveValue("400", {
           timeout: 30000,
         });
         await expect(page.locator("[data-cache-age-label]")).toHaveText(

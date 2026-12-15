@@ -86,7 +86,7 @@ test("real Codex observes and changes the browser demo, resumes and exports a st
     await panel
       .getByLabel("My initial thinking")
       .fill(
-        "I predict that changing the age control to100 gives400days and requires an origin request. I will inspect the actual displayed path.",
+        "I predict that waiting 400 days between requests requires an origin request. I will inspect the actual displayed path.",
       );
     await panel.getByRole("button", { name: "Save private attempt" }).click();
     await panel.getByRole("checkbox", { name: /Include my attempt/ }).check();
@@ -95,12 +95,12 @@ test("real Codex observes and changes the browser demo, resumes and exports a st
     await panel
       .getByLabel("Message to the teaching assistant")
       .fill(
-        "Use observe_demo for demo-cache-decision-lab to inspect the actual browser controls, then use change_demo to change only Time since response was stored to100 (400days). I have saved and selected my prediction. Afterwards report the actual displayed cache age and response path and give me one brief question. Do not infer execution from HTML; use both tools.",
+        "Use observe_demo for demo-cache-decision-lab to inspect the actual browser controls, then use change_demo to change only Time between requests to 400 (400 days). I have saved and selected my prediction. Afterwards report the actual displayed cache age and response path and give me one brief question. Do not infer execution from HTML; use both tools.",
       );
     page.on("dialog", (dialog) => void dialog.accept());
     await panel.getByRole("button", { name: "Send message" }).click();
     try {
-      await expect(page.locator("[data-cache-age]")).toHaveValue("100", {
+      await expect(page.locator("[data-cache-age]")).toHaveValue("400", {
         timeout: 60_000,
       });
     } catch {

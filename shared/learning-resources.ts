@@ -262,20 +262,20 @@ const activities: Record<string, Activity> = {
       "Inspect the lifecycle and activity ledger together rather than inferring correctness from a response.",
   },
   "Cache decision lab": {
-    activityVersion: 2,
+    activityVersion: 3,
     conceptIds: ["cache", "contract", "consistency", "trade-off"],
     caption:
       "Trace reuse, validation, and stale responses under different HTTP cache policies.",
     controls: [
       "Response policy",
-      "Time since storage",
+      "Time between requests",
       "Changed origin representation",
     ],
     assumptions:
-      "Warm browser and shared entries of the same age; a stale browser entry is forwarded and only the shared cache uses the stale window. Request overrides and browser SWR behavior need separate verification.",
+      "The first response starts at age zero. Each cache stores it only if the policy allows. Only the CDN uses the stale window. The versioned asset uses days; the other profiles share one interval in seconds.",
     predict:
       "Which policy can reuse a response without contacting the origin, and what freshness promise does that make?",
-    try: "Change policy and response age, then mark the origin representation as changed.",
+    try: "Mark the representation as changed. Compare the public summary and private dashboard at the same interval, then vary the interval.",
     observe:
       "Distinguish stored data, validation, and what the caller actually receives.",
   },

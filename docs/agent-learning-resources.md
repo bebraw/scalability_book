@@ -51,6 +51,8 @@ Those remain the companion's separate, explicitly selected-context boundary.
 Every demo returns its shared `activity` contract: stable ID/version, source reading, authored phases, adaptation guidance and bounded browser-observation semantics.
 The catalog currently has 16 demos in reading investigations and optional depth.
 Authored activity versions follow changes to controls or interpretation independently of the browser snapshot schema.
+The cache decision lab (activity version 3) reports the time between requests in days for the versioned asset and seconds for the other profiles, rather than a percentage of the slider range.
+Switching between second-based profiles preserves the interval and origin change so readers can compare policies.
 The trace explorer (activity version 4) shows the request's interpretation in the header and the selected span's explanation in the inspector.
 Changing requests selects the new root span; selecting another span keeps focus on its timeline button.
 Its expanded conceptual span record stays within the inspector, retaining the complete literal JSON in a named, keyboard-focusable viewer with internal horizontal and vertical scrolling when needed.
@@ -84,7 +86,8 @@ Students can give an activity URL directly to their agent without first using th
 The guide and both graph formats link to the catalog; concepts carry `explorationIds`.
 The first response introduces the chosen scenario and asks one relevant question, then waits.
 Hints, evidence checks, and changed assumptions support the student's reasoning; agreement with the discussion is not a grade.
-When a student is unsure, the agent asks a smaller question about one observation and waits. An explicit request for an explanation gets a direct answer.
+When a student is unsure, the agent asks a smaller question about one observation and waits.
+An explicit request for an explanation gets a direct answer.
 Trials must actually be performed within granted scope, and an agent must distinguish plans from observations.
 These instructions guide the student's external agent; client behavior needs test drives and is not enforced by the site.
 The resources are public, and separation of the discussion supports pacing rather than concealing answers.

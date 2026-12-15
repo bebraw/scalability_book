@@ -21,7 +21,8 @@
   </div>
 
   <p class="cache-control-lab-intro">
-    Choose a stored response and its age, then trace a request for the same URL.
+    Choose a response and set the time between requests. Switch profiles to
+    compare what happens on the second request.
   </p>
   <noscript
     ><p>
@@ -88,8 +89,8 @@
 
     <div class="cache-control-lab-controls">
       <label class="cache-control-lab-age">
-        <span>Time since response was stored</span>
-        <input type="range" min="0" max="100" value="25" data-cache-age />
+        <span>Time between requests</span>
+        <input type="range" min="0" max="400" value="100" data-cache-age />
         <strong data-cache-age-label>100 days</strong>
       </label>
       <label class="cache-control-lab-origin-change">
@@ -204,12 +205,13 @@ Content-Type: text/javascript</code></pre>
     </div>
 
     <p class="cache-control-lab-note">
-      This model begins with warm browser and shared entries of the same age. A
-      stale browser entry is forwarded; only the shared cache uses the stale
-      window here. Reloads and request overrides are not modeled. Real cache
-      keys, platform overrides, authorization, request directives, and
-      invalidation rules must be verified in the deployed path. To observe a
-      browser's HTTP cache, open <code>http-cache/README.md</code> in the
+      The first response starts at age zero. Each cache stores it only if the
+      policy allows. When the browser’s copy is stale, the browser sends a
+      request upstream. Only the CDN uses the stale window here. Reloads and
+      request overrides are not modeled. Real cache keys, platform overrides,
+      authorization, request directives, and invalidation rules must be verified
+      in the deployed path. To observe a browser's HTTP cache, open
+      <code>http-cache/README.md</code> in the
       <a href="/downloads/labs/course-workspace.zip">local practice workspace</a
       >.
     </p>

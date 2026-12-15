@@ -268,7 +268,7 @@ test("agent resources return usable images, cite their source, and lead to a pre
     .click();
   await expect(page).toHaveURL(lab.url);
   const demo = page.locator("#demo-cache-decision-lab");
-  await demo.locator("[data-cache-age]").fill("100");
+  await demo.locator("[data-cache-age]").fill("400");
   await expect(demo.locator("[data-cache-age-label]")).toHaveText("400 days");
 });
 

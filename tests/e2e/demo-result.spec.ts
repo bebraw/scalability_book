@@ -125,7 +125,7 @@ test("a changed cache run can be copied and discussed without sending automatica
     hidden.textContent = "Unrendered alternative result";
     root.append(hidden);
   });
-  await demo.locator("[data-cache-age]").fill("100");
+  await demo.locator("[data-cache-age]").fill("400");
   await capture.click();
   const preview = demo.getByLabel("Captured demo result");
   await expect(preview).toHaveValue(/400 days/);
@@ -133,7 +133,7 @@ test("a changed cache run can be copied and discussed without sending automatica
   expect(markdown).toContain(
     "[Book source](https://scalableweb.dev/chapters/architecture/#" + id + ")",
   );
-  expect(markdown).toMatch(/Time since response was stored[^\n]*: 100/);
+  expect(markdown).toMatch(/Time between requests[^\n]*: 400/);
   expect(markdown).not.toContain("Unrendered alternative result");
   await demo.locator("[data-cache-age]").fill("0");
   await demo.getByRole("button", { name: "Copy demo result" }).click();
@@ -146,7 +146,7 @@ test("a changed cache run can be copied and discussed without sending automatica
   ).toHaveValue(/interpret this demo result/);
   await panel.getByText("Preview the selected source", { exact: true }).click();
   await expect(panel.getByRole("blockquote")).toContainText(
-    /Time since response was stored[^\n]*: 100/,
+    /Time between requests[^\n]*: 400/,
   );
   expect(requests.some((request) => request.startsWith("POST "))).toBe(false);
 });
