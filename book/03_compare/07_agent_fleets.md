@@ -74,9 +74,13 @@ Both branches must finish before the integrator can check the complete browser j
 If both agents need to change the same schema or ask the same person what a transition means, expect one to wait or the integrator to reconcile two interpretations.
 
 What can one worker tell another that changes where it looks next?
-In the s³ study, four agents searched copies of the same network of rooms for an exit.
-Teams trained with messaging found the exit 19 percentage points more often than teams trained with the same shared reward and messaging disabled.
-With messages, agents overlapped in their searches about half as much :citep[jha2026s3].
+In the s³ study, four agents searched copies of the same network of rooms. One agent finding the exit was enough for the team to succeed :citep[jha2026s3].
+Teams trained with messaging succeeded in 89.6% of trials, compared with 70.3% for teams trained with the same shared reward but no messaging.
+With messages, the agents’ searches overlapped about half as much.
+
+What if you gave four agents trained to work alone the same search and counted a success if any one found the exit?
+Those independent attempts succeeded as a group in 80.2% of trials.
+After the authors adjusted for multiple comparisons, the advantage over teams without messaging remained statistically significant, but the advantage over four independent attempts did not.
 
 In a separate study, a team of specialists reporting to a coordinator and a single-agent Claude Code baseline each made eight agent calls on an e-commerce build.
 Both earned a functional completion score of 87.1%.
