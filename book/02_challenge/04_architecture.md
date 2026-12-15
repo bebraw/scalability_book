@@ -276,11 +276,13 @@ Partitioning can increase capacity or isolation, but then the partition key dete
 
 ### Stateless requests still depend on state
 
-An interchangeable server may receive a workspace handle without sharing an earlier request's in-process session.
-It must still authenticate the caller, authorize access, and resolve authoritative state.
-A handle does not grant permission, and state available only on its originating instance still requires affinity.
-Retries after a lost response need a [stable application command identity](/concepts/#idempotency), with the mutation and reusable result stored atomically.
-[Appendix B](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) provides the two-instance state and retry audit.
+A workspace handle identifies a workspace but grants no access.
+Each server must authenticate the caller, authorize access and find the authoritative state.
+If only one server holds that state, requests must return to it.
+
+An [idempotent](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) retry preserves the intended effect, not necessarily the reply.
+A second `DELETE` may report that the resource is gone.
+For `POST start(K)`, our tracker commits the [idempotency key](/concepts/#idempotency), result and change together so [another server](/appendices/advanced-web-boundaries/#stateless-requests-still-depend-on-state) can return the original result.
 
 ### Transactions preserve invariants across failure and concurrency
 
