@@ -4,7 +4,7 @@
 It connects portable Markdown manuscripts with references, PDF annotations, evidence, and reviewable local-model suggestions.
 I developed the project rapidly with Codex during July 2026.
 
-With GPT-5.6, I revisited an idea combining features of [Zotero](https://www.zotero.org/), [Parsifal](https://www.parsifal.com.br/), and [Overleaf](https://www.overleaf.com/) and reached a working prototype within days.
+With GPT-5.6, I revisited an idea combining features of [Zotero](https://www.zotero.org/), [Parsifal](https://parsif.al/), and [Overleaf](https://www.overleaf.com/) and reached a working prototype within days.
 Agents helped me build an integration I could not have achieved alone in the same time.
 Weeks later, I could still run a browser test to check that a writer could edit a manuscript.
 Finding the code responsible for that edit had become much harder.
