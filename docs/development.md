@@ -139,6 +139,8 @@ If a deployment checkout is shallow, the build fetches the full history before c
 The build fails if that fetch cannot complete, so it cannot publish misleading dates.
 
 Scientific references live in [bibliography.bib](../bibliography.bib).
+When a table or checklist combines several sources, identify it as the book’s synthesis and cite each source beside the claim it supports.
+Distinguish documented behavior and study findings from illustrative examples and recommendations, and state the conditions that limit a claim.
 Use `:cite[key]` for a parenthetical citation or `:citet[key]` when the authors form part of the sentence, and place `::bibliography[]` under a `## References` heading in each chapter that cites sources.
 The build fails when a citation key is missing from the bibliography.
 

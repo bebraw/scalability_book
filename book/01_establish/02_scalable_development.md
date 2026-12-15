@@ -185,21 +185,35 @@ For the CSV export, the reviewer already knows which decisions the agent can mak
 > If the fix needs another field or changes who can export, stop and ask the export owner for approval.
 > I’ll inspect the downloaded file before deciding whether to accept the patch.
 
-The [Agent Fleets chapter](/chapters/agent-fleets/#map-authority-and-acceptance) extends this allocation across delegated tasks.
+What would stop the agent from changing who can export?
+Suppose it edits the access rules and marks its proposal “Accepted” in the decision record.
+What evidence would convince you that the export owner approved that revision?
 
-:ref[table:trust-questions]{text="The table below"} separates the records needed to explain and stand behind that change.
+The brief says what the agent **may** do.
+Its tools and permissions determine what it **can** do.
+You could give it a workspace where only the serializer is writable.
+Alternatively, let it prepare a wider patch but configure the repository to block changes to the access rules until the export owner approves the revision.
+The first limit prevents the edit; the second prevents an unapproved merge.
 
-| Concept        | Question it answers                                                                                         | Record to preserve                                                | Does not prove                         |
-| -------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------- |
-| Provenance     | Which exact revision or artifact is this, and which inputs, people, and tools produced or transformed it?   | Artifact identity, revision, material inputs, actors, and tools   | That the artifact is correct           |
-| Endorsement    | Who stands behind which claim or decision on the final revision, including any reservations?                | Named endorser, endorsed claim, scope, revision, and reservations | That every property was checked        |
-| Accountability | Who owns the consequences and must correct, maintain, or retire the result if it becomes wrong or outdated? | Accountable owner and correction or retirement obligation         | That the owner produced the artifact   |
-| Evidence       | Which properties were checked on that revision, under what conditions, and what remains unverified?         | Check, environment, result, revision, limits, and omissions       | Universal quality outside those checks |
+The same distinction applies to time.
+“Report back in 15 minutes” asks for an update.
+If you need work to stop then, check whether the harness can pause the session and what happens to commands already running.
 
-::caption[Questions that separate an artifact's origin, endorsement, accountability, and evidence.]
+:ref[table:trust-questions]{text="The table below"} combines guidance and examples from the linked sources into a checklist for reviewing a change.
+
+| Concept        | Question                                     | Record to preserve                                                                                                                                                                                                                                                    | What this alone doesn’t establish               |
+| -------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Provenance     | How was this revision produced?              | Revision, inputs, people and tools involved ([W3C PROV](https://www.w3.org/TR/prov-dm/))                                                                                                                                                                              | Whether the result is correct                   |
+| Endorsement    | Who approved what?                           | Reviewer, approved changes and reservations ([GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-pull-request-reviews-before-merging)) | Whether the approval covers later edits         |
+| Accountability | Who must act if the change causes a problem? | Owner and responsibilities ([NIST SSDF PO.2.1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=15))                                                                                                                                    | Who made the change                             |
+| Evidence       | What did the team check on this revision?    | Test scope, conditions and results ([NIST SSDF PW.8.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf#page=24))                                                                                                                            | How the change behaves outside those conditions |
+
+::caption[Four questions to ask when reviewing a change.]
 ::label[table:trust-questions]
 
-Bind the acceptance decision, checks and known limits to the revision they concern.
+Suppose the export owner approved a patch and the agent then added a field.
+Which approval and test results still apply to the file your users will download?
+The [Agent Fleets chapter](/chapters/agent-fleets/#map-authority-and-acceptance) extends this question across delegated tasks.
 
 ### Sustainable throughput requires ownership
 
