@@ -270,7 +270,11 @@ Before choosing how to recover, find out what the system has already committed a
 If the normal deployment tool depends on the service that just failed, how will the operator reach a known-good build?
 An operator can report **service restored** once requests succeed again, even while users see old data or wait for notifications.
 Before declaring **recovery complete**, check replica lag, cache freshness, queued work, and outstanding reconciliation.
-An empty queue tells you the backlog has cleared; it doesn’t tell you why processing stopped or whether it could stop again.
+
+Suppose the notification queue shows zero messages waiting. Has everyone received their notification?
+[Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html), for example, reports separate estimates for messages available to workers and messages already in flight.
+A worker may have picked up the last message and still be waiting for the delivery service to respond.
+What evidence would distinguish a notification the service accepted from one the recipient received?
 
 ### Follow a fix through affected deployments
 
