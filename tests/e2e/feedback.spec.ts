@@ -508,17 +508,19 @@ test("offers class discussion when feedback sign-in is unavailable", async ({
   );
   await expect(page.locator("[data-reflection-prompts]")).toBeHidden();
   const tools = page.getByRole("button", { name: "Editorial tools" });
-  await tools.click();
   const edit = page.getByRole("button", { name: "Edit page", exact: true });
+  await expect(edit).toBeVisible();
+  await expect(tools).toBeHidden();
   await edit.click();
   await expect(
     page.getByRole("heading", { name: "Edit book page Markdown" }),
   ).toBeVisible();
-  await expect(
-    page.locator("[data-editor-toggle]"),
-  ).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("[data-editor-toggle]")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
   await page.locator("[data-editor-cancel]").click();
-  await expect(tools).toBeFocused();
+  await expect(edit).toBeFocused();
   await expect(page.locator("[data-feedback-admin-link]")).toBeHidden();
   const paragraph = page.locator("[data-comment-target]").nth(3);
   await paragraph.click({ position: { x: 12, y: 12 } });

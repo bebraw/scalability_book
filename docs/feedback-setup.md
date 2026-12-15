@@ -163,7 +163,8 @@ On a page with reader feedback, admins can open **Editorial tools** and use the 
 
 In `Admin view`, moderation controls are available in paragraph feedback threads.
 The `Export` button downloads a Markdown summary for the current page.
-The **Feedback overview** link opens `/admin/feedback/`, where admins can search and filter feedback across readings, project briefs and cases, then open a comment's exact passage.
+When **Feedback overview** is the only action, it appears directly in the header (**Feedback** on phones).
+The link opens `/admin/feedback/`, where admins can search and filter feedback across readings, project briefs and cases, then open a comment's exact passage.
 
 In local editing mode, admins can promote a featured note into the chapter Markdown as a clarification block.
 Promotion appends the clarification to the chapter source and uses the local editor API, so it is not available on the deployed read-only site.

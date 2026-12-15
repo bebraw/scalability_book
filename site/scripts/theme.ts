@@ -108,7 +108,10 @@ if (toolsPanel && toolsToggle) {
   };
 
   const updateToolsAvailability = () => {
-    toolsToggle.hidden = !toolControls.some((control) => !control.hidden);
+    const available = toolControls.filter((control) => !control.hidden);
+    const direct = available.length === 1 && available[0]!.matches("a, button");
+    toolsPanel.toggleAttribute("data-direct", direct);
+    toolsToggle.hidden = direct || available.length === 0;
     if (toolsToggle.hidden) setToolsOpen(false);
   };
 

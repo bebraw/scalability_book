@@ -125,6 +125,12 @@
   display: inline-flex;
   visibility: hidden;
 }
+.tools-toggle:has(+ .site-tools-panel[data-direct]) {
+  display: none;
+}
+.site-tools-panel[data-direct] {
+  display: contents;
+}
 .tools-toggle-chevron {
   fill: none;
   stroke: currentColor;

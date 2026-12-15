@@ -375,7 +375,8 @@ Assistant and account buttons occupy their final positions from first paint and 
 Without JavaScript, the header omits both controls.
 The theme picker is at the top of **Account & settings** and works while signed out or while account status is loading.
 Feedback sign-in is available from the same dialog and from a paragraph’s feedback control.
-Across the site, **Editorial tools** (shown as **Tools** on phones) groups the available actions, even when **Feedback overview** or **Edit page** is the only one.
+The header shows **Feedback overview** (**Feedback** on phones) or **Edit page** directly when it is the only action.
+**Editorial tools** (**Tools** on phones) groups multiple actions and the feedback view controls.
 The header reserves its space from first paint; readers with no editorial actions do not see the button.
 The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the single-row chapter header at 1104 pixels, the 390-pixel homepage height budget, keyboard access and theme selection.
 
@@ -692,7 +693,7 @@ Reader feedback uses its GitHub identity independently of a course email session
 Signing out through **Account & settings** clears feedback controls and refreshes their GitHub status in place.
 Students see only their own comments and admin replies to those comments.
 Admin users listed in `ADMIN_GITHUB_LOGINS` can see all comments, reply to comments, resolve comments, hide comments that should not be shown back to students, and feature curated reader notes publicly.
-Admins can choose **Feedback overview** from a reading's **Editorial tools** to open `/admin/feedback/` and search feedback across pages and project editions.
+Admins can choose **Feedback overview** in the header or under **Editorial tools** to open `/admin/feedback/` and search feedback across pages and project editions.
 
 The [private feedback MCP](feedback-setup.md#private-feedback-mcp) gives the configured book owner access from Codex, with issue resolution enabled explicitly on the credential.
 Run `node --test tests/feedback-mcp.test.ts tests/public-mcp.test.ts` to check private authorization, issue retrieval and resolution, and the independent public endpoint with synthetic records.

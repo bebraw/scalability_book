@@ -69,7 +69,9 @@ async function checkAccountSignOut(page: Page, route: string) {
     }),
   );
   await page.goto(route);
-  const tools = page.locator("[data-tools-toggle]");
+  const tools = page.locator(
+    route === chapter ? "[data-tools-toggle]" : "[data-feedback-admin-link]",
+  );
   await expect(tools).toBeVisible();
   await page
     .getByRole("button", { name: "Account & settings", exact: true })
