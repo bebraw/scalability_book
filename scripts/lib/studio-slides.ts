@@ -5,6 +5,18 @@ import path from "node:path";
 import { studioCheckout } from "./study-build.ts";
 import { escapeAttribute, slugify } from "./text.ts";
 
+// Keep links saved in course diaries working after a slide is retitled.
+const publishedAnchors = new Map([
+  [
+    "l03-slide-01",
+    "how-can-we-measure-web-applications-and-development-workflows",
+  ],
+  ["l05-slide-01", "how-does-development-friction-limit-web-projects"],
+  ["l06-slide-01", "which-web-application-assumptions-fail-under-pressure"],
+  ["l08-slide-01", "how-should-web-applications-respond-to-scaling-pressure"],
+  ["l09-slide-01", "what-do-three-implementations-teach-us-about-scalability"],
+]);
+
 export function lectureStudio() {
   return studioCheckout(process.cwd(), "slides/exporter.json");
 }
@@ -45,8 +57,9 @@ export async function renderStudioHandout(file: string) {
     .replace(
       /(<p class="eyebrow">[^<]*<\/p>)<h2>(.*?)<\/h2>/g,
       (_, label: string, heading: string) => {
-        const title: string = deck.steps[index++].title;
-        const base = slugify(title);
+        const step = deck.steps[index++];
+        const title: string = step.title;
+        const base = publishedAnchors.get(step.id) ?? slugify(title);
         const count = (counts.get(base) ?? 0) + 1;
         counts.set(base, count);
         const id = count === 1 ? base : `${base}-${count}`;

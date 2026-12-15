@@ -22,7 +22,7 @@ pdf:
       source: ./assets/literata-latin.woff2
 ```
 
-## Slide: How should web applications respond to scaling pressure?
+## Slide: Which bottleneck should you tackle first?
 
 ```yaml
 id: l08-slide-01
@@ -33,7 +33,8 @@ next: l08-slide-02
 
 Lecture 8 · Compare
 
-Implement the smallest response that can be justified and remeasured.
+You doubled the number of servers, but users still wait just as long.
+What would you measure next?
 
 <!-- speaker-notes -->
 

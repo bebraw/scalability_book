@@ -22,7 +22,7 @@ pdf:
       source: ./assets/literata-latin.woff2
 ```
 
-## Slide: Which web application assumptions fail under pressure?
+## Slide: What breaks in production?
 
 ```yaml
 id: l06-slide-01
@@ -33,7 +33,9 @@ next: l06-slide-02
 
 Lecture 6 · Challenge
 
-Which assumption would you revisit when a queue keeps growing or a retry produces a second event?
+The browser timed out.
+After one retry, the activity feed shows two events.
+What might have happened to the first request?
 
 <!-- speaker-notes -->
 

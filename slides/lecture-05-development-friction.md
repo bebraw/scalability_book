@@ -22,7 +22,7 @@ pdf:
       source: ./assets/literata-latin.woff2
 ```
 
-## Slide: How does development friction limit web projects?
+## Slide: Why are simple changes sometimes so hard?
 
 ```yaml
 id: l05-slide-01
@@ -33,7 +33,9 @@ next: l05-slide-02
 
 Lecture 5 · Challenge
 
-Change capacity is constrained by the slowest feedback and coordination paths.
+The edit took five minutes.
+It reached users two days later.
+Where did the time go?
 
 <!-- speaker-notes -->
 

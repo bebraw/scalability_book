@@ -22,7 +22,7 @@ pdf:
       source: ./assets/literata-latin.woff2
 ```
 
-## Slide: What do three implementations teach us about scalability?
+## Slide: What would you build differently next time?
 
 ```yaml
 id: l09-slide-01
@@ -35,7 +35,7 @@ Lecture 9 · Compare
 
 Pair up with another team.
 If you had to maintain the tracker next term, which build would each team choose?
-Which observation most influenced your choice?
+Which observation would lead you to change one part of that build?
 
 <!-- speaker-notes -->
 

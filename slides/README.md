@@ -18,7 +18,7 @@ Edit the relevant deck or guide below, regenerate its publication PDF and run th
 The [student slide index](https://scalableweb.dev/slides/) groups both by phase.
 Each Obsidian lecture note links to its own numbered page, such as `/slides/lecture-3/`, so students can reopen it after class to see the latest published revision.
 Students can also save the link beside a slide heading in their notes.
-Keep a heading's wording when revising its body if students should be able to return to the same passage.
+When retitling a published slide, keep its Studio ID and record its original HTML fragment in `publishedAnchors` in [the handout renderer](../scripts/lib/studio-slides.ts) so saved links still work.
 The [self-study modules](../study/README.md) provide separate exercises for the same topics.
 
 In a Lecture Studio checkout with the deck editor, start Studio with `npm start`,

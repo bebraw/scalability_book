@@ -22,7 +22,7 @@ pdf:
       source: ./assets/literata-latin.woff2
 ```
 
-## Slide: How can we measure web applications and development workflows?
+## Slide: What can a benchmark tell you?
 
 ```yaml
 id: l03-slide-01
@@ -33,7 +33,9 @@ next: l03-slide-02
 
 Lecture 3 · Establish
 
-A number becomes evidence only after its question and boundary are clear.
+The report says requests got faster.
+It leaves out the ones that timed out.
+What can you conclude?
 
 <!-- speaker-notes -->
 
