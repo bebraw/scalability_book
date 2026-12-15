@@ -39,7 +39,10 @@ Checked chapter exercises offer **Discuss my answer** and a preview of the exact
 The handoff prepares an editable assistant message with no notebook notes selected; it neither sends the message nor saves the attempt as a note.
 The student reviews and sends it, then can use the existing reviewed takeaway actions.
 An unfinished assistant message is protected by the existing replacement confirmation.
-The Reality chapter’s incident investigations use the same editable handoff. Each question includes the case observations up to the selected reveal and the student’s text at that stage. Later clues, other cases and earlier draft answers are excluded. The chapter supplies the next observation; an assistant reply is a discussion of the evidence, not a new incident record.
+The Reality chapter’s incident investigations use the same editable handoff.
+Each question includes the case observations up to the selected reveal and the student’s text at that stage.
+Later clues, other cases and earlier draft answers are excluded.
+The chapter supplies the next observation; an assistant reply is a discussion of the evidence, not a new incident record.
 The source and prepared message survive companion connection recovery and book navigation in tab state.
 
 The local companion stores private conversations and earlier Notebook records.
@@ -103,7 +106,7 @@ The student chooses when to send it. [Browser capture](../site/scripts/demo-resu
 ## Start the companion
 
 The packaged entry needs Node 24 or 26 and no checkout or website dependencies.
-Published release 0.4.0 adds the guided course project launcher while retaining code-free connection, browser protocol 2 and the macOS home directory required by Codex's OS keychain.
+Published release 0.4.1 updates the TA connection instructions and retains the guided course project launcher, code-free connection, browser protocol 2 and the macOS home directory required by Codex's OS keychain.
 The older 0.2.0 artifact uses the previous connection contract and is not supported by this updated browser client.
 [ADR-030](adrs/implemented/ADR-030-distribute-the-learning-companion-with-guided-student-setup.md#release-020) retains its release evidence; [ADR-037](adrs/implemented/ADR-037-connect-to-the-local-companion-without-pairing-codes.md) records the new trust boundary.
 For local development, use the checkout command; it keeps the repository's installed dependencies and existing default:
@@ -148,8 +151,8 @@ There is no `/pair` route, code generator or manual-pairing option.
 
 ### Course project launcher
 
-The terminal-only `project` command ships in companion 0.4.0.
-Run `npx --yes @scalableweb/companion@0.4.0 project` for guided phase and project-directory selection, or use `npm run companion -- project` from the checkout.
+The terminal-only `project` command ships in companion 0.4.1.
+Run `npx --yes @scalableweb/companion@0.4.1 project` for guided phase and project-directory selection, or use `npm run companion -- project` from the checkout.
 It wraps the declared course coding configurations in a guided phase/directory choice, Codex selection, endpoint-bound credential lookup, disposable tool check and interactive launch.
 It prefers the first executable `codex` on `PATH` if a credential-free probe reports a stable version at least 0.154.0; a missing, older, prerelease, unparseable or failed candidate selects the private pinned 0.154.0 fallback without changing a global installation.
 `--managed-codex` explicitly selects the private baseline.
@@ -204,7 +207,7 @@ Sign-in/thread continuity must be checked before removing the source; retained n
 
 [learning-database.ts](../scripts/lib/learning-database.ts) owns database compatibility.
 Package release, browser protocol 2, portable archive 1 and notebook/conversation/local-provider/API-provider database schemas 1 are separate contracts in [learning-connection.ts](../shared/learning-connection.ts).
-Release 0.4.0 retains the previous storage location, setup preferences and compatible records without a new schema migration.
+Release 0.4.1 retains the previous storage location, setup preferences and compatible records without a new schema migration.
 The original unversioned schema 0 is accepted only with recognized tables, snapshotted as `<database>.before-schema-1-<id>.backup` and marked schema 1 in a transaction.
 New databases start at schema 1; unsupported schemas are rejected read-only before changing bytes.
 Interrupted migration retains a recoverable snapshot and can be retried once writers stop.

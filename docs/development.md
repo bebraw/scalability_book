@@ -633,7 +633,7 @@ The publisher is bebraw, with access to the `scalableweb` npm organization.
 From a clean `main`, select the next version and run the complete publication command:
 
 ```sh
-npm run companion:release -- 0.4.0
+npm run companion:release -- 0.4.1
 ```
 
 The explicit version updates the package manifest, shared release metadata and pinned package README commands, commits only those version changes, pushes `main`, and continues through publication.

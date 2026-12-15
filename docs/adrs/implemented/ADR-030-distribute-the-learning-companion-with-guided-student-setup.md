@@ -236,6 +236,17 @@ Local pre-release checks passed 403 unit tests with one opt-in native-keychain c
 ADR-063 retains the real Aalto model checks and terminal rehearsal, including the installed Codex 0.154.0 reuse check; newer eligible Codex versions still require their own phase preflight.
 The general student setup and browser commands now pin 0.4.0; course project work starts with `npx --yes @scalableweb/companion@0.4.0 project`.
 
+## Companion 0.4.1
+
+Published on 2026-12-15 from [592132c](https://github.com/bebraw/scalability_book/commit/592132c4bd25c5b03a352304aea4d8049bce8ca2), this patch updates the connection and demo instructions and shares the local host with the Obsidian plugin.
+Browser protocol 2 and the storage schemas are unchanged.
+The [source](https://github.com/bebraw/scalability_book/actions/runs/49525161819) and [published package](https://github.com/bebraw/scalability_book/actions/runs/49526626580) each passed all four macOS/Linux and Node 24/26 jobs.
+The registry tarball matched the tested bytes: SHA-1 `ba61ecd1458da61bb10eb5fd3c29c131960beee7`, integrity `sha512-ThwLKfnk7u1hfy2ZJ8pv2ksKhGXZrS3NfJm3cnFJjWfEOwlZ24nsYLOnQUsqQH1XuLuqsLjhZ1kvwkKZN5QskQ==`.
+
+The installed tarball passed four synthetic local-model browser checks.
+The live Codex 0.154.0 check initially failed with HTTP 401 because the dedicated profile’s refresh token had been revoked.
+After signing in again, the same installed package passed the Chromium demo, conversation resume and diary export check.
+
 ## Open questions
 
 The implementation choices above resolve the package, storage, command and compatibility questions.
