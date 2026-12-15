@@ -143,7 +143,9 @@ Use the input and output counts from your agent’s session report when it provi
 In OpenCode, you can run `opencode stats --project . --cost` before and after the task.
 The difference measures that task if it was the only work in the project during that interval. [OpenCode CLI reference](https://opencode.ai/docs/cli/commands#stats)
 If you only have a project or phase total, give its scope.
+Don’t multiply a displayed generation rate by the task’s elapsed time: that includes time spent waiting for tools or review.
 Mark missing counts as unavailable.
+If the reported total excludes a retry, label it as a subtotal and say which attempt is missing.
 If departmental pricing is unavailable, you can still report tokens.
 In Compare, count each response once across the coordinator and all workers, including retries.
 

@@ -173,6 +173,16 @@ Writing the patch took 20 minutes.
 Another 5 hours and 40 minutes passed between commit and deployment.
 If the team always deploys at `15:00`, would finishing the patch ten minutes earlier get the fix to users sooner?
 
+During those 20 minutes, the agent displayed a generation rate of 30 tokens per second.
+Did the model produce 36,000 tokens?
+Suppose it generated text for only 40 seconds in total and spent the rest of the time waiting for tests and human review.
+At an average of 30 tokens per second of generation, that’s 1,200 output tokens.
+Neither figure tells you how many input tokens the model processed.
+
+Look for separate input and output counts for each request, including retries.
+For example, [Ollama’s generation API](https://docs.ollama.com/api/generate) reports `prompt_eval_count` and `eval_count` separately from the time spent generating the response.
+If a retry has no usage record, how would you describe the total you can verify?
+
 ### What did nearly 2,500 merges deliver?
 
 GitHits co-founder Juha Litola reports merging nearly 2,500 agent-written pull requests from his account in the GitHits organization in October 2026 :citep[litola2026githits].
