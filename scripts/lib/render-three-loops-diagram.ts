@@ -45,22 +45,19 @@ const cards: readonly LoopCard[] = [
 export function renderThreeLoopsDiagram(): string {
   const id = "three-connected-loops";
   const markerId = `${id}-arrow`;
-  const sharedMarkerId = `${id}-shared-arrow`;
   const titleId = `${id}-title`;
   const descriptionId = `${id}-description`;
-  const cardWidth = 320;
-  const cardHeight = 200;
-  const cardGap = 46;
-  const left = 34;
-  const top = 180;
-  const centers = cards.map(
-    (_card, index) => left + index * (cardWidth + cardGap) + cardWidth / 2,
-  );
+  const cardWidth = 596;
+  const cardHeight = 104;
+  const left = 38;
+  const top = 124;
+  const step = cardHeight + 30;
+  const bottom = top + cards.length * step;
 
   return `<svg
   class="book-diagram three-loops-diagram"
   data-book-diagram="${id}"
-  viewBox="0 0 1120 500"
+  viewBox="0 0 640 ${bottom + 50}"
   role="img"
   aria-labelledby="${titleId} ${descriptionId}"
   preserveAspectRatio="xMidYMid meet"
@@ -71,44 +68,35 @@ export function renderThreeLoopsDiagram(): string {
     <marker id="${markerId}" class="book-diagram-marker" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M 0 0 L 8 4 L 0 8 z"></path>
     </marker>
-    <marker id="${sharedMarkerId}" class="three-loops-shared-marker" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 0 L 8 4 L 0 8 z"></path>
-    </marker>
   </defs>
 
   <g class="three-loops-shared" data-diagram-container="shared-foundation">
-    <rect x="70" y="24" width="980" height="112" rx="12"></rect>
-    <text class="book-diagram-kicker" x="94" y="56">SHARED ACROSS THE LOOPS</text>
-    <text class="book-diagram-title" x="94" y="89">Architecture, evidence, and judgment connect the loops</text>
-    <text class="book-diagram-detail" x="94" y="116">Boundaries locate pressure · observations challenge claims · people choose and accept responses</text>
-  </g>
-
-  <g class="three-loops-shared-links" aria-hidden="true">
-    ${centers
-      .map(
-        (center) =>
-          `<path d="M ${center} 136 L ${center} ${top - 10}" marker-end="url(#${sharedMarkerId})"></path>`,
-      )
-      .join("\n    ")}
+    <rect x="${left}" y="6" width="${cardWidth}" height="100" rx="12"></rect>
+    <text class="book-diagram-title" x="58" y="37">Architecture, evidence and judgment connect the loops</text>
+    <text class="book-diagram-detail" x="58" y="65">Boundaries help locate pressure. Observations challenge claims.</text>
+    <text class="book-diagram-detail" x="58" y="87">People decide which responses to try and which changes to accept.</text>
   </g>
 
   <g class="three-loops-connections" aria-hidden="true">
-    <path d="M ${left + cardWidth} ${top + cardHeight / 2} L ${left + cardWidth + cardGap - 10} ${top + cardHeight / 2}" marker-end="url(#${markerId})"></path>
-    <path d="M ${left + 2 * cardWidth + cardGap} ${top + cardHeight / 2} L ${left + 2 * (cardWidth + cardGap) - 10} ${top + cardHeight / 2}" marker-end="url(#${markerId})"></path>
-    <path d="M ${centers[2]} ${top + cardHeight} L ${centers[2]} 451 L ${centers[0]} 451 L ${centers[0]} ${top + cardHeight + 10}" marker-end="url(#${markerId})"></path>
+    ${cards
+      .slice(1)
+      .map(
+        (_, i) =>
+          `<path d="M336 ${top + i * step + cardHeight} v25" marker-end="url(#${markerId})"></path>`,
+      )
+      .join("\n")}
+    <path d="M336 ${bottom - 30} V${bottom + 22} H8 V${top + cardHeight / 2} H33" marker-end="url(#${markerId})"></path>
   </g>
 
   <g class="three-loops-cards">
     ${cards
-      .map((card, index) =>
-        renderCard(card, left + index * (cardWidth + cardGap), top),
-      )
+      .map((card, index) => renderCard(card, left, top + index * step))
       .join("\n    ")}
   </g>
 
   <g class="three-loops-return-label" data-diagram-container="accepted-change-return">
-    <rect x="312" y="430" width="496" height="40" rx="20"></rect>
-    <text x="560" y="455" text-anchor="middle">ACCEPTED CHANGE ALTERS THE APPLICATION AND ITS NEXT LIMIT</text>
+    <rect x="${left}" y="${bottom}" width="${cardWidth}" height="44" rx="22"></rect>
+    <text x="336" y="${bottom + 27}" text-anchor="middle">An accepted change can shift the application’s next limit.</text>
   </g>
 </svg>`;
 
@@ -116,13 +104,13 @@ export function renderThreeLoopsDiagram(): string {
     return `<g class="book-diagram-node three-loops-card is-${card.id}" data-diagram-container="${card.id}" data-diagram-node="${card.id}">
       <rect x="${x}" y="${y}" width="${cardWidth}" height="${cardHeight}" rx="12"></rect>
       <text class="book-diagram-kicker" x="${x + 20}" y="${y + 31}">${card.kicker}</text>
-      <text class="book-diagram-title" x="${x + 20}" y="${y + 70}">${card.title}</text>
-      <text class="book-diagram-detail three-loops-purpose" x="${x + 20}" y="${y + 100}">${card.detail}</text>
-      <text class="three-loops-sequence" x="${x + 20}" y="${y + 135}">
+      <text class="book-diagram-title" x="${x + 20}" y="${y + 59}">${card.title}</text>
+      <text class="book-diagram-detail three-loops-purpose" x="${x + 20}" y="${y + 84}">${card.detail}</text>
+      <text class="three-loops-sequence" y="${y + 34}">
         ${card.sequence
           .map(
             (line, index) =>
-              `<tspan x="${x + 20}" dy="${index === 0 ? 0 : 23}">${line}</tspan>`,
+              `<tspan x="${x + 316}" dy="${index === 0 ? 0 : 23}">${line}</tspan>`,
           )
           .join("\n        ")}
       </text>

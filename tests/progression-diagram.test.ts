@@ -24,12 +24,11 @@ test("course progression diagram exposes its structure and accessible summary", 
   assert.match(rendered, /Implementation B/);
   assert.match(rendered, /Implementation C/);
   assert.equal(rendered.match(/FRESH CODEBASE/g)?.length, 3);
-  assert.match(rendered, /Compare three builds/);
-  assert.match(rendered, /and development/);
-  assert.match(rendered, />systems<\/tspan>/);
+  const text = rendered.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(text, /Compare three builds and development systems/);
   assert.match(
-    rendered,
-    /application code and implementation-specific tests do not carry forward/,
+    text,
+    /Application code and implementation-specific tests do not carry forward/,
   );
 });
 

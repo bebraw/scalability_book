@@ -289,7 +289,8 @@ async function readContent(item) {
 
 async function printBody(browser, htmlPath, pdfPath) {
   const page = await browser.newPage({
-    viewport: { height: 1200, width: 900 },
+    // Measure print geometry at the @page content width: 7.5in minus 2 × 45pt.
+    viewport: { height: 1200, width: 600 },
   });
   await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });
   await page.evaluate(() => {
@@ -333,6 +334,20 @@ async function printBody(browser, htmlPath, pdfPath) {
   );
   await page.evaluate(connectReadingLinks, { siteUrl: website, sourcePages });
   await page.emulateMedia({ media: "print" });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (const diagram of document.querySelectorAll("svg[data-book-diagram]")) {
+      for (const label of diagram.querySelectorAll("text")) {
+        const { c, d } = label.getScreenCTM();
+        const pixels = parseFloat(getComputedStyle(label).fontSize);
+        const points = pixels * Math.hypot(c, d) * (72 / 96);
+        if (points < 8)
+          throw new Error(
+            `${diagram.dataset.bookDiagram}: "${label.textContent.trim()}" prints at ${points.toFixed(2)}pt (minimum 8pt).`,
+          );
+      }
+    }
+  });
   await page.pdf({
     outline: true,
     path: pdfPath,
@@ -583,7 +598,11 @@ const printCss = String.raw`
   hr { border: 0; border-top: 1px solid #b8c6c1; margin: 1.4em 0; }
   img, svg { height: auto; max-width: 100%; }
   figure { break-inside: avoid; margin: 1em 0; }
-  .book-diagram-figure { inline-size: 100%; margin: 1em 0; max-width: 100%; }
+  .book-diagram-figure { inline-size: 100%; margin: 1em auto; max-width: 100%; }
+  /* Match the printed scale of the 350–360, 512 and 640–676 unit SVGs. */
+  .book-diagram-figure:is(.coding-loop-figure, .arrival-models-figure, .little-law-figure, .commit-boundary-figure) { max-width: 264pt; }
+  .book-diagram-figure:is(.pressure-evidence-figure, .dependency-failure-figure) { max-width: 364pt; }
+  .book-diagram-figure figcaption { font-size: 9pt; line-height: 1.35; }
   .book-diagram-canvas { background: #f6f8f7; overflow: visible; padding: 0.5em; }
   figcaption, caption { color: #52635d; font-size: 8.6pt; line-height: 1.35; }
   /* Keep short tables intact. Oversized tables can still break between rows. */

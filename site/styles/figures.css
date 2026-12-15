@@ -119,8 +119,15 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
   fill: var(--accent-strong);
 }
 
-.progression-diagram {
-  min-width: 58rem;
+.course-progression-figure,
+.knowledge-boundary-figure,
+.three-connected-loops-figure {
+  max-width: 45rem;
+}
+.progression-diagram,
+.knowledge-boundary-diagram,
+.three-loops-diagram {
+  min-width: 39rem;
 }
 .progression-shared > rect {
   fill: color-mix(in srgb, var(--accent) 11%, var(--panel));
@@ -149,7 +156,7 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
 }
 .progression-shared-links path {
   fill: none;
-  stroke: var(--border);
+  stroke: var(--muted);
   stroke-dasharray: 5 5;
   stroke-width: 1.5;
 }
@@ -164,7 +171,7 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
 }
 .progression-fresh text {
   fill: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 850;
   letter-spacing: 0.8px;
 }
@@ -182,7 +189,7 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
 }
 .progression-learning text {
   fill: var(--accent-strong);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.4px;
 }
@@ -196,12 +203,6 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
   stroke: var(--border);
   stroke-dasharray: 5 4;
 }
-.progression-reset path {
-  fill: none;
-  stroke: var(--muted);
-  stroke-linecap: round;
-  stroke-width: 2;
-}
 .progression-reset text {
   fill: var(--muted);
   font-size: 13px;
@@ -211,11 +212,15 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
   fill: var(--accent-strong);
 }
 .progression-shared-arrow-marker path {
-  fill: var(--border);
+  fill: var(--muted);
 }
 
+.pressure-evidence-figure,
+.dependency-failure-figure {
+  max-width: 35rem;
+}
 .linear-flow-diagram {
-  min-width: 62rem;
+  min-width: 30rem;
 }
 
 .coding-loop-figure,
@@ -335,8 +340,8 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
 }
 
 .linear-flow-node.is-danger > rect {
-  fill: color-mix(in srgb, #c74c42 10%, var(--bg));
-  stroke: color-mix(in srgb, #c74c42 72%, var(--text));
+  fill: color-mix(in srgb, var(--danger, #991b1b) 10%, var(--bg));
+  stroke: var(--danger, #991b1b);
   stroke-width: 2;
 }
 
@@ -353,7 +358,7 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
 .knowledge-boundary-link-label text,
 .three-loops-return-label text {
   fill: var(--accent-strong);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.35px;
 }
@@ -362,10 +367,6 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
   fill: color-mix(in srgb, var(--text) 3%, var(--panel));
   stroke: var(--border);
   stroke-dasharray: 5 4;
-}
-
-.knowledge-boundary-diagram {
-  min-width: 46rem;
 }
 
 .knowledge-boundary-source > rect,
@@ -390,11 +391,6 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
   fill: var(--panel);
 }
 
-.knowledge-boundary-link-label text {
-  font-size: 11px;
-  letter-spacing: 0.7px;
-}
-
 .knowledge-boundary-product.is-slideotter > rect {
   fill: color-mix(in srgb, var(--accent) 7%, var(--bg));
 }
@@ -406,21 +402,6 @@ details:has(> details[open]) > .incident-discussion:not(:focus-within) {
 .knowledge-boundary-item-mark {
   fill: var(--accent-strong);
   stroke: none;
-}
-
-.three-loops-diagram {
-  min-width: 58rem;
-}
-
-.three-loops-shared-links path {
-  fill: none;
-  stroke: var(--border);
-  stroke-dasharray: 5 5;
-  stroke-width: 1.5;
-}
-
-.three-loops-shared-marker path {
-  fill: var(--border);
 }
 
 .three-loops-connections path {

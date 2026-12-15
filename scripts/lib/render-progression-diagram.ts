@@ -10,9 +10,9 @@ export type ProgressionDiagram = {
   id: string;
   outcome: {
     detail: string;
-    title: readonly string[];
+    title: string;
   };
-  reset: string;
+  reset: readonly [string, string];
   shared: {
     detail: string;
     title: string;
@@ -21,12 +21,11 @@ export type ProgressionDiagram = {
   title: string;
 };
 
-const stageWidth = 224;
+const stageWidth = 212;
 const stageHeight = 184;
-const stageGap = 64;
-const left = 34;
-const stageTop = 222;
-const outcomeWidth = 240;
+const stageGap = 14;
+const left = 6;
+const stageTop = 140;
 
 export const courseProgressionDiagram: ProgressionDiagram = {
   id: "course-progression",
@@ -55,12 +54,14 @@ export const courseProgressionDiagram: ProgressionDiagram = {
     },
   ],
   outcome: {
-    title: ["Compare three builds", "and development", "systems"],
+    title: "Compare three builds and development systems",
     detail: "Reflect on evidence, trade-offs, and fit",
   },
   carryForward: "Domain knowledge · evidence · development skill",
-  reset:
-    "Fresh implementation each phase: application code and implementation-specific tests do not carry forward",
+  reset: [
+    "Start each phase with a fresh implementation.",
+    "Application code and implementation-specific tests do not carry forward.",
+  ],
 };
 
 export function renderProgressionDiagram(diagram: ProgressionDiagram): string {
@@ -68,16 +69,14 @@ export function renderProgressionDiagram(diagram: ProgressionDiagram): string {
     throw new Error("A progression diagram requires at least two stages");
   }
 
-  const outcomeX = left + diagram.stages.length * (stageWidth + stageGap);
-  const width = outcomeX + outcomeWidth + left;
-  const height = 590;
   const sharedWidth =
     diagram.stages.length * stageWidth + (diagram.stages.length - 1) * stageGap;
+  const width = sharedWidth + left * 2;
+  const height = 600;
   const stageCenters = diagram.stages.map(
     (_stage, index) => left + index * (stageWidth + stageGap) + stageWidth / 2,
   );
-  const outcomeCenter = outcomeX + outcomeWidth / 2;
-  const railY = 456;
+  const railY = 371;
   const titleId = `${diagram.id}-title`;
   const descriptionId = `${diagram.id}-description`;
   const arrowId = `${diagram.id}-arrow`;
@@ -104,17 +103,17 @@ export function renderProgressionDiagram(diagram: ProgressionDiagram): string {
   </defs>
 
   <g class="progression-shared" data-progression-container="shared">
-    <rect x="${left}" y="24" width="${sharedWidth}" height="112" rx="12"></rect>
-    <text class="progression-kicker" x="${left + 22}" y="53">SHARED ACROSS EVERY BUILD</text>
-    <text class="progression-shared-title" x="${left + 22}" y="83">${escapeXml(diagram.shared.title)}</text>
-    <text class="progression-detail" x="${left + 22}" y="111">${escapeXml(diagram.shared.detail)}</text>
+    <rect x="${left}" y="6" width="${sharedWidth}" height="100" rx="12"></rect>
+    <text class="progression-kicker" x="${left + 22}" y="32">SHARED ACROSS EVERY BUILD</text>
+    <text class="progression-shared-title" x="${left + 22}" y="63">${escapeXml(diagram.shared.title)}</text>
+    <text class="progression-detail" x="${left + 22}" y="88">${escapeXml(diagram.shared.detail)}</text>
   </g>
 
   <g class="progression-shared-links" aria-hidden="true">
     ${stageCenters
       .map(
         (center) =>
-          `<path d="M ${center} 136 L ${center} ${stageTop - 12}" marker-end="url(#${sharedArrowId})"></path>`,
+          `<path d="M ${center} 106 V ${stageTop - 5}" marker-end="url(#${sharedArrowId})"></path>`,
       )
       .join("\n    ")}
   </g>
@@ -130,31 +129,22 @@ export function renderProgressionDiagram(diagram: ProgressionDiagram): string {
           `<path d="M ${center} ${stageTop + stageHeight} L ${center} ${railY}"></path>`,
       )
       .join("\n    ")}
-    <path d="M ${stageCenters[0]} ${railY} L ${outcomeCenter} ${railY} L ${outcomeCenter} ${stageTop + stageHeight}" marker-end="url(#${arrowId})"></path>
-    <rect x="${left + 18}" y="435" width="${Math.min(600, sharedWidth - 36)}" height="37" rx="18.5"></rect>
-    <text x="${left + 36}" y="460">CARRY FORWARD · ${escapeXml(diagram.carryForward)}</text>
+    <path d="M ${width / 2} ${railY} V 418" marker-end="url(#${arrowId})"></path>
+    <rect x="${left}" y="350" width="${sharedWidth}" height="42" rx="21"></rect>
+    <text x="${width / 2}" text-anchor="middle" y="376">CARRY FORWARD · ${escapeXml(diagram.carryForward)}</text>
   </g>
 
   <g class="progression-outcome" data-progression-container="outcome">
-    <rect x="${outcomeX}" y="${stageTop}" width="${outcomeWidth}" height="${stageHeight}" rx="12"></rect>
-    <text class="progression-kicker" x="${outcomeX + 20}" y="${stageTop + 31}">FINAL REFLECTION</text>
-    <text class="progression-outcome-title" x="${outcomeX + 20}" y="${stageTop + 69}">
-      ${diagram.outcome.title
-        .map(
-          (line, index) =>
-            `<tspan x="${outcomeX + 20}" dy="${index === 0 ? 0 : 25}">${escapeXml(line)}</tspan>`,
-        )
-        .join("\n      ")}
-    </text>
-    <text class="progression-detail" x="${outcomeX + 20}" y="${stageTop + 150}">
-      ${renderWrappedText(diagram.outcome.detail, outcomeX + 20, 21, 23)}
-    </text>
+    <rect x="${left}" y="424" width="${sharedWidth}" height="98" rx="12"></rect>
+    <text class="progression-kicker" x="${left + 22}" y="450">FINAL REFLECTION</text>
+    <text class="progression-outcome-title" x="${left + 22}" y="480">${escapeXml(diagram.outcome.title)}</text>
+    <text class="progression-detail" x="${left + 22}" y="505">${escapeXml(diagram.outcome.detail)}</text>
   </g>
 
   <g class="progression-reset" data-progression-container="reset">
-    <rect x="${left}" y="509" width="${width - left * 2}" height="55" rx="9"></rect>
-    <path d="M ${left + 20} 527 L ${left + 36} 543 M ${left + 36} 527 L ${left + 20} 543"></path>
-    <text x="${left + 53}" y="540">${escapeXml(diagram.reset)}</text>
+    <rect x="${left}" y="536" width="${sharedWidth}" height="58" rx="9"></rect>
+    <text x="${left + 22}" y="559">${escapeXml(diagram.reset[0])}</text>
+    <text x="${left + 22}" y="579">${escapeXml(diagram.reset[1])}</text>
   </g>
 </svg>`;
 
@@ -170,41 +160,11 @@ export function renderProgressionDiagram(diagram: ProgressionDiagram): string {
         <tspan x="${x + 20}" dy="25">${escapeXml(stage.setup[1])}</tspan>
       </text>
       <g class="progression-fresh" data-progression-container="stage-${index + 1}-fresh-codebase">
-        <rect x="${x + 20}" y="${stageTop + 145}" width="136" height="25" rx="12.5"></rect>
-        <text x="${x + 33}" y="${stageTop + 162}">FRESH CODEBASE</text>
+        <rect x="${x + 20}" y="${stageTop + 141}" width="166" height="30" rx="15"></rect>
+        <text x="${x + 33}" y="${stageTop + 161}">FRESH CODEBASE</text>
       </g>
     </g>`;
   }
-}
-
-function renderWrappedText(
-  value: string,
-  x: number,
-  maximumCharacters: number,
-  lineHeight: number,
-): string {
-  const lines = wrapWords(value, maximumCharacters);
-  return lines
-    .map(
-      (line, index) =>
-        `<tspan x="${x}" dy="${index === 0 ? 0 : lineHeight}">${escapeXml(line)}</tspan>`,
-    )
-    .join("");
-}
-
-function wrapWords(value: string, maximumCharacters: number): string[] {
-  const lines: string[] = [];
-
-  for (const word of value.split(/\s+/)) {
-    const current = lines.at(-1);
-    if (!current || current.length + word.length + 1 > maximumCharacters) {
-      lines.push(word);
-    } else {
-      lines[lines.length - 1] = `${current} ${word}`;
-    }
-  }
-
-  return lines;
 }
 
 function escapeXml(value: string): string {

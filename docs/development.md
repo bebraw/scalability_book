@@ -135,6 +135,10 @@ HTMLisp templates live under [site/](../site/): page-level templates are in `sit
 
 Put static book-diagram styles in [figures.css](../site/styles/figures.css).
 The website, reading PDF, and standalone figure downloads all use this stylesheet.
+Use theme colors and keep labels inside the SVG view box.
+The reading export checks the scaled text in each static diagram at the printable width against an 8pt minimum, matching the PDF table text.
+If labels are too small, reflow the diagram before increasing its print width.
+Check the exported page and both light and dark website themes; the size check cannot detect overlapping labels or arrows.
 
 Open each numbered chapter with a short, unheaded paragraph: give the reader a concrete situation and the question or decision it raises.
 Put worked examples, research notes, and extended definitions under the first relevant section heading.
