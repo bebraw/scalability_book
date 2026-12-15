@@ -88,10 +88,7 @@ test.describe("cache control lab", () => {
       "Fresh shared hit",
     );
     await expect(demo.locator("[data-cache-shared-state]")).toHaveText(
-      "fresh by s-maxage",
-    );
-    await expect(demo.locator("[data-cache-headers]")).toContainText(
-      "stale-while-revalidate=60",
+      "fresh at the CDN",
     );
   });
 
@@ -100,6 +97,11 @@ test.describe("cache control lab", () => {
   }) => {
     const demo = page.locator("[data-cache-control-lab]");
     await demo.locator('label:has([value="summary"])').click();
+    const headers = await demo.locator("[data-cache-headers]").innerText();
+    expect(headers).toMatch(/^Cache-Control: public, max-age=30$/m);
+    expect(headers).toMatch(
+      /^CDN-Cache-Control: max-age=120, stale-while-revalidate=60$/m,
+    );
     await demo.locator("[data-cache-age]").fill("63");
 
     await expect(demo.locator("[data-cache-outcome]")).toHaveText(

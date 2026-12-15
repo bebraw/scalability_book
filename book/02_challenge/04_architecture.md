@@ -322,7 +322,7 @@ Validators are optional: if a stored response needs validation but has neither a
 The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) defines the core directives and freshness model:
 
 - `public` permits storage by shared caches, while `private` limits a response to private caches.
-- `max-age` defines freshness relative to response generation; `s-maxage` can define a different freshness lifetime for shared caches.
+- `max-age` sets the freshness lifetime. For shared caches, [`s-maxage`](https://httpwg.org/specs/rfc9111.html#cache-response-directive.s-maxage) overrides `max-age` and requires successful validation before a stale response can be reused.
 - `no-cache` still permits storage, but the stored response has to be validated before reuse.
 - `no-store` asks caches not to store the response at all.
 - `must-revalidate` prevents reuse of a stale response without successful validation.
@@ -344,6 +344,10 @@ Personalization, authorization, invalidation, and the cache key are correctness 
 ### Cache decision lab
 
 The lab below follows a second request through browser cache, shared cache, and origin.
+For the public summary, the browser follows `Cache-Control` and treats its copy as fresh for 30 seconds.
+The shared cache is a CDN that supports [`CDN-Cache-Control`](https://www.rfc-editor.org/rfc/rfc9213.html#section-2.2).
+It uses that policy instead: 120 seconds of freshness, then up to 60 seconds during which it can serve the old summary while checking for changes.
+
 Choose a page you use often.
 How long would you be willing to see an old version?
 Try two cache policies with the same time between requests and the same change at the origin.

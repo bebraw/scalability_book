@@ -68,18 +68,18 @@ Content-Type: text/javascript`,
     bodySize: "24 KB",
     defaultPercent: 19,
     etag: '"summary-v7"',
-    freshFor: "browser 30 s · shared 120 s",
+    freshFor: "browser 30 s · CDN 120 s",
     headers: `GET /activity/summary
 
 HTTP 200 OK
-Cache-Control: public, max-age=30,
-  s-maxage=120, stale-while-revalidate=60
+Cache-Control: public, max-age=30
+CDN-Cache-Control: max-age=120, stale-while-revalidate=60
 ETag: "summary-v7"
 Vary: Accept-Encoding`,
     label: "Public summary",
     maxAge: 120,
     privateOnly: false,
-    rule: "Shared caches use s-maxage. During the following stale window they may answer immediately and validate in the background.",
+    rule: "The browser uses Cache-Control. This CDN uses CDN-Cache-Control instead. Once its copy reaches 120 seconds, the CDN may serve it for up to 60 more seconds while checking for changes.",
     ruleTitle: "freshness and acceptable staleness are separate",
     summary:
       "A public aggregate can trade bounded staleness for fewer origin requests and lower response latency. The policy makes that tolerance explicit.",
@@ -225,7 +225,7 @@ function decideCache(
       code: "shared cache → response",
       originState: "not contacted",
       outcome: "Fresh shared hit",
-      sharedState: "fresh by s-maxage",
+      sharedState: "fresh at the CDN",
       source: "shared cache",
       steps: [
         {
@@ -235,7 +235,7 @@ function decideCache(
           node: "browser",
         },
         {
-          detail: "Age remains within s-maxage",
+          detail: "the response is younger than the CDN’s 120-second limit",
           kind: "hit",
           label: "Reuse shared response",
           node: "shared",
