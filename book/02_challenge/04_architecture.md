@@ -150,33 +150,59 @@ Consider who would notice if they agreed on an incorrect mapping. [Optional read
 
 ## Rendering moves work across time and place
 
-Cloud and edge platforms expanded where code can execute, while build tooling and capable browsers expanded when a representation can be created.
-Start with **who constructs the next view and how it reaches the browser**:
+Maya clicks **Start** on a task to fix a login form.
+The server records her action.
+Her browser now needs to show “Maya started fixing the login form” below the existing entry, “Lee opened the issue”.
+How much of the page would you send back to add that one line?
 
-- A conventional multi-page application (MPA) follows links and submits forms to receive complete HTML documents.
-- A hypermedia-driven application (HDA) keeps views and available actions in server-provided HTML; browser code follows those controls and can apply HTML fragments to parts of the page :citep[gross2022hda].
-- A typical single-page application (SPA) fetches data and uses client-side [rendering](/concepts/#rendering) (CSR) to construct subsequent views without replacing the document.
+- **Send a new page.** The server redirects the browser to the activity page.
+  The browser requests it and replaces the whole document, including the navigation that hasn’t changed.
+- **Send the updated list.** The server returns just the HTML for the list.
+  A script replaces the old list and leaves the rest of the page alone.
+- **Send the new event.** The server returns Maya’s event as JSON.
+  Code in the browser adds it to the events it already knows about and builds the updated list.
 
-These are representative flows, not mutually exclusive categories: a conventional MPA also uses hypermedia, and partial page updates alone do not distinguish HDA from SPA.
-The distinction in the latter two examples is whether server HTML or a client application model defines the views and actions.
-An HDA can still use scripts for local interface behavior :citep[gross2022hypermediascripting].
-
-Then ask **how the initial view is produced**.
-Server-side rendering (SSR) produces HTML for a request; static site generation (SSG) produces it ahead of requests; incremental static regeneration (ISR) refreshes previously generated HTML; CSR builds the view in the browser.
-CSR is the natural starting point for the SPA example, but an SPA can also initialize from server-rendered HTML and take over later rendering, as React's hydration API illustrates :citep[reactHydrateRoot].
-Caching server-generated HTML can serve an MPA or HDA without moving control of its views to the browser.
-
-Compare the consequences for freshness, server work, navigation, client responsibility, caching, accessibility, and failure.
+Now suppose a teammate added a comment after Maya opened the page but before she clicked **Start**.
+The server has all three events.
+Which responses could bring Maya up to date even if her browser missed the comment?
 
 ### Web architecture lens
 
-Maya marks a login fix as started.
-All three examples show the same event in the tracker’s activity list.
-In the MPA example, the browser loads a new page.
-In the HDA example, the server sends the updated list as HTML.
-In the SPA example, the server sends event data and the browser builds the updated list.
+If the server renders the list from current data, both the new page and the HTML fragment include the comment.
+Maya’s event alone tells the browser nothing about it.
+One way to catch up is to ask for everything after Lee’s entry and use event IDs to avoid showing Maya’s action twice.
+
+These examples illustrate three common ways to update a page:
+
+- In the **multi-page application (MPA)**, each navigation loads a complete document.
+- In the **hypermedia-driven application (HDA)**, the server supplies the view and its available actions as HTML :citep[gross2022hda].
+- In the **single-page application (SPA)**, browser code decides how to present the event data and what actions to offer.
+
+% Web edition only
+The demo uses the original two events.
+Switch between the three approaches and open **Inspect the downloaded body**.
+Which responses include Lee’s entry?
+What work would you need to count before concluding that the smallest response also gives Maya the fastest update?
 
 {{ import "site/includes/web-architecture-lens.html" }}
+
+You can’t always identify the architecture by watching the screen.
+Both partial updates could look identical, and a hypermedia-driven application can use scripts for local interactions :citep[gross2022hypermediascripting].
+Look at the response and ask who decides what the next view contains.
+
+### Who builds the first page?
+
+Before Maya could click **Start**, the application had to turn the task data into a view.
+That work is called [rendering](/concepts/#rendering).
+The choice for the first page is independent of how later updates arrive.
+
+For a live task list, the server can build HTML when Maya requests it (**server-side rendering**, SSR), or the browser can fetch data and build the view itself (**client-side rendering**, CSR).
+A single-page application can also start with server-rendered HTML and attach its behavior in the browser, a process called **hydration** :citep[reactHydrateRoot].
+
+For a help page explaining how to start a task, why repeat the same rendering work for every reader?
+You could generate the HTML when publishing the site (**static site generation**, SSG).
+If the instructions change often, you could regenerate individual pages after publication (**incremental static regeneration**, ISR).
+How long could readers safely use the previous instructions?
 
 ### What does a feed link reproduce?
 
@@ -197,21 +223,22 @@ Which work moves to the server, and which work does the browser still do? [The a
 
 ### Activation is a separate architectural decision
 
-Rendering and navigation do not explain how delivered HTML becomes interactive.
-Hydration, progressive hydration, islands, and resumability move different amounts of code, state, and startup work across the server-browser boundary.
-Record which regions need behavior, when that behavior becomes available, and which state or communication constraints the approach introduces.
-[Appendix B](/appendices/advanced-web-boundaries/#activate-delivered-interfaces) compares the activation approaches and gives a sequence to inspect in one real build.
+Two students open the same chapter.
+One looks up a definition and leaves.
+The other selects **Annotate** to write a note.
+Both can read the definition as soon as the browser displays the HTML, but the editor needs JavaScript before it can accept a keystroke.
 
 ::label[runtime-generation-adds-a-control-boundary]
 
-Both students visit exactly one page.
-Would you choose the same time to load the editor for both?
+Would you start downloading the editor when the chapter opens or wait until someone selects **Annotate**?
+Who waits in each case?
 
 {{ import "site/includes/editor-loading.html" }}
 
 [Alex Russell recommends testing critical journeys on a device and network representative of the people a design might otherwise exclude](https://infrequently.org/2026/12/contemporary-web-architecture-guidance/).
 To test the two strategies on a modest phone and a slow connection, start each trial with an empty browser cache.
 Measure from opening the link until the definition is readable, then from selecting **Annotate** until the editor accepts the first keystroke.
+[Appendix B](/appendices/advanced-web-boundaries/#activate-delivered-interfaces) compares ways to make delivered HTML interactive and shows how to inspect a real build.
 
 ## Data limits how freely responsibility can move
 
