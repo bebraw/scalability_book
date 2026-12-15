@@ -170,34 +170,31 @@ A production failure becomes understandable when the same roles are traced over 
 
 {{ import "site/includes/event-retry-figure.html" }}
 
-Consider a deliberately small event-tracker scenario:
+Suppose one click should create one event. What happens if the reply gets lost?
 
-1. A browser sends `POST /events` without a stable [idempotency key](/concepts/#idempotency).
-2. The origin validates the request and commits the event to the authoritative store.
+1. A browser sends `POST /events` with command ID `C7` and request ID `R1`.
+2. The origin validates the request and commits the event with both IDs to the authoritative store.
 3. The response is lost after the commit, so the browser sees a timeout.
-4. Client application logic retries because it cannot tell whether the action completed.
-5. Another application instance accepts the retry and records a second event.
+4. The browser retries with the same command ID `C7` and a new request ID `R2`.
+5. Another application instance records a second event with `C7` and `R2`. The store allows both events to carry the same command ID.
 6. A cached activity view briefly shows neither event and later shows both.
 7. Request-success metrics look healthy even though one user intent produced duplicate durable state.
 
-The browser can tell you when it timed out.
-The store can tell you which writes committed.
-To connect those observations, you need to recognize two attempts at the same command.
-Record the command ID in each [request trace](/concepts/#observability) and with each committed event so you can find all the records for that command.
-To tell which attempt wrote an event, give each attempt its own ID and include that ID in its trace and in the event it commits.
+Now suppose the first *request* never reached the server.
+The browser still sees a timeout, and the cached feed still looks empty after the retry.
+Which events would you find in the store?
 
-If the activity view still shows no change after the retry, how would you tell whether the command succeeded?
-Count the events committed for that command before checking the cache.
-Refreshing a stale view can reveal a missing event.
-If the store already contains two events for the same action, refreshing the view only makes the duplicate visible.
+Look up `C7` in the store and match each event to its [request trace](/concepts/#observability).
+If the reply was lost, you’ll find events from both `R1` and `R2`. If the request was lost, only `R2` wrote an event.
+Recording `C7` lets you spot a duplicate. What would prevent it?
 
 [Idempotency](/concepts/#idempotency) is a property of the intended effect: repeating one logical operation must have the same effect at the declared boundary as performing it once.
 First name every outcome the application contract promises, then check whether repeating the operation preserves them together.
 An unchanged work-item status is insufficient when the same command also promises one activity event for that transition.
 The [retry exercise](#exercise-pressure-retries) asks you to inspect both; [Appendix B](/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) develops the specific HTTP method semantics.
 
-Give each logical operation its own idempotency key and reuse that key on retry.
-Have the authority record the key, the mutation, and the result in one transaction.
+To use `C7` as an idempotency key, have the store enforce its uniqueness within the caller’s scope.
+Record the key, the mutation, and the result in one transaction.
 If the first reply is lost, the receiver can return the recorded result when the consumer tries again.
 Until the consumer gets confirmation, the interface can show the operation as pending.
 

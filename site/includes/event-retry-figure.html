@@ -5,9 +5,9 @@
 >
   <figcaption><strong>One timeout, two possible histories</strong></figcaption>
   <p>
-    One click creates one event. The feed starts empty. In this simulation the
-    browser retries once without an idempotency key, and the cache serves its
-    old snapshot until refreshed.
+    One click should create one event. The feed starts empty. The browser
+    retries once, and the server treats each request it receives as new. Before
+    the cache refreshes, how many events will the database hold?
   </p>
   <div class="retry-sequence-controls">
     <label

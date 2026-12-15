@@ -77,7 +77,7 @@ if (figure) {
     const action = last
       ? `${last.from} → ${last.to}: ${last.label}.`
       : "Ready to send the first request.";
-    result.textContent = `${action} Database: ${committed} events. Cached feed: ${cached}.`;
+    result.textContent = `${action} Database: ${committed} ${committed === 1 ? "event" : "events"}. Cached feed: ${cached}.`;
     if (step === first.length) {
       result.textContent +=
         " The browser sees a timeout. Predict both counts after the retry, before the cache refreshes.";
