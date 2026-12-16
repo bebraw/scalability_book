@@ -77,8 +77,8 @@ Which of these teams faced a delay you recognize from your own work?
 
 | Documented case                                                                                                                                     | Friction exposed                                                                                                                  | Intervention and reported result                                                                                                                                                     | Question for your team                                                                                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| [Spotify Golden Paths, Backstage, and Tingle](https://engineering.atspotify.com/2020/8/how-we-improved-developer-productivity-for-our-devops-teams) | Creating a web project required manual coordination across a repository, cloud project, CI/CD, documentation, and other engineers | Spotify standardized and automated project setup. It reports that the time from setup to the first build and deployment fell from 14 days to 5 minutes.                           | Which repeated setup and deployment decisions can become a maintained project path?                        |
-| [GitHub.com development in Codespaces](https://github.blog/engineering/infrastructure/githubs-engineering-team-moved-codespaces/)                   | Local environments and branch changes became brittle as dependencies, services, and schemas changed                               | GitHub cut setup from 45 minutes to 5 minutes. By preparing environments in advance, it then cut the developer’s wait to 10 seconds.                                                | Which setup steps could you run before a developer asks for an environment?                                |
+| [Spotify Golden Paths, Backstage, and Tingle](https://engineering.atspotify.com/2020/8/how-we-improved-developer-productivity-for-our-devops-teams) | Creating a web project required manual coordination across a repository, cloud project, CI/CD, documentation, and other engineers | Spotify reports that after it standardized and automated project setup, the time from setup to the first build and deployment fell from 14 days to 5 minutes                         | Which repeated setup and deployment decisions can become a maintained project path?                        |
+| [GitHub.com development in Codespaces](https://github.blog/engineering/infrastructure/githubs-engineering-team-moved-codespaces/)                   | Local environments and branch changes became brittle as dependencies, services, and schemas changed                               | GitHub cut setup from 45 minutes to 5 minutes, then reduced the developer’s wait to 10 seconds by preparing environments in advance                                                  | Which setup steps could you run before a developer asks for an environment?                                |
 | [Shopify's modular Rails monolith](https://shopify.engineering/shopify-monolith)                                                                    | Hundreds of developers needed understandable ownership and dependency boundaries without stopping feature work                    | Shopify replaced call-graph analysis taking over an hour with Packwerk static analysis taking a few minutes, allowing dependency violations to become pull-request feedback          | Which dependency or ownership rule would make the category change easier to locate and review?             |
 | [Stripe's online subscription migration](https://stripe.com/blog/online-migrations)                                                                 | A data-model change had to preserve availability and accuracy across hundreds of millions of live objects                         | Stripe staged the change through dual writes, moving read paths, moving write paths, and removing the old model while the service remained operational                               | At which step does the data change become a coordinated migration rather than an ordinary code revert?     |
 | [Slack's CI/CD circuit breakers](https://slack.engineering/circuit-breakers/)                                                                       | Test traffic, queues, retries, and dependency overload caused misleading failures and cascading disruption                        | Slack deferred and shed test work under pressure, reporting no cascading internal-tooling incidents during the following two years while its time-to-test-results metric held steady | When would delaying or selecting a check return more trustworthy feedback than running everything at once? |
@@ -157,9 +157,9 @@ Each serves the `index.html` beside it and invites the team to replace the stub 
 :::
 ::label[would-you-share-these-three-servers]
 
-A diff can show what changed without explaining why. :citet[karan2026architecturaldecisions] gave four models commit messages and diffs for 30 architectural decisions.
-In the authors’ review of Gemini’s answer for a Hadoop scheduler change, it identified the classes involved and missed the reason for the refactor.
-The engineer who filed the issue explained that calculating a user limit took a write lock on every heartbeat. [Hadoop issue YARN-5889](https://issues.apache.org/jira/browse/YARN-5889)
+A diff can show what changed without explaining why.
+For example, the engineer who filed [Hadoop issue YARN-5889](https://issues.apache.org/jira/browse/YARN-5889) explained that calculating a user limit took a write lock on every heartbeat.
+If a decision record listed only the classes that changed, how would a future maintainer know which operation to keep out of the heartbeat path?
 
 ## Reduce friction without hiding the boundary
 
@@ -190,11 +190,10 @@ An agent can help you try a stack your team has never used.
 The cost of that choice includes the work someone else will have to do to maintain it.
 
 Two changes can pass the same tests yet take different amounts of work to produce.
-:citet[trivedi2026cleanliness] ran Claude Code with Sonnet 4.6 on 33 tasks across six pairs of repositories, for 660 trials.
-Each pair had a cleaner and a messier version with the same external behavior.
-The share of hidden tests that passed differed by less than one percentage point overall.
-On the cleaner versions, the agent used 7.1% fewer input tokens and 8.5% fewer output tokens.
-It also reread files it had already edited about 34% less often.
+In a preprint, :citet[trivedi2026cleanliness] compared two versions of each of six repositories on 33 tasks using Claude Code with Sonnet 4.6.
+The share of hidden tests that passed differed by less than one percentage point overall, but the agent used fewer tokens and reread edited files less often on the versions the authors classified as cleaner.
+What would a reread mean in your project?
+An agent might be looking for a rule it lost track of, or checking that its edit worked.
 
 :::details[Optional exercise — Compare a new stack with a familiar one]
 

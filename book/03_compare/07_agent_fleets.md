@@ -24,24 +24,20 @@ Agents running inside a delivered application have their own users, data, and op
 
 > **Sustainability angle**
 >
-> Across five developer tasks, :citet[astekin2026sustainable] estimated average process energy relative to a single model query without an agent: 1.20× for one agent, 3.06× for two and 6.36× for four.
-> Accuracy gains depended on the task.
-> In a separate randomized study, 16 experienced developers working in familiar repositories took 19% longer on average when early-2025 AI tools were allowed :citep[becker2025productivity].
-> That measures task time, not fleet review time.
+> Suppose two agents finish a change sooner because they run in parallel, but each builds the project and runs the full test suite.
+> Which work did they save, and which work did they repeat?
+> Compare energy across all attempts needed to reach acceptance, including failed runs.
+> If you can measure only elapsed time and token counts, report those separately.
+> Neither tells you how much energy the run used.
 
 Begin with the smallest coordination structure that can complete the task.
 If you split the form and API work, decide who sees a failed integration check and who can stop the run for review.
 
-Suppose another workflow gives you the same accuracy just as quickly but uses less energy.
-On those three measures, you have a reason to switch.
-For each task and hardware combination, :citet[astekin2026sustainable] identified the _Pareto-optimal_ configurations: no tested alternative improved accuracy, latency or energy use without making at least one of the others worse.
-Of the 66 configurations that met this condition, 36 used a single query without an agent and 23 used one agent.
-That makes both useful baselines for a fleet comparison.
-
-Runs start cold with agent caching disabled, and energy is estimated for the process rather than the whole machine or its lifecycle.
-Most configurations have three repetitions; the GPT-OSS configurations have one and cover only one server.
-When comparing your own workflows, separate cold and warm operation and distinguish resources spent producing software from resources consumed by the resulting application.
-Once the same change passes the same acceptance checks, how much compute did all the attempts use, and how much time did people spend checking and correcting the work?
+Compare the fleet with one agent working from the same revision under the same acceptance checks.
+If both deliver the same result just as quickly but one uses less energy, you have a reason to prefer it on those measures.
+If the faster run uses more energy, you have a trade-off.
+A workflow is _Pareto-optimal_ among those tested if no alternative improves one of your measures without worsening another.
+Would your choice change if you also counted the time people spent reviewing and correcting the work?
 
 :ref[table:fleet-coordination-options]{text="The table below"} compares options by the work they support and the costs they introduce.
 
@@ -74,27 +70,6 @@ Both branches must finish before the integrator can check the complete browser j
 If both agents need to change the same schema or ask the same person what a transition means, expect one to wait or the integrator to reconcile two interpretations.
 
 What can one worker tell another that changes where it looks next?
-In the s³ study, four agents searched copies of the same network of rooms.
-One agent finding the exit was enough for the team to succeed :citep[jha2026s3].
-Teams trained with messaging succeeded in 89.6% of trials, compared with 70.3% for teams trained with the same shared reward but no messaging.
-With messages, the agents’ searches overlapped about half as much.
-
-What if you gave four agents trained to work alone the same search and counted a success if any one found the exit?
-Those independent attempts succeeded as a group in 80.2% of trials.
-After the authors adjusted for multiple comparisons, the advantage over teams without messaging remained statistically significant, but the advantage over four independent attempts did not.
-
-Did the team finish the build sooner?
-:citet[wu2026structured] compared a coordinator and specialists with a single Claude Code agent on five builds.
-On the e-commerce build, each workflow made eight agent calls and scored 87.1% for the required functionality it implemented and validated.
-The team took 171.8 seconds and the single agent took 161.2 seconds.
-Across all five builds, the team scored higher on average (85.7% versus 82.0%) but also took longer (214.5 versus 159.7 seconds).
-The timings cover the whole build.
-They don’t tell us how much of the difference came from communication.
-
-Over nine days, the PyBot team scaled up to 1,000 agents building a chatbot in Python.
-The agents spent about 6% of their output tokens writing to a shared message board and 23% summarizing earlier work to make room in their contexts.
-The workers could not see the conversational benchmark, but the authors used its scores to choose the swarm configuration after six earlier runs :citep[patino2026swarms].
-
 Suppose a reader renames a task from “Draft” to “Review”.
 After a refresh, the page still says “Draft”.
 One agent sends the other the response captured during that refresh: the API returned “Review”.
@@ -152,7 +127,8 @@ For the same task with no coordination overhead, the idealized speedup is:
 
 If half of a workflow is inherently sequential, unlimited agents cannot make the whole workflow more than twice as fast.
 In web development, framing the feature, settling a shared interface, integrating overlapping edits, reviewing risk, and accepting the browser-visible result often remain sequential.
-Real fleets perform below the ideal bound because communication, duplicated exploration, conflicts, and waiting add overhead that the formula does not model.
+Communication, duplicated exploration, conflicts, and waiting can reduce the speedup.
+If one agent discovers a shortcut that eliminates work for the others, the original fixed-work calculation no longer describes the run.
 
 Suppose one agent takes 80 minutes to implement a feature and a reviewer needs another 20 minutes to accept it.
 If two agents split implementation perfectly, the feature takes `80 / 2 + 20 = 60` minutes.
@@ -300,7 +276,6 @@ Check which model actually handled each attempt, including any fallback after a 
 
 ### Research note — A clean merge is not a correct integration
 
-CodeCRDT's experiments on six small TypeScript and React tasks achieved textual convergence while preliminary inspection still found semantic conflicts :citep[pugachev2025codecrdt].
 A shared document can merge successfully even when interface and data code disagree about the same event.
 
 In the Denicek conference example from :citet[petricek2025denicek], Alice adds a speaker to a list where each entry holds a name and an email address separated by a comma.
@@ -393,13 +368,10 @@ State why the tasks are sequential or independent and who integrates the result.
 
 Assigning one worker to a task can prevent two workers from doing it.
 It can also leave everyone waiting for the one worker who cannot respond.
-In [Anthropic’s simulation of eight assistants](https://www.anthropic.com/research/multi-agent-governance), teams using Sonnet 5.5 completed 20% of single requests exactly once without an assigned owner and 100% with one.
-When the assigned assistant was offline, fewer than 1% were complete by the fourth turn.
-The starting point depended on the model: teams using Opus 5.5 already reached 87% without an assigned owner.
-
-In a separate experiment, a claim that expired let another assistant take over.
+In [Anthropic’s simulation of eight assistants](https://www.anthropic.com/research/multi-agent-governance), assigning an owner helped teams using Sonnet 5.5 complete requests exactly once.
+When the assigned assistant was offline, most requests were still unfinished after four turns.
+Suppose instead that a claim expires after five minutes and another worker can take over.
 What does expiry tell the replacement about how far the first assistant got?
-In [Tim Kellogg’s ticket simulation](https://timkellogg.me/blog/2026/12/10/zap), an agent returning to a paused release had the right plan in its notes but never performed the release.
 
 :::details[Optional exercise — Two workers, one notification]
 

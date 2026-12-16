@@ -142,8 +142,8 @@ Leave the expected values and the command for the next contributor who changes t
 Ask two questions about the test itself.
 Where did the expected result come from?
 Which wrong implementation would it reject?
-In TestSuiteBench, one generated test for a multiple-file requirement used a single file.
-An implementation that ignored every file after the first could still pass :citep[egashira2026testsuitebench].
+Suppose the CSV export must include every event that matches a filter.
+If the test has just one matching event, an implementation that stops after the first match could still pass.
 ::label[engineer-the-verification-loop]
 
 Clicking the question inside a logout dialog or the empty padding around it should leave the dialog open.
@@ -360,9 +360,11 @@ If you want to revisit your decision, note the restrictions and remaining uncert
 
 An agent can increase the arrival rate of candidate changes while comprehension, [review](/concepts/#review-budget), and integration remain constrained.
 The resulting backlog appears as large diffs, delayed review, shallow acceptance, rework, or [technical debt](/concepts/#technical-debt).
-Pooling three field experiments with 4,867 developers, :citet[cui2026effects] estimated that developers who used GitHub Copilot for code completion finished about 26% more pull requests per week.
-In a separate experiment, 16 experienced developers took 19% longer on tasks in familiar repositories when they could use early-2025 AI tools :citep[becker2025productivity].
-The two studies measured different outcomes for different developers.
+Pooling three field experiments with 4,867 developers, :citet[cui2026effects] estimated that developers who used GitHub Copilot for code completion finished about 26% more pull requests per week (standard error: 10.3 percentage points).
+That estimate varied across the experiments.
+A count of pull requests doesn’t tell us how long a particular change took.
+In a separate randomized experiment, 16 experienced developers took 19% longer on average to complete tasks in familiar repositories when they could use early-2025 AI tools :citep[becker2025productivity].
+Neither result tells us how quickly a team can review changes from a fleet of agents.
 In a follow-up, METR found that task selection and timing work across concurrent agents made a later estimate unreliable :citep[becker2026productivityupdate].
 
 What would you measure in your team?

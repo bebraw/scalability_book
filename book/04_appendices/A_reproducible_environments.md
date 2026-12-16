@@ -23,7 +23,8 @@ Keep four related claims separate:
 
 [devenv](https://devenv.sh/) is one Nix-based example: it can declare packages, languages, tasks, services, processes, tests, hooks, profiles, and containers, while its lock file records external inputs.
 It is an implementation example rather than evidence that one tool or Nix fits every project.
-In a large-scale study of 709,816 package instances from historical Nixpkgs snapshots, more than 99% could be rebuilt successfully, while bitwise reproducibility ranged from 69% to 91% :citep[malka2025functional].
+Across 17 historical Nixpkgs snapshots covering 709,816 package builds, :citet[malka2025functional] successfully rebuilt more than 99% of packages in each snapshot.
+The share that produced bit-for-bit identical results ranged from 69% to 91% except in June 2020, when it fell to about 63% (Figure 7 in the study).
 That result concerns package builds, not interactive development workflows or cross-platform equivalence, and shows that declared inputs alone do not guarantee bitwise-identical outputs.
 Native setup scripts, development containers, and other environment managers can support the same project contract.
 

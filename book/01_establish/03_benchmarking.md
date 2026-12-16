@@ -406,8 +406,8 @@ A browser can reuse a cached script without downloading it again and still spend
 Transferred bytes and elapsed time alone cannot tell us how much energy a visit used :citep[kalliola2025energy].
 
 In a study of 100 websites across five countries, :citet[kalliola2026frontend] used Firefox Profiler on a MacBook with an M3 Pro chip.
-Across the sites, they report an average of 4.36 milliwatt-hours (mWh) for a fresh front-page load and 3.23 mWh for a subsequent load.
-Those are front-end measurements on that machine, not the energy cost of the network and servers or a prediction for every device.
+For a visitor who accepts cookies and scrolls partway down the front page, they estimated an average of 4.36 milliwatt-hours (mWh) for a fresh load and 3.23 mWh for a subsequent load.
+Those estimates cover front-end CPU energy on that machine, not the energy cost of the network and servers or a prediction for every device.
 
 To try the comparison, select **Power** in [Firefox Profiler](https://profiler.firefox.com/) on a supported device.
 Record a visit with an empty cache and repeat it with the cache warm.

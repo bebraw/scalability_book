@@ -324,9 +324,10 @@ Validators are optional: if a stored response needs validation but has neither a
 The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) defines the core directives and freshness model:
 
 - `public` permits storage by shared caches, while `private` limits a response to private caches.
-- `max-age` sets the freshness lifetime. For shared caches, [`s-maxage`](https://httpwg.org/specs/rfc9111.html#cache-response-directive.s-maxage) overrides `max-age` and requires successful validation before a stale response can be reused.
+- `max-age` sets the freshness lifetime.
+  For shared caches, [`s-maxage`](https://httpwg.org/specs/rfc9111.html#cache-response-directive.s-maxage) overrides `max-age` and requires successful validation before a stale response can be reused.
 - `no-cache` still permits storage, but the stored response has to be validated before reuse.
-- `no-store` asks caches not to store the response at all.
+- `no-store` prohibits both private and shared caches from storing the response or using it to satisfy another request.
 - `must-revalidate` prevents reuse of a stale response without successful validation.
 - `Vary` makes selected request headers part of response selection.
   This can protect correctness, but every varying dimension can fragment the cache.
@@ -337,7 +338,10 @@ Query parameters can fragment reuse even when they only describe a campaign, but
 
 Validators avoid retransmitting an unchanged body.
 An origin can attach an `ETag`; once the stored response needs validation, a cache sends that value through `If-None-Match`.
-A matching validator allows the origin to return `304 Not Modified` without the representation body, while a changed validator produces a new `200` response.
+Consider a `GET` that would otherwise return `200 OK`, with [`If-None-Match`](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) as its only condition.
+If the current tag matches a listed tag, the origin returns `304 Not Modified` without the body.
+If none matches, it returns `200 OK` with the current body.
+An access denial still takes precedence, even if the tag matches.
 
 The [`stale-while-revalidate`](https://httpwg.org/specs/rfc5861.html) extension moves latency again: a cache may immediately serve a stale response for a bounded period while validating it in the background.
 That can be appropriate for a public activity summary, but not for every response.
