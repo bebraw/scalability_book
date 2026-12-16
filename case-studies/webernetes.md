@@ -16,8 +16,9 @@ How could he check whether the simulator teaches readers the right behavior? [Ro
 A [shared readiness test](https://github.com/ngrok/webernetes/blob/ccf55325db72e644ad10df60a29e01c70aa8e2b0/src/client/tests/probe.test.ts) runs the same steps on the simulator and a real k3s cluster.
 It starts a pod and checks that both the container and the pod report that they are unready.
 Once the HTTP endpoint starts answering successfully, it checks that both become ready.
-Imagine a simulator that marks every running pod ready immediately.
-Which of those checks would catch the mistake?
+Imagine a simulator that reports the pod as unready while it is pending but marks it ready the instant the container starts running.
+Both checks could pass: the first does not require the container to be running yet.
+How would you keep the endpoint failing long enough to check that a running container with a failing readiness probe is still unready?
 
 The real cluster can surprise you too.
 While developing his [probe demonstrations](https://ngrok.com/blog/probes), Rose saw Kubernetes check the health of a restarted container before its startup probe had succeeded.

@@ -128,6 +128,15 @@ test("reliability separates an already-met target from absent detection and requ
   );
   await demo.locator('[data-lusser-law-input="detection"]').fill("100");
   await expect(demo.locator("[data-lusser-law-reading]")).toContainText(
-    "at least 49.4%",
+    "target is 50%",
+  );
+  // With two steps, 49% repair gives .9745² < .95; 50% gives .975² > .95.
+  await demo.locator('[data-lusser-law-input="recovery"]').fill("49");
+  await expect(demo.locator("[data-lusser-law-verdict]")).not.toContainText(
+    "Meets",
+  );
+  await demo.locator('[data-lusser-law-input="recovery"]').fill("50");
+  await expect(demo.locator("[data-lusser-law-verdict]")).toContainText(
+    "Meets",
   );
 });

@@ -338,7 +338,8 @@ Query parameters can fragment reuse even when they only describe a campaign, but
 
 Validators avoid retransmitting an unchanged body.
 An origin can attach an `ETag`; once the stored response needs validation, a cache sends that value through `If-None-Match`.
-Consider a `GET` that would otherwise return `200 OK`, with [`If-None-Match`](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) as its only condition.
+Consider a `GET` that would otherwise return `200 OK`, with a list of entity tags in [`If-None-Match`](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) as its only condition.
+The origin uses weak comparison: `W/"v7"` matches `"v7"` even though the two representations need not be byte-for-byte identical.
 If the current tag matches a listed tag, the origin returns `304 Not Modified` without the body.
 If none matches, it returns `200 OK` with the current body.
 An access denial still takes precedence, even if the tag matches.
@@ -414,7 +415,7 @@ When such a signal fires, inspect whether several authorities or change reasons 
 Consolidate ownership, split responsibilities, or document a justified exception; do not divide a file merely to satisfy a number.
 
 State which failure or future change the proposed repair should improve, then check its consequences.
-The architectural-degradation review maps measurement and remediation techniques, while distinguishing their reported frequency from evidence of effectiveness :citep[ahmad2026architecturaldegradation].
+In a review preprint, :citet[ahmad2026architecturaldegradation] distinguish how often a technique for addressing architectural degradation appears in the literature from the evidence that it works.
 Record the repair's cost, later change and review effort, regressions, and whether the original problem returns.
 A lower structural metric alone cannot establish that the repair was worthwhile.
 
@@ -442,7 +443,7 @@ Use the table to compare architectures without treating any option as a universa
 ## How fresh is the activity summary?
 
 Suppose a team caches a workspace summary at the edge to reduce repeated database reads.
-They predict that a reader will see a newly started item in the active count within five seconds of an accepted write.
+With no other changes to the workspace, they predict that every read started at that edge location five seconds or more after the write is acknowledged will include the newly started item.
 
 One teammate opens the summary and sees three active items.
 Another starts a fourth.
@@ -454,8 +455,12 @@ The edge response at six seconds therefore missed the freshness target.
 That pair of observations does not yet tell the team whether the edge reused an old response or received an old count from upstream.
 If the origin already returns four and the edge is still serving its earlier response, a shorter cache lifetime is worth testing.
 On the next trial, warm the edge cache with the old count again.
-Start the timer when the write is acknowledged and record when a read from that edge first returns the updated count.
-A correct response by five seconds meets the target for that trial; seeing four for the first time at six seconds does not establish that it was visible by five.
+Start the timer when the write is acknowledged and record the start time and result of each read for the next 30 seconds.
+Suppose a read at four seconds returns four, but one at six seconds returns three.
+The first read shows that the update was visible early.
+The second still violates the freshness target.
+Check every sampled read from five seconds onward and report the sampling interval.
+Those observations cannot rule out stale responses between samples.
 Measure how many more requests reach the database under the same read schedule.
 
 ## Project artifact

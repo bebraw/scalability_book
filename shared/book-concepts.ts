@@ -880,8 +880,8 @@ export const bookConcepts: Concept[] = [
     "Consistency",
     "Architecture",
     "The promised relationship between operations and the state they can observe across concurrent access and replicated copies.",
-    "Name the actual guarantee and the relevant operation. Freshness delay, ordering, and durable integrity are related but different questions.",
-    "A committed event may reach a regional feed later. Decide whether that stale read is permitted and how the UI represents pending visibility.",
+    "Name the guarantee and the operation. A freshness bound limits how long a read may lag. Monotonic reads prevent a reader who has seen an update from going back to an earlier version.",
+    "A regional feed shows a new event after four seconds but omits it on the next read at six seconds, with no intervening changes. The second read violates both a five-second freshness bound and monotonic reads for that reader.",
     "All consistency choices are simply strong or eventual. The contract must describe what a consumer can rely on in its specific operation.",
     [
       [

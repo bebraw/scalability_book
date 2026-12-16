@@ -207,7 +207,9 @@ For a distributed read-write object in an asynchronous network, a network [parti
 Suppose Alice and Bob each try to reserve the last seat on a flight through regions that cannot communicate.
 If both regions confirm the booking independently, both passengers have a reservation for the same seat.
 Reconciliation can repair stored state, but it cannot retract the success already observed by either client.
-A majority-quorum design can keep one accepted history by making the isolated minority delay or reject the request.
+A protocol can require a majority to agree on the order of reservations and delay or reject requests on the isolated minority.
+Any two majorities overlap, but counting votes alone does not establish linearizability.
+The protocol must also prevent conflicting decisions and ensure that later reads reflect completed reservations.
 
 Choose which operations may be stale, rejected, delayed, merged, compensated, or repaired without violating the domain.
 [Appendix B's CAP proof and partition lab](/appendices/advanced-web-boundaries/#partitions-and-replicated-state) develop the reasoning and compare the two policies.

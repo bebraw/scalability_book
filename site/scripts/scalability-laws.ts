@@ -43,10 +43,11 @@ function initializeLusserLaw(root: HTMLElement) {
     const correctness = correctnessPercent / 100;
     const detection = detectionPercent / 100;
     const recovery = recoveryPercent / 100;
-    const recoveredStep = (1 - correctness) * detection * recovery;
+    const reliabilityAt = (repair: number) =>
+      correctness + (1 - correctness) * detection * repair;
     const stoppedStep = (1 - correctness) * detection * (1 - recovery);
     const wrongStep = (1 - correctness) * (1 - detection);
-    const stepReliability = correctness + recoveredStep;
+    const stepReliability = reliabilityAt(recovery);
     const correctWorkflow = Math.pow(stepReliability, steps);
     const terminalStep = stoppedStep + wrongStep;
     const failedWorkflow = 1 - correctWorkflow;
@@ -56,11 +57,14 @@ function initializeLusserLaw(root: HTMLElement) {
         : 0;
     const wrongWorkflow = Math.max(0, 1 - correctWorkflow - stoppedWorkflow);
     const target = 0.95;
-    const requiredStep = Math.pow(target, 1 / steps);
-    const requiredCoverage =
-      correctness < 1
-        ? Math.max(0, (requiredStep - correctness) / (1 - correctness))
-        : 0;
+    // Test the same whole-percent settings the reader can actually select.
+    let minimumRepair = 0;
+    while (
+      minimumRepair <= 100 &&
+      Math.pow(reliabilityAt(minimumRepair / 100), steps) < target
+    ) {
+      minimumRepair++;
+    }
     const verdict = root.querySelector<HTMLElement>(
       "[data-lusser-law-verdict]",
     );
@@ -146,11 +150,11 @@ function initializeLusserLaw(root: HTMLElement) {
 
     if (reading) {
       const targetGuidance =
-        requiredCoverage === 0
+        minimumRepair === 0
           ? "Initial correctness already meets the 95% workflow completion target without repair. Wrong results remain a separate outcome to inspect."
-          : requiredCoverage > detection
-            ? `A 95% workflow target needs ${formatLawPercent(requiredStep, 3)} per step and ${formatLawPercent(requiredCoverage, 2)} combined detection and repair. Detection at ${detectionPercent.toFixed(0)}% cannot reach that target even with perfect repair.`
-            : `A 95% workflow target needs ${formatLawPercent(requiredStep, 3)} per step; the current detection path can reach it if repair after detection is at least ${formatLawPercent(requiredCoverage / detection, 1)}.`;
+          : minimumRepair > 100
+            ? `Detection at ${detectionPercent.toFixed(0)}% cannot reach the 95% target even with perfect repair.`
+            : `The lowest repair setting that reaches the 95% target is ${minimumRepair}%.`;
       reading.textContent = `At ${formatLawPercent(stepReliability, 3)} per step, ${steps} independent critical step${steps === 1 ? "" : "s"} complete${steps === 1 ? "s" : ""} correctly ${formatLawPercent(correctWorkflow)} of the time. ${formatLawPercent(stoppedWorkflow)} stop safely and ${formatLawPercent(wrongWorkflow)} return a wrong result. ${targetGuidance}`;
     }
   };
@@ -279,7 +283,14 @@ function formatDecimal(value: number, digits: number) {
 }
 
 function formatLawPercent(value: number, digits = 1) {
-  return `${(value * 100).toFixed(digits)}%`;
+  // Keep a near miss distinguishable from the 95% target, including in the chart.
+  const percent = value * 100;
+  const rounded = percent.toFixed(digits);
+  if (percent < 95 && Number(rounded) === 95) {
+    const precise = percent.toFixed(3);
+    return Number(precise) === 95 ? "<95%" : `${precise}%`;
+  }
+  return `${rounded}%`;
 }
 
 function initializeAmdahlLaw(root: HTMLElement) {

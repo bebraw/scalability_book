@@ -131,6 +131,7 @@ The first preset starts with 100 independent critical steps, each with a 95% cha
 It detects 90% of initial errors and repairs every error it detects.
 Before changing the controls, predict whether the workflow remains above 50% correct completion.
 Then select **Caught, not repaired** and compare correct completion with safe stopping.
+The lab compares the unrounded probability with the 95% target and recommends the lowest whole-percent repair setting that reaches it, if one exists.
 
 {{ import "site/includes/lusser-law-demo.html" }}
 

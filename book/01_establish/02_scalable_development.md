@@ -363,7 +363,7 @@ The resulting backlog appears as large diffs, delayed review, shallow acceptance
 Pooling three field experiments with 4,867 developers, :citet[cui2026effects] estimated that developers who used GitHub Copilot for code completion finished about 26% more pull requests per week (standard error: 10.3 percentage points).
 That estimate varied across the experiments.
 A count of pull requests doesn’t tell us how long a particular change took.
-In a separate randomized experiment, 16 experienced developers took 19% longer on average to complete tasks in familiar repositories when they could use early-2025 AI tools :citep[becker2025productivity].
+In a preprint reporting a separate randomized experiment, :citet[becker2025productivity] found that 16 experienced developers took 19% longer on average to complete tasks in familiar repositories when they could use early-2025 AI tools.
 Neither result tells us how quickly a team can review changes from a fleet of agents.
 In a follow-up, METR found that task selection and timing work across concurrent agents made a later estimate unreliable :citep[becker2026productivityupdate].
 
@@ -423,7 +423,7 @@ You could still ask the agent to turn your example into a regression test.
 ::caption[Different outcomes of assistance require different evidence.]
 ::label[table:assistance-outcomes]
 
-In a randomized study of 52 programmers learning the Trio library, the group with AI access scored lower on an immediate test of understanding :citep[shen2026skill].
+In a preprint on a randomized study of 52 programmers learning the Trio library, :citet[shen2026skill] report that the group with AI access scored lower on an immediate test of understanding.
 That test didn’t measure what the programmers could still do a week later.
 
 Think of a change you made with an agent and a similar one you made without it.

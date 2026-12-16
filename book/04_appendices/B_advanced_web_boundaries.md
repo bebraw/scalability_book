@@ -420,18 +420,21 @@ An API description becomes more durable when representative requests and expecte
 For example, check that moving a work item into its active stage updates its state and records one corresponding activity event.
 The routes and JSON below are illustrative; adapt them to the application's public contract.
 Before each run, seed workspace `workspace-9` with an `open` work item `item-42` and no `work_started` event for that item.
+Configure the local test server to recognize the synthetic bearer token `fixture-student-7` as `student-7` and grant that user access to the workspace.
+The server checks permission on each request and records the actor from the authenticated identity, not from a name supplied in the JSON body.
 
 ```text
 POST {{base_url}}/work-items/item-42/transitions
+Authorization: Bearer {{test_token}}
 Content-Type: application/json
 {
-  "to": "in_progress",
-  "actor": "student-7"
+  "to": "in_progress"
 }
 
 HTTP 200
 
 GET {{base_url}}/work-items/item-42
+Authorization: Bearer {{test_token}}
 
 HTTP 200
 [Asserts]
@@ -439,6 +442,7 @@ jsonpath "$.id" == "item-42"
 jsonpath "$.state" == "in_progress"
 
 GET {{base_url}}/events?workItemId=item-42&type=work_started
+Authorization: Bearer {{test_token}}
 
 HTTP 200
 [Asserts]
@@ -450,15 +454,17 @@ jsonpath "$.items[0].workspaceId" == "workspace-9"
 jsonpath "$.items[0].actor" == "student-7"
 ```
 
-Save the scenario as `lifecycle.hurl` and supply the instance's base URL:
+Save the scenario as `lifecycle.hurl` and supply the local instance's base URL and test token:
 
 ```sh
-hurl --test --variable base_url=http://localhost:3000 lifecycle.hurl
+hurl --test --variable base_url=http://localhost:3000 --variable test_token=fixture-student-7 lifecycle.hurl
 ```
 
-This file is both an example of the interface and a deterministic integration test.
+This integration test assumes that both reads see the committed transition immediately.
+For repeatable results, reset the fixture before each run, isolate it from other writers and control any external dependencies.
+If the activity feed updates asynchronously, poll until the agreed deadline instead of assuming the first read is current.
 It can be run locally or in continuous integration, and a failure points to the request or assertion that no longer matches the implementation.
-If implementations A, B, and C expose a compatible HTTP boundary, the same scenario can be run against each one by changing the base URL rather than rewriting the test in each implementation's language.
+If implementations A, B, and C expose a compatible HTTP boundary and equivalent fixtures, use the same scenario with each instance’s base URL and test token.
 These checks cover one successful transition; separate rejection, retry, and concurrency cases are needed to establish their corresponding guarantees.
 
 Hurl does not replace browser testing: it checks the HTTP boundary, while a tool such as Playwright checks behavior through a browser, including rendering and interaction.

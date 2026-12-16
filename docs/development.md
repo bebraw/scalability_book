@@ -150,6 +150,24 @@ The build follows file renames and omits the dates when Git history is unavailab
 If a deployment checkout is shallow, the build fetches the full history before calculating dates.
 The build fails if that fetch cannot complete, so it cannot publish misleading dates.
 
+### Editorial rule: match the claim to the evidence
+
+Ground core explanations in established theory, applicable standards or reproducible observations.
+Check the relevant passage in the primary source, including its version, before quoting a result.
+For an empirical finding, name the population, comparison, outcome and conditions that matter to the conclusion.
+Report material uncertainty and exceptions alongside the number, even for peer-reviewed work.
+
+Use preprints selectively and identify them in the prose.
+Keep a preliminary finding when it teaches a useful method or tests a specific assumption; the chapter’s main conclusion should stand if the result changes.
+Otherwise prefer a worked example or a comparison readers can run.
+Attribute vendor reports to their authors, limit their conclusions to the reported setting and mark personal observations as field notes.
+For implementation claims, link the reviewed revision and distinguish what a test checks from what someone observed in production.
+
+When reviewing a teaching example, recompute its result from the stated inputs.
+Check the glossary and exercise answers against the same assumptions, and try a boundary case in the rendered demo where rounding or an omitted condition could change the verdict.
+
+### Citations and ScholarMark
+
 Scientific references live in [bibliography.bib](../bibliography.bib).
 When a table or checklist combines several sources, identify it as the book’s synthesis and cite each source beside the claim it supports.
 Distinguish documented behavior and study findings from illustrative examples and recommendations, and state the conditions that limit a claim.

@@ -68,6 +68,28 @@ test.describe("scalability law labs", () => {
     );
   });
 
+  test("a rounded near miss still requires a higher repair setting", async ({
+    page,
+  }) => {
+    await page.goto("/demos/#demo-reliability-chain-lab");
+    const demo = page.locator("[data-lusser-law-demo]");
+    await demo.locator('[data-lusser-law-input="steps"]').fill("103");
+    await demo.locator('[data-lusser-law-input="detection"]').fill("100");
+    const repair = demo.locator('[data-lusser-law-input="recovery"]');
+    await repair.fill("99");
+    // One in 2,000 steps fails: (1999 / 2000)^103 is just below 95%.
+    await expect(demo.locator('[data-lusser-law-metric="correct"]')).toHaveText(
+      "94.979%",
+    );
+    await expect(demo.locator("[data-lusser-law-reading]")).toContainText(
+      "target is 100%",
+    );
+    await repair.fill("100");
+    await expect(demo.locator("[data-lusser-law-verdict]")).toContainText(
+      "Meets the 95%",
+    );
+  });
+
   test("a small USL gain is still a gain", async ({ page }) => {
     await page.goto("/demos/#demo-contention-curve-lab");
     const demo = page.locator("[data-usl-demo]");
