@@ -34,7 +34,7 @@ If you split the form and API work, decide who sees a failed integration check a
 
 Suppose another workflow gives you the same accuracy just as quickly but uses less energy.
 On those three measures, you have a reason to switch.
-For each task and hardware combination, :citet[astekin2026sustainable] identified the *Pareto-optimal* configurations: no tested alternative improved accuracy, latency or energy use without making at least one of the others worse.
+For each task and hardware combination, :citet[astekin2026sustainable] identified the _Pareto-optimal_ configurations: no tested alternative improved accuracy, latency or energy use without making at least one of the others worse.
 Of the 66 configurations that met this condition, 36 used a single query without an agent and 23 used one agent.
 That makes both useful baselines for a fleet comparison.
 
@@ -74,7 +74,8 @@ Both branches must finish before the integrator can check the complete browser j
 If both agents need to change the same schema or ask the same person what a transition means, expect one to wait or the integrator to reconcile two interpretations.
 
 What can one worker tell another that changes where it looks next?
-In the s³ study, four agents searched copies of the same network of rooms. One agent finding the exit was enough for the team to succeed :citep[jha2026s3].
+In the s³ study, four agents searched copies of the same network of rooms.
+One agent finding the exit was enough for the team to succeed :citep[jha2026s3].
 Teams trained with messaging succeeded in 89.6% of trials, compared with 70.3% for teams trained with the same shared reward but no messaging.
 With messages, the agents’ searches overlapped about half as much.
 
@@ -104,6 +105,7 @@ If the finding had arrived after both agents had checked the database, what work
 :::details[Optional exercise — Does sharing findings reduce repeated work?]
 
 Choose a bug you have investigated and a check that shows when it is fixed.
+If you [replay an old report](/chapters/benchmarking/#observe-the-agentic-workflow-too), keep later findings out of both agents’ starting material.
 Compare runs from the same revision with messaging enabled and disabled, holding the agent count, total token budget, and acceptance check fixed.
 Count messages and context summaries against that budget.
 Record which checks both agents repeated, how long either waited for a finding, and when the fix passed review.
@@ -111,6 +113,19 @@ Which messages changed the next action, and how much work did you still have to 
 If you use this bug to choose a setup, what would you keep fixed when trying it on an unfamiliar bug?
 :::
 ::label[does-sharing-findings-reduce-repeated-work]
+
+### What did the handoff protect?
+
+In [Diane Sarkis’s support example](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop), merging two roles reduced response time.
+In one trial the agent answered from the order record without asking the shipping specialist for the delivery date.
+How would you catch the missing lookup if the date happened to be right?
+
+Try the same comparison with the tracker.
+Suppose a reviewer checks that rejecting a transition leaves the event history unchanged.
+You remove the review step and ask the implementer to run that check.
+Give both workflows a version that displays the right error but still appends an event.
+Across repeated runs, record how often each workflow rejects the faulty version and how long it takes to reach a verdict.
+When a run accepts it, inspect the trace: did anyone read the event history?
 
 ### Separate agent concurrency from human work in progress
 
@@ -361,6 +376,7 @@ Allowed actions and files; forbidden changes:
 Independent tasks and prerequisites:
 Acceptance command and evidence it must establish:
 Handoff: result, changed files, checks, failures and unknowns:
+If interrupted: where to find unfinished work and who may take over:
 Integration owner and human acceptance decision:
 Model, harness, limits and actual resource records:
 ```
@@ -372,6 +388,40 @@ Translate the packet into a [task graph](/concepts/#task-graph) rather than laun
 % Web edition only
 For optional practice, rehearse a coordination pattern such as scout then plan, implement then review, or parallel scouts over independent subsystems.
 State why the tasks are sequential or independent and who integrates the result.
+
+### Who takes over when a worker goes silent?
+
+Assigning one worker to a task can prevent two workers from doing it.
+It can also leave everyone waiting for the one worker who cannot respond.
+In [Anthropic’s simulation of eight assistants](https://www.anthropic.com/research/multi-agent-governance), teams using Sonnet 5.5 completed 20% of single requests exactly once without an assigned owner and 100% with one.
+When the assigned assistant was offline, fewer than 1% were complete by the fourth turn.
+The starting point depended on the model: teams using Opus 5.5 already reached 87% without an assigned owner.
+
+In a separate experiment, a claim that expired let another assistant take over.
+What does expiry tell the replacement about how far the first assistant got?
+In [Tim Kellogg’s ticket simulation](https://timkellogg.me/blog/2026/12/10/zap), an agent returning to a paused release had the right plan in its notes but never performed the release.
+
+:::details[Optional exercise — Two workers, one notification]
+
+Suppose two agents can use a tool to deliver the [notification from Appendix D](/appendices/durable-workflows/#audit-the-effect-boundary).
+Agent A claims the delivery of event `E42` to one subscriber until `09:05`.
+At `09:04` it calls the tool and loses its connection.
+At `09:06` agent B claims the unfinished task.
+The shared record contains the delivery key and no result.
+
+Consider two histories: the request never reached the receiver, or the receiver added the inbox entry and the reply went missing.
+Can B distinguish them from the shared record?
+Predict the number of inbox entries in each history if B retries with the original key and the receiver atomically records each key with its effect.
+What changes if B uses its own task claim as a fresh key?
+
+Now let A reconnect while B is working.
+What should the task store check before accepting A’s attempt to mark the task complete?
+Would that check stop a request already on its way to the receiver?
+Identify the evidence for three separate conclusions: B found the unfinished work, B had authority to take it over, and the subscriber received one notification.
+:::
+::label[two-workers-one-notification]
+
+### Check the integrated result
 
 :::details[Optional exercise — Find and correct a fleet integration fault]
 

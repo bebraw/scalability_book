@@ -168,6 +168,18 @@ Generated lines and transcript length can hide work shifted into review or maint
 
 If you want to design your own evaluation, two sections of Anthropic’s _Demystifying evals for AI agents_ show how to check what an agent actually changed. [The structure of an evaluation](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation) · [Evaluating coding agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#evaluating-coding-agents)
 
+Suppose you replay an old bug report to see how quickly an agent can diagnose and fix it.
+At `09:00` a reader reported that a renamed task still showed its old name after a refresh.
+At `09:15` a developer added a comment showing that the API had returned the new name.
+Which part of the investigation have you given away if you check out the `09:00` revision but let the agent read the whole discussion?
+
+For a [historical replay](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build), choose the moment the investigation starts and give the agent only the evidence available then.
+Check what its tools can retrieve, too: a search of the repository’s full history may turn up the fix.
+Keep the later regression test for grading the result.
+If you also run the case with the `09:15` comment, report it separately.
+Now you can ask how much time that finding saved.
+
+How much of that saving would reach the reader?
 Suppose work on a fix starts at `09:00`, the team commits the patch at `09:20`, and it reaches production at `15:00`.
 Writing the patch took 20 minutes.
 Another 5 hours and 40 minutes passed between commit and deployment.
@@ -370,6 +382,12 @@ Consider two runs that start with an empty table: one receives `insert(id=7, sta
 The subscriber ends both runs with the same row.
 What must it check when the event arrives to distinguish the valid insert from the invalid update?
 Once TanStack made the subscriber reject updates for absent rows, sequences the tests already generated exposed the fault.
+
+Suppose a similar fault survives your tests.
+Did you specify that an update requires an existing row?
+Did any run deliver an update before the insert?
+If so, would the subscriber reject it even if the final row looked right?
+Which of these gaps could you close by generating more sequences alone?
 
 Open `concern-directed-mutation/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) and use your model and harness.
 Strengthen one black-box assertion so that it passes the baseline, rejects a named faulty variant with an ordinary assertion failure, and still passes the harmless storage refactor.
