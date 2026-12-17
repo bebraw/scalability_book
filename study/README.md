@@ -13,6 +13,8 @@ Do not open the generated pages through `file://`.
 
 `exporter.json` pins the public Lecture Studio repository to a full commit.
 On the first build, `scripts/lib/study-build.ts` fetches that commit into `.local/study-exporter/<revision>` and runs `npm ci` with the upstream lockfile and install scripts disabled.
+The site build prepares the slide toolchain first, then starts the self-study export while the rest of the site builds.
+This keeps the two npm installs from competing for disk access.
 Git, Node 24+, npm, and network access to GitHub and npm are required for this first build.
 Later builds reuse the cached toolchain.
 Only the generated public bundle is copied into the site output; the Studio server and source decks are never hosted.

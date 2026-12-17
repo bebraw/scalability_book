@@ -204,6 +204,13 @@ const bookDiagramHtml = renderBookDiagrams();
 await rm(buildDir, { recursive: true, force: true });
 await mkdir(buildDir, { recursive: true });
 
+// Overlap both exporters with site compilation, but stagger the two disk-heavy
+// npm installs. Capture early failures until the study output is needed.
+const slideTools = lectureStudio();
+const studyExport = Promise.allSettled([
+  slideTools.then(() => buildStudy(root, path.join(buildDir, "learn/pilot"))),
+]);
+
 await compileSiteStylesheet("styles.css");
 await compileSiteStylesheet("search/style.css");
 await compileSiteStylesheet("styles/case-studies.css");
@@ -479,7 +486,7 @@ for (const guide of [
   );
 }
 
-const studio = await lectureStudio();
+const studio = await slideTools;
 await writePage(
   "slides/studio/course.css",
   [
@@ -881,7 +888,8 @@ await writeCourseDiaryDownloads(
 );
 await writeProjectDownloads();
 await copyProjectSpecificationSources(projectSpecifications);
-await buildStudy(root, path.join(buildDir, "learn/pilot"));
+const [study] = await studyExport;
+if (study.status === "rejected") throw study.reason;
 
 async function writePage(relativePath, content) {
   const outputPath = path.join(buildDir, relativePath);
