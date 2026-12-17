@@ -359,6 +359,12 @@ const publishedChapterFiles = includeAllChapters
   : config.chapters;
 const publishedChapterSet = new Set(publishedChapterFiles);
 const partMetadata = getPartMetadata(config.parts || []);
+const visualStart = performance.now();
+const conceptVisuals = Promise.allSettled([
+  writeConceptVisuals(root, buildDir, siteUrl, bookDiagramHtml).finally(() =>
+    reportStage("concept visuals", visualStart),
+  ),
+]);
 const chapters = await Promise.all(
   publishedChapterFiles.map((file, index) => getChapter(file, index)),
 );
@@ -607,8 +613,6 @@ await writePage(
 await writePage("concepts/library.html", renderConceptLibrary());
 const exportedGraph = exportConceptGraph(siteUrl, config.title);
 stageStart = reportStage("slides, readings and concept pages");
-await writeConceptVisuals(root, buildDir, siteUrl);
-stageStart = reportStage("concept visuals");
 await writePage(
   "concepts/graph.json",
   JSON.stringify(exportedGraph, null, 2) + "\n",
@@ -912,6 +916,9 @@ await writeCourseDiaryDownloads(
 await writeProjectDownloads();
 await copyProjectSpecificationSources(projectSpecifications);
 stageStart = reportStage("static files, search and downloads");
+const [visuals] = await conceptVisuals;
+if (visuals.status === "rejected") throw visuals.reason;
+stageStart = reportStage("waiting for concept visuals");
 const { reused, total } = await openGraph.finish();
 stageStart = reportStage(
   `waiting for Open Graph images (${reused}/${total} reused)`,

@@ -56,12 +56,17 @@ async function fetchMissingHistory(repositoryRoot: string): Promise<void> {
 
   if (!shallow) return;
 
+  const start = performance.now();
   try {
     await execFileAsync("git", ["fetch", "--unshallow"], {
       cwd: repositoryRoot,
       encoding: "utf8",
       timeout: 120_000,
     });
+    if (process.env.WORKERS_CI === "1" || process.env.BUILD_TIMINGS === "1")
+      console.log(
+        `[build] Git history fetch: ${Math.round(performance.now() - start)} ms`,
+      );
   } catch (error) {
     throw new Error(
       "Cannot build chapter dates from a shallow Git checkout. Fetch the full repository history before building.",

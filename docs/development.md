@@ -783,6 +783,9 @@ Use `BUILD_TIMINGS=1 npm run worker:build` to see them locally.
 The site total measures the site script, excluding dependency setup before it runs, Worker manifest generation and deployment.
 Exporter times overlap other stages.
 The waiting times measure how long site assembly actually paused for each export.
+Concept visuals run alongside source loading and page rendering, with up to four conversions in flight.
+On shallow checkouts, `Git history fetch` measures the fetch within source loading.
+These overlapping times are not additive.
 
 Open Graph PNGs begin rendering as each page supplies its preview card.
 The timing log reports the final wait and the number reused.

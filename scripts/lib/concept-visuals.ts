@@ -107,6 +107,7 @@ export async function writeConceptVisuals(
   root: string,
   buildDir: string,
   siteUrl = "https://scalableweb.dev/",
+  bookDiagrams = renderBookDiagrams(),
 ) {
   const [theme, figures, graph] = await Promise.all([
     readFile(path.join(root, "site/styles/theme.css"), "utf8"),
@@ -123,10 +124,9 @@ export async function writeConceptVisuals(
     .map((match) => match[0])
     .join("\n");
   const graphStyles = resolveVisualStyles(graphRules, theme);
-  const bookDiagrams = renderBookDiagrams();
   const output = path.join(buildDir, "concepts/visuals");
   await mkdir(output, { recursive: true });
-  for (const resource of [...graphResources, ...bookGraphicResources]) {
+  async function writeVisual(resource: LearningResource) {
     const isGraph = resource.id.startsWith("graph-");
     let svg: string;
     if (isGraph) {
@@ -161,6 +161,12 @@ export async function writeConceptVisuals(
       .png()
       .toFile(path.join(output, `${resource.id}.png`));
   }
+  // Share one queue so only four rasterizations hold image buffers at a time.
+  const pending = [...graphResources, ...bookGraphicResources].values();
+  async function worker() {
+    for (const resource of pending) await writeVisual(resource);
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
   for (const resource of demoResources)
     await copyFile(
       path.join(root, "site/assets/demo-previews", `${resource.id}.png`),

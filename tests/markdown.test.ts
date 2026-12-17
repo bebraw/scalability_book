@@ -347,6 +347,19 @@ As :citet[little1961] showed, the relationship is stable.
   );
 });
 
+test("a bibliography edit updates a citation even when its key stays the same", () => {
+  const render = (year: number) =>
+    renderMarkdown(
+      "# Example\n\nSee :citet[example].",
+      { number: "1" },
+      `@article{example, author={Little, John}, title={Queues}, year={${year}}}`,
+    ).content;
+  assert.match(render(1961), /Little \(1961\)/);
+  const updated = render(1970);
+  assert.match(updated, /Little \(1970\)/);
+  assert.doesNotMatch(updated, /1961/);
+});
+
 test("an explicit bibliography is not duplicated", () => {
   const rendered = renderMarkdown(
     `# Chapter

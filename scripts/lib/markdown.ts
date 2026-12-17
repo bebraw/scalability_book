@@ -25,7 +25,7 @@ import {
   type RenderedHeading,
   type SyncCitationFormatter,
 } from "scholarmark";
-import { parseBibliography as parseCitationJsBibliography } from "scholarmark/citation-js";
+import { parseBibliography as parseBibTeX } from "scholarmark/citation-js";
 import type {
   Element as HastElement,
   ElementContent as HastElementContent,
@@ -58,6 +58,18 @@ highlight.registerLanguage("ts", typescript);
 highlight.registerLanguage("xml", xml);
 highlight.registerLanguage("yaml", yaml);
 highlight.registerLanguage("yml", yaml);
+
+// ScholarMark builds a separate citation map for each page. Only the parsed
+// records are shared, and an edited bibliography replaces the previous one.
+let lastBibliography:
+  | { source: string; records: ReturnType<typeof parseBibTeX> }
+  | undefined;
+const parseCitationJsBibliography: typeof parseBibTeX = (source) => {
+  if (!source) return [];
+  if (lastBibliography?.source !== source)
+    lastBibliography = { source, records: parseBibTeX(source) };
+  return lastBibliography.records;
+};
 
 const cslOptions = {
   format: "text",
