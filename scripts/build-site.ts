@@ -36,6 +36,7 @@ import {
   renderConceptGraphMarkdown,
 } from "./lib/concept-export.ts";
 import { buildStudy } from "./lib/study-build.ts";
+import { withStudyCache } from "./lib/study-cache.ts";
 import { readLectureSlidePages } from "./lib/lecture-slides.ts";
 import { lectureStudio } from "./lib/studio-slides.ts";
 import { writeConceptVisuals } from "./lib/concept-visuals.ts";
@@ -207,8 +208,11 @@ await mkdir(buildDir, { recursive: true });
 // Overlap both exporters with site compilation, but stagger the two disk-heavy
 // npm installs. Capture early failures until the study output is needed.
 const slideTools = lectureStudio();
+const studyOutput = path.join(buildDir, "learn/pilot");
 const studyExport = Promise.allSettled([
-  slideTools.then(() => buildStudy(root, path.join(buildDir, "learn/pilot"))),
+  slideTools.then(() =>
+    withStudyCache(root, studyOutput, () => buildStudy(root, studyOutput)),
+  ),
 ]);
 
 await compileSiteStylesheet("styles.css");

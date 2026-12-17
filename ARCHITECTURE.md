@@ -58,8 +58,9 @@ These presentation owners do not change the public graph schema or require a bro
 [The explicit browser floors](package.json) drive every site-owned JavaScript transform through [browser-targets.ts](scripts/lib/browser-targets.ts), including lazy vendor bundles.
 CSS is inlined without compatibility transformation; the browser baseline covers its required features as well as JavaScript and DOM APIs.
 [The development guide](docs/development.md#browser-support) owns supported versions and verification limits; the separately pinned study exporter owns its generated assets.
+Production builds can restore the complete self-study output from a [signed R2 build cache](scripts/lib/study-cache.ts). [ADR-080](docs/adrs/implemented/ADR-080-cache-self-study-exports.md) records the trust boundary and fallback.
 [The published-link checker](scripts/check-links.ts) reads the candidate static build through [its inspection and HTTP-check module](scripts/lib/link-check.ts), independently of runtime application state.
-Local targets and fragments are checked during validation; external missing-page checks run before explicit deployment and through [CI](.github/workflows/links.yml), with generated reports kept in `.local/`.
+Local targets and fragments are checked during validation and deployment; external missing-page checks run through [CI](.github/workflows/links.yml), with generated reports kept in `.local/`.
 See [the development guide](docs/development.md#published-link-checks) for failure criteria and inconclusive external responses.
 The optional local learning companion exposes the legacy notebook and private study-activity API independently of course storage and model providers.
 [learning-cli.ts](scripts/lib/learning-cli.ts) owns setup, authentication entry, startup and local diagnostics for both the repository command and the built [npm package](packages/learning-companion/package.json).
