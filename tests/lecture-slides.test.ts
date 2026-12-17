@@ -62,6 +62,10 @@ test("the chapter moves from students’ words through the two systems and four 
     /Would you keep the cache|What changes at handover|completed items sometimes still appear|provisional recommendation/i,
   );
   const index = pages.find((page) => page.url === "/slides/")!.content;
+  const challenge = slideSections(index).find((section) =>
+    section.startsWith("<h2>Challenge</h2>"),
+  );
+  assert.ok(challenge?.includes('href="/slides/lecture-7/"'));
   for (const { url, content } of pages.slice(1)) {
     assert.ok(index.includes(`href="${url}"`));
     assert.match(content, /href="slides.pdf"/);

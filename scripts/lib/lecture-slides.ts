@@ -35,7 +35,8 @@ export async function readLectureSources(directory: string) {
     const filename = lectureFiles[number - 1]!;
     const session = {
       number,
-      phase,
+      // Lecture 7 presents Challenge work even though its diary starts Compare.
+      phase: number === 7 ? "Challenge" : phase,
       filename,
       isDeck: filename.startsWith("lecture-"),
       url,
