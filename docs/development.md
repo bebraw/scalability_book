@@ -78,7 +78,8 @@ An absent or empty build also fails.
 The checker uses the site's configured domain, so absolute links to our own pages are checked against the candidate build rather than an older deployment.
 
 `npm run validate` includes the local checks without network access; `npm run check:links -- --local-only` runs that part directly.
-The explicit `npm run deploy` command runs the full link check before publishing.
+Wrangler checks local links before publishing.
+External link failures are reported by CI and do not block deployment.
 [The Published links workflow](../.github/workflows/links.yml) runs on pushes to `main`, pull requests, manual dispatch, and Monday mornings at 05:23 UTC to detect later external link rot.
 It builds and validates the candidate revision and retains `.local/link-check/report.json` as a workflow artifact, including results and referring pages.
 Repository check requirements and independently configured automatic deployment ordering remain hosting settings; a parallel CI failure alone does not stop an independently started deployment.
@@ -763,7 +764,9 @@ npm run preview:worker
 npm run deploy
 ```
 
-`worker:build` generates the static site and a small asset manifest for the Worker. `preview:worker` runs that production-style Worker locally through Wrangler; unlike `dev`, it does not provide the local Markdown editor. `deploy` publishes [worker/index.ts](../worker/index.ts) using [wrangler.jsonc](../wrangler.jsonc).
+`worker:build` generates the static site and a small asset manifest for the Worker.
+Run `preview:worker` or `deploy` directly: the custom build in [wrangler.jsonc](../wrangler.jsonc) runs `worker:build` and checks local links for both commands and for branch version uploads.
+`preview:worker` runs the production-style Worker locally without the Markdown editor. `deploy` publishes [worker/index.ts](../worker/index.ts).
 
 To review a pull request online, open its **Workers Builds** check and find the Worker Version ID.
 When Version URLs are enabled, the first eight characters identify the uploaded version at `https://<first-eight>-scalability-book.survivejs.workers.dev`.
