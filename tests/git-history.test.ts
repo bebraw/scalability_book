@@ -87,3 +87,61 @@ test("fetches complete history before reading dates from a shallow checkout", as
     "false",
   );
 });
+
+test("Workers Builds follows an edited rename without downloading an unrelated historical PDF", async (t) => {
+  const temp = await mkdtemp(path.join(tmpdir(), "book-filtered-dates-"));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const origin = path.join(temp, "origin");
+  const checkout = path.join(temp, "checkout");
+  const git = async (...args: string[]) =>
+    (await run("git", args, { cwd: origin })).stdout.trim();
+  await run("git", ["init", "-q", "-b", "main", origin]);
+  await git("config", "user.name", "Book Test");
+  await git("config", "user.email", "book-test@example.invalid");
+  await git("config", "uploadpack.allowFilter", "true");
+  const text = "An unchanged paragraph about chapter history.\n".repeat(10);
+  await writeFile(path.join(origin, "old.md"), text);
+  await writeFile(path.join(origin, "old.pdf"), Buffer.alloc(256 * 1024));
+  await git("add", ".");
+  await git(
+    "commit",
+    "-qm",
+    "Create chapter",
+    "--date=2026-01-16T13:04:27+02:00",
+  );
+  const pdf = await git("rev-parse", "HEAD:old.pdf");
+  await git("rm", "-q", "old.pdf");
+  await git("commit", "-qm", "Retire PDF");
+  await git("mv", "old.md", "chapter.md");
+  await writeFile(path.join(origin, "chapter.md"), text + "New example.\n");
+  await git(
+    "commit",
+    "-qam",
+    "Move chapter",
+    "--date=2026-09-24T17:47:04+03:00",
+  );
+  await run("git", [
+    "clone",
+    "-q",
+    "--depth=1",
+    pathToFileURL(origin).href,
+    checkout,
+  ]);
+
+  const previous = process.env.WORKERS_CI;
+  process.env.WORKERS_CI = "1";
+  t.after(() => {
+    if (previous === undefined) delete process.env.WORKERS_CI;
+    else process.env.WORKERS_CI = previous;
+  });
+  assert.deepEqual(await getGitFileDates(checkout, "chapter.md"), {
+    createdAt: "2026-01-16T13:04:27+02:00",
+    updatedAt: "2026-09-24T17:47:04+03:00",
+  });
+  const { stdout } = await run(
+    "git",
+    ["rev-list", "--objects", "--all", "--missing=print"],
+    { cwd: checkout },
+  );
+  assert.ok(stdout.split(/\r?\n/).includes(`?${pdf}`));
+});

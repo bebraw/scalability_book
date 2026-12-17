@@ -148,7 +148,10 @@ The website inserts the collapsed **Follow an idea** concept list between the op
 Chapter pages show their creation and latest-update dates from Git author history.
 The website and reading PDF show both dates together below the title, with the update first and abbreviated month names.
 The build follows file renames and omits the dates when Git history is unavailable.
-If a deployment checkout is shallow, the build fetches the full history before calculating dates.
+If a deployment checkout is shallow, the build fetches the full commit history before calculating dates.
+In disposable Workers Builds checkouts, Git defers historical file contents of 128 KiB or more until needed, for example to follow a rename.
+The `Git history fetch` timing covers the initial fetch.
+Subsequent on-demand reads count toward source loading.
 The build fails if that fetch cannot complete, so it cannot publish misleading dates.
 
 ### Editorial rule: match the claim to the evidence

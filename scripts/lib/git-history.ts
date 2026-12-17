@@ -9,7 +9,7 @@ export type GitFileDates = {
 
 const execFileAsync = promisify(execFile);
 const dateCache = new Map<string, Promise<GitFileDates | null>>();
-const historyCache = new Map<string, Promise<void>>();
+const historyCache = new Map<string, Promise<boolean>>();
 
 export function getGitFileDates(
   repositoryRoot: string,
@@ -22,15 +22,15 @@ export function getGitFileDates(
     return cached;
   }
 
-  const dates = ensureCompleteGitHistory(repositoryRoot).then(() =>
-    readGitFileDates(repositoryRoot, file),
+  const dates = ensureCompleteGitHistory(repositoryRoot).then((available) =>
+    available ? readGitFileDates(repositoryRoot, file) : null,
   );
   dateCache.set(cacheKey, dates);
 
   return dates;
 }
 
-function ensureCompleteGitHistory(repositoryRoot: string): Promise<void> {
+function ensureCompleteGitHistory(repositoryRoot: string): Promise<boolean> {
   const root = path.resolve(repositoryRoot);
   const cached = historyCache.get(root);
   if (cached) return cached;
@@ -40,7 +40,7 @@ function ensureCompleteGitHistory(repositoryRoot: string): Promise<void> {
   return history;
 }
 
-async function fetchMissingHistory(repositoryRoot: string): Promise<void> {
+async function fetchMissingHistory(repositoryRoot: string): Promise<boolean> {
   let shallow: boolean;
   try {
     const { stdout } = await execFileAsync(
@@ -51,22 +51,34 @@ async function fetchMissingHistory(repositoryRoot: string): Promise<void> {
     shallow = stdout.trim() === "true";
   } catch {
     // A source archive has no Git history. The existing renderer omits dates.
-    return;
+    return false;
   }
 
-  if (!shallow) return;
+  if (!shallow) return true;
 
   const start = performance.now();
   try {
-    await execFileAsync("git", ["fetch", "--unshallow"], {
+    const args = ["fetch", "--unshallow"];
+    // Keep every commit and tree, but leave old PDFs and other large blobs
+    // on the server until --follow needs them for rename detection. A filtered
+    // fetch changes the checkout's future fetches, so use it only in Workers CI.
+    if (process.env.WORKERS_CI === "1") args.push("--filter=blob:limit=128k");
+    await execFileAsync("git", args, {
       cwd: repositoryRoot,
       encoding: "utf8",
       timeout: 120_000,
     });
+    const { stdout } = await execFileAsync(
+      "git",
+      ["rev-parse", "--is-shallow-repository"],
+      { cwd: repositoryRoot },
+    );
+    if (stdout.trim() !== "false") throw new Error("History remains shallow");
     if (process.env.WORKERS_CI === "1" || process.env.BUILD_TIMINGS === "1")
       console.log(
         `[build] Git history fetch: ${Math.round(performance.now() - start)} ms`,
       );
+    return true;
   } catch (error) {
     throw new Error(
       "Cannot build chapter dates from a shallow Git checkout. Fetch the full repository history before building.",
@@ -103,11 +115,15 @@ async function readGitFileDates(
         cwd: repositoryRoot,
         encoding: "utf8",
         maxBuffer: 10 * 1024 * 1024,
+        timeout: 120_000,
       },
     );
 
     return parseGitFileDates(stdout);
-  } catch {
+  } catch (error) {
+    // A missing object can now require a network request during git log itself.
+    if (process.env.WORKERS_CI === "1")
+      throw new Error(`Cannot read Git history for ${file}`, { cause: error });
     return null;
   }
 }
