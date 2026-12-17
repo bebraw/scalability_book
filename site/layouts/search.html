@@ -7,7 +7,7 @@
     <Raw &html="(resolve themeBootstrap)"></Raw>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" &href="(resolve stylesheet)" />
-    <title>Search the book</title>
+    <title &children="(resolve title)"></title>
     <script type="module" &src="(resolve loader)"></script>
   </head>
   <body class="reader-search-page">
@@ -16,7 +16,11 @@
       <a href="/contents/">Contents</a>
     </header>
     <main class="reader-search" data-standalone-search>
-      <h1>Search the book</h1>
+      <h1 &children="(resolve title)"></h1>
+      <p &visibleIf="(resolve notFound)">
+        This page may have moved. Browse the
+        <a href="/contents/">table of contents</a> or search the book below.
+      </p>
       <Raw &html="(resolve readerSearch)"></Raw>
       <noscript
         >Search needs JavaScript. You can also browse the

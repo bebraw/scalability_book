@@ -700,8 +700,8 @@ async function serveStatic(response, url) {
   const file = await findFile(resolved);
 
   if (!file) {
-    response.writeHead(404);
-    return response.end("Not found");
+    response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+    return createReadStream(path.join(buildDir, "404.html")).pipe(response);
   }
 
   response.writeHead(200, {

@@ -857,16 +857,23 @@ await writePage(
 );
 await writeLabDownloads();
 await writeReaderIndex(path.join(buildDir, "search/index"), publicPassages);
-await writePage(
-  "search/index.html",
-  renderHtmlisp(templates.search, {
-    loader: assets.url("/search/search.js"),
-    stylesheet: assets.url("/search/style.css"),
-    themeBootstrap: renderThemeBootstrap(config.themes),
-    readerSearch: templates.readerSearch,
-    siteTitle: config.title,
-  }),
-);
+for (const [file, title] of [
+  ["search/index.html", "Search the book"],
+  ["404.html", "404 — Page not found"],
+] as const) {
+  await writePage(
+    file,
+    renderHtmlisp(templates.search, {
+      title,
+      notFound: file === "404.html",
+      loader: assets.url("/search/search.js"),
+      stylesheet: assets.url("/search/style.css"),
+      themeBootstrap: renderThemeBootstrap(config.themes),
+      readerSearch: templates.readerSearch,
+      siteTitle: config.title,
+    }),
+  );
+}
 await writeCourseDiaryDownloads(
   root,
   path.join(buildDir, "downloads"),

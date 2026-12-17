@@ -304,6 +304,8 @@ npm run serve
 ```
 
 The production build emits a static site to `build/` for `scalableweb.dev`.
+The development server and Cloudflare serve `build/404.html` with HTTP 404 for missing static paths.
+It shares the standalone search layout and uses root-relative links so search works from nested URLs.
 The deployed site remains read-only because the editing API exists only in the local dev server.
 
 ### Chapter navigation

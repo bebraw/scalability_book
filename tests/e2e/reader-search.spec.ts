@@ -1,5 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+test("a missing chapter returns 404 and offers a working book search", async ({
+  page,
+}) => {
+  const response = await page.goto("/chapters/missing-chapter/");
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveURL(/\/chapters\/missing-chapter\/$/);
+  await expect(
+    page.getByRole("heading", { name: /Page not found/ }),
+  ).toBeVisible();
+  await page
+    .getByLabel("Find a concept or passage")
+    .fill("Measurement boundary");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page).toHaveURL(/\/search\/\?q=Measurement\+boundary/);
+  await expect(
+    page.getByRole("link", { name: "Measurement boundary", exact: true }),
+  ).toBeVisible();
+});
+
 test("navigation search keeps the reading open and shares its theme with the full page", async ({
   page,
 }) => {
