@@ -1,13 +1,13 @@
 # Lecture slide drafts
 
-These Lecture Studio decks are the projector and student reading editions for all nine lectures.
+These Lecture Studio decks are the projector and student reading editions for all ten lectures.
 Lecture 1 has two presentations.
 They follow the topic sequence in `course_plan.md`, use the matching book chapter as their primary source, and end with the project evidence students should produce.
 Lectures 3 and 6 close with the Challenge and Compare briefs, respectively.
-In Lectures 4 and 7, teams present Establish and Challenge in parallel Zoom breakout rooms with teaching staff.
-The two session guides below point students to the evidence to bring, the reading and the questions to discuss.
+In Lectures 4, 7 and 10, teams present Establish, Challenge and Compare in parallel Zoom breakout rooms with teaching staff.
+The session guides below point students to the evidence to bring and the questions to discuss.
 Lecture 9 uses small-group comparisons and a closing word cloud.
-Teams present Compare on Zoom with the TAs on 22 March, after Lecture 9 and the peer audit. [Lecture plan](../lecture_plan.md#9-compare-discussion-and-course-reflection)
+Lecture 10 follows the peer audit on the course timeline. [Lecture plan](../lecture_plan.md#10-compare-presentations-on-zoom)
 
 The Zoom sessions each use a one-slide Studio guide.
 Source references and operating instructions belong below `<!-- speaker-notes -->`.
@@ -37,7 +37,7 @@ use Studio rehearsal for the interactive demos and polls.
 Run `npm run slides:pdf -- --lecture=3 --mode=presentation` for a rehearsal of Lecture 3,
 then `npm run slides:pdf -- --lecture=3` for its student PDF.
 Substitute any lecture
-number or omit `--lecture` to export all ten decks.
+number or omit `--lecture` to export all eleven decks.
 Commit the reviewed publication
 PDFs in `output/pdf/lectures/` alongside the source and run `npm run build`.
 Every numbered lecture page links its own `slides.pdf`.
@@ -95,6 +95,7 @@ The [Lecture 2 teaching plan](../lecture_plan.md#2-coding-agents-and-first-exper
 | 7       | [Challenge presentations on Zoom](session-07-challenge.md)     |
 | 8       | `lecture-08-scaling-responses.md`                              |
 | 9       | `lecture-09-engineering-judgment.md`                           |
+| 10      | [Compare presentations on Zoom](session-10-compare.md)         |
 
 Keep projected slides short enough to read at a glance.
 A useful classroom starting point is 24 pt for body text and table cells, and 36 pt for slide headings.

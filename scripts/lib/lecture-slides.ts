@@ -24,10 +24,13 @@ const lectureFiles = [
   "session-07-challenge.md",
   "lecture-08-scaling-responses.md",
   "lecture-09-engineering-judgment.md",
+  "session-10-compare.md",
 ];
 
 export async function readLectureSources(directory: string) {
-  const sources = lectures.flatMap(({ number, phase }) => {
+  // The final presentation has a guide but no separate diary entry.
+  const sessions = [...lectures, { number: 10, phase: "Compare" }];
+  const sources = sessions.flatMap(({ number, phase }) => {
     const url = `/slides/lecture-${number}/`;
     const filename = lectureFiles[number - 1]!;
     const session = {
@@ -88,7 +91,7 @@ export async function readLectureSlidePages(
       title: "Lecture slides",
       url: "/slides/",
       content:
-        "<h1>Lecture slides and Zoom sessions</h1><p>For lectures 4 and 7, open the session guide to prepare your team’s presentation. The other lectures have draft slides you can revisit after class.</p>" +
+        "<h1>Lecture slides and Zoom sessions</h1><p>For lectures 4, 7 and 10, open the session guide to prepare your team’s presentation. The other lectures have draft slides you can revisit after class.</p>" +
         groups.join(""),
     },
     ...pages.map(({ number, title, url, content, isDeck, filename }) => {

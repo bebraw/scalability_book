@@ -1,6 +1,6 @@
 # Course plan
 
-The course contains nine lectures and three projects: Establish, Challenge, and Compare.
+The course contains ten lectures and three projects: Establish, Challenge, and Compare.
 The projects are aligned with the lectures and the three matching book parts.
 
 ## Learning outcomes
@@ -21,12 +21,12 @@ The spring 2027 lectures meet on Mondays from 10:15 to 12:00 Helsinki time.
 Each lecture introduces or practices a specific form of reasoning and leaves evidence that can be assessed later.
 The three projects provide the continuous practical context.
 The table includes preparation and project work as well as activities during the meetings.
-Lectures 4 and 7 meet online on Zoom.
+Lectures 4, 7 and 10 meet online on Zoom.
 Four TAs each lead a breakout room for up to five teams.
 Every team presents its work and discusses the other teams’ results.
 See the [breakout timetable for up to 60 students](lecture_plan.md#project-presentations).
 Lecture 9 is a discussion across teams.
-After Lecture 9 and the peer audit, teams present Compare live on Zoom with the TAs on Monday 22 March, 10:15–12:00 Helsinki time.
+After the peer audit, teams present Compare in [Lecture 10](slides/session-10-compare.md) on Monday 22 March, 10:15–12:00 Helsinki time.
 
 | Lecture | Date        | Part and guiding question                                                                           | Teaching and project work                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Evidence produced                                                                                                                                                                                        | Learning outcomes            |
 | ------- | ----------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
@@ -40,6 +40,7 @@ After Lecture 9 and the peer audit, teams present Compare live on Zoom with the 
 | 7       | 1 March     | **Compare — Evaluate workflows and scaling responses:** When are multiple agents better than one?   | Present an A–B difference in Zoom breakout rooms, discuss alternative explanations across the rooms and use the fleet reading to identify what the team could measure in C.                                                                                                                                                                                                                                                                                                                                                                                                         | Fleet plan, two task owners, a checked handoff and a measured comparison with B.                                                                                                                         | LO3, LO4, LO5, LO6           |
 | 8       | 8 March     | **Compare — Evaluate workflows and scaling responses:** Which bottleneck should you tackle first?   | Compare A, B, and C under the shared primary pressure, then use relevant scenarios from the wider catalog to explain consequential differences; evaluate justified responses such as indexing, caching, replication, queues, partitioning, rate limiting, isolation, and geographical distribution; apply a formal model to an application decision and compare measured B–C workflow costs; implement and remeasure the smallest justified response in one selected implementation; deploy the selected revision in an agreed realistic environment and rerun the shared workload. | Three-way primary-pressure comparison, focused additional analysis, application model, before-and-after response evidence, deployed workload evidence, target architecture, and scaling trade-off table. | LO1, LO2, LO3, LO4, LO5, LO6 |
 | 9       | 15 March    | **Compare — Evaluate workflows and scaling responses:** What would you build differently next time? | Discuss contrasting decisions across the three builds in small groups and revisit the opening word cloud together.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Conditional decision supported by the final A–B–C evidence index and discussed with the TAs on 22 March.                                                                                                 | LO1, LO2, LO3, LO4, LO5, LO6 |
+| 10      | 22 March    | **Compare — Present the third project:** Which build would you maintain, and why?                   | Present a decision across A, B and C in Zoom breakout rooms and discuss what the peer audit changed or confirmed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | A decision explained using the final evidence index and peer feedback.                                                                                                                                   | LO3, LO5, LO6                |
 
 ## Learning outcome alignment
 
@@ -158,10 +159,11 @@ Peer reports provide evidence for the rubric's individual collaboration criterio
 
 ## Workload
 
-The 5 ECTS course budgets 135 hours of work per student across nine lectures and three project phases.
+The 5 ECTS course budgets 135 hours of work per student across ten lectures and three project phases.
 
-- Lectures — 15 h 45 min across nine 105-minute meetings.
-- Reading, lecture preparation and the learning diary — 20 h 15 min, averaging 2 h 15 min per lecture.
+- Lectures 1–9 — 15 h 45 min across nine 105-minute meetings.
+  Lecture 10 counts toward the Compare project budget.
+- Reading, lecture preparation and the learning diary — 20 h 15 min, averaging 2 h 15 min per lecture for Lectures 1–9.
 - Projects and reflection - 99h in total, distributed approximately as:
   - Establish - 30h: core build 14h, harness and validation 6h, workload and evidence 5h, audit 3h, reflection and assessment 2h
   - Challenge - 30h: fresh build 13h, architecture and validation 5h, pressure and comparison evidence 7h, audit 3h, reflection and assessment 2h

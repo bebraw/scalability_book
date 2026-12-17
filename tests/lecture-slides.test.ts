@@ -85,7 +85,7 @@ test("the Lecture 1 orientation leads to the chapter and the index retains every
   const orientation = pages.find(({ url }) => url === orientationUrl)!;
   const chapter = pages.find(({ url }) => url === chapterUrl)!;
   const lectureUrls = Array.from(
-    { length: 9 },
+    { length: 10 },
     (_, i) => `/slides/lecture-${i + 1}/`,
   );
   assert.deepEqual(

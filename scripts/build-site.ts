@@ -163,7 +163,7 @@ See the [spring deliverables and deadlines](/project/deadlines/) for each hand-i
     slug: "compare",
     summary: "Implementation C · declared agent fleet.",
     runNote: `**Aalto, spring 2027.** Present Compare live on Zoom with the TAs on Monday 22 March, 10\\:15–12\\:00 Helsinki time.
-Use the three builds and the peer audit to explain a decision. Find the Zoom link and team order in MyCourses.
+Use the [Lecture 10 session guide](https://scalableweb.dev/slides/lecture-10/) to prepare. Find the Zoom link and team order in MyCourses.
 Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/lecture-9/#your-team-s-compare-presentation) that fit your experience.`,
   },
   {

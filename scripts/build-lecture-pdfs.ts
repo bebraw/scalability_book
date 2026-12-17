@@ -6,11 +6,12 @@ import { readLectureSources } from "./lib/lecture-slides.ts";
 const args = process.argv.slice(2);
 if (
   args.some(
-    (arg) => !/^--lecture=[1-9]$/.test(arg) && arg !== "--mode=presentation",
+    (arg) =>
+      !/^--lecture=(?:[1-9]|10)$/.test(arg) && arg !== "--mode=presentation",
   )
 )
   throw new Error(
-    "Usage: npm run slides:pdf -- [--lecture=1..9] [--mode=presentation]",
+    "Usage: npm run slides:pdf -- [--lecture=1..10] [--mode=presentation]",
   );
 const number = Number(
   args.find((arg) => arg.startsWith("--lecture="))?.slice(10),

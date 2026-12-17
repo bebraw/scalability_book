@@ -376,7 +376,7 @@ When testing a preview, follow the illustrated setup guide link from the extract
 Open the separate welcome presentation in that note as well.
 All five links should open on the same preview.
 To check a slide revision locally, open its lecture from `/slides/`, edit the [Markdown deck](../slides/README.md) and reload the numbered page after the development build completes.
-Regenerate the revised lecture's PDFs with `npm run slides:pdf -- --lecture=N` (N = 1–9) before the site build and review both handouts and downloads.
+Regenerate the revised lecture's PDFs with `npm run slides:pdf -- --lecture=N` (N = 1–10) before the site build and review both handouts and downloads.
 The [slide workflow](../slides/README.md#publish-a-revision) covers editing, rehearsal exports and the teaching vault.
 For Lectures 4 and 7, follow the corresponding diary links and check that the numbered pages show the Zoom presentation instructions.
 The book review URL appears in the plugin before the local TA starts.

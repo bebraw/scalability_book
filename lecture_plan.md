@@ -1,7 +1,7 @@
 # Lecture plan
 
 This is an intentionally loose plan for the first run of the course.
-The nine spring 2027 lectures meet on Mondays from 10:15 to 12:00 Helsinki time (105 minutes). [MyCourses syllabus](https://mycourses.aalto.fi/course/info.php?id=50783) · [January and February lecture bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March lecture bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158)
+The ten spring 2027 lectures meet on Mondays from 10:15 to 12:00 Helsinki time (105 minutes). [MyCourses syllabus](https://mycourses.aalto.fi/course/info.php?id=50783) · [January and February lecture bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March lecture bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158)
 The first meeting reserves time for questions at the midpoint and the end.
 Later sessions can use up to 15 minutes flexibly for questions, technical delays or extended discussion.
 
@@ -28,8 +28,8 @@ The first run should remain adaptable:
 - record after each meeting what landed, what remained unclear, and what should change in the next lecture.
 
 The lecturer introduces Challenge at the end of Lecture 3 and Compare at the end of Lecture 6.
-Lectures 4 and 7 meet online on Zoom.
-Teams present Establish and Challenge in four parallel breakout rooms, one per TA.
+Lectures 4, 7 and 10 meet online on Zoom.
+Teams present Establish, Challenge and Compare in four parallel breakout rooms, one per TA.
 In Lecture 9, teams discuss decisions across the three builds and revisit the opening word cloud.
 For the Zoom sessions, use the teams’ own evidence and the [breakout timetable](#project-presentations).
 The architecture and fleet chapters are advance reading.
@@ -348,14 +348,16 @@ Students first record their recommendation, first measurement and reason indepen
 They then open the handover observation and reconsider their answer before rereading their Lecture 1 entry.
 They can also choose an idea from the discussion for their portfolio.
 
-**Monday 22 March, 10:15–12:00 Helsinki time.** Teams present Compare on Zoom with the TAs.
+## 10. Compare presentations on Zoom
+
+**Monday 22 March, 10:15–12:00 Helsinki time.** Teams present Compare on Zoom with the TAs. [Session guide](slides/session-10-compare.md)
 Use the final evidence index to show a decision and discuss what the peer audit changed.
 Teams choose their own topics and order.
 The [presentation prompts](docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students) offer starting points.
 
 ## Project presentations
 
-Before Lectures 4 and 7 and the Compare session on 22 March, post the Zoom link, breakout room assignments and speaking order in MyCourses.
+Before Lectures 4, 7 and 10, post the Zoom link, breakout room assignments and speaking order in MyCourses.
 Divide the teams evenly among the four TAs, with up to five teams in each TA’s room.
 The lecturer hosts the main room, opens the session and brings everyone back to compare findings across rooms.
 Teams can present directly from their running build, a screenshot or their existing evidence index.
