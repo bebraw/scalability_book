@@ -778,17 +778,28 @@ If the upload succeeds but both the version URL and branch alias return HTTP 404
 A pull request build uploads a version and leaves the Worker's routing settings in place.
 When Version URLs are disabled, use `npm run dev` to review the change locally and download a starter whose book links point to that server. [Cloudflare Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
 
-### Self-study build cache
+Workers Builds logs `[build]` stage times in milliseconds.
+Use `BUILD_TIMINGS=1 npm run worker:build` to see them locally.
+The site total measures the site script, excluding dependency setup before it runs, Worker manifest generation and deployment.
+Exporter times overlap other stages.
+The waiting times measure how long site assembly actually paused for each export.
+
+### Export build cache
 
 Workers Builds on `main` uses the private `scalability-book-build-cache` R2 bucket through the Cloudflare API.
 The deploy command needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` with R2 object read/write access, and a random `STUDY_CACHE_SIGNING_KEY` secret set only on the production build trigger.
 Keep the signing key separate from preview builds and Worker runtime settings.
 Local builds, branch previews and GitHub Actions export from source.
 
-Look for `Study cache hit`, `miss` or `stored` in the build log.
-The key covers `study/pilot/`, `study/exporter.json`, `scripts/lib/study-build.ts`, Node version, platform and architecture.
-Keep all course inputs under `study/pilot/`.
+Look for `Study cache` and `Slides cache` hits, misses or writes in the build log.
+Both keys cover `scripts/lib/study-build.ts`, Node version, platform and architecture.
+
+- `study/`: hashes `study/pilot/` and `study/exporter.json`.
+  Keep all course inputs under `study/pilot/`.
+- `slides/`: hashes `slides/` (including the pin and images), the handout and index renderers, text helpers and diary lecture layout.
+  The build always applies the current site layout to the index, assembles the course CSS and copies the reviewed PDFs.
+
 Update the fingerprint when adding an external dependency, and bump the format version for incompatible archive changes.
-Remove `study/<key>` from the bucket to force a fresh export, or unset the signing key to disable reuse.
+Remove `study/<key>` or `slides/<key>` from the bucket to force a fresh export, or unset the signing key to disable reuse for both.
 Rotating the key rejects old signatures.
 Unused objects are disposable.

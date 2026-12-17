@@ -36,9 +36,8 @@ import {
   renderConceptGraphMarkdown,
 } from "./lib/concept-export.ts";
 import { buildStudy } from "./lib/study-build.ts";
-import { withStudyCache } from "./lib/study-cache.ts";
-import { readLectureSlidePages } from "./lib/lecture-slides.ts";
-import { lectureStudio } from "./lib/studio-slides.ts";
+import { withSlideCache, withStudyCache } from "./lib/export-cache.ts";
+import { readLectureBundle } from "./lib/lecture-slides.ts";
 import { writeConceptVisuals } from "./lib/concept-visuals.ts";
 import { build as viteBuild, transformWithOxc } from "vite";
 import {
@@ -76,6 +75,15 @@ import {
   slugify,
   titleFromFilename,
 } from "./lib/text.ts";
+
+const started = performance.now();
+let stageStart = started;
+function reportStage(name: string, start = stageStart) {
+  const end = performance.now();
+  if (process.env.WORKERS_CI === "1" || process.env.BUILD_TIMINGS === "1")
+    console.log(`[build] ${name}: ${Math.round(end - start)} ms`);
+  return end;
+}
 
 const root = process.cwd();
 const browserTargets = getBrowserBuildTargets(
@@ -207,12 +215,19 @@ await mkdir(buildDir, { recursive: true });
 
 // Overlap both exporters with site compilation, but stagger the two disk-heavy
 // npm installs. Capture early failures until the study output is needed.
-const slideTools = lectureStudio();
+stageStart = reportStage("setup");
+const slideStart = stageStart;
+const slides = withSlideCache(root, () =>
+  readLectureBundle(path.join(root, "slides")),
+).finally(() => reportStage("slide export", slideStart));
 const studyOutput = path.join(buildDir, "learn/pilot");
 const studyExport = Promise.allSettled([
-  slideTools.then(() =>
-    withStudyCache(root, studyOutput, () => buildStudy(root, studyOutput)),
-  ),
+  slides.then(() => {
+    const studyStart = performance.now();
+    return withStudyCache(root, studyOutput, () =>
+      buildStudy(root, studyOutput),
+    ).finally(() => reportStage("self-study export", studyStart));
+  }),
 ]);
 
 await compileSiteStylesheet("styles.css");
@@ -337,6 +352,7 @@ if (includeEditor) {
   await assets.publish("vendor/easymde/easymde.min.js");
 }
 
+stageStart = reportStage("asset compilation");
 const allChapterFiles = getAllConfiguredChapterFiles(config);
 const publishedChapterFiles = includeAllChapters
   ? allChapterFiles
@@ -490,7 +506,9 @@ for (const guide of [
   );
 }
 
-const studio = await slideTools;
+stageStart = reportStage("reading sources and guides");
+const { pages: slidePages, styles: slideStyles } = await slides;
+stageStart = reportStage("waiting for slides");
 await writePage(
   "slides/studio/course.css",
   [
@@ -498,13 +516,10 @@ await writePage(
     await readFile(path.join(root, "slides/reading.css"), "utf8"),
   ].join("\n"),
 );
-for (const name of ["slides.css", "reveals.css", "identity.css"]) {
-  await writePage(
-    `slides/studio/${name}`,
-    await readFile(path.join(studio, "public", name), "utf8"),
-  );
+for (const [name, css] of Object.entries(slideStyles)) {
+  await writePage(`slides/studio/${name}`, css);
 }
-for (const page of await readLectureSlidePages(path.join(root, "slides"))) {
+for (const page of slidePages) {
   if (page.studioPdf) {
     await writePage(`${page.url.slice(1)}index.html`, page.content);
     await copyFile(
@@ -582,7 +597,9 @@ await writePage(
 
 await writePage("concepts/library.html", renderConceptLibrary());
 const exportedGraph = exportConceptGraph(siteUrl, config.title);
+stageStart = reportStage("slides, readings and concept pages");
 await writeConceptVisuals(root, buildDir, siteUrl);
+stageStart = reportStage("concept visuals");
 await writePage(
   "concepts/graph.json",
   JSON.stringify(exportedGraph, null, 2) + "\n",
@@ -853,6 +870,7 @@ await writePage(
   }),
 );
 
+stageStart = reportStage("remaining pages");
 await writeOpenGraphImages({
   author: config.author.name,
   buildDir,
@@ -861,6 +879,7 @@ await writeOpenGraphImages({
   siteTitle: config.title,
 });
 
+stageStart = reportStage("Open Graph images");
 await copyStaticAssets();
 await writePage(
   "concepts/passages.json",
@@ -892,8 +911,11 @@ await writeCourseDiaryDownloads(
 );
 await writeProjectDownloads();
 await copyProjectSpecificationSources(projectSpecifications);
+stageStart = reportStage("static files, search and downloads");
 const [study] = await studyExport;
 if (study.status === "rejected") throw study.reason;
+reportStage("waiting for self-study");
+reportStage("site total", started);
 
 async function writePage(relativePath, content) {
   const outputPath = path.join(buildDir, relativePath);

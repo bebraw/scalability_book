@@ -17,8 +17,14 @@ const publishedAnchors = new Map([
   ["l09-slide-01", "what-do-three-implementations-teach-us-about-scalability"],
 ]);
 
+let handoutTools: Promise<string> | undefined;
 export function lectureStudio() {
-  return studioCheckout(process.cwd(), "slides/exporter.json");
+  // All handouts render concurrently. Share one installation on a cold build.
+  return (handoutTools ??= studioCheckout(
+    process.cwd(),
+    "slides/exporter.json",
+    "handouts",
+  ));
 }
 
 export async function renderStudioHandout(file: string) {
@@ -76,7 +82,7 @@ export async function exportStudioPdf(
   output: string,
   mode: "presentation" | "publication",
 ) {
-  const studio = await lectureStudio();
+  const studio = await studioCheckout(process.cwd(), "slides/exporter.json");
   const { stdout } = await promisify(execFile)(
     process.execPath,
     ["--import", "tsx", "scripts/export-pdf.ts", file, output, "--mode", mode],

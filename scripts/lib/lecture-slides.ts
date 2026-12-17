@@ -1,11 +1,11 @@
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
   lectures,
   phases,
 } from "../../packages/obsidian-course-diary/lecture-layout.ts";
 import { escapeHtml } from "./text.ts";
-import { renderStudioHandout } from "./studio-slides.ts";
+import { lectureStudio, renderStudioHandout } from "./studio-slides.ts";
 
 type SlidePage = {
   title: string;
@@ -114,4 +114,14 @@ export async function readLectureSlidePages(
       };
     }),
   ];
+}
+
+// Keep site layout, theme and reviewed PDF bytes outside the reusable export.
+export async function readLectureBundle(directory: string) {
+  const studio = await lectureStudio();
+  const styles: Record<string, string> = {};
+  for (const name of ["slides.css", "reveals.css", "identity.css"]) {
+    styles[name] = await readFile(path.join(studio, "public", name), "utf8");
+  }
+  return { pages: await readLectureSlidePages(directory), styles };
 }

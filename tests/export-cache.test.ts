@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { withStudyCache } from "../scripts/lib/study-cache.ts";
+import { withSlideCache, withStudyCache } from "../scripts/lib/export-cache.ts";
 
 const env = {
   WORKERS_CI: "1",
@@ -19,6 +19,64 @@ const env = {
   CLOUDFLARE_API_TOKEN: "test",
   STUDY_CACHE_SIGNING_KEY: "test",
 };
+
+test("slide hits reuse handouts and Studio CSS, but changes to assets or phase mapping rebuild them", async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), "slide-cache-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const phase = "packages/obsidian-course-diary/lecture-layout.ts";
+  const image = "slides/assets/example.svg";
+  for (const input of [
+    "scripts/lib/study-build.ts",
+    "scripts/lib/lecture-slides.ts",
+    "scripts/lib/studio-slides.ts",
+    "scripts/lib/text.ts",
+    "slides/exporter.json",
+    "slides/lecture-01-intro.md",
+    image,
+    phase,
+  ]) {
+    const file = path.join(root, input);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, "initial");
+  }
+  const objects = new Map<string, ArrayBuffer>();
+  const request: typeof fetch = async (url, init) => {
+    const key = String(url);
+    if (init?.method === "PUT") {
+      objects.set(key, await new Response(init.body).arrayBuffer());
+      return new Response();
+    }
+    return objects.has(key)
+      ? new Response(objects.get(key))
+      : new Response(null, { status: 404 });
+  };
+  let builds = 0;
+  const run = () =>
+    withSlideCache(
+      root,
+      async () => ({
+        pages: [
+          {
+            title: "Introduction",
+            url: "/slides/lecture-1/",
+            content: `handout ${++builds}`,
+            studioPdf: "lecture.pdf",
+          },
+        ],
+        styles: { "slides.css": "body { color: black; }" },
+      }),
+      env,
+      request,
+    );
+  const first = await run();
+  assert.deepEqual(await run(), first);
+  assert.equal(builds, 1);
+  await writeFile(path.join(root, image), "updated image");
+  await run();
+  await writeFile(path.join(root, phase), "new phases");
+  await run();
+  assert.equal(builds, 3);
+});
 
 test("study builds reuse only a signed bundle for the current inputs", async (t) => {
   const root = await mkdtemp(path.join(tmpdir(), "study-cache-"));

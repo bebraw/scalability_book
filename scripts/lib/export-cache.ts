@@ -10,6 +10,7 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
+import type { readLectureBundle } from "./lecture-slides.ts";
 
 const bucket = "scalability-book-build-cache";
 
@@ -21,7 +22,7 @@ async function tree(directory: string) {
   return entries
     .map((entry) => {
       if (!entry.isDirectory() && !entry.isFile())
-        throw new Error("Unsupported study file");
+        throw new Error("Unsupported export file");
       const name = path.relative(
         directory,
         path.join(entry.parentPath, entry.name),
@@ -31,18 +32,35 @@ async function tree(directory: string) {
     .sort();
 }
 
-async function cacheKey(root: string) {
-  const inputs = [
-    "study/exporter.json",
-    "scripts/lib/study-build.ts",
-    ...(await tree(path.join(root, "study/pilot")))
+const inputs = {
+  study: {
+    directory: "study/pilot",
+    files: ["study/exporter.json", "scripts/lib/study-build.ts"],
+  },
+  slides: {
+    directory: "slides",
+    files: [
+      "scripts/lib/study-build.ts",
+      "scripts/lib/lecture-slides.ts",
+      "scripts/lib/studio-slides.ts",
+      "scripts/lib/text.ts",
+      "packages/obsidian-course-diary/lecture-layout.ts",
+    ],
+  },
+};
+
+async function cacheKey(root: string, kind: keyof typeof inputs) {
+  const { directory, files } = inputs[kind];
+  const sources = [
+    ...files,
+    ...(await tree(path.join(root, directory)))
       .filter((name) => !name.endsWith("/"))
-      .map((name) => `study/pilot/${name}`),
+      .map((name) => `${directory}/${name}`),
   ];
   const hash = createHash("sha256").update(
-    `study-v1:${process.version}:${process.platform}:${process.arch}`,
+    `${kind}-v1:${process.version}:${process.platform}:${process.arch}`,
   );
-  for (const name of inputs) {
+  for (const name of sources) {
     const bytes = await readFile(path.join(root, name));
     hash.update(JSON.stringify([name, bytes.length])).update(bytes);
   }
@@ -50,7 +68,7 @@ async function cacheKey(root: string) {
 }
 
 async function pack(output: string) {
-  const entries = [];
+  const entries: [string, string | null][] = [];
   for (const name of await tree(output)) {
     entries.push(
       name.endsWith("/")
@@ -58,13 +76,10 @@ async function pack(output: string) {
         : [name, await readFile(path.join(output, name), "base64")],
     );
   }
-  return gzipSync(JSON.stringify(entries), { level: 1 });
+  return entries;
 }
 
-async function restore(output: string, payload: Buffer) {
-  const entries: [string, string | null][] = JSON.parse(
-    gunzipSync(payload, { maxOutputLength: 32 * 1024 * 1024 }).toString(),
-  );
+async function restore(output: string, entries: [string, string | null][]) {
   await mkdir(path.dirname(output), { recursive: true });
   const staging = await mkdtemp(`${output}-`);
   try {
@@ -94,6 +109,46 @@ export async function withStudyCache(
   env = process.env,
   request = fetch,
 ) {
+  return cachedExport(
+    root,
+    "study",
+    build,
+    () => pack(output),
+    (entries) => restore(output, entries),
+    env,
+    request,
+  );
+}
+
+type LectureBundle = Awaited<ReturnType<typeof readLectureBundle>>;
+
+export async function withSlideCache(
+  root: string,
+  build: () => Promise<LectureBundle>,
+  env = process.env,
+  request = fetch,
+) {
+  return cachedExport(
+    root,
+    "slides",
+    build,
+    (bundle) => bundle,
+    (bundle) => bundle,
+    env,
+    request,
+  );
+}
+
+async function cachedExport<T, Archive>(
+  root: string,
+  kind: keyof typeof inputs,
+  build: () => Promise<T>,
+  pack: (result: T) => Archive | Promise<Archive>,
+  restore: (archive: Archive) => T | Promise<T>,
+  env: NodeJS.ProcessEnv,
+  request: typeof fetch,
+): Promise<T> {
+  const label = kind === "study" ? "Study" : "Slides";
   const {
     WORKERS_CI,
     WORKERS_CI_BRANCH,
@@ -103,18 +158,18 @@ export async function withStudyCache(
   } = env;
   if (WORKERS_CI !== "1" || WORKERS_CI_BRANCH !== "main") return build();
   if (!account || !token || !secret) {
-    console.warn("Study cache disabled: missing build credentials");
+    console.warn(`${label} cache disabled: missing build credentials`);
     return build();
   }
 
   let key: string;
   try {
-    key = await cacheKey(root);
+    key = await cacheKey(root, kind);
   } catch {
-    console.warn("Study cache bypassed: could not fingerprint inputs");
+    console.warn(`${label} cache bypassed: could not fingerprint inputs`);
     return build();
   }
-  const url = `https://api.cloudflare.com/client/v4/accounts/${account}/r2/buckets/${bucket}/objects/study/${key}`;
+  const url = `https://api.cloudflare.com/client/v4/accounts/${account}/r2/buckets/${bucket}/objects/${kind}/${key}`;
   const headers = { Authorization: `Bearer ${token}` };
   // Bind the entire archive to this input key, even if another build can write R2.
   const sign = (bytes: Buffer) =>
@@ -126,29 +181,32 @@ export async function withStudyCache(
     });
     if (response.ok) {
       if (Number(response.headers.get("content-length")) > 8 * 1024 * 1024)
-        throw new Error("Oversized study bundle");
+        throw new Error("Oversized export bundle");
       const bytes = Buffer.from(await response.arrayBuffer());
       const payload = bytes.subarray(32);
       if (!timingSafeEqual(bytes.subarray(0, 32), sign(payload)))
         throw new Error("Invalid signature");
-      await restore(output, payload);
-      console.log(`Study cache hit: ${key}`);
-      return;
+      const archive = JSON.parse(
+        gunzipSync(payload, { maxOutputLength: 32 * 1024 * 1024 }).toString(),
+      );
+      const result = await restore(archive);
+      console.log(`${label} cache hit: ${key}`);
+      return result;
     }
     if (response.status !== 404) {
-      console.warn(`Study cache unavailable: HTTP ${response.status}`);
+      console.warn(`${label} cache unavailable: HTTP ${response.status}`);
       return build();
     }
-    console.log(`Study cache miss: ${key}`);
+    console.log(`${label} cache miss: ${key}`);
   } catch {
     console.warn(
-      "Study cache read failed or bundle rejected; exporting from source",
+      `${label} cache read failed or bundle rejected; exporting from source`,
     );
   }
 
-  await build();
+  const result = await build();
   try {
-    const payload = await pack(output);
+    const payload = gzipSync(JSON.stringify(await pack(result)), { level: 1 });
     const response = await request(url, {
       method: "PUT",
       headers,
@@ -156,9 +214,10 @@ export async function withStudyCache(
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok)
-      console.warn(`Study cache write failed: HTTP ${response.status}`);
-    else console.log(`Study cache stored: ${key}`);
+      console.warn(`${label} cache write failed: HTTP ${response.status}`);
+    else console.log(`${label} cache stored: ${key}`);
   } catch {
-    console.warn("Study cache write failed; using fresh export");
+    console.warn(`${label} cache write failed; using fresh export`);
   }
+  return result;
 }

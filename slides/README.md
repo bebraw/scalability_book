@@ -67,7 +67,9 @@ Presenter notes are available in the authoring source; both student exports excl
    Edit the repository sources for the next revision.
 
 The [slide exporter pin](exporter.json) is independent of the self-study pin.
-First use installs Studio with its lockfile in `.local/study-exporter/<revision>/`.
+The site build uses the [production export cache](../docs/development.md#export-build-cache) when available.
+Rendering handouts from source installs Studio's production dependencies in `.local/study-exporter/<revision>-handouts/`.
+The PDF command installs the full toolchain in `.local/study-exporter/<revision>/`.
 If Studio reports a missing Chromium executable, run `node .local/study-exporter/<revision>/node_modules/playwright/cli.js install chromium` with the revision from the pin.
 The normal site build uses the reviewed PDFs and needs no browser to produce the handouts.
 
