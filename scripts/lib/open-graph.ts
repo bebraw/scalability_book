@@ -1,4 +1,5 @@
-import { mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -14,9 +15,9 @@ type OpenGraphBrand = {
   siteTitle: string;
 };
 
-type WriteOpenGraphImagesOptions = OpenGraphBrand & {
+type OpenGraphWriterOptions = OpenGraphBrand & {
   buildDir: string;
-  cards: OpenGraphCard[];
+  cacheDir?: string;
 };
 
 const imageWidth = 1200;
@@ -86,16 +87,59 @@ export function getOpenGraphCardTitle(
     : documentTitle;
 }
 
-export async function writeOpenGraphImages({
-  author,
-  buildDir,
-  cards,
-  domain,
-  siteTitle,
-}: WriteOpenGraphImagesOptions): Promise<void> {
-  const uniqueCards = new Map<string, OpenGraphCard>();
+const pngOptions = { compressionLevel: 9 };
+const renderer = JSON.stringify([
+  sharp.versions,
+  pngOptions,
+  process.platform,
+  process.arch,
+]);
 
-  for (const card of cards) {
+async function renderPng(svg: string, cacheFile?: string) {
+  // Keep one entry per route. Check the bytes too, so interrupted or concurrent
+  // cache writes can only cause a miss, never a partial published PNG.
+  const digest = (png: Buffer) =>
+    createHash("sha256").update(renderer).update(svg).update(png).digest();
+  if (cacheFile) {
+    const entry = await readFile(cacheFile).catch(() => null);
+    if (entry && entry.length > 32) {
+      const png = entry.subarray(32);
+      if (entry.subarray(0, 32).equals(digest(png)))
+        return { png, reused: true };
+    }
+  }
+  const png = await sharp(Buffer.from(svg)).png(pngOptions).toBuffer();
+  if (cacheFile)
+    await writeFile(cacheFile, Buffer.concat([digest(png), png])).catch(
+      () => {},
+    );
+  return { png, reused: false };
+}
+
+export function createOpenGraphWriter({
+  buildDir,
+  cacheDir,
+  ...brand
+}: OpenGraphWriterOptions) {
+  const uniqueCards = new Map<string, OpenGraphCard>();
+  const jobs: Promise<void>[] = [];
+  const failures: unknown[] = [];
+  let reused = 0;
+  const cacheReady =
+    cacheDir && mkdir(cacheDir, { recursive: true }).catch(() => {});
+
+  async function write(card: OpenGraphCard, outputPath: string) {
+    await cacheReady;
+    const result = await renderPng(
+      renderOpenGraphSvg(card, brand),
+      cacheDir && path.join(cacheDir, `${path.basename(outputPath)}.cache`),
+    );
+    if (result.reused) reused++;
+    await mkdir(path.dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, result.png);
+  }
+
+  function add(card: OpenGraphCard) {
     const existing = uniqueCards.get(card.imagePath);
 
     if (
@@ -105,31 +149,32 @@ export async function writeOpenGraphImages({
       throw new Error(`Conflicting Open Graph card path: ${card.imagePath}`);
     }
 
+    if (existing) return;
+    const outputPath = path.resolve(
+      buildDir,
+      card.imagePath.replace(/^\/+/, ""),
+    );
+    if (!outputPath.startsWith(`${path.resolve(buildDir)}${path.sep}`)) {
+      throw new Error(
+        `Open Graph card escapes build directory: ${card.imagePath}`,
+      );
+    }
     uniqueCards.set(card.imagePath, card);
+    // The synchronous layout callback starts work before the next page renders.
+    jobs.push(
+      write(card, outputPath).catch((error) => {
+        failures.push(error);
+      }),
+    );
   }
 
-  await Promise.all(
-    [...uniqueCards.values()].map(async (card) => {
-      const relativePath = card.imagePath.replace(/^\/+/, "");
-      const outputPath = path.resolve(buildDir, relativePath);
-
-      if (!outputPath.startsWith(`${path.resolve(buildDir)}${path.sep}`)) {
-        throw new Error(
-          `Open Graph card escapes build directory: ${card.imagePath}`,
-        );
-      }
-
-      await mkdir(path.dirname(outputPath), { recursive: true });
-      await sharp(
-        Buffer.from(
-          renderOpenGraphSvg(card, { author, domain, siteTitle }),
-          "utf8",
-        ),
-      )
-        .png({ compressionLevel: 9 })
-        .toFile(outputPath);
-    }),
-  );
+  async function finish() {
+    await Promise.all(jobs);
+    if (failures.length)
+      throw new AggregateError(failures, "Open Graph image generation failed");
+    return { reused, total: jobs.length };
+  }
+  return { add, finish };
 }
 
 export function renderOpenGraphSvg(

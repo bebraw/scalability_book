@@ -784,6 +784,13 @@ The site total measures the site script, excluding dependency setup before it ru
 Exporter times overlap other stages.
 The waiting times measure how long site assembly actually paused for each export.
 
+Open Graph PNGs begin rendering as each page supplies its preview card.
+The timing log reports the final wait and the number reused.
+Local builds keep one entry per route under `.local/open-graph/`.
+The rendered SVG, Sharp versions, platform, PNG options and image bytes are checked before reuse.
+Remove that directory after changing system fonts or to measure a cold build.
+CI renders the cards from source.
+
 ### Export build cache
 
 Workers Builds on `main` uses the private `scalability-book-build-cache` R2 bucket through the Cloudflare API.

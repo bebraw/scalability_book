@@ -55,7 +55,7 @@ import { renderStatechartDiagram } from "./lib/render-statechart-diagram.ts";
 import { createSiteRenderer } from "./lib/site-renderer.ts";
 import { renderThemeBootstrap } from "./lib/theme-bootstrap.ts";
 import { createSiteAssets } from "./lib/site-assets.ts";
-import { writeOpenGraphImages, type OpenGraphCard } from "./lib/open-graph.ts";
+import { createOpenGraphWriter } from "./lib/open-graph.ts";
 import { writeDirectoryZip } from "./lib/zip.ts";
 import { writeLabSourceDownloads } from "./lib/lab-downloads.ts";
 import { writeCourseDiaryDownloads } from "./lib/course-diary-download.ts";
@@ -448,7 +448,16 @@ const caseStudies = await Promise.all(
     };
   }),
 );
-const openGraphCards: OpenGraphCard[] = [];
+const openGraph = createOpenGraphWriter({
+  author: config.author.name,
+  buildDir,
+  domain: config.domain,
+  siteTitle: config.title,
+  cacheDir:
+    process.env.CI || process.env.WORKERS_CI
+      ? undefined
+      : path.join(root, ".local/open-graph"),
+});
 const publicPassages: BookPassage[] = [];
 const renderer = createSiteRenderer({
   caseStudies,
@@ -461,7 +470,7 @@ const renderer = createSiteRenderer({
   assetUrl: assets.url,
   learningScript: "/learning-loader.js",
   bookNavigationScript: `<script>${await readFile(path.join(buildDir, "book-nav.js"), "utf8")}</script>`,
-  onOpenGraphCard: (card) => openGraphCards.push(card),
+  onOpenGraphCard: openGraph.add,
 });
 
 for (const guide of [
@@ -871,15 +880,6 @@ await writePage(
 );
 
 stageStart = reportStage("remaining pages");
-await writeOpenGraphImages({
-  author: config.author.name,
-  buildDir,
-  cards: openGraphCards,
-  domain: config.domain,
-  siteTitle: config.title,
-});
-
-stageStart = reportStage("Open Graph images");
 await copyStaticAssets();
 await writePage(
   "concepts/passages.json",
@@ -912,6 +912,10 @@ await writeCourseDiaryDownloads(
 await writeProjectDownloads();
 await copyProjectSpecificationSources(projectSpecifications);
 stageStart = reportStage("static files, search and downloads");
+const { reused, total } = await openGraph.finish();
+stageStart = reportStage(
+  `waiting for Open Graph images (${reused}/${total} reused)`,
+);
 const [study] = await studyExport;
 if (study.status === "rejected") throw study.reason;
 reportStage("waiting for self-study");
