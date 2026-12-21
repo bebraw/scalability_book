@@ -7,17 +7,27 @@
 - Compare one ADR with another implementation and reconsider the decision.
 - Connect friction to agentic development: agents can reduce, amplify, or relocate it.
 
-## Implemented spine
+## Teaching sequence
 
-1. Trace one event-category change from the browser to production.
-2. Use the filter check to separate time spent recreating old data from time spent running the query.
-3. Ask what risk the compatibility check controls before deciding how to shorten the review.
-4. Use a linked table of documented cases as evidence about distinct points in the change path.
-5. Identify when an API, data, queue, cache, or deployment choice crosses a commitment point.
-6. Reduce friction through versioned environments, traceable responsibilities, and explicit contracts without hiding boundaries.
-7. Show how agents can move friction into review, debugging, operations, and ownership.
-8. Match the feedback ladder to the changed boundary.
-9. Reuse workflow and peer review evidence to record one bottleneck, response and check result or justified next step per phase.
+1. Ask which part of the five-minute edit and twelve-minute setup students would optimize.
+   Have them predict which events appear before, during and after filtering.
+2. Compare the time to feedback, the rules a reviewer must remember and interruptions to the work.
+   Ask which costs remain when an agent handles setup.
+3. Distinguish interest on duplicated rules from a commitment to preserve user data.
+   Ask for a decision on the three servers before revealing ADR-062.
+4. Relate the author’s changing work to Kirjolab and advisory Fallow diagnostics.
+   Ask what change a finding would make harder.
+   Static analysis is optional.
+5. Use Vibe Template’s decision history to separate duplicate local checks from GitHub workflow duration.
+   The 109 seconds measure the remote mutation job.
+   Ask how to measure local savings independently.
+6. Compare Shopify’s backlog, Microsoft’s manual effort and METR’s task duration.
+   Discuss which projects a fixed set of tasks leaves out.
+7. Predict both review times in the scheduling exercise.
+   Separate elapsed time, human effort and the cost of maintaining automation.
+8. Reuse workflow and peer review evidence to record one bottleneck, response and check result or justified next step per phase.
+9. Return to the fixture.
+   A check on already migrated data can miss an upgrade that loses old events.
 
 ## Notes for further development
 

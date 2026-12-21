@@ -1,22 +1,38 @@
 # Why are simple changes sometimes so hard?
 
-A web application can become hard to change long before it runs out of capacity.
-How can you tell which parts of the development process protect the team from mistakes and which just slow it down?
+Suppose a coding agent takes five minutes to add a category filter to the tracker’s activity page.
+From a fresh checkout, a reviewer spends twelve minutes recreating an event recorded before categories existed.
+The query takes a few seconds to run.
+Even with the filter off, the old event has disappeared.
 
-We’ll follow a small change from the browser to production, looking for hidden dependencies and decisions that become costly to reverse.
-Then we’ll examine how to get feedback sooner and measure whether the change in workflow saved time or effort.
+Which part of that process would you speed up?
+Which part would you insist on repeating before the change goes live?
 
-## Trace one web change from the browser to production
+## Why did a five-minute change take so long?
 
-A user asks for a filter on the activity page.
-From the browser it looks like one new control.
-For the developer, the change can reach all the way back to records written before the filter existed.
+::label[find-where-the-filter-change-stalls]
+
+The team’s usual sample data gives every event a category.
+The agent ran the tests and they all passed.
+What example would have exposed the mistake?
+
+The reviewer saves two events as a _test fixture_, a known starting point for the check.
+One predates categories.
+The other belongs to **Maintenance**.
+With both events visible, select **Maintenance**, then clear the filter.
+Which events should appear at each step?
+
+The old event should disappear and then return.
+Even if both queries select the right rows, the browser could keep showing the filtered list.
+The next reviewer can now repeat the sequence without reconstructing the data by hand.
 
 **[Development friction](/concepts/#development-friction)** is the resistance a team feels when trying to set up, understand, change, test, review, deploy, or operate an application.
-[Technical debt](/concepts/#technical-debt), hidden dependencies, and slow feedback all contribute.
-Some steps earn their cost.
-A compatibility check can reveal that old records disappear even when the filter is off.
-A day spent reconstructing an undocumented test environment delays that discovery.
+Some of that work protects users.
+The reviewer found a regression because someone took the trouble to check compatibility.
+
+### Trace the filter from the browser to production
+
+::label[trace-one-web-change-from-the-browser-to-production]
 
 To support the filter, the event tracker needs an optional category for each event.
 Follow the change from the form to the running service.
@@ -50,56 +66,81 @@ Which observation would distinguish a server defect from a client that stopped a
 :::
 ::label[probe-an-api-with-temporary-clients]
 
-> **Sustainability angle**
->
-> Friction creates repeated work.
-> Slow setup, flaky tests, confusing documentation, and unclear code make humans and agents rerun commands, regenerate changes, and spend more compute to reach the same result.
-> Developer experience therefore has an indirect resource cost.
-
-## Find where the filter change stalls
+## Where does friction come from?
 
 ::label[recognize-where-friction-appears]
 
-Suppose a reviewer wants to check whether the feed still shows events recorded before categories existed.
-From a fresh checkout, it takes twelve minutes to recreate an old event and a few seconds to run the query.
-With the filter off, the old event disappears.
-The sample data the team usually tests with gives every event a category, so the existing checks missed the regression.
+:citet[brooks1987silver] distinguished the difficulties inherent in a software problem from those introduced by the way we solve it.
+Somebody has to decide what an omitted category means.
+Having to search three repositories to find out what the team decided is a difficulty we’ve introduced ourselves.
 
-The reviewer saves the old event alongside a categorized one in a test fixture.
-Selecting the category should hide the old event, and clearing the filter should bring it back.
-Why test the whole sequence?
-Both queries can return the right results while the browser keeps showing the filtered list.
-A teammate can now repeat the check from a fresh checkout without recreating the data by hand.
+In a controlled study with 17 participants and a field study with ten industrial engineers, :citet[bradley2022friction] examined how developers translated goals into actions their tools supported.
+Developers often had to locate and combine resources as they discovered what the task required.
+Our reviewer’s goal was simple: open the feed as a long-standing user would see it.
+Imagine having to find an older release, install it, create an event and upgrade the database each time you want to see that feed.
 
-Where did the review time go?
-Preparing the data took most of it.
-The compatibility check earned its place because it caught a user-visible error.
-On the next fresh checkout, time how long it takes to reproduce that error with the fixture.
+The developer experience framework of :citet[noda2023devex] suggests three questions to ask the reviewer:
 
-## What documented web-development cases reveal
+- **Feedback loops:** How long after changing the query did you learn whether the old event survived?
+- **Cognitive load:** Which rules about missing values, access and ordering did you have to keep in mind at once?
+- **Flow state:** Could you follow the problem through to a solution?
+  If you switched tasks while waiting, how did you pick up where you left off?
+
+An agent might reconstruct the environment for you.
+That could free your attention while leaving the twelve-minute wait intact.
+The fixture could shorten the wait too, but would it tell you whether the upgrade itself still works?
+
+### What documented web-development cases reveal
 
 The accounts below were published by the organizations that performed the work.
 They are useful evidence about particular systems, not controlled comparisons or transferable performance promises.
 Which team in :ref[table:documented-web-friction-cases] faced a delay you recognize from your own work?
 
-| Documented case                                                                                                                                     | Friction exposed                                                                                                                  | Intervention and reported result                                                                                                                                                     | Question for your team                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| [Spotify Golden Paths, Backstage, and Tingle](https://engineering.atspotify.com/2020/8/how-we-improved-developer-productivity-for-our-devops-teams) | Creating a web project required manual coordination across a repository, cloud project, CI/CD, documentation, and other engineers | Spotify reports that after it standardized and automated project setup, the time from setup to the first build and deployment fell from 14 days to 5 minutes                         | Which repeated setup and deployment decisions can become a maintained project path?                        |
-| [GitHub.com development in Codespaces](https://github.blog/engineering/infrastructure/githubs-engineering-team-moved-codespaces/)                   | Local environments and branch changes became brittle as dependencies, services, and schemas changed                               | GitHub cut setup from 45 minutes to 5 minutes, then reduced the developer’s wait to 10 seconds by preparing environments in advance                                                  | Which setup steps could you run before a developer asks for an environment?                                |
-| [Shopify's modular Rails monolith](https://shopify.engineering/shopify-monolith)                                                                    | Hundreds of developers needed understandable ownership and dependency boundaries without stopping feature work                    | Shopify replaced call-graph analysis taking over an hour with Packwerk static analysis taking a few minutes, allowing dependency violations to become pull-request feedback          | Which dependency or ownership rule would make the category change easier to locate and review?             |
-| [Stripe's online subscription migration](https://stripe.com/blog/online-migrations)                                                                 | A data-model change had to preserve availability and accuracy across hundreds of millions of live objects                         | Stripe staged the change through dual writes, moving read paths, moving write paths, and removing the old model while the service remained operational                               | At which step does the data change become a coordinated migration rather than an ordinary code revert?     |
-| [Slack's CI/CD circuit breakers](https://slack.engineering/circuit-breakers/)                                                                       | Test traffic, queues, retries, and dependency overload caused misleading failures and cascading disruption                        | Slack deferred and shed test work under pressure, reporting no cascading internal-tooling incidents during the following two years while its time-to-test-results metric held steady | When would delaying or selecting a check return more trustworthy feedback than running everything at once? |
+| Team and problem                                                                                                                            | What the team reported                                                                                                  | What would you check?                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| [Spotify](https://engineering.atspotify.com/2020/8/how-we-improved-developer-productivity-for-our-devops-teams): coordinating project setup | Automating setup cut the time to first build and deployment from 14 days to 5 minutes.                                  | Which handoffs delayed the first deployment?         |
+| [GitHub](https://github.blog/engineering/infrastructure/githubs-engineering-team-moved-codespaces/): rebuilding environments                | After cutting setup from 45 to 5 minutes, GitHub prepared environments in advance to reduce the wait to 10 seconds.     | What work still runs for an unused environment?      |
+| [Shopify](https://shopify.engineering/shopify-monolith): finding dependency violations                                                      | Static analysis took minutes where call-graph analysis took over an hour.                                               | Which dependency rule could you check during review? |
+| [Stripe](https://stripe.com/blog/online-migrations): migrating live subscriptions                                                           | Writing to both models let the team move reads and writes in stages while serving customers.                            | When could the old model safely disappear?           |
+| [Slack](https://slack.engineering/circuit-breakers/): overloaded test infrastructure                                                        | After deferring or dropping work under pressure, Slack reported two years without cascading internal tooling incidents. | Which failures came from the test infrastructure?    |
 
-::caption[Documented cases interpreted as forms of web-development friction.]
+::caption[The book’s interpretation of the five engineering teams’ accounts linked in the first column.]
 ::label[table:documented-web-friction-cases]
 
 GitHub’s ten seconds measure the developer’s wait.
 Preparing an environment still consumes machine time even if no developer ever opens it.
 
-Consider Stripe’s migration question on a smaller scale.
-If you remove the filter tomorrow, what happens to the categories users entered today?
+In Stripe’s case, keeping two representations up to date helped the team change the system safely.
+When would maintaining two copies become a burden?
 
-## Find the commitment point
+## When does a shortcut become technical debt?
+
+Suppose the team copies the allowed categories from the server into the browser to get a prototype ready for a demonstration.
+It takes a minute and the demonstration goes well.
+Next week someone adds **Training** on the server.
+The browser rejects it.
+
+:citet[cunningham1992wycash] compared shipping an early implementation to borrowing money.
+You can use what you learn from working software to improve its design.
+Until you do, the extra effort of working around its limitations is the _interest_ on your **[technical debt](/concepts/#technical-debt)**.
+
+Here, repayment might mean generating both lists from one definition.
+Interest includes the time spent finding the disagreement, fixing the second list and checking for other copies each time the categories change.
+The team can take on that debt deliberately, or discover it much later when a customer reports a rejected value.
+
+In a longitudinal study involving 43 developers, :citet[besker2019debt] found that participants attributed an average of 23% of their working time to waste caused by technical debt.
+Additional testing was the most common extra activity.
+These were developers’ estimates.
+Which checks in our example would still be necessary with one definition?
+
+If you’re retiring the prototype tomorrow, you might never recover the cost of generating the lists.
+If several teams change them every week, look at the last few changes and estimate the extra work per change.
+How often would you have to pay that cost before you’d prefer to fix the design?
+
+### Find the commitment point
+
+Even a perfectly maintained list can be expensive to remove once customers have categorized their events.
+What do you owe those customers if you decide to retire the feature?
 
 In a study of ten open-source database applications, researchers found that schema revisions often went hand in hand with changes to the code that depended on them :citep[qiu2013coevolution].
 
@@ -153,13 +194,13 @@ Acceptance and implementation status answer different questions from reversibili
 | Reversibility              | Soft in the isolated branch; harder once production data and independent clients depend on the representation.                         |
 | Revisit condition          | Review before production adoption, or when a failed compatibility check challenges the choice; name the migration needed for reversal. |
 
-::caption[An illustrative decision record for trying an optional category field.]
+::caption[The book’s example of a decision record for the category trial, adapted from Nygard’s format.]
 ::label[table:category-decision]
 
 Use the project's existing decision record or log rather than creating a separate reporting bundle.
 When evidence changes the choice, record the new rationale and link the earlier decision so the history of the commitment remains visible.
 
-:::details[Optional exercise — Would you share these three servers?]
+### Would you share these three servers?
 
 The original course starter shipped three byte-for-byte identical copies of `server.mjs`, one for each project.
 Each serves the `index.html` beside it and invites the team to replace the stub with its chosen stack. [Read one copy](https://github.com/bebraw/scalability_book/blob/714cf8625709991a2a58bdd5e67b92b8a623a01b/course-tools/project-starter/projects/01-establish/server.mjs)
@@ -177,24 +218,39 @@ Each serves the `index.html` beside it and invites the team to replace the stub 
    How would you check that the first still provides an independent baseline?
    Would you share the code, keep the copies or change only how you test them?
 
-:::
-::label[would-you-share-these-three-servers]
+Which future changes would make these copies expensive to maintain?
+Which would make a shared implementation expensive to maintain?
 
-A diff can show what changed without explaining why.
-For example, the engineer who filed [Hadoop issue YARN-5889](https://issues.apache.org/jira/browse/YARN-5889) explained that calculating a user limit took a write lock on every heartbeat.
-If a decision record listed only the classes that changed, how would a future maintainer know which operation to keep out of the heartbeat path?
+## How do agents change development friction?
 
-## Reduce friction without hiding the boundary
+::label[agents-can-move-friction-rather-than-remove-it]
 
-### Treat the environment as a versioned input
+Give a coding agent the three servers and ask it to remove duplication.
+What would you have to tell it to preserve the independence of the three projects?
+Where could you put that information so the next contributor can find it too?
 
-Declare a path from a fresh checkout to a running application and its baseline checks, including toolchain versions, services, configuration names, supported platforms, and resource limits.
-Inject secrets at runtime and name external dependencies that the declaration cannot reconstruct.
+### Field note — It’s a different job now
 
-Ask someone new to the project to follow the instructions.
-Where did they need your help?
-Try the revised instructions from a fresh checkout.
-[Appendix A](/appendices/reproducible-environments/) explores setup checks and distinguishes declared setup, isolation, and bit-for-bit reproducibility.
+I no longer write code myself, but I prompt and read a lot.
+What takes time is the constant iteration, especially when I want a high-quality result.
+Although I can produce things faster, I find myself thinking a lot more about what I’m creating.
+
+Consider this book.
+There’s no way I would have added this much functionality to the course without coding agents.
+You can try an experiment as you read, check your understanding with an exercise and send me feedback on a particular passage.
+Each time I revise a chapter, I have to consider what the changes mean for those features too.
+
+In a way, it’s a different job now.
+
+### Field note — Technical debt at machine speed
+
+I worry that technical debt could get completely out of hand if I let agents produce code without sufficient constraints.
+Imagine how quickly an agent could copy the first implementation of a filter across the rest of the application.
+How many copies would I have by the time I discovered the problem with the first one?
+
+That’s one reason I think a course like this is valuable.
+I also think students would benefit from a course devoted to agentic software engineering.
+Deciding what an agent should know before it starts and how to evaluate what it produces takes practice.
 
 ### Make ownership and contracts traceable
 
@@ -208,20 +264,43 @@ Correct the constraint or agree on a contract change with affected consumers bef
 Keep duplicate enforcement mechanically connected where possible—for example, generate types from a schema or run the same contract examples against independent implementations.
 The aim is not to place every rule in one file; it is to prevent several files from silently becoming competing authorities.
 
-### Agents can move friction rather than remove it
+### How much work does it take to find a rule?
 
 An agent can help you try a stack your team has never used.
-The cost of that choice includes the work someone else will have to do to maintain it.
+Ask a teammate to find and change the category rule in both versions of the tracker.
+Which clues helped them find the right place?
 ::label[compare-a-new-stack]
 
 Two changes can pass the same tests yet take different amounts of work to produce.
 In a preprint, :citet[trivedi2026cleanliness] compared two versions of each of six repositories on 33 tasks using Claude Code with Sonnet 4.6.
-The share of hidden tests that passed differed by less than one percentage point overall, but the agent used fewer tokens and reread edited files less often on the versions the authors classified as cleaner.
+Across 660 trials they found no meaningful difference in pass rate.
+On the versions they classified as cleaner, the agent used 7–8% fewer tokens and revisited files 34% less often.
+What would you have missed if you’d recorded only whether the tests passed?
+
 An agent might be looking for a rule it lost track of, or checking that its edit worked.
 In the tracker, can a new maintainer find the allowed categories in one validation module, or must they compare conditions scattered through several handlers?
 ::label[compare-the-same-change]
 
-#### Field note — A boundary discovered across projects
+Token counts can help explain an inference bill.
+To investigate energy use, [Appendix A](/appendices/reproducible-environments/#measure-the-energy-cost-of-a-change) distinguishes the work of developing software from the recurring cost of running it.
+What would you have to measure to include the tests an agent reruns after each edit?
+
+### Field note — When the code starts accumulating
+
+In [Kirjolab](/case-studies/kirjolab/) the first sign was easy to spot.
+A significant share of the code had accumulated in a few modules.
+One TypeScript file had grown to 12,495 lines.
+To follow what happened after an editor action, I had to trace event bindings, rendering and the coordination of several features through that one file.
+
+That’s why I integrated [Fallow](https://fallow.tools/docs/explanations/health/) into Vibe Template.
+I use it to identify code that may be hard to follow, duplication and dependencies worth investigating.
+I kept the [diagnostics advisory](https://github.com/bebraw/vibe-template/blob/7c83637083247440a9fa11e4d799d6f58373b6bf/docs/adrs/implemented/ADR-033-add-advisory-fallow-diagnostics.yaml).
+The size of the file caught my attention.
+Deciding where to split it meant understanding which parts needed to change together.
+
+### A boundary discovered across projects
+
+::label[field-note-a-boundary-discovered-across-projects]
 
 Agents helped me expand Slideotter before its product and backend responsibilities had settled.
 When Kirjolab also needed to read research papers, the two projects had a reason to share code.
@@ -230,7 +309,57 @@ Sharing a library settled who maintains the import code.
 Sharing a researcher’s annotations across a manuscript and a presentation would require a further decision about who stores the annotations and which revision each author approved.
 The [Kirjolab case study](/case-studies/kirjolab/#what-i-would-do-differently) follows that distinction.
 
-## Match feedback to the changed boundary
+For an optional investigation, try a static analysis tool on one of your implementations.
+Pick a finding and describe a change it might make difficult.
+Can you trace a recent edit that supports your prediction?
+What would persuade you to leave the code alone?
+
+## How much verification is enough?
+
+::label[reduce-friction-without-hiding-the-boundary]
+
+### Field note — When verification becomes the bottleneck
+
+At one point, Vibe Template had become very slow to work with.
+I’d introduced checks to help me assess the quality of the code agents produced.
+Looking at each check on its own, I could explain why I wanted it.
+Looking at all the checks together, I had to ask how often I was paying for the same information.
+
+For example, the local quality checks already ran browser tests.
+Replaying the continuous integration (CI) workflow locally meant starting a container, preparing dependencies and running many of those checks again.
+I wanted to know whether a clean installation worked.
+How often did I need to repeat it while editing a function?
+
+### What did the extra run tell us?
+
+The template’s decision records let us reconstruct two separate delays.
+On GitHub, even a change confined to documentation triggered browser and mutation tests.
+Mutation testing introduces small changes to the code to see whether the tests detect them.
+In [measurements recorded in July 2026](https://github.com/bebraw/vibe-template/blob/7c83637083247440a9fa11e4d799d6f58373b6bf/docs/adrs/implemented/ADR-039-skip-expensive-ci-for-non-runtime-changes.yaml), the mutation job determined when the workflow finished.
+It took about 109 seconds, including 73 seconds for mutation testing and 19 for installing dependencies.
+
+The team could skip those expensive jobs when **every** changed file belonged to a known set of paths that couldn’t affect the runtime.
+The fast checks still ran.
+If the classifier couldn’t determine what changed, the expensive jobs ran too.
+Would you put this book’s Markdown files on such a list, given that they can include interactive exercises?
+
+Locally, [incremental mutation testing](https://github.com/bebraw/vibe-template/blob/7c83637083247440a9fa11e4d799d6f58373b6bf/docs/adrs/implemented/ADR-028-use-incremental-local-mutation-gate.yaml) let later runs reuse earlier results.
+The first run still had to do all the work.
+In July, [local mutation testing became optional](https://github.com/bebraw/vibe-template/blob/7c83637083247440a9fa11e4d799d6f58373b6bf/docs/adrs/implemented/ADR-043-make-local-mutation-opt-in.yaml) and [workflow replay was narrowed](https://github.com/bebraw/vibe-template/blob/7c83637083247440a9fa11e4d799d6f58373b6bf/docs/adrs/implemented/ADR-046-scope-local-agent-ci-to-workflow-sensitive-changes.yaml) to changes that could affect the workflow or its environment.
+By December, [local replay was optional too](https://github.com/bebraw/vibe-template/blob/7c83637083247440a9fa11e4d799d6f58373b6bf/docs/adrs/implemented/ADR-086-make-workflow-replay-optional.yaml).
+Browser upgrades still needed checks in a matching Linux container because a screenshot regression had surfaced on that platform.
+
+The 109 seconds describe a job on GitHub.
+How would you measure the time a developer saved locally?
+
+### Treat the environment as a versioned input
+
+Ask someone new to the project to run the filter check from a fresh checkout.
+Which tool versions, services and configuration did they need?
+Record those requirements alongside the code, supply secrets at runtime and try the instructions again.
+[Appendix A](/appendices/reproducible-environments/) explores how much of that environment you can reproduce.
+
+### Match feedback to the changed boundary
 
 When you change which category values are allowed, a focused validation test can tell you within seconds whether the rule works.
 You still need to know whether older clients can send events, existing rows survive the migration, and users see the right events when they select a filter.
@@ -253,7 +382,7 @@ The category change also needs a migration rehearsal with old records because it
 | Baseline          | Build and core transition tests                                               | Minutes               | Before accepting non-trivial work                            |
 | Boundary-specific | Browser, clean install, workflow, performance, security, or mutation evidence | Potentially expensive | When that boundary changed or release confidence is required |
 
-::caption[The project feedback ladder from focused checks to boundary-specific evidence.]
+::caption[The book’s example of how a team could schedule checks for the tracker. Timings are illustrative.]
 ::label[table:feedback-ladder]
 
 Name the purpose of each stage and choose the commands accordingly.
@@ -280,13 +409,51 @@ How much time did you spend verifying it, and how many tokens did the review use
 :::
 ::label[optional-ai-code-review]
 
-## Did the change save work?
+## How do agents change the economics of software?
 
-::label[audit-the-event-tracker-workflow]
+### Field note — What can one developer afford to build?
 
-Suppose an agent writes the filter in half the time you would have taken.
+I believe software has become cheaper to develop and maintain.
+I can now attempt projects that would previously have been prohibitively expensive for a single developer.
+
+Take the exercise you’re about to try.
+I could have put the question and its answer in the text and left it there.
+Once I could afford to build interactive exercises, I had a different decision to make.
+Which questions are worth turning into software?
+
+### What counts as a saving?
+
+Suppose you maintain those exercises.
+You find that several accept an answer even when a student leaves the input blank.
+How would you estimate the cost of finding every affected exercise, correcting it and checking that valid answers still work?
+
+Two industry accounts illustrate how differently teams measure maintenance work.
+[Shopify reports](https://shopify.engineering/river-vulnerability-remediation) that its backlog of open dependency security issues fell by about 70% in the first eleven days of its automated workflow.
+Roughly two-thirds of the resolutions came from merging fixes.
+The rest involved confirming that issues were obsolete or already fixed elsewhere.
+Counting patches alone would miss the work of establishing which reports still needed attention.
+
+[Microsoft reports](https://azure.microsoft.com/en-us/solutions/devops/devops-at-microsoft/one-engineering-system) that its Xbox division reduced manual migration effort by 88% using GitHub Copilot app modernization.
+That figure concerns human effort on a migration.
+Shopify measured a change in backlog size.
+Neither tells us the total cost of maintaining the software over the following year.
+
+Even the time to finish a given task can increase.
+In a randomized study, :citet[becker2025productivity] assigned 246 tasks in familiar repositories to conditions where 16 experienced open-source developers could or couldn’t use early-2025 AI tools.
+Tasks took 19% longer on average when the tools were allowed.
+The researchers later described how difficult it had become to recruit developers willing to work without those tools and to include tasks they would undertake only with AI assistance :citep[becker2026productivityupdate].
+
+Where would this book’s interactive exercises appear in a study limited to tasks a developer would attempt either way?
+If each exercise gets cheaper to maintain and you add dozens more, what happens to your total maintenance budget?
+
+## Did the improvement actually help?
+
+::label[did-the-change-save-work]
+
+Suppose two versions of the filter meet the same acceptance criteria, and one takes half as long to implement.
 How much sooner can you release it?
 Follow the whole [feedback loop](/concepts/#feedback-loop), from clarifying the request through editing, checking, review and any corrections.
+::label[audit-the-event-tracker-workflow]
 
 {{ import "exercise:friction-cycle" }}
 
@@ -305,7 +472,9 @@ Time setup separately.
 Have two fresh reviewers try comparable tasks, one starting with the script and the other with manual setup.
 Does the saving follow the script or the second attempt?
 
-## Project artifact
+## Investigate friction in your own project
+
+::label[project-artifact]
 
 In your phase evidence index, identify one place where work slowed down.
 Point to a failed command, a [peer review](/project/procedures/#review-another-team-s-application) comment or another record that shows what happened.
@@ -324,8 +493,16 @@ To find out whether revised instructions helped, check whether someone can now r
 
 ## Summary
 
-Trace a change through the contracts and stored data it touches.
-Once people depend on a new feature, reverting the code can leave them with data the old software can’t read.
+The five-minute filter passed every test the agent ran.
+The reviewer’s twelve minutes of preparation exposed a gap in the examples those tests used.
+Keep the compatibility check, save the two events and time the next review from a fresh checkout.
+If you change the migration itself, rehearse the upgrade too.
 
-Keep checks that expose mistakes and make them easier to repeat.
-To judge whether automation pays off, measure elapsed time and human effort separately, including setup and maintenance.
+When a shortcut saves time today, ask which future change might make you pay interest.
+When an agent makes a new feature affordable, ask who will maintain it.
+To find out whether you’ve made development easier, follow the work through review and release.
+What happened to the waiting time, the human effort and the mistakes you caught?
+
+## References
+
+::bibliography[]
