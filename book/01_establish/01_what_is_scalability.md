@@ -1,46 +1,292 @@
 # What does it mean to scale?
 
-As a web application grows, can it keep serving its users well?
-Can the people who develop it still understand and change it?
+You build a work tracker for ten people.
+It holds a few thousand events, and adding a new task state takes an afternoon.
+A year later, ten thousand people use it and it holds millions of events.
+The activity feed still opens in a fraction of a second.
+Adding a task state now takes three weeks.
 
-In this chapter, we’ll turn both questions into claims about [scalability](/concepts/#scalability) that we can test.
-We’ll examine four sources of [pressure](/concepts/#pressure): demand, data, contributors and change.
-Then we’ll see how to identify what limits the system and judge whether a proposed change is worth its cost.
+Has the tracker scaled well?
+Can it keep serving its users as it grows?
+Can the people who develop it still understand and change it?
+We’ll use the feed and the new task state to turn both questions into claims we can test.
 
 ## Begin with the goal that must continue to hold
 
-In this book, **scalability** means a system’s ability to keep meeting a stated goal as a particular pressure grows or changes.
-Whose goal do we have in mind?
-
 You mark a task complete and get an immediate confirmation.
-Your teammate opens the activity feed and waits ten seconds to see what changed.
+Your teammate opens the feed and waits ten seconds to see what changed.
 If the team promises a response within a second, which of you did it have in mind?
 
-Suppose the task tracker checks that a task is active, then saves its new status and a completion event together.
+The tracker saves the task’s new state and a completion event together.
 Timing the confirmation tells you how long you waited to save the change.
-For your teammate, measure the time from opening the feed until the event appears on screen.
-To measure how quickly a saved change becomes visible in an already open feed, start at commit instead.
+Your teammate cares about the time until the event appears on screen.
+The tracker could meet the first goal on every attempt and miss the second just as often.
 
-Different goals produce different scalability claims:
+The difficulty with saying a system “scales” has a long history.
+Writing about multiprocessor computers, :citet[hill1990scalability] challenged researchers to say precisely what they meant by the term.
+Consider two meanings that :citet[bondi2000scalability] distinguishes.
+**Load scalability** concerns how well a system performs as traffic increases.
+**Structural scalability** concerns how far it can expand in a chosen direction without major changes to its architecture.
+A tracker might handle ten times the traffic today, yet need a redesign to accommodate the next customer because it assumes everyone belongs to one workspace.
 
-- If two people complete the same active task concurrently, one sees confirmation and the other learns it’s already complete.
-  The history should contain one completion.
-- Recent activity should remain useful as retained history grows.
-- A bounded feature change should remain understandable and reviewable as more people or agents contribute.
-- Clients on different release schedules should still be able to use the service as its HTTP or data contract changes.
+One way to decide what matters is to start with the goals of the people involved.
+:citet[duboc2009scalability] develops this approach by relating what can vary in a system’s environment or design to the qualities people care about.
 
-State what will change, over what range, and which constraints stay fixed.
-Then name the part of the system you’ll observe, the goal it must meet and the evidence you’ll accept.
+In this book, **[scalability](/concepts/#scalability)** means a system’s ability to keep meeting a stated goal as a particular [pressure](/concepts/#pressure) grows or changes.
+We’ll apply that definition both to the running application and to the way people develop it.
+In each case, we need to say how far the pressure changes and what resources we can use.
 
-Changing the goal changes the evidence you need.
-A request timer measures the wait for a response.
-To estimate how long the database takes to recover from failure, time a recovery rehearsal.
-The [Benchmarking chapter](/chapters/benchmarking/) shows how to design a measurement around the claim.
+## Scaling the application
+
+The activity feed shows the 20 most recent events in your workspace, newest first.
+Four people open it at the start of the day.
+What would you expect to happen if eight opened it together?
+What if the same four came back after another year of activity?
+
+### Demand changes the distribution of web behavior
+
+Take the same eight readers.
+Spread their visits over an hour and the server may finish each request before the next arrives.
+Have them all follow a meeting link at nine and some may have to wait for a database connection.
+An automated client that refreshes the feed every second changes the pattern again.
+Counting users alone tells us little about **demand**.
+
+Follow one reader through the rush.
+The browser sends an HTTP request, the application checks workspace access, the database finds the events and the browser draws the list.
+If the feed reads a separate copy of recent activity, the team also has to keep that copy up to date.
+A fast response can show yesterday’s news.
+To investigate your teammate’s ten-second wait, first check whether the response already contained the completion.
+If it did, you have a reason to look at the browser.
+If it didn’t, check when the event became available to the feed.
+
+An average can hide the experience of the few readers who wait longest.
+Suppose the page needs results from several services before it can display anything.
+Any one slow reply can delay the whole page.
+At large scale, occasional delays in individual components can come to dominate the experience of a service :cite[dean2013tail].
+
+### Data changes paths as well as volume
+
+Keep the four readers and grow the history from 1,000 to 10,000 events.
+The screen still shows 20.
+How many events does the tracker have to examine to find them?
+
+One implementation sends the entire history to the browser, which sorts it and keeps the first 20.
+Another asks the database for 20 events and sends only those.
+Both screens can look identical.
+You can tell the implementations apart by inspecting the response, but a small response leaves a question open.
+Did the database read 20 entries in order or sort thousands of rows to find them?
+Its query plan can help you find out.
+
+Even the total amount of **data** can be misleading.
+Ten thousand events spread evenly over a hundred workspaces give each workspace a hundred events.
+Put almost all of them in one workspace and its readers may face a very different wait.
+
+### What do more servers buy us?
+
+So far we’ve kept the computers fixed.
+Now suppose we can rent more identical application servers while sharing the same database.
+Define **capacity** as the highest sustained request rate at which the feed meets our timing and correctness goals.
+Keep the mix of requests and the history fixed.
+Here’s an illustrative result.
+
+| Application servers | Capacity (requests per second) | Capacity per server |
+| ------------------- | ------------------------------ | ------------------- |
+| 1                   | 1,000                          | 1,000               |
+| 2                   | 1,800                          | 900                 |
+| 4                   | 2,800                          | 700                 |
+| 8                   | 3,200                          | 400                 |
+
+::caption[Illustrative feed capacity with one shared database. Each server costs the same per hour.]
+::label[table:feed-capacity]
+
+Going from four to eight servers doubles the application server bill and buys another 400 requests per second.
+If we need 3,000 next week, those servers might be worth renting.
+If we need 5,000, none of these configurations has demonstrated it can do the job.
+The figures give us a reason to investigate the shared database.
+What evidence would convince you that the database still has room to spare?
+
+## Scaling development
+
+Your team asks for a way to mark a task `blocked` while it waits for someone else.
+Should that task count as active in the weekly report?
+Can someone finish it while it’s blocked?
+What will a colleague see in the activity feed?
+
+### Contributors increase coordination pressure
+
+Suppose the team agrees that a blocked task must return to active before anyone can finish it.
+One developer changes the interface, another changes the service and a third updates the report.
+The interface hides the Finish button, but an older client can still send the request.
+Who checks that the service refuses it and that no completion appears in the feed?
+
+Once the team has agreed on the rule, the useful outcome is a change it can accept and release.
+Three finished patches can leave that outcome a long way off.
+In a study of distributed software development, :citet[herbsleb2003speed] found that work spanning sites tended to involve more people and that the number involved was strongly associated with time to completion.
+The study concerned human teams.
+
+Suppose three agents produce those patches in parallel.
+The person reviewing the interface has to remember what the service allows, what the older client can send and what the report counts.
+Keeping those decisions in mind while switching between patches adds to the reviewer’s **cognitive load**.
+We can investigate that human limit without assuming that agents experience the same strain.
+For example, ask a reviewer to trace a forbidden transition across the patches.
+Where do they have to stop and reconstruct a decision someone else made?
+
+Here’s a prediction we could check:
+
+> With one reviewer, moving from one contributor to three working in parallel will make comparable state changes wait longer for review.
+> We expect the team to keep releasing each change within two working days of starting it, with every forbidden transition still rejected.
+
+For each change, record when work starts, when it’s ready for review, when review begins and when it ships.
+Try the forbidden transition through the older client and inspect the history.
+If the changes miss the deadline but review starts promptly, look at the time spent resolving disagreements or reworking code.
+A harder set of changes could also explain a longer wait.
+One walkthrough can expose a missed rule; it takes observations across comparable changes to support a claim about typical delivery time.
+
+### Field note — When agent speed made me the bottleneck
+
+Before AI-assisted development, I thought about scalability mainly through the conventional pressures of demand and data.
+Working with agents shifted my attention toward contributors and change.
+
+Agents can implement changes far faster than I can.
+That gives me room to explore more alternatives.
+When I’m designing a user interface, I often generate several variants.
+Seeing them side by side helps me decide which ideas are worth pursuing.
+
+How much I let them change at once depends on the project.
+If I’m building something for myself, I don’t mind if a few things break along the way.
+When more is at stake, a large change can slow me down simply because there’s so much for me to review.
+That’s when I try to keep the scope of each change small.
+
+Small changes add up, though.
+At one point I realized this book had grown too big.
+Agents had helped me research, draft and revise individual passages.
+I had to step back and cut the scope of the book.
+A passage can explain an idea well and still leave me wondering: do my students need to learn this here?
+
+I think of this as **speed blindness**.
+I get so used to the pace of the work that I stop asking whether it still serves the goal.
+
+I suspect tiredness plays a part, too.
+When I’m tired, I’m more willing to accept what I’d call slop: work I’d send back for another pass if I were fresh.
+That makes it easy to fool myself about how much I can review.
+If I lower my standards, I can get through more pages in an hour.
+
+For me, one of the hardest parts of writing with agents is curating the book.
+Even on a good day, when I can spot a weak explanation, I still have to decide which good ones to leave out.
+
+### Change makes old commitments visible
+
+Give the job back to a single developer.
+The tracker now has a mobile client, a weekly report and a customer’s export script.
+All three assume that every task is in one of the original three states.
+The developer can add `blocked` in an afternoon.
+Getting the customer to update the script might take weeks.
+
+One way to limit the reach of a change is to put a decision likely to change behind a module interface :cite[parnas1972criteria].
+For example, the service can tell clients which actions are available for a task and enforce the same rule when an action arrives.
+That saves each client from reconstructing the transition rules.
+The report still needs a decision about what counts as active.
+Which parts of the next change could the team now make independently?
+
+## Four pressures on a web application
+
+::label[four-pressures-organize-the-course]
+
+The two examples give us four ways into a scalability question.
+These are the book’s working categories.
+We’ve chosen them because each suggests a different comparison we can make on the same small application.
+
+| Pressure     | What could we vary?                          | What would we check?                                  |
+| ------------ | -------------------------------------------- | ----------------------------------------------------- |
+| Demand       | Staggered visits or a burst of readers       | Waiting time and correct responses during the burst   |
+| Data         | History size or distribution by workspace    | Rows examined and bytes sent for the same 20 events   |
+| Contributors | One contributor or three working in parallel | Review delay and time to release a correct change     |
+| Change       | One supported client version or several      | Which clients can still read and act on a task safely |
+
+::caption[Four pressures and possible observations for the tracker.]
+::label[table:web-scalability-pressures]
+
+The categories overlap.
+Suppose the team speeds up reads by storing a separate list of recent events for each workspace.
+Now the developer adding `blocked` has to make sure that list includes the new event.
+If an old copy omits it, the team may have to rebuild the list from history.
+The more history it keeps, the longer that repair could take.
+The decision that saved a reader time has changed the work of the next release.
+
+## What limits scalability?
+
+Suppose two people try to finish the same active task at once.
+One should see confirmation and the other should learn that the task is already finished.
+The history should contain exactly one completion.
+Adding a server might shorten the wait for a response.
+It could also let two requests check the old state before either saves a change.
+What protects the rule when the requests reach different servers?
+
+It helps to separate three things.
+The simultaneous requests are the **pressure**.
+Adding servers is a possible **response**.
+The budget and the requirement to keep using the existing database are **constraints**.
+A **binding limit** is what actually prevents us from meeting the goal under those conditions.
+If the database already spends most of its time making competing writes wait for one another, extra application servers may just send more work into that queue.
+
+### Distinguish scalability from neighboring properties
+
+In cloud computing, :citet[herbst2013elasticity] use scalability in the narrower sense of sustaining more work by adding hardware.
+They distinguish this from **elasticity**, how closely automatic provisioning and removal of resources track demand over time.
+We can see the difference during the morning rush.
+Eight servers might handle the peak easily once they’re running.
+If it takes ten minutes to start them and the rush lasts five, most readers will have left before the extra capacity arrives.
+
+| Property    | Question for the tracker                                                |
+| ----------- | ----------------------------------------------------------------------- |
+| Performance | How long do four readers wait for the feed today?                       |
+| Scalability | As we increase the number of readers, when do we miss the goal?         |
+| Elasticity  | How closely does available capacity follow the rise and fall in visits? |
+| Resilience  | If a server fails, can readers continue or recover their work?          |
+| Efficiency  | How much server time or network traffic does one correct read take?     |
+
+::caption[Five questions we can ask about the same morning rush.]
+::label[table:scalability-related-properties]
+
+## Reason from pressure to evidence
+
+Suppose the feed slows down just as the team starts keeping a longer history.
+Someone proposes deleting everything older than the most recent 1,000 events.
+What would you want to know before agreeing?
+
+### Two pressures change at once
+
+For this example, the team wants 95% of requests to finish in **less than 150 milliseconds**.
+Sort the times from shortest to longest.
+For 100 requests, the 95th time is the **95th percentile**, or **p95**.
+It gives us a way to talk about the slower end of the distribution, the [latency tail](/concepts/#latency).
+
+Here are two illustrative runs.
+All responses are correct and complete, and the request type and deployment stay the same.
+
+- Four readers, 1,000 events: p95 is **80 ms**.
+- Eight readers, 10,000 events: p95 is **180 ms**.
+
+The second run misses the goal.
+Can we blame the extra history?
+Before reading on, choose a third run that would help you decide.
+
+Suppose eight readers with 1,000 events give **105 ms**.
+At eight readers the larger history made a difference in these runs.
+We still don’t know whether the longer history would miss the goal with only four readers.
+That’s the missing comparison.
+
+Try four readers with 10,000 events.
+If they miss the goal, eight readers weren’t necessary for a miss.
+If they pass, the combination of eight readers and the larger history is the only miss among the four runs.
+Either way, we still need to locate the slow operation, check whether the result repeats and find out what users would lose if we deleted their history.
 
 ### Worked claim — A growing activity feed
 
-Suppose we want to keep the event tracker's recent-activity view useful as history grows.
-The following is a hypothesis to test; its numbers are illustrative, not measured results or required project targets.
+Let’s turn the comparison with four readers into a test someone else can repeat.
+This time we’ll set a **200 ms** target and say what happens if a request fails.
+These numbers illustrate a claim you could test on your own machine.
+The course project has its own workload.
 
 > With one application process and one database on the same machine, increase retained history from 1,000 to 10,000 events.
 > At each size, four clients repeatedly request the latest 20 events for five minutes, each waiting for its previous response before requesting again.
@@ -50,286 +296,134 @@ The following is a hypothesis to test; its numbers are illustrative, not measure
 > Check every response for the expected events and order.
 > At least 95% of all requests must also pass validation within 200 ms.
 
-The pressure is **data volume**.
-The four clients and the deployment are constraints.
-The measurement boundary runs from dispatch to client validation, before rendering.
-It leaves out the wait for a live update.
-In a successful run the 95th percentile (**p95**, using nearest rank) is at most 200 ms.
-If some requests never finish, [which ones count toward p95](/chapters/benchmarking/#which-requests-counted)?
-Seed each history with known events so you can identify the latest 20 independently of the feed query.
-Suppose Friday's last event records a completed task and 20 newer events all record tasks starting.
-With the newest event first, Friday's completion is in position 21.
-The first page should leave it out.
-If the page includes it at the expense of a newer event, even a response in 10 ms fails the check.
-A million events, a fifth client, or a database failure would each call for another test.
+The clock starts at dispatch and stops when the client has checked the response.
+That leaves out rendering and the wait for a live update.
+What would you change to measure your teammate’s original ten-second wait?
 
-## Four pressures on a web application
+Seed each history with known events so you can work out the expected answer independently of the feed query.
+Suppose Friday’s last event records a completed task and 20 newer events all record tasks starting.
+Friday’s completion is in position 21.
+If the first page includes it at the expense of a newer event, even a response in 10 ms fails the check.
+The [Benchmarking chapter](/chapters/benchmarking/#which-requests-counted) returns to the question of which requests count when some never finish.
 
-::label[four-pressures-organize-the-course]
+### Test a suspected limit
 
-Would the feed slow down if twice as many people opened it at once?
-What if the same people opened it after another year of activity?
-The first question is about **demand**, the second about **data**.
-
-Now imagine the traffic and history stay the same.
-Twice as many **contributors** are editing the code, or the rules for who can see an event **change** every week.
-Where would you first notice the strain?
-
-| Pressure     | What grows or changes                                                                   | Goal that may need to hold                                             | Early signals in a web project                                                     |
-| ------------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Demand       | Requests, concurrent actions, connected clients, traffic bursts, or geographic distance | Useful responses, accepted writes, latency, fairness, and correctness  | Tail latency, error rate, saturation, queue depth, browser responsiveness          |
-| Data         | Stored events, tenants, relationships, event variety, or retention time                 | Durable writes, useful queries, integrity, recovery, and bounded cost  | Storage growth, write latency, query plans, replica lag, recovery time             |
-| Contributors | Developers, teams, agents, parallel tasks, or handoffs                                  | Understandable ownership, reviewable changes, and reliable integration | Lead time, review queues, merge conflicts, rework, failed integrations             |
-| Change       | Requirements, client versions, schemas, dependencies, policies, or deployment frequency | Compatible evolution, maintained behavior, and safe recovery           | Change fan-out, regression rate, migration effort, failed rollbacks, recovery time |
-
-::caption[Four pressures used to form bounded scalability claims in this book.]
-::label[table:web-scalability-pressures]
-
-A single score could reward faster feed reads enough to hide a week of extra review time.
-Would you still ship the change if the team already missed its release deadline?
-More demand usually creates more data.
-More contributors can increase the rate of change.
-Frequent schema changes can increase data migration work even when traffic stays constant.
-A design can therefore scale well along one axis while approaching a limit on another.
-
-> **Sustainability angle**
->
-> Meeting greater demand usually consumes more computation, storage, transfer, or human attention.
-> A technically successful response may still be inefficient.
-> If the browser picks 20 events from a full history, count bytes transferred and browser time and memory alongside server work.
-
-### Demand changes the distribution of web behavior
-
-Demand is not only a higher request count.
-More consumers create more concurrency, more varied devices and networks, more retries after ambiguous responses, and more opportunities for rare paths to occur.
-A browser may remain responsive while the origin [saturates](/concepts/#saturation), or the server may respond quickly while client rendering stalls on a growing activity view.
-
-People are not the only consumers.
-Integrations, crawlers, and authorized agents can call an interface repeatedly and faster than a person operating a screen.
-Both need to know that the task and its completion event were saved together.
-A person might see the completed task and its history; an integration could verify the item and event IDs in a receipt.
-
-### Data changes paths as well as volume
-
-Data pressure includes more than disk space.
-At first, the latest 20 events and a report of all completions this year can both come from the same list.
-If scanning a year slows down the feed, you might index recent events and build a separate daily count.
-What does each extra update cost a writer?
-
-The important questions are which state is authoritative, which views can be rebuilt, which results may be stale, and how long information should remain available.
-Those choices determine which data goals must be maintained as volume and variety change.
-
-### Contributors increase coordination pressure
-
-A codebase that one person understands informally may become difficult to change when several people, teams, or agents work in parallel.
-If the goal is improvements people can use, three merged patches for one unreleased feature count as zero.
-Releasing it adds one.
-[Review capacity](/concepts/#review-budget), integration, ownership, project memory, and the ability to diagnose failed work can become binding limits first.
-
-Agents make this pressure especially visible because they can generate several plausible changes before a person could have implemented one.
-Stable contracts, focused tasks, executable checks, and explicit ownership can let contributors work more independently.
-They also require maintenance and can become harmful if they preserve rules that no longer serve the product.
-
-### Change makes old commitments visible
-
-A web application changes even when its traffic does not.
-Browsers, APIs, integrations, event schemas, authentication rules, libraries, hosting platforms, and user expectations evolve on different schedules.
-The first time a user saves a category, reverting the form still leaves a value in storage.
-Can the old reader display it?
-
-Change scalability is the ability to keep making justified changes without turning every release into a coordinated rewrite.
-It depends on visible boundaries, useful tests, staged evolution, and recovery paths, but no design eliminates the need to understand what has already become a commitment.
-Planning for [decision reversibility](/concepts/#decision-reversibility) makes explicit which choices remain cheap to revise and which now require coordinated change.
-
-#### Check a decision's reversibility
-
-For now, name what should go away and what must survive.
-Suppose we want to stop accepting new categories.
-Readers should still see categories on past events, and clients that omit the field should still be able to submit events.
-
-On an isolated branch we can discard the synthetic records.
-Once people rely on saved categories, we need a reader that understands them.
-If other clients still send categories, keep accepting them until those clients migrate.
-Then reject new category input explicitly.
-What would a user lose if we simply restored yesterday’s backup?
-
-In [Friction](/chapters/friction/#find-the-commitment-point) we’ll plan the transition, rehearse it and record the cost in a [decision log](/concepts/#decision-log).
-
-#### Field note — When agent speed made me the bottleneck
-
-Before AI-assisted development, I thought about scalability mainly through the conventional pressures of demand and data.
-Working with agents shifted my attention toward contributors and change.
-
-Agents can implement changes far faster than I can.
-How much I let them change at once depends on the project.
-If I’m building something for myself, I don’t mind if a few things break along the way.
-When more is at stake, a large change can slow me down simply because there’s so much for me to review.
-That’s when I try to keep the scope of each change small.
-
-Even a small change can take a project in the wrong direction.
-I think of the risk as **speed blindness**: I get so used to the pace that I stop asking whether the work still serves the goal.
-
-To test the value of pausing, I could keep patch size and delivery pace comparable and alternate reviews with and without a pause to restate the user's goal.
-I’d record the time spent and which accepted changes we later removed because nobody needed them.
-Task difficulty and familiarity could still affect the comparison.
-
-Writing this book puts my own review capacity to the test.
-Agents help me research, draft, restructure, and check individual passages.
-I am still responsible for deciding what my students need from the book and whether the chapters fit together.
-
-## One pressure can cross the whole web system
-
-Suppose several teams finish a shift at the same time and everyone records their last updates in the tracker.
-Follow the burst of submissions from the screen to the activity feed.
-
-1. The browser must keep the interaction responsive and communicate pending, accepted, or failed state.
-2. The HTTP boundary must handle concurrency, timeouts, retries, authentication, and request limits.
-3. Application execution may exhaust workers, connections, memory, or dependency quotas.
-4. The authoritative store must preserve event and workflow invariants under concurrent writes.
-5. Queries and cached activity views must expose an acceptable level of freshness.
-6. When the feed shows two completions, operators can compare the displayed IDs with stored events for the transition.
-   Does one saved event appear twice, or did the application save two?
-
-If submissions are waiting for an application worker, another server may help.
-If every worker is already waiting for the database, another server can add more requests to the same queue.
-Trace the wait to the first limit that threatens the goal.
-During development, that limit might be the person who reviews patches from several agents.
-Giving the agents more tasks can lengthen the wait for review even if each agent finishes on time.
-
-## Separate pressures, responses, and constraints
-
-The earlier taxonomy deliberately names what varies.
-Several other concerns shape the response:
-
-- **Architecture** assigns responsibilities, authority, contracts, and allowed dependencies across the system.
-- **Infrastructure** supplies execution, storage, networking, deployment, and operational capacity.
-- **Product and business priorities** determine which user outcomes matter, which risks are tolerable, and when additional capacity or coordination is worth its cost.
-- **Constraints** such as budget, energy use, privacy, regulation, geography, hardware, provider quotas, time, and team expertise narrow the acceptable design space.
-
-These concerns explain why applications facing similar demand may choose different responses.
-
-A **binding limit** is the condition currently preventing the system from maintaining its goal as pressure increases.
-It may be a browser's main thread, network bandwidth, CPU, memory, a connection pool, database coordination, an external-service quota, a review queue, or missing expertise.
-Increasing capacity somewhere else can add cost and complexity without moving that limit.
-
-## Distinguish scalability from neighboring properties
-
-Several useful properties are easy to conflate with scalability.
-The difference lies in the condition being studied.
-
-| Property    | Question                                                                | Example evidence from the event tracker                                       |
-| ----------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Performance | How does the system behave under one stated set of conditions?          | Latency and resource use for one activity-view workload                       |
-| Scalability | How does maintained behavior change as a named pressure changes?        | Latency, correctness, and resource curves across increasing concurrent writes |
-| Elasticity  | Can supplied capacity expand and contract as demand changes over time?  | Provisioning delay, backlog, and cost during and after a traffic burst        |
-| Resilience  | Can the system preserve or recover useful service when something fails? | Accepted events and recovery time when storage or a dependency is unavailable |
-| Efficiency  | How much resource or coordination produces one useful outcome?          | Compute, transfer, storage, or review time per accepted event or change       |
-
-::caption[Scalability and related system properties answer different questions.]
-::label[table:scalability-related-properties]
-
-A system can perform well at its current load but degrade sharply as demand grows.
-It can add capacity automatically yet reproduce a correctness error on every instance.
-It can survive a dependency failure through expensive overprovisioning.
-No single metric establishes all five properties.
-
-## Reason from pressure to evidence
-
-When a run misses the goal, carry the same goal, measurement boundary and constraints into the investigation.
-Use this chain to decide what to try next:
+Use the following chain to keep track of an investigation:
 
 `pressure → binding limit → response → trade-off → evidence`
 
-- **Pressure:** name what changes and the plausible range or scenario.
-- **Binding limit:** identify what first prevents the maintained goal from holding.
-- **Response:** change the application, architecture, infrastructure, workflow, or scope at that limit.
-- **[Trade-off](/concepts/#trade-off):** state which cost, latency, complexity, consistency, autonomy, or recovery obligation moved elsewhere.
-- **Evidence:** repeat a representative observation that could challenge the claim.
+You can start with evidence anywhere along it.
+Treat the proposed limit as a hypothesis and ask what else could explain what you saw.
 
 {{ import "site/includes/pressure-evidence-figure.html" }}
 
-For a runtime example, concurrent event submissions may exhaust the database connection pool before CPU becomes scarce.
-Admission control or buffering might protect accepted writes, but it can add waiting and require an explicit pending state.
-A useful evaluation would inspect success, duplication, [tail latency](/concepts/#latency), queue age, and recovery as the workload changes rather than only count server instances.
+For the feed, suppose the database sorts the entire workspace history on each read.
+Try an index that lets it find the newest entries in order.
+Check the query plan and repeat the same runs.
+If the database now examines only 20 rows but readers wait just as long, where else does the request spend its time?
+The [trade-off](/concepts/#trade-off) already matters: every new event has to update the index.
 
-For a development example, parallel agent tasks may produce changes faster than people can review them.
-A check that races two completions can flag duplicate events while the agent is editing, saving a reviewer from reproducing the race by hand.
-The team still has to maintain that check.
-Evidence should cover accepted outcomes, review delay, rework, failed integrations, and human intervention rather than generated lines of code.
+For the team, suppose reviewers spend much of each review checking forbidden transitions by hand.
+Automate the attempt to finish a blocked task through an older client.
+Do comparable changes now reach release sooner with the same protection?
+If review takes minutes but a patch waits two days for a reviewer to become available, the team has learned something useful about where to try next.
 
-This chain does not guarantee the correct response.
-It makes the hypothesis explicit enough to test and revise.
+### Connect a pressure to a scalability claim
 
-## Constraints prevent premature scaling
-
-Scalability is not a requirement to prepare every component for unlimited growth.
-An implementation that serves its likely demand, preserves its data, and remains understandable to its owners can be more appropriate than a distributed design built for a hypothetical future.
-Every additional cache, queue, replica, service, region, contract, and automation layer creates a new operating and change obligation.
-
-Premature scaling begins when a solution is selected before the pressure, goal, or limit is known.
-Preparation is still valuable when it preserves a cheap path to learn: keep authority clear, avoid irreversible coupling without a reason, collect a baseline, and identify the signal that would justify the next move.
-Use that evidence to decide when the current architecture needs to change.
-
-The time, hardware and expertise available to a team constrain what it can operate.
-If a single process and a local database meet the goal, they give you a baseline for judging whether a more complex design earns its cost.
-
-## Connect a pressure to a scalability claim
-
-Choose a pressure and predict which maintained goal it could threaten first.
-The following mapping names possible boundaries and signals; it does not rank their importance for your implementation.
-Use :ref[table:scalability-pressure-signals] to frame a check that could reject your prediction.
-
-| Pressure                                | Boundary to investigate                 | Possible first signal                                |
-| --------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
-| Concurrent work-item actions            | Request path and state-and-event commit | Accepted throughput, tail latency and queue depth    |
-| Growing event history                   | Feed query, index and retention policy  | Query plan, rows examined and recovery time          |
-| More developers or agents               | Ownership, review and integration       | Review delay, conflicting changes and rework         |
-| Frequently changing filters or metadata | Contracts, migrations and tests         | Change fan-out, regression rate and migration effort |
-
-::caption[Possible observations for four kinds of scalability pressure.]
-::label[table:scalability-pressure-signals]
+Pick a row from :ref[table:web-scalability-pressures].
+Name an observation that would make you abandon your first explanation.
 
 {{ import "exercise:scalability-contract" }}
 
-:::details[Optional exercise — Two pressures change at once]
+## When is scaling worth it?
 
-Suppose a team promises that the activity feed's p95 will stay below 150 ms.
-With four readers and 1,000 stored events, p95 is 80 ms.
-With eight readers and 10,000 events, it is 180 ms.
-All responses are correct, and the requests and deployment are otherwise the same.
-The team wants to cap the history at 1,000 events.
-What do the two runs establish, and what do they leave open?
+Suppose the feed meets its goal at every history size the team expects this year.
+The projected cost of keeping the history fits the budget.
+You could keep the current design and record when to reconsider it.
+For example, repeat the check when the largest workspace reaches 10,000 events or when customers start importing old records.
+An import might take you past a year’s expected growth in a morning.
 
-Now suppose eight readers with 1,000 events give a p95 of 105 ms.
-Which combination would you run next to find out whether a larger history can miss the goal even with fewer readers?
-Explain how your conclusion would change if that run passed or failed.
+> **Sustainability angle**
+>
+> Moving the sort into the browser might make the server look more efficient.
+> Count the bytes transferred and the work each reader’s device repeats.
+> How much work would you save across a hundred visits if the server sent only the 20 events each reader needed?
 
-**Check your reasoning:** Try four readers with 10,000 events.
-A miss there shows that eight readers were not necessary for the observed failure.
-A pass would leave the combination of eight readers and the larger history as the only miss in these four runs.
-Neither outcome identifies the slow operation or establishes where to set a permanent cap.
-:::
-::label[two-pressures-change-at-once]
+### Check a decision's reversibility
+
+Some choices need attention before they become expensive to undo.
+Imagine the first task marked `blocked` has just been saved.
+The team discovers a bug and restores the previous release.
+Can that release read the task?
+
+:citet[pokkunuri2019rollback] describes a deployment practice at Amazon: teach readers to understand a new representation before writers start producing it.
+For the tracker, first deploy a version that can safely read blocked tasks while the action to block one remains disabled.
+Check the report and the export script against a sample blocked task.
+Only enable writes once the readers you depend on can cope.
+If you later disable the action, the tasks already marked `blocked` still need a reader that understands them.
+
+That extra release takes time.
+Compare it with the cost of finding and repairing every incompatible record during an incident.
+The same team might reasonably postpone a faster feed and invest in compatibility today.
+
+### Field note — What I keep from a prototype
+
+Each project teaches me something about scalability.
+Sometimes I find a better way to solve a recurring problem and turn it into a building block I can reuse.
+I’ve moved many of my technical decisions into [Vibe Template](https://github.com/bebraw/vibe-template).
+I use Cloudflare because it has the features I need and more than enough capacity for my purposes.
+That leaves me free to concentrate on the parts of the application people see and use.
+
+What I most want to take away from a prototype is a clear idea of what works and what doesn’t.
+Ideally, I can turn what I’ve learned into a specification.
+An agent can help me rebuild an interface from what it sees on screen or by inspecting the source.
+If I want to carry forward the reasons I discarded the other variants, I need to record those too.
+
+Two questions help me decide what to keep.
+Suppose I’m comparing ways to show blocked tasks.
+For **validation**, I might ask someone to use each version to find the tasks that need their help.
+For **verification**, I might check that each version shows every blocked task in a known workspace exactly once.
+All the variants could pass that check while leaving people unsure which tasks need their attention.
+
+For a prototype, learning that distinction might be enough to decide what to try next.
+Before putting the tracker into production, I’d also want to know what happens when two people change a task at once or when the service restarts halfway through a change.
 
 ## Project artifact
 
-For the first version of the course project’s Work Activity Tracker (implementation A), make two predictions.
-What will become difficult first as demand or data grows?
-What will become difficult first as more people change the code?
-For each, say what you expect to see and what would make you revise it. [Establish brief](/project/establish/#analyze-initial-scalability)
+You’ll build the tracker three times.
+As you move from one implementation to the next, ask what you’ve learned about the behavior worth keeping and which technical decisions you’d like to reconsider.
+
+For the first version of the course project’s Work Activity Tracker (implementation A), make two predictions:
+
+1. **Demand or data.** What will become difficult first under a workload change you can repeat in B and C?
+2. **Contributors or change.** Where might a teammate need help to make a change safely?
+   Walk through the change or use a peer review to check your prediction.
+
+Use the [pressure record](/project/procedures/#pressure-record-template) for each.
+State the goal, what changes and what stays fixed.
+Name the suspected limit, its first signal, a possible response and its cost.
+Show the evidence you have, label projections and say what would make you revise your prediction.
+The `blocked` state is an example for discussion.
+You can use the existing transitions in your tracker.
 
 Put both predictions in A’s evidence index, or link to them there.
-Your team submits that index with its [Establish evidence](/project/deadlines/#what-goes-in-each-hand-in).
+See the [Establish brief](/project/establish/#analyze-initial-scalability) and [hand-in instructions](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Summary
 
-A useful scalability claim tells us **whose goal must still hold, what changes and how we’ll check**.
-Performance at today’s workload gives us a starting point.
-To find out how well the system scales, vary the pressure over a stated range and record what you keep fixed.
+Has the tracker scaled well?
+Its feed still opens quickly, but we’d need to check whether readers see the right events and what it costs to serve them.
+The three-week wait for a new state gives us a different question.
+How much of that time went into changing the code, waiting for review or helping customers update their clients?
 
-The four pressures can grow independently.
-An application may cope with more demand and more data while its developers struggle to coordinate more contributors or keep up with changing requirements.
+Demand and data give us ways to investigate the running application.
+Contributors and change give us ways to investigate development.
+A decision can affect both, as we saw when storing a separate feed gave the next developer another copy to keep correct.
 
-When a goal no longer holds, find out what limits the system before choosing a response.
-Repeat the same checks after the change.
-Did the change restore the behavior people depend on, and what did it cost?
+Start with someone’s goal, vary a pressure over a stated range and look for evidence that could change your mind.
+The [next chapter](/chapters/scalable-development/) asks how to check work when an agent can produce changes faster than you can review them.
+[Benchmarking](/chapters/benchmarking/) takes up the corresponding problem for the application: how do you know your measurement tests what you promised?
+
+## References
+
+::bibliography[]

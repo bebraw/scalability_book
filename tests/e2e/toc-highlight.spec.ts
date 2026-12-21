@@ -36,7 +36,7 @@ test("tracks the current section while reading and keeps both lists in reach bes
   await page.evaluate(() =>
     window.scrollTo(0, document.documentElement.scrollHeight),
   );
-  await expect(activeLink).toHaveAttribute("href", "#summary");
+  await expect(activeLink).toHaveAttribute("href", "#references");
   const currentSection = page.locator(".prose #project-artifact");
   await currentSection.evaluate((element) =>
     element.scrollIntoView({ block: "start" }),
