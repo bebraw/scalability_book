@@ -9,24 +9,27 @@ export type Phase = (typeof phases)[number];
 export const legacyRubricVersion = "2026-10-solo-equivalence-v2";
 export const submittedDiaryRubric = "2026-11-individual-evidence-v3";
 export const nineLectureRubric = "2026-12-diary-credit-v4";
-export const rubricVersion = "2026-12-ten-lectures-v5";
+export const tenLectureRubric = "2026-12-ten-lectures-v5";
+export const rubricVersion = "2026-12-project-evidence-v6";
+export const hasTenLectures = (rubric: Course["rubric"]) =>
+  rubric === tenLectureRubric || rubric === rubricVersion;
 export const lectureCount = (rubric: Course["rubric"], phase: Phase) =>
-  rubric === rubricVersion && phase === "compare" ? 4 : 3;
+  hasTenLectures(rubric) && phase === "compare" ? 4 : 3;
 export const totalLectures = (rubric: Course["rubric"]) =>
   phases.reduce((n, phase) => n + lectureCount(rubric, phase), 0);
 export const individualMaximum = (rubric: Course["rubric"], phase: Phase) =>
-  lectureCount(rubric, phase) * 3 + 12;
+  lectureCount(rubric, phase) * 3 + (rubric === rubricVersion ? 0 : 12);
 export const usesCourseMinimum = (rubric: Course["rubric"]) =>
   rubric !== legacyRubricVersion;
 export const individualWorkMinimums = { lectures: 7 } as const;
-export const commonCriteria = [
+const priorCommonCriteria = [
   ["Required behavior and correctness", 6],
   ["Reproducible setup and operation", 4],
   ["Scalability evidence and reasoning", 5],
   ["Architecture and change capacity", 3],
   ["Responsible development workflow", 2],
 ] as const;
-export const phaseCriteria = {
+const priorPhaseCriteria = {
   establish: [
     ["Single-agent workflow and project harness", 4],
     ["Baseline and bounded claims", 4],
@@ -43,6 +46,30 @@ export const phaseCriteria = {
     ["Final engineering judgment", 2],
   ],
 } as const;
+const commonCriteria = [
+  ["Working application", 5],
+  ["Reproducible setup", 2],
+  ["Scalability", 6],
+  ["Architecture", 5],
+  ["Development workflow", 2],
+] as const;
+const phaseCriteria = {
+  establish: [
+    ["Controlled development baseline", 2],
+    ["Baseline and predictions", 5],
+    ["Ownership and reflection", 3],
+  ],
+  challenge: [
+    ["Comparable build", 2],
+    ["Architecture under pressure", 5],
+    ["A–B comparison", 3],
+  ],
+  compare: [
+    ["Fleet and integration", 3],
+    ["Scaling and deployment", 4],
+    ["Final decision", 3],
+  ],
+} as const;
 export const individualCriteria = [
   ["Evidence-based self-assessment", 3],
   ["Useful peer feedback", 3],
@@ -54,7 +81,9 @@ export const lectureCriteria = [
   ["Concrete idea in diary", 1],
   ["Connection to evidence or decision", 1],
 ] as const;
-export function projectCriteria(phase: Phase) {
+export function projectCriteria(phase: Phase, rubric: Course["rubric"]) {
+  if (rubric !== rubricVersion)
+    return [...priorCommonCriteria, ...priorPhaseCriteria[phase]];
   return [...commonCriteria, ...phaseCriteria[phase]];
 }
 export const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -119,6 +148,7 @@ export interface Course {
   name: string;
   rubric:
     | typeof rubricVersion
+    | typeof tenLectureRubric
     | typeof nineLectureRubric
     | typeof submittedDiaryRubric
     | typeof legacyRubricVersion;
@@ -163,6 +193,7 @@ export interface Submission {
   submittedAt: string | null;
 }
 export interface Portfolio {
+  authorship?: string;
   phase: Phase;
   student: string;
   lectures: {
@@ -224,6 +255,8 @@ export interface CourseFile {
   uploadedAt: string;
 }
 export interface Result {
+  provisional?: number;
+  explanation?: string;
   earned: number;
   available: number;
   percentage: number;
@@ -323,6 +356,7 @@ export function calculateResult(
   projects: Grade[],
   individuals: Grade[],
   includeUnpublished = false,
+  final?: { submitted: boolean; decision?: { grade: number; reason: string } },
 ): Result {
   const pending: string[] = [],
     unmet: string[] = [];
@@ -349,8 +383,12 @@ export function calculateResult(
     const projectPoints = project ? sum(project.scores) : null;
     const lecture = individual ? sum(individual.scores.slice(0, offset)) : null;
     const completed = countedLectures(course.rubric, individual, portfolio);
-    const assessment = individual ? sum(individual.scores.slice(offset)) : null;
-    const contribution = individual?.scores[offset + 3] ?? null;
+    const assessment =
+      individual && course.rubric !== rubricVersion
+        ? sum(individual.scores.slice(offset))
+        : null;
+    const contribution =
+      assessment === null ? null : (individual?.scores[offset + 3] ?? null);
     earned += (projectPoints ?? 0) + (lecture ?? 0) + (assessment ?? 0);
     if (projectPoints === null)
       pending.push(`${title(phase)} project assessment`);
@@ -414,31 +452,104 @@ export function calculateResult(
   }
   if (!pending.length && percentage < 50)
     unmet.push("Total below 50% of available points");
+  const provisional = pending.length
+    ? null
+    : unmet.length
+      ? 0
+      : percentage >= 90
+        ? 5
+        : percentage >= 80
+          ? 4
+          : percentage >= 70
+            ? 3
+            : percentage >= 60
+              ? 2
+              : 1;
+  const calibrate = course.rubric === rubricVersion;
+  const options =
+    calibrate && provisional
+      ? calibrationOptions(earned, available, provisional)
+      : [];
+  const decision = final?.decision;
+  const applied =
+    options.length === 2 &&
+    final?.submitted &&
+    decision &&
+    options.includes(decision.grade)
+      ? decision
+      : undefined;
+  if (calibrate) {
+    if (!final?.submitted) pending.push("Final self- and peer-assessment");
+    else if (options.length === 2 && !applied)
+      pending.push("Instructor boundary review");
+  }
   const status = pending.length ? "pending" : unmet.length ? "fail" : "pass";
-  const grade =
-    status === "pending"
-      ? null
-      : status === "fail"
-        ? 0
-        : percentage >= 90
-          ? 5
-          : percentage >= 80
-            ? 4
-            : percentage >= 70
-              ? 3
-              : percentage >= 60
-                ? 2
-                : 1;
   return {
     earned,
     available,
     percentage,
     pending,
     unmet,
-    grade,
+    ...(calibrate && provisional !== null ? { provisional } : {}),
+    ...(applied ? { explanation: applied.reason } : {}),
+    grade: pending.length ? null : (applied?.grade ?? provisional),
     status,
     breakdown,
   };
+}
+export function calibrationOptions(
+  earned: number,
+  available: number,
+  grade: number,
+) {
+  const options = [grade];
+  if (grade > 0)
+    for (const upper of [2, 3, 4, 5]) {
+      const threshold = Math.ceil((available * (upper + 4)) / 10);
+      if (
+        Math.abs(earned - threshold) <= 2 &&
+        (grade === upper || grade === upper - 1)
+      )
+        options.push(grade === upper ? upper - 1 : upper);
+    }
+  return options;
+}
+export const ratingCategories = [
+  "Reliability",
+  "Initiative",
+  "Contribution",
+  "Engineering judgment",
+  "Collaboration",
+] as const;
+export interface FinalAssessment {
+  student: string;
+  proposal: number;
+  self: string;
+  reviews: {
+    student: string;
+    ratings: number[];
+    strength: string;
+    improvement: string;
+  }[];
+}
+export interface Calibration {
+  responseOffered: boolean;
+  student: string;
+  basis: string;
+  grade: number;
+  reason: string;
+}
+export function reviewSubjects(course: Course, student: string) {
+  return [
+    ...new Set([
+      student,
+      ...phases.flatMap(
+        (p) =>
+          course.phases[p].groups.find((g) => g.members.includes(student))
+            ?.members ?? [],
+      ),
+    ]),
+  ];
 }
 // RFC 4180 quoting and spreadsheet formula neutralisation, including leading whitespace.
 export function csvCell(value: unknown) {

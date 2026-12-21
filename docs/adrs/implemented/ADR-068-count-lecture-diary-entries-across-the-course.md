@@ -6,6 +6,8 @@
 
 The submission-only counting rule is superseded by [ADR-083](ADR-083-count-diary-writing-credit.md) for new runs.
 
+Assessment points: **Superseded by [ADR-088](ADR-088-calibrate-individual-grades.md)** from `2026-12-v14`.
+
 ## Context and trigger
 
 When reviewing the welcome slides, the instructor found that a single weak phase could outweigh strong project work.

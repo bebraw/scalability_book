@@ -54,19 +54,19 @@ Teams use the Lecture 9 discussion to prepare for 22 March.
 Use the [welcome deck](slides/lecture-01-orientation.md) for the first 55 minutes and the [scalability deck](slides/lecture-01-what-scalability-means.md) for the remaining 50.
 Protect ten minutes at the end of each for written questions on any topic.
 
-| Minutes | In the room                                                                                                       |
-| ------- | ----------------------------------------------------------------------------------------------------------------- |
-| 0–10    | Introduce Juho and the TAs, then show the spring MyCourses assignments and a prepared diary note.                 |
-| 10–18   | Introduce the tracker and connect each build to what students will learn to measure, explain and decide.          |
-| 18–32   | Show how 156 points map to grades and explain how students assess their own work and give each teammate feedback. |
-| 32–45   | Help students check or join a numbered group in MyCourses, meet teammates or ask staff privately for a match.     |
-| 45–55   | Take general written questions in Lecture Studio.                                                                 |
-| 55–62   | Collect the class word cloud, invite two students to explain a word and save the result.                          |
-| 62–68   | Introduce the book’s definition, then apply it to the running tracker and the team developing it.                 |
-| 68–76   | Use one tracker example each for demand, data, contributor and change pressure.                                   |
-| 76–89   | Run the pipeline demo and ask for a prediction before each change.                                                |
-| 89–95   | Show the first agent brief and ask how students would check a saved workspace after a restart.                    |
-| 95–105  | Take general written questions in Lecture Studio.                                                                 |
+| Minutes | In the room                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------- |
+| 0–10    | Introduce Juho and the TAs, then show the spring MyCourses assignments and a prepared diary note.             |
+| 10–18   | Introduce the tracker and connect each build to what students will learn to measure, explain and decide.      |
+| 18–32   | Show how 120 points map to grades and explain the final self- and peer-assessment and boundary review.        |
+| 32–45   | Help students check or join a numbered group in MyCourses, meet teammates or ask staff privately for a match. |
+| 45–55   | Take general written questions in Lecture Studio.                                                             |
+| 55–62   | Collect the class word cloud, invite two students to explain a word and save the result.                      |
+| 62–68   | Introduce the book’s definition, then apply it to the running tracker and the team developing it.             |
+| 68–76   | Use one tracker example each for demand, data, contributor and change pressure.                               |
+| 76–89   | Run the pipeline demo and ask for a prediction before each change.                                            |
+| 89–95   | Show the first agent brief and ask how students would check a saved workspace after a restart.                |
+| 95–105  | Take general written questions in Lecture Studio.                                                             |
 
 For each deck, turn **Live** on and show the audience link so students can use **Ask a question** as questions occur to them.
 At each Q&A, open **Responses → Questions**, choose **Discuss** to show a question and answer it.
@@ -409,7 +409,7 @@ Entries do not need a rigid lecture template, but prompts can be offered when us
 - What did I personally contribute to or investigate in the current phase?
 - What remains uncertain, and how might I learn more?
 
-In each phase's existing self-assessment, require one consequential decision the student challenged, tested, or reviewed, with an evidence link and outcome, as specified in the [rubric](specifications/grading.md).
+In the final assessment, ask for a decision the student challenged, tested or reviewed, with evidence and the outcome. [Rubric](specifications/grading.md#final-self-and-peer-assessment)
 
 At the end of each phase, students can reflect on the relationship between the group's evidence and their own current understanding.
 This does not require every student to have completed every task.

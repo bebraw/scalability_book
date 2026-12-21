@@ -132,7 +132,7 @@ These outcomes recur across the phases.
 
 Sources: course_plan.md#learning-outcome-alignment
 
-## Slide: Your grade out of 156 points
+## Slide: Your grade out of 120 points
 
 ```yaml
 id: l01-assessment
@@ -143,15 +143,15 @@ source: Grading rubric
 next: l01-grade-scale
 ```
 
-![Of 156 points, three group projects contribute 90, participation and diary 30, and self- and peer-assessment 36.](./assets/lecture-01-points.svg)
+![Of 120 points, three group projects contribute 90 and participation and diary 30.](./assets/lecture-01-points.svg)
 
 Each project is worth 30 points.
-Each phase’s self- and peer-assessment is worth 12.
+The usual pass threshold is 60 points.
 
 <!-- speaker-notes -->
 
 Minutes 18–32 cover points, grades and individual assessment.
-Introduce the three components before explaining the two minimums.
+Introduce the two components before explaining the two minimums.
 
 ## Slide: How do points become a grade?
 
@@ -176,10 +176,10 @@ Once you meet both minimums, use your percentage of available points:
 <!-- speaker-notes -->
 
 Minutes 18–32 cover points, grades and individual assessment.
-The three projects supply 90 points, lecture participation and diaries 30, and self- and peer-assessment 36. Show how 70% earns grade 3 when the student has at least 10/30 on every project and has earned a writing point for each of at least seven distinct lectures.
+The three projects supply 90 points and lecture participation and diaries 30. Show how 70% earns grade 3 when the student has at least 10/30 on every project and has earned a writing point for each of at least seven distinct lectures.
 A concrete idea or a connection to evidence in an entry can count with partial credit.
 Attendance alone supplies no diary entry.
-A weak self- or peer-assessment affects the total through the points earned.
+Final assessment is required for confirmation and carries no points.
 
 Sources: specifications/grading.md#passing-and-final-grade; specifications/grading.md#mandatory-individual-work
 
@@ -194,14 +194,15 @@ source: Grading rubric
 next: l01-formation
 ```
 
-**Your work.** Link one decision you challenged, tested or reviewed.
+**Your work.** Propose grade 1–5 using evidence across all three builds.
+Link one decision you challenged, tested or reviewed.
 What happened?
 
-**Your teammates.** Give each person specific feedback on something you saw them do.
+**Your team.** Rate yourself and each teammate in five categories.
+Give one contribution and one improvement.
 
-In MyCourses, one teammate submits the group project.
-Each of you submits your assessment in the phase’s private portfolio assignment.
-Your instructor uses your portfolio and the project evidence to assign your individual score.
+Submit privately once after Lecture 10 to confirm your grade.
+Within two points of a boundary between passing grades, the instructor reviews the evidence and may choose either adjacent grade.
 
 [Deliverables and deadlines](https://scalableweb.dev/project/deadlines/)
 
@@ -211,7 +212,7 @@ Give one example: a teammate reproduced a duplicate completion, linked the faili
 Explain how to describe that contribution in the private portfolio, including what happened.
 Students supply evidence and feedback, and the instructor assigns the individual result.
 
-Sources: specifications/grading.md#self--and-peer-assessment-12-points-per-phase
+Sources: specifications/grading.md#final-self-and-peer-assessment
 
 ## Slide: Find your project group
 

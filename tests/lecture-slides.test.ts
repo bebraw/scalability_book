@@ -105,10 +105,14 @@ test("the Lecture 1 orientation leads to the chapter and the index retains every
   assert.match(orientation.content, /href="\/diary\/"/);
   assert.match(orientation.content, /self- and peer-assessment/i);
   const gradingSlide = slideSections(orientation.content).find((slide) =>
-    slide.includes("156"),
+    slide.includes("Your grade out of 120 points"),
   );
   assert.ok(gradingSlide, "show the points breakdown");
-  assert.match(gradingSlide, /90.*30.*36/);
+  assert.match(gradingSlide, /90.*30/);
+  assert.match(
+    orientation.content,
+    /within two points of a boundary between passing grades/i,
+  );
   const scaleSlide = slideSections(orientation.content).find((slide) =>
     slide.includes("How do points become a grade?"),
   )!;

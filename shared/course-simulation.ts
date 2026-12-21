@@ -1,4 +1,4 @@
-export const simulationPresetVersion = "2026-10-v2";
+export const simulationPresetVersion = "2026-12-v3";
 export const simulationPresets = [
   "empty",
   "preparation",

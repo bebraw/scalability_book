@@ -136,6 +136,8 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-084](implemented/ADR-084-make-supplied-traces-optional.md)                                     | Make the supplied trace comparison optional while retaining evidence from the team’s own fleet.                                                             |
 | [ADR-085](implemented/ADR-085-review-compare-code-with-a-ta.md)                                     | Retain the frozen Compare submission for TA inspection and limit cross-team reviews to Establish and Challenge.                                             |
 | [ADR-086](implemented/ADR-086-count-any-seven-of-ten-lectures.md)                                   | Count writing credit for any seven of ten lectures, including optional opening and closing reflections.                                                     |
+| [ADR-087](implemented/ADR-087-score-project-evidence.md)                                            | Publish point-by-point project criteria and give more weight to scalability and architecture.                                                               |
+| [ADR-088](implemented/ADR-088-calibrate-individual-grades.md)                                       | Confirm individual grades with a confidential final assessment and review passing grade boundaries.                                                         |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

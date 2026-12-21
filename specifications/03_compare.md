@@ -102,7 +102,7 @@ Identify who would operate and correct the system and the next signal or measure
 Check that a reviewer can run C, follow one fleet correction, compare B and C, reproduce your scaling experiment and find the deployed results and final decision.
 **For Lecture 10**, use the discussion in Lecture 9 to refine your recommendation.
 Submit your final evidence against the frozen revision.
-Each student still submits a private portfolio with self- and teammate assessment.
+Each student submits a private portfolio and the [final self- and peer-assessment](grading.md#final-self-and-peer-assessment) covering all three builds.
 A second debugging finding and a formal model of the development workflow are optional.
 
 [Submission stages](00_introduction.md#submit-each-phase-in-stages) ·

@@ -80,7 +80,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
   )) as Envelope<Submission>;
   const grade = await good(`/${id}/project-grade/establish/group-01`, {
     expected: null,
-    scores: [6, 4, 5, 3, 2, 4, 4, 2],
+    scores: [5, 2, 6, 5, 2, 2, 5, 3],
     missing: false,
     feedback: "Historical project assessment",
     reason: "Assess frozen group evidence",
@@ -88,7 +88,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
   for (const student of course.students.slice(1))
     await good(`/${id}/individual-grade/establish/${student.id}`, {
       expected: null,
-      scores: Array(13).fill(0),
+      scores: Array(9).fill(0),
       missing: true,
       feedback: "Synthetic missing portfolio",
       reason: "Explicit assessment for active student",
@@ -152,7 +152,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
     .filter({ hasText: "Alice Synthetic" });
   await expect(withdrawnRow).toContainText("Withdrawn");
   await expect(withdrawnRow).toContainText("No final grade");
-  await expect(withdrawnRow).not.toContainText("/156");
+  await expect(withdrawnRow).not.toContainText("/120");
   const release = page.locator('form[data-form="publish"]');
   await release
     .getByLabel("Reason for releasing or withdrawing results")

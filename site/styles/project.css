@@ -303,6 +303,13 @@
   display: block;
   scroll-margin-block-start: var(--reading-heading-offset, 6rem);
 }
+/* ScholarMark places the target just below a fourth-level rubric heading. */
+.project-shell[data-project-phase="grading"]
+  .project-prose
+  > b
+  + .semantic-label {
+  scroll-margin-block-start: calc(var(--reading-heading-offset, 6rem) + 2rem);
+}
 .project-shell[data-project-phase="grading"]
   .project-prose
   > table:first-of-type {

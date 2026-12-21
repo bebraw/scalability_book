@@ -281,13 +281,13 @@ test("grading presets exercise frozen evidence, late arrival, withdrawal, stale 
     assert.equal(result(0).grade, 5);
     assert.equal(result(1).status, "pass");
     assert.equal(result(1).grade, 5);
-    assert.equal(result(1).earned, 150);
+    assert.equal(result(1).earned, 114);
     assert.deepEqual(
       result(1).breakdown.map((r: { completed: number }) => r.completed),
       [3, 1, 4],
     );
     assert.equal(result(2).status, "fail");
-    assert.equal(result(2).earned, 132);
+    assert.equal(result(2).earned, 108);
     assert.deepEqual(result(2).unmet, [
       "Diary entries: 6/10; needs 7 across the course",
     ]);
@@ -390,6 +390,10 @@ test("grading presets exercise frozen evidence, late arrival, withdrawal, stale 
     ).state;
     const studentView = await json(await f.api(base));
     assert.equal(studentView.results.length, 1);
+    assert.equal(studentView.finals.length, 1);
+    assert.equal(studentView.finals[0].value.student, course.students[1]!.id);
+    assert.ok(studentView.finals[0].value.reviews.length > 1);
+    assert.deepEqual(studentView.decisions, []);
     assert.deepEqual(studentView.results[0].result, result(1));
     assert.ok(
       studentView.portfolios.every(

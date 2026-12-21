@@ -2,6 +2,51 @@ import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("project specification", () => {
+  test("students can account for every project point and see the previous setup scale", async ({
+    page,
+  }) => {
+    await page.goto("/project/grading/#common-criteria-20-points");
+    const prose = page.locator(".project-prose");
+    const common = prose.getByRole("table").nth(1);
+    await expect(common.locator("tbody tr td:first-child")).toHaveText([
+      "5",
+      "2",
+      "6",
+      "5",
+      "2",
+    ]);
+    await common.getByRole("link", { name: "Reproducible setup" }).click();
+    await expect(
+      prose.getByText(/The reviewer completes those steps after getting help/),
+    ).toBeInViewport();
+    // Setup uses one 0–2 scale. Each other list awards one point per item.
+    expect(
+      await prose
+        .locator("ol")
+        .evaluateAll((lists) => lists.map((list) => list.children.length)),
+    ).toEqual([5, 6, 5, 2, 2, 5, 3, 2, 5, 3, 3, 4, 3]);
+    const example = prose.getByRole("table").nth(2);
+    await expect(example.locator("tbody tr td:nth-child(2)")).toHaveText([
+      "4/5",
+      "1/2",
+      "4/6",
+      "3/5",
+      "2/2",
+      "2/3",
+      "3/4",
+      "2/3",
+    ]);
+    await expect(prose).toContainText("14/20 + 7/10 = 21/30");
+    await page.goto("/project/requirements/2026-12-v13/grading/");
+    await expect(common.locator("tbody tr td:first-child")).toHaveText([
+      "6",
+      "4",
+      "5",
+      "3",
+      "2",
+    ]);
+  });
+
   test("opens spring hand-ins and late deductions from current briefs and keeps them outside earlier editions", async ({
     page,
     request,

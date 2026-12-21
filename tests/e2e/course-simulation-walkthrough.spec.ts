@@ -598,29 +598,28 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           ).toHaveValue("missing");
         }
         await form
-          .getByLabel("Self-assessment:", { exact: false })
-          .fill(
-            "Reproduced the transition/history tests and identified which project requirements this tiny fixture does not cover.",
-          );
-        await form
-          .getByLabel("Private peer feedback:", { exact: false })
-          .fill(
-            `PRIVATE ${student.name} feedback: a teammate explained the guard; I asked them to distinguish observed checks from future pressure experiments.`,
-          );
-        await form
-          .getByLabel("Response to feedback,")
-          .fill(
-            "Keep the snapshot intact, centralize state definitions in a later change, and validate with the same checks.",
-          );
-        await form
-          .getByLabel("One consequential decision you challenged,")
-          .fill(
-            "Challenged the claim that small functional checks establish scalable operation; requested a separate comparable load experiment.",
-          );
+          .getByLabel("Authorship note:")
+          .fill(`PRIVATE ${student.name}: I verified the transition guard.`);
         await saved(
           form.getByRole("button", { name: "Submit portfolio", exact: true }),
           `/portfolio/${phase}/${student.id}`,
         );
+        if (phase === "compare") {
+          await page
+            .getByRole("button", { name: "Final assessment", exact: true })
+            .click();
+          const final = page.locator('form[data-form="final-assessment"]');
+          for (const select of await final.locator("select").all())
+            await select.selectOption("3");
+          for (const area of await final.locator("textarea").all())
+            await area.fill(
+              "Checked the state transition. Add a recovery test next time.",
+            );
+          await saved(
+            final.getByRole("button", { name: "Submit final assessment" }),
+            `/final-assessment/compare/${student.id}`,
+          );
+        }
       }
       await role("Instructor");
       if (phase !== "compare")
@@ -702,12 +701,12 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
       for (const group of ["group-01", "group-02"]) {
         await page.locator("[data-group-select]").selectOption(group);
         const form = page.locator('form[data-form="project-grade"]');
-        for (const [index, value] of [2, 4, 0, 2, 1, 2, 0, 1].entries())
+        for (const [index, value] of [4, 2, 0, 4, 2, 2, 1, 2].entries())
           await form.locator(`[name="score-${index}"]`).fill(String(value));
         await form
           .getByLabel("Criterion reasons, feedback and missing evidence")
           .fill(
-            "Synthetic assessment exercise, 12/30: reproducible small source, limited behavior, no scaling measurements. Criterion scores illustrate workflow rather than a complete assessed project.",
+            "Synthetic assessment exercise, 17/30: reproducible small source, limited behavior, no scaling measurements. Criterion scores illustrate workflow rather than a complete assessed project.",
           );
         await form
           .getByLabel("Assessment record reason")
@@ -726,7 +725,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           `PRIVATE ${student.name}`,
         );
         const form = page.locator('form[data-form="individual-grade"]');
-        const scores = [1, 1, 1, 1, 1, 1, 0, 0, 0, 3, 3, 3, 3];
+        const scores = [1, 1, 1, 1, 1, 1, 0, 0, 0];
         if (phase === "compare") scores.splice(9, 0, 0, 0, 0);
         if (phase === "establish") scores[7] = 1; // Lecture 3: idea without attendance.
         if (index === 1 && phase === "challenge") scores.splice(3, 3, 0, 0, 0);
@@ -737,7 +736,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           .fill(
             index === 1 && phase === "challenge"
               ? "One submitted diary entry in this phase, with live activity evidence."
-              : "Two complete live/remote activities and specific self, peer, reflection and contribution evidence.",
+              : "Two complete live/remote activities.",
           );
         await form
           .getByLabel("Assessment record reason")
@@ -746,6 +745,33 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           form.getByRole("button", { name: "Record assessment", exact: true }),
           `/individual-grade/${phase}/${student.id}`,
         );
+      }
+      if (phase === "compare") {
+        await page
+          .getByRole("button", { name: "Final assessment", exact: true })
+          .click();
+        for (const [index, student] of students.entries()) {
+          await page.locator("[data-student-select]").selectOption(student.id);
+          const form = page.locator('form[data-form="calibration"]');
+          if (index === 1) {
+            await expect(form).toHaveCount(0);
+            continue;
+          }
+          await form
+            .getByLabel("Confirmed grade")
+            .selectOption(index === 0 ? "2" : "1");
+          await form
+            .getByLabel("Explain the evidence")
+            .fill(
+              index === 0
+                ? "The diary and test history corroborate independent diagnosis of a duplicate event."
+                : "The project mark reflects the verified work.",
+            );
+          await saved(
+            form.getByRole("button", { name: "Confirm grade" }),
+            `/calibration/compare/${student.id}`,
+          );
+        }
       }
       await page
         .getByRole("button", { name: "Gradebook", exact: true })
@@ -787,7 +813,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
   expect(grades.name).toBe("SIMULATION-course-grades.csv");
   const csv = grades.bytes.toString("utf8");
   expect(csv).toContain('"environment"');
-  expect(csv).toMatch(/"Simulation","SIM001","Ada Example".*"1","pass"/);
+  expect(csv).toMatch(/"Simulation","SIM001","Ada Example".*"2","pass"/);
   expect(csv).toMatch(/"Simulation","SIM002","Ben Example".*"0","fail"/);
   const complete = await snapshot();
   expect(complete.portfolios).toHaveLength(18);

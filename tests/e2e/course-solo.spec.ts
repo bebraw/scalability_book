@@ -235,55 +235,31 @@ test("solo allocation, independent reviews, reference audits and portfolios work
           .fill("Linked to project evidence");
       }
       await portfolio
-        .getByLabel(
-          "Self-assessment: contributions, commitments, learning and next improvement",
-          { exact: true },
-        )
-        .fill("Specific decisions, commitments and next improvement");
-      await portfolio
-        .getByLabel(
-          "Independent implementation review: evidence, useful feedback and limitations",
-          { exact: true },
-        )
-        .fill(
-          "Reference audit provided actionable findings supported by checks",
-        );
-      await portfolio
-        .getByLabel(
-          "Response to independent feedback, one adjustment and a solo working condition",
-          { exact: true },
-        )
-        .fill(
-          "Responded to reviewer, adjusted one decision and reflected on review capacity",
-        );
-      await portfolio
-        .getByLabel(
-          "One consequential decision you challenged, tested or reviewed: link evidence and explain the outcome",
-          { exact: true },
-        )
-        .fill("Owned the acceptance decision and linked the check");
+        .getByLabel("Authorship note:")
+        .fill("I verified the change against the independent review.");
       await portfolio
         .getByRole("button", { name: "Submit portfolio", exact: true })
         .click();
       await expect(student.locator("[data-course-notice]")).toContainText(
         "Saved.",
       );
+      if (phase === "compare") {
+        await student
+          .getByRole("button", { name: "Final assessment", exact: true })
+          .click();
+        await expect(
+          student.locator('form[data-form="final-assessment"] fieldset'),
+        ).toHaveCount(1);
+      }
       await page
         .getByRole("button", { name: "Private portfolios", exact: true })
         .click();
       await page
         .getByRole("button", { name: "Refresh records", exact: true })
         .click();
-      await expect(
-        page.getByLabel("Useful independent implementation review score", {
-          exact: true,
-        }),
-      ).toBeVisible();
       const individual = page.locator('form[data-form="individual-grade"]');
-      for (let i = 0; i < count * 3 + 4; i++)
-        await individual
-          .locator(`[name="score-${i}"]`)
-          .fill(i < count * 3 ? "1" : "3");
+      for (let i = 0; i < count * 3; i++)
+        await individual.locator(`[name="score-${i}"]`).fill("1");
       await individual
         .getByLabel("Criterion reasons, feedback and missing evidence", {
           exact: true,
@@ -314,7 +290,7 @@ test("solo allocation, independent reviews, reference audits and portfolios work
       expect(
         snapshot.individuals.find((r: any) => r.value.phase === phase).value
           .scores,
-      ).toHaveLength(count * 3 + 4);
+      ).toHaveLength(count * 3);
     }
   } finally {
     await context.close();

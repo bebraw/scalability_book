@@ -200,12 +200,26 @@ test("final evidence preserves the frozen implementation, hides drafts/attachmen
   const upload = await f.upload("establish", "evidence", alice, during);
   assert.equal(upload.status, 201);
   const file = (await upload.json()) as Envelope<CourseFile>;
+  const overSetup = await f.request(
+    `/${f.id}/project-grade/establish/red`,
+    "PUT",
+    {
+      expected: null,
+      scores: [5, 3, 5, 5, 2, 2, 5, 3],
+      missing: false,
+      feedback: "Thirty points but setup exceeds the criterion maximum.",
+      reason: "Verify the setup cap",
+    },
+    teacher,
+    during,
+  );
+  assert.equal(overSetup.status, 400);
   await f.good(
     `/${f.id}/project-grade/establish/red`,
     "PUT",
     {
       expected: null,
-      scores: [6, 4, 5, 3, 2, 4, 4, 2],
+      scores: [5, 2, 6, 5, 2, 2, 5, 3],
       feedback: "Assessed initial evidence",
       missing: false,
       reason: "Initial assessment",

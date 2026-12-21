@@ -218,7 +218,8 @@ Check that staff can open any links outside your vault.
 To collect passages as you go, select text in a lecture note or its linked exercise note, open the command palette with **Ctrl+P** or **Cmd+P**, and choose **Course diary: Prepare portfolio excerpt**.
 If the plugin cannot identify a single lecture, choose one when prompted.
 Review the selected text and choose **Add to private draft** to keep it in a file such as **Portfolio - Establish** in your vault.
-Check what the phase requires for participation, self-assessment, feedback and a decision you influenced. [Assessment rubric](/project/grading/)
+Include participation evidence and an authorship note.
+After Lecture 10, submit one [final assessment](/project/grading/#final-self-and-peer-assessment) covering all three phases.
 
 Before submitting each private phase portfolio, add a short **Authorship** note.
 Say what you observed, wrote or decided yourself, how AI contributed if you used it, and what you checked or changed.

@@ -23,15 +23,23 @@ Submit diary entries as text only.
 You can copy an excerpt from your notes.
 Use source links that staff can open outside your vault. [Portfolio preparation guide](/diary/#prepare-material-for-your-portfolio)
 
-## Look back across the phase
+## Final assessment · Compare only
 
-- **Self-assessment.** What did you contribute, which commitments did you meet or miss, and what will you improve?
-- **Feedback.** What specific feedback would you give each teammate?
-  On the approved solo route, use evidence and limitations from the independent implementation review.
-- **Response.** What adjustment did you make after feedback?
-  Name one team or solo working condition that affected the result.
-- **A decision you influenced.** Which consequential decision did you challenge, test or review?
-  Link the evidence and explain the outcome.
+After Lecture 10, use your notes across A, B and C to propose a grade from 1 to 5.
+What changed your thinking?
+Which decision did you check, and how did your work affect the outcome?
+Link evidence and explain what you would change next time.
+
+Copy this line for yourself and each teammate.
+Use the [rating scale and questions](/project/grading/#final-self-and-peer-assessment).
+Use 0 for insufficient information and 3 for meeting expectations.
+
+- Name: … · Reliability: … · Initiative: … · Contribution: … · Engineering judgment: … · Collaboration: …
+- Most valuable contribution: …
+- One improvement: …
+
+For solo work, describe the independent review and how you responded.
+This confidential assessment is required for grade confirmation and earns no points.
 
 ## Authorship
 
@@ -44,4 +52,5 @@ If you prepared a particular entry differently, identify it in the note or expla
 ## Submit your selections
 
 **Aalto, spring 2027.** In CS-E4770, open the individual portfolio assignment for Establish, Challenge or Compare using the name published on the course page.
-Submit your selected entries and confidential peer feedback by the individual deadline and check the submission status there. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+Submit your selected entries and authorship note by the individual deadline and check the submission status there.
+Submit the final assessment once alongside Compare by 24 March at 23:59 Helsinki time. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)

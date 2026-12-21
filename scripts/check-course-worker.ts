@@ -344,7 +344,7 @@ const project = await call<Envelope>(
   "PUT",
   {
     expected: null,
-    scores: [6, 4, 5, 3, 2, 4, 4, 2],
+    scores: [5, 2, 6, 5, 2, 2, 5, 3],
     missing: false,
     feedback: "Checked against frozen archive and response",
     reason: "Storage smoke assessment",

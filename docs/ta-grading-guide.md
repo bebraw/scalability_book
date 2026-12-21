@@ -9,45 +9,45 @@ Keep student work, scores and feedback in MyCourses.
 Start at the frozen revision and its evidence index.
 Use the five common rows and the three rows for the current phase.
 In MyCourses, set the group assignment maximum to **30**, choose **Rubric** and create levels from zero through each row’s maximum.
-Use the rubric’s full-credit descriptions and agree on examples of partial credit before the first marking round.
+Use the [numbered items](../specifications/grading.md#common-criteria-20-points) as the scoring key.
+Award one whole point per verified item and add the points in that row.
+Items are independent.
+For setup, choose a single level: 2 for independent setup, 1 for success with help, 0 if the reviewer cannot complete setup.
+Distinguish a check that reports a defect from an inability to run the check.
+Score other verifiable evidence even if setup fails.
+Before marking, have each TA independently score the [worked Compare example](../specifications/grading.md#a-worked-compare-score) and discuss any differences.
 Reuse the common rows in B and C.
 
-| Criterion            |    Max | Look for                                                          |
-| -------------------- | -----: | ----------------------------------------------------------------- |
-| Working application  |      6 | Walkthrough, invalid action, restart and known gaps               |
-| Reproducible setup   |      4 | Fresh checkout, demo data and working checks                      |
-| Scalability          |      5 | Measured boundary, workload and a claim the results support       |
-| Architecture         |      3 | One traceable change, state owner and consequences                |
-| Development workflow |      2 | Agent work, failures, human corrections, acceptance and resources |
-| **Common subtotal**  | **20** |                                                                   |
+| Criterion            |    Max | Look for                                                                              |
+| -------------------- | -----: | ------------------------------------------------------------------------------------- |
+| Working application  |      5 | Creation, transitions, history and filters, summary and restart, invalid actions      |
+| Reproducible setup   |      2 | Clean copy, demo data and runnable checks                                             |
+| Scalability          |      6 | Measurement design (2), observations (2), interpretation (2)                          |
+| Architecture         |      5 | Responsibilities and state (2), choice and alternative (2), change under pressure (1) |
+| Development workflow |      2 | Traceable work and resources (1), human verification and acceptance (1)               |
+| **Common subtotal**  | **20** |                                                                                       |
 
-| Phase | Criterion                   | Max | Look for                                                                                                       |
-| ----- | --------------------------- | --: | -------------------------------------------------------------------------------------------------------------- |
-| A     | Workflow and setup          |   4 | One large-model agent, repeatable steps and manual work                                                        |
-| A     | Baseline and predictions    |   4 | Repeatable load and pressure, runtime and contributor predictions                                              |
-| A     | Ownership and reflection    |   2 | Ownership card and plausible explanations for the result                                                       |
-| B     | Comparable build            |   3 | Fresh small-model build, same behavior and declared differences                                                |
-| B     | Architecture under pressure |   5 | Hypothesis, pressure and recovery or correctness checks, Little’s Law, ownership, reviews and friction finding |
-| B     | A–B comparison              |   2 | Evidence from both builds, another explanation and uncertainty                                                 |
-| C     | Fleet and integration       |   3 | Handoff, checked correction, acceptance and measured cost against B                                            |
-| C     | Scaling and deployment      |   5 | Prediction, before and after, new failure or recovery check and deployed rerun                                 |
-| C     | Final decision              |   2 | Evidence matrix, rejected alternative and what would change the decision                                       |
+| Phase | Criterion                       | Max | Look for                                                                                                    |
+| ----- | ------------------------------- | --: | ----------------------------------------------------------------------------------------------------------- |
+| A     | Controlled development baseline |   2 | Single-agent conditions, starter and manual changes                                                         |
+| A     | Baseline and predictions        |   5 | Repeatable pressure, two predictions and two responses with costs                                           |
+| A     | Ownership and reflection        |   3 | Workflow promise and check, model behavior, other influences                                                |
+| B     | Comparable build                |   2 | Fresh single-agent build, matched checks and conditions                                                     |
+| B     | Architecture under pressure     |   5 | Prediction, repeated pressure, correctness or recovery, Little’s Law, development bottleneck                |
+| B     | A–B comparison                  |   3 | Evidence from both builds, competing explanations, lesson from the unfamiliar build                         |
+| C     | Fleet and integration           |   3 | Handoff, checked correction and acceptance, comparison with B                                               |
+| C     | Scaling and deployment          |   4 | Model prediction, matched experiment, new failure or recovery check, deployed rerun                         |
+| C     | Final decision                  |   3 | Evidence matrix, justified choice and rejected alternative, operational responsibility and decision trigger |
 
 Give each team one specific observation and one useful next check.
 For example: “Your cache cut database reads, but the measured p95 stayed flat.
 Trace the slow requests before claiming that users saw a faster feed.”
-Explain deductions beside the affected criteria.
+Explain missing points by item number, for example “Scalability 4/6: items 4 and 6 lack timeout totals and a limit on the claim.”
+Use a shared result for different questions.
+Do not penalize the same setup problem again under the development baseline.
 Keep individual comments private.
 
 ## Private portfolio · mark once per student
-
-| Criterion                                  |    Max | Look for                                                                                |
-| ------------------------------------------ | -----: | --------------------------------------------------------------------------------------- |
-| Self-assessment                            |      3 | Contribution, decision, learning and improvement                                        |
-| Peer feedback                              |      3 | Specific observations about each teammate’s work                                        |
-| Response and reflection                    |      3 | Agreement or disagreement, working conditions and an adjustment                         |
-| Reliable contribution and shared ownership |      3 | Commitments, review and acceptance supported by project history and peer reports        |
-| **Assessment subtotal**                    | **12** | Use [solo equivalents](../specifications/solo.md#individual-assessment) where approved. |
 
 For each of Lectures 1–10, award one point for live participation or the announced remote equivalent.
 Award the two writing points independently: one for a specific idea, observation, question or expectation and one for explaining its significance for understanding or a decision.
@@ -61,6 +61,32 @@ Now I’d check whether the queue is at the database before buying capacity” c
 
 Use the [learning diary example](../specifications/learning_diary.md#what-does-a-useful-entry-look-like) to discuss how to award the two writing points before marking.
 
+## Grade confirmation
+
+Collect one private [final assessment](../specifications/grading.md#final-self-and-peer-assessment) per student alongside Compare.
+Use the same questions and 0–5 anchors for self and teammates across all three builds.
+For [solo work](../specifications/solo.md#individual-assessment), use independent feedback and the student's response.
+Keep ratings and names out of group feedback and grade exports.
+
+1. Check for a proposed grade, rationale and reports on the student and each teammate.
+   Treat 0 as unknown.
+   Offer completion for missing work and leave that student's final grade pending.
+   Never withhold another student's grade for a missing peer report.
+2. Calculate the provisional grade after deductions.
+   Check all three minima.
+   Correct marking errors separately and record the reason.
+3. For passing results in 70–74, 82–86, 94–98 or 106–110, ask the instructor to review the boundary.
+   For adjusted maxima, use ±2 points around the first integer reaching 60%, 70%, 80% or 90%.
+4. Check specific claims against the diary, project history and TA observations.
+   Never average ratings.
+   If evidence is weak or conflicting, retain the provisional grade.
+   Give the student a chance to answer any adverse evidence before lowering a grade.
+5. Record the decision and supporting evidence privately.
+   Keep the grade or move across that boundary by one grade.
+   Leave points intact.
+   Explain the decision to the student without quoting confidential reports or naming reviewers.
+   Revisit the decision if evidence changes.
+
 ## MyCourses gradebook setup
 
 Use numeric grade items.
@@ -72,7 +98,6 @@ A formula can treat a blank as zero.
 | Suggested IDs      | Enter once                                           | Use                                                        |
 | ------------------ | ---------------------------------------------------- | ---------------------------------------------------------- |
 | `A`, `B`, `C`      | Raw project marks, each out of 30                    | Apply the same mark to the team members for that phase.    |
-| `IA`, `IB`, `IC`   | Private assessments, each out of 12                  | Individual points                                          |
 | `L1` through `L10` | Lecture points, each out of 3                        | Individual points                                          |
 | `D1` through `D10` | Diary earned at least one point: 1 or 0              | Exclude participation and use this flag for counting only. |
 | `PA`, `PB`, `PC`   | Confirmed deductions per student and phase, each 0–6 | Subtract once from course points.                          |
@@ -82,9 +107,10 @@ Deduct two points per started 24 hours.
 Combine the team deductions (source, final evidence and, in A and B only, peer review) and the student’s portfolio deduction, capped at six per phase.
 Apply the project minimum to the raw mark.
 
-### Calculation templates for the standard 156-point route
+### Calculation templates for the standard 120-point route
 
-Create separate calculated items for `Entries` (maximum 10), `Points` (maximum 156) and the final grade (maximum 5).
+Create separate calculated items for `Entries` (maximum 10), `Points` (maximum 120) and the provisional grade (maximum 5).
+Keep a separate manual confirmed grade out of 5 for release and export after the checks above.
 Use explicit formulas so helper items do not add extra points to the total.
 Rehearse these in the course workspace before release; argument separators depend on language settings.
 
@@ -97,13 +123,13 @@ Rehearse these in the course workspace before release; argument separators depen
 **Points**
 
 ```text
-=[[A]]+[[B]]+[[C]]+[[IA]]+[[IB]]+[[IC]]+[[L1]]+[[L2]]+[[L3]]+[[L4]]+[[L5]]+[[L6]]+[[L7]]+[[L8]]+[[L9]]+[[L10]]-[[PA]]-[[PB]]-[[PC]]
+=[[A]]+[[B]]+[[C]]+[[L1]]+[[L2]]+[[L3]]+[[L4]]+[[L5]]+[[L6]]+[[L7]]+[[L8]]+[[L9]]+[[L10]]-[[PA]]-[[PB]]-[[PC]]
 ```
 
-**Final grade**
+**Provisional grade**
 
 ```text
-=if(min([[A]],[[B]],[[C]])<10,0,if([[Entries]]<7,0,if([[Points]]*100>=156*90,5,if([[Points]]*100>=156*80,4,if([[Points]]*100>=156*70,3,if([[Points]]*100>=156*60,2,if([[Points]]*100>=156*50,1,0)))))))
+=if(min([[A]],[[B]],[[C]])<10,0,if([[Entries]]<7,0,if([[Points]]*100>=120*90,5,if([[Points]]*100>=120*80,4,if([[Points]]*100>=120*70,3,if([[Points]]*100>=120*60,2,if([[Points]]*100>=120*50,1,0)))))))
 ```
 
 ### Rehearsal cases
@@ -113,14 +139,14 @@ Check the student view for privacy and confirm the group mark reaches every inte
 
 | Case                                                                                                         | Expected result                                                     |
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| All projects at least 10, seven qualifying entries, 77 points after deductions                               | Fail; below 50%                                                     |
-| Same conditions, 78 points and entries for Lectures 2–8 only                                                 | Grade 1                                                             |
+| All projects at least 10, seven qualifying entries, 59 points after deductions                               | Fail; below 50%                                                     |
+| Same conditions, 60 points and entries for Lectures 2–8 only                                                 | Grade 1                                                             |
 | Seven entries submitted, six earn diary points and the seventh earns only participation                      | Fail; six qualifying entries                                        |
-| Seven entries including Lecture 10 each earn one diary point, all projects at least 10 and 78 points overall | Grade 1 even if the student missed those live sessions              |
-| 120 points, six entries                                                                                      | Fail; diary minimum                                                 |
-| 120 points, nine entries, B scored 9                                                                         | Fail; project minimum                                               |
+| Seven entries including Lecture 10 each earn one diary point, all projects at least 10 and 60 points overall | Grade 1 even if the student missed those live sessions              |
+| 100 points, six entries                                                                                      | Fail; diary minimum                                                 |
+| 90 points, nine entries, B scored 9                                                                          | Fail; project minimum                                               |
 | A scored 10, its team review was 26 hours late and the student’s portfolio was three hours late              | A still meets its minimum; deduct six course points for that phase. |
-| All minima met, 140 then 141 points                                                                          | Grades 4 then 5                                                     |
+| All minima met, 107 then 108 points                                                                          | Provisional grades 4 then 5; review both before release             |
 | Mark missing, extension unresolved or individual minimum or denominator adjusted                             | Hold for instructor review.                                         |
 
 [Aalto: assignment rubrics](https://www.aalto.fi/en/services/mycourses-assignment-activity) · [Aalto: calculations and Sisu export](https://www.aalto.fi/en/services/mycourses-grading)

@@ -196,7 +196,7 @@ Run it if feasible and label any projection.
 **After the freeze.** Review the assigned revision.
 Add the review evidence, your response to the review of A, and the completed index to the same group record by the evidence deadline.
 
-**Individual.** Submit your lecture diaries and self- and peer-assessment in your private portfolio by its published deadline.
+**Individual.** Submit your diary entries, participation evidence and authorship note in your private portfolio by its published deadline.
 
 [Establish checklist](https://scalableweb.dev/project/establish/) · [Submission stages](https://scalableweb.dev/project/deadlines/#what-goes-in-each-hand-in)
 

@@ -57,16 +57,12 @@ Link the feedback and your response in your phase evidence index.
 Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) and the [lecture and diary requirements](grading.md#mandatory-individual-work).
 The instructor discussion does not automatically count as a lecture activity.
 
-For the **12 individual assessment points per phase**, use these four criteria in place of the team questions.
-Each is worth up to **3 points**.
-
-- **Self-assessment.** Which commitments did you keep or miss?
-  Link a decision you made, explain what you learned and name one improvement.
-- **Independent review.** What could the authors do with your findings?
-  Show what you checked and where your evidence runs out.
-- **Response and reflection.** What did you adjust after feedback?
-  Explain how one condition of working alone affected the outcome.
-- **Ownership.** Use the project history, checks and instructor discussion to explain the work you accepted and why you took responsibility for it.
+Complete the same [final assessment](grading.md#final-self-and-peer-assessment) once after Lecture 10.
+Propose a grade and rate yourself.
+Rate teammates only for phases in which you worked with them.
+Use 0 for categories you could not observe.
+For solo work, link your independent review, describe how you responded to human feedback and explain a decision you checked and accepted.
+The same grade boundaries and confirmation rules apply.
 
 Draw conclusions about your own engineering and how you coordinated agents.
 This work cannot establish how you would collaborate with human teammates.

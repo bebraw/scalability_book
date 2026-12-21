@@ -208,11 +208,8 @@ test("instructor manages a run; student submits privately; rubric grading and re
       .fill("Connected the idea to our workload baseline.");
   }
   await portfolio
-    .getByLabel("Self-assessment:", { exact: false })
-    .fill("I reviewed the acceptance contract and investigated a defect.");
-  await portfolio
-    .getByLabel("Private peer feedback:", { exact: false })
-    .fill("CONFIDENTIAL PORTFOLIO: specific feedback for Bob.");
+    .getByLabel("Authorship note:")
+    .fill("CONFIDENTIAL PORTFOLIO: I checked the workload myself.");
   await portfolio
     .getByRole("button", { name: "Submit portfolio", exact: true })
     .click();
@@ -239,7 +236,14 @@ test("instructor manages a run; student submits privately; rubric grading and re
     .getByRole("button", { name: "Group submission", exact: true })
     .click();
   const projectGrade = page.locator('form[data-form="project-grade"]');
-  const projectMax = [6, 4, 5, 3, 2, 4, 4, 2];
+  const projectMax = [5, 2, 6, 5, 2, 2, 5, 3];
+  await expect(
+    projectGrade.getByLabel("Reproducible setup score"),
+  ).toHaveAttribute("max", "2");
+  await expect(projectGrade.getByLabel("Architecture score")).toHaveAttribute(
+    "max",
+    "5",
+  );
   for (let i = 0; i < projectMax.length; i++)
     await projectGrade
       .locator(`[name="score-${i}"]`)
@@ -263,7 +267,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
     "CONFIDENTIAL PORTFOLIO",
   );
   const individualGrade = page.locator('form[data-form="individual-grade"]');
-  const individualScores = [1, 1, 1, 1, 1, 1, 0, 0, 0, 2, 1, 0, 0];
+  const individualScores = [1, 1, 1, 1, 1, 1, 0, 0, 0];
   for (let i = 0; i < individualScores.length; i++)
     await individualGrade
       .locator(`[name="score-${i}"]`)
@@ -271,7 +275,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
   await individualGrade
     .getByLabel("Criterion reasons, feedback and missing evidence")
     .fill(
-      "Two complete lecture activities, a self-assessment and peer feedback. No evidence for the remaining criteria.",
+      "Two complete lecture activities. No evidence for the remaining criteria.",
     );
   await individualGrade
     .getByLabel("Assessment record reason")
@@ -281,7 +285,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
     .click();
   await expect(page.locator("[data-course-notice]")).toContainText("Saved.");
   await page.getByRole("button", { name: "Gradebook", exact: true }).click();
-  await expect(page.getByRole("table").first()).toContainText("39/156");
+  await expect(page.getByRole("table").first()).toContainText("36/120");
   const release = page.locator('form[data-form="publish"]');
   await release
     .getByLabel("Reason for releasing or withdrawing results")
@@ -315,7 +319,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
     .click();
   await page.locator("[data-student-select]").selectOption("github:3");
   const missingIndividual = page.locator('form[data-form="individual-grade"]');
-  for (let i = 0; i < 13; i++)
+  for (let i = 0; i < 9; i++)
     await missingIndividual.locator(`[name="score-${i}"]`).fill("0");
   await missingIndividual.getByLabel("Explicitly record missing work").check();
   await missingIndividual
@@ -349,12 +353,12 @@ test("instructor manages a run; student submits privately; rubric grading and re
   );
   await expect(diaryMinimum).toHaveValue("7");
   await expect(
-    arrangement.getByLabel("Compare available individual points (1–24)"),
-  ).toHaveValue("24");
+    arrangement.getByLabel("Compare available individual points (1–12)"),
+  ).toHaveValue("12");
   await diaryMinimum.fill("6");
   await arrangement
-    .getByLabel("Challenge available individual points (1–21)")
-    .fill("20");
+    .getByLabel("Challenge available individual points (1–9)")
+    .fill("8");
   await arrangement
     .getByLabel("Approved arrangement, replacement activity and reason")
     .fill("Private attendance adjustment for the synthetic student.");
@@ -373,10 +377,8 @@ test("instructor manages a run; student submits privately; rubric grading and re
     "30",
     "6 /9",
     "2 /3",
-    "3",
-    "0",
   ]);
-  await expect(student.locator(".course-score")).toContainText("/ 155");
+  await expect(student.locator(".course-score")).toContainText("/ 119");
   await expect(student.locator("[data-course-content]")).toContainText(
     "Private attendance adjustment",
   );
@@ -385,7 +387,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
     .click();
   await expect(
     student.getByRole("table", { name: "Individual criterion scores" }),
-  ).toContainText("Reliable contribution and shared ownership");
+  ).toContainText("Lecture 3: Significance for understanding or decisions");
   await student
     .getByText("Establish private assessment", { exact: true })
     .click();

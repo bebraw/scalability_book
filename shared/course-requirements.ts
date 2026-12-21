@@ -1,6 +1,7 @@
 import {
   legacyRubricVersion,
   rubricVersion,
+  tenLectureRubric,
   nineLectureRubric,
   submittedDiaryRubric,
   type Course,
@@ -8,7 +9,7 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v13";
+export const requirementVersion = "2026-12-v14";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -535,7 +536,7 @@ const soloGuideChecklist = {
 const teamReviewEntries = soloGuideChecklist.common.filter(
   (item) => item.id === "audit-response",
 );
-export const requirementEditions = {
+const earlierEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
   "2026-11-v2": novemberChecklist,
@@ -555,10 +556,10 @@ export const requirementEditions = {
     textDiary: true,
     rubric: nineLectureRubric,
   },
-  [requirementVersion]: {
+  "2026-12-v13": {
     ...soloGuideChecklist,
     textDiary: true,
-    rubric: rubricVersion,
+    rubric: tenLectureRubric,
     taInspectsCompare: true,
     common: soloGuideChecklist.common
       .filter((item) => item.id !== "audit-response")
@@ -580,6 +581,13 @@ export const requirementEditions = {
     },
   },
 } as const;
+export const requirementEditions = {
+  ...earlierEditions,
+  [requirementVersion]: {
+    ...earlierEditions["2026-12-v13"],
+    rubric: rubricVersion,
+  },
+} as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function usesPeerReview(course: RunEdition) {
   return "adrReview" in requirementsFor(course);
@@ -594,11 +602,13 @@ export function requirementsFor(course: RunEdition) {
     course.requirements ??
     (course.rubric === rubricVersion
       ? requirementVersion
-      : course.rubric === nineLectureRubric
-        ? "2026-12-v12"
-        : course.rubric === legacyRubricVersion
-          ? "2026-11-v1"
-          : "2026-11-v2");
+      : course.rubric === tenLectureRubric
+        ? "2026-12-v13"
+        : course.rubric === nineLectureRubric
+          ? "2026-12-v12"
+          : course.rubric === legacyRubricVersion
+            ? "2026-11-v1"
+            : "2026-11-v2");
   const edition =
     requirementEditions[version as keyof typeof requirementEditions];
   if (!edition) throw new Error(`Unsupported requirement edition: ${version}`);

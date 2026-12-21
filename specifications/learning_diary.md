@@ -73,7 +73,8 @@ Submit one private portfolio at the end of each phase:
 - **Compare:** Lectures 7–10, including the closing reflection if you choose it.
 
 Label each passage with its course lecture number.
-Include your participation evidence, confidential [self- and peer-assessment](grading.md#self-and-peer-assessment-12-points-per-phase) and a short [authorship note](project_procedures.md#authorship).
+Include your participation evidence and a short [authorship note](project_procedures.md#authorship).
+After Lecture 10, submit your [final self- and peer-assessment](grading.md#final-self-and-peer-assessment) privately alongside your Compare portfolio.
 Use the individual assignment for your phase.
 Check that the submission went through and keep the rest of your diary private.
 

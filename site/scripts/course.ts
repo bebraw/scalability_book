@@ -1,4 +1,10 @@
 import { e, option, field, input, localDate } from "./course-ui.ts";
+import { finalForm, finalPayload, finalReview } from "./course-final.ts";
+import {
+  rubricVersion,
+  type FinalAssessment,
+  type Calibration,
+} from "../../shared/course.ts";
 import {
   requirementUrl,
   hasCrossTeamReview,
@@ -78,7 +84,7 @@ import {
   totalLectures,
   nineLectureRubric,
   emptyPortfolio,
-  rubricVersion,
+  hasTenLectures,
   usesCourseMinimum,
   individualWorkMinimums,
   adjustmentFor,
@@ -109,7 +115,9 @@ interface View {
   individuals: Envelope<Grade>[];
   files: Envelope<CourseFile>[];
   agreements: Envelope<WorkingAgreement>[];
-  results: { student: Student; result: Result }[];
+  finals: Envelope<FinalAssessment>[];
+  decisions: Envelope<Calibration>[];
+  results: { student: Student; result: Result; basis?: string }[];
 }
 interface Listing {
   canCreate: boolean;
@@ -268,6 +276,9 @@ function header() {
     ...(!view!.staff ? [["formation", "Groups"]] : []),
     ["submission", "Group submission"],
     ["portfolio", view!.staff ? "Private portfolios" : "My portfolio"],
+    ...(course.rubric === rubricVersion && phase === "compare"
+      ? [["final", "Final assessment"]]
+      : []),
     ...(hasCrossTeamReview(course, phase)
       ? [["audit", "Peer review"]]
       : soloGroup(course, phase, selectedGroup)
@@ -294,6 +305,7 @@ function resultMarkup(result: Result, student: string) {
     return '<aside class="course-note"><strong>Withdrawn · no final grade</strong><p>Saved evidence and assessment history are retained. This enrollment is excluded from grading and result-release requirements.</p></aside>';
   const course = view!.config.value;
   const courseWide = usesCourseMinimum(course.rubric);
+  const calibrated = course.rubric === rubricVersion;
   const entries = result.breakdown.reduce(
     (total, row) => total + (row.completed ?? 0),
     0,
@@ -302,10 +314,10 @@ function resultMarkup(result: Result, student: string) {
     adjustmentFor(course, student, phase)?.lectureMinimum ??
     individualWorkMinimums.lectures;
   const requirements = courseWide
-    ? `<strong>Diary entries counted so far: ${entries} of ${totalLectures(course.rubric)}.</strong> ${course.rubric === rubricVersion || course.rubric === nineLectureRubric ? "Each entry needs a point for the idea or connection. " : ""}You need ${minimum} across the course, at least 10/30 on each project and 50% of available points. Self- and peer-assessment earns up to 36 points toward your total.`
+    ? `<strong>Diary entries counted so far: ${entries} of ${totalLectures(course.rubric)}.</strong> ${hasTenLectures(course.rubric) || course.rubric === nineLectureRubric ? "Each entry needs a point for the idea or connection. " : ""}You need ${minimum} across the course, at least 10/30 on each project and 50% of available points. ${calibrated ? "Grade confirmation requires the confidential assessment in Compare → Final assessment." : "Self- and peer-assessment earns up to 36 points toward your total."}`
     : "<strong>Each phase requires</strong> 10 project points, two complete lecture activities, a submitted individual assessment earning 6 points, and 1 contribution point. Approved arrangements appear below.";
-  return `<div class="course-result"><div><span class="course-score">${result.earned}<small> / ${result.available}</small></span><p>${result.percentage.toFixed(1)}% · ${result.status === "pending" ? "Assessment pending" : result.status === "fail" ? "Passing requirements unmet" : `Grade ${result.grade}`}</p></div><div><p>${requirements}</p>${result.pending.length ? `<p class="course-muted">Pending: ${e(result.pending.join("; "))}.</p>` : ""}${result.unmet.length ? `<ul class="course-unmet">${result.unmet.map((s) => `<li>${e(s)}</li>`).join("")}</ul>` : ""}</div></div>
-  <div class="course-table-scroll" tabindex="0" role="region" aria-label="Scrollable assessment table"><table class="course-table"><caption>Points and mandatory work by phase</caption><thead><tr><th>Phase</th><th>Project /30</th><th>Lecture points</th><th>${courseWide ? "Diary entries" : "Complete"}</th><th>Assessment /12</th><th>Contribution /3</th></tr></thead><tbody>${result.breakdown.map((b) => `<tr><th>${title(b.phase)}${!b.published ? " · unreleased" : ""}</th><td>${b.project ?? "Pending"}</td><td>${b.lecture ?? "Pending"} /${lectureCount(course.rubric, b.phase) * 3}</td><td>${b.completed ?? "Pending"} /${lectureCount(course.rubric, b.phase)}</td><td>${b.assessment ?? "Pending"}</td><td>${b.contribution ?? "Pending"}</td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="course-result"><div><span class="course-score">${result.earned}<small> / ${result.available}</small></span><p>${result.percentage.toFixed(1)}% · ${result.status === "pending" ? "Assessment pending" : result.status === "fail" ? "Passing requirements unmet" : `Grade ${result.grade}`}</p></div><div><p>${requirements}</p>${result.provisional !== undefined ? `<p>Provisional grade: ${result.provisional}. ${e(result.explanation ?? "")}</p>` : ""}${result.pending.length ? `<p class="course-muted">Pending: ${e(result.pending.join("; "))}.</p>` : ""}${result.unmet.length ? `<ul class="course-unmet">${result.unmet.map((s) => `<li>${e(s)}</li>`).join("")}</ul>` : ""}</div></div>
+  <div class="course-table-scroll" tabindex="0" role="region" aria-label="Scrollable assessment table"><table class="course-table"><caption>Points and mandatory work by phase</caption><thead><tr><th>Phase</th><th>Project /30</th><th>Lecture points</th><th>${courseWide ? "Diary entries" : "Complete"}</th>${calibrated ? "" : `<th>Assessment /12</th><th>Contribution /3</th>`}</tr></thead><tbody>${result.breakdown.map((b) => `<tr><th>${title(b.phase)}${!b.published ? " · unreleased" : ""}</th><td>${b.project ?? "Pending"}</td><td>${b.lecture ?? "Pending"} /${lectureCount(course.rubric, b.phase) * 3}</td><td>${b.completed ?? "Pending"} /${lectureCount(course.rubric, b.phase)}</td>${calibrated ? "" : `<td>${b.assessment ?? "Pending"}</td><td>${b.contribution ?? "Pending"}</td>`}</tr>`).join("")}</tbody></table></div>`;
 }
 const lectureNumber = (phase: Phase, index: number) =>
   phases.indexOf(phase) * 3 + index + 1;
@@ -316,13 +328,13 @@ function assessmentCriteria(
   student = selectedStudent,
 ) {
   return project
-    ? projectCriteria(phase)
+    ? projectCriteria(phase, view!.config.value.rubric)
     : [
         ...Array.from(
           { length: lectureCount(view!.config.value.rubric, phase) },
           (_, i) => i,
         ).flatMap((index) =>
-          (view!.config.value.rubric === rubricVersion
+          (hasTenLectures(view!.config.value.rubric)
             ? ([
                 lectureCriteria[0],
                 ["Specific idea, observation, question or expectation", 1],
@@ -337,7 +349,9 @@ function assessmentCriteria(
               ] as const,
           ),
         ),
-        ...assessmentCriteriaFor(view!.config.value, phase, student),
+        ...(view!.config.value.rubric === rubricVersion
+          ? []
+          : assessmentCriteriaFor(view!.config.value, phase, student)),
       ];
 }
 function feedbackCard(record: Envelope<Grade>, project: boolean) {
@@ -520,7 +534,7 @@ function gradeForm(
   if (!required)
     return `<aside class="course-note"><strong>${p ? "No active students in this group" : "Withdrawn · no individual assessment"}</strong><p>Historical evidence and feedback are retained; no assessment is required for release.</p>${g ? feedbackCard(g, p) + historyButton(g) : ""}</aside>`;
   const criteria = assessmentCriteria(phase, p, subject);
-  return `<form data-form="${kind}" class="course-grade-form"><h4>${p ? "Group project assessment" : "Private individual assessment"}</h4><p>Use the <a href="${requirementUrl(requirementsFor(view!.config.value).version, "grading")}">published rubric</a>. Participation needs recorded live or remote evidence; contribution is an instructor judgment supported by the portfolio and project history.</p>
+  return `<form data-form="${kind}" class="course-grade-form"><h4>${p ? "Group project assessment" : "Private individual assessment"}</h4><p>Use the <a href="${requirementUrl(requirementsFor(view!.config.value).version, "grading")}">published rubric</a>. Participation needs recorded live or remote evidence.</p>
   <fieldset class="course-score-grid"><legend>Criterion scores</legend>${criteria.map(([label, max], i) => `<label>${e(label)}<span><input type="number" name="score-${i}" min="0" max="${max}" step="1" value="${g?.value.scores[i] ?? ""}" required aria-label="${e(label)} score"> / ${max}</span></label>`).join("")}</fieldset>
   <label class="course-check"><input type="checkbox" name="missing" ${g?.value.missing ? "checked" : ""}> Explicitly record missing work (all scores must be zero)</label>
   ${field("feedback", "Criterion reasons, feedback and missing evidence", g?.value.feedback ?? "", 8000, true)}
@@ -591,6 +605,27 @@ function submission() {
   }
   ${v.staff ? gradeForm("project-grade", selectedGroup) : ""}</section>`;
 }
+function finalAssessment() {
+  const v = view!,
+    student = v.staff ? selectedStudent : v.user.id;
+  if (!student) return "<p>Add students to the roster first.</p>";
+  const own = v.finals.find((r) => r.value.student === student);
+  const decision = v.decisions.find((r) => r.value.student === student);
+  const course = v.config.value;
+  const form = v.staff
+    ? finalReview(
+        course,
+        student,
+        v.finals,
+        v.results.find((r) => r.student.id === student)!.result,
+      ) +
+      historyButton(own) +
+      historyButton(decision)
+    : v.now < course.phases.compare.freezeAt
+      ? "<p>Complete your final assessment after Lecture 10.</p>"
+      : finalForm(course, student, own?.value);
+  return `<section class="course-section">${studentPicker()}${form}</section>`;
+}
 function portfolio() {
   const v = view!,
     student = v.staff ? selectedStudent : v.user.id;
@@ -602,14 +637,21 @@ function portfolio() {
     p = record?.value ?? emptyPortfolio(phase, student, v.config.value.rubric);
   const solo = soloStudent(v.config.value, phase, student);
   const legacyRequired = !usesCourseMinimum(v.config.value.rubric);
-  const diaryHint =
-    v.config.value.rubric === rubricVersion
-      ? `Choose any seven of ten lectures. We strongly recommend the opening and closing reflections, but both are optional. You can earn both writing points without attending. Submit text only. <a href="${requirementUrl(requirementsFor(v.config.value).version, "learning-diary")}">Learning diary guide</a>`
-      : v.config.value.rubric === nineLectureRubric
-        ? `Submit each entry as text. It counts when you earn a point for the idea or connection. <a href="${requirementUrl(requirementsFor(v.config.value).version, "learning-diary")}">Learning diary guide</a>`
-        : "textDiary" in requirementsFor(v.config.value)
-          ? "Submit diary entries as text only. Write your idea or connection in the fields below."
-          : "For a lecture to count toward your diary requirement, submit an idea or connection for that lecture. You can also put a reference to your audio or video entry in either field.";
+  const calibrated = v.config.value.rubric === rubricVersion;
+  const reflective = hasTenLectures(v.config.value.rubric);
+  const ideaLabel = reflective
+    ? "One concrete idea, observation, question or expectation"
+    : "One concrete idea, failure, model or trade-off";
+  const connectionLabel = reflective
+    ? "How does this shape your understanding or a decision you might make?"
+    : "Connection to project evidence, an assumption or a decision";
+  const diaryHint = reflective
+    ? `Choose any seven of ten lectures. We strongly recommend the opening and closing reflections, but both are optional. You can earn both writing points without attending. Submit text only. <a href="${requirementUrl(requirementsFor(v.config.value).version, "learning-diary")}">Learning diary guide</a>`
+    : v.config.value.rubric === nineLectureRubric
+      ? `Submit each entry as text. It counts when you earn a point for the idea or connection. <a href="${requirementUrl(requirementsFor(v.config.value).version, "learning-diary")}">Learning diary guide</a>`
+      : "textDiary" in requirementsFor(v.config.value)
+        ? "Submit diary entries as text only. Write your idea or connection in the fields below."
+        : "For a lecture to count toward your diary requirement, submit an idea or connection for that lecture. You can also put a reference to your audio or video entry in either field.";
   const attachments = v.files.filter(
     (f) =>
       f.value.phase === phase &&
@@ -619,17 +661,20 @@ function portfolio() {
   return `<section class="course-section">${studentPicker()}<div class="course-section-heading"><h3>${title(phase)} private portfolio</h3>${historyButton(record)}</div><p>Visible to the student and course staff. ${p.submittedAt ? `Submitted ${when(p.submittedAt)}.` : "Not submitted yet."}</p>
   ${
     v.staff
-      ? `<div class="course-portfolio-read">${p.lectures.map((l, i) => `<details open><summary>Lecture ${lectureNumber(phase, i)} · ${e(l.mode)}</summary><h4>Participation evidence</h4><p class="course-evidence">${e(l.participation || "Missing")}</p><h4>Concrete idea</h4><p class="course-evidence">${e(l.idea || "Missing")}</p><h4>Connection</h4><p class="course-evidence">${e(l.connection || "Missing")}</p></details>`).join("")}${[
-          ["Self-assessment", p.self],
-          [
-            solo
-              ? "Independent implementation review"
-              : "Private peer feedback",
-            p.peers,
-          ],
-          ["Response and reflection", p.reflection],
-          ["Decision challenged, tested or reviewed", p.contribution],
-        ]
+      ? `<div class="course-portfolio-read">${p.lectures.map((l, i) => `<details open><summary>Lecture ${lectureNumber(phase, i)} · ${e(l.mode)}</summary><h4>Participation evidence</h4><p class="course-evidence">${e(l.participation || "Missing")}</p><h4>Concrete idea</h4><p class="course-evidence">${e(l.idea || "Missing")}</p><h4>Connection</h4><p class="course-evidence">${e(l.connection || "Missing")}</p></details>`).join("")}${(calibrated
+          ? [["Authorship note", p.authorship]]
+          : [
+              ["Self-assessment", p.self],
+              [
+                solo
+                  ? "Independent implementation review"
+                  : "Private peer feedback",
+                p.peers,
+              ],
+              ["Response and reflection", p.reflection],
+              ["Decision challenged, tested or reviewed", p.contribution],
+            ]
+        )
           .map(
             ([label, value]) =>
               `<h4>${label}</h4><p class="course-evidence">${e(value || "Missing")}</p>`,
@@ -640,7 +685,7 @@ function portfolio() {
             .map((f) => `<p>${fileLink(f.value)}</p>`)
             .join("") || "<p>None</p>"
         }</div>${gradeForm("individual-grade", student)}`
-      : `<form data-form="portfolio">${legacyRequired ? "" : `<p>${diaryHint}</p>`}${p.lectures.map((l, i) => `<fieldset class="course-lecture"><legend>Lecture ${lectureNumber(phase, i)}</legend><label class="course-field">Participation<select name="mode-${i}" aria-label="Participation">${["missing", "live", "remote"].map((mode) => option(mode, mode === "missing" ? "Not completed" : mode === "live" ? "Live participation" : "Announced remote equivalent", l.mode)).join("")}</select></label>${field(`participation-${i}`, "Participation or equivalent activity evidence", l.participation, 1000)}${field(`idea-${i}`, v.config.value.rubric === rubricVersion ? "One concrete idea, observation, question or expectation" : "One concrete idea, failure, model or trade-off", l.idea, 1800)}${field(`connection-${i}`, v.config.value.rubric === rubricVersion ? "How does this shape your understanding or a decision you might make?" : "Connection to project evidence, an assumption or a decision", l.connection, 1800)}</fieldset>`).join("")}${field("self", "Self-assessment: contributions, commitments, learning and next improvement", p.self, 2500, legacyRequired)}${field("peers", solo ? "Independent implementation review: evidence, useful feedback and limitations" : "Private peer feedback: specific feedback for each teammate", p.peers, 2500, legacyRequired)}${field("reflection", solo ? "Response to independent feedback, one adjustment and a solo working condition" : "Response to feedback, one adjustment and a groupworking condition", p.reflection, 2500, legacyRequired)}${field("contribution", "One consequential decision you challenged, tested or reviewed: link evidence and explain the outcome", p.contribution, 2500, legacyRequired)}${upload("private")}${attachments.map((f) => `<label class="course-check"><input type="checkbox" name="file" value="${e(f.value.id)}" ${p.files.includes(f.value.id) ? "checked" : ""}> ${e(f.value.name)}</label>`).join("")}<div class="course-form-actions"><button type="submit" name="stage" value="draft" class="course-secondary" formnovalidate>Save draft</button><button type="submit" name="stage" value="submit">${p.submittedAt ? "Resubmit portfolio" : "Submit portfolio"}</button></div></form>`
+      : `<form data-form="portfolio">${legacyRequired ? "" : `<p>${diaryHint}</p>`}${p.lectures.map((l, i) => `<fieldset class="course-lecture"><legend>Lecture ${lectureNumber(phase, i)}</legend><label class="course-field">Participation<select name="mode-${i}" aria-label="Participation">${["missing", "live", "remote"].map((mode) => option(mode, mode === "missing" ? "Not completed" : mode === "live" ? "Live participation" : "Announced remote equivalent", l.mode)).join("")}</select></label>${field(`participation-${i}`, "Participation or equivalent activity evidence", l.participation, 1000)}${field(`idea-${i}`, ideaLabel, l.idea, 1800)}${field(`connection-${i}`, connectionLabel, l.connection, 1800)}</fieldset>`).join("")}${calibrated ? field("authorship", "Authorship note: what you wrote or verified and how you used AI", p.authorship ?? "", 2000) : `${field("self", "Self-assessment: contributions, commitments, learning and next improvement", p.self, 2500, legacyRequired)}${field("peers", solo ? "Independent implementation review: evidence, useful feedback and limitations" : "Private peer feedback: specific feedback for each teammate", p.peers, 2500, legacyRequired)}${field("reflection", solo ? "Response to independent feedback, one adjustment and a solo working condition" : "Response to feedback, one adjustment and a groupworking condition", p.reflection, 2500, legacyRequired)}${field("contribution", "One consequential decision you challenged, tested or reviewed: link evidence and explain the outcome", p.contribution, 2500, legacyRequired)}`}${upload("private")}${attachments.map((f) => `<label class="course-check"><input type="checkbox" name="file" value="${e(f.value.id)}" ${p.files.includes(f.value.id) ? "checked" : ""}> ${e(f.value.name)}</label>`).join("")}<div class="course-form-actions"><button type="submit" name="stage" value="draft" class="course-secondary" formnovalidate>Save draft</button><button type="submit" name="stage" value="submit">${p.submittedAt ? "Resubmit portfolio" : "Submit portfolio"}</button></div></form>`
   }</section>`;
 }
 function audit() {
@@ -769,6 +814,7 @@ function renderContent() {
       ),
     submission,
     portfolio,
+    final: finalAssessment,
     audit,
     gallery,
     reference: referencedSubmission,
@@ -788,6 +834,11 @@ function renderContent() {
       ]),
     ),
   };
+  if (
+    tab === "final" &&
+    (phase !== "compare" || view.config.value.rubric !== rubricVersion)
+  )
+    tab = "overview";
   if (!view.staff && ["gradebook", ...administrationSections].includes(tab))
     tab = "overview";
   content.innerHTML =
@@ -1386,6 +1437,21 @@ content.addEventListener("submit", async (event) => {
               },
         reason: val("reason"),
       });
+    } else if (kind === "final-assessment") {
+      await api(route(kind, v.user.id), "PUT", {
+        expected: revision(v.finals.find((r) => r.value.student === v.user.id)),
+        ...finalPayload(course, v.user.id, val),
+      });
+    } else if (kind === "calibration") {
+      await api(route(kind, selectedStudent), "PUT", {
+        expected: revision(
+          v.decisions.find((r) => r.value.student === selectedStudent),
+        ),
+        basis: v.results.find((r) => r.student.id === selectedStudent)?.basis,
+        grade: Number(val("grade")),
+        reason: val("reason"),
+        responseOffered: values.has("responseOffered"),
+      });
     } else if (kind === "portfolio") {
       const old = v.portfolios.find(
         (r) => r.value.phase === phase && r.value.student === v.user.id,
@@ -1400,6 +1466,7 @@ content.addEventListener("submit", async (event) => {
             connection: val(`connection-${i}`),
           }),
         ),
+        authorship: val("authorship"),
         self: val("self"),
         peers: val("peers"),
         reflection: val("reflection"),

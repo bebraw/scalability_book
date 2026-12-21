@@ -117,8 +117,8 @@ Each phase includes one approximately 30-minute [shared engineering session](spe
 Each student predicts first, the group investigates with the agent, and a student other than the operator explains the acceptance decision.
 The record belongs in the existing decision record or AI-use log.
 
-Each phase offers up to 12 points for giving teammates useful feedback and reflecting on individual contributions and collaboration.
-Collect this assessment and the phase's lecture diary entries in one private individual portfolio, following the [course submission workflow](specifications/00_introduction.md#groups-submissions-and-access).
+Collect lecture evidence in each phase's private portfolio.
+After Lecture 10, collect one confidential assessment of each student's learning, contributions and collaboration alongside the Compare portfolio. [Submission workflow](specifications/00_introduction.md#groups-submissions-and-access)
 
 ## Course learning diary
 
@@ -137,14 +137,14 @@ The grading for the course is formative and follows the student-facing [course a
 It is derived from the following factors:
 
 1. Group course projects - up to 30 points per project, shared by the registered members (total: 90), with at least 10 points from each project needed.
-2. Individual lecture participation, either live or through the announced remote equivalent, and learning diaries - up to 3 points per lecture under the separate participation and diary criteria (total: 27).
-3. Individual self- and peer-assessment after every project phase - up to 12 points per phase (total: 36).
+2. Individual lecture participation, either live or through the announced remote equivalent, and learning diaries - up to 3 points per lecture under the separate participation and diary criteria (total: 30).
 
-There's slight bias towards project work in the point system so you cannot complete the course by participation alone.
+Projects account for 75% of the 120 points.
 
 Passing requires at least half the available total points, at least 10 points from each project, and [a diary writing point for each of at least seven lectures](specifications/learning_diary.md#how-does-a-lecture-count).
 The seven entries may be spread across the phases in any combination.
-Self- and peer-assessment points contribute to the total.
+The [final self- and peer-assessment](specifications/grading.md#final-self-and-peer-assessment) is required for grade confirmation and earns no points.
+Within two points of a boundary between passing grades, the instructor reviews the evidence and documents the choice between the two adjacent grades.
 
 Approved absence and support arrangements specify any replacement activity or adjusted requirement alongside any points adjustment.
 Once all passing requirements are met, the grades are scaled from the percentage of available points as follows:

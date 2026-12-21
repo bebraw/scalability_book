@@ -2,6 +2,12 @@ import { createHash } from "node:crypto";
 import {
   phases,
   rubricVersion,
+  calibrationOptions,
+  reviewSubjects,
+  ratingCategories,
+  groupFor,
+  type Calibration,
+  type FinalAssessment,
   lectureCount,
   individualMaximum,
   usesCourseMinimum,
@@ -153,8 +159,16 @@ function parseAdjustment(
         individualWorkMinimums.lectures,
       ),
       availablePointsByPhase: {
-        establish: integer(caps.establish, 1, 21),
-        challenge: integer(caps.challenge, 1, 21),
+        establish: integer(
+          caps.establish,
+          1,
+          individualMaximum(course.rubric, "establish"),
+        ),
+        challenge: integer(
+          caps.challenge,
+          1,
+          individualMaximum(course.rubric, "challenge"),
+        ),
         compare: integer(
           caps.compare,
           1,
@@ -462,6 +476,62 @@ export async function handleCourses(
           )
         );
       });
+    const finals = records.filter(
+      (r) => r.kind === "final-assessment",
+    ) as Envelope<FinalAssessment>[];
+    const decisions = records.filter(
+      (r) => r.kind === "calibration",
+    ) as Envelope<Calibration>[];
+    const submissions = values<Submission>("submission");
+    const basisFor = (student: string) => {
+      const keys = new Set(
+        phases.flatMap((p) => [
+          recordKey(course.id, "individual-grade", p, student),
+          recordKey(
+            course.id,
+            "project-grade",
+            p,
+            groupFor(course, p, student, submissions),
+          ),
+        ]),
+      );
+      const revisions = [
+        ...records.filter((r) => keys.has(r.key)),
+        ...finals.filter((r) =>
+          r.value.reviews.some((x) => x.student === student),
+        ),
+      ]
+        .map((r) => r.revision)
+        .sort();
+      return createHash("sha256")
+        .update(
+          JSON.stringify([
+            adjustmentFor(course, student, "compare"),
+            revisions,
+          ]),
+        )
+        .digest("hex");
+    };
+    const resultFor = (student: string, unpublished = false) => {
+      const decision = decisions.find(
+        (r) => r.value.student === student,
+      )?.value;
+      return calculateResult(
+        course,
+        student,
+        submissions,
+        values("portfolio"),
+        currentGrades("project-grade", "submission"),
+        currentGrades("individual-grade", "portfolio"),
+        unpublished,
+        {
+          submitted: finals.some((r) => r.value.student === student),
+          ...(decision && decision.basis === basisFor(student)
+            ? { decision }
+            : {}),
+        },
+      );
+    };
     async function save<T>(
       kind: string,
       phase: string,
@@ -566,15 +636,10 @@ export async function handleCourses(
         staff ? students : students.filter((s) => s.id === user.id)
       ).map((s) => ({
         student: s,
-        result: calculateResult(
-          course,
-          s.id,
-          values("submission"),
-          values("portfolio"),
-          currentGrades("project-grade", "submission"),
-          currentGrades("individual-grade", "portfolio"),
-          staff,
-        ),
+        result: resultFor(s.id, staff),
+        ...(staff && course.rubric === rubricVersion
+          ? { basis: basisFor(s.id) }
+          : {}),
       }));
       return reply({
         config: { ...config, value: displayedCourse },
@@ -588,6 +653,8 @@ export async function handleCourses(
             }
           : {}),
         ...visible,
+        finals: finals.filter((r) => staff || r.value.student === user.id),
+        decisions: staff ? decisions : [],
         agreements: records.filter((r) => {
           if (r.kind !== "working-agreement") return false;
           if (staff) return true;
@@ -643,14 +710,7 @@ export async function handleCourses(
       ];
       for (const student of course.students) {
         // Export only released assessments; unpublished instructor drafts are never final grades.
-        const r = calculateResult(
-          course,
-          student.id,
-          values("submission"),
-          values("portfolio"),
-          currentGrades("project-grade", "submission"),
-          currentGrades("individual-grade", "portfolio"),
-        );
+        const r = resultFor(student.id);
         lines.push(
           [
             ...(context.exportEnvironment ? ["Simulation"] : []),
@@ -1247,6 +1307,122 @@ export async function handleCourses(
         ),
       );
     }
+    if (action === "final-assessment" || action === "calibration") {
+      requireThat(
+        course.rubric === rubricVersion &&
+          phase === "compare" &&
+          activeStudents(course).some((s) => s.id === subject),
+        "Use an active student's final Compare assessment.",
+      );
+      if (action === "calibration") {
+        requireThat(staff, "Staff access required.", 403);
+        const result = resultFor(subject, true);
+        const basis = basisFor(subject);
+        requireThat(
+          body.basis === basis,
+          "Evidence changed. Reload and review the current record.",
+          409,
+        );
+        requireThat(
+          result.provisional && finals.some((r) => r.value.student === subject),
+          "Complete marking and the final assessment first.",
+        );
+        const options = calibrationOptions(
+          result.earned,
+          result.available,
+          result.provisional,
+        );
+        const grade = integer(body.grade, 1, 5);
+        requireThat(
+          options.length === 2 && options.includes(grade),
+          "Only the two adjacent grades within two points of a passing grade boundary are available.",
+        );
+        requireThat(
+          grade >= result.provisional || body.responseOffered === true,
+          "Offer the student an opportunity to respond before lowering a grade.",
+        );
+        const reason = text(
+          body.reason,
+          "Evidence and grade justification",
+          2000,
+          true,
+        );
+        return reply(
+          await save(
+            action,
+            phase,
+            subject,
+            {
+              student: subject,
+              basis,
+              grade,
+              reason,
+              responseOffered: body.responseOffered === true,
+            },
+            body.expected,
+            reason,
+          ),
+        );
+      }
+      requireThat(
+        subject === user.id && !staff,
+        "Submit only your own assessment.",
+        403,
+      );
+      requireThat(
+        now >= schedule.freezeAt,
+        "Wait until the Compare freeze before submitting the final assessment.",
+        409,
+      );
+      requireThat(
+        now <= schedule.evidenceAt || !find(action),
+        "Contact staff to reopen corrections after the deadline.",
+        409,
+      );
+      const subjects = reviewSubjects(course, subject);
+      const reviews = array(body.reviews, subjects.length).map((item) => {
+        const row = obj(item);
+        return {
+          student: studentId(row.student),
+          ratings: scores(
+            row.ratings,
+            ratingCategories.map(() => 5),
+          ),
+          strength: text(
+            row.strength,
+            "Contribution or limits of observation",
+            700,
+            true,
+          ),
+          improvement: text(
+            row.improvement,
+            "Improvement or limits of observation",
+            700,
+            true,
+          ),
+        };
+      });
+      requireThat(
+        subjects.every((id) => reviews.some((r) => r.student === id)),
+        "Assess yourself and every teammate once.",
+      );
+      const value: FinalAssessment = {
+        student: subject,
+        proposal: integer(body.proposal, 1, 5),
+        self: text(body.self, "Evidence for your proposed grade", 8000, true),
+        reviews,
+      };
+      return reply(
+        await save(
+          action,
+          phase,
+          subject,
+          value,
+          body.expected,
+          "Confidential final assessment",
+        ),
+      );
+    }
     if (action === "portfolio") {
       requireThat(
         course.students.some((s) => s.id === subject) &&
@@ -1307,6 +1483,7 @@ export async function handleCourses(
           !partialAssessment && body.stage === "submit",
         );
       const value: Portfolio = {
+        authorship: text(data.authorship ?? "", "Authorship note", 2000),
         phase,
         student: subject,
         lectures,
@@ -1336,8 +1513,11 @@ export async function handleCourses(
             (entry) =>
               hasDiaryEntry(entry) ||
               (entry.mode !== "missing" && entry.participation),
-          ) || hasAssessmentEvidence(value),
-          "Include a diary entry, participation evidence or individual assessment before submitting.",
+          ) ||
+            (course.rubric === rubricVersion
+              ? value.authorship
+              : hasAssessmentEvidence(value)),
+          "Include a diary entry, participation evidence or a portfolio note before submitting.",
         );
       const old = find<Portfolio>("portfolio");
       requireThat(
@@ -1534,13 +1714,10 @@ export async function handleCourses(
       const pointScores = scores(
         body.scores,
         project
-          ? projectCriteria(phase).map((c) => c[1])
+          ? projectCriteria(phase, course.rubric).map((c) => c[1])
           : [
               ...Array(lectureCount(course.rubric, phase) * 3).fill(1),
-              3,
-              3,
-              3,
-              3,
+              ...(course.rubric === rubricVersion ? [] : [3, 3, 3, 3]),
             ],
       );
       if (body.missing)
@@ -1565,7 +1742,7 @@ export async function handleCourses(
             );
         }
         // Contribution is judged against the project record and corroborating sources.
-        if (usesCourseMinimum(course.rubric))
+        if (course.rubric !== rubricVersion && usesCourseMinimum(course.rubric))
           requireThat(
             hasAssessmentEvidence(portfolio) ||
               pointScores.slice(-4, -1).every((score) => score === 0),

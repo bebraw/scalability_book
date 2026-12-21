@@ -4,6 +4,7 @@ import { hasCrossTeamReview } from "../shared/course-requirements.ts";
 import {
   phases,
   projectCriteria,
+  reviewSubjects,
   emptyPortfolio,
   lectureCount,
   recordKey,
@@ -365,13 +366,7 @@ export async function buildSimulationPlan(
                 "Compared summary() with advance() and proposed one shared state definition to prevent drift.",
             },
     ),
-    self: "I owned the summary review and checked the empty-state case. app.test.mjs records that result; no load or persistence claim follows from it.",
-    peers:
-      "A teammate explained transition ownership clearly. I asked them to document what happens after done, and reviewed the guard together.",
-    reflection:
-      "The peer review exposed duplicated state names. We would centralize that list and repeat the same checks; the frozen archive retains the original design.",
-    contribution:
-      "I challenged the claim that passing small functional checks implied scalable operation and requested a separate comparable load experiment.",
+    authorship: "I checked the empty-state case against the generated test.",
   });
   async function submitPortfolio(
     phase: Phase,
@@ -384,7 +379,7 @@ export async function buildSimulationPlan(
     );
     const value = portfolio(phase, id, index);
     if (correction)
-      value.reflection +=
+      value.authorship +=
         " Correction: the proposed state-list extraction is future work, not a merged change.";
     return call<Envelope<Portfolio>>(
       `/${course.value.id}/portfolio/${phase}/${id}`,
@@ -517,7 +512,9 @@ export async function buildSimulationPlan(
         {
           expected: null,
           missing,
-          scores: projectCriteria(phase).map((c) => (missing ? 0 : c[1])),
+          scores: projectCriteria(phase, course.value.rubric).map((c) =>
+            missing ? 0 : c[1],
+          ),
           feedback: missing
             ? "No frozen implementation was supplied. Explicit synthetic missing-work score."
             : "Authored simulation score: all rubric criteria satisfied in the imagined project. The tiny rehearsal archive does not substantiate this score; use it to explore grading gates and release.",
@@ -531,13 +528,9 @@ export async function buildSimulationPlan(
       const missing = !(await store.get(
         recordKey(course.value.id, "portfolio", phase, id),
       ));
-      const scores = [
-        ...Array(lectureCount(course.value.rubric, phase) * 3).fill(1),
-        3,
-        3,
-        3,
-        3,
-      ];
+      const scores = Array(lectureCount(course.value.rubric, phase) * 3).fill(
+        1,
+      );
       if (missing) scores.fill(0);
       if (!missing && phase === "challenge" && index === 1)
         scores.splice(3, 6, 0, 0, 0, 0, 0, 0);
@@ -549,7 +542,7 @@ export async function buildSimulationPlan(
           ? "Portfolio missing: explicit zero scores. The project total cannot waive individual requirements."
           : index === 1 && phase === "challenge"
             ? "One Challenge entry is present. The course-wide diary count includes the other phases."
-            : "Synthetic criterion scores match the authored participation, reflection, peer-review and contribution evidence.",
+            : "Synthetic criterion scores match the participation and diary evidence.",
         reason,
       });
     }
@@ -591,6 +584,24 @@ export async function buildSimulationPlan(
     for (const [index, id] of students.entries())
       if (!(phase === "compare" && index === 2))
         await submitPortfolio(phase, id, index);
+    if (phase === "compare")
+      for (const id of students)
+        await call(
+          `/${course.value.id}/final-assessment/compare/${id}`,
+          "PUT",
+          {
+            expected: null,
+            proposal: 4,
+            self: "I challenged a performance claim and requested a comparable load experiment across the builds.",
+            reviews: reviewSubjects(course.value, id).map((student) => ({
+              student,
+              ratings: [3, 3, 4, 3, 3],
+              strength: "Checked the transition guard.",
+              improvement: "Document the remaining assumptions.",
+            })),
+          },
+          id,
+        );
     await assess(phase);
     if (phase === "challenge")
       await call(`/${course.value.id}/publish/${phase}`, "POST", {

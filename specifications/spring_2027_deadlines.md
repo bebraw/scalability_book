@@ -28,7 +28,8 @@ You have until 24 March to submit your portfolio, including a Lecture 10 diary r
 3. **Final evidence.** Add your results to the [same index](/project/procedures/#submit-one-evidence-bundle-per-phase).
    In Establish and Challenge, include the review you received and your response.
    Link the frozen revision.
-4. **Private portfolio.** Include your confidential self- and peer-assessment, [diary entries and authorship note](/project/learning-diary/#how-do-i-submit-my-entries).
+4. **Private portfolio.** Include your participation evidence, [diary entries and authorship note](/project/learning-diary/#how-do-i-submit-my-entries).
+   After Lecture 10, submit the [confidential final assessment](/project/grading/#final-self-and-peer-assessment) once by **24 March at 23\:59** for grade confirmation.
    Keep assessments out of the team index.
 
 ### What should we present on Zoom?

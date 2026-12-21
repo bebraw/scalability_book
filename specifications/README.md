@@ -10,7 +10,7 @@ The course uses one common application contract and three phase-specific develop
 
 For Aalto CS-E4770, the [spring 2027 deliverables and deadlines](spring_2027_deadlines.md) list each team and individual hand-in and explain late deductions.
 The [course environment sheet](course_environment.md) defines the model, harness, access, budget, privacy, and fallback assignments for the current course run.
-The [assessment rubric](grading.md) defines the project, participation, learning-diary, and self- and peer-assessment scoring.
+The [assessment rubric](grading.md) defines project, participation and diary scoring and explains how the final assessment informs grade confirmation.
 The [learning diary guide](learning_diary.md) explains how to write an entry, earn credit and submit a private portfolio.
 
 Begin with the project introduction, then use the current phase brief alongside the common specification.

@@ -191,6 +191,10 @@ Phase formation state lives in the course snapshot, with history and atomic cour
 Staff Groups fingerprints cover allocation and formation responses; student actions also check their own preference/proposal revision.
 Working agreements are separate ungraded records, private to their group and staff.
 
+From `2026-12-v14`, `site/scripts/course-final.ts` renders the confidential Compare assessment and instructor boundary review.
+`worker/courses.ts` stores `final-assessment` and `calibration` separately from scored portfolios, checks the review roster and binds decisions to the relevant revisions.
+`shared/course.ts` defines the eligible grade options and confirmation rules used by staff, released results and CSV export.
+
 Solo participation is an explicitly approved one-person allocation on the current requirements/rubric edition, retained per phase.
 `shared/course-solo.ts` owns route detection, equivalent assessment criteria, review records and grading freshness; `worker/course-solo.ts` validates reference assignments and independent review evidence.
 The staff-only solo-review API persists versioned records through the existing store/history.

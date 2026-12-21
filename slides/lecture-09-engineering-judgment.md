@@ -266,7 +266,8 @@ You can also use an idea from today’s discussion or a connection to your proje
 Label each selected diary entry by lecture.
 Check that you have a [writing point](https://scalableweb.dev/project/learning-diary/) for the idea or connection in at least seven different lectures across your portfolios.
 
-Include your self- and peer-assessment.
+After Lecture 10, submit your confidential final assessment covering A, B and C.
+Propose a grade and assess yourself and each teammate.
 Link the evidence for a decision you challenged, tested or reviewed and explain the outcome.
 
 Submit your private portfolio in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) by **Wednesday 24 March, 23\:59 Helsinki time**.

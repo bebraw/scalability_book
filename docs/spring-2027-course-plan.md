@@ -140,7 +140,7 @@ One deployment can serve both outcomes when students use it to test whether a co
 Each team chooses A, B or C, deploys the revision from its scaling experiment, reruns the shared baseline workload and explains one observed difference or limit.
 Use the existing evidence index for the steps and results.
 Local run evidence is sufficient for the operational requirement in Establish and Challenge.
-The Compare rubric includes the deployed run in a five-point criterion shared with scaling and modelling.
+The deployed baseline rerun and interpretation earn one of the four points for scaling and deployment in Compare.
 It has no separate deployment passing threshold. [Compare brief](../specifications/03_compare.md#validate-one-realistic-deployment) · [Assessment rubric](../specifications/grading.md#compare-specific-criteria-10-points)
 
 Offer the Chapter 8 Kubernetes lab as an optional way to explore orchestration.
@@ -154,7 +154,7 @@ Use the [spring deliverables and deadlines](../specifications/spring_2027_deadli
 Staff aim to return Establish feedback by **Fri 12 Feb** and Challenge feedback by **Fri 12 Mar**.
 Return Compare feedback by **Wednesday 31 March 2027**.
 Set the Compare portfolio deadline separately from the team deadline in MyCourses.
-Include Lecture 10 in the Compare portfolio and use the [156-point gradebook](ta-grading-guide.md).
+Include Lecture 10 in the Compare portfolio and use the [120-point gradebook](ta-grading-guide.md).
 Count any seven distinct lectures earning a writing point, including reflections written without attendance. [Learning diary guide](../specifications/learning_diary.md)
 Good Friday (26 March) and Easter Monday (29 March) leave three working days after the 24 March portfolio deadline: 25, 30 and 31 March.
 After the Establish and Challenge freezes, staff give the assigned reviewers the frozen source.
@@ -167,17 +167,19 @@ Do not create a peer-review assignment, response requirement or late deduction f
 Teams link final evidence to the frozen revision by 22 March.
 Open class browsing after that deadline.
 
-Each student submits their diary selections and self- and peer-assessment in the private MyCourses portfolio assignment for that phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)
+Each student submits diary selections, participation evidence and an authorship note privately each phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)
+Collect the confidential final self- and peer-assessment once alongside Compare by 24 March at 23:59.
+Offer a completion opportunity for missing assessments and reserve instructor time for [boundary reviews](ta-grading-guide.md#grade-confirmation).
 
 ### Preparing staff to mark Establish
 
-Before the first feedback round, have the markers assess two fictional conclusions from Lecture 3 under the _Scalability evidence and reasoning_ criterion.
+Before the first feedback round, have the markers assess two fictional conclusions from Lecture 3 under the _Scalability_ criterion.
 One team concludes that service improved because p95 fell from 240 ms to 40 ms.
 The other reports that p95 fell for completed responses, both runs served 18 of 20 requests within the user's 120 ms deadline, and timeouts rose from zero to two.
 Compare the marks and the feedback each marker would give.
 What evidence would the first team need to support its claim? [Lecture 3 case](https://scalableweb.dev/chapters/benchmarking/#which-requests-counted) · [Project rubric](../specifications/grading.md#common-criteria-20-points)
 
-With 60 students in 20 trios, allow for 60 group projects and up to 540 lecture entries across 180 private portfolios.
+With 60 students in 20 trios, allow for 60 group projects and up to 600 lecture entries across 180 private portfolios.
 Each Zoom session would host 20 team presentations across its breakout rooms.
 During the rehearsal, time how long it takes to find the evidence and give feedback on one consequential claim.
 If teams struggle to explain what their measurements support, show an example from a different domain before the next hand-in.

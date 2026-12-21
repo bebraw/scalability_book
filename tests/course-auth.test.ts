@@ -148,7 +148,7 @@ test("institutional imports and corrections preserve legacy ownership, groups an
   });
   const portfolio = {
     ...emptyPortfolio("establish", "github:2"),
-    self: "Acceptance checks",
+    authorship: "Acceptance checks",
     peers: "Specific peer feedback",
     reflection: "Response and group reflection",
     contribution: "Reviewed an important decision",
@@ -164,7 +164,7 @@ test("institutional imports and corrections preserve legacy ownership, groups an
     "PUT",
     {
       expected: null,
-      scores: Array(13).fill(0),
+      scores: Array(9).fill(0),
       feedback: "Incomplete participation assessed",
       reason: "Initial assessment",
       missing: false,

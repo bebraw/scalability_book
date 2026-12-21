@@ -56,19 +56,20 @@ Link a result once, even when it answers several questions.
 
 ::label[keep-one-evidence-bundle]
 
-Each student submits a **private portfolio** with selected diary entries, participation evidence, confidential self- and peer-assessment and an authorship note.
+Each student submits a **private portfolio** with selected diary entries, participation evidence and an authorship note.
+After Lecture 10, submit one [confidential self- and peer-assessment](grading.md#final-self-and-peer-assessment) alongside your Compare portfolio.
+It is required for grade confirmation and earns no points.
 
 ::label[personal-notes-and-learning-diaries]
 
 ### How are points shared?
 
-| Work                             | Score      | Maximum per student |
-| -------------------------------- | ---------- | ------------------: |
-| Three projects                   | Team       |           90 points |
-| Participation and diary writing  | Individual |           30 points |
-| Three self- and peer-assessments | Individual |           36 points |
+| Work                            | Score      | Maximum per student |
+| ------------------------------- | ---------- | ------------------: |
+| Three projects                  | Team       |           90 points |
+| Participation and diary writing | Individual |           30 points |
 
-To pass, earn **10/30 or more on each project**, **at least one writing point for any seven of ten lectures**, and **at least 50% overall** (normally 78/156).
+To pass, earn **10/30 or more on each project**, **at least one writing point for any seven of ten lectures**, and **at least 50% overall** (normally 60/120).
 We strongly recommend Lectures 1 and 10 and their diary reflections.
 You can miss both and still pass.
 The [assessment rubric](grading.md) explains how to earn each point.

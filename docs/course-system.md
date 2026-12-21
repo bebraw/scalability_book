@@ -264,7 +264,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v13` and rubric `2026-12-ten-lectures-v5`.
+New runs use requirements `2026-12-v14` and rubric `2026-12-project-evidence-v6`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -286,8 +286,7 @@ The common application, three fresh implementations, workload, points and passin
    Record the completed prediction/challenge/check/acceptance discussion and incoming review in the solo review form.
    The report is bound to the student's frozen revision.
    The student submits their outgoing review in **Peer review** (**Reference review** in Compare from `2026-12-v13`) and answers the incoming findings in final technical evidence.
-5. **My portfolio** uses independent implementation review and solo reflection prompts.
-   The private assessment uses the four solo equivalents, with the twelve-point assessment maximum and the same diary rule as the group route.
+5. Use **My portfolio** for lecture evidence and **Compare → Final assessment** for the grade proposal, independent review and solo reflection.
    Ordinary solo assessment requires the completed discussion and incoming/outgoing reviews; incomplete work can be explicitly recorded as missing with zero scores and a reason.
 6. Assess, release and export through the existing gradebook.
    A changed solo review or outgoing review makes both project and individual assessments stale until reassessed, in addition to the ordinary submission/portfolio revision checks.
@@ -301,26 +300,12 @@ The [solo API walkthrough](../tests/course-solo.test.ts) covers all three phases
 
 ### Solo assessment equivalents
 
-For an explicitly allocated exception on the solo rubric edition, agree the following four criteria in the same score positions and with the same twelve-point maximum:
-
-| Criterion                                       | Points | Full-credit evidence                                                                                                                                                    |
-| ----------------------------------------------- | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Evidence-based self-assessment                  |    0–3 | Concrete decisions, completed and missed commitments, learning and next improvement linked to the student's work.                                                       |
-| Useful independent implementation review        |    0–3 | Specific, actionable findings from the outgoing reference or cross-group review, supported by checks and clear limitations.                                             |
-| Response to feedback and solo reflection        |    0–3 | A considered response to the independent human review/instructor challenge, one adjustment and a working condition that affected the outcome.                           |
-| Reliable contribution and accountable ownership |    0–3 | Instructor judgment against project history, checks, the portfolio and completed discussion shows that the student understands and accepts responsibility for the work. |
-
-The private portfolio's review field holds independent-implementation review evidence rather than invented feedback to teammates.
+For new runs follow the [solo assessment instructions](../specifications/solo.md#individual-assessment).
+Students explain their independent review and response in the final self-assessment.
+Rate only actual teammates across phases.
+The same 120 points, minima and grade review rules apply.
 The instructor records a completed discussion and incoming independent review, and the student submits the outgoing review before ordinary solo assessment.
-Incomplete work may be explicitly assessed as missing with zero scores and a reason; it does not waive passing requirements.
-A reviewer or agent recommendation is evidence, not an automatic grade.
-
-Keep the three 30-point projects, ten lecture activities, 156-point maximum, grade thresholds and the minimum of 10 points per project.
-Count each lecture once when its submitted diary entry earns a writing point.
-Students need at least seven across their portfolios.
-Solo assessment points contribute to the total in the same way as self- and peer-assessment on the group route.
-An approved exception changes the evidence for human collaboration criteria; it does not claim that the student practiced team collaboration.
-Historical runs retain their published rubric and requirements.
+Earlier editions retain their four phase assessment rows, including the independent review and solo reflection equivalents.
 
 ## Submission and access flow
 
@@ -347,7 +332,8 @@ Historical runs retain their published rubric and requirements.
 4. Classmates can browse technical submissions after the review window closes, even while grading remains unfinished.
    In Compare from `2026-12-v13`, the stored class-access time (`auditAt`) follows the final evidence deadline.
    The catalogue excludes portfolios, confidential peer reports, student numbers and scores.
-5. Students submit one private portfolio per phase: selected lecture entries (1–3, 4–6, 7–10), self-assessment, private peer reports, reflection and evidence of a consequential decision they challenged, tested or reviewed.
+5. Students submit one private portfolio per phase: selected lecture entries (1–3, 4–6, 7–10), participation evidence and an authorship note.
+   After Lecture 10, submit the separate confidential final assessment in **Compare → Final assessment**.
    Submit diary entries as text only.
    Describe any supporting attachments in the relevant evidence fields.
 
@@ -367,12 +353,12 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v13`.
+New runs use requirement edition `2026-12-v14`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 Use the team’s authorship note to identify what the students wrote, changed or checked and what the AI contributed.
 Each student includes their own note in their private phase portfolio.
-In a book-hosted run, they can put it in **Self-assessment**. [Authorship examples](../specifications/project_procedures.md#authorship)
+In a book-hosted run, they can put it in **Authorship note**. [Authorship examples](../specifications/project_procedures.md#authorship)
 The briefs refer students to the submission route announced by their instructor.
 Teams can use a worked walkthrough or equivalent evidence to show how their design satisfies the common application behavior.
 The [project procedures](../specifications/project_procedures.md) give the shared instructions for engineering sessions, measurements, evidence and reviews.
@@ -422,7 +408,7 @@ Record its group identifier, frozen membership, assessed implementation revision
 Link that result to each member’s individual record rather than assessing duplicate project submissions.
 Students can prepare selected excerpts in their [local diary](course-diary.md#prepare-material-for-your-portfolio).
 Saving a course draft or uploading a file makes it accessible to staff.
-Keep private individual portfolios together by phase, scoring diary entries by lecture and self/peer assessment by criterion.
+Keep private individual portfolios together by phase, scoring participation and diary entries by lecture.
 
 Release the group project breakdown and feedback to the group, and each student’s individual breakdown, total, and status against every passing requirement to that student.
 Show completed lecture activities and each phase’s assessment and contribution scores so unmet minima are visible.
@@ -433,22 +419,35 @@ Retain the original evidence, score, and reason when correcting a result or appl
 
 The review queue shows frozen implementations, missing incoming reviews, author responses, private portfolios and ungraded or stale assessments.
 Staff score each criterion from the [published rubric](../specifications/grading.md), with reasons and missing evidence.
-The contribution criterion is an instructor judgment; peer reports are not automatic grade votes.
+Only the instructor decides whether evidence warrants a grade change.
 One project score applies to every frozen phase member.
 Lecture participation, diaries and self/peer assessments remain individual.
 
 The rubric is versioned per run.
-Rubric `2026-12-ten-lectures-v5` requires at least 10/30 on each project, writing credit for any seven of ten lectures and at least 50% of available points (normally 78/156).
-The individual maxima are 21, 21 and 24. Lectures 1 and 10 and their reflections are strongly recommended and optional.
+Rubric `2026-12-project-evidence-v6` awards one point per verified numbered item, with a separate 0–2 setup scale.
+Use the [TA grading guide](ta-grading-guide.md) for the eight row maxima and feedback examples.
+The grading form, score validation and released feedback use the run’s pinned rubric; earlier runs keep their original categories and maxima.
+Both this rubric and `2026-12-ten-lectures-v5` require at least 10/30 on each project, writing credit for any seven of ten lectures and at least 50% of available points (60/120 for v6; 78/156 for v5).
+The v6 individual maxima are 9, 9 and 12; v5 retains 21, 21 and 24. Lectures 1 and 10 and their reflections are strongly recommended and optional.
 Rubric `2026-12-diary-credit-v4` retains seven of nine lectures and 153 points.
 Count a submitted entry once when the idea, connection or both earn a point.
 Participation alone does not count.
 Runs pinned to `2026-11-individual-evidence-v3` still count submitted entries even with zero writing points.
 Editions before `2026-12-v11` also accept a reference to a recording.
-Participation, diary quality and self- and peer-assessment contribute points to the total.
+Through v5, self- and peer-assessment also contributed points.
 Runs pinned to `2026-10-solo-equivalence-v2` use their original per-phase lecture, assessment and contribution minimums.
-Individually approved solo exceptions use the [agreed assessment equivalents](#solo-assessment-equivalents) in the same score positions.
+Individually approved solo exceptions use the [agreed assessment equivalents](#solo-assessment-equivalents) for their edition.
 Grades use the published 50/60/70/80/90% thresholds.
+
+For v6, use **Compare → Final assessment** to review the student's final assessment and incoming reports.
+The separate `final-assessment` record is private to the author and staff.
+Students can complete a missing assessment after the deadline; corrections to existing submissions after closing require staff to reopen the deadline.
+A missing final assessment leaves that student's grade blank without blocking phase release.
+Apply the [grade confirmation procedure](ta-grading-guide.md#grade-confirmation).
+Within two points of a passing grade boundary, choose either adjacent grade and explain the evidence to the student.
+The `calibration` record references the grade and report revisions and approved arrangement.
+Changed inputs require fresh review.
+The export excludes proposals, ratings and reasons.
 
 An ungraded record is pending, not zero.
 Missing work requires an explicit assessment with zero scores and a reason.
@@ -667,7 +666,7 @@ The names, evidence and scores are authored fixtures, never copied from a live c
 | Grading review     | Three phases of frozen source, review reports, technical responses, private portfolios and assessments; A/B released, C private | Late enrollment, a withdrawal review task with retained work and no final grade, explicit missing work, stale assessment and full project scores that still fail individual minima. |
 | Empty rehearsal    | No courses or students                                                                                                          | Walk through creation/import using the downloadable mock CSV and source in Teacher controls.                                                                                        |
 
-Fixture edition `2026-10-v2` identifies the starting data and scenario construction, including the grading-review withdrawal case.
+Fixture edition `2026-12-v3` includes the 120-point rubric, confidential final assessments and the grading-review withdrawal case.
 Restart regenerates identities/revisions but retains the edition's authored content, deadlines and expected outcomes.
 When those meanings change, bump the fixture edition; an unfinished preparation from an older edition must be restarted.
 Preparation uses the existing course handlers with an in-memory adapter to validate every change, then replays their accepted writes/history into a private generation in six-operation batches.
@@ -754,16 +753,20 @@ The [browser walkthrough](../tests/e2e/course-simulation-walkthrough.spec.ts) fo
    In Establish and Challenge, download the assigned team's frozen source and submit a review as each group's representative before the review deadline.
    In Compare, inspect the frozen source as staff.
    As each student, submit a private portfolio with two full lecture activities plus an additional diary entry in Establish; give Ben just one activity in Challenge to exercise the six-entry boundary.
+   In Compare, submit the confidential final assessment as each student.
 6. In Establish and Challenge, advance past the review deadline but before final evidence closes.
    Inspect **Class submissions** and the incoming review, then attach final technical evidence and submit the response.
    In Compare, submit evidence referencing the earlier A/B frozen submissions before class access opens, without an author response.
    The class catalogue exposes technical work, while peer feedback remains private.
 7. As instructor, attempt release before assessment and inspect the rejection.
-   Record current project and individual assessments, then release the phase with a reason.
+   Record current project and individual assessments.
+   In Compare, review the boundary cases under **Final assessment** and record a reason for each decision before releasing the phase.
    Repeat steps 4–7 for all three phases, advancing the clock to each phase's windows.
 8. Export released grades and switch to Ben to inspect his failing requirement.
-   The automated walkthrough uses 12/30 project points and 18/21 individual points per phase, with 15/21 for Ben's Challenge portfolio.
-   Five students meet the seven-entry requirement; Ben receives grade 0 despite exceeding the overall points threshold because his submitted entries cover six lectures.
+   The automated walkthrough uses 17/30 project points each phase and 7, 6 and 6 individual points, with 3 for Ben's Challenge portfolio.
+   Five students earn 70 points and pass.
+   The instructor confirms grade 2 for Ada and retains grade 1 for the other four.
+   Ben earns 67 points and has six qualifying entries.
    Exports are marked `Simulation`; frozen archives, membership and review target revisions remain intact.
 
 The browser flow also checks delayed-save/refresh behavior, mobile layout, accessibility and the absence of escaped live course/auth requests.

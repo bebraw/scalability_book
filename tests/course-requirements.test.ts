@@ -16,6 +16,38 @@ import {
   hasCrossTeamReview,
 } from "../shared/course-requirements.ts";
 import { renderMarkdown } from "../scripts/lib/markdown.ts";
+import {
+  phases,
+  projectCriteria,
+  lectureCount,
+  tenLectureRubric,
+  rubricVersion,
+} from "../shared/course.ts";
+
+test("v14 reweights the eight project scores and preserves the published v13 rubric", () => {
+  const previous = requirementsFor({ requirements: "2026-12-v13" });
+  const current = requirementsFor({ requirements: requirementVersion });
+  assert.equal(previous.rubric, tenLectureRubric);
+  assert.equal(current.rubric, rubricVersion);
+  assert.equal(
+    requirementsFor({ rubric: tenLectureRubric }).version,
+    previous.version,
+  );
+  for (const phase of phases) {
+    assert.deepEqual(
+      projectCriteria(phase, previous.rubric).map((c) => c[1]),
+      [6, 4, 5, 3, 2, ...(phase === "establish" ? [4, 4, 2] : [3, 5, 2])],
+    );
+    assert.deepEqual(
+      projectCriteria(phase, current.rubric).map((c) => c[1]),
+      [5, 2, 6, 5, 2, ...(phase === "compare" ? [3, 4, 3] : [2, 5, 3])],
+    );
+    assert.equal(
+      lectureCount(previous.rubric, phase),
+      lectureCount(current.rubric, phase),
+    );
+  }
+});
 
 test("ADR reviews start with v9 and preserve the v8 timed task", () => {
   const previous = { requirements: "2026-12-v8" };
@@ -85,6 +117,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v10",
       "2026-12-v11",
       "2026-12-v12",
+      "2026-12-v13",
       requirementVersion,
     ],
   );

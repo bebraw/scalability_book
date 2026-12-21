@@ -62,6 +62,9 @@ In Compare, a TA inspects the frozen source and teams submit final evidence with
 The approved solo route uses a supplied reference in Compare.
 Rubric `2026-12-ten-lectures-v5` adds Lecture 10 to Compare.
 Any seven lectures with writing credit count toward the minimum; the course maximum is 156.
+Edition `2026-12-v14` uses rubric `2026-12-project-evidence-v6` to award project points for specific evidence.
+It retains the v13 project checklist and diary minimum.
+One confidential final assessment replaces the three scored assessments; the ordinary pass threshold is 60/120.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

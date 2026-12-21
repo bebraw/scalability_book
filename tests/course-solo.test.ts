@@ -204,7 +204,9 @@ test("a solo student completes all three phases with independent review, portfol
     );
     const project = {
       expected: null,
-      scores: projectCriteria(phase).map((c) => c[1]),
+      scores: projectCriteria(phase, revealed.config.value.rubric).map(
+        (c) => c[1],
+      ),
       feedback: "Criterion evidence reviewed",
       missing: false,
       reason: "Assessment",
@@ -328,7 +330,7 @@ test("a solo student completes all three phases with independent review, portfol
       "PUT",
       {
         expected: null,
-        scores: [...Array(phase === "compare" ? 12 : 9).fill(1), 3, 3, 3, 3],
+        scores: Array(phase === "compare" ? 12 : 9).fill(1),
         feedback: "Solo equivalent criteria supported by evidence",
         missing: false,
         reason: "Assessment",
@@ -349,10 +351,29 @@ test("a solo student completes all three phases with independent review, portfol
       after,
     );
   }
+  await f.good(
+    `/${f.id}/final-assessment/compare/${student.id}`,
+    "PUT",
+    {
+      expected: null,
+      proposal: 4,
+      self: "I repeated the reviewer’s check after correcting the design.",
+      reviews: [
+        {
+          student: student.id,
+          ratings: [3, 3, 4, 4, 0],
+          strength: "Verified the design",
+          improvement: "Ask for feedback earlier",
+        },
+      ],
+    },
+    student,
+    after,
+  );
   const view = await f.good(`/${f.id}`, "GET", undefined, student, after);
   assert.equal(view.results[0].result.status, "pass");
-  assert.equal(view.results[0].result.earned, 156);
-  assert.equal(view.results[0].result.available, 156);
+  assert.equal(view.results[0].result.earned, 120);
+  assert.equal(view.results[0].result.available, 120);
   assert.equal(view.results[0].result.grade, 5);
   assert.equal(
     view.submissions.find((r: any) => r.value.phase === "compare").value
@@ -366,7 +387,7 @@ test("a solo student completes all three phases with independent review, portfol
     teacher,
     after,
   );
-  assert.ok((await csv.text()).includes('"156"'));
+  assert.ok((await csv.text()).includes('"120"'));
   const oldGrade = view.projects.find(
     (r: Envelope<Grade>) => r.value.phase === "establish",
   );
@@ -530,6 +551,7 @@ test("independent technical reviews open to the class without exposing the solo 
       stage: "draft",
       value: {
         ...emptyPortfolio("establish", student.id),
+        authorship: "Private note",
         self: "Private reflection",
       },
     },

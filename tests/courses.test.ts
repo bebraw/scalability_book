@@ -20,10 +20,13 @@ import {
   submittedDiaryRubric,
   rubricVersion,
   nineLectureRubric,
+  tenLectureRubric,
+  calibrationOptions,
   calculateResult,
   csvCell,
   emptyPortfolio,
   type Course,
+  type Phase,
   type Envelope,
   type Submission,
   type Portfolio,
@@ -41,15 +44,44 @@ const before = "2026-01-01T00:00:00.000Z",
   auditClose = "2026-01-05T00:00:00.000Z",
   evidenceTime = "2026-01-06T00:00:00.000Z",
   after = "2026-01-08T00:00:00.000Z";
-const projectScores = [6, 4, 5, 3, 2, 4, 4, 2];
+const projectScores = [5, 2, 6, 5, 2, 2, 5, 3];
+const fullProject = (phase: Phase) =>
+  phase === "compare" ? [5, 2, 6, 5, 2, 3, 4, 3] : projectScores;
 const individualScores = [1, 1, 1, 1, 1, 1, 0, 0, 0, 2, 1, 2, 1];
 // Same total, with writing credit for three lectures rather than two.
 const threeDiaryScores = [1, 1, 1, 1, 1, 0, 0, 1, 0, 2, 1, 2, 1];
 const phaseScores = {
-  establish: threeDiaryScores,
-  challenge: individualScores,
-  compare: [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 2, 1, 2, 1],
+  establish: threeDiaryScores.slice(0, 9),
+  challenge: individualScores.slice(0, 9),
+  compare: [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
 };
+const finalFor = (student: string) => ({
+  expected: null,
+  proposal: 5,
+  self: "I measured the queue under load.",
+  reviews: [
+    {
+      student,
+      ratings: [3, 4, 5, 3, 0],
+      strength: "Tested the queue",
+      improvement: "Repeat under burst traffic",
+    },
+  ],
+});
+test("calibration stays within two raw points of passing grade boundaries", () => {
+  for (const [lower, cut] of [72, 84, 96, 108].entries()) {
+    for (let delta = -3; delta <= 3; delta++) {
+      const grade = lower + (delta < 0 ? 1 : 2);
+      assert.deepEqual(
+        calibrationOptions(cut + delta, 120, grade).sort(),
+        Math.abs(delta) <= 2 ? [lower + 1, lower + 2] : [grade],
+      );
+    }
+  }
+  assert.deepEqual(calibrationOptions(59, 120, 0), [0]);
+  assert.deepEqual(calibrationOptions(60, 120, 1), [1]);
+  assert.deepEqual(calibrationOptions(94, 119, 3), [3, 4]);
+});
 function fixture(t: test.TestContext) {
   const dir = mkdtempSync(path.join(tmpdir(), "course-system-"));
   const stores = localCourseStores(dir);
@@ -590,8 +622,7 @@ test("withdrawal preserves frozen work and history, prevents new assessment, and
       );
       await f.good(`/${id}/project-grade/${phase}/${group}`, "PUT", {
         expected: null,
-        scores:
-          phase === "establish" ? projectScores : [6, 4, 5, 3, 2, 3, 5, 2],
+        scores: fullProject(phase),
         missing: false,
         feedback: "Current group evidence",
         reason: "Assess active group",
@@ -615,7 +646,7 @@ test("withdrawal preserves frozen work and history, prevents new assessment, and
   const released: any = await f.good(`/${id}`);
   assert.equal(
     released.results.find((r: any) => r.student.id === bob.id).result.status,
-    "pass",
+    "pending",
   );
   assert.equal(
     released.results.find((r: any) => r.student.id === alice.id).result.status,
@@ -970,7 +1001,8 @@ test("older pinned rubrics keep their phase minima, arrangements and pending res
   const projects: Grade[] = phases.map((p) => ({
     phase: p,
     subject: "red",
-    scores: projectScores,
+    scores:
+      p === "establish" ? [6, 4, 5, 3, 2, 4, 4, 2] : [6, 4, 5, 3, 2, 3, 5, 2],
     feedback: "",
     evidenceRevision: null,
     missing: false,
@@ -1062,8 +1094,49 @@ test("older pinned rubrics keep their phase minima, arrangements and pending res
   assert.equal(adjusted.available, 150);
   assert.equal(adjusted.status, "pass");
 });
-test("seven writing points can omit both reflections or include an independent Lecture 10 at the pass boundary", async (t) => {
+test("v14 requires 60/120, seven writing credits and final submission even with a high proposed grade", async (t) => {
   const course = (await fixture(t).create()).value;
+  const work = phases.map((phase) => ({
+    ...emptyPortfolio(phase, alice.id),
+    submittedAt: before,
+  }));
+  const projects = phases.map((phase) => ({
+    phase,
+    subject: "red",
+    scores: [5, 2, 5, 4, 1, 0, 0, 0],
+    feedback: "Checked",
+    missing: false,
+    evidenceRevision: null,
+  }));
+  const diaries = work.map((p, i) => {
+    const scores = p.lectures.flatMap((entry, j) => {
+      if (i === 2 && j > 0) return [0, 0, 0];
+      entry.idea = "A queue can grow while throughput is constant.";
+      return [0, 1, 0];
+    });
+    return { ...projects[i]!, subject: alice.id, scores };
+  });
+  const result = (submitted = true) =>
+    calculateResult(course, alice.id, [], work, projects, diaries, true, {
+      submitted,
+      decision: { grade: 5, reason: "Outside the allowed range." },
+    });
+  projects[0]!.scores[5] = 1;
+  assert.equal(result().earned, 59);
+  assert.equal(result().grade, 0);
+  projects[0]!.scores[5] = 2;
+  assert.equal(result().earned, 60);
+  assert.equal(result().available, 120);
+  assert.equal(result().grade, 1);
+  assert.equal(result(false).grade, null);
+  diaries[2]!.scores[1] = 0;
+  projects[1]!.scores[5] = 1;
+  assert.equal(result().grade, 0);
+});
+
+test("v13 can omit both reflections or include an independent Lecture 10 at the pass boundary", async (t) => {
+  const course = (await fixture(t).create()).value;
+  course.rubric = tenLectureRubric;
   const portfolios = phases.map((phase) => ({
     ...emptyPortfolio(phase, alice.id),
     submittedAt: before,
@@ -1126,9 +1199,10 @@ test("seven writing points can omit both reflections or include an independent L
   assert.equal(calculateResult(old, alice.id, [], [], [], []).available, 153);
 });
 
-test("seven distinct lectures require writing credit in new runs and submission in v11", async (t) => {
+test("seven distinct lectures require writing credit in v13 and submission in v11", async (t) => {
   const f = fixture(t);
   const course = (await f.create()).value;
+  course.rubric = tenLectureRubric;
   const portfolios = phases.map((phase, phaseIndex) => {
     const portfolio = emptyPortfolio(phase, alice.id);
     portfolio.submittedAt = before;
@@ -1153,7 +1227,7 @@ test("seven distinct lectures require writing credit in new runs and submission 
   const projects = phases.map((phase) => ({
     phase,
     subject: "red",
-    scores: projectScores,
+    scores: fullProject(phase),
     missing: false,
     evidenceRevision: null,
     feedback: "Checked.",
@@ -1222,7 +1296,7 @@ test("seven distinct lectures require writing credit in new runs and submission 
   assert.deepEqual(unreleased.unmet, []);
 });
 
-test("a diary-only submission can earn diary and corroborated contribution points independently", async (t) => {
+test("a diary-only submission earns writing points without contribution scores", async (t) => {
   const f = fixture(t);
   const config = await f.create();
   const base = `/${config.value.id}`;
@@ -1240,7 +1314,7 @@ test("a diary-only submission can earn diary and corroborated contribution point
     "I compared the demo with the project log: raising database capacity moved the queue downstream.";
   assert.equal((await submit()).status, 200);
   const gradeRoute = `${base}/individual-grade/establish/${alice.id}`;
-  const scores = Array<number>(13).fill(0);
+  const scores = Array<number>(9).fill(0);
   const grade = () =>
     f.request(
       gradeRoute,
@@ -1256,7 +1330,7 @@ test("a diary-only submission can earn diary and corroborated contribution point
       admin,
       after,
     );
-  for (const absent of [0, 4, 5, 9, 10, 11]) {
+  for (const absent of [0, 4, 5]) {
     scores[absent] = 1;
     assert.equal(
       (await grade()).status,
@@ -1266,22 +1340,21 @@ test("a diary-only submission can earn diary and corroborated contribution point
     scores[absent] = 0;
   }
   scores[1] = scores[2] = 1;
-  scores[12] = 2;
   assert.equal((await grade()).status, 200);
   const view = await f.good<{
     results: { student: Student; result: Result }[];
   }>(base);
   const assessed = view.results.find((r) => r.student.id === alice.id)!.result;
   assert.equal(assessed.breakdown[0]!.completed, 1);
-  assert.equal(assessed.breakdown[0]!.assessment, 2);
-  assert.equal(assessed.breakdown[0]!.contribution, 2);
+  assert.equal(assessed.breakdown[0]!.assessment, null);
+  assert.equal(assessed.breakdown[0]!.contribution, null);
   const capBelowEarned = await f.request(`${base}/adjustment`, "PUT", {
     expected: config.revision,
     adjustment: {
       phase: "course",
       student: alice.id,
       lectureMinimum: 6,
-      availablePointsByPhase: { establish: 3, challenge: 21, compare: 21 },
+      availablePointsByPhase: { establish: 1, challenge: 9, compare: 12 },
       reason: "Reduced availability",
     },
   });
@@ -1307,6 +1380,7 @@ test("course and portfolio identity isolation, delayed cohort access, and privat
   );
   const portfolio = {
     ...emptyPortfolio("establish", alice.id),
+    authorship: "Private note",
     self: "Private self",
     peers: "Confidential report",
     reflection: "Group conditions",
@@ -1571,8 +1645,7 @@ test("complete course flow scores once per group, releases privately, exports fi
         user,
         evidenceTime,
       );
-      const pointScores =
-        phase === "establish" ? projectScores : [6, 4, 5, 3, 2, 3, 5, 2];
+      const pointScores = fullProject(phase);
       assert.equal(
         (
           await f.request(
@@ -1641,6 +1714,64 @@ test("complete course flow scores once per group, releases privately, exports fi
       after,
     );
   }
+  const finalRoute = `/${id}/final-assessment/compare/${alice.id}`;
+  const decisionRoute = `/${id}/calibration/compare/${alice.id}`;
+  const final = finalFor(alice.id);
+  assert.equal(
+    (await f.request(finalRoute, "PUT", final, bob, after)).status,
+    403,
+  );
+  assert.equal(
+    (
+      await f.request(
+        finalRoute,
+        "PUT",
+        { ...final, reviews: [] },
+        alice,
+        after,
+      )
+    ).status,
+    400,
+  );
+  assert.match(
+    await (await f.request(`/${id}/export`)).text(),
+    /"108","120","90.00","","pending","Final self-/,
+  );
+  await f.good(finalRoute, "PUT", final, alice, after);
+  const review: any = await f.good(`/${id}`);
+  const row = review.results.find((r: any) => r.student.id === alice.id);
+  assert.equal(row.result.provisional, 5);
+  assert.equal(row.result.grade, null);
+  assert.deepEqual(
+    (await f.good<any>(`/${id}`, "GET", undefined, bob)).finals,
+    [],
+  );
+  const decision = {
+    expected: null,
+    basis: row.basis,
+    grade: 4,
+    reason:
+      "The project log and discussion show limited independent verification.",
+  };
+  assert.equal(
+    (await f.request(decisionRoute, "PUT", decision, alice)).status,
+    403,
+  );
+  assert.equal((await f.request(decisionRoute, "PUT", decision)).status, 400);
+  assert.equal(
+    (
+      await f.request(decisionRoute, "PUT", {
+        ...decision,
+        grade: 3,
+        responseOffered: true,
+      })
+    ).status,
+    400,
+  );
+  const confirmed = await f.good<Envelope>(decisionRoute, "PUT", {
+    ...decision,
+    responseOffered: true,
+  });
   const student = await f.good<{
     projects: Envelope[];
     individuals: Envelope[];
@@ -1649,9 +1780,10 @@ test("complete course flow scores once per group, releases privately, exports fi
   assert.equal(student.projects.length, 3);
   assert.equal(student.individuals.length, 3);
   assert.equal(student.results[0]!.result.grade, 4);
-  assert.equal(student.results[0]!.result.earned, 126);
+  assert.equal(student.results[0]!.result.earned, 108);
+  assert.equal(student.results[0]!.result.explanation, decision.reason);
   const csv = await f.request(`/${id}/export`, "GET", undefined, admin, after);
-  assert.match(await csv.text(), /"126","156","80.77","4","pass"/);
+  assert.match(await csv.text(), /"108","120","90.00","4","pass"/);
   assert.equal(
     (await f.request(`/${id}/export`, "GET", undefined, bob, after)).status,
     403,
@@ -1665,7 +1797,7 @@ test("complete course flow scores once per group, releases privately, exports fi
     {
       expected: p.revision,
       stage: "submit",
-      value: { ...p.value, self: "Corrected self evidence" },
+      value: { ...p.value, authorship: "Corrected authorship evidence" },
       reason: "Approved correction",
     },
     admin,
@@ -1681,6 +1813,46 @@ test("complete course flow scores once per group, releases privately, exports fi
   assert.equal(corrected.results[0]!.result.status, "pending");
   assert.equal(corrected.results[0]!.result.grade, null);
   assert.equal((await f.store.history(p.key)).length, 2);
+  const prior = student.individuals.find(
+    (r) => (r.value as Grade).phase === "establish",
+  )!;
+  await f.good(
+    `/${id}/individual-grade/establish/${alice.id}`,
+    "PUT",
+    {
+      expected: prior.revision,
+      scores: phaseScores.establish,
+      missing: false,
+      feedback: "Rechecked corrected authorship.",
+      reason: "Same points after reassessment.",
+    },
+    admin,
+    after,
+  );
+  const revised = await f.good<any>(`/${id}`);
+  const next = revised.results.find((r: any) => r.student.id === alice.id);
+  assert.deepEqual(next.result.pending, ["Instructor boundary review"]);
+  assert.equal(
+    (
+      await f.request(decisionRoute, "PUT", {
+        ...decision,
+        expected: confirmed.revision,
+        grade: 5,
+      })
+    ).status,
+    409,
+  );
+  await f.good(decisionRoute, "PUT", {
+    ...decision,
+    expected: confirmed.revision,
+    basis: next.basis,
+    grade: 5,
+    reason: "Corrected authorship establishes independent verification.",
+  });
+  assert.match(
+    await (await f.request(`/${id}/export`)).text(),
+    /"108","120","90.00","5","pass"/,
+  );
 });
 test("writes check origin, bounded bodies and upload size; CAS also checks course configuration", async (t) => {
   const f = fixture(t),
@@ -1706,7 +1878,7 @@ test("writes check origin, bounded bodies and upload size; CAS also checks cours
       student: alice.id,
       phase: "course",
       lectureMinimum: 6,
-      availablePointsByPhase: { establish: 18, challenge: 21, compare: 21 },
+      availablePointsByPhase: { establish: 6, challenge: 9, compare: 12 },
       reason: "Approved absence; replacement diary activity",
     },
   });
@@ -1767,7 +1939,7 @@ test("writes check origin, bounded bodies and upload size; CAS also checks cours
           student: alice.id,
           phase: "course",
           lectureMinimum: 10,
-          availablePointsByPhase: { establish: 18, challenge: 21, compare: 21 },
+          availablePointsByPhase: { establish: 6, challenge: 9, compare: 12 },
           reason: "Impossible arrangement",
         },
       })
