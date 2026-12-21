@@ -87,7 +87,7 @@ So far we’ve kept the computers fixed.
 Now suppose we can rent more identical application servers while sharing the same database.
 Define **capacity** as the highest sustained request rate at which the feed meets our timing and correctness goals.
 Keep the mix of requests and the history fixed.
-Here’s an illustrative result.
+In :ref[table:feed-capacity], how much capacity does each doubling buy?
 
 | Application servers | Capacity (requests per second) | Capacity per server |
 | ------------------- | ------------------------------ | ------------------- |
@@ -194,7 +194,7 @@ Which parts of the next change could the team now make independently?
 
 The two examples give us four ways into a scalability question.
 These are the book’s working categories.
-We’ve chosen them because each suggests a different comparison we can make on the same small application.
+Each pressure in :ref[table:web-scalability-pressures] suggests a different comparison we can make on the same small application.
 
 | Pressure     | What could we vary?                          | What would we check?                                  |
 | ------------ | -------------------------------------------- | ----------------------------------------------------- |
@@ -236,6 +236,7 @@ They distinguish this from **elasticity**, how closely automatic provisioning an
 We can see the difference during the morning rush.
 Eight servers might handle the peak easily once they’re running.
 If it takes ten minutes to start them and the rush lasts five, most readers will have left before the extra capacity arrives.
+Which questions in :ref[table:scalability-related-properties] could you answer by timing a single visit?
 
 | Property    | Question for the tracker                                                |
 | ----------- | ----------------------------------------------------------------------- |
@@ -328,10 +329,9 @@ Automate the attempt to finish a blocked task through an older client.
 Do comparable changes now reach release sooner with the same protection?
 If review takes minutes but a patch waits two days for a reviewer to become available, the team has learned something useful about where to try next.
 
-### Connect a pressure to a scalability claim
-
 Pick a row from :ref[table:web-scalability-pressures].
 Name an observation that would make you abandon your first explanation.
+::label[connect-a-pressure-to-a-scalability-claim]
 
 {{ import "exercise:scalability-contract" }}
 

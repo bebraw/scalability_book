@@ -135,7 +135,6 @@ Next, implement the work-item lifecycle and its activity events.
 When checking the feed, create an item and start it so both events appear.
 Choose the creation event type in the browser and confirm the creation stays visible and the transition disappears.
 Finish the remaining common behavior and validation before collecting the required baseline measurements.
-When you reach the workspace summary, try [clarifying a shift lead’s request](/chapters/scalable-development/#clarify-a-handover-request) before writing the agent brief.
 
 ### Record token usage
 

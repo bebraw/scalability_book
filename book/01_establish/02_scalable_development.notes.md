@@ -1,4 +1,17 @@
-## Chapter purpose moved from reader content
+## Teaching the chapter
+
+Start with the agent’s report that the download is complete.
+Ask what the student would inspect before accepting it.
+Students may already use agents for most of their programming.
+Use the same calendar to distinguish exploring a requirement, delivering a feature and learning to diagnose a fault.
+The commas test verification; the two sessions with the same title test validation.
+
+For the queue example, hold review capacity fixed and ask which assumption breaks when a revision needs another review.
+Use the Kirjolab field note to ask what a passing browser test can tell a maintainer about where to make the next change.
+The product comparison is optional.
+Keep the distinction between workspace, agent harness and project harness in the main discussion.
+
+## Project context
 
 In this chapter, I will bring you up to speed with agentic development while considering its impact on software engineering and web development in particular.
 

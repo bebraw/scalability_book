@@ -1,9 +1,69 @@
 # Where do coding agents help?
 
-When a coding agent takes on part of your work, what do you still need to understand and decide for yourself?
+You ask a coding agent to let readers download a calendar of events.
+Ten minutes later, it tells you the work is complete.
+You try the new button, a file appears and all the tests pass.
 
-We’ll follow a change from the first request through review and correction.
-Along the way, we’ll see how to set limits on what an agent can do, give it useful feedback and judge whether the team can keep up with the work it produces.
+What does _complete_ mean?
+What would you want to see before telling readers they can rely on the download?
+
+We’ll follow that file from the first request to the application that opens it.
+Along the way, we’ll decide what to delegate, how to check the result and what happens when changes arrive faster than people can review them.
+
+## What do you want help with?
+
+Two people ask for a calendar download.
+One wants a list of titles and locations to print for the door staff.
+The other wants the events to appear at the right times in a calendar application.
+Would you build the same download for both?
+::label[clarify-a-handover-request]
+
+If you’re still working out what readers need, you could ask an agent to make two small examples using the same events.
+Give each reader a sample and watch what they try to do with it.
+You might throw away both implementations and keep a much better specification.
+That’s the kind of [prototype work we saw in Chapter 1](/chapters/what-is-scalability/#field-note-what-i-keep-from-a-prototype).
+
+Now suppose the door staff have shown you the spreadsheet they use.
+They want a comma-separated values (CSV) file with two columns, `title` and `location`, for the events they selected.
+You can give the agent a sample and ask it to implement that format.
+This time you need a working download.
+
+Observing 20 programmers using GitHub Copilot, :citet[barke2023grounded] distinguished **exploration**, when programmers were unsure how to proceed, from **acceleration**, when they knew what to do next.
+They studied an earlier coding assistant.
+The distinction gives us a useful question to ask of an agent today: what would count as progress on this particular request?
+
+If you’re learning how CSV works, you might ask the agent to run a parser and let you predict the result before it explains anything.
+If you’re investigating a reader’s complaint, you might ask it to find the smallest file that reproduces the problem.
+In both cases, jumping straight to a patch could cost you the chance to understand what happened.
+
+### Field note — I no longer write code
+
+I used to spend most of my time writing code and specifying how it should behave.
+I wrote most of those specifications as tests.
+
+These days, I wouldn’t put writing code in my job description.
+My agents write it.
+I still read code occasionally to check the quality of what they produce.
+
+I think of my role now as a mix of management and infrastructure work.
+On the management side, I have to make sure the agents are working on the right things.
+On the infrastructure side, I have to give them an environment in which they can do that work well.
+
+I usually make many of the technical choices up front and carry them from project to project in [Vibe Template](https://github.com/bebraw/vibe-template).
+That leaves me free to focus on questions of quality.
+Does the result do what I had in mind?
+How does it feel to use?
+
+For example, I asked an agent to speed up the build of this book.
+I couldn’t walk you through every step it took.
+What I notice when I’m working on the book is how much sooner I can see the result of an edit.
+I’d estimate the build is now a couple of times faster.
+
+How much I ask for up front depends on what’s at stake.
+If I want to try an idea quickly, I sometimes start with a loose prompt.
+I’m more likely to get something a bit off that way, but seeing it helps me decide what to refine.
+For work I consider important, I ask for at least **end-to-end tests** that exercise the application as someone would use it.
+I want to know if a later change breaks something that already worked.
 
 ## What is an agent?
 
@@ -11,7 +71,29 @@ An agent observes its environment, chooses an action and uses the result to deci
 A **[coding agent](/concepts/#agent)** uses a large language model (LLM) to choose actions such as reading a file, editing code or running a check.
 Its **[agent harness](/concepts/#agent-harness)** gives the model context, runs permitted tools, keeps the session state and returns each result.
 
-:ref[table:coding-agent-anatomy]{text="The table below"} shows the parts a developer can tune.
+Here’s one possible exchange behind the message “complete”:
+
+1. The model receives your request and the project instructions.
+   It asks to read the code that handles downloads.
+2. The harness checks the request against its permissions and returns the file.
+   The model sees that the application already selects the right events.
+3. The model proposes an edit to the serializer, the function that turns those events into text.
+   The harness applies the edit and reports which file changed.
+4. The model asks to run the export test.
+   The harness returns a passing result.
+   The model reports success.
+
+Look back over those steps.
+Did anything open the file in the spreadsheet the door staff use?
+What would you need to know about the test to answer that?
+
+The tools shape what the model can find out.
+For example, a test runner might return only an exit status or show the expected and actual contents of a failing row.
+In their work on SWE-agent, :citet[yang2024sweagent] found that the design of the interface for navigating and editing files and running checks affected how well an agent solved software tasks.
+When comparing two runs, record which tools and feedback the model had available.
+
+:ref[table:coding-agent-anatomy] combines Poole and Mackworth’s definition of an agent with the SWE-agent example.
+The tuning suggestions are this book’s own.
 
 | Agent concept | Coding agent                                      | What to tune                                             |
 | ------------- | ------------------------------------------------- | -------------------------------------------------------- |
@@ -25,21 +107,12 @@ Its **[agent harness](/concepts/#agent-harness)** gives the model context, runs 
 ::caption[Parts of a coding agent and the development choices that shape them.]
 ::label[table:coding-agent-anatomy]
 
-Suppose you ask an agent to let readers download a calendar of events as a CSV file.
-You specify which events a reader may export and which fields belong in each row.
-The model might ask to read the serializer, edit it, and run the project's check.
-The harness carries out the permitted actions and reports the results.
-The check compares the exported fields with the values the project expects under the agreed format.
+### What changes when agents implement code?
 
-If the check fails, the agent can use the result to revise its code.
-You still decide whether to accept the change.
-[The worked export example](#constraint-feedback-through-an-actual-export) shows how a patch can pass a check while silently changing the data.
-
-## What changes when agents implement code?
-
-Specifications, executable tests, and iterative feedback predate coding agents.
-The change is that a probabilistic tool-using system can perform more of the implementation loop.
-:ref[table:development-approaches-history]{text="The table below"} compares three composable patterns, not stages in a maturity ladder.
+In the exchange above, the agent chose where to edit and which check to run.
+:ref[table:development-approaches-history] uses the calendar to show how you can divide those decisions within one feature.
+For the generation example, [OpenAPI Generator](https://openapi-generator.tech/docs/usage/) takes an API specification and a chosen generator as inputs.
+For agent execution, SWE-agent illustrates how a model can choose edits and run commands through a tool interface :citep[yang2024sweagent].
 
 | Pattern                  | How implementation proceeds                                                        | Where control lives                                                     |
 | ------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -53,37 +126,27 @@ The change is that a probabilistic tool-using system can perform more of the imp
 For the calendar, you could use an executable example to define acceptance, generate an API client from a schema and delegate implementation to an agent.
 A teammate still has to check the change and decide whether to accept it.
 
-Consider a support report about a duplicate record.
-One route is for a support specialist to reproduce the problem, a developer to write a fix, and a teammate to review it.
-At epilot, support staff could ask a coding agent for a patch in Slack and try the change through a preview link.
-At SDLCAI 2026, Viljami Kuosmanen described a case where a reviewer turned down a proposed fix for duplicate detection and an engineer traced the underlying cause.
+At epilot, support staff could ask a coding agent for a patch in Slack and try it through a preview link.
+At SDLCAI 2026, Viljami Kuosmanen described how a reviewer turned down a proposed fix for duplicate detection and an engineer traced the underlying cause.
 He identified the workload of a few senior reviewers as a bottleneck at epilot :citep[kuosmanen2026epilot].
-
-How could you tell whether a change like this helped your team deliver a fix sooner?
-Compare the time from the report to a patch ready for review with the time from that patch to a verified fix.
-The first interval can shrink while a patch waits longer for someone who understands the affected code.
+If the time from a support report to a preview falls, what would you measure to find out whether the customer gets a verified fix sooner?
 
 ## Let a failed check guide the next attempt
 
 ::label[loop-engineering]
 
-Back in the calendar export, the failing line is `Build, measure, learn,Main hall`.
-Give the agent that line and the agreed format.
-If the format leaves room for interpretation, ask the person who owns it which fields belong in the download.
-Set a retry limit.
-If the check still fails at that limit, stop and give the reviewer the failing example and the attempted repairs.
+You inspect the passing test.
+It downloads a file containing a single event called `Opening` at `Main hall` and checks that the row reads `Opening,Main hall`.
+The door staff try a different event and get four columns.
+Which title would you try to reproduce their problem?
 
 ### Constrain, generate, validate, revise
 
-The CSV check closes a [feedback loop](/concepts/#feedback-loop) when its result guides the next edit.
-Once the exported file has the expected fields, keep the example in the repository so the next contributor can check the same behavior.
-Feedback can amplify a problem too.
-In the [Scaling chapter](/chapters/scaling/#name-the-saturation-boundary), timeouts trigger retries that add load and cause further timeouts.
-
-To measure the loop's [throughput](/concepts/#throughput), count each **accepted change** in the period when the team has both accepted and integrated it.
-Agree on units first.
-If quoting, filtering and empty exports are three separately accepted requirements, count three whether they arrive in one patch or three.
-The person accepting the change takes responsibility for it and should be able to explain how it fits the architecture and show which checks confirmed the intended behavior.
+Ask the agent to reproduce the failure with a synthetic event before editing the serializer.
+Give it the agreed format and ask it to show the failing row alongside the expected fields.
+The check closes a [feedback loop](/concepts/#feedback-loop) when its result guides the next edit.
+Set a retry limit.
+If the check still fails at that limit, bring the example and attempted repairs to a reviewer.
 
 ### Constraint feedback through an actual export
 
@@ -103,18 +166,6 @@ The reader needs the entire title, `Build, measure, learn`, followed by `Main ha
 
 {{ import "site/includes/coding-loop-figure.html" }}
 
-:ref[table:agent-development-loop]{text="The table below"} identifies the evidence needed to advance each stage.
-
-| Stage     | Governing question                          | Main action                                                                  | Exit evidence                                           |
-| --------- | ------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Constrain | What outcome is wanted, and what may vary?  | State the goal, context, boundaries, budget, and stopping or escalation rule | A bounded task and explicit acceptance criteria         |
-| Generate  | Which candidate might satisfy those limits? | Let a chosen model and agent harness act with relevant context and tools     | A candidate artifact plus its trace, cost, and attempts |
-| Validate  | Does the candidate satisfy the real need?   | Apply independent checks and inspect the artifact a user will consume        | Acceptance evidence and known unverified properties     |
-| Revise    | What should change before the next attempt? | Correct the result and codify learning in durable project material           | An improved artifact and better starting constraints    |
-
-::caption[The constrain–generate–validate–revise loop and the evidence that advances each stage.]
-::label[table:agent-development-loop]
-
 **Constrain.** Agree on [acceptance criteria](/concepts/#acceptance-criteria).
 Which events may this reader export, and which two fields belong in each row?
 Write down an example before the agent sees the task.
@@ -126,14 +177,11 @@ If a teammate asks for an event ID and the agreed header is `title,location`, th
 The person who owns the format must decide whether to add the column.
 If they agree, update the expected header before changing the exporter.
 
-**Validate.** Parse the file that the user downloads.
-Compare its rows with the fields and events you agreed the reader could export.
-
-**Revise.** Suppose the agent removes the commas from the title.
+**Validate.** Suppose the agent adds a check for exactly two fields and removes the commas from the title.
 The row now has two fields.
 Would you accept it?
 
-The title has changed.
+**Revise.** The title has changed.
 Quoting it instead preserves both the field boundary and the original text:
 
 ```csv
@@ -144,7 +192,33 @@ title,location
 Check that the parsed values match the original title and location, then run the broader checks for quotation marks, line breaks, filtering and empty results.
 Leave the expected values and the command for the next contributor who changes the export format.
 
+## How do we know the export works?
+
+The loop calls the whole evaluation step _validate_.
+Inside that step, we can separate two questions you met in Chapter 1.
+
+**Verification:** Does the file match the specification?
+Select two permitted events and leave a third unselected.
+Parse the downloaded file with an independent CSV reader.
+Check the header and compare the rows with the original selections.
+If you select two different events with identical titles and locations, how many times should that row appear?
+
+**Validation:** Can the door staff use the result?
+Have someone open the download in their spreadsheet and use the printed list to direct a visitor.
+Suppose two sessions have the same title in different rooms at different times.
+The file could preserve every character and still leave the visitor waiting while someone looks up the time.
+Who should decide whether to add a column?
+
+An **acceptance** decision brings these answers together.
+You might accept the serializer for the agreed two-column format and hold back the rollout until the staff can distinguish the sessions.
+Record which decision you made so that someone seeing a passing check knows what remains open.
+
 ### What would the check miss?
+
+How do we know which result to expect for a given input?
+In software testing this is the **test oracle problem** :citep[barr2015oracle].
+If an agent writes the exporter and builds the expected row with the same serializer, a mistake in that function can appear on both sides of the comparison.
+The original event title gives us an independent expectation.
 
 Ask two questions about the test itself.
 Where did the expected result come from?
@@ -209,7 +283,9 @@ The same distinction applies to time.
 “Report back in 15 minutes” asks for an update.
 If you need work to stop then, check whether the harness can pause the session and what happens to commands already running.
 
-:ref[table:trust-questions]{text="The table below"} combines guidance and examples from the linked sources into a checklist for reviewing a change.
+Use :ref[table:trust-questions] to check what the team knows about a revision before accepting it.
+Each row links to the source behind the suggested record.
+The last column asks what a reviewer still has to establish.
 
 | Concept        | Question                                     | Record to preserve                                                                                                                                                                                                                                                    | What this alone doesn’t establish               |
 | -------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
@@ -246,7 +322,7 @@ The paper exercise needs no live data or deployment.
 :::
 ::label[optional-exercise-move-a-prototype-into-shared-use]
 
-## Agent harnesses and workspaces
+### Agent harnesses and workspaces
 
 A workspace is where you start a session, inspect a change and answer the agent's questions.
 The harness runs the model's tools.
@@ -255,16 +331,25 @@ A separate checkout keeps edits apart, while the runtime's permissions determine
 I've found [OpenChamber](https://openchamber.dev/) useful for building projects with coding agents.
 You can keep a project plan across sessions, give an agent its own checkout to try an idea, and preview the running application before deciding which changes to keep.
 
-:ref[table:coding-agent-workspaces]{text="The table below"} gives examples of how a workspace can fit the way you build and review a project.
+Try tracing a test run in your own setup.
+Which process launched it?
+If you close the window, what keeps running?
+When you return, where can you find the exit status and the revision that was tested?
 
-| Workspace                                                                | Example workflow                                                                                           |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| [OpenChamber](https://openchamber.dev/)                                  | Return to a saved project plan when starting the next feature in a fresh session.                          |
-| [T3 Code](https://t3.codes/)                                             | Use Claude Code for one task and Codex for another while keeping the same interface for reviewing edits.   |
-| [Conductor](https://www.conductor.build/)                                | On a Mac, give independent tasks separate checkouts, then review each agent's changes before merging them. |
-| [Visual Studio Code](https://code.visualstudio.com/docs/agents/overview) | Work with an agent beside the code, then use the editor's tests and debugger to check its changes.         |
-| [Paradev](https://paradev.com/)                                          | Select an element in the running web app and send it to the agent with a note about what should change.    |
-| [Zed](https://zed.dev/docs/ai/external-agents)                           | Start a conversation in the editor's Agent Panel and choose which external agent handles it.               |
+:::details[Practical guide — Compare workspaces and terminal harnesses]
+
+Choose a workflow in :ref[table:coding-agent-workspaces] and follow it across the tools involved.
+Both tables use the product pages and documentation linked in each row.
+The workflows are examples of how you could use those capabilities.
+
+| Workspace                                                                | Example workflow                                                                                         |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| [OpenChamber](https://openchamber.dev/)                                  | Return to a saved project plan when starting the next feature in a fresh session.                        |
+| [T3 Code](https://t3.codes/)                                             | Use Claude Code for one task and Codex for another while keeping the same interface for reviewing edits. |
+| [Conductor](https://www.conductor.build/)                                | Start an isolated cloud workspace and share its link with a teammate to review the work together.        |
+| [Visual Studio Code](https://code.visualstudio.com/docs/agents/overview) | Work with an agent beside the code, then use the editor's tests and debugger to check its changes.       |
+| [Paradev](https://paradev.com/browser)                                   | Select an element in the running web app and send it to the agent with a note about what should change.  |
+| [Zed](https://zed.dev/docs/ai/external-agents)                           | Start a conversation in the editor's Agent Panel and choose which external agent handles it.             |
 
 ::caption[Examples of coding-agent workspaces and the workflows they support.]
 ::label[table:coding-agent-workspaces]
@@ -273,21 +358,24 @@ If you choose Pi in Zed, Zed displays the conversation while Pi determines which
 Before closing Zed during a test, trace who launched the test process.
 Does quitting also stop Pi and its children, or does a separate service keep the session alive and save the exit status?
 You can also run Pi directly in a terminal.
-:ref[table:terminal-coding-harnesses]{text="The following examples"} show how the choice of harness shapes the work even without a graphical workspace.
+:ref[table:terminal-coding-harnesses] shows how the choice of harness shapes the work even without a graphical workspace.
 
-| Terminal harness                                     | Example workflow                                                                                              |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [Pi](https://pi.dev/)                                | Give the agent a project-specific tool through a TypeScript extension, then reload it in the current session. |
-| [Codex CLI](https://developers.openai.com/codex/cli) | Ask for a change in your checkout and set which commands the agent needs approval to run.                     |
-| [Aider](https://aider.chat/)                         | Pair on a change, inspect the Git commit Aider makes for it, and undo it if the result misses the mark.       |
+| Terminal harness                                                           | Example workflow                                                                                        |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [Pi](https://pi.dev/)                                                      | Give the agent a project-specific tool through a TypeScript extension.                                  |
+| [Codex CLI](https://developers.openai.com/codex/agent-approvals-security/) | Ask for a change in your checkout and configure when the agent needs approval to run commands.          |
+| [Aider](https://aider.chat/docs/git.html)                                  | Pair on a change, inspect the Git commit Aider makes for it, and undo it if the result misses the mark. |
 
 ::caption[Examples of coding-agent harnesses you can run from a terminal.]
 ::label[table:terminal-coding-harnesses]
+:::
 
 ## The project harness
 
 When a new contributor takes over the export task, where can they find the agreed format and the command that checks it?
 The **[project harness](/concepts/#harness)** is our term for the versioned instructions, specifications, architecture notes, setup, examples, and checks that answer questions like these for people and agents alike.
+
+The three layers in :ref[table:agentic-development-control-layers] are this book’s way of relating a tool interface such as SWE-agent’s :citep[yang2024sweagent], repository practices illustrated by [Vibe Template](https://github.com/bebraw/vibe-template) and the human review process in the epilot example :citep[kuosmanen2026epilot].
 
 | Term               | Scope                                   | What it includes                                                                                              | Governing question                                                |
 | ------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -301,17 +389,43 @@ The **[project harness](/concepts/#harness)** is our term for the versioned inst
 Try the harness from a fresh checkout.
 Can a teammate find the exporter, run its checks, and make a small change using the instructions in the repository?
 Where did they need to ask you for something the repository could have told them?
-[vibe-template](https://github.com/bebraw/vibe-template) provides one example of keeping starter code, instructions, architecture rules, and validation together.
 The [Friction chapter](/chapters/friction/) develops fresh-checkout validation and the choice between focused and broader checks.
 
-### Agents can copy patterns from your codebase
+Imagine the next calendar change starts in a fresh session.
+The agent can read “preserve titles exactly” in the specification, find `Build, measure, learn` in a test and run the check against its own edit.
+It can do all three without access to the conversation that uncovered the bug.
+That’s a lesson the project can now reuse.
 
+What would you leave out?
+If three instruction files each list the export columns, adding a time column gives the team three places to update and a chance to leave conflicting instructions behind.
+Choose one place for the decision and point to it from the others.
+
+An agent can also pick up a shortcut in a fresh session simply by reading a neighboring handler.
+The model’s weights can stay unchanged.
+::label[agents-can-copy-patterns-from-your-codebase]
+
+:citet[robinson2026maintain] describes allowing duplicated authorization checks on the assumption that an agent could maintain them later; the agent instead copied those shortcuts into subsequent changes.
+When reviewing a change, ask whether it leaves a pattern worth repeating.
 ::label[agents-learn-patterns-from-your-codebase]
 
-A fresh session can repeat a shortcut simply by reading a neighboring handler.
-The model’s weights can stay unchanged.
-:citet[robinson2026maintain] describes allowing duplicated authorization checks on the assumption that an agent could maintain them later; the agent instead copied those shortcuts into subsequent changes.
-Review whether a change leaves a pattern worth repeating, as well as whether its present behavior passes.
+### Field note — What I put into Vibe Template
+
+I built [Vibe Template](https://github.com/bebraw/vibe-template) specifically for working with coding agents.
+As I got better at working with them, I wanted to carry what I’d learned into each new project.
+The result is pretty opinionated.
+
+I can write down a rule and explain why it matters, but I can’t count on an agent following it.
+For important rules, I try to build the constraint into the architecture or catch violations with an automated check.
+For example, if several parts of an application need to decide who can export an event, I’d give them one place to ask.
+I’d also test that a reader who can see only one workspace gets no events from another.
+
+Those checks take time.
+If every small edit means waiting for the entire browser test suite, I’ve made it expensive to try an idea.
+Working out which checks to run after an edit and which can wait until integration is a design problem in itself.
+
+I’ve also made the template flexible enough to shrink to fit a project during setup.
+If I need something later, I can bring it in separately.
+For example, I can add [mutation testing](https://github.com/bebraw/vibe-template/tree/main/.capabilities/mutation-testing) to an existing project to see whether its tests catch changes in behavior.
 
 ### Bound probabilistic generation with deterministic controls
 
@@ -374,8 +488,35 @@ If you want to revisit your decision, note the restrictions and remaining uncert
 
 ## When generation outruns comprehension
 
-An agent can increase the arrival rate of candidate changes while comprehension, [review](/concepts/#review-budget), and integration remain constrained.
-The resulting backlog appears as large diffs, delayed review, shallow acceptance, rework, or [technical debt](/concepts/#technical-debt).
+Return to the agent that reported “complete” after ten minutes.
+Suppose your team gets six changes like that ready for review every hour.
+One reviewer can finish four an hour.
+Starting with an empty queue, how many changes will still need review after three hours?
+
+At those steady rates, 18 changes arrive and 12 finish review, leaving six.
+Start again with an empty queue, double the arrival rate and keep the same [review capacity](/concepts/#review-budget).
+Now 36 arrive in three hours and 24 remain.
+These illustrative counts assume comparable changes, a steady supply of work and no repeat reviews.
+What happens if the reviewer sends a third of the patches back for another attempt?
+
+One response is to automate the check that caught the damaged title.
+Another is to limit how many changes are in progress and let the reviewer clarify the export format before anyone generates more variants.
+Time the wait for review and the work of reviewing separately.
+Which of those times would you expect each response to change?
+
+### What counts as progress?
+
+For delivery, measure [throughput](/concepts/#throughput) in **accepted changes** per period.
+Count a change once the team has both accepted and integrated it.
+Agree on units first.
+If quoting, filtering and empty exports are three separately accepted requirements, count three whether they arrive in one patch or three.
+Check for later corrections too.
+A team can appear to work faster by leaving [technical debt](/concepts/#technical-debt) for the next contributor.
+
+For exploration, ask which uncertainty you resolved.
+If trying the printed list revealed that the staff need session times, you learned something that a count of integrated patches would miss.
+
+### Why productivity studies can disagree
 
 Could a developer finish more pull requests per week yet spend longer on each task?
 Consider what happens when each task produces several smaller pull requests.
@@ -388,8 +529,10 @@ Neither result tells us how quickly a team can review changes from a fleet of ag
 In a follow-up, METR found that task selection and timing work across concurrent agents made a later estimate unreliable :citep[becker2026productivityupdate].
 
 What would you measure in your team?
-Time one patch from the initial request until someone accepts it.
-Record when it was ready for review, how long it waited and what the reviewer had to understand or correct.
+Follow one request through integration.
+Record when a patch was ready, how long it waited and what the reviewer had to understand or correct.
+That gives you a starting point for the [Benchmarking chapter](/chapters/benchmarking/).
+To claim an improvement, you’ll need comparable work and a reason to think the difference came from the change you made.
 
 ### Test an explanation against behavior
 
@@ -412,11 +555,32 @@ How would you rewrite the agent’s claim to match what the recorder can guarant
 
 ::label[field-note-kirjolab]
 
-In [Kirjolab](/case-studies/kirjolab/), agents helped me reach a scope and level of integration I would not have attempted alone.
-Functional checks made later refactoring safer, but they had not prevented unclear ownership and difficult navigation.
-The case study records the development history and the structural feedback I carried into subsequent work.
+[Kirjolab](/case-studies/kirjolab/), a collaborative workspace for scientific writing, was one of my first attempts at building a larger product with agents.
+They helped me reach a scope and level of integration I wouldn’t have attempted alone.
+In a few weeks I added structured literature reviews, GitHub synchronization and LaTeX import.
+I had browser tests and checks that ran before I pushed changes.
 
-### Choose what to participate in
+As I recall, what prompted me to take a closer look was simply trying to find my way around the code.
+By 25 July, the file coordinating the client had grown to 12,495 lines.
+To find out what happened after an editor action, I had to follow the connections between the elements on screen, their event handlers and the code that updated the view, all in that one file.
+The tests could tell me whether a writer could still edit a manuscript.
+Where should I start if I wanted to change what happened after a click?
+
+I moved workflows out of the coordinator and organized the code by the capabilities it served.
+The browser tests were valuable then: I could repeat the same editing journeys after each move.
+
+That experience prompted me to improve Vibe Template.
+I added a check for cognitive complexity to draw my attention to code that might be hard to follow while the feature still worked.
+To find out whether the reorganization helped, I’d still ask a contributor to trace that editor action.
+
+I’d expect today’s models to do a much better job if I started Kirjolab again.
+I’d also bring more experience and a better template to the task, so it would be hard to tell how much of any improvement came from the model alone.
+
+## Choose what to participate in
+
+Before handing over a task, decide which part you want to practise.
+You can change your mind during the same session.
+You might delegate the repetitive work of assembling sample events, work through the export rules together and keep the diagnosis of a surprising result for yourself.
 
 Suppose an agent fixes the calendar export and explains why the commas in `Build, measure, learn` split the title into three fields.
 You follow the explanation and verify the download.
@@ -432,7 +596,9 @@ Let me investigate before you suggest a cause.”
 If tracking down the fault is the part you enjoy, you might keep it for yourself even when you already know how to do it.
 You could still ask the agent to turn your example into a regression test.
 
-:ref[table:assistance-outcomes]{text="The table below"} separates three outcomes of the same session.
+:ref[table:assistance-outcomes] brings together the problem of judging correctness :citep[barr2015oracle] and the understanding needed to change a program later :citep[naur1985theory].
+This book adds a personal question: which parts of the work do you want to experience?
+The suggested ways to check each outcome are exercises you can try yourself.
 
 | Outcome              | Question                                                    | Evidence                                            |
 | -------------------- | ----------------------------------------------------------- | --------------------------------------------------- |
@@ -446,10 +612,36 @@ You could still ask the agent to turn your example into a regression test.
 In a preprint on a randomized study of 52 programmers learning the Trio library, :citet[shen2026skill] report that the group with AI access scored lower on an immediate test of understanding.
 That test didn’t measure what the programmers could still do a week later.
 
-Think of a change you made with an agent and a similar one you made without it.
-When you next had to change the code, what could you work out on your own in each case?
-Where did the agent help you notice something you would have missed?
-Which part would you keep for yourself next time, and why?
+### Field note — Why I’d still learn to code
+
+I said earlier that I no longer write code.
+If I were starting today, I’d still learn to write some.
+Writing a small program gives you a feel for what a loop does, when a condition holds and how a function changes the data you give it.
+That helps when you read someone else’s code and try to work out why one event turned into two.
+
+I wonder how programming languages will change if agents do most of the writing.
+Some features that save me typing may matter very little to an agent.
+I’d like to see what a language designed primarily for people to read would look like.
+Which languages will agents find easiest to work with, and how much will that overlap with what I find easy to read?
+
+One quality I expect to matter more is **verifiability**.
+I wouldn’t be surprised if proving properties of parts of a web application became routine.
+Take our calendar export.
+We could try to prove that for every title and location our format allows, encoding the pair and then parsing it gives us exactly the two original strings.
+Even with that proof in hand, we’d still have to check whether the spreadsheet follows the parsing rules we assumed.
+And the proof would tell us nothing about whether the door staff need the session times.
+
+In a way, I feel like this is where software engineering really begins for me.
+Questions I used to spend less time on now take up much of my working day.
+Whose problem am I solving?
+What should the software guarantee?
+How will I know if I got it wrong?
+
+I’m still working out how best to develop that judgment.
+Part of what I want you to get out of this course is practice at becoming a better learner.
+The next time an agent explains a bug, use its explanation to predict what will happen on a slightly different input.
+Try it before asking the agent again.
+If the result surprises you, see if you can explain what you missed.
 
 ## Project artifact
 
@@ -462,21 +654,18 @@ For your [first agent-assisted change](/project/establish/#establish-the-evidenc
 Record the check and your decision in the AI-use log.
 Link the log from A’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
-### Clarify a handover request
-
-A shift lead asks, “How much work is left?” Two items are waiting to start and one is in progress.
-Ask which items should count before you give the agent the task.
-If the active item finishes now, unfinished work falls from three items to two.
-The number of starts recorded so far stays the same.
-Which figure belongs under “Work left” and which under “Starts this shift”?
-
-Have a teammate or the instructor read the finished summary and explain what they would do next.
-If their reading surprises you, revisit the label, the calculation or the assumption in your brief.
-
 ## Summary
 
-You decide what the change should do and whether to accept it.
-Use the agent harness to limit permissions and the project harness to preserve decisions and repeatable checks.
+What did “complete” mean for the calendar?
+The agent had changed the serializer and passed a check for one simple title.
+A title with commas exposed a mistake in the implementation.
+Two sessions with the same title exposed a question about the specification.
+Each needed a different response.
 
-Judge the agent’s contribution by following the work through review and correction.
-If patches arrive faster than the team can check them, generating more will lengthen the queue.
+Choose what to delegate according to what you want to learn or deliver.
+Use the agent harness to limit what can happen in a session and the project harness to carry decisions and checks into the next one.
+If changes arrive faster than people can review them, follow the work through acceptance and integration before deciding where an agent would help next.
+
+## References
+
+::bibliography[]

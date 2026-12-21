@@ -20,6 +20,7 @@ It sends the same 20 requests before and after a change.
 Every reply it receives is correct.
 The dashboard shows the [95th percentile (p95)](/concepts/#latency) of completed responses.
 It sorts their durations from shortest to longest and takes the observation at rank `ceil(0.95 × number of responses)`.
+Which requests in :ref[table:completed-request-latency] disappear from that calculation?
 
 | What happened to the 20 requests? |              Before |              After |
 | --------------------------------- | ------------------: | -----------------: |
@@ -56,7 +57,7 @@ In an October 11, 2026 investigation of Campfire rewrites, :citet[sarnacki2026ca
 The load generator sent 100 POST requests per second in both runs.
 
 Suppose a notification is useful only if it arrives within 30 seconds.
-Which buffer delivered a larger share of the expected notifications on time?
+Which buffer in :ref[table:campfire-buffer-tradeoff] delivered a larger share of the expected notifications on time?
 
 | Buffer capacity | Notifications delivered | Longest delivery time |
 | --------------- | ----------------------- | --------------------- |
@@ -88,6 +89,8 @@ Do they wait for the page to open, for the server to answer, or for the browser 
 Each question puts the [measurement boundary](/concepts/#measurement-boundary) in a different place.
 
 ### Choose a tool for the question
+
+Start with a question in :ref[table:benchmark-areas] and check what the suggested tool can actually observe.
 
 | Area                | What could you compare?                                                                 | Tool and procedure                                                                                                                                                                           |
 | ------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -150,6 +153,7 @@ Which records would let you correct the count without sending another request?
 An agentic workflow lets a software agent take actions, inspect the results and decide what to try next.
 Suppose you let the agent retry a failed change more often.
 Compare how many tasks the team accepts under each limit and how much time agents and reviewers spend on all attempts, including failures.
+:ref[table:application-agent-workflow-evidence] pairs the evidence for that comparison with its counterpart in a running web application.
 
 | Evidence role         | Web application                                         | Agentic development workflow                               |
 | --------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
@@ -608,11 +612,9 @@ The baseline uses a [closed-loop workload](#check-whether-the-generator-hides-ov
 Its higher-concurrency profile cannot establish that the tracker sustains an independent arrival rate.
 For claims about sustained demand, queue growth or admission control, use the [arrival-controlled procedure](/project/procedures/#arrival-controlled-overload-and-recovery).
 
-### Project artifact
-
-The [Establish brief](/project/establish/#analyze-initial-scalability) explains how to use the baseline in your claim.
-Link the baseline measurements and the conditions you measured from A’s evidence index.
-Submit them as part of the [team’s phase evidence](/project/deadlines/#what-goes-in-each-hand-in).
+Use the baseline to support your [Establish claim](/project/establish/#analyze-initial-scalability).
+Link the measurements and the conditions you tested from A’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+::label[project-artifact]
 
 ## Summary
 

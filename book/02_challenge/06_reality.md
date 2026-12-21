@@ -204,6 +204,8 @@ A working rollback command had not guaranteed access to the tools needed to run 
 :::::::
 ::label[investigate-an-incident]
 
+Choose an incident in :ref[table:documented-web-reality-cases] and trace how the first failure reached users.
+
 | Incident                                                                                                  | Failure chain                                                                                           | Assumption exposed                                                                      | First useful signal and recovery                                                                                      | Question for your application                                                   |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | [Discord authentication outage](https://discord.com/blog/authentication-outage)                           | Zonal maintenance, a degraded disk, cold row caches, limited capacity, timeouts, and retries compounded | Zonal redundancy and a successful short test provided enough margin to continue         | HTTP success collapsed; downstream-service time and saturation led to load shedding while capacity returned           | Which optional actions can stop before retries overwhelm a shared dependency?   |
@@ -287,23 +289,13 @@ This framing turns “Will it scale?” into four more useful questions:
 3. What failure or feedback loop begins at saturation?
 4. Which prepared recovery actions can return the system to a useful state?
 
-### Use runtime evidence during repair
+When you ask an agent to investigate a failure, include the attempts that preceded recovery.
+As the [traces in Appendix E](/appendices/observability/) show, a successful request can hide a failed attempt.
+::label[use-runtime-evidence-during-repair]
 
-The [request traces in Appendix E](/appendices/observability/) show how a successful request can hide a failed attempt.
-Which parts of that history would help an agent repair the application?
-TeleGen links browser actions to runtime observations and summarizes those observations in a repair brief for the agent :citep[luo2026telegen].
-On WebGen-Bench, a browser agent judged whether each interface task succeeded.
-On Web-Bench, the authors counted tasks passing tests within two attempts.
-TeleGen improved both rates.
-Either evaluation could miss a lost edit if the task ended before reload.
-Whether such briefs reduce the cost of maintaining a production application remains open.
-
-:::details[Optional exercise — Compare evidence for an agent repair]
-
-What does the [save-and-reload example](/explore/telemetry-guided-repair/) tell you about the failure?
-Sketch how you would compare three ways to brief an agent: task feedback alone, raw telemetry or a short summary of the observations.
-Which independent check would you use to judge all three repairs?
-:::
+Check the repair against the user’s original goal.
+As [Chapter 3’s repair studies](/chapters/benchmarking/#does-runtime-evidence-improve-repairs) illustrate, a passing check can miss a defect outside its scope.
+For a [missing edit](/explore/telemetry-guided-repair/), reload the page and check that the edit survives.
 ::label[compare-evidence-for-an-agent-repair]
 
 ## Connect failed assumptions to response patterns
@@ -324,6 +316,7 @@ If the dashboard starts timing when a worker picks up an event, which earlier ti
 ## Recovery is part of the architecture
 
 Before choosing how to recover, find out what the system has already committed and what users have already seen.
+Which recovery modes in :ref[table:web-recovery-modes] would still be available at that point?
 
 | Recovery mode         | What it protects                                        | Required preparation                                                                              | Main risk                                                                                  |
 | --------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -366,7 +359,7 @@ Which observation would change your decision?
 
 ### Investigate an incident evidence packet
 
-:ref[table:incident-evidence-packet]{text="This authored packet"} describes a conference check-in service with an authoritative event store and derived dashboard.
+The illustrative incident in :ref[table:incident-evidence-packet] concerns a conference check-in service with an authoritative event store and derived dashboard.
 The values are invented observations for reasoning practice, not measured deployment capacity or predicted effects of a scaling technique.
 Read each record as evidence with a boundary; do not assume it establishes the cause on its own.
 

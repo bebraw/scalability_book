@@ -14,7 +14,7 @@ In both cases, check that the feed still returns the latest entries in the right
 
 ### Where did the feed request spend its 400 ms?
 
-:ref[table:feed-request-timings]{text="These two illustrative requests"} each fetch the latest 20 events in one workspace.
+The two illustrative requests in :ref[table:feed-request-timings] each fetch the latest 20 events in one workspace.
 The browser times each request from dispatch until it validates the response.
 A shared request ID lets you match that observation to two successive intervals on the server.
 Which request would lead you to try an index first?
@@ -41,7 +41,7 @@ Also measure what the index costs in storage and write time. [SQLite query plan 
 **Try it with a slow request of your own.** Match a browser timing to a server trace for the same request.
 How much of the wait can you account for, and where would you look for the rest?
 
-:ref[table:scaling-response-patterns]{text="The table below"} connects common pressures to the contracts each response adds.
+:ref[table:scaling-response-patterns] connects common pressures to the contracts each response adds.
 
 | Pressure or failed assumption                               | Response pattern worth considering                                   | New obligation and evidence                                                                  |
 | ----------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -79,7 +79,7 @@ If you tried `http-cache/` or `persisted-retry/` in the [course workspace](/down
 
 Which resource reaches [saturation](/concepts/#saturation) first as you increase the workload?
 If requests are waiting for database connections, adding more application servers could send still more requests to the same database.
-:ref[table:saturation-limit-categories]{text="The table below"} groups common limits by the evidence that reveals their approach.
+:ref[table:saturation-limit-categories] groups common limits by the evidence that reveals their approach.
 
 | Limit category       | Examples                                                                           | What approaching saturation may look like                                                       |
 | -------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -118,7 +118,7 @@ Outside the model, if ten of every hundred requests retry once, 100 original req
 Formal models help challenge an intuition about the limit.
 For example, a request waiting 300 ms and running for 5 ms counts toward the number in the system for all 305 ms.
 It counts toward the waiting queue for only 300 ms.
-Choose the question before the equation:
+Start with the question in :ref[table:scalability-model-questions] that best matches what you want to explain.
 
 | Question                                                       | Model and worked treatment                                                                   |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -141,18 +141,17 @@ Explain your choice before checking the arithmetic.
 What would you still need to measure before recommending more workers?
 Connect the answer to [throughput](/concepts/#throughput), [latency](/concepts/#latency), and the assumptions of the chosen model.
 
-### Contention beyond Amdahl's bound
-
 Amdahl's fixed sequential share omits [coordination costs](/concepts/#contention) that grow with concurrency.
 The [contention curve in Appendix C](/appendices/scalability-models/#contention-curve-lab) makes that difference visible and examines a production case of limiting admitted work.
 Fit its parameters to representative throughput measurements before using it for a capacity claim.
+::label[contention-beyond-amdahl-s-bound]
 
 ## Three documented cases of web scaling pressure
 
 GitHub, Spotify, and Shopify each describe what their users experienced, how engineers located the pressure, and what they changed.
 Several things can change at once in a production system, which limits how confidently a company can attribute an improvement to any one intervention.
 
-If a production case in :ref[table:documented-scaling-cases]{text="the table below"} resembles your workload, compare the symptoms and evidence before borrowing its response.
+If a production case in :ref[table:documented-scaling-cases] resembles your workload, compare the symptoms and evidence before borrowing its response.
 For example, Shopify checked whether the client was still connected before asking the application to render a page.
 Would you make the same decision halfway through recording a payment?
 
@@ -271,6 +270,14 @@ Ask what pressure justifies the mechanism, why a simpler design is insufficient,
 Before redesigning an application, try one change that should move the limit you observed.
 What would convince you to keep the simpler design?
 
+Keep the workload, fixture and checks comparable across revisions.
+If the change makes the application slower or harder to recover, that result can justify keeping the original design.
+
+When a failure surprises the team, recovery depends on the options people can still exercise :citep[woods2018graceful].
+Rehearse a rollback while the system is healthy.
+Check that previously accepted events survive and that users can submit new ones.
+::label[prepare-to-be-surprised]
+
 ### Field note — Updating one dashboard panel without a full reload
 
 ::label[field-note-thesis-journey-tracker]
@@ -282,20 +289,6 @@ The [first agent-generated version](https://github.com/bebraw/thesis-journey-tra
 A small browser script replaced that panel without a full refresh and retained ordinary navigation as a fallback.
 When switching students during supervision, an adviser could keep the list in view while the new panel loaded.
 The commit times tell us how quickly the design changed; timing the switch would tell us how long the adviser waited.
-
-Keep the workload, fixture and checks comparable across revisions so that a change in the result has an interpretable cause.
-If the change makes the application slower or harder to recover, that result can justify keeping the original design.
-
-## Prepare to be surprised
-
-An application can degrade gracefully by pausing an expensive dashboard refresh so users can still record activity.
-Suppose submissions keep timing out after the refresh stops.
-What else can the person on call safely change?
-
-When a failure surprises the team, recovery depends on the options people can still exercise :citep[woods2018graceful].
-Rehearse a rollback while the system is healthy.
-Who can inspect recent changes and reach the deployment controls if the application is down?
-After the rollback, check that previously accepted events are still there and that users can submit new ones.
 
 ## Would caching the feed help?
 

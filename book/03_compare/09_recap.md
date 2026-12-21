@@ -105,7 +105,7 @@ I can act on that proposal and still be curious about what a single agent with t
 
 ::label[build-the-evidence-matrix]
 
-The [Compare brief](/project/compare/#final-comparison) uses this matrix to bring together the team's existing evidence.
+The [Compare brief](/project/compare/#final-comparison) uses the matrix in :ref[table:final-evidence-matrix] to bring together the team's existing evidence.
 Each row can link to the relevant records for the large-model agent (A), the small-model agent (B) and the fleet (C), with `not measured` where evidence is missing.
 Use those records to show the trade-offs of your preferred design in the matrix.
 For example, one illustrative row could read: **Feed p95, 10,000 events, four readers** — A: 180 ms; B: `not measured`; C: 120 ms with a stale first page. **Proposal:** try C’s index on A without the cache and repeat the freshness check.

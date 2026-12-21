@@ -103,7 +103,7 @@ If the question is when the reader can use a correctly filtered list, measure th
 ### Read two durations from one operation
 
 Consider an invented observation of creating a work item in a seeded workspace, with no other clients active.
-:ref[table:operation-timer-boundaries]{text="The checkpoints below"} use the same browser clock.
+The checkpoints in :ref[table:operation-timer-boundaries] use the same browser clock.
 These are illustrative values, not measured results or project targets.
 
 | Checkpoint                                                        | Time since activation |
@@ -165,6 +165,7 @@ To find out how long a user's click actually waits, measure input delay during a
 
 Suppose the largest element on the page is a banner above the list.
 Compressing the banner image might improve the page’s loading score without changing when readers can use the filter.
+Which of the metrics in :ref[table:browser-vitals] would you expect the smaller image to affect?
 
 | Reader’s question                             | Metric                                                          | What it measures                                                                                                |
 | --------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

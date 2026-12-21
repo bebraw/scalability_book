@@ -146,6 +146,11 @@ Introduce the central question and preview what readers will learn to do.
 Use the body to work through the question.
 In the summary, return to it with the key conclusions readers can use in their own work.
 Put worked examples, research notes, and extended definitions under the first relevant section heading.
+Give a subsection its own heading when it introduces a needed concept, develops an example, challenges an assumption, connects ideas or teaches a distinct skill.
+Fold brief transitions and pointers into the surrounding discussion.
+Before adding an exercise, check what the reader will learn by attempting it, whether the effort is proportionate and whether another exercise or the project already provides that practice.
+Use the project artifact to close the practical work with evidence from the chapter.
+Introduce new scenarios earlier.
 The website inserts the collapsed **Follow an idea** concept list between the opening and the first section; write the opening in the chapter source so it also reads naturally in the PDF.
 
 Chapter pages show their creation and latest-update dates from Git author history.
@@ -191,7 +196,11 @@ When folding a short subsection into prose, put its old slug after the opening p
 A saved link then lands at the start of the paragraph.
 Every book table should place `::caption[Caption text.]` immediately after the GFM table and a unique `::label[table:descriptive-id]` after the caption.
 ScholarMark numbers captioned tables and figures within each chapter (for example, `Table 4.2`), attaches the postfix label directly to the semantic block, and supplies its default reference title; the site adds a caption permalink.
-Introduce the table with a semantic reference such as `:ref[table:descriptive-id]{text="The table below"}` so prose and anchors stay connected if content moves.
+Introduce every book table in the preceding prose with a numbered semantic reference, including tables inside exercises and disclosures.
+Give the reader a reason to look, for example `Which requests in :ref[table:feed-request-timings] spent the most time waiting?`.
+Use the bare `:ref[table:descriptive-id]` for the introduction so ScholarMark supplies the linked number in the site and PDF.
+Avoid hard-coded numbers and positional phrases such as “the table below”; page breaks and edits can move the table.
+Later references can use descriptive link text when it reads more naturally.
 
 Course brief tables share the spacing, borders, and row styling of captioned book tables, including when the course table has no caption.
 Assessment tables give numeric columns room for a single line; compact tables scroll horizontally when needed.

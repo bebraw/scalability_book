@@ -116,13 +116,6 @@ Choose a decision you recorded and see how the other team solved the same proble
 What did their approach make easier, and what did it cost?
 In Compare, a teaching assistant inspects your submitted code.
 
-### What do I hand in?
-
-**Optional demos and exercises** are for practice.
-You can skip them or keep your answers to yourself.
-If your instructor assigns an activity, follow their submission instructions.
-In the team’s peer review, point to the evidence behind your comparison.
-In your own diary, explain what you would keep or reconsider in your design and why.
-In Aalto CS-E4770, one teammate submits the group’s technical work in MyCourses.
-Each student submits their own diary entries and assessment in a private portfolio.
-The [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) lists what goes in each submission.
+Optional demos and exercises are for practice.
+For Aalto CS-E4770, see the [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) for team and individual submissions.
+::label[what-do-i-hand-in]

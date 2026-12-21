@@ -80,7 +80,7 @@ On the next fresh checkout, time how long it takes to reproduce that error with 
 
 The accounts below were published by the organizations that performed the work.
 They are useful evidence about particular systems, not controlled comparisons or transferable performance promises.
-Which of these teams faced a delay you recognize from your own work?
+Which team in :ref[table:documented-web-friction-cases] faced a delay you recognize from your own work?
 
 | Documented case                                                                                                                                     | Friction exposed                                                                                                                  | Intervention and reported result                                                                                                                                                     | Question for your team                                                                                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
@@ -141,7 +141,7 @@ Preserve that reasoning in a **[decision log](/concepts/#decision-log)** so a fu
 An **Architecture Decision Record (ADR)** is one format for a consequential architecture choice.
 [Michael Nygard's ADR approach](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) records context, decision, status, and consequences, retaining superseded records with a link to their replacement.
 
-The example below also records the alternatives considered, supporting evidence, owner, current reversibility and a condition for revisiting the choice.
+The example in :ref[table:category-decision] also records the alternatives considered, supporting evidence, owner, current reversibility and a condition for revisiting the choice.
 Acceptance and implementation status answer different questions from reversibility: an accepted decision can remain soft, and implementing it may create dependencies that make it hard.
 
 | Record field               | Illustrative category decision                                                                                                         |
@@ -152,6 +152,9 @@ Acceptance and implementation status answer different questions from reversibili
 | Evidence and consequences  | Old client submitted an uncategorized event in the trial; migration and reading categories after rollback remain untested.             |
 | Reversibility              | Soft in the isolated branch; harder once production data and independent clients depend on the representation.                         |
 | Revisit condition          | Review before production adoption, or when a failed compatibility check challenges the choice; name the migration needed for reversal. |
+
+::caption[An illustrative decision record for trying an optional category field.]
+::label[table:category-decision]
 
 Use the project's existing decision record or log rather than creating a separate reporting bundle.
 When evidence changes the choice, record the new rationale and link the earlier decision so the history of the commitment remains visible.
@@ -209,20 +212,14 @@ The aim is not to place every rule in one file; it is to prevent several files f
 
 An agent can help you try a stack your team has never used.
 The cost of that choice includes the work someone else will have to do to maintain it.
+::label[compare-a-new-stack]
 
 Two changes can pass the same tests yet take different amounts of work to produce.
 In a preprint, :citet[trivedi2026cleanliness] compared two versions of each of six repositories on 33 tasks using Claude Code with Sonnet 4.6.
 The share of hidden tests that passed differed by less than one percentage point overall, but the agent used fewer tokens and reread edited files less often on the versions the authors classified as cleaner.
 An agent might be looking for a rule it lost track of, or checking that its edit worked.
 In the tracker, can a new maintainer find the allowed categories in one validation module, or must they compare conditions scattered through several handlers?
-
-:::details[Optional exercise — Compare a new stack with a familiar one]
-
-Build one small feature and compare it with a familiar implementation using the same behavioral tests, performance targets, and resource limits.
-Ask a teammate to explain the code and make a change, then record the tools they needed and how they could roll back the change.
-Weigh the measured benefit against the work of maintaining and operating the stack.
-:::
-::label[compare-a-new-stack]
+::label[compare-the-same-change]
 
 #### Field note — A boundary discovered across projects
 
@@ -247,7 +244,7 @@ Decide whether another review is worth that time given the remaining risk.
 
 Suppose the team runs the build and core transition tests on every contribution.
 The category change also needs a migration rehearsal with old records because it changes stored events.
-:ref[table:feedback-ladder]{text="The table below"} separates the evidence needed during implementation from the more expensive evidence needed at a changed boundary or release decision.
+:ref[table:feedback-ladder] separates the evidence needed during implementation from the more expensive evidence needed at a changed boundary or release decision.
 
 | Stage             | Evidence returned                                                             | Typical cost          | When it is required                                          |
 | ----------------- | ----------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------ |
@@ -308,34 +305,18 @@ Time setup separately.
 Have two fresh reviewers try comparable tasks, one starting with the script and the other with manual setup.
 Does the saving follow the script or the second attempt?
 
-:::details[Optional exercise — Identify one bottleneck]
-
-Think back to the last change you made or reviewed.
-Where did progress first slow down?
-::label[record-one-evidenced-bottleneck]
-
-Find one record that shows what happened, such as a failed command, a review comment or a gap between a test request and its start.
-What does it tell you about time spent working, redoing work or waiting?
-If the record shows only elapsed time, leave the effort unknown.
-
-Which step would you change next time, and which check would you keep even if it took longer?
-How would you tell whether the change saved work or passed it on to someone else?
-:::
-::label[exercise-identify-one-bottleneck]
-
-:::details[Optional exercise — Compare the same change in two implementations]
-
-Use the category filter from the opening example or choose another bounded request.
-Keep the request and acceptance check the same across both implementations.
-Where did the work differ, and how much of that difference might be due to familiarity with the task?
-:::
-::label[compare-the-same-change]
-
 ## Project artifact
 
-In your phase evidence index, describe one place where work slowed down.
-Use evidence from your own work or a [peer review](/project/procedures/#review-another-team-s-application).
+In your phase evidence index, identify one place where work slowed down.
+Point to a failed command, a [peer review](/project/procedures/#review-another-team-s-application) comment or another record that shows what happened.
+::label[record-one-evidenced-bottleneck]
+
+What does the record tell you about time spent working, redoing work or waiting?
+If it shows only elapsed time, leave the effort unknown.
+::label[exercise-identify-one-bottleneck]
+
 What did you try, and what happened?
+Did the change save work or pass it on to someone else?
 If you deferred a change, explain why and what you would check next.
 
 For example, if the reviewer had to ask how to run a check, cite that exchange as evidence of setup friction.

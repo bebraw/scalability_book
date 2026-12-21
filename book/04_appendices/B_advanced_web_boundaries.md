@@ -23,7 +23,7 @@ Three identifiers answer different questions:
 None of these identifiers tells the server whether Alice may start the task.
 It must authenticate the caller and check access to the task on each request.
 
-:ref[table:continuity-designs]{text="The table below"} compares what a client carries forward and what the deployment must still provide.
+:ref[table:continuity-designs] compares what a client carries forward and what the deployment must still provide.
 
 | Continuity design           | What a later request carries             | Deployment obligation                                                                                     |
 | --------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ Across the original request, the retry and both rejected writes, the history sho
 
 ### Distinguish HTTP method semantics from domain retry safety
 
-What can a client infer about retries from the HTTP method alone?
+For each method in :ref[table:http-method-properties], what can a client infer about retries from the method alone?
 In [RFC 9110, sections 9.2.1–9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2), **safe** means the client requests no state change, while **idempotent** means repeating the request preserves its intended server effect.
 
 | Method          | Safe? | Idempotent by method semantics? |
@@ -245,6 +245,7 @@ Follow the form from the first HTML response to the moment a user can submit it.
 [Rendering](/concepts/#rendering) and navigation do not explain how delivered HTML becomes interactive.
 A server-rendered page may contain useful content while the browser still has to recover or load the behavior behind its controls.
 That activation work affects payload size, client processing, first-interaction latency, and application structure.
+Compare when the controls become usable under each approach in :ref[table:client-activation-approaches].
 
 | Approach              | Activation unit                         | Main benefit                                           | Main constraint                                                  |
 | --------------------- | --------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -327,7 +328,7 @@ Choose an exchange that fits your clients, [test the state and event they should
 ### Choose an application interaction style
 
 An interface distributes knowledge between consumers and providers: which addresses or operations exist, how data is represented, what errors mean, and how either side can change independently.
-Several interaction styles can expose the same behavior while placing coupling in different locations.
+The interaction styles in :ref[table:api-interaction-styles] can expose the same behavior while placing coupling in different locations.
 
 | Style                  | What the consumer knows in advance                         | Where change pressure concentrates                         | Typical operational concern                         |
 | ---------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------- |

@@ -42,7 +42,7 @@ If the faster run uses more energy, you have a trade-off.
 A workflow is _Pareto-optimal_ among those tested if no alternative improves one of your measures without worsening another.
 Would your choice change if you also counted the time people spent reviewing and correcting the work?
 
-:ref[table:fleet-coordination-options]{text="The table below"} compares options by the work they support and the costs they introduce.
+:ref[table:fleet-coordination-options] compares options by the work they support and the costs they introduce.
 Choose the order of work separately from who coordinates it.
 An integrated fleet can automate the same sequential handoff you once managed yourself.
 
@@ -122,6 +122,8 @@ Neither count alone establishes accepted throughput, attention cost, or quality.
 A worker limit bounds simultaneous execution; a work-in-progress limit bounds how many changes may start before earlier ones are accepted or explicitly abandoned.
 An owner can keep several workers on one change, or admit several changes while only some workers execute.
 Record both quantities alongside the [review queue](/concepts/#queue) and [review capacity](/concepts/#review-budget).
+The [work-in-progress trial](/explore/human-work-in-progress/) shows how to vary the number of unfinished changes while keeping the worker limit fixed.
+::label[optional-exercise-vary-human-work-in-progress]
 
 How long does a change wait for someone to look at it?
 Across matched groups of pull requests from six Microsoft teams in 2025 and 2026, the median wait for the first human comment rose from 1.21 to 8.65 hours :citep[microsoft2026futureofwork].
@@ -183,7 +185,7 @@ Could the queue shrink with no increase in acceptances?
 
 The company-authored accounts below show different ways to organize agentic web development.
 Read each account as a snapshot of its stated tasks and configuration, not a current estimate of agent productivity.
-Which of these questions would you ask about your own team’s workflow?
+Which question in :ref[table:documented-agentic-development-cases] would you ask about your own team’s workflow?
 
 | Documented case                                                                                                                        | Practice in the web-development workflow                                          | Reported evidence and important limit                                                  | Transfer question                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -211,7 +213,7 @@ Each had 20 minutes and 80 model requests, counting every worker and retry.
 The single agent twice tried to edit the page through a shell command.
 Both commands failed because the shell interpreted parts of the edit as instructions.
 The agent put the edit in a separate Python script, ran it successfully and inspected the diff.
-Those failed attempts count toward the time and requests in :ref[table:label-comparison]{text="the comparison below"}.
+Those failed attempts count toward the time and requests in :ref[table:label-comparison].
 Neither run received a human repair.
 
 | Observation                                          | Single agent | Coordinator and two workers |
@@ -288,7 +290,7 @@ Repeatable review or debugging workflows can become small project skills, while 
 
 For the sequential handoff, write down the behavior the first agent will implement and how the second can check it through the running application.
 If you choose parallel implementation, agree on the transition rules, event fields, API responses and browser check before branching.
-:ref[table:web-fleet-tasks]{text="The example below"} splits that work across four roles.
+:ref[table:web-fleet-tasks] splits that work across four roles.
 
 | Task                    | Web-specific responsibility                                                                            | Boundary and required output                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
@@ -330,6 +332,7 @@ Reuse the [constrain–generate–validate–revise loop](/chapters/scalable-dev
 Delegation changes who performs the work and where results must come together; it does not remove any stage.
 For each consequential decision, name the performer, accountable owner, and whether the agent may **propose**, **prepare**, or **execute**.
 [Authority](/concepts/#authority) can differ between decisions within one task :citep[parasuraman2000automation].
+Use :ref[table:fleet-decision-responsibility] to identify who can act at each stage.
 
 | Stage     | Fleet work                                                                    | Authority and acceptance boundary                                                                |
 | --------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -434,11 +437,15 @@ Identify the evidence for three separate conclusions: B found the unfinished wor
 :::
 ::label[two-workers-one-notification]
 
-### Check the integrated result
+A focused check can pass while the complete user journey fails.
+Two agents can agree because both overlooked the same failure.
+Check the integrated behavior against the original request.
+[Appendix C](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
+::label[check-the-integrated-result]
 
 :::details[Optional exercise — Find and correct a fleet integration fault]
 
-Use a fault you encountered during integration, or try one example from the table in a disposable copy of a working revision.
+Use a fault you encountered during integration, or try one example from :ref[table:fleet-correction-faults] in a disposable copy of a working revision.
 Do not reveal the chosen fault to the diagnosing agent.
 
 | Seeded defect                                       | Why local work may look correct                      | Web-visible or state-visible failure                                     |
@@ -462,10 +469,6 @@ What did the integrated check reveal that the agents’ separate checks missed?
 :::
 ::label[correction-lab]
 
-A focused check can pass while the complete user journey fails.
-Repeated agent agreement can also preserve a shared blind spot; resolve findings through behavioral evidence.
-[Appendix C](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) models detection and repair across a reliability chain.
-
 ### How did your fleet compare with one agent?
 
 ::label[measure-accepted-throughput]
@@ -488,6 +491,10 @@ For comparable work, look at three costs:
 - **Model use:** How much did all the agents consume, including retries and failed attempts?
   State how you counted and where the records are incomplete.
 
+% Web edition only
+The [fleet trace debugger](/demos/#demo-fleet-trace-debugger) lets you match each tool attempt to its task.
+::label[optional-extensions]
+
 Compare the result with your prediction.
 Did delegation shorten a wait, or did the work pile up at [review](/concepts/#review-budget)?
 Could a change in scope, architecture, model or your own familiarity with the application explain what you saw?
@@ -505,21 +512,6 @@ Adapt the actual tool export to that level of evidence rather than treating the 
 Use the application to inspect the workflow that built it.
 :::
 ::label[investigate-the-fleet-trace]
-
-## Optional extensions
-
-% Web edition only
-To practise reading a fleet trace, match each tool attempt to its task in the [fleet trace debugger](/demos/#demo-fleet-trace-debugger).
-Which attempts count toward the cost of the accepted work?
-
-:::details[Optional exercise — Vary human work in progress]
-
-If the fleet trace shows competing review requests, explore admitting fewer unfinished changes with the same worker limit.
-Suppose fewer changes remain unfinished at the end of the second trial.
-Compare starts, acceptances, and abandonments over equal observation periods: did the reviewer accept more work, or did less work enter the queue?
-Give your agent the [work-in-progress starting point](/explore/human-work-in-progress/agent.md) to plan the comparison, or [read the trial protocol yourself](/explore/human-work-in-progress/).
-:::
-::label[optional-exercise-vary-human-work-in-progress]
 
 ## Project artifact
 

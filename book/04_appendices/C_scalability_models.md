@@ -24,7 +24,7 @@ Real decisions still require evidence from the actual system.
 ## Choose a model
 
 Use the question to select a model, then check that its assumptions fit the observation.
-:ref[table:scalability-laws]{text="The table below"} collects the relationships introduced across the main chapters and this appendix.
+:ref[table:scalability-laws] collects the relationships introduced across the main chapters and this appendix.
 
 | Law                                                              | Exact relationship                                                                                                                | Main assumptions                                                                                 | Useful when                                                                                         | Cannot establish                                                            |
 | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -44,7 +44,7 @@ The [Benchmarking chapter](/chapters/benchmarking/#check-measurements-against-a-
 Little's Law relates three averages: work in progress (`L`), arrival rate (`λ`) and time in the system (`W`).
 How can we measure each one independently and check whether `L = λW`?
 
-:ref[table:queue-observation-record]{text="The record below"} is an authored example with one arrival and one terminal completion per event, no retries and no work present before time zero.
+The illustrative record in :ref[table:queue-observation-record] has one arrival and one terminal completion per event, no retries and no work present before time zero.
 Times are seconds on the same clock; the boundary includes both waiting and processing.
 
 | Event | Arrives | Completes |

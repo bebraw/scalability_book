@@ -14,7 +14,7 @@ A nearby cache might serve the activity list without contacting the database.
 Who can confirm that the task has started, and what must happen before the application tells the user it succeeded?
 
 Labels such as “serverless application” and “single-page application” describe only part of a request's path.
-For the feed read and the task start, identify :ref[table:web-architecture-roles]{text="four architectural roles"} before deciding where the work should run.
+For the feed read and the task start, identify the four architectural roles in :ref[table:web-architecture-roles] before deciding where the work should run.
 
 | Role                                              | Question it answers                                      | Typical examples                                                       |
 | ------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -91,6 +91,7 @@ An origin-centered application can begin with one server handling requests and s
 Separating presentation, application logic, and data into three tiers separates responsibilities; it does not require three machines.
 Cloud hosting and edge functions give you more places to handle a request.
 For a write, identify which component commits the change and how it can recover the data after a failure.
+Use :ref[table:web-placement-choices] to trace which responsibilities stay with the application as you move the work.
 
 | Placement choice            | Pressure it can address                                                 | Obligation to examine                                                     |
 | --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -130,12 +131,10 @@ That can save a round trip and a query at the origin.
 HTTP gives each request understandable semantics independently of its connection.
 Application identity, continuity, and durable state still need explicit owners; the [data section](#stateless-requests-still-depend-on-state) develops those obligations.
 
-### Application contracts outlive deployment choices
-
-HTTP can carry several application interaction styles, including resource-oriented messages, hypermedia controls, GraphQL operations, and RPC calls.
-Each style distributes knowledge and change pressure differently between consumers and providers, but none removes the need to define representations, errors, retries, authorization, and compatibility.
-
-[Appendix B](/appendices/advanced-web-boundaries/#choose-an-application-interaction-style) compares the interaction styles and contains annotated API exchanges and an executable HTTP example.
+Moving the feed to another server can leave its HTTP contract intact.
+Renaming a field in the response can break every client that reads it, even if the deployment stays the same.
+[Appendix B](/appendices/advanced-web-boundaries/#choose-an-application-interaction-style) compares what clients need to know when using resource-oriented APIs, hypermedia, GraphQL and RPC.
+::label[application-contracts-outlive-deployment-choices]
 
 ### Organizational boundaries shape application contracts
 
@@ -316,17 +315,18 @@ The deployed database's constraints, isolation level, acknowledgment point, and 
 
 [Appendix B](/appendices/advanced-web-boundaries/#preserve-durable-invariants-with-transactions) develops ACID, concurrent transitions, and the transaction lab.
 
-### Model valid data combinations
-
-Constructive data modeling uses tagged unions, sealed hierarchies, or guarded constructors to require the data belonging to each outcome.
-It reduces contradictory in-memory values; runtime parsing, authorization, and atomic persistence still enforce their own rules.
-[Appendix B](/appendices/advanced-web-boundaries/#model-valid-data-combinations) develops a transition-result example and selected-invariant exercise.
+What can the application report after the transaction?
+If a rejected transition can return both an error and a success event, a caller might display the wrong outcome.
+You can [give each outcome a distinct type](/appendices/advanced-web-boundaries/#model-valid-data-combinations) so only a successful result can carry the event.
+The transaction still has to keep the stored state and history consistent.
+::label[model-valid-data-combinations]
 
 ## Caching coordinates controlled copies
 
 Caching began as a central content-delivery technique, but its architectural reach is wider than the CDN.
 A browser can keep a private response, a shared intermediary can reuse an HTTP representation, an application can retain a computed result, and a data system can expose a replica or materialized view.
 Each case creates a controlled copy whose identity, lifetime, and relationship to authority must be defined.
+For each layer in :ref[table:web-cache-layers], who decides when to replace the copy?
 
 | Cache location       | Copy being reused                            | Main benefit                         | Main correctness question                                      |
 | -------------------- | -------------------------------------------- | ------------------------------------ | -------------------------------------------------------------- |
@@ -449,7 +449,7 @@ A lower structural metric alone cannot establish that the repair was worthwhile.
 ## Architectural dimensions for a web application
 
 Placement, rendering, data, and ownership choices interact along several dimensions.
-Use the table to compare architectures without treating any option as a universal destination.
+Use :ref[table:web-architectural-dimensions] to compare architectures one dimension at a time.
 
 | Dimension                 | Available choices                                                            | Pressure the choices can address                         | Obligation introduced by the decision                               |
 | ------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
