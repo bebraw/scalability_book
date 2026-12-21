@@ -2,6 +2,35 @@ import { expect, test } from "@playwright/test";
 
 const bookTitle = "Elements of Scalable Web Development";
 
+test("reading progress follows the page and stays at the top after reflow", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/chapters/what-is-scalability/");
+  await page.evaluate(() => document.fonts.ready);
+  const track = page.getByRole("progressbar", { name: "Reading progress" });
+  const fraction = () =>
+    track.evaluate((bar: HTMLProgressElement) => bar.position);
+  await expect(track).toBeVisible();
+  await expect.poll(fraction).toBe(0);
+  await page.evaluate(() =>
+    scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2),
+  );
+  await expect.poll(fraction).toBeCloseTo(0.5, 2);
+  await expect
+    .poll(() => track.evaluate((el) => el.getBoundingClientRect().top))
+    .toBe(0);
+  await page.evaluate(() => {
+    document.body.style.paddingBottom = `${document.body.scrollHeight}px`;
+  });
+  await expect.poll(fraction).toBeLessThan(0.3);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(fraction).toBeCloseTo(1, 2);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect.poll(fraction).toBe(0);
+});
+
 for (const path of ["/", "/demos/", "/appendices/scalability-models/"]) {
   test(`a late font does not replace painted headings at ${path}`, async ({
     page,

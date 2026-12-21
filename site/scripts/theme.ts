@@ -9,6 +9,24 @@ const feedbackAdminLink = document.querySelector<HTMLAnchorElement>(
 );
 const activeTheme = root.dataset.theme || "light";
 
+const readingProgress =
+  document.querySelector<HTMLProgressElement>(".reading-progress");
+if (readingProgress) {
+  const updateProgress = () => {
+    const range = root.scrollHeight - root.clientHeight;
+    readingProgress.hidden = range <= 0;
+    readingProgress.value =
+      range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  window.addEventListener("pageshow", updateProgress);
+  new ResizeObserver(updateProgress).observe(document.body, {
+    box: "border-box",
+  });
+  updateProgress();
+}
+
 const searchLink = document.querySelector<HTMLAnchorElement>(
   "[data-reader-search-link]",
 );

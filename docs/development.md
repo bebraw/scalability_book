@@ -359,6 +359,10 @@ The [shared layout](../site/layouts/BaseLayout.html) disables smooth scrolling o
 This lets a reader follow a second section link immediately, even after opening a deep link near the end of a chapter.
 The [outline](../site/scripts/toc-highlight.ts) marks the current section as the reader scrolls.
 Any scrolling needed to reveal the active link belongs to its own list.
+The [shared header](../site/layouts/BaseLayout.html) shows a thin reading progress bar on scrollable pages.
+[The header script](../site/scripts/theme.ts) tracks the current page’s vertical scroll position and updates it when the viewport or content changes size.
+Scrolling a sidebar leaves the bar unchanged.
+The indicator stores no reading history.
 Run `npx playwright test tests/e2e/toc-highlight.spec.ts` for the chapter and section journeys, including keyboard and native disclosure use.
 The native keyboard check opens the chapter at **Summary**, selects **Four pressures on a web application** and checks that the heading is on screen with both default and reduced motion.
 

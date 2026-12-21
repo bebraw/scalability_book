@@ -11,6 +11,30 @@
   top: 0;
   z-index: 5;
 }
+.reading-progress {
+  appearance: none;
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  pointer-events: none;
+}
+.reading-progress::-webkit-progress-bar {
+  background: transparent;
+}
+.reading-progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.reading-progress::-moz-progress-bar {
+  background: var(--accent);
+}
+@media print {
+  .reading-progress {
+    display: none;
+  }
+}
 .brand {
   border-radius: 0.5rem;
 }
