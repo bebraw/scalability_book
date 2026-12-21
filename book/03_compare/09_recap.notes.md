@@ -1,13 +1,27 @@
 ## Chapter purpose
 
-- Let the reader revisit Monday's feed and notice what they would ask now.
-  Keep this a reflective ending rather than a new worked assignment.
+- Keep the conclusion readable on its own.
+  Invite readers to draw on their own experience without assuming familiarity with earlier examples.
 - Retain the evidence matrix as a course reference linked from Compare.
   Leave submission instructions in the brief.
 - Reconnect the main ideas of the book.
 - Help students explain what changed between implementations A, B, and C.
 - Turn the final project discussion into evidence-based reflection.
 - Show that scalability is technical, architectural, organizational, and agentic.
+
+## Teaching sequence
+
+1. Revisit demand, data, contributors and change.
+   Ask how readers would recognize a development effort struggling to keep up.
+2. Follow an architectural decision through the three loops.
+   Which obligations might outlast the pressure that prompted it?
+3. Ask readers to revisit a decision of their own and identify the assumptions behind it.
+   Chapter 3 introduces observations, inferences and proposals in the connection pool exercise.
+   A team carries experience into its next build even when it starts from fresh code.
+4. Distinguish discovering a useful check from automating the next round of correction.
+5. Invite readers to name one early decision they would revisit and one they would keep.
+6. Treat delegation of architecture as the author’s speculation.
+   Ask how taking responsibility for recovery changes what readers want to understand.
 
 ## Secondary teaching reminder
 

@@ -236,7 +236,7 @@ test("anonymous reading and no-JavaScript discussion remain available", async ({
   });
   const reading = await context.newPage();
   await reading.goto(chapter + selector);
-  await expect(reading.locator(".book-exercise")).toHaveCount(4);
+  await expect(reading.locator(".book-exercise")).toHaveCount(5);
   await expect(reading.locator(selector + " .exercise-work")).toBeHidden();
   await reading
     .locator(selector)
@@ -422,7 +422,7 @@ const chapterPractice = [
     answers: { before: "110", after: "130", excess: "20" },
   },
   {
-    chapter: "recap",
+    chapter: "benchmarking",
     id: "judgment-evidence",
     answers: { measured: "observation", cause: "inference", next: "proposal" },
   },

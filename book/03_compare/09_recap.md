@@ -1,118 +1,116 @@
 # What would you build differently next time?
 
-It's Monday morning again.
-You open the [activity feed](/parts/establish/) to see what changed since Friday.
-It appears almost instantly, but a task you finished on Friday is missing.
-At the start of the book, where would you have looked first?
-Where would you look now?
+If you could start again with everything you know now, what would you keep?
+
+It’s a question worth asking about both the software you’ve built and the way you built it.
+You may be happy with what the application does and reluctant to go through the same development process again.
+You may also have enjoyed building something you’d hesitate to take responsibility for over the next five years.
+
+## What needs to scale?
+
+::label[it-s-monday-morning-again]
+
+[Scalability](/chapters/what-is-scalability/) is the ability of a system to keep meeting a stated goal as a particular pressure grows or changes.
+To judge how well a system scales, we need to know whose goal matters, how far the pressure can change and which resources are available.
+
+Two pressures are familiar to anyone who operates a web application.
+**Demand** determines how much work people ask the application to do in a given time.
+The amount and distribution of **data** influence how much work each request entails.
+Either can grow while the other stays much the same.
+
+The development effort faces pressures of its own.
+As the number of **contributors** grows, more people and agents need to coordinate their work.
+As the pace of **change** increases, the team has less time to understand the consequences of one decision before making the next.
+
+A system can keep up with growing demand long after its developers have begun to struggle with change.
+How would you recognize that point in your own work?
 
 ## One system, three connected loops
 
-The missing task gives us a way to revisit what [scalability](/concepts/#scalability) means.
-As the history grows, the feed still has to answer the reader's question.
-As the rules change, the team still has to understand the answer well enough to tell when it's wrong.
+We learn about a system by acting on it and observing what happens.
+The diagram follows that feedback through the running application, the team developing it and the coding agents the team works with.
+Each loop gives us a different way to judge progress.
 
 {{ import "site/includes/three-connected-loops-figure.html" }}
 
 ### The application loop: respond to pressure
 
-In [Chapter 1](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed), we asked whether the feed could still return the right 20 events on time when the history grew from 1,000 to 10,000 events.
-The word _right_ did a lot of work.
-If 20 other events happened after you finished the task, a perfectly accurate page of recent activity could leave it out.
-“What changed since Friday?” and “What happened most recently?” were different questions all along.
+Start with what a person using the application needs to accomplish.
+What must remain correct, how long can it take and what happens if the operation fails?
+Those answers determine what belongs in a [benchmark](/chapters/benchmarking/).
+What you leave out of the measurement can change the conclusion as much as what you count.
 
-[Benchmarking](/chapters/benchmarking/) gave us another reason to look twice at a fast response.
-A dashboard improved when the slowest requests timed out and disappeared from the calculation.
-In both cases, the first clue was what the result left out.
+Once you know where the application falls short, a [scaling model](/chapters/scaling/) can help you estimate how much improvement a change could deliver.
+The assumptions behind that estimate tell you what to check when you repeat the measurement.
+If the result surprises you, you’ve learned something about the limits of your explanation.
 
 ### The development loop: preserve the ability to change
 
-Suppose the team asks for completed work first.
-Should Friday's completion now appear at the top, or should the application reorder only the 20 events already on the page?
-Suppose the entire history is one completion followed by twenty starts.
-Prioritizing completions across the history puts Friday first and the newest start second. [Filtering for completions only](/chapters/benchmarking/) leaves no second row.
+You learn a great deal about an [architecture](/chapters/architecture/) when you try to change a decision it embodies.
+How easily can you find where the decision took effect?
+How much of the system do you have to understand, and whose help do you need to change it safely?
 
-The [architecture](/chapters/architecture/) determines where that decision takes effect.
-A query can return the new order while a cache still serves the old one.
-The [friction](/chapters/friction/) becomes apparent when the next developer tries to reproduce what the reader saw.
-A small example the team can run again saves someone from having to rediscover the distinction.
+The effort of answering those questions is part of the [friction of development](/chapters/friction/).
+Pay attention to what the team has to rediscover each time.
+Preserving the reasoning behind a decision gives the next contributor a chance to recognize when its assumptions no longer hold.
 
 ### The agentic loop: turn execution into accepted change
 
-An [agent](/chapters/scalable-development/) could implement any of these rules and write passing tests for it.
-Giving a second agent the same ambiguous instruction might buy us two implementations and leave us with the original question.
+When you [delegate work to a coding agent](/chapters/scalable-development/), you decide which constraints it must respect and what it may do on its own.
+The agent can generate a solution, check the result and revise it in light of what it learns.
+How much of that loop you can entrust to it depends in part on how well you can express and check the intended outcome.
 
-Once the team agrees on the expected events, a [second agent](/chapters/agent-fleets/) can check what a reader sees with the old page still in the cache.
-The useful contribution might be a single failing check.
-We can see its value in the mistake it caught and the work it took to correct it.
+With [several agents](/chapters/agent-fleets/), more work can proceed at once.
+The people responsible for the result still need time to guide the work, reconcile contributions and decide what to accept.
+To judge whether delegation helped, follow the work through that decision and count the attention it required along the way.
 
-## How the loops affect one another
+### How the loops affect one another
 
-The [failure and recovery chapter](/chapters/reality/) showed why a successful request can leave work unfinished.
-Consider a tracker that commits the item and its activity event together, then puts the summary update on a [queue](/concepts/#queue).
-The person who made the change could get confirmation sooner while a teammate waited longer to see the count change.
-One might say the application got faster, the other that it got slower.
-Both could be right.
+An architectural decision changes what the application can handle.
+It also changes what the team must monitor, what an agent needs to know before making an edit and what it takes to [recover from failure](/chapters/reality/).
+Those obligations can outlast the pressure that prompted the decision.
 
-What if the server stopped after committing the event but before putting the update on the queue?
-The event would survive, but the worker could have nothing to process.
-A mismatch tells us the summary is behind.
-Trace the event ID through the enqueue record, pending jobs and worker checkpoint.
-Is the job still waiting, or did the commit leave no job and no process to recreate it?
+This is also why it helps to look at resource use over time.
+An operation can become less expensive while the total cost of running the application grows.
+How much useful work did the system accomplish, what did it consume in total and who took on the additional work of maintaining it?
 
-The queue also gave the team a worker to maintain.
-Someone had to decide what a retry could safely repeat, how to spot a growing backlog, and when to call the system recovered.
-Those decisions became part of the instructions and checks needed to delegate the next change.
-This is how a choice about a reader's wait becomes a question about a team's capacity to review and operate its software.
+## What did the comparison teach you?
 
-The same shift matters for sustainability.
-A short request can leave a worker recomputing a count after every event, even when nobody opens the summary.
-Count work per up-to-date summary actually viewed.
-With no views, report the worker cost and zero views separately; there’s no per-view ratio.
+::label[turn-comparison-into-a-decision]
 
-## Turn comparison into a decision
+One difficulty in comparing ways of developing software is that the people doing the work learn as they go.
+The code can start fresh each time, but the people don’t.
+What did you already know to check the second time you faced a similar decision?
 
-In the [course project](/chapters/introduction/#one-application-three-development-systems), teams build the same application three times from scratch.
-They work first with one agent using a large model, then with one using a smaller model, and finally with a fleet of agents.
-The code starts fresh each time, but the people don’t.
+It helps to separate three parts of an argument.
+An **observation** describes what you recorded and under what conditions.
+An **inference** explains what you think the observation means.
+A **proposal** says what you would do next.
+You can have good reasons to try a proposal while several explanations remain plausible.
+Which observation would help you distinguish between them?
 
-Think of a change you’ve had to make twice.
-What did you know to check the second time?
-Once you’ve seen a completion disappear from a feed, you might think to put one just outside the first page before an agent writes a line of code.
-That makes it hard to credit a faster change to the model, the fleet, or the architecture alone.
+::label[exercise-judgment-evidence]
 
-If the ordering rules changed every month and the query alone still served readers on time, I’d keep the simpler design.
-There would be one fewer place for an old rule to survive.
+Think of a decision you made during a project.
+Which observations supported it?
+What assumptions did you make when interpreting them?
+What evidence would convince you to make a different decision today?
 
-What if traffic doubled instead?
-I’d try the same mix of reads and writes at twice the rate before adding a cache.
-Recall the [two requests that each took 400 ms](/chapters/scaling/#where-did-the-feed-request-spend-its-400-ms).
-One spent most of that time running the query, the other waiting for a database connection.
-If the same expensive query kept running for many readers, I’d try reusing its result.
-If requests held connections while waiting for another service, I’d first ask whether they could release those connections sooner.
-
-The same caution applies to choosing how to work.
-Suppose the team chose to put completions first across the entire history and fill the remaining slots with starts.
-In the third build the second agent found twenty starts and no Friday completion.
-That’s an **observation** we could check against the review record.
-Crediting the fleet for making the mistake easier to find is an **inference**.
-Keeping an independent reviewer for the next change is a **proposal**.
-I can act on that proposal and still be curious about what a single agent with the same example would have caught.
-
-{{ import "exercise:judgment-evidence" }}
+% Web edition only
+You can practise [distinguishing observations, inferences and proposals](/chapters/benchmarking/#exercise-judgment-evidence) in Chapter 3.
 
 ### Course reference — The evidence matrix
 
 ::label[build-the-evidence-matrix]
 
-The [Compare brief](/project/compare/#final-comparison) uses the matrix in :ref[table:final-evidence-matrix] to bring together the team's existing evidence.
-Each row can link to the relevant records for the large-model agent (A), the small-model agent (B) and the fleet (C), with `not measured` where evidence is missing.
-Use those records to show the trade-offs of your preferred design in the matrix.
-For example, one illustrative row could read: **Feed p95, 10,000 events, four readers** — A: 180 ms; B: `not measured`; C: 120 ms with a stale first page. **Proposal:** try C’s index on A without the cache and repeat the freshness check.
+In the [course project](/project/compare/#final-comparison), teams build the same application three times: with one agent using a large model (A), one using a smaller model (B) and a fleet of agents (C).
+:ref[table:final-evidence-matrix] brings together the evidence for choosing an architecture and a way of working.
+Link each row to the relevant records for A, B and C, marking gaps as `not measured`.
+Show which trade-offs you’d accept in your preferred design.
 
 | Evidence dimension             | What the three builds can tell us                                             |
 | ------------------------------ | ----------------------------------------------------------------------------- |
-| Accepted browser behavior      | Which differences could a reader see?                                         |
+| Accepted browser behavior      | Which differences could a user see?                                           |
 | Architecture and contracts     | Which responsibilities could change independently?                            |
 | Pressure and saturation        | What limited each build under the shared pressure?                            |
 | Measurement and recovery       | How could we tell when the application had recovered?                         |
@@ -120,39 +118,66 @@ For example, one illustrative row could read: **Feed p95, 10,000 events, four re
 | Human–agent workflow           | Which handoffs, checks and corrections helped the team accept the work?       |
 | Resource use and externalities | What did a useful result cost in computation, storage, traffic and attention? |
 
-::caption[Evidence matrix for comparing the three implementations.]
+::caption[The book’s evidence matrix for the final decision in the Compare project.]
 ::label[table:final-evidence-matrix]
 
 In your decision, name the alternative you rejected and explain which constraint tipped the balance.
 Who would operate the system and correct a mistake?
 What observation would make you reconsider?
 
+## What changes when implementation becomes inexpensive?
+
+The less it costs to try an idea, the more alternatives you can afford to explore.
+How quickly can you tell which ones are worth pursuing?
+
+There’s a difference between recognizing a useful check and running it repeatedly.
+Once you know what to check, you can often give an agent the means to do it, set a limit on the effort and agree on when it should ask for help.
+Discovering what’s missing from those checks can take a deeper understanding of the people who will use the software.
+
+Think of an instruction you’ve given an agent several times.
+Which part could the agent now repeat on its own?
+At what point would you want it to bring the decision back to you?
+
+### Field note — From software development to software engineering
+
+Working with agents has changed what I consider the essential skills of a software developer.
+I’d even go as far as saying that in my own work, the traditional job of a software developer has been replaced by that of a software engineer.
+
+What I do these days feels much more like engineering.
+I can leave a great deal of the implementation to an agent.
+I spend more of my time deciding what the software should do, which constraints matter and how I’ll know whether the result is any good.
+
+## What would I build differently?
+
+What surprised me most while writing this book was how deep the subject of scalability turned out to be, especially once I started exploring it in combination with agentic development.
+I see scalability differently now.
+The scalability of the development effort itself has become a substantial part of the subject for me.
+
+I’d pay closer attention from the outset to how I expect to work on the software once it’s in use.
+Which decisions will I need to revisit?
+How will I find out whether a change helped?
+How much of my own attention will it take to keep the project going?
+
 ### Field note — How much exploration could I delegate?
 
-What surprised me most while writing this book was how much of the exploration I could leave to a coding agent.
+I was surprised by how much of the investigation I could leave to an agent.
 Every so often, though, I still had to suggest where to look next.
-
-I find myself using what I know about scalability differently.
-Rather than working through every possibility myself, I can use that knowledge to recognize promising directions, question assumptions and notice what an agent has overlooked.
-
-I still need to understand the terms and concepts well enough to spot when we’re pursuing the wrong question.
-That’s the part I’m not ready to delegate yet.
+I find myself drawing on what I know about scalability to recognize promising directions, question assumptions and notice when we’re pursuing the wrong question.
 
 ## Learning where to look
 
-As in art, part of the skill is knowing where to look.
 Writing this book often brought me to the edge of my own understanding.
 I would think I understood how a system worked until I tried to explain what someone using it would see when something went wrong.
-Take Friday’s completion.
-Describing the first row makes a filter and a change of order sound identical.
-Asking what the reader sees in the second row changes the explanation.
 
-We began with two questions about scale.
-Can an application keep serving people well as demand grows?
-Can the people responsible for it still understand and change it as it grows more complex?
-Over the course of the book, we have seen how closely the answers depend on each other.
-A design that handles more traffic today can make tomorrow's change harder.
-An agent that helps us make that change in an afternoon can leave us with code we will need to understand for years.
+As in art, part of the skill is knowing where to look.
 
-The tools we use will change, and so will our ideas about what is worth building.
-What I hope stays with you is the habit of looking beyond the first sign of success to see who benefited, where the work went, and what it will take to change course.
+I expect requirements engineering and verification to become increasingly important over the coming years.
+For many kinds of applications, we might eventually work at such a high level of abstraction that we seldom think explicitly about software architecture.
+The software would still have an architecture, but we might leave the choice of it to agents.
+
+If you could describe what a system should accomplish and reliably verify the result, how much of its implementation would you still need to understand?
+Would your answer change if you were responsible for getting it working again after a failure?
+
+What I hope is that you keep developing your own ways of working with agents and deepening your understanding of web engineering.
+Both fields are still evolving.
+There’s plenty left to discover.

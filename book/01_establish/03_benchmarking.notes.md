@@ -3,6 +3,7 @@
 1. Why benchmark?
    Ask for a decision before revealing which requests counted toward the dashboard’s p95.
    Distinguish rejecting the update under an agreed rule from establishing what caused the timeouts.
+   Use the connection pool exercise to distinguish an observation, an inference about its cause and a proposal for a follow-up experiment.
 2. What can we benchmark?
    Compare the search timings in pairs before summarizing them.
    Ask what would make a 2 ms difference worth pursuing and which source of variation needs more repetitions.

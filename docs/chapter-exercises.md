@@ -1,7 +1,8 @@
 # Exercises throughout the book
 
-Thirteen automatically checked exercises cover all nine main chapters.
-Measurement has four, Scaling has two, and each remaining chapter has one.
+Thirteen automatically checked exercises cover Chapters 1–8.
+Benchmarking has five, Scaling has two, and each remaining chapter in that range has one.
+Chapter 9 revisits the distinction between observations, inferences and proposals through an open reflection on a project decision.
 Questions use numeric calculations or fixed choices with explicit assumptions.
 The demos and explanatory prose remain in their original chapter locations.
 The lecture plan links the two cumulative questions for short discussions.
@@ -35,9 +36,13 @@ Increment the version when changing what the question asks, and keep its stable 
 
 When the evidence supports more than one explanation, ask students what observation would distinguish their hypothesis from a plausible alternative.
 
-When a chapter asks readers to perform a task, identify the exercise, its course status, and where the result goes before the instructions. For a required exercise, use a visible `Exercise — …` heading and link the existing submission in the first sentence; check the requirement against the phase brief or project procedures. Keep worked examples and questions answered by the surrounding explanation in the reading flow.
+When a chapter asks readers to perform a task, identify the exercise, its course status, and where the result goes before the instructions.
+For a required exercise, use a visible `Exercise — …` heading and link the existing submission in the first sentence; check the requirement against the phase brief or project procedures.
+Keep worked examples and questions answered by the surrounding explanation in the reading flow.
 
-For optional work, the exercise label is enough. If a course run assigns a practice activity, its assignment must say what to turn in, who submits it, where it goes and how to submit it. For required project evidence, distinguish where students record a result (for example, the phase evidence index) from where they hand it in; link to the current course instructions for the latter.
+For optional work, the exercise label is enough.
+If a course run assigns a practice activity, its assignment must say what to turn in, who submits it, where it goes and how to submit it.
+For required project evidence, distinguish where students record a result (for example, the phase evidence index) from where they hand it in; link to the current course instructions for the latter.
 
 Use an optional exercise when readers can skip the task and still follow the next paragraph.
 Keep the example, finding, or project instruction that the chapter builds on in the main text.

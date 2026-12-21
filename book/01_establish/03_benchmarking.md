@@ -53,6 +53,12 @@ What would it take to claim that the update causes timeouts?
 We’ve seen just two, both in the second run.
 Repeating the comparison would help us find out whether the failures follow the revision or come and go on both.
 
+% Web edition only
+In a separate benchmark, a teammate suspects that requests are waiting for database connections.
+Which part of their report could you check in the recorded timings, and what would take another experiment?
+
+{{ import "exercise:judgment-evidence" }}
+
 ### Worked case — A larger buffer changes the result
 
 The same counting problem arises when a chat service delivers notifications.
