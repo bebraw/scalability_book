@@ -125,6 +125,16 @@ A worker limit bounds simultaneous execution; a work-in-progress limit bounds ho
 An owner can keep several workers on one change, or admit several changes while only some workers execute.
 Record both quantities alongside the [review queue](/concepts/#queue) and [review capacity](/concepts/#review-budget).
 
+How long does a change wait for someone to look at it?
+Across matched groups of pull requests from six Microsoft teams in 2025 and 2026, the median wait for the first human comment rose from 1.21 to 8.65 hours :citep[microsoft2026futureofwork].
+Yet the share merged within 30 days barely changed, from 57.7% to 56.9%.
+Among requests that received attention and merged, the time from first engagement to merge fell from 20.06 to 6.09 hours.
+The study did not measure defects or establish that AI caused these changes.
+
+Which requests disappear from the last timing measure?
+Why would adding the two reported times give a misleading estimate of how long a typical request took to merge?
+In your own queue, count how many requests still lack a human comment 24 hours after submission.
+
 If review is your bottleneck, try keeping just one feature open at a time.
 With the same number of agents available, what becomes easier to review and what still takes just as much attention?
 

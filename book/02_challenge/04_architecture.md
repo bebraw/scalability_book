@@ -245,9 +245,19 @@ Who waits in each case?
 
 {{ import "site/includes/editor-loading.html" }}
 
-[Alex Russell recommends testing critical journeys on a device and network representative of the people a design might otherwise exclude](https://infrequently.org/2026/12/contemporary-web-architecture-guidance/).
-To test the two strategies on a modest phone and a slow connection, start each trial with an empty browser cache.
-Measure from opening the link until the definition is readable, then from selecting **Annotate** until the editor accepts the first keystroke.
+[Alex Russell recommends testing essential tasks under conditions that might otherwise exclude some users](https://infrequently.org/2026/12/contemporary-web-architecture-guidance/).
+For an existing site, [he suggests looking at which devices and browsers people use and how long they stay](https://infrequently.org/2026/12/contemporary-web-architecture-repair-playbook/).
+Use those observations to choose test conditions for both students, including a slower connection.
+
+Before trying either loading strategy, decide how long each student should have to wait.
+Start each trial with an empty browser cache.
+For the first student, measure from opening the link until the definition is readable.
+For the second, measure from selecting **Annotate** until the editor accepts the first keystroke.
+How would your results change if the second student started taking notes immediately instead of reading for a minute first?
+
+Once you choose a strategy, you can have continuous integration flag increases in the amount of JavaScript the chapter loads up front.
+If you allow a larger download to make the editor available sooner, who will check that the definition still appears within the agreed time?
+
 [Appendix B](/appendices/advanced-web-boundaries/#activate-delivered-interfaces) compares ways to make delivered HTML interactive and shows how to inspect a real build.
 
 ## Data limits how freely responsibility can move

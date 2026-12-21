@@ -412,6 +412,8 @@ Preserve the first result and explain the behavior it distinguishes in your exis
 Monitoring coverage can remain useful; the independent behavior check tests a different claim.
 One detected fault and one tolerated refactor do not establish a complete acceptance gate.
 
+For an example of how to check whether a sequence of operations can violate a rule, see [TLA-ts](https://github.com/aidenybai/tla-ts), which translates TypeScript into TLA+ for model checking.
+
 ### Does a smaller download save energy?
 
 ::label[resource-proxies-are-not-the-outcome]
