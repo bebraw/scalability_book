@@ -15,9 +15,8 @@ In the replay-based design, calls to databases, APIs, models, and tools sit behi
 [Durable orchestration](/concepts/#durable-workflow) does not guarantee exactly-once external effects.
 Suppose the worker delivers the notification by sending a webhook for event `E42` to the subscriber’s service.
 In both crash histories the workflow records “deliver `E42` scheduled” but has no delivery result.
-The receiver could already have accepted the webhook, or the worker could have crashed before sending it.
-Skipping the [retry](/concepts/#retry) risks losing the notification in the first case.
-Retrying risks a duplicate in the second.
+If the worker crashed before sending the webhook, skipping the [retry](/concepts/#retry) loses the notification.
+If the receiver already accepted it, retrying risks a duplicate.
 Temporal documents this boundary explicitly for Activities: an Activity may be retried and should therefore tolerate repeated execution, and a stable business idempotency key enforced by the called service is one way to make a non-idempotent effect safe to repeat :citep[temporal2026activitydefinition].
 The caller must reuse that key across attempts, and the called service must apply the effect and record the key atomically.
 The receiver may get two requests for `E42` even when it applies the effect only once.

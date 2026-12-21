@@ -1,7 +1,7 @@
 # What would you build differently next time?
 
 It's Monday morning again.
-You open the [activity feed](/chapters/introduction/) to see what changed since Friday.
+You open the [activity feed](/parts/establish/) to see what changed since Friday.
 It appears almost instantly, but a task you finished on Friday is missing.
 At the start of the book, where would you have looked first?
 Where would you look now?

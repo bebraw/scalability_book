@@ -28,20 +28,6 @@ Coding agents changed that.
 An agent can implement a feature, leaving the developer to decide what it should do, where it belongs, and whether the result is fit to maintain.
 An agent can also be a user of that feature, reaching it through a browser, an API, or a tool.
 
-Suppose it’s Monday morning and you open your team’s activity feed to see what changed since Friday.
-To keep the feed fast as the history grows, a developer has cached the latest 20 entries.
-Now the team wants to see completed tasks above newly started ones within those same 20 entries.
-Your coding agent changes the query, but your browser test still finds a start above a completion.
-Is the query wrong, or are you seeing a cached copy?
-
-You decide whether to give the agent the failing page and cache logs for another attempt or pause for a person's decision.
-The same questions recur when several agents work on a change that someone must review and accept.
-
-> **Sustainability angle**
->
-> Serving a quick, accurate feed takes computation, storage, and network traffic.
-> As demand grows, how much of each does it take to serve one useful result?
-
 While developing this book, I built projects whose complexity would previously have kept me from attempting them.
 With [Slideotter](/case-studies/slideotter/), I could generate and export slide decks before I knew which authoring workflow was worth pursuing.
 In [Kirjolab](/case-studies/kirjolab/), tests could tell me whether the editor worked.
@@ -49,8 +35,8 @@ They gave me less help deciding where the next change belonged.
 With [Thesis Journey Tracker](/case-studies/thesis-journey-tracker/), I kept the scope small enough to put a tool to work in my own thesis supervision.
 
 I wrote the chapters so you can consult them independently.
-If you’re wondering why the feed still shows the old order, start with [where the application keeps copies of the data](/chapters/architecture/).
-If you’re wondering how to tell whether the cache was worth adding, start with [benchmarking](/chapters/benchmarking/).
+If you’re deciding where to run part of your application, start with [architecture](/chapters/architecture/).
+If you’re wondering how to tell whether a change helped, start with [benchmarking](/chapters/benchmarking/).
 
 Terminology around coding agents and harnesses is still developing.
 The [concept reference](/concepts/) gives working definitions and sources.
@@ -78,7 +64,7 @@ What should you report if throughput is still rising at the last worker count yo
 
 ### [Establish — Build and measure a baseline](/parts/establish/)
 
-1. [What does it mean to scale?](/chapters/what-is-scalability/) Specify how quickly a growing feed must return the right entries and what evidence would convince you that it does.
+1. [What does it mean to scale?](/chapters/what-is-scalability/) Decide what your application must keep doing as demand grows and what evidence would convince you that it does.
 2. [Where do coding agents help?](/chapters/scalable-development/) Follow an agent's change from the first instructions through review and correction.
 3. [What can a benchmark tell you?](/chapters/benchmarking/) See how a load generator can hide the slowdown you set out to measure, and how counting completed tasks can mislead you about a development workflow.
 

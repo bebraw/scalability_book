@@ -129,9 +129,6 @@ Application identity, continuity, and durable state still need explicit owners; 
 HTTP can carry several application interaction styles, including resource-oriented messages, hypermedia controls, GraphQL operations, and RPC calls.
 Each style distributes knowledge and change pressure differently between consumers and providers, but none removes the need to define representations, errors, retries, authorization, and compatibility.
 
-Suppose a phone goes offline just after sending a request to start a task.
-When it reconnects, how can it tell whether the first request succeeded?
-What would the server need to recognize a retry?
 [Appendix B](/appendices/advanced-web-boundaries/#choose-an-application-interaction-style) compares the interaction styles and contains annotated API exchanges and an executable HTTP example.
 
 ### Organizational boundaries shape application contracts

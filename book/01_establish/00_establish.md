@@ -40,28 +40,19 @@ What could it teach you about the same [shared behavior](/project/)?
 - **Go’s standard HTTP library and SQLite.** How does one server with an embedded database handle competing writes?
   Have two clients try to start the same item, then check what each client saw and which events were saved.
 
-Share your tentative stack and question with the other teams.
-If several teams have the same idea, that’s a chance for someone to explore another direction and bring back a comparison.
+Share your question and stack choice with the other teams. Who could try a different approach and compare results with you?
 
 Explain your stack choice in the starter’s first **Architecture Decision Record (ADR)**, `docs/adrs/ADR-001-stack.md`, even if you keep the supplied stack.
-If the agent calls a task too small for an ADR, ask what later work will depend on the choice.
-Choosing how to store the first workspace affects every later write and belongs in that record.
-Renaming a helper that opens the store is easy to reverse and can stay in the commit.
-Record the prediction behind the stack choice in that ADR.
+Turn your question into a prediction and record it in the ADR.
 For example, “LiveView will update both lists without a custom browser hook.”
-Revisit it if the second list needs a hook even though the workspace survived the restart.
-To try the same judgment on real code, consider [whether to share the starter’s three servers](/chapters/friction/#would-you-share-these-three-servers).
+If the second list needs a hook after all, would you still choose LiveView?
 
 ## What makes the first build a useful baseline?
 
-Could another team run the same check and tell whether the result changed?
-When you run the [shared baseline](/project/procedures/#shared-baseline-workload), keep the revision, data, workload and checks with the results.
+Keep the revision, data, workload and checks with your [baseline results](/project/procedures/#shared-baseline-workload) so another team can repeat the run.
 Then [investigate two limits](/project/establish/#investigate-two-limits):
 
-- **Using the application.** What might slow down first as the history grows?
-  For example, keep the number of readers fixed and check whether opening the same 20 entries transfers more data or takes longer.
-- **Changing the application.** Where might a new contributor need help?
-  If you asked them to add a new task state, how would they find every place that decides which transitions are allowed?
+- **Using the application.** With the same number of readers, does fetching the latest 20 entries take longer or transfer more data as the history grows?
+- **Changing the application.** Could a new contributor adding a task state find every place that decides which transitions are allowed?
 
-For each prediction, what would make you reconsider?
-You can repeat the workload on your next two builds and compare your prediction about changing the code with the difficulties an independent reviewer actually encountered.
+Revisit your predictions when you repeat the workload on the next two builds and hear where an independent reviewer needed help.

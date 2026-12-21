@@ -43,12 +43,8 @@ A **measurement** records a value for a property using a stated procedure.
 A **[benchmark](/concepts/#benchmark)** uses declared conditions to compare that property across workloads, systems, or revisions.
 The first run gives us a **baseline**, a result against which to judge the update.
 
-Suppose the team will keep the update only if more requests get a correct answer in under 120 ms.
-Now we know what to count: correct replies that beat the deadline, divided by **all requests sent**.
-The result is 90% in both runs.
-The dashboard's p95 fell from 240 ms to 40 ms, yet both runs produced 18 timely correct replies.
-We can’t tell whether the same people benefited.
-The value of benchmarking here is that the team can reject a change that looks like an improvement.
+Divide the number of correct replies that beat the deadline by **all requests sent**.
+If the team wanted to increase that share, it can reject the update: the result was 90% in both runs.
 It can also repeat the comparison when someone proposes a better fix.
 
 ### Worked case — A larger buffer changes the result
@@ -338,16 +334,9 @@ The numerical check establishes the stated relationship; your explanation should
 ### Measurements can lead you astray
 
 [Goodhart's law](/concepts/#goodhart-law) describes how a metric can stop tracking the desired outcome when it becomes a target :citep[goodhart1975monetary].
-Software dashboards and quality gates make such proxies easy to optimize.
-
-Consider a few examples:
-
-- Test coverage can reveal unexercised code, but a coverage target can reward assertions that execute lines without checking meaningful behavior.
-- A Lighthouse score can direct attention to performance problems, but optimizing only the score can remove valuable functionality or tune a page for the audit rather than its users.
-- A team rewarded for low mean latency on successful searches could abort complex searches early.
-  Users searching large archives would see more errors.
-- Agent task pass rate can rise because tasks, judges, or outputs become tailored to the evaluation set rather than because the workflow handles new work better.
-- Commit count, generated lines, and closed tickets can all increase while review and maintenance costs grow elsewhere.
+Think back to the [dashboard that excluded timeouts](#which-requests-counted).
+If the team were rewarded for lowering the p95 of completed requests, it could shorten the timeout.
+The dashboard would look better while the people making the slowest requests lost their answers.
 
 For an important target, record four things:
 

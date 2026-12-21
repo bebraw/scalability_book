@@ -1,19 +1,18 @@
 # Which bottleneck should you tackle first?
 
-Suppose a workspace feed takes longer to open as its history grows.
-From the browser, a request that spends a second waiting for a database connection can look just like one that spends a second running a query.
-Choosing a response to that [pressure](/concepts/#pressure) starts with finding out where the time went.
+When a web application slows down, how do you decide what to change first?
+Start by finding out which [pressure](/concepts/#pressure) makes the delay worse and where the time goes.
 
 ## Start with the pressure
 
-Does the feed slow down when one reader opens a long history, or only when many readers open it at once?
+Does an [activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed) slow down when one reader opens a long history, or only when many readers open it at once?
 Try varying the history size and the number of readers separately.
 In both cases, check that the feed still returns the latest entries in the right order.
 
 ### Where did the feed request spend its 400 ms?
 
-Consider the [growing activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed), filtered to the latest 20 events in one workspace.
-In :ref[table:feed-request-timings]{text="these two illustrative requests"}, the browser times each request from dispatch until it validates the response.
+:ref[table:feed-request-timings]{text="These two illustrative requests"} each fetch the latest 20 events in one workspace.
+The browser times each request from dispatch until it validates the response.
 A shared request ID lets you match that observation to two successive intervals on the server.
 Which request would lead you to try an index first?
 

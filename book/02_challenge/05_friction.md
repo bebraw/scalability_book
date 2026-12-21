@@ -335,10 +335,8 @@ Link the observation that shows where progress slowed.
 Return the report to the authors and submit it in the team’s [outgoing peer audit hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 When comparing audits across phases, consider how familiarity with earlier tasks or differences in setup might explain the results.
 
-If your team spent most of a change waiting for review, for example, the timing record can support investigating that wait.
-It takes another observation to establish whether a new review practice helped.
-
 On the approved solo route, use your own change record or the independent reviewer’s audit.
+
 For example, if the reviewer had to ask how to run a check, cite that exchange as evidence of setup friction.
 To find out whether revised instructions helped, check whether someone can now run it without asking.
 

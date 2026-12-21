@@ -72,13 +72,9 @@ Once the agents agree on what the API will return, the interface and data work c
 Both branches must finish before the integrator can check the complete browser journey against its [acceptance criteria](/concepts/#acceptance-criteria).
 If both agents need to change the same schema or ask the same person what a transition means, expect one to wait or the integrator to reconcile two interpretations.
 
-What can one worker tell another that changes where it looks next?
-Suppose a reader renames a task from “Draft” to “Review”.
-After a refresh, the page still says “Draft”.
-One agent sends the other the response captured during that refresh: the API returned “Review”.
-The second agent skips a planned database check and looks at how the browser updates the page.
-The message saved a check, but someone still has to reproduce the failure and verify the fix.
-If the finding had arrived after both agents had checked the database, what work would it have saved?
+If the page still shows an old title after a rename, the data agent can send the interface agent the API response showing the new title.
+What would the interface agent check next?
+Would the message still save work if both agents had already traced the write to the database?
 
 :::details[Optional exercise — Does sharing findings reduce repeated work?]
 
