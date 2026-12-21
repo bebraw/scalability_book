@@ -1,8 +1,10 @@
 # When are multiple agents better than one?
 
-One coding agent can implement a change while another independently tries to break it.
-The second agent earns its place if it catches a mistake worth the extra time spent handing off, checking, and repairing the work.
-How would you tell whether the team would have done better with one agent?
+When does dividing work among coding agents help a team deliver a better result or finish sooner?
+How much extra work does the team take on by coordinating them?
+
+We’ll decide which tasks can run in parallel, what agents need to tell one another and who checks the combined result.
+Then we’ll compare a fleet with a single agent, including the time people spend reviewing and correcting the work.
 
 ## Choose a coordination structure
 
@@ -539,8 +541,8 @@ A second debugging finding and a formal workflow model are optional ways to inve
 
 ## Summary
 
-Some agents can work in parallel.
-Others need a result from the previous agent before they can start.
-In either case, decide what passes between them and who checks the integrated application.
-Its trace should explain failures and corrections as well as successful delegation.
-Compare accepted outcomes, latency, total cost, and human review effort with the single-agent workflow before increasing concurrency.
+Independent tasks can run in parallel.
+Decide what each agent needs from the others and who will check the integrated result.
+
+Compare the fleet with one agent on the same task using the same acceptance checks.
+Did quality or speed improve enough to justify the cost of coordination, review and correction across all attempts?

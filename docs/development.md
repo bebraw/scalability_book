@@ -141,7 +141,10 @@ The reading export checks the scaled text in each static diagram at the printabl
 If labels are too small, reflow the diagram before increasing its print width.
 Check the exported page and both light and dark website themes; the size check cannot detect overlapping labels or arrows.
 
-Open each numbered chapter with a short, unheaded paragraph: give the reader a concrete situation and the question or decision it raises.
+Keep chapter openings short and unheaded.
+Introduce the central question and preview what readers will learn to do.
+Use the body to work through the question.
+In the summary, return to it with the key conclusions readers can use in their own work.
 Put worked examples, research notes, and extended definitions under the first relevant section heading.
 The website inserts the collapsed **Follow an idea** concept list between the opening and the first section; write the opening in the chapter source so it also reads naturally in the PDF.
 

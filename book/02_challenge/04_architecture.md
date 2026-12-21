@@ -1,11 +1,17 @@
 # Where should work happen and state live?
 
+How much freedom do you have to move work between the browser, the network edge and the server?
+What limits that freedom when several parts of the application keep copies of the same data?
+
+We’ll trace reads and writes to see where work happens and who can confirm a change.
+Then we’ll compare ways to render pages and reuse earlier results, paying particular attention to what readers see while copies disagree.
+
+## A conceptual model: separate roles from locations
+
 Two people open a task tracker.
 One reads the latest activity while the other starts a task.
 A nearby cache might serve the activity list without contacting the database.
 Who can confirm that the task has started, and what must happen before the application tells the user it succeeded?
-
-## A conceptual model: separate roles from locations
 
 Labels such as “serverless application” and “single-page application” describe only part of a request's path.
 For the feed read and the task start, identify :ref[table:web-architecture-roles]{text="four architectural roles"} before deciding where the work should run.
@@ -498,6 +504,12 @@ The Lecture 4 note in the [course diary starter](/diary/) lets you try the [book
 
 ## Summary
 
-Architecture assigns execution, representations, and data authority to locations that fit the pressure.
-HTTP and [application contracts](/concepts/#contract) let consumers survive many placement changes, while state and caching introduce coordination obligations.
-Keep those obligations and their owners visible so the next change can be evaluated against the same model.
+To understand an architecture, follow a request.
+Who makes it, what representation travels between components, where does the work run and which component has authority to settle the result?
+
+A stable [application contract](/concepts/#contract) lets you move work without forcing every consumer to change with it.
+Moving rendering closer to the reader can still leave a long wait for data.
+Caching the result can save that trip, but then you need to decide how old a copy may be and how it gets refreshed.
+
+Before moving work, trace a write and the read that follows it.
+Can you explain when the writer gets confirmation and when another reader can see the change?

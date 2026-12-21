@@ -1,9 +1,10 @@
 # What breaks in production?
 
-The browser times out just after the server records an event.
-Should it [retry](/concepts/#retry)?
-The user sees the same timeout whether the request or the reply went missing.
-To retry safely, the application has to account for what may already be in its [authoritative state](/concepts/#state-authority).
+Why can a change that passed every local check still fail in production?
+Once the service starts responding again, how do you know whether users can trust it?
+
+We’ll examine production incidents to find the assumptions that failed and the signals that helped engineers respond.
+Then we’ll trace what happens to work already in progress, decide when a [retry](/concepts/#retry) is safe and look for evidence that recovery is complete.
 
 ## Local correctness leaves production assumptions untested
 
@@ -232,7 +233,7 @@ Suppose one click should create one event.
 What happens if the reply gets lost?
 
 1. A browser sends `POST /events` with command ID `C7` and request ID `R1`.
-2. The origin validates the request and commits the event with both IDs to the authoritative store.
+2. The origin validates the request and commits the event with both IDs to the [authoritative store](/concepts/#state-authority).
 3. The response is lost after the commit, so the browser sees a timeout.
 4. The browser retries with the same command ID `C7` and a new request ID `R2`.
 5. Another application instance records a second event with `C7` and `R2`.
@@ -456,8 +457,12 @@ If the assigned build is unavailable or cannot run, record the blocker and ask s
 
 ## Summary
 
-The browser timed out.
-Did the server record the event?
-Before retrying, find out how the application recognizes an operation it has already performed.
-After a fix, check both the next request and the work left behind by earlier ones.
-Which observation would convince you that users can trust the result again?
+Production exposes assumptions about clients, dependencies and operating conditions that a local test may never challenge.
+Trace the failure from what the user saw to the component that can tell you what happened.
+
+A timeout leaves the outcome uncertain.
+The request may have been lost, or the reply may have gone missing after the change was saved.
+Before retrying, establish how the application recognizes the same operation and prevents a duplicate effect.
+
+Recovery covers both new requests and work accepted before the failure.
+Check individual outcomes for missing or duplicate effects, account for work still in flight and verify that the fix is active where users need it.

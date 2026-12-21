@@ -1,7 +1,10 @@
 # Which bottleneck should you tackle first?
 
 When a web application slows down, how do you decide what to change first?
-Start by finding out which [pressure](/concepts/#pressure) makes the delay worse and where the time goes.
+How much improvement could you expect even if you removed the bottleneck entirely?
+
+We’ll trace delays to the [pressure](/concepts/#pressure) that exposes them and use simple models to estimate what a change could achieve.
+We’ll compare how teams handled overload in production, then look at how to test a change, measure its cost and prepare for failures it might introduce.
 
 ## Start with the pressure
 
@@ -335,5 +338,13 @@ Link those results from the third implementation’s evidence index for the [fin
 ## Summary
 
 Two readers can wait just as long for different reasons.
-Find out where the time goes before choosing what to change.
-Then repeat the workload and ask who benefited, who still has to wait, and what happens when the new dependency fails.
+Vary one pressure at a time and trace where requests wait and where they do useful work.
+When every request visits the same stages, the stage with the lowest capacity sets a ceiling on throughput.
+
+Use a model to check how much of the delay your proposed change could remove.
+Even a large saving on one request can leave the slowest requests untouched.
+As one limit eases, another can become visible.
+
+Repeat the workload and check correctness, delays, errors and resource use.
+Exercise a failure the change could introduce.
+Who benefited, who still had to wait and what will the team have to do to keep the system running?

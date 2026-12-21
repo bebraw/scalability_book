@@ -1,7 +1,9 @@
 # Where do coding agents help?
 
-A coding agent can write a patch in less time than it takes a teammate to decide whether to merge it.
-How quickly the team can deliver changes depends on who can check the work, explain how it fits the application, and maintain it once it is accepted.
+When a coding agent takes on part of your work, what do you still need to understand and decide for yourself?
+
+We’ll follow a change from the first request through review and correction.
+Along the way, we’ll see how to set limits on what an agent can do, give it useful feedback and judge whether the team can keep up with the work it produces.
 
 ## What is an agent?
 
@@ -473,6 +475,8 @@ If their reading surprises you, revisit the label, the calculation or the assump
 
 ## Summary
 
-The development loop turns a requested outcome into a checked, maintainable change.
-Its project harness carries constraints and learning into later work, while people retain responsibility for acceptance and correction.
-When generation exceeds review and integration capacity, improve those parts of the loop before increasing output.
+You decide what the change should do and whether to accept it.
+Use the agent harness to limit permissions and the project harness to preserve decisions and repeatable checks.
+
+Judge the agent’s contribution by following the work through review and correction.
+If patches arrive faster than the team can check them, generating more will lengthen the queue.

@@ -1,15 +1,17 @@
 # What can a benchmark tell you?
 
-After a software update, a dashboard shows that response times have fallen sharply.
-The support team hears from customers who never got a reply.
-How could both reports be accurate?
+How much can you conclude from a benchmark, and what might the numbers leave out?
+
+We’ll design a comparison around a decision and see how a test can hide failures.
+Whether we’re measuring an application or the work of developing it with agents, we’ll ask where to start and stop the clock, which outcomes to count and how to investigate a surprising result.
 
 ## Why benchmark?
 
 ::label[which-requests-counted]
 
-The team has to decide whether to keep the update.
-To find out if the service got faster, it needs a way to compare what customers experienced before and after the change.
+After a software update, a dashboard shows that response times have fallen sharply.
+The support team hears from customers who never got a reply.
+How could both reports be accurate, and should the team keep the update?
 
 ::label[did-the-service-get-faster]
 
@@ -614,7 +616,14 @@ Submit them as part of the [team’s phase evidence](/project/deadlines/#what-go
 
 ## Summary
 
-A benchmark gives a team a basis for deciding whether a change helped.
-The answer depends on the work represented, where measurement begins and ends, and which failures the comparison counts.
-Observability helps people and agents investigate the result and choose a repair.
-Running the original comparison again closes the loop: did the change improve the outcome that mattered?
+A benchmark can tell you whether a change helped under the conditions you tested.
+Start with the decision you need to make.
+Choose a workload that reflects how people use the system and apply the same timing and correctness checks to both runs.
+
+Check what went missing from the comparison.
+Did the load generator send less work when the service slowed down?
+Did timeouts disappear from the reported latency?
+When comparing coding agents, did you include failed attempts and the time people spent reviewing and correcting the work?
+
+Use traces, metrics and logs to investigate why the results differed.
+After a repair, repeat the original comparison to see whether the outcome improved.

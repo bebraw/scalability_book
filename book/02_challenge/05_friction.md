@@ -1,14 +1,18 @@
 # Why are simple changes sometimes so hard?
 
 A web application can become hard to change long before it runs out of capacity.
-A user asks for a filter on the activity page.
-From the browser it looks like one new control.
-For the developer, the change can reach all the way back to records written before the filter existed.
-Which steps help the team ship that change safely, and which just make it take longer?
+How can you tell which parts of the development process protect the team from mistakes and which just slow it down?
+
+We’ll follow a small change from the browser to production, looking for hidden dependencies and decisions that become costly to reverse.
+Then we’ll examine how to get feedback sooner and measure whether the change in workflow saved time or effort.
 
 ## Trace one web change from the browser to production
 
-**[Development friction](/concepts/#development-friction)** is the resistance a team feels when trying to set up, understand, change, test, review, deploy, or operate that system.
+A user asks for a filter on the activity page.
+From the browser it looks like one new control.
+For the developer, the change can reach all the way back to records written before the filter existed.
+
+**[Development friction](/concepts/#development-friction)** is the resistance a team feels when trying to set up, understand, change, test, review, deploy, or operate an application.
 [Technical debt](/concepts/#technical-debt), hidden dependencies, and slow feedback all contribute.
 Some steps earn their cost.
 A compatibility check can reveal that old records disappear even when the filter is off.
@@ -342,6 +346,8 @@ To find out whether revised instructions helped, check whether someone can now r
 
 ## Summary
 
-The reviewer spent twelve minutes recreating an old event and a few seconds running the query that exposed the bug.
-The check was worth keeping.
-What could you make easier to reproduce so the next reviewer gets that feedback sooner?
+Trace a change through the contracts and stored data it touches.
+Once people depend on a new feature, reverting the code can leave them with data the old software can’t read.
+
+Keep checks that expose mistakes and make them easier to repeat.
+To judge whether automation pays off, measure elapsed time and human effort separately, including setup and maintenance.

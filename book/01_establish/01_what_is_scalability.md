@@ -1,14 +1,20 @@
 # What does it mean to scale?
 
-You mark a task complete and get an immediate confirmation.
-Your teammate opens the activity feed and waits ten seconds to see what changed.
-As the team’s history grows, would you say the application still scales?
+As a web application grows, can it keep serving its users well?
+Can the people who develop it still understand and change it?
 
-The developers face a similar question when coding agents produce patches faster than the team can review them.
-In this book, **[scalability](/concepts/#scalability)** means a system's ability to continue meeting a stated goal as a named [pressure](/concepts/#pressure) grows or changes.
-To evaluate a claim, you also need to know which part of the system it covers and what evidence would show that the goal still holds.
+In this chapter, we’ll turn both questions into claims about [scalability](/concepts/#scalability) that we can test.
+We’ll examine four sources of [pressure](/concepts/#pressure): demand, data, contributors and change.
+Then we’ll see how to identify what limits the system and judge whether a proposed change is worth its cost.
 
 ## Begin with the goal that must continue to hold
+
+In this book, **scalability** means a system’s ability to keep meeting a stated goal as a particular pressure grows or changes.
+Whose goal do we have in mind?
+
+You mark a task complete and get an immediate confirmation.
+Your teammate opens the activity feed and waits ten seconds to see what changed.
+If the team promises a response within a second, which of you did it have in mind?
 
 Suppose the task tracker checks that a task is active, then saves its new status and a completion event together.
 Timing the confirmation tells you how long you waited to save the change.
@@ -317,6 +323,13 @@ Your team submits that index with its [Establish evidence](/project/deadlines/#w
 
 ## Summary
 
-The confirmation can stay fast while the feed slows down.
-The application can serve more readers while its developers fall behind on reviews.
-When someone says a system scales, ask what grew, whose goal still held, and how they checked.
+A useful scalability claim tells us **whose goal must still hold, what changes and how we’ll check**.
+Performance at today’s workload gives us a starting point.
+To find out how well the system scales, vary the pressure over a stated range and record what you keep fixed.
+
+The four pressures can grow independently.
+An application may cope with more demand and more data while its developers struggle to coordinate more contributors or keep up with changing requirements.
+
+When a goal no longer holds, find out what limits the system before choosing a response.
+Repeat the same checks after the change.
+Did the change restore the behavior people depend on, and what did it cost?
