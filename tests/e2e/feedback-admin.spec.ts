@@ -1,15 +1,31 @@
 import { expect, test } from "@playwright/test";
 
-test("links an authenticated admin to the feedback overview", async ({
+test("admins can choose a feedback view across pages and open the overview", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const overviewLink = page.getByRole("link", { name: "Feedback overview" });
-  await expect(overviewLink).toBeVisible();
-  await expect(page.locator("[data-tools-toggle]")).toBeHidden();
-  await expect(overviewLink).toHaveAttribute("href", "/admin/feedback/");
+  const tools = page.getByRole("button", { name: "Editorial tools" });
+  const view = page.getByLabel("Feedback view");
+  await tools.click({ timeout: 5000 });
+  await expect(view).toHaveValue("admin");
+  await expect(page.locator("[data-comments-export]")).toBeHidden();
+  await view.selectOption("student");
+  await page.goto("/project/");
+  await tools.click();
+  await expect(view).toHaveValue("student");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-comments-preview",
+    "student",
+  );
+  await expect(page.locator("[data-comments-export]")).toBeVisible();
+  await view.selectOption("public");
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await tools.click();
+  await expect(view).toHaveValue("public");
+  const overviewLink = page.getByRole("link", { name: "Feedback overview" });
+  await expect(overviewLink).toHaveAttribute("href", "/admin/feedback/");
   await expect(overviewLink).toBeInViewport({ ratio: 1 });
   await overviewLink.click();
 

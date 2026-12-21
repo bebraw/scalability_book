@@ -115,7 +115,7 @@ if (commentsRoot) {
   let comments: FeedbackComment[] = [];
   let activeFeedbackParagraphId: string | null = null;
   let paragraphComposer: CommentForm | null = null;
-  let viewMode = localStorage.getItem("comments-view-mode") || "admin";
+  const viewMode = () => viewSelect?.value || "admin";
   let authRevision = 0;
 
   initComments();
@@ -212,22 +212,9 @@ if (commentsRoot) {
     if (adminLink) {
       adminLink.hidden = !auth.admin;
     }
-
-    if (!auth.admin) {
-      viewMode = "student";
-      return;
-    }
-
-    if (!["admin", "student", "public"].includes(viewMode)) {
-      viewMode = "admin";
-    }
-
-    viewSelect.value = viewMode;
   }
 
   viewSelect?.addEventListener("change", () => {
-    viewMode = viewSelect.value;
-    localStorage.setItem("comments-view-mode", viewMode);
     syncPreviewMode();
     updateFeedbackThreads();
     if (activeFeedbackParagraphId) {
@@ -254,7 +241,7 @@ if (commentsRoot) {
 
   function syncPreviewMode() {
     document.documentElement.dataset.commentsPreview = auth.admin
-      ? viewMode
+      ? viewMode()
       : "";
   }
 
@@ -703,7 +690,7 @@ if (commentsRoot) {
     }
     renderReplies(card, comment);
 
-    if (auth.admin && viewMode === "admin" && !comment.publicNote) {
+    if (auth.admin && viewMode() === "admin" && !comment.publicNote) {
       const actions = document.createElement("div");
       actions.className = "comment-card-actions";
 
@@ -872,14 +859,14 @@ if (commentsRoot) {
   }
 
   function getVisibleComments(): FeedbackComment[] {
-    if (auth.admin && viewMode === "admin") {
+    if (auth.admin && viewMode() === "admin") {
       return comments.filter(
         (comment) =>
           !comment.resolvedAt || comment.featuredAt || isAcknowledged(comment),
       );
     }
 
-    if (auth.admin && viewMode === "public") {
+    if (auth.admin && viewMode() === "public") {
       return publicNotesFromComments(comments);
     }
 

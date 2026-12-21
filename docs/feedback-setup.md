@@ -155,7 +155,10 @@ Long words, URLs and author names wrap within feedback cards and their replies, 
 Each chapter also has reflection prompts for unclear points, missing examples, and learned trade-offs.
 Readers can revisit their chapter-wide reflections under **Chapter feedback** below the prompts.
 
-On a page with reader feedback, admins can open **Editorial tools** and use the feedback view selector to preview three modes.
+After signing in as a feedback admin, open **Editorial tools** (**Tools** on phones) in the site header.
+Choose a feedback view on any page.
+The browser remembers it for pages with reader feedback.
+This changes the feedback preview only; your account permissions stay the same.
 
 - `Admin view`: all comments and moderation controls
 - `Student view`: the comments visible to the logged-in account as a regular student
@@ -163,7 +166,8 @@ On a page with reader feedback, admins can open **Editorial tools** and use the 
 
 In `Admin view`, moderation controls are available in paragraph feedback threads.
 The `Export` button downloads a Markdown summary for the current page.
-When **Feedback overview** is the only action, it appears directly in the header (**Feedback** on phones).
+**Feedback overview** is available inside **Editorial tools** across the site.
+Export appears only on pages with reader feedback.
 The link opens `/admin/feedback/`, where admins can search and filter feedback across readings, project briefs and cases, then open a comment's exact passage.
 
 In local editing mode, admins can promote a featured note into the chapter Markdown as a clarification block.

@@ -150,14 +150,51 @@ if (toolsPanel && toolsToggle) {
   updateToolsAvailability();
 }
 
-// Chapters update this link alongside their other feedback controls.
-if (feedbackAdminLink && !document.querySelector("[data-comments-root]")) {
-  enableFeedbackAdminLink(feedbackAdminLink);
+// The header remembers the preview choice even on pages without threads.
+const feedbackView = document.querySelector<HTMLSelectElement>(
+  "[data-comments-view]",
+);
+if (feedbackView) {
+  try {
+    const saved = localStorage.getItem("comments-view-mode");
+    if (
+      saved &&
+      Array.from(feedbackView.options).some((option) => option.value === saved)
+    )
+      feedbackView.value = saved;
+  } catch {
+    // Keep the default admin view when browser storage is unavailable.
+  }
+  feedbackView.addEventListener("change", () => {
+    try {
+      localStorage.setItem("comments-view-mode", feedbackView.value);
+    } catch {
+      // The preview still works on this page.
+    }
+  });
 }
 
-function enableFeedbackAdminLink(link: HTMLAnchorElement): void {
+// Pages with threads already check feedback permissions in comments.ts.
+if (feedbackAdminLink && !document.querySelector("[data-comments-root]")) {
+  enableFeedbackTools(feedbackAdminLink);
+}
+
+function enableFeedbackTools(link: HTMLAnchorElement): void {
+  const controls = document.querySelector<HTMLElement>(
+    "[data-comments-controls]",
+  );
+  const viewControl = document.querySelector<HTMLElement>(
+    "[data-comments-view-control]",
+  );
+  const status = document.querySelector<HTMLElement>("[data-comments-status]");
   let revision = 0;
   let login: string | undefined;
+  function showTools(admin: boolean) {
+    link.hidden = !admin;
+    if (controls) controls.hidden = !admin;
+    if (viewControl) viewControl.hidden = !admin;
+    if (status) status.textContent = admin ? "Feedback preview" : "";
+  }
   async function refresh() {
     const own = ++revision;
     try {
@@ -172,7 +209,7 @@ function enableFeedbackAdminLink(link: HTMLAnchorElement): void {
       };
       if (own === revision) {
         login = auth.user?.login;
-        link.hidden = !auth.admin;
+        showTools(auth.admin === true);
       }
     } catch {
       // The public reading experience should not depend on admin discovery.
@@ -185,9 +222,9 @@ function enableFeedbackAdminLink(link: HTMLAnchorElement): void {
     if (!account.github.user) {
       revision++;
       login = undefined;
-      link.hidden = true;
+      showTools(false);
     } else {
-      if (account.github.user.login !== login) link.hidden = true;
+      if (account.github.user.login !== login) showTools(false);
       void refresh();
     }
   });
