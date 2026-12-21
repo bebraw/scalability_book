@@ -6,6 +6,8 @@ Before the Zoom session, choose one consequential difference between A and B and
 Present that comparison in your breakout room.
 A teaching assistant will facilitate as teams discuss what else could account for the difference. [Zoom session guide](https://scalableweb.dev/slides/lecture-7/)
 
+During the closing introduction to Compare, follow how one agent hands work to another and how the team checks their combined work. [Compare brief](https://scalableweb.dev/project/compare/)
+
 Choose one difference a team showed between A and B.
 What else could explain it, and what evidence would help you tell? [Reading](https://scalableweb.dev/chapters/agent-fleets/)
 

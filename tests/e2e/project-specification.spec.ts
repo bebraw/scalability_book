@@ -21,9 +21,15 @@ test.describe("project specification", () => {
     await expect(rows.nth(2).getByRole("cell").last()).toHaveText(
       "Thu 18 Mar, 23:59",
     );
-    await expect(rows.nth(4).getByRole("cell").last()).toHaveText(
+    await expect(rows.nth(3).getByRole("cell").last()).toHaveText(
       "Mon 22 Mar, 23:59",
     );
+    await expect(rows.nth(4).getByRole("cell").last()).toHaveText(
+      "Wed 24 Mar, 23:59",
+    );
+    await expect(
+      page.getByText("Wednesday 24 March at 23:59", { exact: true }),
+    ).toBeVisible();
     await expect(page.getByText(/during the 10:15–12:00 class/)).toBeVisible();
     await expect(
       page.locator(".project-index [aria-current=page]"),

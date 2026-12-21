@@ -35,8 +35,8 @@ export async function readLectureSources(directory: string) {
     const filename = lectureFiles[number - 1]!;
     const session = {
       number,
-      // Lecture 7 presents Challenge work even though its diary starts Compare.
-      phase: number === 7 ? "Challenge" : phase,
+      // Group presentations with the project being presented. Diary readings look ahead.
+      phase: number === 4 ? "Establish" : number === 7 ? "Challenge" : phase,
       filename,
       isDeck: filename.startsWith("lecture-"),
       url,
@@ -92,7 +92,7 @@ export async function readLectureSlidePages(
       title: "Lecture slides",
       url: "/slides/",
       content:
-        "<h1>Lecture slides and Zoom sessions</h1><p>For lectures 4, 7 and 10, open the session guide to prepare your team’s presentation. The other lectures have draft slides you can revisit after class.</p>" +
+        "<h1>Lecture slides and Zoom sessions</h1><p>For Lectures 4, 7 and 10, join the main Zoom room at 10:15 Helsinki time. Each team has six minutes to present and four for questions in its TA’s breakout room. We return to the main room at 11:20 to discuss findings before the next project briefing or the course recap.</p>" +
         groups.join(""),
     },
     ...pages.map(({ number, title, url, content, isDeck, filename }) => {

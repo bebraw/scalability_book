@@ -12,21 +12,32 @@ All dates are in **2027** and all times are **Helsinki time**.
 | Team · frozen source and initial evidence           | Mon 1 Feb, 09\:00                                      | Mon 1 Mar, 09\:00                                      | Mon 15 Mar, 09\:00                                 |
 | Team · outgoing peer review                         | Thu 4 Feb, 23\:59                                      | Thu 4 Mar, 23\:59                                      | Thu 18 Mar, 23\:59                                 |
 | Team · final technical evidence and review response | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
-| Each student · private portfolio                    | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
+| Each student · private portfolio                    | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Wed 24 Mar, 23\:59                                 |
 
-**Project briefings.** The lecturer introduces Challenge at the end of Lecture 3 on **25 January** and Compare at the end of Lecture 6 on **15 February**. [Challenge briefing](/slides/lecture-3/#challenge-what-will-you-test-in-b) · [Compare briefing](/slides/lecture-6/#compare-how-will-you-check-the-handoff)
+**Project briefings.** Lectures 3 and 6 end with a preview of the next project.
+The full [Challenge briefing](/slides/lecture-4/#challenge-what-will-you-test-in-b) takes place on **1 February** and the [Compare briefing](/slides/lecture-7/#compare-how-will-you-check-the-handoff) on **1 March**, after the team presentations and joint reflection.
 
 **Live presentations on Zoom.** [Present A in Lecture 4](/slides/lecture-4/) on **1 February** and [present B in Lecture 7](/slides/lecture-7/) on **1 March**, both during the 10\:15–12\:00 class.
 Find the Zoom link, breakout room and presentation order in MyCourses.
-Each team takes a turn in its room and discusses its evidence with the other teams and a teaching assistant.
+In all three Zoom sessions, join the main room at 10\:15 Helsinki time.
+From 10\:20 to 11\:20, your TA leads a breakout room of five teams.
+Each team has **six minutes to present and four for questions**.
+Slides are optional.
+At 11\:20 everyone returns to the main room to compare findings with the TAs.
+The lecturer’s talk runs from 11\:35 to 11\:55, followed by five minutes for questions.
 For A, show one baseline result and what it tells you.
 For B, show one important difference from A and ask what else might explain it.
 You can share your running build, a diagram or a measurement from your evidence index.
+Back in the main room, use the presentations to plan your first check in Challenge or your first handoff in Compare.
 
 **Compare (C): Monday 22 March, 10\:15–12\:00 Helsinki time.** Present live on Zoom with the TAs.
 Use your evidence from the three builds and the peer review to explain one decision.
+After the group presentations and joint reflection, the lecturer closes with a [course recap](/slides/lecture-10/).
 No video submission is required.
-The final technical evidence and private portfolio are still due at 23:59 that day.
+Your team’s final technical evidence is due **Monday 22 March at 23\:59**.
+Submit your private portfolio by **Wednesday 24 March at 23\:59**.
+You can use the extra two days to reflect on a question from another team or an idea from the recap in your self-assessment.
+Lecture 10 has no separate graded diary entry.
 
 ## What goes in each hand-in?
 

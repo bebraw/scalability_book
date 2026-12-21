@@ -130,8 +130,22 @@ test("the Lecture 1 orientation leads to the chapter and the index retains every
   assert.doesNotMatch(orientation.content, /keep the cache|two starts/i);
 });
 
-test("the project briefs close lectures 3 and 6, and the Zoom presentation guides stay online", async () => {
+test("briefings and recap follow team presentations and joint reflection in the presenting phase", async () => {
   const pages = await readLectureSlidePages("slides");
+  const index = slideSections(
+    pages.find((page) => page.url === "/slides/")!.content,
+  );
+  for (const [phase, number] of [
+    ["Establish", 4],
+    ["Challenge", 7],
+    ["Compare", 10],
+  ]) {
+    const groups = index.filter((section) =>
+      section.includes(`href="/slides/lecture-${number}/"`),
+    );
+    assert.equal(groups.length, 1);
+    assert.ok(groups[0]!.startsWith(`<h2>${phase}</h2>`));
+  }
   for (const [number, presenting, reading, nextPhase] of [
     [4, "Establish", "architecture", "challenge"],
     [7, "Challenge", "agent-fleets", "compare"],
@@ -144,9 +158,23 @@ test("the project briefs close lectures 3 and 6, and the Zoom presentation guide
     const precedingDeck = pages.find(
       ({ url }) => url === `/slides/lecture-${number - 1}/`,
     )!;
-    const closingSlide = slideSections(precedingDeck.content).at(-1)!;
+    const session = slideSections(page.content);
+    assert.match(
+      session.at(-3)!,
+      /six minutes to present and four for questions/,
+    );
+    assert.match(session.at(-2)!, /Joint reflection/);
+    const closingSlide = session.at(-1)!;
     assert.ok(closingSlide.includes(`href="/project/${nextPhase}/"`));
+    const preview = slideSections(precedingDeck.content).at(-1)!;
+    assert.match(preview, /Preview/);
+    assert.ok(preview.includes(`href="${page.url}"`));
   }
+  const finale = pages.find((page) => page.url === "/slides/lecture-10/")!;
+  const lastSlides = slideSections(finale.content);
+  assert.match(lastSlides.at(-3)!, /breakout room/);
+  assert.match(lastSlides.at(-2)!, /Joint reflection/);
+  assert.match(lastSlides.at(-1)!, /Course recap/);
   const sources = await readLectureSources("slides");
   assert.deepEqual(
     sources.filter((source) => source.isDeck).map((source) => source.number),

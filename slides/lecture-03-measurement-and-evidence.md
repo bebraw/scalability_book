@@ -212,16 +212,16 @@ type: material
 chapter: Establish
 ```
 
-On **1 February**, start a fresh tracker with the approved small model and one coding agent at a time.
-Bring A’s specification and decision log.
-Build B’s code in a clean directory.
+**Preview.** In B you’ll build the tracker afresh with one small-model agent and test a design decision from A.
 
-Choose one design decision you want to test.
-If two clients start the same work item at once, what state and event history should you see?
+For **Lecture 4 on 1 February**, bring one working path through A and a measurement, trace or failure that supports a claim about it.
+You have six minutes to present and four for questions.
 
-Repeat A’s baseline and primary pressure on B.
-Which observation would make you revise your design? [Challenge brief](https://scalableweb.dev/project/challenge/)
+Listen for a team that made a different design choice.
+What would you measure to compare the two approaches?
+
+[Zoom session and Challenge briefing](https://scalableweb.dev/slides/lecture-4/)
 
 <!-- speaker-notes -->
 
-Sources: specifications/02_challenge.md#starting-conditions; specifications/02_challenge.md#apply-runtime-pressure; specifications/project_procedures.md#start-each-implementation-fresh
+Sources: lecture_plan.md#project-presentations

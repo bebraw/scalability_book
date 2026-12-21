@@ -13,6 +13,6 @@ What would you check in B?
 When we tried [operation], I noticed [observation].
 I would now check [assumption in B] because [reason].
 
-During the closing introduction to Compare, follow how one agent hands work to another and how the team checks their combined work. [Compare brief](https://scalableweb.dev/project/compare/)
+For Lecture 7, choose a difference between A and B that you can show.
 
 [Lecture slides (draft)](https://scalableweb.dev/slides/lecture-6/) · [Optional self-study](https://scalableweb.dev/learn/pilot/pressure/)

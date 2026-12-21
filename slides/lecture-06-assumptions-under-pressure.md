@@ -246,17 +246,16 @@ type: material
 chapter: Challenge
 ```
 
-On **1 March**, start C in a clean directory.
-Use two independent agent runs in sequence.
+**Preview.** In C you’ll divide work between agents and check what it takes to accept their combined result.
 
-**First run.** Implement a work-item transition.
-Hand over the revision and the expected state and event history.
+For **Lecture 7 on 1 March**, bring evidence of one important difference between A and B.
+You have six minutes to present and four for questions.
 
-**Second run.** Exercise the transition through the running tracker.
-If the event is missing, correct the revision, rerun the check and have a teammate decide whether to accept it.
+Listen for a task that slowed another team down.
+Would dividing it between agents help?
 
-How did time and review effort compare with B? [Compare brief](https://scalableweb.dev/project/compare/)
+[Zoom session and Compare briefing](https://scalableweb.dev/slides/lecture-7/)
 
 <!-- speaker-notes -->
 
-Sources: specifications/03_compare.md#what-did-the-fleet-build; specifications/03_compare.md#what-did-delegation-change
+Sources: lecture_plan.md#project-presentations

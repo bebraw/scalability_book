@@ -6,6 +6,8 @@ Before the Zoom session, choose a working path in implementation A and one resul
 In your breakout room, show the path and its evidence.
 A teaching assistant will facilitate as teams present and discuss each other's findings. [Zoom session guide](https://scalableweb.dev/slides/lecture-4/)
 
+During the closing introduction to Challenge, look for the measurements you’ll repeat on B, the fresh build with one small-model agent. [Challenge brief](https://scalableweb.dev/project/challenge/)
+
 Which observation in an A presentation would you carry into an architectural choice for B?
 What might work differently in your project? [Reading](https://scalableweb.dev/chapters/architecture/)
 

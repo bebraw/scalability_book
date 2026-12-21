@@ -268,7 +268,8 @@ Check that your three portfolios together cover at least seven different lecture
 Include your self- and peer-assessment.
 Link the evidence for a decision you challenged, tested or reviewed and explain the outcome.
 
-Submit your selections through the individual Compare portfolio assignment in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
+Submit your private portfolio in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) by **Wednesday 24 March, 23\:59 Helsinki time**.
+You can reflect on Lecture 10 in your self-assessment.
 
 <!-- speaker-notes -->
 

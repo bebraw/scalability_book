@@ -3,13 +3,14 @@
 These Lecture Studio decks are the projector and student reading editions for all ten lectures.
 Lecture 1 has two presentations.
 They follow the topic sequence in `course_plan.md`, use the matching book chapter as their primary source, and end with the project evidence students should produce.
-Lectures 3 and 6 close with the Challenge and Compare briefs, respectively.
+Lectures 3 and 6 close with short previews of Challenge and Compare, respectively.
 In Lectures 4, 7 and 10, teams present Establish, Challenge and Compare in parallel Zoom breakout rooms with teaching staff.
+After the joint reflection with the TAs, the lecturer introduces Challenge in Lecture 4, introduces Compare in Lecture 7 and recaps the course in Lecture 10.
 The session guides below point students to the evidence to bring and the questions to discuss.
 Lecture 9 uses small-group comparisons and a closing word cloud.
 Lecture 10 follows the peer review on the course timeline. [Lecture plan](../lecture_plan.md#10-compare-presentations-on-zoom)
 
-The Zoom sessions each use a one-slide Studio guide.
+Each Zoom guide covers the group session, joint reflection and project briefing or course recap.
 Source references and operating instructions belong below `<!-- speaker-notes -->`.
 
 ## Publish a revision

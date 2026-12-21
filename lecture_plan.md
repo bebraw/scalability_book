@@ -27,9 +27,10 @@ The first run should remain adaptable:
 - avoid adding presentation work that is separate from the projects;
 - record after each meeting what landed, what remained unclear, and what should change in the next lecture.
 
-The lecturer introduces Challenge at the end of Lecture 3 and Compare at the end of Lecture 6.
+Lectures 3 and 6 close with a short preview of the next project and instructions for the team presentations.
 Lectures 4, 7 and 10 meet online on Zoom.
 Teams present Establish, Challenge and Compare in four parallel breakout rooms, one per TA.
+Use the presentations to start the next build in Lectures 4 and 7 and to recap the course in Lecture 10.
 In Lecture 9, teams discuss decisions across the three builds and revisit the opening word cloud.
 For the Zoom sessions, use the teams’ own evidence and the [breakout timetable](#project-presentations).
 The architecture and fleet chapters are advance reading.
@@ -221,9 +222,8 @@ Possible elements:
 One or two live demonstrations can be used depending on time and what the teams have already managed to implement.
 By the end of the measurement activities, teams should be able to create and interpret a modest, repeatable baseline.
 
-**Final 15 minutes · Introduce Challenge.** Open the [Challenge brief](specifications/02_challenge.md) and show what teams can carry forward from A when they start a fresh implementation with one small-model agent.
-Use one baseline result to ask which architectural choice the team might change in B and how it would test the effect under the same pressure.
-Take questions about the build and remind teams to freeze A and bring one result to the Zoom presentations on 1 February.
+Briefly preview the fresh build with one small-model agent.
+Remind teams to freeze A and bring one result to the Zoom presentations on 1 February.
 
 ### 4. Establish presentations
 
@@ -235,6 +235,9 @@ Ask the other teams which architectural decision could explain what they saw and
 In the main room, ask the TAs for two contrasting decisions from their rooms.
 Have the class identify what evidence supports each choice and what the teams would need to measure in B.
 Revisit open questions in Lecture 5.
+
+**11:35–11:55 · Introduce Challenge.** Open the [Challenge brief](specifications/02_challenge.md) and show what teams can carry forward from A when they start a fresh implementation with one small-model agent.
+Use one baseline result to ask which architectural choice the team might change in B and how it would test the effect under the same pressure.
 
 ### 5. Development friction
 
@@ -280,11 +283,7 @@ Possible elements:
 
 The lecture can lean toward cases, a live pressure-map exercise, or project discussion depending on which form makes the causal chain clearest to the group.
 
-**Final 15 minutes · Introduce Compare.** Open the [Compare brief](specifications/03_compare.md) and demonstrate two independent agent runs in sequence.
-Show the handoff, a failed check on the integrated revision and the correction a team member accepts after rerunning the check.
-Explain how teams will record one such correction in a compact redacted record and compare a measured workflow cost with B when they start C on 1 March.
-Point out the matched-trace activity in the brief and explain what the staff handout will provide.
-Take questions about the fleet setup or the evidence to keep.
+Briefly preview delegation across agents.
 Teams finish B and prepare one A–B comparison for the Zoom session.
 
 > **Monday 22 February 2027 · Exam week.** No lecture.
@@ -299,6 +298,11 @@ Teams might compare how the two builds handled the same pressure, recovered from
 Ask the other teams which explanations fit the result and what evidence would distinguish a model effect from a change in stack, workflow or team experience.
 Back in the main room, ask the TAs for two comparisons that drew different explanations.
 Invite students to name a measurement they could carry into C to distinguish those explanations.
+
+**11:35–11:55 · Introduce Compare.** Open the [Compare brief](specifications/03_compare.md) and demonstrate two independent agent runs in sequence.
+Show the handoff, a failed check on the integrated revision and the correction a team member accepts after rerunning the check.
+Explain how teams will record one such correction in a compact redacted record and compare a measured workflow cost with B when they start C on 1 March.
+Point out the matched-trace activity in the brief and explain what the staff handout will provide.
 
 ### 8. Scaling pressure and justified responses
 
@@ -355,6 +359,10 @@ Use the final evidence index to show a decision and discuss what the peer review
 Teams choose their own topics and order.
 The [presentation prompts](docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students) offer starting points.
 
+**Course recap after the group session.** Bring the teams back to the main room.
+Use two contrasting examples from the presentations to revisit what scaled for users and what scaled for developers.
+Close by asking which decision students would revisit and what evidence would change their minds.
+
 ## Project presentations
 
 Before Lectures 4, 7 and 10, post the Zoom link, breakout room assignments and speaking order in MyCourses.
@@ -362,16 +370,21 @@ Divide the teams evenly among the four TAs, with up to five teams in each TA’s
 The lecturer hosts the main room, opens the session and brings everyone back to compare findings across rooms.
 Teams can present directly from their running build, a screenshot or their existing evidence index.
 
-| Minutes | Activity                                                                                                                  |
-| ------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 0–10    | In the main room, give the question for the day, confirm the speaking order and send teams to their rooms.                |
-| 10–80   | Run the rooms in parallel, giving each team a timed slot to present its evidence and take questions from the other teams. |
-| 80–100  | In the main room, discuss two contrasting findings from the TAs and invite teams to question each other’s explanations.   |
-| 100–105 | Give students time to note one finding from another team and what they would check in their own build.                    |
+| Helsinki time | Activity                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| 10:15–10:20   | Welcome everyone in the main Zoom room, confirm the order and send teams to their TA’s room.           |
+| 10:20–11:20   | TAs lead presentations and questions in four parallel rooms.                                           |
+| 11:20–11:35   | Everyone returns to the main room to compare observations from the four TAs.                           |
+| 11:35–11:55   | The lecturer introduces Challenge (4), demonstrates the Compare handoff (7) or recaps the course (10). |
+| 11:55–12:00   | Take questions and close.                                                                              |
 
 At 60 students in trios, plan for 20 teams.
-Each TA hears five presentations in the 70-minute breakout block.
-Each team has six minutes to show its work, seven for questions and one for the handover, for a total of 14 minutes.
+Each TA hears five teams in an hour.
+Give each team six minutes to present and four for questions.
+That leaves ten minutes per room for handovers, technical problems and further discussion.
+Teams can use existing evidence without preparing a slide deck.
+Ask each TA to bring back one discovery and one recurring difficulty.
+Invite the class to compare explanations before the lecturer’s talk.
 Rooms with fewer teams can use the remaining time to compare results.
 
 During the review window, teams screen-share the evidence they chose.
