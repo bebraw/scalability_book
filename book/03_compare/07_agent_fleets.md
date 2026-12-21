@@ -525,9 +525,8 @@ Give your agent the [work-in-progress starting point](/explore/human-work-in-pro
 
 In the [Compare project](/project/compare/#what-counts-as-a-fleet), you build the Work Activity Tracker with a fleet (C) after building it with one small-model agent (B).
 The sequential handoff at the start of this chapter is enough to practise delegation.
-Use your course’s completed [environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record its version, model routes, delegation settings and tool permissions.
-Use B’s small model as the reference for C, which can use approved small models, large models or a mixture.
-Explain what you expect each assignment to change in quality, time or cost.
+Using the same model as in B makes it easier to study what delegation changes.
+If you also change models, explain how that might affect quality, time or cost.
 
 Use your [records from B and C](/project/compare/#compare-one-agent-with-the-fleet) to explain where delegation saved time or added effort through human acceptance.
 In C’s [evidence index](/project/compare/#what-to-do-and-submit), link your handoff plan and trace one correction from the build through the failed check or mistaken assumption, the repair, the rerun and human acceptance.

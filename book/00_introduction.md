@@ -94,21 +94,14 @@ What users must be able to do through the browser stays much the same.
 You choose how to represent their work, where to store it, and how to serve it.
 Each phase starts with a fresh implementation.
 
-1. **Establish.** Build A with one agent using an approved large model.
+1. **Establish.** Build A with one agent using a larger model.
    Record how the application behaves and what it took to build.
-2. **Challenge.** Build B with one agent using an approved small model.
+2. **Challenge.** Build B with one agent using a smaller model.
    Test an architectural assumption from A and see which development practices carry over.
-3. **Compare.** Build C with a fleet and declare which models it uses.
+3. **Compare.** Build C with a fleet of agents.
    Compare the three applications and the work it took to produce them.
 
 {{ import "site/includes/course-progression-figure.html" }}
-
-“Large” and “small” are relative to the models assigned for your course.
-The department may host both.
-Before each phase, the instructor publishes the model identities, the basis for the size comparison, and the access arrangements and limits.
-Use the completed [environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) for your run.
-A fleet may use approved small models, large models, or a mixture.
-Whether coordination or model choice improves the quality of the accepted work, saves time, or reduces cost is something to investigate.
 
 By the third build, you know things about the application that you had to discover during the first.
 If a change comes more easily this time, experience is one possible explanation.
