@@ -73,7 +73,7 @@ Preserve failed checks and incomplete outcomes.
 
 ## Engineering session and peer reviews
 
-- Engineering session: _prediction, challenged assumption, check, acceptance decision, and responsibility rotation or approved solo passes/instructor discussion_.
+- Engineering session: _who did what, prediction, challenged assumption, check, acceptance decision and remaining uncertainty_.
 - [Peer review you gave](https://scalableweb.dev/project/procedures/#review-another-team-s-application): _link the frozen revision and your short comparison, including the ADR you chose, supporting evidence and what you learned_.
 - Review you received and your response: _link both and any follow-up to your ADR_.
 

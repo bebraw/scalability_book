@@ -27,6 +27,7 @@ You may replace the application code and tests with your chosen stack inside eac
    You can run these commands without a hosted Git account.
 
 3. Read the [project introduction](https://scalableweb.dev/project/introduction/), [common contract](https://scalableweb.dev/project/), and [Establish brief](https://scalableweb.dev/project/establish/).
+   If you have approval to work alone, see [Solo projects](https://scalableweb.dev/project/solo/).
    Record the requirement edition assigned to your course run in [the shared specification](specifications/application.md).
    The starter's contract revision identifies its preparation context; the instructor's assigned edition remains authoritative.
 4. If you want to run the supplied stub, install the Node version in `projects/01-establish/.nvmrc` (24.22.1).

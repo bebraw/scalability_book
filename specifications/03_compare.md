@@ -101,12 +101,6 @@ These four sections can earn full credit.
 A second debugging finding or a formal model of the development workflow is optional and carries no separate points.
 [Compare scoring](grading.md#compare-specific-criteria-10-points) · [Optional Compare experiments](project_procedures.md#optional-compare-experiments)
 
-## Solo route
-
-On the [approved solo route](00_introduction.md#approved-solo-route), you supervise the fleet and record your own integration and review time.
-Use the instructor discussion to defend your prediction and check of the scaling response and its new failure mode.
-Follow the [solo review arrangements](project_procedures.md#solo-review-arrangements).
-
 ---
 
 ## Instructor Notes

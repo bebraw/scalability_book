@@ -44,6 +44,8 @@ The scoring criteria and point allocations carry forward from `2026-12-v7`.
 Edition `2026-12-v9` replaces the timed change task with a peer review based on one of the reviewing team’s own ADRs.
 A trial change is optional.
 The scoring rules carry forward from `2026-12-v8`.
+Edition `2026-12-v10` collects the solo exceptions in a dedicated guide and removes the separate solo item from the shared evidence checklist.
+The phase assignments and scoring rules stay the same.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

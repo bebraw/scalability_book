@@ -11,6 +11,7 @@ import {
   checklistEntries,
   requirementVersion,
   requirementsFor,
+  soloInstructionsUrl,
   usesPeerReview,
 } from "../shared/course-requirements.ts";
 import { renderMarkdown } from "../scripts/lib/markdown.ts";
@@ -29,6 +30,25 @@ test("ADR reviews start with v9 and preserve the v8 timed task", () => {
   assert.doesNotMatch(review(current).detail, /probe|timing/);
 });
 
+test("solo instructions follow the run edition without extra team checklist items", () => {
+  const current = { requirements: requirementVersion };
+  for (const phase of ["establish", "challenge", "compare"] as const) {
+    assert.equal(
+      soloInstructionsUrl(current, phase),
+      `/project/requirements/${requirementVersion}/solo/#${phase}`,
+    );
+    assert.equal(
+      soloInstructionsUrl({ requirements: "2026-12-v9" }, phase),
+      `/project/requirements/2026-12-v9/${phase}/#solo-route`,
+    );
+    assert.ok(
+      !checklistEntries(current, phase).some(
+        (item) => item.id === `${phase}-solo`,
+      ),
+    );
+  }
+});
+
 test("run checklists link every entry to its pinned owner and reject unsupported editions", async () => {
   const editions = await readRequirementEditions(process.cwd());
   assert.deepEqual(
@@ -45,6 +65,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v6",
       "2026-12-v7",
       "2026-12-v8",
+      "2026-12-v9",
       requirementVersion,
     ],
   );

@@ -2,6 +2,7 @@ import { e, option, field, input, localDate } from "./course-ui.ts";
 import {
   requirementUrl,
   requirementsFor,
+  soloInstructionsUrl,
   usesPeerReview,
 } from "../../shared/course-requirements.ts";
 import {
@@ -518,7 +519,7 @@ function submission() {
   );
   return `<section class="course-section">${groupPicker()}<div class="course-section-heading"><h3>${s?.frozenAt ? "Frozen implementation" : "Prepare implementation"}</h3>${historyButton(record)}</div><p>Implementation deadline: ${when(v.config.value.phases[phase].freezeAt)}. One member submits for the whole group.</p>${
     solo
-      ? `<aside class="course-note"><strong>Approved solo route</strong><p>Keep the common application and phase evidence. Complete the instructor discussion, incoming independent review and outgoing review. <a href="${requirementUrl(requirementsFor(v.config.value).version, phase, "solo-route")}">${title(phase)} solo instructions ↗</a></p></aside>${
+      ? `<aside class="course-note"><strong>Approved solo route</strong><p>Keep the common application and phase evidence. Complete the instructor discussion, incoming independent review and outgoing review. <a href="${soloInstructionsUrl(v.config.value, phase)}">${title(phase)} solo instructions ↗</a></p></aside>${
           v.staff
             ? soloReviewForm(
                 soloReview,

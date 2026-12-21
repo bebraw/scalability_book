@@ -217,6 +217,7 @@ const groups = [
         ),
         key: "course-assessment-rubric",
       },
+      entry("Solo projects", "project/solo", "build/project/solo/index.html"),
     ],
   },
 ];

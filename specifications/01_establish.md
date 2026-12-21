@@ -99,13 +99,6 @@ Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) f
 
 ::label[evaluation-emphasis]
 
-## Solo route
-
-For an approved solo project, agree on access and timing with the instructor.
-Follow the [solo session](project_procedures.md#shared-engineering-sessions) and [review arrangements](project_procedures.md#solo-review-arrangements).
-Predict which event a transition should produce, test a failure case and discuss the result with the instructor.
-Use the independent reviewer's experience to distinguish observed difficulties from predictions about a future contributor. [Solo portfolio and lecture work](00_introduction.md#approved-solo-route)
-
 ---
 
 ## Instructor Notes

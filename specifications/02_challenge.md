@@ -68,11 +68,6 @@ Choose one difference that affected the product or the effort needed to build, c
 Show evidence from both revisions, explain what might account for the difference, give one plausible alternative and state what the comparison leaves uncertain.
 Consider the team’s experience with A and any differences in stack, environment or scope when weighing those explanations.
 
-## Solo route
-
-Use the [approved solo session](project_procedures.md#shared-engineering-sessions) to predict, challenge and check your assumption, then discuss the result with the instructor.
-Follow the [solo review arrangements](project_procedures.md#solo-review-arrangements) and account for your own growing familiarity and review effort in the comparison.
-
 ---
 
 ## Instructor Notes

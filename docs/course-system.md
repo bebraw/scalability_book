@@ -260,9 +260,11 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v9` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v10` and rubric `2026-11-individual-evidence-v3`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
-The [project introduction](../specifications/00_introduction.md#approved-solo-route) and all three phase briefs describe the work for an allocated exception; the [assessment equivalents below](#solo-assessment-equivalents) guide the individual agreement.
+The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
+The workspace links approved students to their phase in the pinned guide.
+Earlier editions retain their inline instructions.
 The common application, three fresh implementations, workload, points and passing minima remain required.
 
 1. Agree a realistic workload/schedule, supported environments, a human reviewer and a short instructor discussion for each phase.
@@ -355,7 +357,7 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v9`.
+New runs use requirement edition `2026-12-v10`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 Use the team’s authorship note to identify what the students wrote, changed or checked and what the AI contributed.

@@ -39,7 +39,7 @@ The instructor publishes submission locations and deadlines in the [course workf
 Groups normally have three members.
 A fourth member needs instructor approval; four is the maximum for new groups.
 An explicitly approved smaller group may continue after a withdrawal when transferring members would be impractical.
-The approved solo route below also permits a one-person allocation from the start.
+If you need to work alone, see [Solo projects](solo.md) for approval and instructions.
 
 During the announced formation period, sign up for a group or ask the instructor to place you.
 If you already have teammates, each of you signs up for the same group.
@@ -74,24 +74,6 @@ Submit one private individual portfolio per phase containing the relevant lectur
 Label entries by lecture so the instructor can apply the existing three-point lecture criteria.
 The [assessment rubric](grading.md) defines the criteria, passing requirements, and grade thresholds.
 For the [individual passing requirement](grading.md#mandatory-individual-work), include diary entries for at least seven of the nine lectures across your submitted portfolios.
-
-### Approved solo route
-
-An instructor may approve a one-person group as an individual exception for all three phases.
-Agree the route, realistic time budget, supported model/hardware access, independent reviewer and review arrangements before work begins.
-Approval is recorded for each phase; it does not reduce application behavior, evidence, points or passing requirements.
-The student completes three fresh implementations and owns their correctness, operation and acceptance.
-Keep optional scope small; the instructor may adjust scheduling explicitly rather than expect one student to supply a three-person team's working hours.
-
-Use the solo instructions in each phase brief.
-Replace rotating human responsibilities with explicit operator, challenger and validator passes, followed by a short instructor discussion in each phase.
-An independent human reviewer examines your frozen implementation.
-You review another group’s build or a supplied frozen reference.
-An agent can help within the announced phase/review tool policy; it cannot stand in for the independent human reviewer.
-
-Agree any exceptional assessment arrangements with the instructor in writing before work begins, and retain them in the private portfolio.
-Keep lecture participation and diary obligations; a project check-in does not automatically count as a lecture activity.
-Solo evidence supports conclusions about individual engineering and agent coordination, not claims of practiced human teamwork.
 
 ### Submit each phase in stages
 

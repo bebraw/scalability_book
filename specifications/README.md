@@ -18,8 +18,8 @@ Use the [project procedures](project_procedures.md) for shared sessions, setup, 
 Link the [pressure record](project_procedures.md#pressure-record-template) and [peer reviews](project_procedures.md#review-another-team-s-application) from the phase evidence index.
 Compare includes analysis of the supplied matched traces.
 Teams choosing to run their own comparisons or import a trace can use the [optional experiments](project_procedures.md#optional-compare-experiments).
-Every phase includes an engineering session: rotating responsibilities for groups, or explicit solo passes and an instructor discussion for the [approved solo route](00_introduction.md#approved-solo-route).
-The phase briefs describe the solo equivalents, including independent reviews.
+Each team rotates responsibilities in its [engineering sessions](project_procedures.md#shared-engineering-sessions).
+[Solo projects](solo.md) covers approval, phase-specific work, independent reviews and individual assessment for students working alone.
 The rubric gives the points and passing requirements.
 
 ## How chapter artifacts become submissions

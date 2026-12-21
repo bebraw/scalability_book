@@ -22,9 +22,6 @@ Record who did what, the prediction or disagreement, the result, and what you ac
 Choose a question about correctness in A, behavior under pressure in B, or a scaling response and its new failure mode in C.
 An approved pair combines challenger and validator and rotates the operator.
 In a larger group, share active investigation and validation.
-On the [approved solo route](00_introduction.md#approved-solo-route), write your prediction and acceptance check before agent use.
-Work through all three roles, consider a competing explanation and failure case, and discuss the result with the instructor each phase.
-Record what the independent challenge changed or left open.
 
 ## Set up a reproducible build
 
@@ -258,12 +255,6 @@ If the comparison changes your thinking, add a follow-up to your ADR so readers 
 
 When you receive feedback, explain what you learned and what, if anything, you would change.
 Link the review and your response from your phase evidence index.
-
-### Solo review arrangements
-
-On the approved solo route, an independent reviewer examines your frozen revision.
-Follow the same steps with another team’s build or the supplied frozen reference.
-Link your outgoing review in your private portfolio.
 
 ## Optional Compare experiments
 

@@ -39,7 +39,11 @@ export const requirementDocuments: Record<
   "2026-12-v6": documentsWithProcedures,
   "2026-12-v7": documentsWithProcedures,
   "2026-12-v8": documentsWithProcedures,
-  [requirementVersion]: documentsWithProcedures,
+  "2026-12-v9": documentsWithProcedures,
+  [requirementVersion]: [
+    ...documentsWithProcedures,
+    { document: "solo", file: "specifications/solo.md" },
+  ],
 };
 export const requirementDigest = (source: string) =>
   createHash("sha256").update(source).digest("hex");

@@ -220,6 +220,14 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
       "How to run the shared workload, collect evidence and review another team’s application.",
   },
   {
+    file: "specifications/solo.md",
+    label: "Solo projects",
+    phase: "solo",
+    sequence: "Ref",
+    slug: "solo",
+    summary: "How to work independently with instructor approval.",
+  },
+  {
     file: "specifications/spring_2027_deadlines.md",
     label: "Deliverables and deadlines",
     phase: "deadlines",
@@ -1312,6 +1320,24 @@ function renderProjectPage({
 
 // Only a requested bookmark into an earlier brief displays its new destination.
 function renderMovedProjectSections(phase) {
+  const soloSections = {
+    introduction: [["approved-solo-route", "before-you-start"]],
+    common: [
+      ["solo-engineering-session", "engineering-session"],
+      ["solo-audit-arrangements", "peer-review"],
+    ],
+    procedures: [
+      ["solo-audit-arrangements", "peer-review"],
+      ["solo-review-arrangements", "peer-review"],
+    ],
+    establish: [["solo-route", "establish"]],
+    challenge: [["solo-route", "challenge"]],
+    compare: [["solo-route", "compare"]],
+  };
+  const soloLinks = (soloSections[phase] ?? []).map(
+    ([id, anchor]) =>
+      `<p class="project-moved-section" id="${id}">This section moved to <a href="/project/solo/#${anchor}">Solo projects</a>.</p>`,
+  );
   const sectionsByPhase = {
     common: [
       [
@@ -1319,11 +1345,7 @@ function renderMovedProjectSections(phase) {
         "working-as-a-three-person-team",
         "rotate-responsibility-and-hand-over-context",
       ],
-      [
-        "Shared engineering sessions",
-        "shared-engineering-sessions",
-        "solo-engineering-session",
-      ],
+      ["Shared engineering sessions", "shared-engineering-sessions"],
       [
         "Set up a reproducible build",
         "6-minimum-project-harness",
@@ -1363,7 +1385,6 @@ function renderMovedProjectSections(phase) {
         "10-1-change-probe-protocol",
         "10-2-friction-report",
       ],
-      ["Solo review arrangements", "solo-audit-arrangements"],
     ],
     procedures: [
       [
@@ -1372,7 +1393,6 @@ function renderMovedProjectSections(phase) {
         "change-probe-protocol",
         "friction-report",
       ],
-      ["Solo review arrangements", "solo-audit-arrangements"],
     ],
     compare: [
       ["Import a fleet trace", "optional-import-the-trace-into-c"],
@@ -1390,6 +1410,7 @@ function renderMovedProjectSections(phase) {
           `<p class="project-moved-section" id="${id}">This section moved to Project procedures. <a href="/project/procedures/#${slugify(title)}">${title}</a></p>`,
       ),
     )
+    .concat(soloLinks)
     .join("\n");
 }
 

@@ -6,11 +6,12 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = peerReviewVersion;
+export const requirementVersion = "2026-12-v10";
 export type RequirementDocument =
   | "introduction"
   | "common"
   | "procedures"
+  | "solo"
   | Phase
   | "grading";
 export interface RequirementEntry {
@@ -505,6 +506,29 @@ const peerReviewChecklist = {
     compare: starterChecklist.phases.compare.map(peerReviewEntry),
   },
 };
+function sharedPhaseEntries(phase: Phase) {
+  return peerReviewChecklist.phases[phase].filter(
+    (item) => item.id !== `${phase}-solo`,
+  );
+}
+const soloGuideChecklist = {
+  ...peerReviewChecklist,
+  soloGuide: true,
+  common: peerReviewChecklist.common.map((item) =>
+    item.id === "shared-session"
+      ? {
+          ...item,
+          detail:
+            "Link your prediction, the challenge to your reasoning, the check, your acceptance decision and any remaining uncertainty.",
+        }
+      : item,
+  ),
+  phases: {
+    establish: sharedPhaseEntries("establish"),
+    challenge: sharedPhaseEntries("challenge"),
+    compare: sharedPhaseEntries("compare"),
+  },
+};
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
@@ -518,6 +542,7 @@ export const requirementEditions = {
   "2026-12-v7": compareCoreChecklist,
   "2026-12-v8": starterChecklist,
   [peerReviewVersion]: peerReviewChecklist,
+  [requirementVersion]: soloGuideChecklist,
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function usesPeerReview(course: RunEdition) {
@@ -551,3 +576,10 @@ export const requirementUrl = (
   anchor = "",
 ) =>
   `/project/requirements/${version}/${document}/${anchor ? `#${anchor}` : ""}`;
+
+export function soloInstructionsUrl(course: RunEdition, phase: Phase) {
+  const edition = requirementsFor(course);
+  return "soloGuide" in edition
+    ? requirementUrl(edition.version, "solo", phase)
+    : requirementUrl(edition.version, phase, "solo-route");
+}
