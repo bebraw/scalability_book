@@ -1,34 +1,17 @@
 # What breaks in production?
 
-Why can a change that passed every local check still fail in production?
-Once the service starts responding again, how do you know whether users can trust it?
+You’ve found the caching mistake that took a website offline.
+You fix it, the external service resets your quota and visitors can read the site again.
+What would you check before telling everyone the incident is over?
 
-We’ll examine production incidents to find the assumptions that failed and the signals that helped engineers respond.
-Then we’ll trace what happens to work already in progress, decide when a [retry](/concepts/#retry) is safe and look for evidence that recovery is complete.
+## Why did the site go down twice?
 
-## Local correctness leaves production assumptions untested
-
-In a local run, you may control the client, server, database, and workload all at once.
-In production, any one of them can change while the others keep running.
-Consider what can happen between a successful local test and the same operation in production.
-
-- **Consumer behavior:** a browser, integration, or agent may retry after an ambiguous timeout or reconnect in a synchronized burst.
-- **Network behavior:** a request can reach the authority even when its response never reaches the consumer.
-- **Dependency behavior:** a slow identity, storage, payment, or messaging service can hold resources and spread waiting through otherwise healthy components.
-- **Data behavior:** replicas can lag, writes can conflict, queues can age, and a restored endpoint can still return stale or incomplete state.
-- **Operational behavior:** the dashboard, deployment system, credentials, status page, or rollback mechanism may depend on the service being repaired.
-
-Trace one of these failures far enough to see what the user experiences, which component can detect it first, and what has to keep working for [recovery](/concepts/#recovery) to succeed.
-
-> **Sustainability angle**
->
-> Production pressure often exposes waste that local development hides: retry storms, polling, failed jobs, duplicated events, abandoned data, and oversized logs.
-> Backoff, deduplication, retention, and load shedding can reduce both failure amplification and unnecessary resource use.
+::label[local-correctness-leaves-production-assumptions-untested]
 
 ### Field note — When caching complexity became an availability risk
 
 In a commercial Next.js project, GitHub effectively served as the backend for most of the site's meaningful data.
-Two sections used Next.js [caching](/concepts/#cache) incorrectly, causing production page requests to repeatedly reach the GitHub API.
+We’d made a mistake with Next.js [caching](/concepts/#cache) that caused page requests to repeatedly reach the GitHub API.
 This remained invisible during local development because our traffic never approached the API quota.
 
 Under high production load, the repeated requests exhausted the quota.
@@ -36,13 +19,10 @@ Because the site could not present useful content without GitHub, a rate limit o
 During the incident, I used an LLM to help me debug the problem.
 I found the caching mistake by reading the code for one section of the site.
 It didn’t occur to me to look for the same mistake elsewhere in the codebase.
-After the quota reset, requests to the other section exhausted it again and the site went down a second time.
+We’d made the same mistake in a second section.
+After the quota reset, requests to that section exhausted it again and the site went down a second time.
 
 We eventually removed the GitHub dependency because it had also become unstable for our needs.
-In retrospect, a load test could have shown whether the [cached copy](/chapters/architecture/#caching-coordinates-controlled-copies) was doing its job: how many GitHub API calls did each page request trigger, and how quickly would we exhaust the quota at production traffic levels?
-I’d warm one page in each section, then repeat both requests and group outbound calls by page.
-A cache hit on the first path says nothing about the second.
-An alert on the remaining quota could have given us time to act.
 
 {{ import "site/includes/dependency-failure-figure.html" }}
 
@@ -56,7 +36,72 @@ The caching incident does not test that counterfactual.
 I would compare a small implementation of the same journey under the same cache and dependency-failure checks, asking an unfamiliar maintainer to trace a response and diagnose a stale result.
 If diagnosis remained equally difficult or required more coordination, that would challenge my preference.
 
-## What documented web incidents reveal
+### Field note — How I would investigate the incident today
+
+Today I’d ask a coding agent to examine the source locally, run the application and come up with a hypothesis.
+I think current models could solve this problem.
+I’d want to see how the agent established which other parts of the site were affected.
+
+One thing I was missing at the time was a good set of load tests.
+Looking back, I think we should have developed them during the investigation.
+The second outage told us exactly what our first check had missed.
+
+### Would the quota last until the next reset?
+
+Try designing that test.
+Run a production build locally against a substitute for GitHub that counts requests.
+Find the pages and background jobs that share the quota.
+Warm one page in each section, then repeat the same requests while the [cached copies](/chapters/architecture/#caching-coordinates-controlled-copies) should still be fresh.
+Group outgoing calls by the page or job that triggered them.
+What would you expect to see if the first repair worked in only one section?
+
+Suppose the second section receives ten page requests per second and each triggers one API call.
+There are 6,000 calls left and the quota resets in twenty minutes.
+At that rate, even with no other callers, the site runs out in ten minutes.
+How would you distinguish a sudden increase in visitors from a change in the number of API calls per visit?
+
+Repeat the workload after the repair and keep a check for each section.
+Include a run in which the substitute refuses requests.
+What can visitors still read?
+
+## What does it mean for a system to fail?
+
+GitHub could be enforcing its quota exactly as promised while our website was failing its visitors.
+To explain what went wrong, first say whose service you’re evaluating.
+
+Following :citet[avizienis2004taxonomy], we can distinguish three parts of the incident:
+
+- The **fault** was the mistake in how the site used the cache.
+- The **error** was the resulting incorrect internal state.
+  For example, a page that should have a reusable copy might have no usable entry.
+- The **failure** occurred when the site could no longer deliver the content visitors requested.
+
+The missing entry is one possible explanation to investigate.
+The repeated calls alone wouldn’t tell us whether the site failed to store the entry or looked it up under the wrong key.
+And if a second copy had allowed the site to keep serving pages, visitors might never have experienced a failure.
+
+**Availability** concerns readiness to provide correct service when needed.
+**Reliability** concerns continuity of correct service over time.
+Would a successful request to the home page tell you whether a reader could finish a ten-minute session in the affected section?
+
+### Who can see the failure?
+
+Suppose you can read this chapter but can’t submit feedback.
+That’s a **partial failure**.
+One capability is unavailable while another still works.
+Now suppose the monitor checks only whether it can fetch the chapter.
+It reports that the site is healthy even as readers repeatedly lose their comments.
+
+:citet[huang2017gray] describe this disagreement between an application experiencing a problem and an observer responsible for detecting it as a characteristic of **gray failure**.
+Which check would let a monitor discover that a comment acknowledged by the service disappears on reload?
+
+**Resilience** includes the ability to adapt when a disruption pushes the system beyond the conditions its designers anticipated :citep[woods2018graceful].
+Keeping the chapter readable buys time.
+How would you help a reader preserve a draft while you restore feedback?
+
+## What can we learn from production incidents?
+
+::label[what-documented-web-incidents-reveal]
 
 The four accounts below were published by the organizations that experienced the incidents.
 They provide concrete timelines, observations, and recovery choices, but they are not controlled experiments or independent audits.
@@ -206,25 +251,64 @@ A working rollback command had not guaranteed access to the tools needed to run 
 
 Choose an incident in :ref[table:documented-web-reality-cases] and trace how the first failure reached users.
 
-| Incident                                                                                                  | Failure chain                                                                                           | Assumption exposed                                                                      | First useful signal and recovery                                                                                      | Question for your application                                                   |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [Discord authentication outage](https://discord.com/blog/authentication-outage)                           | Zonal maintenance, a degraded disk, cold row caches, limited capacity, timeouts, and retries compounded | Zonal redundancy and a successful short test provided enough margin to continue         | HTTP success collapsed; downstream-service time and saturation led to load shedding while capacity returned           | Which optional actions can stop before retries overwhelm a shared dependency?   |
-| [GitHub database partition](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) | A network partition triggered failover, leaving writes in two data-center histories                     | Automated database failover would produce a topology the application could safely use   | GitHub kept the new West Coast writes and saved logs to reconcile East Coast writes missing from the west             | Which state must remain authoritative even if availability has to be reduced?   |
-| [Fastly global outage](https://www.fastly.com/blog/summary-of-june-8-outage)                              | A valid customer configuration activated a latent software bug across the edge network                  | A valid configuration change could not trigger a platform-wide failure                  | Monitoring detected global disruption within one minute; disabling the triggering configuration restored most service | How small is the blast radius of one valid configuration or deployment change?  |
-| [Cloudflare Workers KV incident](https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/)     | Deployment automation selected the wrong build; KV and tools depending on KV failed together            | Tested rollback, authentication, and deployment tooling would remain usable during loss | Immediate alerting identified failure, but recovery required a break-glass route to the previous known-good build     | Can the application be recovered when its ordinary control path is unavailable? |
+| Operator’s account                                                                     | What complicated recovery?                                                                   | Question for your application                               |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [Discord](https://discord.com/blog/authentication-outage)                              | Cold caches, a degraded disk and retries compounded the loss of capacity during maintenance. | Which optional actions could you pause to preserve sign-in? |
+| [GitHub](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) | Both sites held writes missing from the other after failover.                                | How would you identify the writes to reconcile?             |
+| [Fastly](https://www.fastly.com/blog/summary-of-june-8-outage)                         | A valid configuration triggered a latent defect across the network.                          | How many users could one configuration change affect?       |
+| [Cloudflare](https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/)      | The failing service also supported the tools needed to restore it.                           | Can you reach a working build without the usual dashboard?  |
 
-::caption[Documented web incidents interpreted as failed assumptions and recovery questions.]
+::caption[The book’s interpretation of the four incident reports linked in the first column.]
 ::label[table:documented-web-reality-cases]
+
+:citet[oppenheimer2003failures] found that configuration errors were the largest category of operator errors in their study of three internet services.
+Consider Fastly before classifying a new incident.
+What would you need to establish before describing the customer’s configuration as a mistake?
 
 :citet[yuan2014failures] examined 198 severe, developer-confirmed failures in five distributed data systems, including 48 classified as catastrophic.
 Incorrect handling of explicitly signaled errors featured in 92% of that catastrophic subset.
 The percentage describes error handling in those 48 selected reports.
 The authors examined separately which failures tests could have prevented.
 In your tracker’s pressure run, trace one dependency error from the handler through any retry to stored state and the screen.
-If a growing feed produced no errors, try a separate local run with the store unavailable and label the fault you introduced.
+If a growing feed produced no errors, you can try the [optional local experiment](#challenge-your-production-assumptions) later in this chapter.
 Checking that an error was detected establishes less than checking how the application recovered from it.
 
-## Trace one failure across the web boundary
+## How does failure spread?
+
+Suppose the tracker calls an identity service to check each visitor’s permissions.
+The service slows down.
+Requests waiting for permission occupy every available connection.
+Now even a visitor whose check would take a millisecond has to wait for a connection.
+What happens if each browser starts another request while the original is still running?
+
+### How many attempts can one click trigger?
+
+Imagine that a browser calls the tracker, the tracker calls the identity service and that service queries a directory.
+At each of the three steps, the caller makes up to three attempts, including the first.
+Each attempt starts a fresh sequence downstream.
+If the directory keeps failing and every caller exhausts its allowance, how many queries reach it?
+
+The browser sends three requests to the tracker.
+Those can generate nine calls to the identity service and up to `3 × 3 × 3 = 27` directory queries.
+That’s an upper bound under these assumptions.
+Which caller can tell that all 27 queries came from one click?
+
+A [retry](/concepts/#retry) can help after a brief interruption.
+When the directory is already overloaded, the extra work can keep it overloaded.
+Google’s [account of cascading failures](https://sre.google/sre-book/addressing-cascading-failures/) describes ways to limit this amplification.
+
+Start with one deadline for the whole operation and pass the remaining time downstream.
+Choose which layer should retry and limit the extra attempts with a retry budget.
+For a transient failure, **exponential backoff** increases the delay between attempts.
+Adding **jitter** varies that delay so clients are less likely to return together.
+Would waiting a few milliseconds help if the quota resets in ten minutes?
+
+A **circuit breaker** can temporarily stop calls to a failing dependency and later let a few probes through.
+**Load shedding** rejects or drops selected work to protect the remaining capacity, as Discord did with typing events.
+These decisions also affect how much computation the system spends on requests nobody can use.
+What could the tracker safely show while it can’t verify permission to read a private workspace?
+
+### Trace one failure across the web boundary
 
 The [Architecture chapter](/chapters/architecture/) separated consumer, representation, execution, and authority.
 A production failure becomes understandable when the same roles are traced over time rather than inspected as a static diagram.
@@ -267,38 +351,47 @@ Record the key, the mutation, and the result in one transaction.
 For a matching retry, check the caller’s current permission to read the saved result before returning it.
 Until the consumer gets confirmation, the interface can show the operation as pending.
 
-## From failed assumptions to useful signals
+## How can we tell what happened?
+
+::label[from-failed-assumptions-to-useful-signals]
+
+In the retry example the server reports two successes, the browser receives one and the user may see an empty feed.
+All three observations can be accurate.
+**[Observability](/concepts/#observability)** concerns what you can infer about the system’s internal behavior from the evidence it produces.
+
+A **log** might record that request `R1` committed command `C7`.
+A **metric** might tell you how often requests time out.
+A distributed **trace** can show where a request waited as it crossed services.
+**Product analytics** might reveal that visitors repeatedly click the same control and then leave.
+Which evidence would help you distinguish an impatient visitor from a browser retrying automatically?
+
+### Field note — How much monitoring do I need?
+
+For my own projects I use basic Cloudflare logs.
+I haven’t set up alerts because the consequences of downtime are fairly limited for me.
+Even so, I think a weekly summary might be worthwhile.
+
+I’ve used [PostHog](https://posthog.com/) to great effect in another context.
+[Sentry](https://sentry.io/) is another tool I’d consider.
+
+### What deserves an interruption?
+
+A weekly summary could show which pages started making more API calls per visit after a deployment.
+It would arrive too late to prevent the outage in our ten-minute example.
+If someone can switch to a cached version in five minutes, how much warning do they need?
+
+An alert should tell the recipient what needs attention and why it matters now.
+Repeated interruptions that require no action can lead to _alert fatigue_: the next urgent warning is easier to overlook.
+For each alert, ask who can act and what they can do before users lose service.
 
 A resource reaches [saturation](/concepts/#saturation) when it has no capacity left to absorb more work while meeting the goal.
 If every database connection is busy, the next request must wait or fail, even when the application server has CPU to spare.
 The people operating a system can also reach their limit :citep[hochstein2026saturation].
 If several incidents need one responder, which recovery action has to wait?
 
-A useful incident view needs several kinds of evidence:
+### Where did the time go?
 
-- **User outcome:** success rate, error state, latency, duplication, stale data, or unavailable capability.
-- **Binding limit:** CPU, disk, connection pool, database quorum, dependency quota, queue capacity, or responder attention.
-- **Amplification:** retries, reconnects, fan-out, cache misses, synchronized jobs, or backlog replay.
-- **Integrity:** authoritative write result, replication position, invariant violation, or reconciliation status.
-- **Recovery:** rollback state, restored capacity, backlog age, replica lag, and whether user-visible behavior has settled.
-
-This framing turns “Will it scale?” into four more useful questions:
-
-1. Which limit is the pressure approaching?
-2. Which signal reveals that the remaining margin is shrinking?
-3. What failure or feedback loop begins at saturation?
-4. Which prepared recovery actions can return the system to a useful state?
-
-When you ask an agent to investigate a failure, include the attempts that preceded recovery.
-As the [traces in Appendix E](/appendices/observability/) show, a successful request can hide a failed attempt.
-::label[use-runtime-evidence-during-repair]
-
-Check the repair against the user’s original goal.
-As [Chapter 3’s repair studies](/chapters/benchmarking/#does-runtime-evidence-improve-repairs) illustrate, a passing check can miss a defect outside its scope.
-For a [missing edit](/explore/telemetry-guided-repair/), reload the page and check that the edit survives.
-::label[compare-evidence-for-an-agent-repair]
-
-## Connect failed assumptions to response patterns
+::label[connect-failed-assumptions-to-response-patterns]
 
 For a duplicate event, comparing the command identity and the committed effects can show where a retry went wrong.
 For a delay, first ask whether the amount of waiting is consistent with the work you see in the system.
@@ -313,69 +406,21 @@ If arrivals outnumber completions, check whether the backlog keeps growing under
 If the dashboard starts timing when a worker picks up an event, which earlier timestamp would let you check whether the other thirteen seconds went into waiting?
 [Chapter 8's response guide](/chapters/scaling/#start-with-the-pressure) connects the pressure you identify to the operating obligations of each response.
 
-## Recovery is part of the architecture
-
-Before choosing how to recover, find out what the system has already committed and what users have already seen.
-Which recovery modes in :ref[table:web-recovery-modes] would still be available at that point?
-
-| Recovery mode         | What it protects                                        | Required preparation                                                                              | Main risk                                                                                  |
-| --------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Reject or shed load   | Remaining capacity and core operations                  | [Admission rules](/concepts/#backpressure), retry guidance, and an explicit non-critical boundary | Rejected work may be retried immediately or lost silently                                  |
-| Degrade functionality | Data integrity or one essential user path               | Features that can be paused independently and clear user states                                   | Hidden dependency means the supposedly optional work is still required                     |
-| Roll back             | A known-good code or configuration path                 | Compatible state, retained artifact, health gate, and reachable control                           | Durable writes or migrations may make [reversal](/concepts/#decision-reversibility) unsafe |
-| Fix forward           | Accepted state that cannot safely be discarded          | Reconcile in batches; check for one stored event per expected check-in ID before continuing       | Recovery takes longer while the system remains degraded                                    |
-| Rebuild and replay    | Authoritative history and deferred effects              | Backups, logs, replayable work, ordering, and deduplication                                       | Backlog load can trigger another saturation cycle                                          |
-| Break glass           | Recovery when the ordinary control plane is unavailable | Independent access, narrow authority, audit, and regular testing                                  | Emergency power can bypass normal safeguards                                               |
-
-::caption[Recovery modes and the preparation each requires before an incident.]
-::label[table:web-recovery-modes]
-
-If the normal deployment tool depends on the service that just failed, how will the operator reach a known-good build?
-An operator might announce, “We’re accepting check-ins again.
-The attendance count still includes duplicates.
-Keep checking names at the door.”
-Before declaring **recovery complete**, check replica lag, cache freshness, queued work, and outstanding reconciliation.
-
-Suppose the notification queue shows zero messages waiting.
-Has everyone received their notification?
-[Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html), for example, reports separate estimates for messages available to workers and messages already in flight.
-A worker may have picked up the last message and still be waiting for the delivery service to respond.
-What evidence would distinguish a notification the service accepted from one the recipient received?
-
-### Follow a fix through affected deployments
-
-A team can merge a fix, publish a release, and still have users running the affected version.
-Project Zero distinguishes installing a patch from activating it.
-A device may have the new version on disk while the old version keeps running until a restart. [How to fix a bug in a fix](https://projectzero.google/2026/10/emergency-patching.html)
-
-:::details[Optional exercise — Which servers are running the fix?]
-
-The release passed its checks and every server reports that it’s healthy.
-Would you close the incident?
-Inspect the [runtime inventory](/explore/verify-remediation/) or give your agent the [remediation starting point](/explore/verify-remediation/agent.md).
-Which observation would change your decision?
-:::
-::label[which-servers-are-running-the-fix]
-
 ### Investigate an incident evidence packet
 
 The illustrative incident in :ref[table:incident-evidence-packet] concerns a conference check-in service with an authoritative event store and derived dashboard.
 The values are invented observations for reasoning practice, not measured deployment capacity or predicted effects of a scaling technique.
 Read each record as evidence with a boundary; do not assume it establishes the cause on its own.
 
-| Time                                                                          | Record                                                                                                                                 | Boundary and unresolved question                                                                    |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `09:02`                                                                       | Offered demand rose from 75 to 140 events/s; completed throughput flattened near 110 events/s.                                         | Are these the same population and observation window?                                               |
-| `09:02`                                                                       | API CPU is 44%; database pool occupancy is 100%; p95 pool wait is 180 ms.                                                              | Work waits for a connection; is the pool too small, or is slow downstream work holding connections? |
-| `09:08`                                                                       | Four check-ins generate fourteen attempts.                                                                                             |
-| The event store shows 4, 4, 3 and 3 events for the four check-in IDs.         | Each check-in should produce one event.                                                                                                |
-| How many extra events did the retries produce?                                |
-| `09:10`                                                                       | The team enables duplicate detection.                                                                                                  |
-| Twelve attempts for four new check-in IDs produce four events in total.       | Could the total be right even if one check-in is missing?                                                                              |
-| `09:14`                                                                       | Oldest queued import: 94 s since enqueue.                                                                                              |
-| Oldest queued interactive request: 12 s and rising; global worker CPU is 58%. | Per-class waiting differs; what service-rate or scheduler evidence would distinguish unfair scheduling from a shared downstream limit? |
+| Time    | Record                                                                                                  | Boundary and unresolved question                                                                    |
+| ------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `09:02` | Offered demand rose from 75 to 140 events/s; completed throughput flattened near 110 events/s.          | Are these the same population and observation window?                                               |
+| `09:02` | API CPU is 44%; database pool occupancy is 100%; p95 pool wait is 180 ms.                               | Work waits for a connection; is the pool too small, or is slow downstream work holding connections? |
+| `09:08` | Four check-ins generate fourteen attempts, leaving 4, 4, 3 and 3 events for the four IDs.               | If each check-in should produce one event, how many extra events were stored?                       |
+| `09:10` | After duplicate detection is enabled, twelve attempts for four new IDs produce four events in total.    | Could the total be right even if one check-in is missing?                                           |
+| `09:14` | Oldest queued import: 94 s; oldest queued interactive request: 12 s and rising; global worker CPU: 58%. | What evidence would distinguish unfair scheduling from a shared downstream limit?                   |
 
-::caption[An incident packet separating workload, waiting, attempts and applied effects.]
+::caption[The book’s fictional check-in incident, separating demand, waiting, attempts and stored events.]
 ::label[table:incident-evidence-packet]
 
 At `09:10`, the organizer asks whether the attendance count is safe to use again.
@@ -407,12 +452,182 @@ Before revealing the worked answer, explain which promised effect your verdict d
 Then change one assumption: suppose the second record is only a diagnostic request log, while the contract's activity event is recorded once.
 Would your verdict change, and what makes those records different?
 
-## Activity and project evidence
+## How can agents help during an incident?
 
-::label[challenge-assumptions-without-changing-the-common-core]
+### Field note — Giving agents access to production evidence
+
+I’ve used coding agents to investigate problems in deployed applications many times.
+I’ve found it useful to give an agent access to production logs through tools such as Cloudflare’s Model Context Protocol (MCP) server.
+The agent can examine the code locally and compare what it expects to happen with what actually happened in production.
+
+### What would distinguish two explanations?
+
+Imagine asking an agent why the check-in count is wrong.
+Give it the expected IDs and the time window.
+Ask for two explanations that fit the dashboard and one observation that would distinguish them.
+For example, the receiver might have stored duplicates, or the dashboard might count one stored event several times when joining it to other records.
+Which explanation does the `09:08` evidence support?
+Could both be true?
+
+Start with read-only access to the relevant evidence.
+Use synthetic IDs in a reproduction, keep personal data and credentials out of prompts and treat text supplied by visitors in logs as untrusted input.
+When you ask an agent to investigate a failure, include the attempts that preceded recovery.
+As the [traces in Appendix E](/appendices/observability/) show, a successful request can hide a failed attempt.
+::label[use-runtime-evidence-during-repair]
+
+Check the repair against the user’s original goal.
+As [Chapter 3’s repair studies](/chapters/benchmarking/#does-runtime-evidence-improve-repairs) illustrate, a passing check can miss a defect outside its scope.
+For a [missing edit](/explore/telemetry-guided-repair/), reload the page and check that the edit survives.
+::label[compare-evidence-for-an-agent-repair]
+
+### From diagnosis to action
+
+:citet[roy2024agents] evaluated an agent with retrieval tools on records of production incidents at Microsoft.
+They reported improved factual accuracy in its explanations compared with the baselines they studied.
+They also worked with one team to give the agent access to diagnostic services.
+Suppose the agent correctly identifies a failing service.
+How would you test whether it can choose a safe intervention?
+
+In the R2Act preprint, :citet[qi2026recovery] studied 302 incidents created by injecting faults into a Kubernetes test environment.
+One configuration, Qwen-RAG, identified the service responsible for the failure in 99% of cases.
+Only 146 of its 302 proposals passed the benchmark’s validity check and restored service in replay.
+These results describe a particular experiment with predefined actions and targets.
+What additional evidence would you want before letting an agent act on a live system?
+
+### Field note — Trusting agents with production
+
+My attitude towards giving agents operational authority has changed over time.
+I’m now somewhat comfortable letting agents make changes to production.
+
+The models have improved, I’ve gained experience working with them and I’ve invested in the infrastructure around them.
+Projects such as [Vibe Template](https://github.com/bebraw/vibe-template) reflect what I’ve learned about checking the software an agent produces.
+All three have contributed to my confidence.
+
+### Which actions would you delegate?
+
+Consider an agent that proposes clearing the entire cache to get rid of an incorrect page.
+How many requests would reach GitHub while the cache filled again?
+Could you test the proposal on one page first?
+
+Separate permission to investigate from permission to prepare a repair and permission to deploy it.
+For each action, specify the target, who can authorize it, what would make you stop and how to undo it.
+Record what ran and check its effect independently.
+Returning to [Chapter 5’s commitment point](/chapters/friction/#find-the-commitment-point), could rolling back a deployment undo a change to the attendance records?
+
+## When has the system recovered?
+
+::label[recovery-is-part-of-the-architecture]
+
+“We’re accepting check-ins again.
+The attendance count still includes duplicates.
+Keep checking names at the door.”
+
+That message gives the organizer a way to keep the conference running.
+What would you have to establish before asking staff to rely on the dashboard again?
+
+### Field note — How much should work without JavaScript?
+
+For websites I prefer **progressive enhancement**.
+I start with a useful HTML page and add capabilities as I need them.
+You can read this chapter and follow its links even if the script for the retry exercise fails to load.
+
+For web applications I find the question more debatable.
+They often depend heavily on JavaScript.
+How much effort would you put into building a second way to use a collaborative editor?
+
+### What can people still do?
+
+**Graceful degradation** means preserving useful behavior when some capabilities become unavailable.
+Even an editor that requires JavaScript can keep a local draft when synchronization fails.
+What should the editor display if the draft is safe on this device but your collaborators can’t see it yet?
+
+Revisit [Chapter 4’s application holotypes](/chapters/architecture/#what-kind-of-application-are-you-building).
+A portfolio might remain fully readable from static files.
+A newspaper might show the last published edition with its timestamp.
+A storefront could keep the catalog open while pausing checkout, and a social network could pause posting while serving a feed if it can still enforce access rules.
+For an immersive drawing tool, would you let people keep drawing offline?
+How would you reconcile two versions when the connection returns?
+
+### How much time and data can you afford to lose?
+
+Two [recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html) help you plan before a disruption:
+
+- The **recovery time objective (RTO)** sets a target for how quickly you must restore a specified service after interruption.
+- The **recovery point objective (RPO)** sets how far back in time you can afford to go when restoring data.
+
+Suppose check-ins stop at 09:00.
+The team aims to resume accepting them within ten minutes and to lose at most one minute of records.
+At 09:08 staff can accept new check-ins again, but the latest restored records are from 08:55.
+Which objective has it met?
+What would a log covering the missing five minutes let you recover?
+
+Use :ref[table:web-recovery-modes] to choose a response for the check-in service.
+Which choices would you still have if the normal deployment tool depended on the failing service?
+
+| Response              | What must be ready?                                            | What could go wrong?                                                    |
+| --------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Shed load             | [Admission rules](/concepts/#backpressure) and retry guidance  | Rejected clients return immediately.                                    |
+| Degrade functionality | A way to pause optional features independently                 | Check-in still depends on the paused feature.                           |
+| Roll back             | A reachable, tested build compatible with current data         | A migration makes [reversal](/concepts/#decision-reversibility) unsafe. |
+| Fix forward           | A repair you can verify on a small batch                       | New duplicates accumulate during repair.                                |
+| Rebuild and replay    | Backups, ordered logs and duplicate detection                  | Replay overloads the recovering store.                                  |
+| Use emergency access  | An independently accessible, tested and audited recovery route | Excess privileges allow unrelated changes.                              |
+
+::caption[The book’s examples of recovery choices applied to the fictional check-in service.]
+::label[table:web-recovery-modes]
+
+Before declaring [recovery](/concepts/#recovery) complete, check replica lag, cache freshness, queued work and outstanding reconciliation.
+Suppose the notification queue shows zero messages waiting.
+Has everyone received their notification?
+[Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html), for example, reports separate estimates for messages available to workers and messages already in flight.
+A worker may have picked up the last message and still be waiting for the delivery service to respond.
+What evidence would distinguish a notification the service accepted from one the recipient received?
+
+### Follow a fix through affected deployments
+
+A team can merge a fix, publish a release, and still have users running the affected version.
+Project Zero distinguishes installing a patch from activating it.
+A device may have the new version on disk while the old version keeps running until a restart. [How to fix a bug in a fix](https://projectzero.google/2026/10/emergency-patching.html)
+
+:::details[Optional exercise — Which servers are running the fix?]
+
+The release passed its checks and every server reports that it’s healthy.
+Would you close the incident?
+Inspect the [runtime inventory](/explore/verify-remediation/) or give your agent the [remediation starting point](/explore/verify-remediation/agent.md).
+Which observation would change your decision?
+:::
+::label[which-servers-are-running-the-fix]
+
+## Challenge your production assumptions
+
+:::details[Optional experiment — What if the store becomes unavailable?]
+
+Use a disposable local copy of your tracker with synthetic records, a local test store and no connections to shared services.
+If you can’t isolate the experiment, walk through it on paper.
+
+1. Create one event and confirm it survives a reload.
+   Record its ID and the count.
+2. Predict what the user will see if the next write fails before reaching storage.
+   How many attempts do you expect, and which state should survive?
+3. Configure a local substitute for the store to reject every write attempt for the next operation.
+   Submit once.
+   Stop the application if retries exceed your chosen limit or any request leaves the test environment.
+4. Restore the normal local store connection.
+   Compare the screen, request traces and stored events with your prediction.
+   Did the application retry on its own?
+5. Check the original event, then submit a fresh operation and verify that it appears exactly once after reload.
+   Remove the test configuration and discard the test data.
+
+How would your prediction change if the store committed the write and only the reply was lost?
+This experiment tests one failure path.
+Keep its results separate from the load benchmark.
+:::
+
+### Activity and project evidence
 
 **Required for the course: a pressure record and a peer benchmark.**
 Include both in your Challenge evidence index or link to them there.
+::label[challenge-assumptions-without-changing-the-common-core]
 
 **What changed between your two builds?**
 In the [Challenge project](/project/challenge/#apply-runtime-pressure), repeat the primary pressure from your first tracker (A) on your second (B).
@@ -450,8 +665,9 @@ If the assigned build is unavailable or cannot run, record the blocker and ask s
 
 ## Summary
 
-Production exposes assumptions about clients, dependencies and operating conditions that a local test may never challenge.
-Trace the failure from what the user saw to the component that can tell you what happened.
+The site went down twice because the first repair covered one section while another kept consuming the same quota.
+After a reset, even the faulty pages could work for a while.
+Counting outgoing calls across both sections would have helped distinguish a lasting repair from temporary relief.
 
 A timeout leaves the outcome uncertain.
 The request may have been lost, or the reply may have gone missing after the change was saved.
@@ -459,3 +675,9 @@ Before retrying, establish how the application recognizes the same operation and
 
 Recovery covers both new requests and work accepted before the failure.
 Check individual outcomes for missing or duplicate effects, account for work still in flight and verify that the fix is active where users need it.
+
+What test, signal or recovery procedure would you leave behind so the next person or agent could recognize the problem sooner?
+
+## References
+
+::bibliography[]

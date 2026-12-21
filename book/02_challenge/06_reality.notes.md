@@ -6,16 +6,29 @@
 - Separate user symptoms, saturation signals, amplification, integrity, and recovery evidence.
 - Bridge implementations A and B without previewing the Scaling chapter's technique catalog.
 
-## Implemented spine
+## Teaching sequence
 
-1. Local correctness versus the production environment.
-2. A linked table of four documented web incidents.
-3. A cross-case synthesis focused on retry amplification, data authority, global blast radius, and recovery-plane independence.
-4. One event-tracker failure traced across the web boundary.
-5. Signals that show which resource has reached saturation.
-6. Recovery modes and recovery-plane independence.
-   The optional remediation fixture separates accepted fixes and successful releases from the running-instance and behavioral evidence needed to close a known exposure.
-7. Benchmark one operation on two frozen Establish builds, trace it in the unfamiliar code with an approved agent and check an explanation that could inform B.
+1. Pause after the first caching repair.
+   Ask which other paths share the quota and how to measure outgoing calls without contacting GitHub.
+   The quota arithmetic is illustrative.
+2. Distinguish the site’s failure from GitHub enforcing its contract.
+   Ask what a monitor could miss when only one capability fails.
+3. Choose an incident before showing the comparison table.
+   Ask for competing explanations, one discriminating observation and a recovery check at each reveal.
+4. Count attempts at the deepest dependency.
+   The upper bound of 27 assumes three nested callers each exhaust three attempts including the first.
+   Trace a lost reply separately from a lost request.
+5. Compare the check-in dashboard with the expected IDs, including zero counts.
+   Separate new writes from earlier duplicates and waiting from execution.
+6. Ask what evidence an agent may inspect, what repair it may propose and who can authorize an intervention.
+   Distinguish the Microsoft incident records from R2Act’s injected faults and replay.
+7. Ask what the organizer can rely on during recovery.
+   In the backup example, new check-ins resume within ten minutes but the restored data misses the one-minute recovery point target.
+   Check the running version in the optional remediation exercise.
+8. Keep fault injection optional, isolated and separate from load measurements.
+   Preserve the required pressure record, Little’s Law check and peer benchmark on the two frozen A builds.
+9. Return to the second outage.
+   Ask what check would fail on the original code and protect the next change.
 
 ## Notes for further development
 
@@ -29,8 +42,6 @@
 - Add one prompt about development reality: what happens when model access, latency, privacy requirements, cost, or human review capacity changes?
 - Keep the company-authored case-study caveat visible and avoid presenting source-reported figures as transferable performance expectations.
 - If a case is replaced later, preserve coverage of retry amplification, data authority, global change propagation, and recovery-plane independence.
-- A future practical exercise could use bounded fault injection to challenge one selected production assumption.
-  Require a steady-state expectation, narrow blast radius, abort condition, recovery path, and evidence plan; keep it distinct from a load benchmark and do not present failure injection as proof that untested combinations are safe.
 
 ## Reader material moved during the case-study rewrite
 
