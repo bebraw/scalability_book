@@ -12,6 +12,10 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { buildCourseDiaryPlugin } from "../scripts/lib/course-diary-download.ts";
 import {
+  canonicalBookOrigin,
+  localizeBookLinks,
+} from "../scripts/lib/starter-book-links.ts";
+import {
   obsidianCompanionAddress,
   obsidianCompanionPort,
 } from "../shared/learning-connection.ts";
@@ -353,8 +357,10 @@ test("the distributed desktop plugin connects a reviewed reading and retains a f
 // Obsidian supplies its CommonJS API at runtime. Run its shipping entry point
 // against an in-memory vault so these tests cannot touch someone's notes.
 function diary({
+  bookOrigin = canonicalBookOrigin,
   desktop = undefined,
 }: {
+  bookOrigin?: string;
   desktop?: { home: string; provider: URL };
 } = {}) {
   const notices: string[] = [];
@@ -622,7 +628,10 @@ function diary({
     if (filename.endsWith(".md"))
       addNote(
         filename.split(path.sep).join("/"),
-        readFileSync(path.join(starter, filename), "utf8"),
+        localizeBookLinks(
+          readFileSync(path.join(starter, filename)),
+          bookOrigin,
+        ).toString("utf8"),
       );
   }
   return {
@@ -892,9 +901,8 @@ test("a fresh preview or local lecture keeps discussions on its book and portfol
   const reading = "/chapters/what-is-scalability/";
   const highlighted = "/chapters/benchmarking/#which-requests-counted";
   for (const origin of [previewOrigin, "http://127.0.0.1:3000"]) {
-    const h = diary();
+    const h = diary({ bookOrigin: origin });
     const file = h.files.get("01 - Establish/Lecture 1 - Scalability.md")!;
-    file.text = file.text.replace("https://scalableweb.dev", origin);
     const reflection = "I would measure the first request.";
     file.text += "\n\n" + reflection;
     h.select(file.path, reflection);

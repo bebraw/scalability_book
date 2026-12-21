@@ -385,6 +385,8 @@ To rehearse an update, install the two files from the plugin ZIP into the existi
 Check that the lecture notes, plugin settings and TA history are available after reload.
 In diary and project starter Markdown, use `[Guide](/project/learning-diary/)` for book pages and file-relative paths for other notes.
 The ZIP exporters expand book links to the branch’s Cloudflare alias for a PR preview, the local book address for an editable build and the published book address on `main`.
+When a lecture includes a project brief before its assigned chapter, label the chapter link `Reading` so the diary plugin prefers it.
+Without that label, the plugin uses the first eligible link.
 The **Published links** workflow sets `STARTER_BOOK_ORIGIN` to `http://127.0.0.1:3000` for pull requests so its downloadable **course-diary** artifact works with `npm run dev` on the same checkout, including when Cloudflare Version URLs are disabled.
 When testing a preview, follow the illustrated setup guide link from the extracted starter, then open the reading, slide deck and self-study module from **01 - Establish → Lecture 1 - Scalability**.
 Open the separate welcome presentation in that note as well.

@@ -58,11 +58,17 @@ function sections(text) {
 }
 
 function readingIn(text, validate = publicSource) {
-  for (const match of text.matchAll(/\[[^\n\]]+\]\((https?:\/\/[^\s)]+)\)/g)) {
-    const url = validate(match[1]);
-    if (url) return url;
+  let first = null;
+  for (const match of text.matchAll(
+    /\[([^\n\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+  )) {
+    const url = validate(match[2]);
+    if (!url) continue;
+    // A lecture can link to a project brief before its assigned reading.
+    if (match[1] === "Reading") return url;
+    first ??= url;
   }
-  return null;
+  return first;
 }
 
 // Saved highlights cite the public site; open them on the lecture's own book.
