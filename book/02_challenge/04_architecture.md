@@ -1,44 +1,84 @@
 # Where should work happen and state live?
 
-How much freedom do you have to move work between the browser, the network edge and the server?
-What limits that freedom when several parts of the application keep copies of the same data?
+Maya opens the instructions for starting a task, reads them and clicks **Start** in the tracker.
+You could prepare the instructions months in advance.
+How far in advance could you prepare the answer to her click?
 
-We’ll trace reads and writes to see where work happens and who can confirm a change.
-Then we’ll compare ways to render pages and reuse earlier results, paying particular attention to what readers see while copies disagree.
+We’ll follow Maya’s request to see where work can move, who can confirm a change and when her teammates can see it.
+We’ll also ask how those decisions affect the people and agents that use and develop the tracker.
 
-## A conceptual model: separate roles from locations
+## What kind of application are you building?
 
-Two people open a task tracker.
-One reads the latest activity while the other starts a task.
-A nearby cache might serve the activity list without contacting the database.
-Who can confirm that the task has started, and what must happen before the application tells the user it succeeded?
+Would you choose the same architecture for a personal blog and a collaborative drawing tool?
+It helps to have a concrete example in mind when someone recommends a particular way to build a web application.
+:citet[miller2019holotypes] borrowed the term **holotype** from biology for an example that represents a group of applications with similar features and constraints.
 
-Labels such as “serverless application” and “single-page application” describe only part of a request's path.
-For the feed read and the task start, identify the four architectural roles in :ref[table:web-architecture-roles] before deciding where the work should run.
+:citet[carniato2022patterns] condensed Miller’s examples into five categories.
+We used those categories to investigate where it makes sense to deliver parts of a page from the network edge :citep[vepsalainen2025islands].
+Which question in :ref[table:application-holotypes] would you ask about the application you’re building?
 
-| Role                                              | Question it answers                                      | Typical examples                                                       |
-| ------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Consumer                                          | Who or what expresses intent and observes the result?    | A person using a browser, an integration, a crawler, or an agent       |
-| Representation                                    | What crosses a boundary to make state or action visible? | HTML, JSON, an image, a stream, a form, or a hypermedia control        |
-| Execution                                         | Where is behavior evaluated?                             | A build process, browser, physical server, cloud service, or edge node |
-| [Authoritative state](/concepts/#state-authority) | Which component decides and preserves the current truth? | An application service, database, event log, or external system        |
+| Holotype              | Example                                  | A decision to investigate                                                       |
+| --------------------- | ---------------------------------------- | ------------------------------------------------------------------------------- |
+| Portfolio             | A personal blog                          | Can we prepare every page when the author publishes?                            |
+| Content               | A newspaper                              | How soon must a correction reach readers of an already published story?         |
+| Storefront            | An online bookshop                       | Which parts of the product page can everyone share, and when do we check stock? |
+| Social network        | A feed of updates from people you follow | Whose updates may appear, and how quickly should a new one reach you?           |
+| Immersive application | A collaborative drawing tool             | Can you draw the next stroke while waiting for a teammate’s changes?            |
 
-::caption[Four roles that remain useful as web deployment locations change.]
+::caption[Five holotypes adapted from Carniato and Vepsäläinen et al. The examples and design questions are the book’s own.]
+::label[table:application-holotypes]
+
+A single product can resemble several of these examples.
+The tracker’s instructions resemble a content site.
+Its activity feed shares the social network’s questions about visibility and freshness.
+If the team adds a drawing surface for sketching a bug, waiting for a server reply before displaying each pen movement could make it unusable.
+Which of those requirements should affect how we deliver the instructions?
+
+### Field note — Start with static HTML
+
+I see static generation and hypermedia-driven development as complementary.
+In _The Case for HTML First Web Development_ I explore what we can build by starting with the capabilities of HTML :citep[vepsalainen2026htmlfirst].
+
+Take the chapter you’re reading.
+I can generate its HTML when I publish the book.
+The browser knows how far you’ve scrolled, so it can update the reading progress bar without telling a server.
+If you send me feedback, I need a way to receive and keep it.
+Adding that capability leaves the reading path simple enough that you can still read the chapter while the feedback service is down.
+
+## Where should work happen?
+
+::label[choose-where-work-runs]
+
+### Separate roles from locations
+
+::label[a-conceptual-model-separate-roles-from-locations]
+
+Lee reads the latest activity while Maya starts a task.
+A nearby cache might serve Lee’s list without contacting the database.
+Could the same cache confirm that Maya has started the task?
+
+Use the four questions in :ref[table:web-architecture-roles] to trace both requests.
+
+| Role                                              | Question it answers                                      | Typical examples                                                 |
+| ------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| Consumer                                          | Who or what expresses intent and observes the result?    | A person using a browser, an integration, a crawler, or an agent |
+| Representation                                    | What crosses a boundary to make state or action visible? | HTML, JSON, an image, a stream, a form, or a hypermedia control  |
+| Execution                                         | What work produces the result?                           | Rendering a list, checking permission or applying a transition   |
+| [Authoritative state](/concepts/#state-authority) | Which record settles a disagreement?                     | A committed item version, event log or external register         |
+
+::caption[The book’s four questions for tracing a request across deployment locations.]
 ::label[table:web-architecture-roles]
 
 One machine can perform several roles, and several machines can share a role.
-In an HTTP exchange, an intermediary can forward a request to the **origin server** that serves the requested resource.
-A cluster can perform the origin-server role.
-In web security and HTTP URI terminology, an **origin** is the normalized scheme, host, and port tuple, such as `https`, `example.org`, and `443` ([RFC 9110, section 4.3.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-4.3.1)).
-CDN discussions also use “origin” as shorthand for the upstream origin server or backend; this placement alone does not identify the authoritative data store.
-Likewise, an edge function may execute application logic without becoming the authority for the data it reads.
+For example, the **origin server** behind a content delivery network (CDN) might be a cluster.
+In a browser’s security model, [origin](https://www.rfc-editor.org/rfc/rfc9110.html#section-4.3.1) has a different meaning: the combination of scheme, host and port.
 
 In the tracker, `GET /events` asks for a representation.
 A browser [cache](/concepts/#cache), an edge cache, or the origin may supply it, depending on the freshness policy.
 An origin serving a cached summary tells us where the read ran.
 Which store could settle a dispute about the count?
 
-To start a task, a teammate submits a form in the browser.
+To start a task, Maya submits a form in the browser.
 The form data travels in `POST /work-items/item-42/transitions`.
 The application server checks the transition and the database preserves the item and event.
 Before confirming success, the application must commit the state change and its matching activity event together.
@@ -51,7 +91,9 @@ The API authorizes and validates the request, then asks the persistent store to 
 
 {{ import "site/includes/commit-boundary-figure.html" }}
 
-The browser knows that it did not receive confirmation; it cannot infer that the mutation failed.
+Suppose the connection drops just after the commit.
+Maya sees no confirmation.
+How can she try again without recording another start?
 A retry with the same logical-operation key can return the stored result when the receiver atomically preserves that key and effect.
 With separate writes, a crash after the effect but before the receipt leaves the next server looking up `K` and finding nothing.
 Repeating the operation could apply it twice.
@@ -71,27 +113,12 @@ Which record tells you whether the effect happened?
 :::
 ::label[check-what-survives-a-worker-restart]
 
-### Automated consumers change demand and exposure
+### Which work would you move first?
 
-If a tracker exposes a public feed, a crawler and a teammate refreshing the page can make the same request at very different rates.
-An expensive public read may need a quota even when its readers all have permission to see it.
-For the event tracker, a public summary might be cached while event writes require an authorized actor and a bounded request rate.
-Cooperative crawling rules such as `robots.txt` do not enforce access control.
-[Appendix B](/appendices/advanced-web-boundaries/#automated-consumers-change-demand-and-exposure) develops crawler policy, rate-limit identity, and an endpoint review.
-
-> **Sustainability angle**
->
-> Placement determines resource flow.
-> Chatty APIs, unnecessary round trips, duplicated computation, oversized payloads, heavy client bundles, aggressive polling, and poorly targeted edge execution all turn architectural choices into recurring resource use.
-> Check whether moving work relieves the measured bottleneck within the team’s privacy and cost constraints.
-
-## Choose where work runs
-
-An origin-centered application can begin with one server handling requests and storing data.
-Separating presentation, application logic, and data into three tiers separates responsibilities; it does not require three machines.
-Cloud hosting and edge functions give you more places to handle a request.
-For a write, identify which component commits the change and how it can recover the data after a failure.
-Use :ref[table:web-placement-choices] to trace which responsibilities stay with the application as you move the work.
+One server can render the feed, check transitions and store the results.
+You can keep those responsibilities separate in the code and deploy them together.
+Suppose distant readers wait a second to open the instructions while teammates near the server see them immediately.
+Which choice in :ref[table:web-placement-choices] could shorten that wait while leaving the write path alone?
 
 | Placement choice            | Pressure it can address                                                 | Obligation to examine                                                     |
 | --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -100,7 +127,7 @@ Use :ref[table:web-placement-choices] to trace which responsibilities stay with 
 | Managed service             | Limited team capacity for operating a database, queue, or storage layer | Provider limits, consistency, cost, export, and recovery contracts        |
 | CDN and programmable edge   | Repeated delivery, distant consumers, or early request rejection        | Cache correctness, execution limits, and distance to authoritative writes |
 
-::caption[Placement choices, the pressures they address, and the work they retain.]
+::caption[The book’s comparison of placement choices, the pressures they address and the work they retain.]
 ::label[table:web-placement-choices]
 
 These choices can coexist in one application.
@@ -114,17 +141,15 @@ Show where that state survives and which dependency saturates first.
 A [CDN](https://www.rfc-editor.org/rfc/rfc6392.html) moves reusable representations close to consumers; a programmable edge also runs bounded request handling there.
 The event tracker can deliver public assets and a cached summary near users while keeping event writes beside the authoritative database.
 If an edge function must contact that database on every request, the long trip remains.
-Choose placement from reuse, locality, trust, and operational capacity, and show managed dependencies and provider boundaries in the diagram.
+Before moving the write handler, count the trips it makes to the database.
+If one browser request becomes five sequential calls across an ocean, who ends up waiting longer?
+For a frequently repeated operation, [Appendix A](/appendices/reproducible-environments/#measure-the-energy-cost-of-a-change) shows how to investigate the energy cost too.
 
 ### HTTP provides a stable seam
 
-[HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html) define a stateless request-response protocol in which clients act on resources through messages and receive status information and representations in return.
-The protocol intentionally hides how a service is implemented behind a uniform interface.
-It also allows intermediaries—proxies, gateways, and tunnels—to participate between the user agent and origin.
-Those properties let deployment topology change without requiring every consumer to understand the new arrangement.
-
-A request method communicates intent, the target identifies what the request concerns, headers carry metadata and control information, and the response status describes the result.
-Correct use of safe and idempotent methods, validators, cache metadata, authentication, and content negotiation affects what browsers and intermediaries are allowed to do.
+Lee’s browser can send the same `GET /events` whether one machine or a cluster serves the feed.
+[HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html) give browsers, intermediaries and servers a shared interpretation of methods, headers and response status codes.
+That uniform interface lets us put a cache in the request path :citep[fielding2000architectural].
 For a feed that may be five seconds old and is safe to store privately, `Cache-Control: private, max-age=5` lets the browser reuse a matching fresh response.
 That can save a round trip and a query at the origin.
 
@@ -138,7 +163,7 @@ Renaming a field in the response can break every client that reads it, even if t
 
 ### Organizational boundaries shape application contracts
 
-In 1968, [Melvin Conway](https://www.melconway.com/Home/pdf/committees.pdf) observed that the structure of a system tends to reflect how the people designing it communicate.
+:citet[conway1968committees] observed that the structure of a system tends to reflect how the people designing it communicate.
 Consider two teams that deploy their services separately but share a data model.
 If one team wants to rename a field the other reads, the two have to agree on how to migrate.
 
@@ -160,10 +185,12 @@ Consider who would notice if they agreed on an incorrect mapping. [Optional read
 :::
 ::label[when-two-teams-say-closed]
 
-## Rendering moves work across time and place
+## How much does the browser need to do?
 
-Maya clicks **Start** on a task to fix a login form.
-The server records her action.
+::label[rendering-moves-work-across-time-and-place]
+
+Return to Maya’s **Start** request, this time with the connection intact.
+The server records her action on a task to fix a login form.
 Her browser now needs to show “Maya started fixing the login form” below the existing entry, “Lee opened the issue”.
 How much of the page would you send back to add that one line?
 
@@ -184,11 +211,19 @@ If the server renders the list from current data, both the new page and the HTML
 Maya’s event alone tells the browser nothing about it.
 One way to catch up is to ask for everything after Lee’s entry and use event IDs to avoid showing Maya’s action twice.
 
-These examples illustrate three common ways to update a page:
+It’s tempting to call the three responses three different architectures.
+Try separating two decisions instead.
 
-- In the **multi-page application (MPA)**, each navigation loads a complete document.
-- In the **hypermedia-driven application (HDA)**, the server supplies the view and its available actions as HTML :citep[gross2022hda].
-- In the **single-page application (SPA)**, browser code decides how to present the event data and what actions to offer.
+**Does the browser navigate to another document?**
+In a multi-page application (MPA), the browser loads a new document as you navigate.
+A single-page application (SPA) can update the current document as you move between views.
+Both the HTML fragment and the JSON event let Maya stay on the same page.
+
+**Who tells Maya what she can do next?**
+In a hypermedia-driven application (HDA), the representation includes controls such as links and forms that describe the available actions :citep[gross2022hda].
+The server can include a **Finish** form in a full page or in a fragment.
+If the server sends only a record saying `active`, browser code needs its own rule connecting that state to **Finish**.
+JSON can also carry links and descriptions of actions.
 
 % Web edition only
 The demo uses the original two events.
@@ -201,6 +236,36 @@ What work would you need to count before concluding that the smallest response a
 You can’t always identify the architecture by watching the screen.
 Both partial updates could look identical, and a hypermedia-driven application can use scripts for local interactions :citep[gross2022hypermediascripting].
 Look at the response and ask who decides what the next view contains.
+
+### Field note — How I rediscovered hypermedia
+
+During my doctoral research, I spent a lot of time thinking about when and where to render a page.
+With islands architecture, I could give one part of a page interactive behavior while leaving the surrounding HTML alone :citep[vepsalainen2025islands].
+
+A private conversation with Delaney Gillilan, the author of [Datastar](https://data-star.dev/), changed my perspective on web architecture completely.
+What struck me about his work was how little I needed in the end.
+I began to wonder whether islands had been a stepping stone for me.
+The ability to update one part of a page independently was already implicit in the way I could use hypermedia.
+
+I still think we overlook hypermedia too often, a point I explore in the preprint _Revisiting Hypermedia_ :citep[vepsalainen2026revisiting].
+I wouldn’t want to wait for a server to tell me where to draw each point in a pen stroke.
+But why should I have to teach the browser the tracker’s workflow just to show Maya the next available action?
+
+### How far can you take server-driven updates?
+
+Suppose the feed changes dozens of times a second.
+Would a stream of HTML fragments cost more to deliver than a stream of JSON records?
+What would you measure after enabling compression?
+
+In a master’s thesis I advised, :citet[ait2026hypermedia] compared Datastar, Hotwire and htmx implementations with an SPA in a high-frequency streaming experiment.
+Under low to moderate load the implementations performed similarly, and the compressed HTML payloads were close in size to the compressed JSON.
+Client-side rendering costs also varied among the hypermedia implementations.
+
+In the one-way broadcast stress test, both Datastar and the SPA passed the 2,000-client step.
+At 3,000 clients, both failed the connection-error criterion.
+The SPA kept more connections open, but the interval between messages had already started to exceed the study’s 500 ms threshold.
+Think back to [Chapter 3’s dashboard](/chapters/benchmarking/#which-requests-counted).
+If your readers need timely updates, what would you miss by counting open connections alone?
 
 ### Who builds the first page?
 
@@ -215,11 +280,6 @@ For a help page explaining how to start a task, why repeat the same rendering wo
 You could generate the HTML when publishing the site (**static site generation**, SSG).
 If the instructions change often, you could regenerate individual pages after publication (**incremental static regeneration**, ISR).
 How long could readers safely use the previous instructions?
-
-_First Principles of the Web_ uses XSLT, a language for transforming XML, to turn selected data into a document.
-Chrome 158 disables its built-in XSLT processor by default, with temporary exceptions.
-A server can still run the stylesheet and send the resulting HTML to the browser.
-Which work moves to the server, and which work does the browser still do? [The author's discussion of browser support](https://firstprinciplesoftheweb.org/ch09-the-mismatches.html#mismatch-three-the-abandoned-seam) · [Chrome's migration guide](https://developer.chrome.com/docs/web-platform/deprecating-xslt)
 
 ### What does a feed link reproduce?
 
@@ -262,13 +322,19 @@ If you allow a larger download to make the editor available sooner, who will che
 
 [Appendix B](/appendices/advanced-web-boundaries/#activate-delivered-interfaces) compares ways to make delivered HTML interactive and shows how to inspect a real build.
 
-## Data limits how freely responsibility can move
+## Where should state live?
 
-Compute and representations can often be duplicated or replaced more easily than authoritative data.
-Identify the **[authoritative state](/concepts/#state-authority)** for each domain outcome and the boundary that owns it.
-The book also uses state authority for this ownership question; it is separate from a caller's authorization to request a change.
-A read may be served from a replica or cache, but concurrent writes still need a rule for which result becomes true.
-Moving execution closer to users without deciding where authority lives can exchange network latency for inconsistent state, complex conflict resolution, or a longer path to the real owner.
+::label[data-limits-how-freely-responsibility-can-move]
+
+Maya and Lee open the same task while it’s waiting to start.
+Both see a **Start** button.
+Both click it.
+Suppose the team allows only one person to claim the task.
+Where can we enforce that rule?
+
+**Authorization** tells us whether each person may try to start the task.
+Even if both have permission, the [authoritative state](/concepts/#state-authority) must settle which attempt succeeded.
+Each browser could disable its own button and still let both requests through.
 
 For the event tracker, raw events, current work-item state, and derived summaries have different roles.
 Raw events may support replay or audit, current state must preserve workflow [invariants](/concepts/#invariant), and summaries can often be rebuilt or temporarily stale.
@@ -282,20 +348,15 @@ Recomputing it must not repeat external effects such as notifications, and new e
 
 ### Data placement follows authority and access
 
-An origin-centered application can keep its primary database close to the application server and pay one predictable network cost for most operations.
-Cloud services make storage independently provisioned and managed, and they make replicas, object stores, queues, and analytical systems easier to combine.
-Edge execution makes the remaining distance more visible: code may run near a consumer while the authoritative write still has to cross a region or continent.
+Suppose every transition affects one item in one workspace.
+You could keep the item, its history and the retry receipts together, close to the code that commits the transition.
+Large screenshots attached to the item could live in object storage.
+Would a delay fetching a screenshot need to hold up a claim on the task?
 
-Choose a data shape from the behavior that must remain correct and the access path that must remain efficient.
-A relational database can enforce relationships between records.
-A document might group one item’s title, status and version so you can change them together, leaving its growing history in a separate log.
-A key-value store can retrieve a receipt by key, and object storage can hold large attachments.
-These are composable roles rather than stages of progress.
-One application may use a relational source of truth, object storage for attachments, and a derived search index without giving all three equal authority.
-
-Distribution makes four distinctions especially important: authoritative versus derived data, reads versus writes, transactional versus analytical work, and current state versus retained history.
-Replicating a read path may reduce latency without changing write authority.
-Partitioning can increase capacity or isolation, but then the partition key determines which queries and [transactions](/concepts/#transaction) remain local.
+If one database reaches its limit, you might partition the records by workspace.
+The records needed to start a task would still be together.
+What happens to the cost of a feed that combines activity from every workspace?
+An extra copy organized for that read can help, provided readers know how far behind it may be.
 
 ### Stateless requests still depend on state
 
@@ -309,9 +370,19 @@ For `POST start(K)`, our tracker commits the [idempotency key](/concepts/#idempo
 
 ### Transactions preserve invariants across failure and concurrency
 
-A transaction groups operations that must commit together and defines how concurrent work may interact.
-For the event tracker, a successful lifecycle transition must update current state and append its activity event without allowing either write to escape alone.
-The deployed database's constraints, isolation level, acknowledgment point, and failure model determine the actual guarantee.
+Suppose both handlers read `waiting` and then each writes `active` followed by a start event.
+Even if each pair of writes commits together, what prevents two start events?
+
+One implementation uses a conditional update inside a [transaction](/concepts/#transaction): claim the item only if it’s still waiting.
+Only the handler that changes the row may append the start event.
+If appending the event fails, roll back the claim too.
+For example, [PostgreSQL at Read Committed isolation](https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED) rechecks the condition after a competing update commits.
+The second handler changes zero rows and can report that the task is already taken.
+Other isolation policies can abort a conflicting transaction, so check how your database reports the conflict.
+
+Try two simultaneous starts with **different** operation keys.
+Then repeat the winning request with **the same** key.
+The first experiment tests the claim rule; the second tests retry safety.
 
 [Appendix B](/appendices/advanced-web-boundaries/#preserve-durable-invariants-with-transactions) develops ACID, concurrent transitions, and the transaction lab.
 
@@ -321,12 +392,14 @@ You can [give each outcome a distinct type](/appendices/advanced-web-boundaries/
 The transaction still has to keep the stored state and history consistent.
 ::label[model-valid-data-combinations]
 
-## Caching coordinates controlled copies
+## When can we reuse previous work?
 
-Caching began as a central content-delivery technique, but its architectural reach is wider than the CDN.
-A browser can keep a private response, a shared intermediary can reuse an HTTP representation, an application can retain a computed result, and a data system can expose a replica or materialized view.
-Each case creates a controlled copy whose identity, lifetime, and relationship to authority must be defined.
-For each layer in :ref[table:web-cache-layers], who decides when to replace the copy?
+::label[caching-coordinates-controlled-copies]
+
+Maya wins the claim.
+She sees **Finish**, but Lee still sees **Start**.
+The transaction can be correct even though the two screens disagree.
+Which copy in :ref[table:web-cache-layers] could explain what Lee sees, and how would you check?
 
 | Cache location       | Copy being reused                            | Main benefit                         | Main correctness question                                      |
 | -------------------- | -------------------------------------------- | ------------------------------------ | -------------------------------------------------------------- |
@@ -335,45 +408,29 @@ For each layer in :ref[table:web-cache-layers], who decides when to replace the 
 | Application          | A query, computation, or assembled view      | Avoids repeated service or data work | What invalidates it, and can callers accept bounded staleness? |
 | Data layer           | An asynchronous replica or scheduled summary | Moves or accelerates read work       | How far may it lag behind the authoritative write path?        |
 
-::caption[Caching layers as controlled copies of authoritative or derived state.]
+::caption[The book’s comparison of reusable copies, from HTTP caches to derived data.]
 ::label[table:web-cache-layers]
 
-An ordinary SQLite index changes in the transaction that updates the item.
-A summary refreshed nightly can still show yesterday’s count after that commit.
+A replica can lag even when every HTTP cache is empty.
+Conversely, an up-to-date database can sit behind a cache serving an earlier result.
+Ask when each copy was produced, who may reuse it and what makes it refresh.
 
 ### HTTP cache control is application policy
 
-An HTTP cache can avoid an origin request, reduce transferred bytes, and hide network latency only when reuse is correct for the response and its consumers.
-When the application depends on a particular storage or freshness policy, express it in the response.
-Without an explicit freshness lifetime, a cache may estimate one for eligible responses under [RFC 9111 §4.2.2](https://httpwg.org/specs/rfc9111.html#heuristic.freshness).
-Validators are optional: if a stored response needs validation but has neither an `ETag` nor a `Last-Modified` value, the cache may need to fetch the full response again.
+Suppose the tracker publishes a public count of active tasks.
+Every visitor may see the same count, so a shared cache can answer many requests from one response.
+Maya’s private dashboard also includes tasks only she can see.
+What would happen if the cache used the URL alone to select a dashboard for Lee?
 
-The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) defines the core directives and freshness model:
+Under [HTTP caching rules](https://httpwg.org/specs/rfc9111.html), `Cache-Control: private, max-age=5` lets a private cache reuse a matching response while its age is under five seconds.
+It prevents a shared cache from storing that response.
+Those five seconds concern the age of the response.
+How old was the count when the server put it in the response?
 
-- `public` permits storage by shared caches, while `private` limits a response to private caches.
-- `max-age` sets the freshness lifetime.
-  For shared caches, [`s-maxage`](https://httpwg.org/specs/rfc9111.html#cache-response-directive.s-maxage) overrides `max-age` and requires successful validation before a stale response can be reused.
-- `no-cache` still permits storage, but the stored response has to be validated before reuse.
-- `no-store` prohibits both private and shared caches from storing the response or using it to satisfy another request.
-- `must-revalidate` prevents reuse of a stale response without successful validation.
-- `Vary` makes selected request headers part of response selection.
-  This can protect correctness, but every varying dimension can fragment the cache.
-
-The cache key must distinguish requests whose responses or required processing differ.
-Query parameters can fragment reuse even when they only describe a campaign, but ignoring an authorization or content-selection parameter can make reuse incorrect.
-[Appendix B](/appendices/advanced-web-boundaries/#query-parameters-and-cache-identity) develops the optional `No-Vary-Search` mechanism and its limits.
-
-Validators avoid retransmitting an unchanged body.
-An origin can attach an `ETag`; once the stored response needs validation, a cache sends that value through `If-None-Match`.
-Consider a `GET` that would otherwise return `200 OK`, with a list of entity tags in [`If-None-Match`](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) as its only condition.
-The origin uses weak comparison: `W/"v7"` matches `"v7"` even though the two representations need not be byte-for-byte identical.
-If the current tag matches a listed tag, the origin returns `304 Not Modified` without the body.
-If none matches, it returns `200 OK` with the current body.
-An access denial still takes precedence, even if the tag matches.
-
-The [`stale-while-revalidate`](https://httpwg.org/specs/rfc5861.html) extension moves latency again: a cache may immediately serve a stale response for a bounded period while validating it in the background.
-That can be appropriate for a public activity summary, but not for every response.
-Personalization, authorization, invalidation, and the cache key are correctness and security decisions rather than deployment details.
+A cache can also ask whether its copy is still current.
+With a matching validator, the origin can answer `304 Not Modified` and save the transfer of the body.
+The round trip still costs time.
+See Appendix B for [choosing cache keys](/appendices/advanced-web-boundaries/#query-parameters-and-cache-identity) and [interpreting cache directives and validators](/appendices/advanced-web-boundaries/#http-cache-directives-and-validators).
 
 ### Cache decision lab
 
@@ -408,12 +465,108 @@ Cache behavior should be tested at the deployed boundary because application cod
 A framework, reverse proxy, CDN, browser, or hosting platform may add, remove, or reinterpret cache metadata.
 Record the final response headers, cache status, `Age`, and origin traffic rather than assuming the source-code declaration is the complete policy.
 
-## Architecture is maintained as responsibility moves
+### How fresh is the activity summary?
 
-Throwaway code, piecemeal growth, and pressure to keep a system working can gradually blur its structure :citep[foote1997mud].
-Adding services, edge functions, browser state, or caches creates more responsibilities to keep coherent.
-Record their owners, revisit temporary shortcuts, and reorganize code when several unrelated change reasons accumulate together.
-Architecture notes and a [decision log](/concepts/#decision-log) preserve those choices for later contributors.
+Suppose the public count stood at three before Maya started the fourth task.
+The team promises that every read started at the same edge location at least five seconds after Maya receives confirmation will show four, assuming no further changes.
+Which of these observations would break the promise?
+
+1. Lee sends a request at four seconds and receives three at six seconds.
+2. Lee sees four at four seconds, then sends a new request at six seconds and receives three.
+
+The first request started before the deadline.
+The second case violates the promise even though Lee saw the update early.
+Seeing four once tells us when the change first became visible to Lee in our sample.
+It tells us little about the next read.
+
+Two related session guarantees help us ask more precise questions :citep[terry1994session].
+**Read your writes** would let Maya see the effect of her own successful start on subsequent reads in her session.
+**Monotonic reads** would keep Lee’s session from going back to a version older than one it had already observed.
+Neither sets a five-second deadline for a new reader.
+If someone finishes a task, the count can legitimately fall to three again.
+Compare versions or event IDs as well as counts.
+
+To investigate, first check Maya’s item in the authoritative store.
+Compare the version used to compute the summary at the origin with the one the edge served.
+If the origin itself is behind, what would shortening the edge cache lifetime achieve?
+
+For each trial, warm the edge with the old count and start the timer when Maya receives confirmation.
+Record the start time and result of each read over the next 30 seconds.
+Check every sampled read from five seconds onward and report the sampling interval.
+The samples can expose a violation but leave gaps between observations.
+If you change the policy, measure how many more requests reach the database under the same schedule.
+
+## How does architecture shape agent-assisted development?
+
+An agent might use the tracker on Maya’s behalf.
+Another agent might implement the next change to the tracker.
+What can each learn from the way we express the workflow?
+
+### What can an agent discover from the page?
+
+Give an agent the task “Finish the item I started.”
+If it receives only `{"status":"active"}`, where would it find the address, method and inputs for the next request?
+A labelled **Finish** form can supply all three.
+If the item is already complete, the server can leave the form out.
+
+In a position paper, :citet[vepsalainen2026affordances] propose exposing the actions available in the current state through hypermedia controls that people and agents can share.
+You could test that proposal by changing the address of the handler while keeping the form’s meaning intact.
+Can the agent still finish the right task without new instructions?
+
+The form may already be out of date by the time the agent submits it.
+The server must still check permission and the current state.
+An authorized agent can also make many more requests than a person clicking through the same feed.
+[Appendix B](/appendices/advanced-web-boundaries/#automated-consumers-change-demand-and-exposure) examines quotas and crawler policy.
+::label[automated-consumers-change-demand-and-exposure]
+
+### Field note — Designing architecture for agents
+
+I believe we should deliberately design software architectures for coding agents.
+The better the primitives I can give an agent, the fewer ways it has to get things wrong.
+That’s one reason I’m interested in strong type systems and in proving properties of the systems we build.
+
+For example, I’d like the compiler to tell an agent that a form refers to a handler it just removed.
+I’d still want to check what happens when two people submit that form at once.
+And I could get both checks to pass while building a workflow that makes no sense to the team using it.
+
+### Which mistakes can the tools catch?
+
+In their preprint on Backend-driven Reactive Hypermedia Controls (BRHC), :citet[carvalho2026brhc] describe a domain-specific language embedded in Kotlin for building HTML with typed Datastar controls.
+Instead of spelling a handler’s URL in a string, the developer can refer to the handler function.
+The template can also refer directly to a variable representing a reactive value, called a _signal_.
+A missing reference can then surface during compilation.
+
+Suppose a coding agent connects **Finish** to an existing handler with a compatible type but the wrong behavior.
+What would catch that error?
+Run the action in the browser, check the resulting item and inspect the event history.
+Ask Maya whether the outcome matches what she expected.
+
+The paper demonstrates the approach through interaction patterns and a Petclinic case study.
+Whether these primitives help coding agents make fewer mistakes is a further question.
+You could compare the same change with string-based and typed bindings, then use [Chapter 3’s evaluation approach](/chapters/benchmarking/#observe-the-agentic-workflow-too) to count accepted changes, retries and review effort.
+
+## How do architectural decisions evolve?
+
+::label[architecture-is-maintained-as-responsibility-moves]
+
+Suppose the team decides to let an owner reopen a finished task.
+An agent adds a **Reopen** button, then finds separate lists of allowed transitions in the form builder, the API handler and the event importer.
+Which one should it trust?
+
+:citet[parnas1972criteria] proposed organizing modules around design decisions they hide from the rest of the system.
+Here, one module could own the transition rules.
+The form builder asks which controls to offer, and the write handler consults the same rules against current state before committing.
+Try the change again.
+How many places now need to know what reopening means?
+
+### Field note — Which architectural decisions I delegate
+
+These days I default to Cloudflare’s edge platform for my own work.
+Within that environment, I let the agent choose storage based on what the application needs.
+
+I rely heavily on Architecture Decision Records (ADRs) to inform subsequent decisions.
+I also tend to benchmark what we’ve built and optimize based on what I observe.
+If I’m revisiting a storage choice, I want to know what led us to it and whether the measurements still support it.
 
 ### Field note — When syntax familiarity stopped deciding the stack
 
@@ -430,72 +583,51 @@ Pick an action in an application you know and follow it from the browser to the 
 Can someone else find that decision from your architecture diagram?
 
 For example, a diagram might show a browser, an API and a database connected by arrows.
-If two people try to start the same task at once, which component prevents both attempts from succeeding?
+Trace Maya’s and Lee’s competing requests on it.
 Point to the check that settles the race and the result each caller sees.
-If the browser simply disables the button after a click, what stops a second browser from submitting the same action?
+Where would you look for the receipt if Maya’s connection dropped?
 
 Compare what you found with the instructions, contracts and decision records in the [project harness](/chapters/scalable-development/#the-project-harness).
 If another team owns a dependency, identify which changes you can make yourself and which require agreement.
 
-File size, fan-in, churn concentration, or a crowded directory can act as structural smoke alarms, but none proves that a split is correct.
-When such a signal fires, inspect whether several authorities or change reasons have accumulated together.
-Consolidate ownership, split responsibilities, or document a justified exception; do not divide a file merely to satisfy a number.
+Temporary shortcuts can accumulate as teams make small changes under pressure :citep[foote1997mud].
+If an agent suggests splitting a large file, ask which future change would become easier.
+Splitting the three copies of the transition rules into three smaller files still leaves three copies.
 
 State which failure or future change the proposed repair should improve, then check its consequences.
 In a review preprint, :citet[ahmad2026architecturaldegradation] distinguish how often a technique for addressing architectural degradation appears in the literature from the evidence that it works.
 Record the repair's cost, later change and review effort, regressions, and whether the original problem returns.
 A lower structural metric alone cannot establish that the repair was worthwhile.
 
-## Architectural dimensions for a web application
+## Evaluate your architecture
 
-Placement, rendering, data, and ownership choices interact along several dimensions.
-Use :ref[table:web-architectural-dimensions] to compare architectures one dimension at a time.
+::label[architectural-dimensions-for-a-web-application]
 
-| Dimension                 | Available choices                                                            | Pressure the choices can address                         | Obligation introduced by the decision                               |
-| ------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
-| Infrastructure ownership  | Owned server, hosted machine, VM, container, function, managed service       | Provisioning speed, utilization, operational capacity    | Provider contracts, quotas, cost visibility, and recovery           |
-| Execution placement       | Build system, browser, origin, cloud region, edge location                   | Latency, elasticity, device capability, or data locality | More boundaries, deployment targets, and partial-failure paths      |
-| Representation rendering  | Build time, request time, incremental regeneration, client time              | Freshness, origin work, delivery speed, personalization  | Invalidation, duplicated logic, activation, and fallback behavior   |
-| Browser interaction       | Document navigation, hypermedia updates, client-managed navigation           | Interaction richness, continuity, client responsiveness  | Client state, compatibility, accessibility, and recovery            |
-| Client activation         | Hydration, progressive hydration, islands, resumability                      | Initial payload and time to useful interaction           | Serialization, loading policy, tooling, and cross-boundary state    |
-| Authoritative state owner | Client-local state, application service, database, event log, external owner | Correctness, offline work, audit, and integration        | Invariants, authorization, retries, and lifecycle                   |
-| Data distribution         | Central store, replicas, partitions, derived views                           | Volume, locality, isolation, and read or write pressure  | Consistency rules, routing, migration, and reconciliation           |
-| Caching and freshness     | Browser, intermediary, application, and data-layer copies                    | Repeated work, transfer, latency, and origin capacity    | Cache identity, freshness, invalidation, privacy, and observability |
-| Consumer contract         | HTML and forms, resource HTTP, hypermedia, GraphQL, RPC, events              | Independent evolution and different consumer needs       | Compatibility, idempotency, rate limits, and bounded authority      |
-| Operational ownership     | One team and machine through multiple teams, providers, and regions          | Organizational scale and specialized capability          | Explicit ownership, signals, incident paths, and decision records   |
+Pick a decision from your own application.
+Use :ref[table:web-architectural-dimensions] to find a check that could persuade you to reconsider it.
 
-::caption[Architectural dimensions to examine when designing or comparing web applications.]
+| Decision                                    | Expected benefit                        | What could challenge the decision?                                             |
+| ------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
+| Serve instructions from the edge            | Distant readers wait less               | Compare time to readable text from two locations.                              |
+| Append only the latest event in the browser | Send less data                          | Does a comment added in another browser appear when Maya starts the task?      |
+| Store a receipt with each claim             | A retry can recover a lost reply        | Count the events after dropping the reply and retrying through another server. |
+| Cache the public count                      | Reduce database reads                   | Compare origin traffic and the age of the versions readers see.                |
+| Centralize transition rules                 | Make a workflow change easier to review | Which rules still need separate edits in the form, handler and importer?       |
+
+::caption[The book’s examples of architectural decisions and checks on their consequences.]
 ::label[table:web-architectural-dimensions]
 
-## How fresh is the activity summary?
+Consider the cached count.
+An [ADR](/concepts/#decision-log) might record that the team chose a shared cache over computing the count on every read to reduce database load.
+The team agreed to reconsider if any read started five seconds or more after confirmation still returned the old version.
+Lee’s second observation gives them a reason to reopen that decision.
+What would you measure before choosing between a shorter lifetime, explicit invalidation and removing the cache?
 
-Suppose a team caches a workspace summary at the edge to reduce repeated database reads.
-With no other changes to the workspace, they predict that every read started at that edge location five seconds or more after the write is acknowledged will include the newly started item.
-
-One teammate opens the summary and sees three active items.
-Another starts a fourth.
-The team starts a timer on receipt of the write acknowledgment.
-At six seconds the reader sends a request to the same edge location and gets three.
-Before changing the cache lifetime, how would you tell whether the fourth item was ever stored or whether the summary is behind?
-
-The team reads the item from the authoritative database: it is active.
-The read they started at six seconds missed the target.
-A read sent at four seconds and answered at six would fall outside this promise.
-That pair of observations does not yet tell the team whether the edge reused an old response or received an old count from upstream.
-If the origin already returns four and the edge is still serving its earlier response, a shorter cache lifetime is worth testing.
-On the next trial, warm the edge cache with the old count again.
-Start the timer when the write is acknowledged and record the start time and result of each read for the next 30 seconds.
-Suppose a read at four seconds returns four, but one at six seconds returns three.
-The first read shows that the update was visible early.
-The second still violates the freshness target.
-Check every sampled read from five seconds onward and report the sampling interval.
-Those observations cannot rule out stale responses between samples.
-Measure how many more requests reach the database under the same read schedule.
-
-## Project artifact
+### Project artifact
 
 Think back to the class discussion of your first tracker (A).
 Which architectural decision would you revisit in your second build (B)?
+If an agent suggested it, which alternative did your team consider and why did you accept its suggestion?
 Use the [ownership card](/project/procedures/#ownership-card) to connect the decision to the code, the state it changes and the promise it makes to callers.
 Predict what will happen under pressure and [check the prediction](/project/challenge/#apply-runtime-pressure).
 Link your hypothesis, ownership card and observed result from B’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
@@ -504,12 +636,19 @@ The Lecture 4 note in the [course diary starter](/diary/) lets you try the [book
 
 ## Summary
 
-To understand an architecture, follow a request.
-Who makes it, what representation travels between components, where does the work run and which component has authority to settle the result?
+You can publish the instructions in advance.
+You can even prepare the **Start** form before Maya opens the tracker.
+Whether she can still claim the task depends on what happens between opening the page and committing the change.
+What Lee sees next depends on which copy answers his request.
 
-A stable [application contract](/concepts/#contract) lets you move work without forcing every consumer to change with it.
-Moving rendering closer to the reader can still leave a long wait for data.
-Caching the result can save that trip, but then you need to decide how old a copy may be and how it gets refreshed.
+Use holotypes to identify what each part of an application needs.
+Trace a write and the read that follows it before moving work between the browser, edge and server.
+Check the result under the pressure that motivated the move.
 
-Before moving work, trace a write and the read that follows it.
-Can you explain when the writer gets confirmation and when another reader can see the change?
+The controls you expose help people and agents discover what they can do.
+The primitives you give developers and coding agents determine which mistakes their tools can catch.
+Record what you expect the architecture to achieve and what evidence would make you change it.
+
+## References
+
+::bibliography[]

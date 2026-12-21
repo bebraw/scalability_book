@@ -537,6 +537,32 @@ An ignored parameter also cannot be relied on to bypass the cache for debugging.
 As of October 2026, the [HTTP Working Group specification](https://httpwg.org/http-extensions/draft-ietf-httpbis-no-vary-search.html) remains a draft: verify syntax and behavior in the target caches before relying on it.
 Harry Roberts's [practical introduction](https://csswizardry.com/2026/05/better-browser-caching-with-no-vary-search/) develops the campaign-URL example further.
 
+### HTTP cache directives and validators
+
+When checking [the tracker’s cache policy](/chapters/architecture/#http-cache-control-is-application-policy), inspect the response that actually reaches each cache.
+The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) distinguishes permission to store a response from permission to reuse it:
+
+- `public` explicitly permits shared caching.
+  An unqualified `private` limits storage to private caches.
+- `max-age` sets the freshness lifetime.
+  For shared caches, [`s-maxage`](https://httpwg.org/specs/rfc9111.html#cache-response-directive.s-maxage) overrides `max-age` and requires successful validation before stale reuse.
+- `no-cache` permits storage but requires successful validation before reuse.
+- `no-store` prohibits storing the response or using it to satisfy another request.
+- `must-revalidate` prevents reuse of a stale response without successful validation.
+
+Without an explicit lifetime, a cache may [estimate freshness](https://httpwg.org/specs/rfc9111.html#heuristic.freshness) for eligible responses.
+The [`stale-while-revalidate`](https://httpwg.org/specs/rfc5861.html) extension can allow a cache to serve a stale response for a bounded period while checking for changes in the background.
+`Vary` names request headers that affect selection of a stored response.
+Each additional distinction can reduce reuse.
+
+Suppose the origin includes `ETag: "v7"` with a summary.
+To validate that copy, the cache can send `If-None-Match: "v7"`.
+For an otherwise successful `GET` with [this single condition](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2), the origin uses weak comparison: `W/"v7"` matches `"v7"` even if the bodies differ byte for byte.
+A match yields `304 Not Modified` without the body.
+A mismatch yields `200 OK` with the current body.
+An access denial takes precedence over a matching tag.
+If neither an `ETag` nor a `Last-Modified` validator is available, the cache may have to fetch the full response again.
+
 ## Use the boundary that matches the risk
 
 Start with a failure you need to prevent.
