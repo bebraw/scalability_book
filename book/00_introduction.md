@@ -2,33 +2,45 @@
 
 _Architecture, measurement, scaling pressure, and agentic workflows_
 
-When you open your team's activity feed on Monday morning, you want to know what changed since Friday.
-You still want a quick, accurate answer when the feed holds a year of history.
-To keep it fast, a developer might cache the latest 20 entries.
+We often take [scalability](/concepts/#scalability) for granted when we use web applications.
+When a service works well, we rarely stop to wonder how many other people are using it at the same time or what it takes to serve them all.
 
-Now suppose the team wants completions above starts within those same 20 entries.
-A developer can change the query and still leave readers looking at entries in the old order.
-The same cache that made the feed fast has made it harder to change.
+A fast fiber connection at home can hide how much data a page downloads.
+Try opening the same page on a train where the connection comes and goes.
+You may find yourself waiting for a long time just to read a few lines of text.
+How much of that data did you need?
+And how much does it cost the service to send it a million times?
 
-This book studies [scalability](/concepts/#scalability) in two connected systems.
-The application has to keep serving its readers as the history grows.
-The people and agents who develop it need tools and practices that let them change a rule and check what readers see, even as the design grows more complex.
+There’s another side to scalability that we seldom see as users.
+As an application grows, how easy is it for the people developing it to understand and change it?
+In the past few years, we’ve begun to delegate more programming tasks to [coding agents](/concepts/#agent).
+Even when that lets us build an application faster, we still have to understand what we’ve built well enough to maintain it.
+
+In this book you’ll explore both sides of scalable web development.
+You’ll work with coding agents, measure how applications behave as demand grows and compare what it takes to change them.
+Practices for working with agents are still taking shape.
+By the end, I hope you’ll have formed your own ideas about what it takes to keep a web application running and evolving over the years.
+
+## Why this book now
+
+If I had written this book a few years ago, I would have focused on web technologies.
+Coding agents changed that.
+An agent can implement a feature, leaving the developer to decide what it should do, where it belongs, and whether the result is fit to maintain.
+An agent can also be a user of that feature, reaching it through a browser, an API, or a tool.
+
+Suppose it’s Monday morning and you open your team’s activity feed to see what changed since Friday.
+To keep the feed fast as the history grows, a developer has cached the latest 20 entries.
+Now the team wants to see completed tasks above newly started ones within those same 20 entries.
+Your coding agent changes the query, but your browser test still finds a start above a completion.
+Is the query wrong, or are you seeing a cached copy?
+
+You decide whether to give the agent the failing page and cache logs for another attempt or pause for a person's decision.
+The same questions recur when several agents work on a change that someone must review and accept.
 
 > **Sustainability angle**
 >
 > Serving a quick, accurate feed takes computation, storage, and network traffic.
 > As demand grows, how much of each does it take to serve one useful result?
-
-## Why this book now
-
-If I had written this book a few years ago, I would have focused on web technologies.
-[Coding agents](/concepts/#agent) changed that.
-An agent can implement a feature, leaving the developer to decide what it should do, where it belongs, and whether the result is fit to maintain.
-An agent can also be a user of that feature, reaching it through a browser, an API, or a tool.
-
-Suppose the coding agent changes the query and your browser test still finds a start above a completion.
-You decide whether to give the agent the failing page and cache logs for another attempt or pause for a person's decision.
-The same questions recur when several agents work on a change that someone must review and accept.
 
 While developing this book, I built projects whose complexity would previously have kept me from attempting them.
 With [Slideotter](/case-studies/slideotter/), I could generate and export slide decks before I knew which authoring workflow was worth pursuing.
