@@ -49,11 +49,14 @@ Keep individual comments private.
 | Reliable contribution and shared ownership |      3 | Commitments, review and acceptance supported by project history and peer reports        |
 | **Assessment subtotal**                    | **12** | Use [solo equivalents](../specifications/solo.md#individual-assessment) where approved. |
 
-For each of Lectures 1–9, record **entry submitted** separately from the three available points: participation, concrete idea and connection to evidence or a decision (one each).
-A submitted zero-point entry counts.
-Attendance alone does not count as an entry.
+For each of Lectures 1–9, award up to one point each for participation, a concrete idea and a connection to evidence or a decision.
+**Count a lecture toward the seven-entry minimum only if the diary earns a point for the idea, the connection or both.**
+A zero-point entry does not count, even if the student earned the participation point.
 Count each lecture once across all portfolios.
 Lecture 10 can inform self-assessment.
+
+**Before grading:** The published rubric currently counts submitted zero-point entries.
+Align the published rule and the gradebook with this guide before applying the new minimum.
 
 ## MyCourses gradebook setup
 
@@ -63,13 +66,13 @@ Keep calculated totals hidden until all expected work is marked and approved exc
 Leave unmarked work pending.
 A formula can treat a blank as zero.
 
-| Suggested IDs     | Enter once                                           | Use                                                     |
-| ----------------- | ---------------------------------------------------- | ------------------------------------------------------- |
-| `A`, `B`, `C`     | Raw project marks, each out of 30                    | Apply the same mark to the team members for that phase. |
-| `IA`, `IB`, `IC`  | Private assessments, each out of 12                  | Individual points                                       |
-| `L1` through `L9` | Lecture points, each out of 3                        | Individual points                                       |
-| `D1` through `D9` | Entry submitted: 1 or 0                              | Count only; exclude from earned points.                 |
-| `PA`, `PB`, `PC`  | Confirmed deductions per student and phase, each 0–6 | Subtract once from course points.                       |
+| Suggested IDs     | Enter once                                           | Use                                                        |
+| ----------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
+| `A`, `B`, `C`     | Raw project marks, each out of 30                    | Apply the same mark to the team members for that phase.    |
+| `IA`, `IB`, `IC`  | Private assessments, each out of 12                  | Individual points                                          |
+| `L1` through `L9` | Lecture points, each out of 3                        | Individual points                                          |
+| `D1` through `D9` | Diary earned at least one point: 1 or 0              | Exclude participation and use this flag for counting only. |
+| `PA`, `PB`, `PC`  | Confirmed deductions per student and phase, each 0–6 | Subtract once from course points.                          |
 
 For each late hand-in, use the effective deadline including approved extensions.
 Deduct two points per started 24 hours.
@@ -107,8 +110,10 @@ Check the student view for privacy and confirm the group mark reaches every inte
 
 | Case                                                                                            | Expected result                                                     |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| All projects at least 10, seven entries, 76 points after deductions                             | Fail; below 50%                                                     |
-| Same conditions, 77 points, one submitted entry earned zero                                     | Grade 1                                                             |
+| All projects at least 10, seven qualifying entries, 76 points after deductions                  | Fail; below 50%                                                     |
+| Same conditions, 77 points and seven qualifying entries                                         | Grade 1                                                             |
+| Seven entries submitted, six earn diary points and the seventh earns only participation         | Fail; six qualifying entries                                        |
+| Seven entries each earn one diary point, all projects at least 10 and 77 points overall         | Grade 1 even if the student missed those live sessions              |
 | 120 points, six entries                                                                         | Fail; diary minimum                                                 |
 | 120 points, nine entries, B scored 9                                                            | Fail; project minimum                                               |
 | A scored 10, its team review was 26 hours late and the student’s portfolio was three hours late | A still meets its minimum; deduct six course points for that phase. |
