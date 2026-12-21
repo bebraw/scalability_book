@@ -47,16 +47,9 @@ Practise explaining and changing the code yourself.
 
 ::label[personal-notes-and-learning-diaries]
 
-Keep your diary private and outside the group repository.
-The [Obsidian starter](/diary/) includes a question for each lecture.
-You can also use another Markdown editor.
-
-**Submit diary entries as text only.** A few sentences in your own words can be enough.
-Describe one idea, failure or trade-off from the lecture and connect it to project evidence, an earlier assumption or a decision you would revisit.
-
-Label each entry by lecture.
-Include entries for **at least seven of the nine lectures** across your three portfolios.
-See the [learning-diary criteria](grading.md#participation-and-learning-diary-3-points-per-lecture) and the [diary guide](/diary/#prepare-material-for-your-portfolio).
+Keep a private text diary.
+Connect one idea from each lecture to something you observed or a decision you would revisit.
+The [learning diary guide](learning_diary.md) shows a worked example, explains which entries count and walks you through submission.
 
 ## Submissions and assessment
 

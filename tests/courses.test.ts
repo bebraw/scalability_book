@@ -17,6 +17,7 @@ import {
 import {
   phases,
   legacyRubricVersion,
+  submittedDiaryRubric,
   rubricVersion,
   calculateResult,
   csvCell,
@@ -41,6 +42,8 @@ const before = "2026-01-01T00:00:00.000Z",
   after = "2026-01-08T00:00:00.000Z";
 const projectScores = [6, 4, 5, 3, 2, 4, 4, 2];
 const individualScores = [1, 1, 1, 1, 1, 1, 0, 0, 0, 2, 1, 2, 1];
+// Same total, with writing credit for three lectures rather than two.
+const threeDiaryScores = [1, 1, 1, 1, 1, 0, 0, 1, 0, 2, 1, 2, 1];
 function fixture(t: test.TestContext) {
   const dir = mkdtempSync(path.join(tmpdir(), "course-system-"));
   const stores = localCourseStores(dir);
@@ -586,7 +589,7 @@ test("withdrawal preserves frozen work and history, prevents new assessment, and
       });
       await f.good(`/${id}/individual-grade/${phase}/${user.id}`, "PUT", {
         expected: null,
-        scores: individualScores,
+        scores: phase === "establish" ? threeDiaryScores : individualScores,
         missing: false,
         feedback: "Current private evidence",
         reason: "Assess active student",
@@ -1050,7 +1053,7 @@ test("older pinned rubrics keep their phase minima, arrangements and pending res
   assert.equal(adjusted.available, 150);
   assert.equal(adjusted.status, "pass");
 });
-test("seven distinct submitted diary entries count across phases independently of assessment and attendance points", async (t) => {
+test("seven distinct lectures require writing credit in new runs and submission in v11", async (t) => {
   const f = fixture(t);
   const course = (await f.create()).value;
   const portfolios = phases.map((phase, phaseIndex) => {
@@ -1082,22 +1085,31 @@ test("seven distinct submitted diary entries count across phases independently o
     evidenceRevision: null,
     feedback: "Checked.",
   }));
-  const result = () =>
-    calculateResult(
-      course,
-      alice.id,
-      [],
-      portfolios,
-      projects,
-      individuals,
-      true,
-    );
+  const result = (run = course) =>
+    calculateResult(run, alice.id, [], portfolios, projects, individuals, true);
+  const previous = {
+    ...course,
+    requirements: "2026-12-v11",
+    rubric: submittedDiaryRubric,
+  } as const;
+  assert.equal(result(previous).grade, 1);
+  assert.equal(result().earned, 90);
+  assert.equal(result().grade, 0);
+  for (const index of [0, 2]) {
+    individuals[index]!.scores.splice(0, 9, 0, 1, 1, 0, 1, 0, 0, 0, 1);
+  }
+  // Both writing points for one lecture still count only once.
+  individuals[1]!.scores[0] = 1;
+  assert.equal(result().grade, 0);
+  assert.equal(result().breakdown[1]!.completed, 0);
+  individuals[1]!.scores[0] = 0;
+  individuals[1]!.scores[1] = 1;
   assert.deepEqual(
     result().breakdown.map((p) => p.completed),
     [3, 1, 3],
   );
-  assert.equal(result().earned, 90);
-  assert.equal(result().grade, 1);
+  assert.equal(result().earned, 99);
+  assert.equal(result().grade, 2);
   const seventh = portfolios[1]!.lectures[0]!;
   seventh.idea = "  ";
   seventh.participation = "Attended the lecture.";
@@ -1525,7 +1537,7 @@ test("complete course flow scores once per group, releases privately, exports fi
         "PUT",
         {
           expected: null,
-          scores: individualScores,
+          scores: phase === "establish" ? threeDiaryScores : individualScores,
           feedback: "Corroborated contribution, feedback and lecture evidence",
           missing: false,
           reason: "Initial individual assessment",

@@ -19,13 +19,29 @@ for (const [edition, introduction, guide, guideLink] of [
       // Routing disables the browser cache so the setup page loads its stylesheet again.
       await page.route("**/api/**", (route) => route.continue());
       await page.goto(introduction);
+      if (edition === "current")
+        await page
+          .locator("article")
+          .getByRole("link", { name: "learning diary guide" })
+          .click();
       await page
-        .getByRole("link", { name: "learning-diary criteria", exact: true })
+        .getByRole("link", {
+          name:
+            edition === "current"
+              ? "Assessment rubric"
+              : "learning-diary criteria",
+          exact: true,
+        })
         .click();
       await expect(
         page.locator("#participation-and-learning-diary-3-points-per-lecture"),
       ).toBeInViewport();
       await page.goto(introduction);
+      if (edition === "current")
+        await page
+          .locator("article")
+          .getByRole("link", { name: "learning diary guide" })
+          .click();
       await page
         .getByRole("link", {
           name: guideLink,

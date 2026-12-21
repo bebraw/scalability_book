@@ -13,15 +13,15 @@ Take only the passages and attachments you want course staff to see.
 
 Label entries by course lecture number, from 1 to 9.
 The Obsidian draft also gives each lecture’s position within its phase.
-The current rubric calls for an idea or a connection for seven different lectures across your three portfolios.
-If your run uses an earlier rubric, follow the edition supplied by your instructor. [Assessment rubric](https://scalableweb.dev/project/grading/)
+Use the [learning diary guide](/project/learning-diary/) to check which entries count.
+If your run uses an earlier rubric, follow the edition supplied by your instructor. [Assessment rubric](/project/grading/)
 For participation points, identify your live participation or announced remote equivalent and its evidence.
 Choose one concrete idea, failure, model or trade-off from the entry.
 Which observation, earlier assumption or decision gives that idea meaning in your project?
 
 Submit diary entries as text only.
 You can copy an excerpt from your notes.
-Use source links that staff can open outside your vault. [Portfolio preparation guide](https://scalableweb.dev/diary/#prepare-material-for-your-portfolio)
+Use source links that staff can open outside your vault. [Portfolio preparation guide](/diary/#prepare-material-for-your-portfolio)
 
 ## Look back across the phase
 
@@ -39,7 +39,7 @@ Write a short note for this private portfolio.
 What did you observe, write or decide yourself?
 What did AI suggest, draft or edit, if anything, and what did you check or change?
 One note can cover the phase.
-If you prepared a particular entry differently, identify it in the note or explain beside that entry. [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
+If you prepared a particular entry differently, identify it in the note or explain beside that entry. [Authorship examples](/project/procedures/#authorship)
 
 ## Submit your selections
 

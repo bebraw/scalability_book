@@ -3,7 +3,7 @@
 [Compare overview](Compare%20Overview.md)
 
 Which observation most influenced your choice of architecture and development workflow?
-What change in conditions would make you choose differently? [Reading](https://scalableweb.dev/chapters/recap/)
+What change in conditions would make you choose differently? [Reading](/chapters/recap/)
 
 ## After class · Revisit the cache decision
 
@@ -27,4 +27,4 @@ After writing your answer, open the second prompt.
 If you have [your Lecture 1 entry](../01%20-%20Establish/Lecture%201%20-%20Scalability.md), reopen it now.
 What changed in your choice of measurement or your reasoning?
 
-[Lecture slides (draft)](https://scalableweb.dev/slides/lecture-9/) · [Optional self-study](https://scalableweb.dev/learn/pilot/judgment/)
+[Lecture slides (draft)](/slides/lecture-9/) · [Optional self-study](/learn/pilot/judgment/)

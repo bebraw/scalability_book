@@ -75,6 +75,7 @@ import {
   lectureCriteria,
   emptyPortfolio,
   rubricVersion,
+  usesCourseMinimum,
   individualWorkMinimums,
   adjustmentFor,
   type Phase,
@@ -284,7 +285,7 @@ function resultMarkup(result: Result, student: string) {
   if (result.status === "withdrawn")
     return '<aside class="course-note"><strong>Withdrawn · no final grade</strong><p>Saved evidence and assessment history are retained. This enrollment is excluded from grading and result-release requirements.</p></aside>';
   const course = view!.config.value;
-  const courseWide = course.rubric === rubricVersion;
+  const courseWide = usesCourseMinimum(course.rubric);
   const entries = result.breakdown.reduce(
     (total, row) => total + (row.completed ?? 0),
     0,
@@ -293,7 +294,7 @@ function resultMarkup(result: Result, student: string) {
     adjustmentFor(course, student, phase)?.lectureMinimum ??
     individualWorkMinimums.lectures;
   const requirements = courseWide
-    ? `<strong>Diary entries counted so far: ${entries} of 9.</strong> You need ${minimum} across the course, at least 10/30 on each project and 50% of available points. Self- and peer-assessment earns up to 36 points toward your total.`
+    ? `<strong>Diary entries counted so far: ${entries} of 9.</strong> ${course.rubric === rubricVersion ? "Each entry needs a point for the idea or connection. " : ""}You need ${minimum} across the course, at least 10/30 on each project and 50% of available points. Self- and peer-assessment earns up to 36 points toward your total.`
     : "<strong>Each phase requires</strong> 10 project points, two complete lecture activities, a submitted individual assessment earning 6 points, and 1 contribution point. Approved arrangements appear below.";
   return `<div class="course-result"><div><span class="course-score">${result.earned}<small> / ${result.available}</small></span><p>${result.percentage.toFixed(1)}% · ${result.status === "pending" ? "Assessment pending" : result.status === "fail" ? "Passing requirements unmet" : `Grade ${result.grade}`}</p></div><div><p>${requirements}</p>${result.pending.length ? `<p class="course-muted">Pending: ${e(result.pending.join("; "))}.</p>` : ""}${result.unmet.length ? `<ul class="course-unmet">${result.unmet.map((s) => `<li>${e(s)}</li>`).join("")}</ul>` : ""}</div></div>
   <div class="course-table-scroll" tabindex="0" role="region" aria-label="Scrollable assessment table"><table class="course-table"><caption>Points and mandatory work by phase</caption><thead><tr><th>Phase</th><th>Project /30</th><th>Lecture /9</th><th>${courseWide ? "Diary entries" : "Complete"} /3</th><th>Assessment /12</th><th>Contribution /3</th></tr></thead><tbody>${result.breakdown.map((b) => `<tr><th>${title(b.phase)}${!b.published ? " · unreleased" : ""}</th><td>${b.project ?? "Pending"}</td><td>${b.lecture ?? "Pending"}</td><td>${b.completed ?? "Pending"}</td><td>${b.assessment ?? "Pending"}</td><td>${b.contribution ?? "Pending"}</td></tr>`).join("")}</tbody></table></div>`;
@@ -569,11 +570,13 @@ function portfolio() {
     ),
     p = record?.value ?? emptyPortfolio(phase, student);
   const solo = soloStudent(v.config.value, phase, student);
-  const legacyRequired = v.config.value.rubric !== rubricVersion;
+  const legacyRequired = !usesCourseMinimum(v.config.value.rubric);
   const diaryHint =
-    "textDiary" in requirementsFor(v.config.value)
-      ? "Submit diary entries as text only. Write your idea or connection in the fields below."
-      : "For a lecture to count toward your diary requirement, submit an idea or connection for that lecture. You can also put a reference to your audio or video entry in either field.";
+    v.config.value.rubric === rubricVersion
+      ? `Submit each entry as text. It counts when you earn a point for the idea or connection. <a href="${requirementUrl(requirementsFor(v.config.value).version, "learning-diary")}">Learning diary guide</a>`
+      : "textDiary" in requirementsFor(v.config.value)
+        ? "Submit diary entries as text only. Write your idea or connection in the fields below."
+        : "For a lecture to count toward your diary requirement, submit an idea or connection for that lecture. You can also put a reference to your audio or video entry in either field.";
   const attachments = v.files.filter(
     (f) =>
       f.value.phase === phase &&

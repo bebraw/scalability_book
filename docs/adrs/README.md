@@ -132,6 +132,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-080](implemented/ADR-080-cache-self-study-exports.md)                                          | Reuse signed public self-study and lecture exports across production builds.                                                                                |
 | [ADR-081](implemented/ADR-081-cache-site-transforms.md)                                             | Reuse Markdown, concept layout and PNGs across production builds.                                                                                           |
 | [ADR-082](implemented/ADR-082-review-an-architectural-decision.md)                                  | Use a team’s own ADR to guide each peer review.                                                                                                             |
+| [ADR-083](implemented/ADR-083-count-diary-writing-credit.md)                                        | Require a writing point for each qualifying diary entry in new runs.                                                                                        |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

@@ -3,7 +3,7 @@
 **Status:** Initial task outline; the application is not implemented by this starter.
 
 - Course requirement edition and stable reference: _record the instructor-assigned edition or retained snapshot_.
-- Common contract: <https://scalableweb.dev/project/>.
+- [Common contract](/project/).
 - Run-specific environment and exact configuration reference: _record the published version and actual approved route_.
 - Group or solo project identifier: _fill in_.
 

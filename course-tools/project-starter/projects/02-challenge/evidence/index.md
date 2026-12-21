@@ -1,6 +1,6 @@
 # Challenge evidence index
 
-This is a working scaffold for the existing [common submission bundle](https://scalableweb.dev/project/procedures/#submit-one-evidence-bundle-per-phase) and [Challenge brief](https://scalableweb.dev/project/challenge/).
+This is a working scaffold for the existing [common submission bundle](/project/procedures/#submit-one-evidence-bundle-per-phase) and [Challenge brief](/project/challenge/).
 Fill relevant entries as work happens; do not complete this entire file before starting.
 Link an artifact once and reuse it where useful.
 Placeholders are not evidence, and the assigned course checklist remains authoritative.
@@ -8,7 +8,7 @@ Placeholders are not evidence, and the assigned course checklist remains authori
 **Authorship**
 
 _In a few sentences, say what your team wrote or implemented, what AI contributed and what you checked or changed yourselves.
-If a section or artifact was produced differently, name it here or add a note beside it._ [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
+If a section or artifact was produced differently, name it here or add a note beside it._ [Authorship examples](/project/procedures/#authorship)
 
 ## Setup and provenance
 
@@ -48,7 +48,7 @@ Keep a curated account; an unredacted transcript is not the submission.
 - Operational evidence: _local run or deployment, environment, known defects, and incomplete requirements_.
 - Primary-pressure record: _link the declared pressure, procedure, observations, interpretation, and limits; extend it under the current phase brief_.
 
-Use the [common workload and pressure record](https://scalableweb.dev/project/procedures/#measure-the-application) rather than inventing a different baseline.
+Use the [common workload and pressure record](/project/procedures/#measure-the-application) rather than inventing a different baseline.
 Preserve failed checks and incomplete outcomes.
 
 ## Engineering explanation
@@ -74,7 +74,7 @@ Preserve failed checks and incomplete outcomes.
 ## Engineering session and peer reviews
 
 - Engineering session: _who did what, prediction, challenged assumption, check, acceptance decision and remaining uncertainty_.
-- [Peer review you gave](https://scalableweb.dev/project/procedures/#review-another-team-s-application): _link the frozen revision and your short comparison, including the ADR you chose, supporting evidence and what you learned_.
+- [Peer review you gave](/project/procedures/#review-another-team-s-application): _link the frozen revision and your short comparison, including the ADR you chose, supporting evidence and what you learned_.
 - Review you received and your response: _link both and any follow-up to your ADR_.
 
 Keep private diaries, self/peer assessment, and individual portfolios outside this technical index.
@@ -87,7 +87,7 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 - One bounded correctness or recovery case: _prediction, challenged assumption, actual check and acceptance decision_.
 - Little's Law check: _boundary and consistent observation window; average work in progress L, completion rate λ, time W; whether L ≈ λW is coherent and arrivals/completions sufficiently balanced_.
 - Justified response to a failed assumption or approaching limit: _pattern and its new correctness/failure/operational/recovery obligation; label an unimplemented response as proposed_.
-- [Peer benchmark](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation): _Give both frozen A revisions, the operation, matched data and load, measurement boundary, and any limits on comparison.
+- [Peer benchmark](/project/challenge/#benchmark-an-unfamiliar-implementation): _Give both frozen A revisions, the operation, matched data and load, measurement boundary, and any limits on comparison.
   What did you measure on each?
   Where did the approved agent trace the operation, how did you check its explanation, and what will you take into B?
   Link the results and relevant code or trace here._

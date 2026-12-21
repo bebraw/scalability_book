@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import {
   phases,
   rubricVersion,
+  usesCourseMinimum,
   individualWorkMinimums,
   adjustmentFor,
   availableIndividualPoints,
@@ -134,7 +135,7 @@ function parseAdjustment(
     2000,
     true,
   );
-  if (course.rubric === rubricVersion) {
+  if (usesCourseMinimum(course.rubric)) {
     requireThat(
       a.phase === "course",
       "Set a course-wide diary requirement for this rubric.",
@@ -1277,7 +1278,7 @@ export async function handleCourses(
         body.stage === "draft" || body.stage === "submit",
         "Choose save draft or submit portfolio.",
       );
-      const partialAssessment = course.rubric === rubricVersion;
+      const partialAssessment = usesCourseMinimum(course.rubric);
       const assessmentText = (key: string, label: string) =>
         text(
           partialAssessment ? (data[key] ?? "") : data[key],
@@ -1525,7 +1526,7 @@ export async function handleCourses(
               (entry.mode !== "missing" && entry.participation),
             "Participation points require recorded live or equivalent remote evidence.",
           );
-          if (course.rubric === rubricVersion)
+          if (usesCourseMinimum(course.rubric))
             requireThat(
               hasDiaryEntry(entry) ||
                 (pointScores[i * 3 + 1] === 0 && pointScores[i * 3 + 2] === 0),
@@ -1533,7 +1534,7 @@ export async function handleCourses(
             );
         }
         // Contribution is judged against the project record and corroborating sources.
-        if (course.rubric === rubricVersion)
+        if (usesCourseMinimum(course.rubric))
           requireThat(
             hasAssessmentEvidence(portfolio) ||
               pointScores.slice(9, 12).every((score) => score === 0),

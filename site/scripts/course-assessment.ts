@@ -3,7 +3,7 @@ import {
   availableIndividualPoints,
   individualWorkMinimums,
   phases,
-  rubricVersion,
+  usesCourseMinimum,
   title,
   type Adjustment,
   type Course,
@@ -22,7 +22,7 @@ export function arrangementSummary(a: Adjustment | CourseAdjustment) {
 
 export function arrangementForm(course: Course, student: string, phase: Phase) {
   const a = adjustmentFor(course, student, phase);
-  const courseWide = course.rubric === rubricVersion;
+  const courseWide = usesCourseMinimum(course.rubric);
   const inputs = courseWide
     ? input(
         "lectureMinimum",
@@ -84,7 +84,7 @@ export function arrangementPayload(
     reason: val("reason"),
     lectureMinimum: Number(val("lectureMinimum")),
   };
-  if (course.rubric === rubricVersion)
+  if (usesCourseMinimum(course.rubric))
     return {
       ...common,
       phase: "course",

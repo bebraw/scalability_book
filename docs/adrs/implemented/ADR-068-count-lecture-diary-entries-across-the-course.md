@@ -4,6 +4,8 @@
 
 **Date:** 2026-11-26
 
+The submission-only counting rule is superseded by [ADR-083](ADR-083-count-diary-writing-credit.md) for new runs.
+
 ## Context and trigger
 
 When reviewing the welcome slides, the instructor found that a single weak phase could outweigh strong project work.

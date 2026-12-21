@@ -2,7 +2,7 @@
 
 [Establish overview](Establish%20Overview.md)
 
-Pick one measurement from class, the book or your project. [Which requests counted?](https://scalableweb.dev/chapters/benchmarking/#which-requests-counted)
+Pick one measurement from class, the book or your project. [Which requests counted?](/chapters/benchmarking/#which-requests-counted)
 
 - **Observation.** What number did you see, in what units, and which requests did it count?
 - **Evidence.** Link the run, trace or passage where you found it.
@@ -10,7 +10,7 @@ Pick one measurement from class, the book or your project. [Which requests count
 - **What I would tell a user.** Write one sentence the measurement supports.
   What would you still want to check?
 
-If you try the [simulated benchmark lab](https://scalableweb.dev/chapters/benchmarking/#simulated-benchmark-lab), change the share of slow requests and run it again.
+If you try the [simulated benchmark lab](/chapters/benchmarking/#simulated-benchmark-lab), change the share of slow requests and run it again.
 Choose **Capture demo result**, review the values, then choose **Copy demo result** and paste it here.
 What did the displayed p95 tell you about the requests in this run?
 
@@ -18,7 +18,7 @@ For Lecture 4, choose a baseline result from A that you can explain.
 
 ## If you choose a practice exercise
 
-Try [Calculate the average and the tail](https://scalableweb.dev/chapters/benchmarking/#exercise-measurement-prediction) or another measurement question.
+Try [Calculate the average and the tail](/chapters/benchmarking/#exercise-measurement-prediction) or another measurement question.
 Choose **Copy exercise template** in the book.
 You can paste the question right here.
 
@@ -29,4 +29,4 @@ Paste the question under **My working**.
 For a different exercise, create a note in the same phase folder and link it here.
 Open [My exercise notes](../My%20exercise%20notes.base) to see the note’s folder and any finding you record.
 
-[Lecture slides (draft)](https://scalableweb.dev/slides/lecture-3/) · [Optional self-study](https://scalableweb.dev/learn/pilot/measurement/)
+[Lecture slides (draft)](/slides/lecture-3/) · [Optional self-study](/learn/pilot/measurement/)

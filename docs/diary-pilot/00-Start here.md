@@ -1,7 +1,7 @@
 # My learning diary
 
 Obsidian calls this **Course diary** folder a _vault_.
-Each lecture note is a text file you can edit. [First-time setup with screenshots](https://scalableweb.dev/diary/#start-with-the-first-lecture)
+Each lecture note is a text file you can edit. [First-time setup with screenshots](/diary/#start-with-the-first-lecture)
 
 On desktop, choosing **Trust author and enable plugins** when opening this course starter enables the **Course diary** commands.
 
@@ -27,14 +27,14 @@ For lectures 4 and 7, open **Zoom session guide** in your lecture note.
 Bring evidence from your team’s project to present and discuss with other teams and a teaching assistant in your breakout room.
 For other lectures, open **Lecture slides (draft)** and jot down one question you want to bring.
 After class, add an observation from a demonstration, a team presentation or your project that helped you answer a question.
-Each note also links to an optional self-study activity. [Lecture slides and session guides](https://scalableweb.dev/slides/)
+Each note also links to an optional self-study activity. [Lecture slides and session guides](/slides/)
 
 ## Keep an optional exercise
 
 Choose **Copy exercise template** on the question in the book and paste it into the lecture note.
 For a longer answer, create a note in the same phase folder and link to it from the lecture note.
 With the new note open, choose **Templates: Insert template** in the command palette, select **Exercise note** and paste the question under **My working**.
-Open [My exercise notes](My%20exercise%20notes.base) to find it again by its name, folder or finding. [Exercise note walkthrough](https://scalableweb.dev/diary/#try-a-chapter-exercise-in-your-diary)
+Open [My exercise notes](My%20exercise%20notes.base) to find it again by its name, folder or finding. [Exercise note walkthrough](/diary/#try-a-chapter-exercise-in-your-diary)
 
 ## An example diary entry
 
@@ -61,19 +61,18 @@ It works in Restricted Mode.
 Select a sentence in the book and choose **Copy highlight**.
 Click where you want it in your open lecture note and paste.
 The quote includes a link back to the passage.
-Below the quote, add what made you pause. [Course diary guide](https://scalableweb.dev/diary/)
+Below the quote, add what made you pause. [Course diary guide](/diary/)
 
 When a result or someone’s feedback changes your thinking, return to the original entry.
 Add the date and what you would say now.
 Keeping the earlier prediction gives you something concrete to compare.
 
 At the end of a phase, [prepare your private portfolio](04-Portfolio.md) from passages you choose.
-For spring 2027 at Aalto, open the current phase in CS-E4770 and submit your selections through its individual portfolio assignment. [Deliverables and deadlines](https://scalableweb.dev/project/deadlines/) · [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
-The current rubric calls for entries from at least seven of the nine lectures.
+For spring 2027 at Aalto, open the current phase in CS-E4770 and submit your selections through its individual portfolio assignment. [Deliverables and deadlines](/project/deadlines/) · [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
+See the [learning diary guide](/project/learning-diary/) for examples, scoring and submission instructions.
 If your run uses an earlier rubric, follow the edition supplied by your instructor.
 Keep this folder outside the group's project repository.
-For shared specifications, decisions and test results, open your team's project repository as a second vault. [Group work in Obsidian](https://scalableweb.dev/diary/#work-with-your-project-group-in-obsidian)
-Submit diary entries as text only. [Diary and participation criteria](https://scalableweb.dev/project/grading/#participation-and-learning-diary-3-points-per-lecture)
+For shared specifications, decisions and test results, open your team's project repository as a second vault. [Group work in Obsidian](/diary/#work-with-your-project-group-in-obsidian)
 
 ## Ask the course TA
 
@@ -86,7 +85,7 @@ For example, “What observation would challenge my explanation?”
 Choose **Use OpenAI in Obsidian** if you have an OpenAI API key.
 API usage is billed separately from ChatGPT.
 For Codex with ChatGPT access, another provider or a local model, choose **Use a standalone companion**.
-In the book, paste the reviewed excerpt and choose **Send message** when you are ready. [TA setup](https://scalableweb.dev/diary/#discuss-a-question-with-the-ta)
+In the book, paste the reviewed excerpt and choose **Send message** when you are ready. [TA setup](/diary/#discuss-a-question-with-the-ta)
 
 Back in your diary, add what you now think or what you still want to check.
 If you keep wording from the assistant, identify it as such.

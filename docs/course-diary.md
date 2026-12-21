@@ -3,7 +3,7 @@
 Your course diary gives you one note per lecture.
 Keep a prediction, a passage from the book and what you later found out together.
 At the end of each phase, choose the entries you want to share in your individual portfolio.
-The current rubric requires an idea or a connection from at least seven different lectures across the course.
+See the [learning diary guide](/project/learning-diary/) for a worked example, scoring and submission instructions.
 If your run uses an earlier rubric, follow the edition supplied by your instructor.
 
 ## Start with the first lecture

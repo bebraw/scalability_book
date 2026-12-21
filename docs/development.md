@@ -311,6 +311,10 @@ npm run serve
 ```
 
 The production build emits a static site to `build/` for `scalableweb.dev`.
+Use root-relative paths for internal website links, such as `/project/learning-diary/`, so navigation stays on the reader’s current site.
+Keep links between source documents relative to their files when the publisher maps them to web routes.
+Use absolute URLs for external destinations and standalone materials that need them, such as Lecture Studio decks.
+The web handout renderer converts book links back to root-relative paths.
 The development server and Cloudflare serve `build/404.html` with HTTP 404 for missing static paths.
 It shares the standalone search layout and uses root-relative links so search works from nested URLs.
 The deployed site remains read-only because the editing API exists only in the local dev server.
@@ -379,7 +383,8 @@ It bundles `packages/obsidian-course-diary/main.js` and its local dependencies a
 It puts identical plugin files into the starter and the versioned plugin-only ZIP linked from the diary guide.
 To rehearse an update, install the two files from the plugin ZIP into the existing plugin folder of a synthetic vault.
 Check that the lecture notes, plugin settings and TA history are available after reload.
-Book links in the downloadable diary and project starter use the branch’s Cloudflare alias for a PR preview, the local book address for an editable build and the published book address on `main`.
+In diary and project starter Markdown, use `[Guide](/project/learning-diary/)` for book pages and file-relative paths for other notes.
+The ZIP exporters expand book links to the branch’s Cloudflare alias for a PR preview, the local book address for an editable build and the published book address on `main`.
 The **Published links** workflow sets `STARTER_BOOK_ORIGIN` to `http://127.0.0.1:3000` for pull requests so its downloadable **course-diary** artifact works with `npm run dev` on the same checkout, including when Cloudflare Version URLs are disabled.
 When testing a preview, follow the illustrated setup guide link from the extracted starter, then open the reading, slide deck and self-study module from **01 - Establish → Lecture 1 - Scalability**.
 Open the separate welcome presentation in that note as well.

@@ -164,7 +164,7 @@ source: Grading rubric
 next: l01-self-and-peer
 ```
 
-Earn at least **10/30 on each project** and submit diary entries for at least **7 of 9 lectures**.
+Earn at least **10/30 on each project** and a [diary writing point](https://scalableweb.dev/project/learning-diary/) for each of at least **7 of 9 lectures**.
 
 Once you meet both minimums, use your percentage of available points:
 
@@ -174,7 +174,7 @@ Once you meet both minimums, use your percentage of available points:
 <!-- speaker-notes -->
 
 Minutes 18–32 cover points, grades and individual assessment.
-The three projects supply 90 points, lecture participation and diaries 27, and self- and peer-assessment 36. Show how 70% earns grade 3 when the student has at least 10/30 on every project and has submitted diary entries for at least seven distinct lectures across the course.
+The three projects supply 90 points, lecture participation and diaries 27, and self- and peer-assessment 36. Show how 70% earns grade 3 when the student has at least 10/30 on every project and has earned a writing point for each of at least seven distinct lectures.
 A concrete idea or a connection to evidence in an entry can count with partial credit.
 Attendance alone supplies no diary entry.
 A weak self- or peer-assessment affects the total through the points earned.

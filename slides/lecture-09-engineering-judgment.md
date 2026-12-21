@@ -263,7 +263,7 @@ After class, your Lecture 9 diary note offers a two-part cache question.
 You can also use an idea from today’s discussion or a connection to your project.
 
 Label each selected diary entry by lecture.
-Check that your three portfolios together cover at least seven different lectures.
+Check that you have a [writing point](https://scalableweb.dev/project/learning-diary/) for the idea or connection in at least seven different lectures across your portfolios.
 
 Include your self- and peer-assessment.
 Link the evidence for a decision you challenged, tested or reviewed and explain the outcome.

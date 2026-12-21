@@ -26,8 +26,8 @@ You may replace the application code and tests with your chosen stack inside eac
    This records your pristine baseline.
    You can run these commands without a hosted Git account.
 
-3. Read the [project introduction](https://scalableweb.dev/project/introduction/), [common contract](https://scalableweb.dev/project/), and [Establish brief](https://scalableweb.dev/project/establish/).
-   If you have approval to work alone, see [Solo projects](https://scalableweb.dev/project/solo/).
+3. Read the [project introduction](/project/introduction/), [common contract](/project/), and [Establish brief](/project/establish/).
+   If you have approval to work alone, see [Solo projects](/project/solo/).
    Record the requirement edition assigned to your course run in [the shared specification](specifications/application.md).
    The starter's contract revision identifies its preparation context; the instructor's assigned edition remains authoritative.
 4. If you want to run the supplied stub, install the Node version in `projects/01-establish/.nvmrc` (24.22.1).
@@ -49,7 +49,7 @@ You may replace the application code and tests with your chosen stack inside eac
 5. Before AI-assisted project work, obtain your run's published model and harness assignment from the instructor through the [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md).
    The November 2026 Aalto pilot used GLM for Establish and Qwen for Challenge and Compare. [Establish setup](https://github.com/bebraw/scalability_book/blob/main/docs/course-environments/aalto-glm-codex-2026-11-16.md) · [Challenge and Compare setup](https://github.com/bebraw/scalability_book/blob/main/docs/course-environments/aalto-qwen-codex-2026-11-16.md)
    For spring 2027, use those guides or the companion launcher only if the published model, endpoint and agent setup match the pilot profile for your phase.
-   Otherwise, follow your instructor’s setup instructions. [Companion launcher](https://scalableweb.dev/notebook/setup/#start-a-course-coding-project)
+   Otherwise, follow your instructor’s setup instructions. [Companion launcher](/notebook/setup/#start-a-course-coding-project)
    You may keep OpenCode or another preferred harness with the assigned model and phase rules; record its actual configuration and verify its tools before substantive work.
    Verify the approved large-model route and one-agent configuration, with unapproved fallback and automatic delegation disabled or failing closed.
    A missing assignment is not permission to choose another model or pay for a service.
@@ -78,7 +78,7 @@ Note the skills you used with the phase's other agent configuration.
 
 Each teammate can clone the group's private project repository and choose **Open folder as vault** in Obsidian.
 Select the starter root containing `projects/`.
-If this is your first time using Obsidian, the diary tutorial shows how to open a folder and edit a note. [First-time setup with screenshots](https://scalableweb.dev/diary/#start-with-the-first-lecture)
+If this is your first time using Obsidian, the diary tutorial shows how to open a folder and edit a note. [First-time setup with screenshots](/diary/#start-with-the-first-lecture)
 Keep your personal diary and peer assessments in a separate vault.
 This works with ordinary Markdown and Git, including a graphical Git client.
 
@@ -88,7 +88,7 @@ This works with ordinary Markdown and Git, including a graphical Git client.
    Each person predicts the outcome before the operator consults the agent.
    The challenger proposes a competing explanation.
    The validator runs the agreed check and explains whether the result supports the group's decision.
-   Rotate roles as you work. [Shared engineering sessions](https://scalableweb.dev/project/procedures/#shared-engineering-sessions)
+   Rotate roles as you work. [Shared engineering sessions](/project/procedures/#shared-engineering-sessions)
 3. Have one teammate record the responsibilities, prediction, check, result and decision in the [decision log](docs/adrs/README.md) or AI-use log.
    Link that record from the phase evidence index. The recorder commits and pushes the changes so teammates can pull them and follow the evidence.
 
@@ -135,7 +135,7 @@ Next, implement the work-item lifecycle and its activity events.
 When checking the feed, create an item and start it so both events appear.
 Choose the creation event type in the browser and confirm the creation stays visible and the transition disappears.
 Finish the remaining common behavior and validation before collecting the required baseline measurements.
-When you reach the workspace summary, try [clarifying a shift lead’s request](https://scalableweb.dev/chapters/scalable-development/#clarify-a-handover-request) before writing the agent brief.
+When you reach the workspace summary, try [clarifying a shift lead’s request](/chapters/scalable-development/#clarify-a-handover-request) before writing the agent brief.
 
 ### Record token usage
 
@@ -178,13 +178,13 @@ Compare them with the same retained starter ZIP before starting; if they changed
 Do not initialize B or C by copying the evolved A or B directory, its application tests, or its configuration.
 If you use a generic scaffold or framework generator, record its version and use that version afresh inside each phase directory, keeping the course reporting files in place.
 
-Carry forward behavioral specifications, decision history, written lessons, and permitted generic tooling under the [transfer policy](https://scalableweb.dev/project/procedures/#start-each-implementation-fresh).
+Carry forward behavioral specifications, decision history, written lessons, and permitted generic tooling under the [transfer policy](/project/procedures/#start-each-implementation-fresh).
 While constructing a fresh implementation, keep agents focused on the active phase and share earlier reasoning without earlier source or implementation-specific tests.
 The [agent instructions](AGENTS.md) document this boundary; they are not a filesystem sandbox.
 
 Compare's required scaling and deployment experiment may select frozen A, B, or C.
 Work in a separately identified experimental copy or branch, preserve the submitted baseline and its evidence, and follow the declared Compare configuration.
-The [optional matched-pair probe](https://scalableweb.dev/project/procedures/#run-a-matched-single-agent-and-fleet-probe) likewise permits experimental copies of a frozen revision under its specific controls.
+The [optional matched-pair probe](/project/procedures/#run-a-matched-single-agent-and-fleet-probe) likewise permits experimental copies of a frozen revision under its specific controls.
 Neither exception permits using earlier application source to initialize fresh C.
 
 The [packaging example below](#package-one-phase-for-submission) includes the shared specification and decision records at the frozen commit.
@@ -193,7 +193,7 @@ Those files are your snapshots; you don’t need separate copies in `evidence/`.
 For documents stored elsewhere, use a link reviewers can open at a specific commit or a dated export with its revision.
 A link to `main` alone can show later changes.
 Link each required result once and add the review and your response at the final evidence stage.
-Add the team’s authorship note to the phase evidence index and your own note to your private portfolio. [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
+Add the team’s authorship note to the phase evidence index and your own note to your private portfolio. [Authorship examples](/project/procedures/#authorship)
 Private diaries and individual portfolios stay outside the technical bundle.
 
 ## Package one phase for submission
@@ -227,4 +227,4 @@ unzip -q "$archive" -d "$review_dir"
 
 For your implemented tracker, run its documented installation and acceptance checks from the extracted copy.
 Give the full frozen commit ID with the ZIP.
-In Compare, link to the submitted A and B records from your evidence index. [Source packaging requirements](https://scalableweb.dev/project/procedures/#package-the-source)
+In Compare, link to the submitted A and B records from your evidence index. [Source packaging requirements](/project/procedures/#package-the-source)

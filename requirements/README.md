@@ -53,6 +53,9 @@ The procedures guide covers evidence updates, corrections and class access.
 Students stay in their confirmed group across all three phases.
 Groups continue with fewer members after a withdrawal.
 The scoring rules and project checklist stay the same.
+Edition `2026-12-v12` adds the [learning diary guide](../specifications/learning_diary.md).
+Rubric `2026-12-diary-credit-v4` counts a submitted lecture only when the idea or connection earns a point.
+Participation still earns its own point.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

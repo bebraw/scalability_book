@@ -55,8 +55,7 @@ A zero-point entry does not count, even if the student earned the participation 
 Count each lecture once across all portfolios.
 Lecture 10 can inform self-assessment.
 
-**Before grading:** The published rubric currently counts submitted zero-point entries.
-Align the published rule and the gradebook with this guide before applying the new minimum.
+Use the [learning diary example](../specifications/learning_diary.md#what-does-a-useful-entry-look-like) to discuss how to award the two writing points before marking.
 
 ## MyCourses gradebook setup
 

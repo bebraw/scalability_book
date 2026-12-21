@@ -3,7 +3,7 @@ import { enrollStudents } from "./course-enrollment.ts";
 import { activeStudent } from "../shared/course-enrollment.ts";
 import {
   phases,
-  rubricVersion,
+  usesCourseMinimum,
   legacyRubricVersion,
   type Course,
   type Phase,
@@ -200,7 +200,7 @@ function settings(
   );
   requireThat(
     body.rubric === course.rubric &&
-      (course.rubric === rubricVersion ||
+      (usesCourseMinimum(course.rubric) ||
         course.rubric === legacyRubricVersion),
     "Keep the published rubric version for this run.",
   );

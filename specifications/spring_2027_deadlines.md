@@ -25,8 +25,7 @@ You have until 24 March to submit your portfolio, so you can reflect on Lecture 
 2. **Peer review.** [Review the assigned frozen build](/project/procedures/#review-another-team-s-application) and send your report to its authors.
 3. **Final evidence.** Add your results, the review you received and your response to the [same index](/project/introduction/#submit-each-phase-in-stages).
    Link the frozen revision.
-4. **Private portfolio.** Include your confidential self- and peer-assessment and your [diary entries](/diary/#prepare-material-for-your-portfolio).
-   Label entries by lecture and cover at least seven lectures across all three portfolios.
+4. **Private portfolio.** Include your confidential self- and peer-assessment, [diary entries and authorship note](/project/learning-diary/#how-do-i-submit-my-entries).
    Keep assessments out of the team index.
 
 ### What should we present on Zoom?
@@ -65,4 +64,4 @@ Your teammates still lose 4.
 MyCourses shows deductions separately.
 The [10/30 project minimum](/project/grading/#passing-and-final-grade) applies before deductions.
 The 50% pass threshold and final grade use your total after deductions.
-Accepted late entries count toward the seven-lecture minimum.
+Accepted late entries count if they earn a writing point.

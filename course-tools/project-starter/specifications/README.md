@@ -1,7 +1,7 @@
 # Maintained specifications
 
 [application.md](application.md) is the group's shared account of intended behavior and acceptance.
-It references the [common course contract](https://scalableweb.dev/project/) rather than reproducing it.
+It references the [common course contract](/project/) rather than reproducing it.
 Add a separate short specification only when it makes consequential work easier to brief and verify.
 There is no required file count or documentation quota.
 

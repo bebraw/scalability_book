@@ -7,7 +7,7 @@
 You pass when you meet all three requirements.
 
 - Earn at least **10 of 30 points on each project**.
-- Submit a [private diary entry](#mandatory-individual-work) for at least **seven different lectures** across the course.
+- For **at least seven different lectures**, earn a writing point in your [private diary entry](#mandatory-individual-work).
 - Earn at least **50% of the points available to you**.
 
 There are **153 points** in total.
@@ -119,11 +119,10 @@ Use your private portfolio’s [authorship note](project_procedures.md#authorshi
 
 ::label[mandatory-individual-work]
 
-For the seven-lecture requirement, label each entry by lecture in your submitted private portfolio.
-Submit each entry as text only.
-Write the idea or connection in your own words.
-Each lecture counts once, even if the entry earns zero points or you missed the lecture.
-Attendance alone earns only the participation point.
+Each lecture counts once toward the seven-lecture minimum if your submitted entry earns a point for the idea, the connection or both.
+Participation alone does not count.
+You can earn writing points even if you missed the session.
+See the [learning diary guide](learning_diary.md) for examples and submission instructions.
 
 ### Self- and peer-assessment (12 points per phase)
 

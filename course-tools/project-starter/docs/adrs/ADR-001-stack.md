@@ -14,7 +14,7 @@ It does not choose application storage, persistence semantics, domain modules, o
 _What do we want to learn?
 Which application constraints matter?
 Compare this default with one credible alternative.
-What might a stack we rarely use help us learn?_ [Example stacks and questions](https://scalableweb.dev/parts/establish/#choose-an-implementation-direction)
+What might a stack we rarely use help us learn?_ [Example stacks and questions](/parts/establish/#choose-an-implementation-direction)
 
 ## Decision and rationale
 

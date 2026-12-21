@@ -149,11 +149,16 @@ test("project Markdown links follow the book while hashes describe the exported 
       `[Setup](${book}/diary/#start-with-the-first-lecture)`,
       `<${book}/project/>`,
       "[Local](projects/01-establish/README.md)",
+      "[External network path](//example.org/page)",
+      "[Same note](#setup)",
       "[External](https://scalableweb.dev.example.org/)",
       "[External query](https://example.org/?source=https://scalableweb.dev/)",
     ].join("\n");
   const canonical = "https://scalableweb.dev";
-  await put(path.join(source, "README.md"), markdown(canonical));
+  await put(
+    path.join(source, "README.md"),
+    markdown(canonical).replace(`${canonical}/diary/`, "/diary/"),
+  );
   await put(
     path.join(root, "specifications/00_introduction.md"),
     markdown(canonical),

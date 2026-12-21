@@ -38,6 +38,13 @@ test("setup and lecture materials open on the book that supplied the vault", asy
         { encoding: "utf8" },
       );
     const start = note("00-Start here.md");
+    for (const text of [start, note("04-Portfolio.md")]) {
+      assert.ok(
+        text.includes(
+          `[learning diary guide](${origin}/project/learning-diary/)`,
+        ),
+      );
+    }
     assert.ok(
       start.includes(
         `[First-time setup with screenshots](${origin}/diary/#start-with-the-first-lecture)`,

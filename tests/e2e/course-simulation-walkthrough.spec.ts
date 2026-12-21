@@ -710,6 +710,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
         );
         const form = page.locator('form[data-form="individual-grade"]');
         const scores = [1, 1, 1, 1, 1, 1, 0, 0, 0, 3, 3, 3, 3];
+        if (phase === "establish") scores[7] = 1; // Lecture 3: idea without attendance.
         if (index === 1 && phase === "challenge") scores.splice(3, 3, 0, 0, 0);
         for (const [i, value] of scores.entries())
           await form.locator(`[name="score-${i}"]`).fill(String(value));

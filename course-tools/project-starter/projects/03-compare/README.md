@@ -2,7 +2,7 @@
 
 **Workflow:** declared fleet using the instructor-approved model assignments.
 
-Read the [Compare brief](https://scalableweb.dev/project/compare/) and [common contract](https://scalableweb.dev/project/) using the requirement edition assigned to your course run.
+Read the [Compare brief](/project/compare/) and [common contract](/project/) using the requirement edition assigned to your course run.
 The [root walkthrough](../../README.md) explains the first working session; you do not need to fill the entire evidence index before writing code.
 
 ## Run the supplied stub
@@ -40,14 +40,14 @@ Follow [the phase instructions](AGENTS.md); shared documents are context, not sh
 Use the actual model, route, harness, and budget assigned to this phase.
 
 For the required scaling and deployment experiment, select a frozen A, B, or C baseline and use a separately identified experimental copy or branch, preserving the submitted revision and its evidence.
-The [optional matched-pair probe](https://scalableweb.dev/project/procedures/#run-a-matched-single-agent-and-fleet-probe) also permits experimental copies under its specific controls.
+The [optional matched-pair probe](/project/procedures/#run-a-matched-single-agent-and-fleet-probe) also permits experimental copies under its specific controls.
 These exceptions use the declared experiment configuration and do not permit carrying earlier application source into fresh C.
 
 ## Keep evidence as you work
 
 Use [evidence/index.md](evidence/index.md) as the single index for the existing course bundle, linking results rather than creating a separate report for every prompt.
 Maintain [architecture.md](architecture.md) as the explanation of this implementation.
-The [optional course benchmark runner](https://scalableweb.dev/downloads/project/benchmark-runner.zip) supplies generic scheduling; you still implement the adapter that exercises your real application and persistence path.
+The [optional course benchmark runner](/downloads/project/benchmark-runner.zip) supplies generic scheduling; you still implement the adapter that exercises your real application and persistence path.
 
 At phase freeze, identify the full submitted commit and retain readable snapshots of the shared specification and relevant decision history with your evidence.
 Follow the course's staged submission and review process; add the later review response without rewriting the original frozen source or results.

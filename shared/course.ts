@@ -7,7 +7,10 @@ import type {
 export const phases = ["establish", "challenge", "compare"] as const;
 export type Phase = (typeof phases)[number];
 export const legacyRubricVersion = "2026-10-solo-equivalence-v2";
-export const rubricVersion = "2026-11-individual-evidence-v3";
+export const submittedDiaryRubric = "2026-11-individual-evidence-v3";
+export const rubricVersion = "2026-12-diary-credit-v4";
+export const usesCourseMinimum = (rubric: Course["rubric"]) =>
+  rubric === rubricVersion || rubric === submittedDiaryRubric;
 export const individualWorkMinimums = { lectures: 7 } as const;
 export const commonCriteria = [
   ["Required behavior and correctness", 6],
@@ -107,7 +110,10 @@ export interface Course {
   nextGroupNumber?: number;
   id: string;
   name: string;
-  rubric: typeof rubricVersion | typeof legacyRubricVersion;
+  rubric:
+    | typeof rubricVersion
+    | typeof submittedDiaryRubric
+    | typeof legacyRubricVersion;
   staff: string[];
   students: Student[];
   phases: Record<Phase, PhaseSetup>;
@@ -269,10 +275,15 @@ function countedLectures(
   portfolio?: Portfolio,
 ) {
   if (!grade) return null;
-  if (rubric === rubricVersion)
-    return portfolio?.submittedAt
-      ? portfolio.lectures.filter(hasDiaryEntry).length
-      : 0;
+  if (usesCourseMinimum(rubric)) {
+    if (!portfolio?.submittedAt) return 0;
+    return portfolio.lectures.filter((entry, index) => {
+      if (!hasDiaryEntry(entry)) return false;
+      if (rubric === submittedDiaryRubric) return true;
+      const [, idea, connection] = grade.scores.slice(index * 3, index * 3 + 3);
+      return idea === 1 || connection === 1;
+    }).length;
+  }
   return [0, 3, 6].filter((i) => sum(grade.scores.slice(i, i + 3)) === 3)
     .length;
 }
@@ -280,7 +291,7 @@ export function adjustmentFor(course: Course, student: string, phase: Phase) {
   return course.adjustments.find(
     (a) =>
       a.student === student &&
-      a.phase === (course.rubric === rubricVersion ? "course" : phase),
+      a.phase === (usesCourseMinimum(course.rubric) ? "course" : phase),
   );
 }
 export function availableIndividualPoints(
@@ -304,7 +315,7 @@ export function calculateResult(
     unmet: string[] = [];
   let earned = 0,
     available = 153;
-  const pooled = course.rubric === rubricVersion;
+  const pooled = usesCourseMinimum(course.rubric);
   const breakdown = phases.map((phase) => {
     const published = course.phases[phase].published;
     const group = groupFor(course, phase, student, submissions);

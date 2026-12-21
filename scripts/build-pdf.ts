@@ -217,6 +217,11 @@ const groups = [
         ),
         key: "course-assessment-rubric",
       },
+      entry(
+        "Learning diary",
+        "project/learning-diary",
+        "build/project/learning-diary/index.html",
+      ),
       entry("Solo projects", "project/solo", "build/project/solo/index.html"),
     ],
   },

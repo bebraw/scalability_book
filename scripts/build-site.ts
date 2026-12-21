@@ -209,6 +209,17 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
       "**Aalto, spring 2027.** See the [late-submission policy](/project/deadlines/#late-submissions) for point deductions and extensions.",
   },
   {
+    file: "specifications/learning_diary.md",
+    label: "Learning diary",
+    phase: "learning-diary",
+    sequence: "Ref",
+    slug: "learning-diary",
+    summary:
+      "Writing an entry, earning credit and submitting your private portfolio.",
+    runNote:
+      "**Aalto, spring 2027.** Submit your private portfolio in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783). [Portfolio deadlines](/project/deadlines/#when-is-each-hand-in-due)",
+  },
+  {
     file: "specifications/project_procedures.md",
     label: "Project procedures",
     phase: "procedures",

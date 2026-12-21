@@ -264,7 +264,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v11` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v12` and rubric `2026-12-diary-credit-v4`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -315,7 +315,8 @@ Incomplete work may be explicitly assessed as missing with zero scores and a rea
 A reviewer or agent recommendation is evidence, not an automatic grade.
 
 Keep the three 30-point projects, nine lecture activities, 153-point maximum, grade thresholds and the minimum of 10 points per project.
-For the current rubric, count entries for seven different lectures across the submitted portfolios.
+Count each lecture once when its submitted diary entry earns a writing point.
+Students need at least seven across their portfolios.
 Solo assessment points contribute to the total in the same way as self- and peer-assessment on the group route.
 An approved exception changes the evidence for human collaboration criteria; it does not claim that the student practiced team collaboration.
 Historical runs retain their published rubric and requirements.
@@ -362,7 +363,7 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v11`.
+New runs use requirement edition `2026-12-v12`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 Use the team’s authorship note to identify what the students wrote, changed or checked and what the AI contributed.
@@ -371,7 +372,7 @@ In a book-hosted run, they can put it in **Self-assessment**. [Authorship exampl
 The briefs refer students to the submission route announced by their instructor.
 Teams can use a worked walkthrough or equivalent evidence to show how their design satisfies the common application behavior.
 The [project procedures](../specifications/project_procedures.md) give the shared instructions for engineering sessions, measurements, evidence and reviews.
-The rubric and course-wide diary rule follow `2026-11-v2`.
+The [learning diary guide](../specifications/learning_diary.md) covers writing, credit and private submission.
 For the Challenge project, assess one consequential difference between the team’s own A and B.
 Look for evidence from both builds, an alternative explanation and a limit on the conclusion.
 The separate Chapter 6 activity compares the team’s frozen A with another team’s frozen A and uses the approved agent to investigate one observed result.
@@ -432,10 +433,11 @@ One project score applies to every frozen phase member.
 Lecture participation, diaries and self/peer assessments remain individual.
 
 The rubric is versioned per run.
-Rubric `2026-11-individual-evidence-v3` requires at least 10/30 on each project, entries for seven of the nine lectures and at least 50% of the available 153 points.
-Count each submitted lecture once when its idea or connection field contains the written entry.
-Earlier editions also accept a reference to a recording.
-The entry can earn partial or zero points and still count.
+Rubric `2026-12-diary-credit-v4` requires at least 10/30 on each project, writing credit for seven of the nine lectures and at least 50% of the available 153 points.
+Count a submitted entry once when the idea, connection or both earn a point.
+Participation alone does not count.
+Runs pinned to `2026-11-individual-evidence-v3` still count submitted entries even with zero writing points.
+Editions before `2026-12-v11` also accept a reference to a recording.
 Participation, diary quality and self- and peer-assessment contribute points to the total.
 Runs pinned to `2026-10-solo-equivalence-v2` use their original per-phase lecture, assessment and contribution minimums.
 Individually approved solo exceptions use the [agreed assessment equivalents](#solo-assessment-equivalents) in the same score positions.

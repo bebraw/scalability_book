@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
 import { studioCheckout } from "./study-build.ts";
+import { canonicalBookOrigin } from "./starter-book-links.ts";
 import { escapeAttribute, slugify } from "./text.ts";
 
 // Keep links saved in course diaries working after a slide is retitled.
@@ -49,7 +50,7 @@ export async function renderStudioHandout(file: string) {
   let index = 0;
   const counts = new Map<string, number>();
   const content = (renderHandout(deck) as string)
-    .replaceAll('href="https://scalableweb.dev/', 'href="/')
+    .replaceAll(`href="${canonicalBookOrigin}/`, 'href="/')
     .replace('href="/slides.css"', 'href="/slides/studio/slides.css"')
     .replace(
       "</head>",

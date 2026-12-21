@@ -2,7 +2,7 @@
 
 **Workflow:** approved small model, one coding-agent process at a time.
 
-Read the [Challenge brief](https://scalableweb.dev/project/challenge/) and [common contract](https://scalableweb.dev/project/) using the requirement edition assigned to your course run.
+Read the [Challenge brief](/project/challenge/) and [common contract](/project/) using the requirement edition assigned to your course run.
 The [root walkthrough](../../README.md) explains the first working session; you do not need to fill the entire evidence index before writing code.
 
 ## Run the supplied stub
@@ -41,7 +41,7 @@ Use the actual model, route, harness, and budget assigned to this phase.
 
 Use [evidence/index.md](evidence/index.md) as the single index for the existing course bundle, linking results rather than creating a separate report for every prompt.
 Maintain [architecture.md](architecture.md) as the explanation of this implementation.
-The [optional course benchmark runner](https://scalableweb.dev/downloads/project/benchmark-runner.zip) supplies generic scheduling; you still implement the adapter that exercises your real application and persistence path.
+The [optional course benchmark runner](/downloads/project/benchmark-runner.zip) supplies generic scheduling; you still implement the adapter that exercises your real application and persistence path.
 
 At phase freeze, identify the full submitted commit and retain readable snapshots of the shared specification and relevant decision history with your evidence.
 Follow the course's staged submission and review process; add the later review response without rewriting the original frozen source or results.

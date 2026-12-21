@@ -154,7 +154,7 @@ Staff aim to return Establish feedback by **Fri 12 Feb** and Challenge feedback 
 Return Compare feedback by **Wednesday 31 March 2027**.
 Set the Compare portfolio deadline separately from the team deadline in MyCourses.
 Students may draw on Lecture 10 in their self-assessment.
-The seven-entry minimum still applies to Lectures 1–9.
+Count at least seven distinct lectures from Lectures 1–9, each earning a point for the idea or connection. [Learning diary guide](../specifications/learning_diary.md)
 Good Friday (26 March) and Easter Monday (29 March) leave three working days after the 24 March portfolio deadline: 25, 30 and 31 March.
 After each freeze, staff give the assigned reviewers the frozen source.
 Teams choose a decision from their own ADRs to investigate.

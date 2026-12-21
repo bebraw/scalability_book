@@ -45,7 +45,11 @@ export const requirementDocuments: Record<
   "2026-12-v8": documentsWithProcedures,
   "2026-12-v9": documentsWithProcedures,
   "2026-12-v10": documentsWithSolo,
-  [requirementVersion]: documentsWithSolo,
+  "2026-12-v11": documentsWithSolo,
+  [requirementVersion]: [
+    ...documentsWithSolo,
+    { document: "learning-diary", file: "specifications/learning_diary.md" },
+  ],
 };
 export const requirementDigest = (source: string) =>
   createHash("sha256").update(source).digest("hex");
@@ -134,7 +138,7 @@ export function rewriteRequirementLinks(
           : match,
     )
     .replace(
-      /\]\(\/project\/([a-z]+)?\/?(#[^)]*)?\)/g,
+      /\]\(\/project\/([a-z-]+)?\/?(#[^)]*)?\)/g,
       (match, slug: string | undefined, anchor = "") => {
         const target = definitions.find(
           (d) => d.document === (slug ?? "common"),

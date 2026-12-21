@@ -142,7 +142,7 @@ It is derived from the following factors:
 
 There's slight bias towards project work in the point system so you cannot complete the course by participation alone.
 
-Passing requires at least half the available total points, at least 10 points from each project, and [diary entries for seven of the nine lectures](specifications/grading.md#mandatory-individual-work).
+Passing requires at least half the available total points, at least 10 points from each project, and [a diary writing point for each of at least seven lectures](specifications/learning_diary.md#how-does-a-lecture-count).
 The seven entries may be spread across the phases in any combination.
 Self- and peer-assessment points contribute to the total.
 

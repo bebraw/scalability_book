@@ -1,17 +1,19 @@
 import {
   legacyRubricVersion,
   rubricVersion,
+  submittedDiaryRubric,
   type Course,
   type Phase,
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v11";
+export const requirementVersion = "2026-12-v12";
 export type RequirementDocument =
   | "introduction"
   | "common"
   | "procedures"
   | "solo"
+  | "learning-diary"
   | Phase
   | "grading";
 export interface RequirementEntry {
@@ -315,7 +317,7 @@ const peerBenchmark = entry(
 );
 const novemberChecklist = {
   ...octoberChecklist,
-  rubric: rubricVersion,
+  rubric: submittedDiaryRubric,
   common: common.map((item) =>
     item.id === "pressure"
       ? {
@@ -543,7 +545,12 @@ export const requirementEditions = {
   "2026-12-v8": starterChecklist,
   [peerReviewVersion]: peerReviewChecklist,
   "2026-12-v10": soloGuideChecklist,
-  [requirementVersion]: { ...soloGuideChecklist, textDiary: true },
+  "2026-12-v11": { ...soloGuideChecklist, textDiary: true },
+  [requirementVersion]: {
+    ...soloGuideChecklist,
+    textDiary: true,
+    rubric: rubricVersion,
+  },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function usesPeerReview(course: RunEdition) {
@@ -552,7 +559,11 @@ export function usesPeerReview(course: RunEdition) {
 export function requirementsFor(course: RunEdition) {
   const version =
     course.requirements ??
-    (course.rubric === legacyRubricVersion ? "2026-11-v1" : "2026-11-v2");
+    (course.rubric === rubricVersion
+      ? requirementVersion
+      : course.rubric === legacyRubricVersion
+        ? "2026-11-v1"
+        : "2026-11-v2");
   const edition =
     requirementEditions[version as keyof typeof requirementEditions];
   if (!edition) throw new Error(`Unsupported requirement edition: ${version}`);

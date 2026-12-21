@@ -36,7 +36,7 @@ If you find one, point to the relevant code and give me steps to check your pred
 If you find none, say so.
 
 **Check.** Run the suggested case yourself on the reviewed revision with a disposable store, or choose a case of your own if the agent has no finding.
-Record what you observed and whether you would change the patch. [Worked review example](https://scalableweb.dev/chapters/friction/#optional-ai-code-review)
+Record what you observed and whether you would change the patch. [Worked review example](/chapters/friction/#optional-ai-code-review)
 
 ## Steps used in each build
 

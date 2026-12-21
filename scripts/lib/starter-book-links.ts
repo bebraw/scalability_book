@@ -4,10 +4,10 @@ import { createHash } from "node:crypto";
 export const canonicalBookOrigin = "https://scalableweb.dev";
 
 export function localizeBookLinks(markdown: Buffer, bookOrigin: string) {
-  if (bookOrigin === canonicalBookOrigin) return markdown;
   return Buffer.from(
     markdown
       .toString("utf8")
+      .replace(/\]\((?=\/(?!\/))/g, () => `](${bookOrigin}`)
       .replace(
         /(\]\(|<)https:\/\/scalableweb\.dev(?=[/?#)>])/g,
         (_match, opening: string) => opening + bookOrigin,
