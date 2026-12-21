@@ -1,7 +1,6 @@
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { concepts } from "../../shared/concepts.ts";
 import { conceptRelationships } from "../../shared/concept-relationships.ts";
 import { neighborhood } from "../../shared/concept-graph.ts";
 import {
@@ -10,7 +9,11 @@ import {
   graphResources,
   type LearningResource,
 } from "../../shared/learning-resources.ts";
-import { renderConceptGraph } from "./concept-html.ts";
+import {
+  renderConceptGraph,
+  renderConceptOverview,
+  type ConceptOverview,
+} from "./concept-html.ts";
 import { renderBookDiagrams } from "./render-book-diagrams.ts";
 import { escapeHtml } from "./text.ts";
 
@@ -106,6 +109,7 @@ ${caption.map((line, index) => `<text x="24" y="${bottom + 22 + index * 20}" fil
 export async function writeConceptVisuals(
   root: string,
   buildDir: string,
+  overview: Promise<ConceptOverview>,
   siteUrl = "https://scalableweb.dev/",
   bookDiagrams = renderBookDiagrams(),
 ) {
@@ -132,15 +136,13 @@ export async function writeConceptVisuals(
     if (isGraph) {
       const focus =
         resource.id === "graph-complete" ? "" : resource.id.slice(6);
-      const ids = focus
-        ? [...neighborhood(focus, conceptRelationships)]
-        : concepts.map(({ id }) => id);
-      const html = renderConceptGraph(
-        focus ? `export-${focus}` : "reference-concepts",
-        ids,
-        focus,
-        !focus,
-      );
+      const html = focus
+        ? renderConceptGraph(
+            `export-${focus}`,
+            [...neighborhood(focus, conceptRelationships)],
+            focus,
+          )
+        : renderConceptOverview(await overview, true);
       svg = extractConceptMapSvg(html).replace(
         /href="(\/concepts\/#[a-z-]+)"/g,
         (_match, href: string) =>

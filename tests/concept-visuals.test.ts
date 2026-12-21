@@ -5,7 +5,11 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-import { renderConceptGraph } from "../scripts/lib/concept-html.ts";
+import {
+  buildConceptOverview,
+  renderConceptGraph,
+  renderConceptOverview,
+} from "../scripts/lib/concept-html.ts";
 import {
   extractConceptMapSvg,
   frameVisual,
@@ -19,7 +23,7 @@ import { conceptRelationships } from "../shared/concept-relationships.ts";
 test("published PNGs visibly paint the relationship shafts", async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), "book-concept-visuals-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  await writeConceptVisuals(process.cwd(), dir);
+  await writeConceptVisuals(process.cwd(), dir, buildConceptOverview());
 
   for (const id of ["graph-cache", "graph-complete"]) {
     const base = path.join(dir, "concepts/visuals", id);
@@ -84,7 +88,9 @@ test("a downloaded graph renders as XML with accessible text and visible arrow g
 });
 
 test("the clustered overview export remains a complete standalone SVG", async () => {
-  const svg = extractConceptMapSvg(renderConceptGraph("reference-concepts"));
+  const svg = extractConceptMapSvg(
+    renderConceptOverview(await buildConceptOverview()),
+  );
   const resource = graphResources.find(({ id }) => id === "graph-complete")!;
   const framed = frameVisual(
     svg,

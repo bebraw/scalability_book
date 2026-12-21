@@ -783,14 +783,19 @@ When Version URLs are disabled, use `npm run dev` to review the change locally a
 
 Workers Builds logs `[build]` stage times in milliseconds.
 Use `BUILD_TIMINGS=1 npm run worker:build` to see them locally.
-The site total measures the site script, excluding dependency setup before it runs, Worker manifest generation and deployment.
+The site total measures elapsed time from Node startup through site generation, including module imports.
+Earlier builds started this timer after imports and concept layout, so compare elapsed time from the `node scripts/build-site.ts` command when looking at older logs.
+Dependency installation, Worker manifest generation and deployment are separate.
 Exporter times overlap other stages.
 The waiting times measure how long site assembly actually paused for each export.
+One Node worker routes the whole-book concept map while the main thread loads chapters, compiles assets and renders readings.
+Only the complete map export and the concept explorer wait for this shared layout.
 Concept visuals run alongside source loading and page rendering, with up to four conversions in flight.
 Each ScholarMark numbering helper parses the full document.
 The site uses ScholarMark’s default table and figure numbering on unnumbered pages and requests chapter prefixes only for block types that may be present.
 Unnumbered pages with labels still override heading numbers so references use the heading title alone.
-On shallow checkouts, `Git history fetch` measures the fetch within source loading.
+On shallow checkouts, `Git history fetch` can overlap setup and asset compilation.
+`waiting for chapters` measures any remaining delay for chapter text and Git dates after compilation.
 These overlapping times are not additive.
 
 Open Graph PNGs begin rendering as each page supplies its preview card.

@@ -22,7 +22,8 @@ import {
 import { escapeAttribute, escapeHtml } from "./text.ts";
 import { learningResources } from "../../shared/learning-resources.ts";
 import { explorations, explorationUrl } from "../../shared/explorations.ts";
-import { layoutOverview } from "./concept-layout.ts";
+import { Worker } from "node:worker_threads";
+import type { layoutOverview } from "./concept-layout.ts";
 import { overviewHeadingBounds } from "../../shared/concept-route-labels.ts";
 import {
   conceptRoleById,
@@ -30,11 +31,25 @@ import {
   conceptSubgroups,
 } from "../../shared/concept-presentation.ts";
 
-const overview = await layoutOverview(
-  concepts,
-  conceptRelationships,
-  conceptGroups,
-);
+export type ConceptOverview = Awaited<ReturnType<typeof layoutOverview>>;
+
+export function buildConceptOverview(): Promise<ConceptOverview> {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(
+      new URL("./concept-overview-worker.ts", import.meta.url),
+    );
+    let result: ConceptOverview | undefined;
+    worker.once("message", (layout: ConceptOverview) => {
+      result = layout;
+    });
+    worker.once("error", reject);
+    worker.once("exit", (code) => {
+      if (code === 0 && result) resolve(result);
+      else reject(new Error(`Concept layout failed (exit code ${code})`));
+    });
+  });
+}
+
 const byId = new Map(concepts.map((concept) => [concept.id, concept]));
 const conceptLink = (concept: Concept) =>
   `<a href="/concepts/#${concept.id}">${escapeHtml(concept.title)}</a>`;
@@ -141,6 +156,7 @@ function renderConceptSummary(concept: Concept): string {
 }
 
 export function renderConceptPage(
+  overview: ConceptOverview,
   siteUrl = "https://scalableweb.dev/",
 ): string {
   const guideUrl = new URL("/concepts/agent-guide.md", siteUrl).href;
@@ -160,7 +176,7 @@ export function renderConceptPage(
     }
   }</script>
   <section class="concept-exploration-context" data-concept-context hidden aria-labelledby="concept-context-title"><div class="concept-exploration-heading"><div><p class="concept-context-label" data-concept-context-label></p><h2 id="concept-context-title" tabindex="-1" data-concept-context-title></h2></div><button type="button" data-concept-all>Explore the whole book →</button></div><p class="concept-prediction" data-concept-context-prompt></p><a data-concept-context-reading></a></section>
-  <section id="concept-graph" aria-label="Explore concept connections">${renderConceptGraph("reference-concepts")}</section>
+  <section id="concept-graph" aria-label="Explore concept connections">${renderConceptOverview(overview)}</section>
   <section class="concept-directory" id="concept-directory" aria-labelledby="concept-directory-title">
     <header class="concept-directory-heading"><div><h2 id="concept-directory-title">Concept list</h2><p data-concept-directory-count>${concepts.length} topics</p></div></header>
     <p class="concept-directory-empty" data-concept-empty hidden>No topics match. Clear the search or reset the view above.</p>
@@ -180,13 +196,27 @@ export function renderConceptPage(
 </main>`;
 }
 
+export function renderConceptOverview(
+  overview: ConceptOverview,
+  labelled = false,
+) {
+  return renderConceptGraph(
+    "reference-concepts",
+    concepts.map(({ id }) => id),
+    "",
+    overview,
+    labelled,
+  );
+}
+
 export function renderConceptGraph(
   prefix: string,
-  ids = concepts.map((concept) => concept.id),
+  ids: string[],
   focus = "",
+  overview?: ConceptOverview,
   labelledOverview = false,
 ): string {
-  const complete = prefix === "reference-concepts";
+  const complete = overview !== undefined;
   const reading = prefix === "chapter-concepts";
   const items = ids.map((id) => byId.get(id)!);
   const relations = conceptRelationships.filter(

@@ -19,16 +19,18 @@ import { writeReaderIndex } from "./lib/reader-search.ts";
 import { exercises } from "../shared/exercises.ts";
 import { exportExplorations } from "../shared/explorations.ts";
 import {
+  attachConceptIndex,
+  buildConceptOverview,
+  renderConceptLibrary,
+  renderConceptPage,
+} from "./lib/concept-html.ts";
+import { writeConceptVisuals } from "./lib/concept-visuals.ts";
+import {
   renderExplorationAgentStart,
   renderExplorationDiscussion,
   renderExplorationIndex,
   renderExplorationPage,
 } from "./lib/exploration-html.ts";
-import {
-  attachConceptIndex,
-  renderConceptLibrary,
-  renderConceptPage,
-} from "./lib/concept-html.ts";
 import {
   exportConceptGraph,
   renderConceptAgentGuide,
@@ -38,7 +40,6 @@ import {
 import { buildStudy } from "./lib/study-build.ts";
 import { withSlideCache, withStudyCache } from "./lib/export-cache.ts";
 import { readLectureBundle } from "./lib/lecture-slides.ts";
-import { writeConceptVisuals } from "./lib/concept-visuals.ts";
 import { build as viteBuild, transformWithOxc } from "vite";
 import {
   getPublicMarkdownSource,
@@ -86,6 +87,12 @@ function reportStage(name: string, start = stageStart) {
 }
 
 const root = process.cwd();
+reportStage("Node startup and imports", 0);
+// Only the two whole-book maps need the routed layout.
+const overview = buildConceptOverview().finally(() =>
+  reportStage("concept layout", started),
+);
+const overviewResult = Promise.allSettled([overview]);
 const browserTargets = getBrowserBuildTargets(
   JSON.parse(await readFile(path.join(root, "package.json"), "utf8"))
     .browserslist,
@@ -103,6 +110,16 @@ const bibliographySource = await readFile(
 const config = parseJsonc(
   await readFile(path.join(root, "site.config.jsonc"), "utf8"),
 );
+// Start the shared history fetch and rename-aware date lookups before compiling assets.
+const allChapterFiles = getAllConfiguredChapterFiles(config);
+const publishedChapterFiles = includeAllChapters
+  ? allChapterFiles
+  : config.chapters;
+const chapterLoad = Promise.allSettled([
+  Promise.all(
+    publishedChapterFiles.map((file, index) => getChapter(file, index)),
+  ),
+]);
 const siteUrl = includeEditor
   ? `http://127.0.0.1:${Number(process.env.PORT || 3000)}/`
   : `https://${config.domain}/`;
@@ -353,21 +370,22 @@ if (includeEditor) {
 }
 
 stageStart = reportStage("asset compilation");
-const allChapterFiles = getAllConfiguredChapterFiles(config);
-const publishedChapterFiles = includeAllChapters
-  ? allChapterFiles
-  : config.chapters;
 const publishedChapterSet = new Set(publishedChapterFiles);
 const partMetadata = getPartMetadata(config.parts || []);
-const visualStart = performance.now();
+const visualStart = stageStart;
 const conceptVisuals = Promise.allSettled([
-  writeConceptVisuals(root, buildDir, siteUrl, bookDiagramHtml).finally(() =>
-    reportStage("concept visuals", visualStart),
-  ),
+  writeConceptVisuals(
+    root,
+    buildDir,
+    overview,
+    siteUrl,
+    bookDiagramHtml,
+  ).finally(() => reportStage("concept visuals", visualStart)),
 ]);
-const chapters = await Promise.all(
-  publishedChapterFiles.map((file, index) => getChapter(file, index)),
-);
+const [loaded] = await chapterLoad;
+if (loaded.status === "rejected") throw loaded.reason;
+const chapters = loaded.value;
+stageStart = reportStage("waiting for chapters");
 const chapterByFile = new Map(
   chapters.map((chapter) => [chapter.file, chapter]),
 );
@@ -598,6 +616,10 @@ for (const [index, page] of readingPages.entries()) {
   );
 }
 
+stageStart = reportStage("slides and readings");
+const [layout] = await overviewResult;
+if (layout.status === "rejected") throw layout.reason;
+stageStart = reportStage("waiting for concept layout");
 await writePage(
   "concepts/index.html",
   renderer.renderLayout({
@@ -606,13 +628,13 @@ await writePage(
       "Explore concepts across the whole book: definitions, assumptions, examples, and explained connections.",
     currentUrl: "/concepts/",
     scripts: ["/concepts.js", ...developmentScripts],
-    children: renderConceptPage(siteUrl),
+    children: renderConceptPage(layout.value, siteUrl),
   }),
 );
 
 await writePage("concepts/library.html", renderConceptLibrary());
 const exportedGraph = exportConceptGraph(siteUrl, config.title);
-stageStart = reportStage("slides, readings and concept pages");
+stageStart = reportStage("concept pages");
 await writePage(
   "concepts/graph.json",
   JSON.stringify(exportedGraph, null, 2) + "\n",
@@ -926,7 +948,7 @@ stageStart = reportStage(
 const [study] = await studyExport;
 if (study.status === "rejected") throw study.reason;
 reportStage("waiting for self-study");
-reportStage("site total", started);
+reportStage("site total", 0);
 
 async function writePage(relativePath, content) {
   const outputPath = path.join(buildDir, relativePath);
