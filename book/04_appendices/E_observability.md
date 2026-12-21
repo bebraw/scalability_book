@@ -67,3 +67,15 @@ Check the final result independently of the trace.
 
 If you asked a coding agent to investigate the retry, which observation would you give it first?
 [Chapter 6](/chapters/reality/#use-runtime-evidence-during-repair) considers how that evidence can guide a repair.
+
+### Field note — How much of the build could we skip?
+
+When I looked at how long each stage took to build this book’s website, I was surprised by how much work we could leave out.
+The time added up across several parts of the build.
+
+For example, numbering the tables in a chapter meant parsing the whole chapter again, even if it had no tables.
+We could skip that pass when there were no tables to number.
+Elsewhere, a local rebuild could reuse the preview images for unchanged pages instead of drawing them again.
+
+Knowing the total build time let me tell whether a change helped.
+Looking at the individual stages gave me a different question to ask at each one: what work does this build actually need to do?

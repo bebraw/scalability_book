@@ -122,6 +122,17 @@ In your decision, name the alternative you rejected and explain which constraint
 Who would operate the system and correct a mistake?
 What observation would make you reconsider?
 
+### Field note — How much exploration could I delegate?
+
+What surprised me most while writing this book was how much of the exploration I could leave to a coding agent.
+Every so often, though, I still had to suggest where to look next.
+
+I find myself using what I know about scalability differently.
+Rather than working through every possibility myself, I can use that knowledge to recognize promising directions, question assumptions and notice what an agent has overlooked.
+
+I still need to understand the terms and concepts well enough to spot when we’re pursuing the wrong question.
+That’s the part I’m not ready to delegate yet.
+
 ## Learning where to look
 
 As in art, part of the skill is knowing where to look.

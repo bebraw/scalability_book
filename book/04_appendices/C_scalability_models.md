@@ -74,6 +74,19 @@ Multiplying the arrival rate by A's two-second residence time does not recover `
 Explain the incomplete population before interpreting that mismatch as overload.
 Finally, state what would change if the timer measured only processing but occupancy included queued events.
 
+### Field note — Which requests still reached the Worker?
+
+On JSter, a catalogue of JavaScript libraries, I made two changes that look similar from the browser.
+I changed the Cloudflare Worker to [serve prebuilt category pages](https://github.com/jsterlibs/website-v2/commit/357612cb705a76764c956b67e5afebf32094a4fb) instead of rendering them on request.
+The Worker still handled each category request.
+Then I [changed the routing rules](https://github.com/jsterlibs/website-v2/commit/9c13d164f1dbcb99d4cb8bf42f2b214bb475f441) so the site could serve files such as images and stylesheets without running the Worker at all.
+
+Imagine replaying the same requests after each change.
+In the first case, the Worker has less to do for each category page.
+In the second, it sees fewer requests even though the site receives just as many.
+If I wanted to use Little’s Law to estimate how many requests were in flight inside the Worker, I’d need the arrival rate at the Worker, not the rate at the site.
+If the fastest requests now bypass the Worker, could its average response time rise even if none of the remaining requests got slower?
+
 ## Lusser's Law and the reliability chain
 
 A workflow whose accepted result depends on every critical step has the structure of a series system.

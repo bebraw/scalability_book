@@ -117,6 +117,19 @@ A worker limit bounds simultaneous execution; a work-in-progress limit bounds ho
 An owner can keep several workers on one change, or admit several changes while only some workers execute.
 Record both quantities alongside the [review queue](/concepts/#queue) and [review capacity](/concepts/#review-budget).
 
+If review is your bottleneck, try keeping just one feature open at a time.
+With the same number of agents available, what becomes easier to review and what still takes just as much attention?
+
+### Field note — Why I keep about three threads open
+
+I often work on several projects at once.
+I let agents bring in other agents as needed without managing each handoff myself.
+What I keep track of is how many separate threads of work need my attention.
+
+I’ve found that about three active threads is a comfortable limit for me.
+Beyond that, I start to find the work tiring.
+Even when the agents handle the coordination themselves, they can produce a lot of material for me to read and consider.
+
 ### Amdahl's Law and the sequential bottleneck
 
 [Amdahl's Law](/concepts/#amdahl-law) gives a simple upper bound on speedup when only part of the work can run in parallel :citep[amdahl1967validity].

@@ -48,6 +48,13 @@ Its “Usage in this book” notes explain where a term has a particular meaning
 Writing this book and building its interactive demonstrations gave me a chance to try the human–agent workflow it describes.
 I worked with GPT-5.5 and GPT-5.6 early on and used GPT-6.3 Astra extensively during revision.
 
+### Field note — Letting readers try the argument
+
+Working with agents made me more ambitious about how to present the material and how to teach it.
+Take the question of what happens when you add more workers.
+I could have drawn a curve showing where throughput starts to fall.
+In the [contention curve lab](/appendices/scalability-models/#contention-curve-lab), you can change the assumptions yourself and see whether the curve still turns down.
+
 ## How the argument develops
 
 ### [Establish — Build and measure a baseline](/parts/establish/)
