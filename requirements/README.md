@@ -46,6 +46,13 @@ A trial change is optional.
 The scoring rules carry forward from `2026-12-v8`.
 Edition `2026-12-v10` collects the solo exceptions in a dedicated guide and removes the separate solo item from the shared evidence checklist.
 The phase assignments and scoring rules stay the same.
+Edition `2026-12-v11` requires text-only learning-diary entries and introduces one group meeting with the assigned TA per phase.
+The introduction and its navigation omit the solo option.
+The introduction summarizes the four hand-ins.
+The procedures guide covers evidence updates, corrections and class access.
+Students stay in their confirmed group across all three phases.
+Groups continue with fewer members after a withdrawal.
+The scoring rules and project checklist stay the same.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

@@ -595,7 +595,7 @@ test.describe("project specification", () => {
       page.getByRole("heading", { name: "Course Project Introduction" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Guidelines for course work" }),
+      page.getByRole("heading", { name: "Getting started" }),
     ).toBeVisible();
     const projectNavigation = page.locator(".project-index ol a");
     await expect(projectNavigation.nth(0)).toHaveAttribute(
@@ -606,7 +606,7 @@ test.describe("project specification", () => {
 
     const source = await request.get("/project/source/introduction.md");
     expect(source.status()).toBe(200);
-    expect(await source.text()).toContain("## Guidelines for course work");
+    expect(await source.text()).toContain("## Getting started");
 
     await page.locator('.project-pagination a[href="/project/"]').click();
 

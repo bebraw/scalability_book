@@ -73,14 +73,15 @@ The instructor should publish one filled table per course run with the following
 
 Before each phase begins, publish the operational details for the [group and submission workflow](00_introduction.md#groups-submissions-and-access).
 Use one group record per phase and one private individual portfolio per student and phase.
-Recommend the [Obsidian diary starter](https://scalableweb.dev/diary/) and keep other editors and audio or video diaries available.
+Recommend the [Obsidian diary starter](https://scalableweb.dev/diary/).
+Students can use any editor and submit diary entries as text only.
 The [diary criteria](00_introduction.md#personal-notes-and-learning-diaries) apply whichever tool a student chooses.
 The book's Teaching assistant is optional.
 State the actual submission route separately from note-taking tools and the assigned coding-agent setup.
 
 | Detail         | Required course-run decision                                                                                                                                                                  |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Groups         | Registration location, group identifiers and membership, formation deadline, and route for membership changes.                                                                                |
+| Groups         | Where to register, group numbers, membership and confirmation dates; groups stay together across phases and continue with fewer members after a withdrawal.                                   |
 | Submissions    | Locations and deadlines for the frozen implementation, review report, completed evidence bundle, and private individual portfolio; late-work and correction rules.                            |
 | Class browsing | Assigned-reviewer access after the implementation deadline, course-only submission index opening after the review window, source and evidence access, and handling of approved exceptions.    |
 | Peer reviews   | Reviewer assignments, common tool policy, report destination, and fallback for missing reports or access.                                                                                     |

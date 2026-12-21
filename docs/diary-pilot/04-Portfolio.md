@@ -19,8 +19,8 @@ For participation points, identify your live participation or announced remote e
 Choose one concrete idea, failure, model or trade-off from the entry.
 Which observation, earlier assumption or decision gives that idea meaning in your project?
 
-You can include a written excerpt.
-For audio or video, attach the chosen file and describe its relevance.
+Submit diary entries as text only.
+You can copy an excerpt from your notes.
 Use source links that staff can open outside your vault. [Portfolio preparation guide](https://scalableweb.dev/diary/#prepare-material-for-your-portfolio)
 
 ## Look back across the phase

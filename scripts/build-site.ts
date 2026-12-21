@@ -161,9 +161,7 @@ const projectSpecificationDefinitions = [
     sequence: "Intro",
     slug: "introduction",
     summary: "Three projects and shared course guidelines.",
-    runNote: `**Aalto, spring 2027.** Choose a numbered group in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) or ask staff privately to place you.
-One teammate submits the group project there. Each student submits their own portfolio through the separate private assignment.
-See the [spring deliverables and deadlines](/project/deadlines/) for each hand-in.`,
+    runNote: `**Aalto, spring 2027.** Choose a numbered group and submit your work in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783). [Deliverables and deadlines](/project/deadlines/)`,
   },
   {
     file: "specifications/00_common_project.md",
@@ -1331,7 +1329,6 @@ function renderProjectPage({
 // Only a requested bookmark into an earlier brief displays its new destination.
 function renderMovedProjectSections(phase) {
   const soloSections = {
-    introduction: [["approved-solo-route", "before-you-start"]],
     common: [
       ["solo-engineering-session", "engineering-session"],
       ["solo-audit-arrangements", "peer-review"],
@@ -1468,6 +1465,12 @@ function renderProjectNavigation(
   specifications = projectSpecifications,
 ) {
   const links = specifications
+    .filter(
+      (item) =>
+        current.phase !== "introduction" ||
+        item.phase !== "solo" ||
+        current.source.includes("](solo.md)"),
+    )
     .map((specification) => {
       const ariaCurrent =
         specification.url === current.url ? ' aria-current="page"' : "";

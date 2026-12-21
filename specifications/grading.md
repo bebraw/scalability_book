@@ -120,7 +120,8 @@ Use your private portfolio’s [authorship note](project_procedures.md#authorshi
 ::label[mandatory-individual-work]
 
 For the seven-lecture requirement, label each entry by lecture in your submitted private portfolio.
-Write an idea or a connection, or link to an audio or video entry.
+Submit each entry as text only.
+Write the idea or connection in your own words.
 Each lecture counts once, even if the entry earns zero points or you missed the lecture.
 Attendance alone earns only the participation point.
 

@@ -6,7 +6,7 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v10";
+export const requirementVersion = "2026-12-v11";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -542,7 +542,8 @@ export const requirementEditions = {
   "2026-12-v7": compareCoreChecklist,
   "2026-12-v8": starterChecklist,
   [peerReviewVersion]: peerReviewChecklist,
-  [requirementVersion]: soloGuideChecklist,
+  "2026-12-v10": soloGuideChecklist,
+  [requirementVersion]: { ...soloGuideChecklist, textDiary: true },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function usesPeerReview(course: RunEdition) {

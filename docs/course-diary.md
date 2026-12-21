@@ -76,8 +76,7 @@ Keep this first answer for Lecture 9. If a later observation changes your advice
 You can also edit these files in a plain text editor.
 Paste a screenshot beside the observation it supports.
 Obsidian embeds it in the note and creates an **Attachments** folder in that phase the first time it needs one.
-You can also drag an audio or video recording from your computer into your lecture note.
-Keep a backup of your folder and recordings. [Diary and participation criteria](/project/grading/#participation-and-learning-diary-3-points-per-lecture)
+Keep a backup of your folder. [Diary and participation criteria](/project/grading/#participation-and-learning-diary-3-points-per-lecture)
 
 ### Use the slides before and after class
 
@@ -209,8 +208,8 @@ Identify any assistant wording you keep.
 ## Prepare material for your portfolio
 
 Open **04-Portfolio** and choose a phase.
-Select the passages or recordings you want staff to assess, and label each with its course lecture number.
-For audio or video, explain how the recording supports your entry.
+Submit diary entries as text only.
+Select the passages you want staff to assess and label each with its course lecture number.
 Check that staff can open any links outside your vault.
 To collect passages as you go, select text in a lecture note or its linked exercise note, open the command palette with **Ctrl+P** or **Cmd+P**, and choose **Course diary: Prepare portfolio excerpt**.
 If the plugin cannot identify a single lecture, choose one when prompted.

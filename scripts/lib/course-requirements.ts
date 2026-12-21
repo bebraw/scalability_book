@@ -24,6 +24,10 @@ const documentsWithProcedures: RequirementSource[] = [
   ...originalDocuments,
   { document: "procedures", file: "specifications/project_procedures.md" },
 ];
+const documentsWithSolo: RequirementSource[] = [
+  ...documentsWithProcedures,
+  { document: "solo", file: "specifications/solo.md" },
+];
 export const requirementDocuments: Record<
   keyof typeof requirementEditions,
   RequirementSource[]
@@ -40,10 +44,8 @@ export const requirementDocuments: Record<
   "2026-12-v7": documentsWithProcedures,
   "2026-12-v8": documentsWithProcedures,
   "2026-12-v9": documentsWithProcedures,
-  [requirementVersion]: [
-    ...documentsWithProcedures,
-    { document: "solo", file: "specifications/solo.md" },
-  ],
+  "2026-12-v10": documentsWithSolo,
+  [requirementVersion]: documentsWithSolo,
 };
 export const requirementDigest = (source: string) =>
   createHash("sha256").update(source).digest("hex");

@@ -174,6 +174,19 @@ Freeze the source, setup and initial evidence first, then link the independent r
 In Compare, link the earlier A and B submissions.
 Submit private individual portfolios separately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
 
+Keep drafts within your group and the teaching staff until submission.
+Use the checklist to point reviewers to evidence or identify missing work.
+The checklist itself earns no points.
+When you add the review, your response or later results, keep the original source, setup instructions, evidence, checklist and group membership record intact.
+Label any code corrections separately.
+Staff assess a corrected revision only when the announced correction policy allows it.
+If you cannot access a submission or a review is missing, contact staff so they can arrange an alternative.
+
+After the review window closes, staff open the submission index to the class.
+Each group’s entry links the frozen revision, setup and validation instructions, evidence index and, when available, the review and response.
+Public release is optional.
+Run checks in your own copy with synthetic data and follow the course tool policy.
+
 ### Authorship
 
 Put a short **Authorship** note in the team’s evidence index for each phase.

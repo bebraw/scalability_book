@@ -264,7 +264,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v10` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v11` and rubric `2026-11-individual-evidence-v3`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -343,7 +343,8 @@ Historical runs retain their published rubric and requirements.
 4. Classmates can browse technical submissions after the review window closes, even while grading remains unfinished.
    The catalogue excludes portfolios, confidential peer reports, student numbers and scores.
 5. Students submit one private portfolio per phase: three lecture entries, self-assessment, private peer reports, reflection and evidence of a consequential decision they challenged, tested or reviewed.
-   Text, audio and video attachments are supported; attachments must be described in the relevant evidence fields.
+   Submit diary entries as text only.
+   Describe any supporting attachments in the relevant evidence fields.
 
 Private portfolios and attachments are available only to their owner and course staff.
 Students see their own group feedback and individual scores after release.
@@ -361,7 +362,7 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v10`.
+New runs use requirement edition `2026-12-v11`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 Use the team’s authorship note to identify what the students wrote, changed or checked and what the AI contributed.
@@ -432,7 +433,8 @@ Lecture participation, diaries and self/peer assessments remain individual.
 
 The rubric is versioned per run.
 Rubric `2026-11-individual-evidence-v3` requires at least 10/30 on each project, entries for seven of the nine lectures and at least 50% of the available 153 points.
-Count each submitted lecture once when its idea or connection field contains the entry or a reference to a recording.
+Count each submitted lecture once when its idea or connection field contains the written entry.
+Earlier editions also accept a reference to a recording.
 The entry can earn partial or zero points and still count.
 Participation, diary quality and self- and peer-assessment contribute points to the total.
 Runs pinned to `2026-10-solo-equivalence-v2` use their original per-phase lecture, assessment and contribution minimums.

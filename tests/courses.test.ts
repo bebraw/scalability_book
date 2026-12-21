@@ -1059,7 +1059,7 @@ test("seven distinct submitted diary entries count across phases independently o
     for (let i = 0; i < (phaseIndex === 1 ? 1 : 3); i++) {
       if (i === 2)
         portfolio.lectures[i]!.connection =
-          "My recorded explanation at minute 2 of the attached audio.";
+          "I would measure database wait time before adding another worker.";
       else
         portfolio.lectures[i]!.idea =
           "Adding workers moved the queue downstream.";

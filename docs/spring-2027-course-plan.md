@@ -57,7 +57,13 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 - **Mon 11 Jan, Lecture 1.** Make time for students to meet, including anyone joining for the first time.
   Staff introduce students looking for teammates to pairs with an open place and help resolve access issues.
 - **Fri 15 Jan.** Staff check the confirmed roster, place anyone still waiting and publish approved team memberships in MyCourses.
-  Allow corrections through **Mon 18 Jan** and use the approved groups for the Establish hand-in. [Group formation rules](../specifications/00_introduction.md#shared-work-and-individual-assessment)
+  Assign each group a TA and tell the group how to contact them.
+  Allow corrections through **Mon 18 Jan**.
+  Once confirmed, groups stay together for all three phases.
+  If a student withdraws, keep the remaining members in their original group. [Group formation rules](../specifications/00_introduction.md#shared-work-and-individual-assessment)
+
+Each TA meets with each of their groups once during Establish, once during Challenge and once during Compare.
+Ask what the group has tried, where they need help and what they plan to do next.
 
 ## Choosing a technology stack
 

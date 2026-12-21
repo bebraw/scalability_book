@@ -8,12 +8,12 @@ On desktop, choosing **Trust author and enable plugins** when opening this cours
 After the first lecture, open [Lecture 1 - Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md) and write your own response to the cache question on a new line below the prompt.
 Obsidian saves as you type.
 Next time, expand **01 - Establish** in the file list and open **Lecture 1 - Scalability** to find your prediction again.
-Paste a screenshot or drop a recording into the lecture note beside the observation it supports.
+You can paste a screenshot beside an observation in your private notes.
 Obsidian keeps the file in that phase’s **Attachments** folder and creates the folder on first use.
 
 Start with something you noticed, questioned or tried.
 If the page feels blank, use the lecture question or replace the bracketed words in a sentence starter with your own.
-A few sentences in your own words, or a reference to an audio or video entry, can capture the idea.
+A few sentences in your own words can capture the idea.
 
 | Phase                                                   | Lecture notes                                                                                                                                                                                                                                                                              | Project                           |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
@@ -73,7 +73,7 @@ The current rubric calls for entries from at least seven of the nine lectures.
 If your run uses an earlier rubric, follow the edition supplied by your instructor.
 Keep this folder outside the group's project repository.
 For shared specifications, decisions and test results, open your team's project repository as a second vault. [Group work in Obsidian](https://scalableweb.dev/diary/#work-with-your-project-group-in-obsidian)
-The course accepts written, audio and video diaries. [Diary and participation criteria](https://scalableweb.dev/project/grading/#participation-and-learning-diary-3-points-per-lecture)
+Submit diary entries as text only. [Diary and participation criteria](https://scalableweb.dev/project/grading/#participation-and-learning-diary-3-points-per-lecture)
 
 ## Ask the course TA
 

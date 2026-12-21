@@ -1,150 +1,125 @@
 # Course Project Introduction
 
-The course uses three fresh implementations of the same Work Activity Tracker to study both application scalability and the development workflow that produces the application.
-Begin here for the guidelines shared by all three projects, then read the [Common Contract](00_common_project.md) and the current phase brief.
-
 ## Three projects, one application
 
-1. [**Establish**](01_establish.md): build implementation A with an approved large model and a single-agent workflow, then record its evidence baseline.
-2. [**Challenge**](02_challenge.md): build implementation B with an approved small model and a single-agent workflow, then examine architectural assumptions and development friction.
-3. [**Compare**](03_compare.md): build implementation C with a declared agent fleet with approved model assignments, then compare the three applications and development workflows.
+You’ll build the same Work Activity Tracker from scratch three times.
+How does each version handle more work?
+What makes it easier or harder for your group to change the application?
 
-The required behavior remains substantially stable while the development setup changes.
-Each later phase also benefits from your growing domain knowledge, so the comparison supports a conditional engineering judgment rather than a universal model ranking.
+1. [**Establish**](01_establish.md) — Build A with one agent using an approved large model.
+   Measure how the application behaves under load.
+2. [**Challenge**](02_challenge.md) — Build B with one agent using an approved small model.
+   Test an architectural assumption and identify what slowed development.
+3. [**Compare**](03_compare.md) — Build C with a fleet of agents.
+   Declare which approved model each agent uses and compare the three applications and development workflows.
 
-Start your group repository from the [required course project starter (ZIP)](/downloads/project/project-starter.zip).
-It gives each phase its own evidence index so that teammates, reviewers and graders can find your results in the same place.
-You may replace the supplied application stack. [Common project contract](00_common_project.md#where-your-design-can-differ)
+You’ll know more about the tracker each time you build it.
+If B takes half as long as A, for example, how much of that difference might come from solving a familiar problem?
 
-## Personal notes and learning diaries
+## Working with your group
 
-Start your learning diary with the [Obsidian course starter](/diary/).
-Open the numbered phase note, find the current lecture and use its question to start writing.
-Keep the folder private and outside the group's project repository.
-The starter also works in another Markdown editor.
-
-A learning-diary entry identifies one concrete idea, model, failure or trade-off from a lecture and connects it to project evidence, an earlier assumption or a decision you would revisit.
-Entries may be written, audio or video; the [learning-diary criteria](grading.md#participation-and-learning-diary-3-points-per-lecture) assess specificity and reflection rather than production polish.
-The existing participation, diary and assessment requirements apply whichever tool you use.
-Label entries by lecture and include them with your self- and peer-assessment in the phase's private individual portfolio, separately from the group's technical bundle.
-
-Choose the passages or recordings you want to share with staff.
-The [diary guide](/diary/#prepare-material-for-your-portfolio) shows how to prepare those selections for the individual assignment.
-The instructor publishes submission locations and deadlines in the [course workflow](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md#publish-the-course-workflow).
-
-## Groups, submissions, and access
-
-### Shared work and individual assessment
+::label[shared-work-and-individual-assessment]
 
 Groups normally have three members.
-A fourth member needs instructor approval; four is the maximum for new groups.
-An explicitly approved smaller group may continue after a withdrawal when transferring members would be impractical.
-If you need to work alone, see [Solo projects](solo.md) for approval and instructions.
+With instructor approval, a group can have up to four.
+If you already have teammates, sign up for the same group.
+A pair can leave one place open.
+If you need a group, ask the instructor privately to place you.
 
-During the announced formation period, sign up for a group or ask the instructor to place you.
-If you already have teammates, each of you signs up for the same group.
-A pair can leave a place open for a third member.
-The instructor places students who need a group and publishes the memberships for review and correction.
-Use your assigned group number, such as **Group 01**, throughout the phase even if you also choose a display name.
-Only approved members submit work for the group.
+Check the group list and report any errors before staff confirm it.
+Stay in the same group and use the same group number throughout all three phases.
+If a teammate withdraws, the remaining members continue as a smaller group.
+Contact the instructor privately if you join late, need individual support or plan to withdraw.
 
-Send meeting availability and relevant support constraints privately to the instructor; do not put institutional emails, student IDs or personal constraints in a class directory or technical bundle.
-Agree briefly on availability, communication and handling missed commitments.
-This working agreement helps the group operate and is not an additional graded deliverable.
-Contact the instructor for a late-arrival catch-up arrangement or withdrawal; neither should erase submitted work or silently waive passing requirements.
-The instructor shares your catch-up plan with you privately.
-Any change to a deadline or passing requirement needs a separate approved arrangement.
+Agree on when to meet and how to stay in touch.
+**Meet with your assigned teaching assistant (TA) once per phase** to discuss what you’ve tried, where you’re stuck and what to do next.
 
-Keep the group stable across Establish, Challenge, and Compare where practical; agree membership changes with the teaching staff and record which group each student belongs to for the affected phase.
-One member submits the group bundle on behalf of the registered group, and every member remains responsible for understanding and accepting its work.
+::label[guidelines-for-course-work]
 
-Use the [three-person teamwork guide](project_procedures.md#working-as-a-three-person-team) to share planning, implementation, measurement, review, and submission work through rotating operator, challenger, and validator responsibilities.
-Each phase brief explains how those responsibilities change focus as you move from the first baseline to the small-model build and then the fleet comparison.
+Rotate the [operator, challenger and validator roles](project_procedures.md#working-as-a-three-person-team).
 
-Each group receives one project score per phase, which every registered member receives.
-Individual contribution is assessed through the self- and peer-assessment criteria, while participation and learning diaries are also scored individually.
+::label[protect-learning-not-only-output]
 
-| Work                                         | Submitted by | Maximum per student across the course |
-| -------------------------------------------- | ------------ | ------------------------------------- |
-| Three project bundles                        | Group        | 90 points                             |
-| Nine lecture participation and diary records | Individual   | 27 points                             |
-| Three self- and peer-assessments             | Individual   | 36 points                             |
+Use agents for hints, critique and checks.
+Practise explaining and changing the code yourself.
 
-Submit one private individual portfolio per phase containing the relevant lecture diary entries and self- and peer-assessment.
-Label entries by lecture so the instructor can apply the existing three-point lecture criteria.
-The [assessment rubric](grading.md) defines the criteria, passing requirements, and grade thresholds.
-For the [individual passing requirement](grading.md#mandatory-individual-work), include diary entries for at least seven of the nine lectures across your submitted portfolios.
+## Your learning diary
+
+::label[personal-notes-and-learning-diaries]
+
+Keep your diary private and outside the group repository.
+The [Obsidian starter](/diary/) includes a question for each lecture.
+You can also use another Markdown editor.
+
+**Submit diary entries as text only.** A few sentences in your own words can be enough.
+Describe one idea, failure or trade-off from the lecture and connect it to project evidence, an earlier assumption or a decision you would revisit.
+
+Label each entry by lecture.
+Include entries for **at least seven of the nine lectures** across your three portfolios.
+See the [learning-diary criteria](grading.md#participation-and-learning-diary-3-points-per-lecture) and the [diary guide](/diary/#prepare-material-for-your-portfolio).
+
+## Submissions and assessment
+
+::label[groups-submissions-and-access]
 
 ### Submit each phase in stages
 
-Keep one evidence index per group and phase.
-Identify the group, phase and frozen implementation revision in it.
-The course instructions publish the deadlines and submission locations before work begins.
+One teammate submits the group’s work.
+Everyone in the group must understand and approve it.
+Each student submits a separate private portfolio.
 
-1. **Freeze the implementation:** submit the implementation revision, setup and validation instructions, and the available common and phase-specific evidence.
-2. **Peer review:** after the implementation deadline, use one of your own ADRs to compare approaches and share a short review with the authors.
-3. **Complete the evidence:** link later technical attachments and the authors' response from the phase evidence index. Preserve the original implementation, setup, initial evidence, checklist and membership.
-   Keep evidence drafts private to the group and staff until submission.
-   Use the checklist to locate artifacts or declare missing work; it does not assess quality or award points.
-   Each student also submits the private individual portfolio by its published deadline.
-4. **Assessment:** the instructor records the group project score and each student's individual scores, with criterion-level reasons and any missing evidence.
+1. **Freeze.** Submit your implementation, setup instructions, runnable checks and initial evidence.
+2. **Review.** Run [another group’s frozen build](project_procedures.md#review-another-team-s-application).
+   Choose one of your own architecture decision records (ADRs), compare approaches and share your review with the authors.
+3. **Complete.** Add your results, the review you received and your response to the same evidence index. Keep the original revision intact.
+4. **Reflect.** Submit your selected diary entries and confidential self- and peer-assessment in your private portfolio.
 
-Label later code corrections separately; they become assessed revisions only when the announced correction policy permits them.
-Report a missing review or access problem to the teaching staff so they can arrange and record a fallback.
-Use the [submission bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) to assemble the technical evidence and the [review procedure](project_procedures.md#review-another-team-s-application) to review another team’s build.
+### What should we record?
 
-### Browse other groups' submissions
+::label[keep-one-evidence-bundle]
 
-After the phase's common implementation deadline, the assigned reviewers receive access to the frozen technical bundles.
-The instructor opens a course-only submission index for general class browsing after the review window closes.
-Each entry identifies the group and phase and links the frozen implementation revision, setup and validation instructions, evidence index, and review report with the authors' response when available.
-Classmates receive read access to the submitted source and technical evidence, so browsing supports learning beyond the assigned review.
-Course access is sufficient; public publication is optional.
+Chapter activities build toward [one evidence bundle per phase](project_procedures.md#submit-one-evidence-bundle-per-phase).
+You can use the same evidence for several activities without submitting it again.
 
-Run checks or try changes in your own checkout, following the announced course tool policy.
-Use synthetic demonstration data and provide access without sharing personal accounts or credentials.
-Looking at another submission does not authorize copying its implementation; follow the [transfer policy](project_procedures.md#start-each-implementation-fresh) and acknowledge ideas that materially inform your decisions.
+::label[record-assistance-and-acceptance-evidence]
 
-Keep learning diaries, self- and peer-assessment reports, personal support information, and scoring records in the private course submission channel.
-Share useful feedback with teammates, while confidential assessment reports go to the teaching staff.
-Each group can see its project score and feedback; each student can see their individual score breakdown, diary entry count, phase assessment results, total, and any unmet passing requirement.
+Keep your specifications and ADRs up to date.
+In your AI-use log, record the assistance you used, corrections you made and checks that led you to accept the result.
+Include a short [authorship note](project_procedures.md#authorship) in both the group’s evidence index and your private portfolio.
 
-## Guidelines for course work
+::label[follow-external-contribution-policies]
 
-These guidelines apply across all three implementations.
+For external issues and pull requests, check the project’s contribution and AI policies before you write or submit anything. [The contribution-policy guide](/appendices/agent-system-security/#external-contribution-policies) explains what to check.
 
-### Keep one evidence bundle
+### Browse other groups’ submissions
 
-Each main chapter includes a project or activity checkpoint.
-These sections are staged checkpoints for building the current phase's evidence; they do not silently create separate submissions.
-Use the current phase checklist and the [shared evidence requirements](project_procedures.md#submit-one-evidence-bundle-per-phase).
-One clearly structured artifact may satisfy several chapter checkpoints.
-Maintain specifications and an evolving ADR-style decision log throughout the three fresh builds, using the standard ownership card to locate evidence.
-The required path supports full credit, including grade 5; additional pressures, trace import into C and student-run matched experiments are optional explorations within the same budget.
-The course may provide a benchmark runner for convenience, and students may build their own under the same published measurement protocol.
+Assigned reviewers get access after the implementation deadline.
+Once the review period ends, the class can explore the submitted projects.
+Try changes in your own copy.
+Acknowledge ideas you adopt and follow the [rules on reuse](project_procedures.md#start-each-implementation-fresh).
+Keep personal information, credentials and individual assessments out of shared work.
 
-### Record assistance and acceptance evidence
+### How are points shared?
 
-Record material assistance and human corrections in the AI-use log, and bind checks, acceptance decisions, and known limits to the submitted revision.
-Include a short authorship note in the team’s phase evidence index and in your own private phase portfolio. [Authorship instructions and examples](project_procedures.md#authorship)
+Everyone in your group receives the same project score.
+Your individual scores and feedback are private.
 
-### Follow external contribution policies
+| Work                                              | Score      | Maximum per student |
+| ------------------------------------------------- | ---------- | ------------------: |
+| Three projects                                    | Group      |           90 points |
+| Participation and diary entries for nine lectures | Individual |           27 points |
+| Three self- and peer-assessments                  | Individual |           36 points |
 
-For an external issue or pull request, follow the receiving project's applicable contribution and AI policies.
-Read them before preparing the submission: they may govern permitted assistance, who writes and posts public text, and disclosure.
-Respect a project's refusal of particular assistance or submissions; disclosure does not make a prohibited contribution acceptable.
-An external disclosure rule does not remove the course's evidence requirements.
-[Appendix D's review of contribution policies](/appendices/agent-system-security/#external-contribution-policies) separates private assistance from public authorship, disclosure, and follow-up obligations.
+The required work can earn grade 5. See the [assessment rubric](grading.md) for passing requirements and grade thresholds.
 
-### Protect learning, not only output
+## Getting started
 
-Immediate task performance is not the only outcome worth protecting.
-Use agents for hints, critique, and verification when the underlying skill must remain yours.
-Keep enough direct practice to explain and change the implementation yourself.
+::label[begin-the-first-project]
 
-## Begin the first project
-
-Read the [Common Contract](00_common_project.md) for the behavior each build must demonstrate, then the [Establish brief](01_establish.md) for implementation A.
-It links to the shared procedures as you need them.
-The [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) defines the supported models, tools, access, budgets, privacy, and fallback for the current course run.
-Consult the [assessment rubric](grading.md) for the scoring and essential learning outcomes.
+1. Sign up for a group or ask staff to place you.
+2. Create your group repository from the [required project starter (ZIP)](/downloads/project/project-starter.zip).
+   You can replace the supplied application stack.
+3. Read the [common contract](00_common_project.md) and the [Establish brief](01_establish.md).
+4. Check the [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) for models, tools and budgets.
+   Set up your development environment and private diary.
+5. Arrange your first meeting with your TA.

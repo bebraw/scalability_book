@@ -464,7 +464,7 @@ function upload(
 ) {
   const label =
     scope === "private"
-      ? "Attach written, audio or video evidence"
+      ? "Attach supporting evidence"
       : purpose === "evidence"
         ? "Attach final technical evidence"
         : "Upload source archive";
@@ -570,6 +570,10 @@ function portfolio() {
     p = record?.value ?? emptyPortfolio(phase, student);
   const solo = soloStudent(v.config.value, phase, student);
   const legacyRequired = v.config.value.rubric !== rubricVersion;
+  const diaryHint =
+    "textDiary" in requirementsFor(v.config.value)
+      ? "Submit diary entries as text only. Write your idea or connection in the fields below."
+      : "For a lecture to count toward your diary requirement, submit an idea or connection for that lecture. You can also put a reference to your audio or video entry in either field.";
   const attachments = v.files.filter(
     (f) =>
       f.value.phase === phase &&
@@ -600,7 +604,7 @@ function portfolio() {
             .map((f) => `<p>${fileLink(f.value)}</p>`)
             .join("") || "<p>None</p>"
         }</div>${gradeForm("individual-grade", student)}`
-      : `<form data-form="portfolio">${legacyRequired ? "" : "<p>For a lecture to count toward your diary requirement, submit an idea or connection for that lecture. You can also put a reference to your audio or video entry in either field.</p>"}${p.lectures.map((l, i) => `<fieldset class="course-lecture"><legend>Lecture ${lectureNumber(phase, i)}</legend><label class="course-field">Participation<select name="mode-${i}" aria-label="Participation">${["missing", "live", "remote"].map((mode) => option(mode, mode === "missing" ? "Not completed" : mode === "live" ? "Live participation" : "Announced remote equivalent", l.mode)).join("")}</select></label>${field(`participation-${i}`, "Participation or equivalent activity evidence", l.participation, 1000)}${field(`idea-${i}`, "One concrete idea, failure, model or trade-off", l.idea, 1800)}${field(`connection-${i}`, "Connection to project evidence, an assumption or a decision", l.connection, 1800)}</fieldset>`).join("")}${field("self", "Self-assessment: contributions, commitments, learning and next improvement", p.self, 2500, legacyRequired)}${field("peers", solo ? "Independent implementation review: evidence, useful feedback and limitations" : "Private peer feedback: specific feedback for each teammate", p.peers, 2500, legacyRequired)}${field("reflection", solo ? "Response to independent feedback, one adjustment and a solo working condition" : "Response to feedback, one adjustment and a groupworking condition", p.reflection, 2500, legacyRequired)}${field("contribution", "One consequential decision you challenged, tested or reviewed: link evidence and explain the outcome", p.contribution, 2500, legacyRequired)}${upload("private")}${attachments.map((f) => `<label class="course-check"><input type="checkbox" name="file" value="${e(f.value.id)}" ${p.files.includes(f.value.id) ? "checked" : ""}> ${e(f.value.name)}</label>`).join("")}<div class="course-form-actions"><button type="submit" name="stage" value="draft" class="course-secondary" formnovalidate>Save draft</button><button type="submit" name="stage" value="submit">${p.submittedAt ? "Resubmit portfolio" : "Submit portfolio"}</button></div></form>`
+      : `<form data-form="portfolio">${legacyRequired ? "" : `<p>${diaryHint}</p>`}${p.lectures.map((l, i) => `<fieldset class="course-lecture"><legend>Lecture ${lectureNumber(phase, i)}</legend><label class="course-field">Participation<select name="mode-${i}" aria-label="Participation">${["missing", "live", "remote"].map((mode) => option(mode, mode === "missing" ? "Not completed" : mode === "live" ? "Live participation" : "Announced remote equivalent", l.mode)).join("")}</select></label>${field(`participation-${i}`, "Participation or equivalent activity evidence", l.participation, 1000)}${field(`idea-${i}`, "One concrete idea, failure, model or trade-off", l.idea, 1800)}${field(`connection-${i}`, "Connection to project evidence, an assumption or a decision", l.connection, 1800)}</fieldset>`).join("")}${field("self", "Self-assessment: contributions, commitments, learning and next improvement", p.self, 2500, legacyRequired)}${field("peers", solo ? "Independent implementation review: evidence, useful feedback and limitations" : "Private peer feedback: specific feedback for each teammate", p.peers, 2500, legacyRequired)}${field("reflection", solo ? "Response to independent feedback, one adjustment and a solo working condition" : "Response to feedback, one adjustment and a groupworking condition", p.reflection, 2500, legacyRequired)}${field("contribution", "One consequential decision you challenged, tested or reviewed: link evidence and explain the outcome", p.contribution, 2500, legacyRequired)}${upload("private")}${attachments.map((f) => `<label class="course-check"><input type="checkbox" name="file" value="${e(f.value.id)}" ${p.files.includes(f.value.id) ? "checked" : ""}> ${e(f.value.name)}</label>`).join("")}<div class="course-form-actions"><button type="submit" name="stage" value="draft" class="course-secondary" formnovalidate>Save draft</button><button type="submit" name="stage" value="submit">${p.submittedAt ? "Resubmit portfolio" : "Submit portfolio"}</button></div></form>`
   }</section>`;
 }
 function audit() {
