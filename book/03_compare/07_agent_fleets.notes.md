@@ -1,15 +1,34 @@
 ## Chapter purpose
 
-This chapter follows one practical progression:
+Help students decide when another agent contributes enough to justify the work of coordination, integration and human acceptance.
 
-1. expand a development workflow from one agent to a small fleet
-2. use documented web-development cases to identify benefits and failure points
-3. build a bounded fleet for implementation C
-4. expose a cross-layer defect and practice correction through the web boundary
-5. measure coordination cost through acceptance and analyze compact actual-run evidence, with trace import into C optional
+## Teaching sequence
+
+1. Ask which label change students would ship before revealing the mobile layout.
+   The clock stopped at integration.
+   Neither the repair time nor active human effort is known.
+2. Contrast two independent sessions in sequence with one agent playing several roles.
+   Let students identify who coordinates the work and who enforces limits.
+3. Decide what to share with an independent reviewer.
+   Compare model assignments separately from delegation and consider spending extra requests on planning.
+4. Work through the fixed-work estimate before adding coordination costs.
+   The five minutes per extra agent are hypothetical.
+   Four agents minimize this example’s elapsed time.
+   The author’s three threads describe attention across projects, not an optimal worker count.
+5. Trace the revision, port and test store each worker uses.
+   Compare separate worktrees with the shared-tree study and ask what evidence peers could see.
+   Identify where the coordinator must stop.
+6. Contrast feedback on an implementation with discarding a spike.
+   Use the cancelled request to distinguish incomplete accounting from incomplete work, then rehearse takeover with the notification exercise.
+7. Revisit the label experiment.
+   Include attention during execution, failed attempts and final acceptance.
+   One matched pair cannot establish that delegation caused a quality difference.
+8. Use the existing fleet plan, correction trace and B–C comparison.
+   Importing traces, running a matched pair and fitting a model remain optional.
+9. Ask which contribution the team would pay for again and what evidence supports the decision.
 
 Use Chapter 2’s constrain–generate–validate–revise loop throughout; task-graph dependencies are an instance of the loop, not another stage vocabulary.
-Start with two independent runs in sequence, a handoff, a correction and a human check of the integrated revision.
+Start with two independent runs in sequence, a handoff, a correction and a human check of the integrated revision, or integrate parallel contributions.
 Use measured coordination costs in the project comparison.
 Teach Amdahl’s Law as a worked example for teams who want to model the workflow.
 Distinguish executing agents from started changes awaiting human acceptance; the optional work-in-progress comparison varies admission while keeping the worker limit fixed and records actual concurrency separately.

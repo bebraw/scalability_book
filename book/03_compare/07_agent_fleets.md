@@ -1,21 +1,50 @@
 # When are multiple agents better than one?
 
-When does dividing work among coding agents help a team deliver a better result or finish sooner?
-How much extra work does the team take on by coordinating them?
+We asked one coding agent to add optional labels to a web application.
+We gave a coordinator and two workers the same task.
+The single agent finished 58 seconds sooner and used about half as many model requests.
+Both versions passed all 24 supplied checks.
 
-We’ll decide which tasks can run in parallel, what agents need to tell one another and who checks the combined result.
-Then we’ll compare a fleet with a single agent, including the time people spend reviewing and correcting the work.
+Which version would you ship?
 
-## Choose a coordination structure
+## Is three better than one?
 
-Suppose a task manager requires work to start before anyone can mark it complete.
-Ask one agent to implement the rule.
-In a fresh session, give a second agent the revision and the same rule.
-Withhold the implementer’s reasoning and verdict so the reviewer interprets the rule independently.
-Ask it to try finishing an item that has yet to start.
-Suppose the screen reports an error, but the history still gains an event.
-The second agent can hand the first a failing check that exposes the defect.
-After the repair, a team member repeats the rejected transition, checks that the item and history are unchanged, and tries a valid transition before accepting the revision.
+::label[which-change-would-you-accept]
+
+Someone entering a long label through the form should be able to retrieve the same text through the API.
+Both runs started from fresh copies of the same revision and used the same model.
+Each had 20 minutes and 80 model requests, counting every worker and retry.
+Neither received a human repair.
+Which costs can you compare from :ref[table:label-comparison]?
+
+| Observation                      | Single agent | Coordinator and two workers |
+| -------------------------------- | -----------: | --------------------------: |
+| Elapsed time through integration |   8 min 38 s |                  9 min 36 s |
+| Model requests                   |           33 |                          64 |
+| Output tokens                    |       11,585 |             At least 18,019 |
+| Supplied checks passed           |     24 of 24 |                    24 of 24 |
+| Active human review time         |   Unmeasured |                  Unmeasured |
+
+::caption[The book’s matched label experiment on 23 October 2026. One worker request lacked a final usage record.]
+::label[table:label-comparison]
+
+Now open both versions on a phone.
+In an independent browser check, we entered a 161-character label on a screen 390 pixels wide.
+Both versions preserved the text.
+The single agent’s page stretched to 1,229 pixels.
+The three agents’ version wrapped the text and fit the screen.
+
+If readers need to use the page on a phone, I’d ask for a correction to the first version.
+Truncating the saved label might make the page fit, but it would break the original promise.
+What would you check after reloading the page?
+
+The [experiment record](https://github.com/bebraw/scalability_book/blob/9645489e7b7ac09ceb8a64a63fb6fd1037ad4dc1/docs/course-tooling.md#completed-matched-pair) tells us when the clock stopped: after integration, before independent testing and browser review.
+We never timed a layout repair.
+Keep that missing time in mind as we investigate what a second or third agent can contribute.
+
+## What is an agent fleet?
+
+::label[choose-a-coordination-structure]
 
 This book uses **[agent fleet](/concepts/#agent-fleet)** for a group of agents that cooperate on a development task.
 Each agent runs in its own context and can call tools independently.
@@ -25,35 +54,47 @@ Several roles in one prompt still share a single execution context.
 The broader term _multi-agent system_ also covers agents with different goals and agents that do not use LLMs.
 Agents running inside a delivered application have their own users, data, and operational obligations.
 
-> **Sustainability angle**
->
-> Suppose two agents finish a change sooner because they run in parallel, but each builds the project and runs the full test suite.
-> Which work did they save, and which work did they repeat?
-> Compare energy across all attempts needed to reach acceptance, including failed runs.
-> If you can measure only elapsed time and token counts, report those separately.
-> Neither tells you how much energy the run used.
+### Two agents, one change
+
+Suppose the tracker requires work to start before anyone can mark it complete.
+Ask one agent to implement the rule.
+In a fresh session, give a second agent the revision and the same rule.
+Withhold the implementer’s reasoning and verdict so the reviewer interprets the rule independently.
+Ask it to try finishing an item that has yet to start.
+
+Suppose the screen reports an error, but the history still gains an event.
+The second agent can hand the first a failing check that exposes the defect.
+After the repair, a team member repeats the rejected transition, checks that the item and history are unchanged, and tries a valid transition before accepting the revision.
+Where did the second agent help even though the two never ran at the same time?
+
+### Field note — Letting the agent decide
+
+I leave it up to the agent to decide whether it needs additional agents to accomplish a task.
+If it does, I leave the coordination decisions to it as well.
+From my perspective, the conversation can look much the same either way.
+
+### Who coordinates the work?
+
+Think of the part of the system that assigns tasks, grants permissions and tracks progress as the _control plane_.
+Workers use tools to carry out the assignments.
+In the two-session example you did the coordinating yourself.
+In the label experiment a model decided what to tell the workers, while the software running the agents counted requests against a shared allowance.
+How could you tell how many workers contributed if you saw only the final reply?
 
 Begin with the smallest coordination structure that can complete the task.
 If you split the form and API work, decide who sees a failed integration check and who can stop the run for review.
 
-Compare the fleet with one agent working from the same revision under the same acceptance checks.
-If both deliver the same result just as quickly but one uses less energy, you have a reason to prefer it on those measures.
-If the faster run uses more energy, you have a trade-off.
-A workflow is _Pareto-optimal_ among those tested if no alternative improves one of your measures without worsening another.
-Would your choice change if you also counted the time people spent reviewing and correcting the work?
+Which arrangements in :ref[table:fleet-coordination-options] could you combine to investigate the layout problem?
 
-:ref[table:fleet-coordination-options] compares options by the work they support and the costs they introduce.
-Choose the order of work separately from who coordinates it.
-An integrated fleet can automate the same sequential handoff you once managed yourself.
+| Option                   | Structure                            | Useful when                             | New cost or risk                 |
+| ------------------------ | ------------------------------------ | --------------------------------------- | -------------------------------- |
+| Sequential handoff       | Implement, then review               | The reviewer needs a runnable revision  | Missing information at handoff   |
+| Parallel specialists     | Divide interface and data work       | The API contract is settled             | Incompatible interpretations     |
+| Coordinator and workers  | A lead assigns and integrates work   | Findings change the plan                | Decisions pile up at the lead    |
+| Independent alternatives | Try several solutions to one problem | You can compare the candidates          | Selecting and verifying a winner |
+| Shared workspace         | Workers observe each other’s edits   | A discovery can redirect another worker | Overwriting work in progress     |
 
-| Option                | Structure                                                                              | Useful when                                                              | New cost or risk                                                     |
-| --------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| One agent             | One context and action stream                                                          | The change is small, coupled, or depends on frequent interpretation      | Limited concurrency; one interpretation can dominate                 |
-| Sequential delegation | One agent hands a bounded result to the next                                           | Later work genuinely depends on an earlier finding or decision           | Handoff latency and accumulated misunderstanding                     |
-| Parallel specialists  | Independent agents work against a settled interface                                    | Tasks touch different modules and have independently testable outputs    | Duplicate exploration, conflicts, and a growing review queue         |
-| Integrated fleet      | Harness or application orchestration, isolated workspaces, shared contracts, and gates | Repeated delegation needs coordinated state, integration, and acceptance | Control, observability, recovery, and integration become system work |
-
-::caption[Coordination options for different development tasks.]
+::caption[The book’s examples of coordination choices for a development fleet.]
 ::label[table:fleet-coordination-options]
 
 Inspect the coordination controls supplied by the chosen harness before adding custom orchestration.
@@ -62,6 +103,8 @@ Check separate execution contexts and workspace isolation, result return and int
 Labels such as "subagent" or "team" do not establish which controls are available.
 [Claude Code's delegation guide](https://code.claude.com/docs/en/agent-teams#compare-with-subagents) documents one arrangement; verify the capabilities and limits of the configuration you actually run.
 
+## How should agents divide the work?
+
 Some handoffs have to happen in order.
 A read-only scout can follow a request through the relevant routes, components, and tests, then hand the implementer a short account of what it found.
 The implementer can use those findings to make its assigned change without rereading the whole search.
@@ -69,7 +112,7 @@ A reviewer who follows the implementer can inspect the actual diff and its valid
 
 Once the agents agree on what the API will return, the interface and data work can proceed in parallel.
 
-`reconnaissance → shared domain and API contract → interface work ∥ data work → integration → browser acceptance`
+`Explore → agree on the API → build the interface and data path in parallel → integrate → check in the browser`
 
 Both branches must finish before the integrator can check the complete browser journey against its [acceptance criteria](/concepts/#acceptance-criteria).
 If both agents need to change the same schema or ask the same person what a transition means, expect one to wait or the integrator to reconcile two interpretations.
@@ -108,6 +151,58 @@ For each workflow, count faulty revisions accepted and correct revisions rejecte
 How would a reviewer who immediately rejects every patch fare?
 When a faulty revision passes, check who read the history.
 
+### Field note — When to start a new conversation
+
+I organize my conversations around the context I need for the task.
+If two tasks are clearly separate, I prefer to give them conversations of their own.
+They can have Git worktrees of their own as well.
+
+### What should cross a boundary?
+
+A fresh conversation lets a reviewer approach the requirement without reading the first agent’s verdict.
+It also loses the discussion in which you decided that labels must survive a restart.
+Where would the reviewer find that decision?
+
+Give both agents the agreed contract and the revision it applies to.
+Share discoveries that change what the next worker needs to do.
+For an independent review, let the reviewer predict the outcome before sharing the implementer’s explanation.
+Even agents in separate sessions can repeat the same mistake if both rely on an incomplete specification.
+
+### Field note — Which model should I use?
+
+I tend to use the strongest model available to me because it fits my budget.
+If I were working with a smaller budget, I’d pay considerably more attention to model selection.
+
+### What would you spend another model request on?
+
+Suppose a smaller model costs €0.50 per attempt and a larger one costs €2.
+If the smaller model takes five attempts to reach acceptance and the larger one takes one, which cost less?
+What if the smaller model usually succeeds on its first attempt?
+Include the time you spend redirecting each one.
+
+In their preprint, :citet[samway2026teams] varied when a lead delegated work, which models participated and how many workers it used.
+On ProgramBench, teams achieved higher scores than solo agents at three to seven times the cost.
+In one comparison using the same model throughout, delegating only planning matched the score of delegating across planning, implementation and verification at half the cost.
+For the label task, what could a second agent contribute before anyone edits a file?
+
+## How far can agent fleets scale?
+
+In a study covering 260 configurations across six benchmarks, :citet[kim2026collaboration] found that the performance of a single agent was the strongest predictor of whether coordination would help.
+When the single agent already performed well, adding agents was less likely to improve the result.
+What would you learn by first giving one agent the narrow-screen check?
+
+### Does Brooks’s Law apply to agents?
+
+:citet[brooks1995mythical] argued that adding people to a late software project can delay it further.
+You can start a new agent in seconds.
+It still has to discover how the project works, and someone must reconcile its changes with work already underway.
+
+If every pair of `N` agents can communicate directly, there are `N(N − 1) / 2` possible pairs.
+Four agents have six pairs and eight have 28.
+Routing all exchanges through one of the eight reduces the number of direct links to seven.
+It also means that seven workers may be waiting for the same coordinator.
+Count messages and waiting time before inferring a cost from the number of possible links.
+
 ### Separate agent concurrency from human work in progress
 
 **Agent concurrency** counts agents executing at the same time.
@@ -125,6 +220,11 @@ Record both quantities alongside the [review queue](/concepts/#queue) and [revie
 The [work-in-progress trial](/explore/human-work-in-progress/) shows how to vary the number of unfinished changes while keeping the worker limit fixed.
 ::label[optional-exercise-vary-human-work-in-progress]
 
+Suppose each agent submits two changes an hour and one owner can review six changes an hour.
+With four agents working steadily, how many changes are still waiting after three hours if the queue starts empty and every change passes its first review?
+What happens if some need a second review?
+Even at three agents, a burst of submissions can leave the owner catching up.
+
 How long does a change wait for someone to look at it?
 Across matched groups of pull requests from six Microsoft teams in 2025 and 2026, the median wait for the first human comment rose from 1.21 to 8.65 hours :citep[microsoft2026futureofwork].
 Yet the share merged within 30 days barely changed, from 57.7% to 56.9%.
@@ -140,10 +240,11 @@ With the same number of agents available, what becomes easier to review and what
 
 ### Field note — Why I keep about three threads open
 
-I often work on several projects at once.
-I let agents bring in other agents as needed without managing each handoff myself.
-What I keep track of is how many separate threads of work need my attention.
+I often switch between projects while agents are working.
+When I come back to a conversation, I might watch what the agent is doing for a while and give it some feedback.
+That gives me a chance to shape the direction of the work while it’s still underway.
 
+What I keep track of is how many separate threads of work need my attention.
 I’ve found that about three active threads is a comfortable limit for me.
 Beyond that, I start to find the work tiring.
 Even when the agents handle the coordination themselves, they can produce a lot of material for me to read and consider.
@@ -170,6 +271,17 @@ Which part of the wait would remain?
 
 {{ import "exercise:fleets-amdahl" }}
 
+### What if each additional agent adds work?
+
+Keep the 80 minutes of implementation and 20 minutes of review.
+Suppose each additional agent adds five minutes of coordination that can’t overlap with anything else.
+Our estimate in minutes becomes `T(N) = 20 + 80 / N + 5 × (N − 1)`.
+
+Four agents take `20 + 20 + 15 = 55` minutes.
+Five take `20 + 16 + 20 = 56` minutes.
+The fifth agent saves four minutes of implementation and adds five minutes of coordination.
+Would you make the same decision if you could settle the shared contract while the agents explored the code?
+
 To explore a formal model of your own workflow, apply this calculation to one observed fleet task.
 Name the sequential work and keep coordination time visible rather than hiding it inside the parallel share.
 If the run is slower than the model predicts, check how much time the agents spent [coordinating](/concepts/#contention).
@@ -181,7 +293,11 @@ How would you tell from the [review queue](/concepts/#queue) whether adding agen
 Over the same hour, count new submissions, repeat reviews, abandoned changes and distinct changes accepted and integrated.
 Could the queue shrink with no increase in acceptances?
 
-## What documented web-development cases show
+## How do you coordinate a fleet?
+
+::label[build-a-small-web-development-fleet]
+
+### What documented web-development cases show
 
 The company-authored accounts below show different ways to organize agentic web development.
 Read each account as a snapshot of its stated tasks and configuration, not a current estimate of agent productivity.
@@ -194,7 +310,7 @@ Which question in :ref[table:documented-agentic-development-cases] would you ask
 | [Stripe runs parallel Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)                              | Unattended agents produce pull requests in isolated development environments      | February 2026 workflow account; activity counts lack an attempt or quality denominator | What infrastructure makes parallel work bounded and reviewable?          |
 | [Stripe evaluates web integrations](https://stripe.com/blog/can-ai-agents-build-real-stripe-integrations)                              | Agents build payment flows using test API keys                                    | Graders check the UI and the Stripe objects created during a run                       | What should you verify after the checkout page reports success?          |
 
-::caption[Documented agentic-development cases and their transfer questions.]
+::caption[The book’s interpretation of the GitHub, Vercel and Stripe accounts linked in the first column.]
 ::label[table:documented-agentic-development-cases]
 
 Observe whether project guidance was loaded before judging whether it was followed.
@@ -202,61 +318,6 @@ Vercel's separate [Next.js evaluation](https://vercel.com/blog/agents-md-outperf
 
 When examining your own workflow, connect each delegated task to its acceptance check and integration owner.
 The comparison with a single agent must include failed attempts and human review, which the published activity counts do not always expose.
-
-### Which change would you accept?
-
-In a [matched comparison on 23 October 2026](https://github.com/bebraw/scalability_book/blob/9645489e7b7ac09ceb8a64a63fb6fd1037ad4dc1/docs/course-tooling.md#completed-matched-pair), one agent and a coordinator with two workers each added optional labels to a web application.
-Someone entering a long label through the form should be able to retrieve the same text through the API.
-Both runs used fresh copies of the same revision, the same model and the same 24 independent checks.
-Each had 20 minutes and 80 model requests, counting every worker and retry.
-
-The single agent twice tried to edit the page through a shell command.
-Both commands failed because the shell interpreted parts of the edit as instructions.
-The agent put the edit in a separate Python script, ran it successfully and inspected the diff.
-Those failed attempts count toward the time and requests in :ref[table:label-comparison].
-Neither run received a human repair.
-
-| Observation                                          | Single agent | Coordinator and two workers |
-| ---------------------------------------------------- | -----------: | --------------------------: |
-| Elapsed time through integration                     |   8 min 38 s |                  9 min 36 s |
-| Model requests                                       |           33 |                          64 |
-| Output tokens                                        |       11,585 |             At least 18,019 |
-| Supplied checks passed (baseline and label behavior) |     24 of 24 |                    24 of 24 |
-| Active human review time                             |   Unmeasured |                  Unmeasured |
-
-::caption[Two attempts at the same label change. One worker request had no final usage record, so the fleet’s token count is a lower bound.]
-::label[table:label-comparison]
-
-Would you accept the faster change?
-An independent browser check entered a 161-character label in each version.
-Both preserved the text, but on a screen 390 pixels wide the single agent’s page stretched to 1,229 pixels.
-The fleet’s version wrapped the text and fit the screen.
-
-If readers need to use the page on a phone, I’d ask for a correction to the first version and repeat the narrow-screen check on both.
-Truncating the saved label might make the page fit, but it would break the original promise.
-What would you check after reloading the page?
-
-The single agent finished 58 seconds sooner.
-The clock stopped before independent testing and browser review, and we have no timing for a layout repair.
-We can’t tell which version would have taken less human work to accept, or whether another fleet would catch the same issue.
-
-### Field note — Different reviewers expose different blind spots
-
-A colleague reviewed my work with a different model and found issues my usual reviewer had missed.
-Other findings overstated a problem or reflected a design preference.
-To decide which ones to act on, I had to ask what the software should do and which design would get it there most simply.
-
-My impression is that different models pay attention to slightly different things.
-What surprised me was how useful it could be to ask the same model to review the work again.
-Once I agree with a finding, I usually ask the agent to fix it and then review the revised code.
-I’ve found it worth repeating that cycle until a review turns up no new issues, especially with the latest foundation models I’ve tried.
-That gives me a reason to stop the review.
-The change still has to pass the checks that matter to its users. [Try the optional AI code review](/chapters/friction/#optional-ai-code-review)
-
-## Build a small web-development fleet
-
-Start with a change you know how to verify.
-Which part could another agent complete independently, and who will check that the pieces work together?
 
 ### Prepare the project before adding agents
 
@@ -299,13 +360,34 @@ If you choose parallel implementation, agree on the transition rules, event fiel
 | Data implementer        | Implement persistence, valid transitions, event atomicity, API responses, and idempotency              | Own named server and data files; return API, migration, and invariant checks      |
 | Verifier and integrator | Integrate both branches and exercise the complete user journey                                         | May repair only assigned integration defects; return browser evidence and limits  |
 
-::caption[Example roles for parallel interface and data work on a web application.]
+::caption[The book’s example of dividing the tracker work between four roles.]
 ::label[table:web-fleet-tasks]
 
 Role names are illustrative.
 Before assigning a task, specify its objective, allowed files and tools, expected output, validation commands, non-goals, owner, and stopping condition.
 If two roles must edit the same shared contract, resolve that decision before they branch or reduce the fleet.
-Use separate workspaces or worktrees for concurrent writers.
+Separate Git worktrees are a useful starting point for concurrent writers.
+Each gets its own working files, so an unfinished edit in one directory won’t change what the other agent builds.
+What else do the two runs share?
+
+Suppose both agents start a development server on the same port.
+The second server fails to start, but the second agent’s browser check reaches the first server and passes.
+Give each server a distinct port and check the revision it actually serves.
+If both servers write to the same test database, clearing the first agent’s fixtures can still break the second agent’s test.
+Separate the test data and output directories too.
+
+### What if agents share a working tree?
+
+:citet[ozayturk2026git] had two agents work in one Git tree on Python tasks from SWE-Bench Pro.
+The system recorded each agent’s changes under its own identity and showed its partner recent commits, test results and errors.
+Compared with two agents sharing the tree without those updates, the authors reported about 47% fewer destructive concurrent edits and about 20% lower cost per resolved task.
+The coordinated pair also resolved more tasks than the single-agent baseline for both models tested.
+
+How would you tell whether seeing a partner’s actions changed the next edit?
+Try tracing a case where one worker renamed a field just before the other used it.
+What information would the second worker need, and when would it need to arrive?
+
+### How would you compare model assignments?
 
 If you change both the model and the way you divide the work, which change deserves credit for a better result?
 To study delegation, keep the model and routing policy fixed and disable delegation in the single-agent run.
@@ -341,7 +423,7 @@ Use :ref[table:fleet-decision-responsibility] to identify who can act at each st
 | Validate  | Check focused results and the complete browser journey                        | Agents provide evidence and a proposed verdict; the accepting owner reviews failures and limits  |
 | Revise    | Diagnose a mismatch, assign one correction, and update the contract or checks | The owner resolves any scope change; acceptance requires validation of the corrected revision    |
 
-::caption[The same development loop with explicit fleet responsibilities and authority.]
+::caption[The book’s adaptation of Chapter 2’s development loop for a fleet.]
 ::label[table:fleet-decision-responsibility]
 
 For example, an interface agent may discover that a requested field requires changing a shared event schema.
@@ -362,18 +444,49 @@ Suppose a reviewer only needs to read a patch.
 Which permission would prevent its agent from pushing changes to the branch?
 For a worked example of restricting file access, see [OWASP’s guide to tool permissions](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#1-tool-security-least-privilege).
 
-## Practice failure and correction
+### When can the coordinator continue on its own?
 
-In the opening example, the screen displayed the right error while the application recorded an event it should have rejected.
+Suppose you authorize a coordinator to fix the label layout.
+It can ask a worker to reproduce the overflow, let another prepare a styling change and run the browser check against the integrated revision.
+If the page still overflows, it can send the measured widths back for one more attempt.
+You can let this loop run without writing a new prompt at each step.
+
+Set a limit on time and model requests across the whole fleet.
+Stop sooner if the same failure recurs without new evidence, a worker needs additional access or the proposed repair changes what users were promised.
+For example, a proposal to shorten labels in storage requires a decision about the contract.
+If the checks pass, the coordinator can return the revision and the evidence for human acceptance.
+
+## What happens when coordination fails?
+
+::label[practice-failure-and-correction]
+
+In the tracker example, the screen displayed the right error while the application recorded an event it should have rejected.
 If the reviewer had checked only the screen, both agents could have agreed the change was ready.
 What would you inspect in your own application to catch a similar mistake?
 % Web edition only
 The optional correction lab below offers further practice with a small mismatch whose effect can be checked through the application.
 
+### Field note — Different reviewers expose different blind spots
+
+A colleague reviewed my work with a different model and found issues my usual reviewer had missed.
+Other findings overstated a problem or reflected a design preference.
+To decide which ones to act on, I had to ask what the software should do and which design would get it there most simply.
+
+My impression is that different models pay attention to slightly different things.
+What surprised me was how useful it could be to ask the same model to review the work again.
+Once I agree with a finding, I usually ask the agent to fix it and then review the revised code.
+I’ve found it worth repeating that cycle until a review turns up no new issues, especially with the latest foundation models I’ve tried.
+That gives me a reason to stop the review.
+The change still has to pass the checks that matter to its users. [Try the optional AI code review](/chapters/friction/#optional-ai-code-review)
+
 ### Field note — Correct the direction before the details
 
-Sometimes I stop an agent session, discard its unaccepted changes by returning to the last known-good Git state, and begin again.
-Rebuilding context can be cheaper than repairing work based on the wrong assumptions.
+These days I rarely discard an agent’s work and start over.
+I tend to resolve issues through feedback and further iteration.
+
+I’m much more comfortable redoing a _spike_, an exploratory implementation I use to investigate an idea.
+That work is speculative by nature.
+Once I’ve learned what I wanted to learn, I can reconsider the implementation.
 
 For user-interface work, I inspect the composition and interaction model before asking the agent to polish details.
 A discovery prototype can tolerate more inconsistency; a production interface needs earlier review before a weak direction spreads.
@@ -383,6 +496,10 @@ I am also experimenting with shared browser sessions and feedback captured insid
 That remains a direction I am exploring, but it could make correction less dependent on reconstructing what I saw.
 
 ### Prepare a delegation packet
+
+Imagine asking two agents to investigate different ways to store the tracker’s events.
+Give each a disposable worktree and the same workload.
+If both prototypes are discarded, which measurements and limitations would you keep in an [architecture decision record](/chapters/friction/#keep-a-decision-log)?
 
 For the next task you delegate, put the instructions alongside the specifications or decision notes the agents already read.
 
@@ -409,6 +526,12 @@ For optional practice, rehearse a coordination pattern such as scout then plan, 
 State why the tasks are sequential or independent and who integrates the result.
 
 ### Who takes over when a worker goes silent?
+
+In the label experiment the coordinator closed a worker that still reported itself as running.
+The files had passed the checks, but request 61 had no final usage record.
+We know it was sent and counted against the budget.
+We don’t know how many tokens it produced.
+What else would you need to establish before letting a replacement repeat the worker’s last action?
 
 Assigning one worker to a task can prevent two workers from doing it.
 It can also leave everyone waiting for the one worker who cannot respond.
@@ -456,7 +579,7 @@ Do not reveal the chosen fault to the diagnosing agent.
 | Interface and data agents changed the same contract | Both branches pass before integration                | The merged browser journey fails or displays a stale state               |
 | The form still submits to a removed API route       | Unit tests call the current handler without the form | Submitting the form in the browser fails to create the work item         |
 
-::caption[Small faults that expose fleet integration and correction problems.]
+::caption[The book’s examples of defects to investigate in a disposable tracker revision.]
 ::label[table:fleet-correction-faults]
 
 Which check passed even though the application was wrong?
@@ -469,7 +592,22 @@ What did the integrated check reveal that the agents’ separate checks missed?
 :::
 ::label[correction-lab]
 
-### How did your fleet compare with one agent?
+## Was the fleet worth it?
+
+::label[how-did-your-fleet-compare-with-one-agent]
+
+Return to :ref[table:label-comparison].
+The single agent twice tried to edit the page through a shell command.
+Both attempts failed because the shell interpreted parts of the edit as instructions.
+The agent put the edit in a separate Python script, ran it successfully and inspected the diff.
+Those attempts count toward its time and requests, just as the cancelled worker request counts toward the fleet’s allowance.
+
+The fleet delivered a layout that fit the phone on this occasion.
+We don’t know whether delegation caused that difference or how long either version would have taken to reach acceptance.
+If you repeat the experiment, would you give both runs the narrow-screen check up front?
+How would that change the question you’re studying?
+
+### What did it cost to reach acceptance?
 
 ::label[measure-accepted-throughput]
 
@@ -490,6 +628,19 @@ For comparable work, look at three costs:
 - **Human effort:** How much time did your team spend guiding, integrating, reviewing and correcting the work?
 - **Model use:** How much did all the agents consume, including retries and failed attempts?
   State how you counted and where the records are incomplete.
+
+Suppose you spend five minutes watching a run and steering it, then two minutes reviewing the finished change.
+Starting your effort timer when the agent reports completion would miss five of the seven minutes.
+If you switch to another project while the agent works, keep the elapsed clock running and count your attention where you actually spent it.
+
+Two agents can also finish sooner while each builds the project and runs the full test suite.
+To compare [energy use](/appendices/reproducible-environments/#measure-the-energy-cost-of-a-change), include work across all attempts needed to reach acceptance.
+If you can measure only elapsed time and token counts, report those separately.
+Neither tells you how much energy the run used.
+
+For changes meeting the same quality requirements, a workflow is _Pareto-optimal_ among those tested if no alternative improves one of your measures without worsening another.
+If one run is faster and another costs less, both could qualify.
+Would your choice change if you also counted the time you spent guiding the agents?
 
 % Web edition only
 The [fleet trace debugger](/demos/#demo-fleet-trace-debugger) lets you match each tool attempt to its task.
@@ -513,10 +664,17 @@ Use the application to inspect the workflow that built it.
 :::
 ::label[investigate-the-fleet-trace]
 
-## Project artifact
+## Build and evaluate your own fleet
+
+::label[project-artifact]
 
 In the [Compare project](/project/compare/#what-counts-as-a-fleet), you build the Work Activity Tracker with a fleet (C) after building it with one small-model agent (B).
-The sequential handoff at the start of this chapter is enough to practise delegation.
+Start C afresh.
+Before building, agree on the [fleet plan](/project/compare/#fleet-plan): who does what, which approved models and permissions they have, what they hand over and when they stop.
+If you let a coordinator decide when to bring in workers, compare its actual assignments with your plan.
+Record the models and routes used, including fallbacks.
+
+Start with the [two-agent handoff](#two-agents-one-change) or integrate parallel contributions.
 Using the same model as in B makes it easier to study what delegation changes.
 If you also change models, explain how that might affect quality, time or cost.
 
@@ -532,8 +690,15 @@ A second debugging finding and a formal workflow model are optional ways to inve
 
 ## Summary
 
-Independent tasks can run in parallel.
-Decide what each agent needs from the others and who will check the integrated result.
+The single agent reached integration sooner.
+The fleet’s version fit the phone.
+Both passed the supplied checks, and neither run told us how much human attention the change needed.
 
-Compare the fleet with one agent on the same task using the same acceptance checks.
-Did quality or speed improve enough to justify the cost of coordination, review and correction across all attempts?
+Start with the smallest arrangement that can do the work.
+Give each additional agent a purpose you can check, whether that’s exploring an alternative, implementing an independent part or challenging a shared assumption.
+Follow the result through integration, correction and human acceptance.
+Which contribution would you pay for again?
+
+## References
+
+::bibliography[]
