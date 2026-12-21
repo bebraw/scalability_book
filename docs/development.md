@@ -787,6 +787,9 @@ The site total measures the site script, excluding dependency setup before it ru
 Exporter times overlap other stages.
 The waiting times measure how long site assembly actually paused for each export.
 Concept visuals run alongside source loading and page rendering, with up to four conversions in flight.
+Each ScholarMark numbering helper parses the full document.
+The site uses ScholarMark’s default table and figure numbering on unnumbered pages and requests chapter prefixes only for block types that may be present.
+Unnumbered pages with labels still override heading numbers so references use the heading title alone.
 On shallow checkouts, `Git history fetch` measures the fetch within source loading.
 These overlapping times are not additive.
 

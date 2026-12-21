@@ -120,49 +120,39 @@ export function renderPublicMarkdown(
   bibliographySource = "",
   { paragraphFeedback = false } = {},
 ): RenderedMarkdown {
-  let prepared = prepareMarkdownImports(source);
-  let headingNumbers = prefixHeadingNumbers(
-    headingNumbersByOffset(prepared.source),
-    chapter.number,
-  );
-  let tableNumbers = prefixBlockNumbers(
-    tableNumbersByOffset(prepared.source),
-    chapter.number,
-  );
-  let figureNumbers = prefixBlockNumbers(
-    figureNumbersByOffset(prepared.source),
-    chapter.number,
-  );
-  let rendered = renderTreeSync(prepared.source, bibliographySource, "apa", {
-    citationFormatter,
-    figureNumbers,
-    headingNumbers,
-    parseBibliography: parseCitationJsBibliography,
-    tableNumbers,
-  });
-
-  if (needsAutomaticBibliography(rendered.tree)) {
-    source = `${source.trimEnd()}\n\n## References\n\n::bibliography[]\n`;
-    prepared = prepareMarkdownImports(source);
-    headingNumbers = prefixHeadingNumbers(
-      headingNumbersByOffset(prepared.source),
-      chapter.number,
-    );
-    tableNumbers = prefixBlockNumbers(
-      tableNumbersByOffset(prepared.source),
-      chapter.number,
-    );
-    figureNumbers = prefixBlockNumbers(
-      figureNumbersByOffset(prepared.source),
-      chapter.number,
-    );
-    rendered = renderTreeSync(prepared.source, bibliographySource, "apa", {
+  function render(document: string) {
+    const prepared = prepareMarkdownImports(document);
+    const markdown = prepared.source;
+    // Each offset helper parses the entire document. ScholarMark already
+    // numbers blocks locally; only chapter prefixes need overrides. Labels
+    // can expose heading numbers through references even on unnumbered pages.
+    const rendered = renderTreeSync(markdown, bibliographySource, "apa", {
       citationFormatter,
-      figureNumbers,
-      headingNumbers,
+      headingNumbers:
+        chapter.number || markdown.includes("::label")
+          ? prefixHeadingNumbers(
+              headingNumbersByOffset(markdown),
+              chapter.number,
+            )
+          : {},
+      tableNumbers:
+        chapter.number && /::caption/i.test(markdown)
+          ? prefixBlockNumbers(tableNumbersByOffset(markdown), chapter.number)
+          : {},
+      figureNumbers:
+        chapter.number && /:::figure/i.test(markdown)
+          ? prefixBlockNumbers(figureNumbersByOffset(markdown), chapter.number)
+          : {},
       parseBibliography: parseCitationJsBibliography,
-      tableNumbers,
     });
+    return { prepared, rendered };
+  }
+
+  let { prepared, rendered } = render(source);
+  if (needsAutomaticBibliography(rendered.tree)) {
+    ({ prepared, rendered } = render(
+      `${source.trimEnd()}\n\n## References\n\n::bibliography[]\n`,
+    ));
   }
 
   throwOnMarkdownErrors(prepared.source, rendered.diagnostics);
@@ -355,7 +345,7 @@ function decorateRenderedTree(
     numbered,
   );
 
-  return collectTableOfContents(tree, headingById);
+  return collectTableOfContents(tree, headingById, numbered);
 }
 
 function decorateCaptionedBlockPermalinks(
@@ -829,6 +819,7 @@ function decorateCode(code: HastElement): void {
 function collectTableOfContents(
   tree: HastRoot,
   headingById: ReadonlyMap<string, RenderedHeading>,
+  numbered: boolean,
 ): TableOfContentsItem[] {
   const items: TableOfContentsItem[] = [];
   walk(tree, (element) => {
@@ -842,9 +833,10 @@ function collectTableOfContents(
     items.push({
       level: Number(element.tagName.slice(1)),
       slug: id,
-      text: renderedHeading?.number
-        ? `${renderedHeading.number} ${title}`
-        : title,
+      text:
+        numbered && renderedHeading?.number
+          ? `${renderedHeading.number} ${title}`
+          : title,
     });
   });
   return items;

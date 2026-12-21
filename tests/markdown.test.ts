@@ -230,6 +230,14 @@ test("unnumbered documents preserve authored heading numbers", () => {
   );
 });
 
+test("references in unnumbered documents use the heading title alone", () => {
+  const { content } = renderMarkdown(
+    "## Scope\n\n::label[brief-scope]\n\nSee :ref[brief-scope].",
+    { number: "" },
+  );
+  assert.match(content, /href="#brief-scope"[^>]*>Scope<\/a>/);
+});
+
 test("Markdown comment blocks are omitted from content and the table of contents", () => {
   const rendered = renderMarkdown(
     `# Chapter
