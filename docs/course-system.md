@@ -30,6 +30,10 @@ Show the contact route for Juho and the TAs and where students can find the link
 For spring 2027 at Aalto, show students how to join a project group or request help in MyCourses, where one teammate submits the project and where each student submits their private portfolio.
 The run plan gives the proposed advance sign-up and first-week allocation dates. [Spring 2027 course delivery plan](spring-2027-course-plan.md#forming-project-groups) · [MyCourses decision and rehearsal](adrs/accepted/ADR-070-use-mycourses-for-aalto-submissions.md)
 Open the [spring deliverables and deadlines](../specifications/spring_2027_deadlines.md) and show one team hand-in, the private portfolio deadline and where students can find the late-submission rule.
+The Markdown table supplies both the default table and the optional timeline.
+Keep one phase per column and use `Mon 1 Feb, 09:00` for hand-ins or a linked `Mon 1 Feb, 10:15–12:00` for live sessions.
+The page uses Helsinki time to highlight the next event and mute past dates.
+It shows the shared schedule only; check MyCourses for submissions and individual extensions.
 
 The following walkthrough describes a run using the book-hosted course workspace.
 

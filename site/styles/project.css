@@ -161,9 +161,110 @@
   font-size: clamp(1.45rem, 3vw, 2.15rem);
   margin-top: -1.4rem;
 }
-.project-shell[data-project-phase="deadlines"] .project-prose > table {
+.project-shell[data-project-phase="deadlines"]
+  .project-prose
+  > table:not([hidden]) {
   display: table;
   inline-size: 100%;
+  margin-block: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.project-shell[data-project-phase="deadlines"] .project-prose {
+  h1 {
+    max-width: 24ch;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  h2 {
+    margin-top: 1.6rem;
+  }
+  details {
+    border-block-start: 1px solid var(--border);
+    padding-block: 0.8rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--accent-strong);
+  }
+  summary h3 {
+    display: inline;
+    font-size: 1.1rem;
+    color: inherit;
+  }
+  .schedule-switch {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .schedule-switch button {
+    font: 600 0.94rem var(--font-ui);
+    padding: 0.48rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .schedule-switch [aria-pressed="true"] {
+    background: var(--accent-strong);
+    color: var(--panel);
+  }
+  .schedule-status {
+    color: var(--accent-strong);
+    font: 600 1rem/1.5 var(--font-ui);
+    margin-block: 0.85rem;
+  }
+  .schedule-timeline h3 {
+    margin: 1.35rem 0 0.45rem;
+    font-size: 1.25rem;
+  }
+  .schedule-day {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    border-inline-start: 2px solid var(--border);
+    margin-inline-start: 0.35rem;
+    position: relative;
+    padding: 0.55rem 0 0.55rem 1.15rem;
+    font: 1rem/1.5 var(--font-ui);
+  }
+  .schedule-day::before {
+    content: "";
+    position: absolute;
+    left: -0.39rem;
+    top: 1rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    background: var(--accent-strong);
+    border-radius: 50%;
+  }
+  .schedule-item {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    padding-inline-start: 0.6rem;
+    margin-inline-start: -0.6rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .schedule-past,
+  .schedule-past :is(a, strong) {
+    color: var(--muted);
+    font-weight: 400;
+    filter: grayscale(1);
+  }
+  .schedule-day.schedule-past::before {
+    background: var(--muted);
+  }
+  .schedule-next {
+    background: color-mix(in srgb, var(--accent-strong) 12%, transparent);
+    box-shadow: inset 3px 0 var(--accent-strong);
+    font-weight: 700;
+  }
+  .schedule-timeline + p {
+    border-inline-start: 3px solid #bd6c13;
+    padding-inline-start: 1rem;
+  }
+  table[hidden],
+  .schedule-timeline[hidden] {
+    display: none;
+  }
 }
 @media (max-width: 42rem) {
   .project-shell[data-project-phase="deadlines"]
@@ -172,6 +273,30 @@
     :is(th, td) {
     min-inline-size: 0;
     padding-inline: 0.35rem;
+  }
+  .project-shell[data-project-phase="deadlines"] .project-prose {
+    .schedule-full {
+      display: none;
+    }
+    .schedule-day {
+      display: block;
+      padding-inline-start: 0.9rem;
+    }
+    .schedule-item {
+      grid-template-columns: 6.25rem 1fr;
+      font-size: 0.91rem;
+    }
+    table {
+      table-layout: fixed;
+    }
+    table :is(th, td) {
+      overflow-wrap: anywhere;
+      font-size: 0.8rem;
+      padding-inline: 0.15rem;
+    }
+    table :is(th, td):first-child {
+      width: 28%;
+    }
   }
 }
 .project-shell[data-project-phase="grading"] .project-prose > .semantic-label {

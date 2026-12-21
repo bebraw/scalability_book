@@ -303,6 +303,11 @@ await compileSiteBundle(
 );
 await compileSiteBundle("scripts/comments.ts", "comments.js", "BookFeedback");
 await compileSiteBundle(
+  "scripts/deadlines.ts",
+  "deadlines.js",
+  "CourseDeadlines",
+);
+await compileSiteBundle(
   "scripts/feedback-admin.ts",
   "feedback-admin.js",
   "BookFeedbackAdmin",
@@ -809,7 +814,12 @@ for (let index = 0; index < projectSpecifications.length; index++) {
       description: specification.summary,
       currentUrl: specification.url,
       stylesheets: ["/styles/project.css"],
-      scripts: [...readingScripts, "/concepts.js", ...developmentScripts],
+      scripts: [
+        ...readingScripts,
+        ...(specification.phase === "deadlines" ? ["/deadlines.js"] : []),
+        "/concepts.js",
+        ...developmentScripts,
+      ],
       children: renderProjectPage({
         content: rendered.content,
         next,

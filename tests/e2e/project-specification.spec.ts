@@ -27,10 +27,14 @@ test.describe("project specification", () => {
     await expect(rows.nth(4).getByRole("cell").last()).toHaveText(
       "Wed 24 Mar, 23:59",
     );
-    await expect(
-      page.getByText("Wednesday 24 March at 23:59", { exact: true }),
-    ).toBeVisible();
-    await expect(page.getByText(/during the 10:15–12:00 class/)).toBeVisible();
+    await expect(rows.nth(5).getByRole("link").last()).toHaveText(
+      "Mon 22 Mar, 10:15–12:00",
+    );
+    await page
+      .locator("article summary")
+      .filter({ hasText: "What should we present on Zoom?" })
+      .click();
+    await expect(page.getByText(/six minutes to present/)).toBeVisible();
     await expect(
       page.locator(".project-index [aria-current=page]"),
     ).toHaveAttribute("href", deadlines);
@@ -48,6 +52,10 @@ test.describe("project specification", () => {
       ratio: 1,
     });
 
+    await page.goto(deadlines + "#how-are-deductions-calculated");
+    await page.reload();
+    await expect(page.getByText(/We measure lateness/)).toBeVisible();
+
     await page.goto("/project/grading/");
     await page
       .locator("article")
@@ -58,6 +66,46 @@ test.describe("project specification", () => {
 
     await page.goto("/project/requirements/2026-12-v5/grading/");
     await expect(page.locator('a[href^="/project/deadlines/"]')).toHaveCount(0);
+  });
+
+  test("tracks Helsinki deadlines in both views without refreshing", async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date("2027-02-08T21:59:30Z") });
+    await page.goto("/project/deadlines/");
+    const status = page.locator(".schedule-status");
+    await expect(status).toContainText("Final evidence + Private portfolio");
+    await expect(page.locator("table .schedule-next")).toHaveCount(2);
+    await page.clock.fastForward(31000);
+    await expect(status).toContainText("Challenge");
+    // Keep each clock jump within the signed 32-bit millisecond range.
+    await page.clock.fastForward(21 * 86400000);
+    await page.clock.fastForward(
+      new Date("2027-03-22T09:59:50Z").getTime() -
+        (await page.evaluate(() => Date.now())),
+    );
+    await expect(status).toContainText("Live now: Compare");
+    await page.getByRole("button", { name: "Timeline", exact: true }).click();
+    await expect(page.locator("article table")).toBeHidden();
+    const current = page.locator(".schedule-item.schedule-next");
+    await expect(current).toContainText("Present C");
+    await page.clock.fastForward(11000);
+    await expect(current).toContainText("Final evidence");
+    await expect(
+      page.locator(".schedule-item.schedule-past").last(),
+    ).toContainText("Present C");
+    await page.clock.fastForward(86400000);
+    await expect(current).toContainText("Private portfolio");
+    await page.getByRole("button", { name: "Table", exact: true }).click();
+    await expect(page.locator("table .schedule-next")).toHaveText(
+      "Wed 24 Mar, 23:59",
+    );
+    await page.clock.fastForward(2 * 86400000);
+    await expect(status).toContainText("All scheduled dates have passed");
+    await expect(page.locator("table .schedule-past a").last()).toHaveAttribute(
+      "href",
+      "/slides/lecture-10/",
+    );
   });
 
   test("opens the contribution-policy guide from current and archived introductions", async ({
