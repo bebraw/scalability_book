@@ -56,6 +56,12 @@ The scoring rules and project checklist stay the same.
 Edition `2026-12-v12` adds the [learning diary guide](../specifications/learning_diary.md).
 Rubric `2026-12-diary-credit-v4` counts a submitted lecture only when the idea or connection earns a point.
 Participation still earns its own point.
+Edition `2026-12-v13` shortens the introduction and distinguishes the optional supplied trace exercise from the required correction in the team's own fleet run.
+Teams exchange reviews in Establish and Challenge only.
+In Compare, a TA inspects the frozen source and teams submit final evidence without an author response.
+The approved solo route uses a supplied reference in Compare.
+Rubric `2026-12-ten-lectures-v5` adds Lecture 10 to Compare.
+Any seven lectures with writing credit count toward the minimum; the course maximum is 156.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

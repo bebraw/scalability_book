@@ -282,15 +282,16 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
       .getByRole("button", { name: "Phase administration", exact: true })
       .click();
     const schedule = page.locator('form[data-form="schedule"]');
-    await schedule
-      .getByRole("button", {
-        name: "Fill circular review assignments",
-        exact: true,
-      })
-      .click();
+    if (phase !== "compare")
+      await schedule
+        .getByRole("button", {
+          name: "Fill circular review assignments",
+          exact: true,
+        })
+        .click();
     await schedule
       .getByLabel("Reason for change", { exact: true })
-      .fill("Assign reciprocal synthetic audits");
+      .fill("Confirm synthetic phase schedule");
     await saved(
       schedule.getByRole("button", {
         name: "Save phase administration",
@@ -428,7 +429,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
   }
   const frozen: Partial<Record<Phase, Envelope<Submission>[]>> = {};
   for (const phase of phases) {
-    await test.step(`${phase}: source, reciprocal audits, private portfolios, assessment and release`, async () => {
+    await test.step(`${phase}: source, review arrangements, private portfolios, assessment and release`, async () => {
       const schedule = allocated.phases[phase];
       if (phase !== "establish")
         await advance(
@@ -505,7 +506,9 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           .getByRole("button", { name: "Class submissions", exact: true })
           .click();
         await expect(page.locator("[data-course-content]")).toContainText(
-          "Class access opens after the review window closes",
+          phase === "compare"
+            ? "Class access opens at the final evidence deadline"
+            : "Class access opens after the review window closes",
         );
       }
       await role("Instructor");
@@ -516,31 +519,32 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
       await advance(
         new Date(Date.parse(schedule.freezeAt) + 3600000).toISOString(),
       );
-      for (const name of ["Ada Example", "Dara Example"]) {
-        await role(name);
-        await phaseButton(phase).click();
-        await page
-          .getByRole("button", { name: "Peer review", exact: true })
-          .click();
-        const copy = await download(
-          page.getByRole("link", {
-            name: "walkthrough-source.zip",
-            exact: true,
-          }),
-        );
-        expect(copy.bytes).toEqual(source.bytes);
-        const form = page.locator('form[data-form="audit"]');
-        await form
-          .getByLabel("Peer review:", { exact: false })
-          .fill(rehearsalAudit);
-        await saved(
-          form.getByRole("button", {
-            name: "Submit peer review",
-            exact: true,
-          }),
-          `/audit/${phase}/${name === "Ada Example" ? "group-01" : "group-02"}`,
-        );
-      }
+      if (phase !== "compare")
+        for (const name of ["Ada Example", "Dara Example"]) {
+          await role(name);
+          await phaseButton(phase).click();
+          await page
+            .getByRole("button", { name: "Peer review", exact: true })
+            .click();
+          const copy = await download(
+            page.getByRole("link", {
+              name: "walkthrough-source.zip",
+              exact: true,
+            }),
+          );
+          expect(copy.bytes).toEqual(source.bytes);
+          const form = page.locator('form[data-form="audit"]');
+          await form
+            .getByLabel("Peer review:", { exact: false })
+            .fill(rehearsalAudit);
+          await saved(
+            form.getByRole("button", {
+              name: "Submit peer review",
+              exact: true,
+            }),
+            `/audit/${phase}/${name === "Ada Example" ? "group-01" : "group-02"}`,
+          );
+        }
       for (const [index, student] of students.entries()) {
         await role(student.name);
         await phaseButton(phase).click();
@@ -565,11 +569,13 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
                 : "Completed the remote equivalent and wrote an example of stale summary counts.",
             );
           await lecture
-            .getByLabel("One concrete idea, failure, model or trade-off")
+            .getByLabel(
+              "One concrete idea, observation, question or expectation",
+            )
             .fill("A derived summary needs a stated consistency rule.");
           await lecture
             .getByLabel(
-              "Connection to project evidence, an assumption or a decision",
+              "How does this shape your understanding or a decision you might make?",
             )
             .fill(
               "Compared advance() with summary() and proposed shared state definitions; no throughput claim follows.",
@@ -581,7 +587,9 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
             exact: true,
           });
           await diaryOnly
-            .getByLabel("One concrete idea, failure, model or trade-off")
+            .getByLabel(
+              "One concrete idea, observation, question or expectation",
+            )
             .fill(
               "A cache can change what a reader sees after a work item is closed.",
             );
@@ -615,16 +623,19 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
         );
       }
       await role("Instructor");
-      await advance(
-        new Date(Date.parse(schedule.auditAt) + 3600000).toISOString(),
-      );
+      if (phase !== "compare")
+        await advance(
+          new Date(Date.parse(schedule.auditAt) + 3600000).toISOString(),
+        );
       for (const name of ["Ada Example", "Dara Example"]) {
         await role(name);
         await phaseButton(phase).click();
         await page
           .getByRole("button", { name: "Class submissions", exact: true })
           .click();
-        expect(await page.locator(".course-gallery article").count()).toBe(2);
+        expect(await page.locator(".course-gallery article").count()).toBe(
+          phase === "compare" ? 0 : 2,
+        );
         await expect(page.locator("[data-course-content]")).not.toContainText(
           "PRIVATE",
         );
@@ -632,7 +643,9 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           .getByRole("button", { name: "Group submission", exact: true })
           .click();
         await expect(page.locator("[data-course-content]")).toContainText(
-          "duplicated state definitions",
+          phase === "compare"
+            ? "A TA will inspect your frozen code"
+            : "duplicated state definitions",
         );
         const form = page.locator('form[data-form="evidence"]');
         await form
@@ -640,12 +653,13 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
             exact: true,
           })
           .fill(rehearsalEvidence);
-        await form
-          .getByLabel(
-            "Author response: findings, corrections and evidence links",
-            { exact: true },
-          )
-          .fill(rehearsalEvidence);
+        if (phase !== "compare")
+          await form
+            .getByLabel(
+              "Author response: findings, corrections and evidence links",
+              { exact: true },
+            )
+            .fill(rehearsalEvidence);
         await form
           .getByLabel("Attach final technical evidence", { exact: true })
           .setInputFiles({
@@ -660,7 +674,10 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
             await form.getByLabel(label, { exact: true }).selectOption(group);
         await saved(
           form.getByRole("button", {
-            name: "Submit technical evidence and response",
+            name:
+              phase === "compare"
+                ? "Submit technical evidence"
+                : "Submit technical evidence and response",
             exact: true,
           }),
           `/submission/${phase}/${group}`,
@@ -710,6 +727,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
         );
         const form = page.locator('form[data-form="individual-grade"]');
         const scores = [1, 1, 1, 1, 1, 1, 0, 0, 0, 3, 3, 3, 3];
+        if (phase === "compare") scores.splice(9, 0, 0, 0, 0);
         if (phase === "establish") scores[7] = 1; // Lecture 3: idea without attendance.
         if (index === 1 && phase === "challenge") scores.splice(3, 3, 0, 0, 0);
         for (const [i, value] of scores.entries())
@@ -755,8 +773,8 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           assessed.audits.find(
             (a: any) =>
               a.value.phase === phase && a.value.to === record.value.group,
-          ).value.targetRevision,
-        ).toBe(record.revision);
+          )?.value.targetRevision,
+        ).toBe(phase === "compare" ? undefined : record.revision);
       }
     });
   }
@@ -773,13 +791,13 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
   expect(csv).toMatch(/"Simulation","SIM002","Ben Example".*"0","fail"/);
   const complete = await snapshot();
   expect(complete.portfolios).toHaveLength(18);
-  expect(complete.audits).toHaveLength(6);
+  expect(complete.audits).toHaveLength(4);
   expect(
     complete.results.filter((r: any) => r.result.status === "pass"),
   ).toHaveLength(5);
   await role("Ben Example");
   await expect(page.locator("[data-course-content]")).toContainText(
-    "Diary entries: 6/9; needs 7 across the course",
+    "Diary entries: 6/10; needs 7 across the course",
   );
   const privateView = await snapshot();
   expect(privateView.results).toHaveLength(1);

@@ -50,6 +50,7 @@ function readDates(table: HTMLTableElement, year: string) {
     const events: EventDate[] = [];
     for (const row of table.tBodies[0]!.rows) {
       const cell = row.cells[header.cellIndex];
+      if (cell?.textContent.trim() === "None") continue;
       const match = cell?.textContent
         .trim()
         .match(/^(\w{3} (\d{1,2}) (\w{3})), (\d\d:\d\d)(?:–(\d\d:\d\d))?$/);

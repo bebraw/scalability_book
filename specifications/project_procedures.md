@@ -6,6 +6,12 @@ Your phase brief lists the additional work for [Establish](01_establish.md), [Ch
 
 ## Working as a three-person team
 
+Sign up with your teammates under one group number.
+A pair can leave one place open; a fourth member needs instructor approval.
+Report errors before staff confirm the groups.
+Keep your number for all three phases, even if a member withdraws and you continue as a smaller team.
+Contact the instructor privately about late enrolment, support or withdrawal.
+
 Rotate three responsibilities across phases so everyone practices each one.
 The operator works with the agent, the challenger questions its assumptions, and the validator runs a check and explains whether to accept the result.
 At handoff, share the revision, the check already run and the next open question.
@@ -170,8 +176,9 @@ Use the starter’s `projects/<phase>/evidence/index.md` as the entry point for 
 Identify your group, phase and frozen revision there.
 Keep its reporting sections, link each required result once and identify any gaps.
 Linked evidence may use any readable format.
-Freeze the source, setup and initial evidence first, then link the independent review and your response by the final evidence deadline.
-In Compare, link the earlier A and B submissions.
+Freeze the source, setup and initial evidence first.
+In Establish and Challenge, link both reviews and your response by the final evidence deadline.
+In Compare, submit C’s code for TA inspection and link the earlier A and B submissions.
 Submit private individual portfolios separately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
 
 Keep drafts within your group and the teaching staff until submission.
@@ -182,7 +189,7 @@ Label any code corrections separately.
 Staff assess a corrected revision only when the announced correction policy allows it.
 If you cannot access a submission or a review is missing, contact staff so they can arrange an alternative.
 
-After the review window closes, staff open the submission index to the class.
+Staff open the submission index to the class after the review window closes in Establish and Challenge, and after the final evidence deadline in Compare.
 Each group’s entry links the frozen revision, setup and validation instructions, evidence index and, when available, the review and response.
 Public release is optional.
 Run checks in your own copy with synthetic data and follow the course tool policy.
@@ -206,6 +213,11 @@ If you worked without AI on your portfolio, say so once.
   The workspace was still there after the restart.”
 - **Private reflection after an AI discussion.** “The assistant suggested checking whether retries had been counted twice.
   I checked the trace, found the duplicate entries and wrote this reflection in my own words.”
+
+### External contributions
+
+Before writing or submitting an external issue or pull request, check the project’s contribution and AI policies.
+[The contribution-policy guide](/appendices/agent-system-security/#external-contribution-policies) explains what to check.
 
 ### Development setup
 
@@ -248,7 +260,8 @@ Staff retain the archive with its size and SHA-256 digest.
 
 ## Review another team’s application
 
-Each phase, your team reviews another team’s frozen revision and receives a review of its own.
+In **Establish and Challenge**, your team reviews another team’s frozen revision and receives a review of its own.
+Compare has no cross-team review.
 Work independently of the authors using the tools permitted for peer review.
 
 1. **Run it.** Follow the authors’ instructions in a fresh checkout.

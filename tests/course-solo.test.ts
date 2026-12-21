@@ -328,7 +328,7 @@ test("a solo student completes all three phases with independent review, portfol
       "PUT",
       {
         expected: null,
-        scores: [1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3],
+        scores: [...Array(phase === "compare" ? 12 : 9).fill(1), 3, 3, 3, 3],
         feedback: "Solo equivalent criteria supported by evidence",
         missing: false,
         reason: "Assessment",
@@ -351,8 +351,8 @@ test("a solo student completes all three phases with independent review, portfol
   }
   const view = await f.good(`/${f.id}`, "GET", undefined, student, after);
   assert.equal(view.results[0].result.status, "pass");
-  assert.equal(view.results[0].result.earned, 153);
-  assert.equal(view.results[0].result.available, 153);
+  assert.equal(view.results[0].result.earned, 156);
+  assert.equal(view.results[0].result.available, 156);
   assert.equal(view.results[0].result.grade, 5);
   assert.equal(
     view.submissions.find((r: any) => r.value.phase === "compare").value
@@ -366,7 +366,7 @@ test("a solo student completes all three phases with independent review, portfol
     teacher,
     after,
   );
-  assert.ok((await csv.text()).includes('"153"'));
+  assert.ok((await csv.text()).includes('"156"'));
   const oldGrade = view.projects.find(
     (r: Envelope<Grade>) => r.value.phase === "establish",
   );

@@ -15,6 +15,7 @@ import {
   type Grade,
 } from "../shared/course.ts";
 import { soloSupported } from "../shared/course-solo.ts";
+import { hasCrossTeamReview } from "../shared/course-requirements.ts";
 import type {
   AdministrationRevisions,
   AdministrationSection,
@@ -323,12 +324,15 @@ function setSchedule(
   input: Record<string, unknown>,
   now: string,
 ) {
+  const peerReview = hasCrossTeamReview(next, phase);
   const freezeAt = date(input.freezeAt),
-    auditAt = date(input.auditAt),
-    evidenceAt = date(input.evidenceAt);
+    evidenceAt = date(input.evidenceAt),
+    auditAt = peerReview ? date(input.auditAt) : evidenceAt;
   requireThat(
     freezeAt < auditAt && auditAt <= evidenceAt,
-    "Deadlines must run implementation → peer review → evidence.",
+    peerReview
+      ? "Deadlines must run implementation → peer review → evidence."
+      : "Implementation must be due before final evidence.",
   );
   requireThat(
     !next.phases[phase].formation ||
@@ -346,9 +350,13 @@ function setSchedule(
   if (now >= old.phases[phase].auditAt)
     requireThat(
       auditAt === old.phases[phase].auditAt,
-      "The closed review window cannot be moved; class access has already opened.",
+      "The class access date cannot be moved once access has opened.",
     );
   const audits = validateAudits(input.audits, next.phases[phase].groups);
+  requireThat(
+    peerReview || audits.length === 0,
+    "Compare code goes to the TA. Remove cross-team review assignments.",
+  );
   if (
     records.some(
       (r) => r.kind === "audit" && (r.value as Audit).phase === phase,

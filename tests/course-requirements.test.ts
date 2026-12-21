@@ -13,6 +13,7 @@ import {
   requirementsFor,
   soloInstructionsUrl,
   usesPeerReview,
+  hasCrossTeamReview,
 } from "../shared/course-requirements.ts";
 import { renderMarkdown } from "../scripts/lib/markdown.ts";
 
@@ -28,6 +29,21 @@ test("ADR reviews start with v9 and preserve the v8 timed task", () => {
   assert.match(review(previous).detail, /probe times/);
   assert.match(review(current).detail, /own ADRs/);
   assert.doesNotMatch(review(current).detail, /probe|timing/);
+});
+
+test("teams exchange reviews in A and B while earlier editions also require C", () => {
+  for (const requirements of ["2026-12-v12", requirementVersion]) {
+    for (const phase of ["establish", "challenge", "compare"] as const) {
+      const required = phase !== "compare" || requirements === "2026-12-v12";
+      assert.equal(hasCrossTeamReview({ requirements }, phase), required);
+      assert.equal(
+        checklistEntries({ requirements }, phase).some(
+          (item) => item.id === "audit-response",
+        ),
+        required,
+      );
+    }
+  }
 });
 
 test("solo instructions follow the run edition without extra team checklist items", () => {
@@ -68,6 +84,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v9",
       "2026-12-v10",
       "2026-12-v11",
+      "2026-12-v12",
       requirementVersion,
     ],
   );
@@ -150,7 +167,7 @@ test("Compare indexes measured workflow evidence for new runs and keeps the mode
   for (const id of [
     "c-workflow-comparison",
     "c-application-model",
-    "c-pair",
+    "c-trace",
     "c-response",
     "c-deployment",
   ])
@@ -158,6 +175,12 @@ test("Compare indexes measured workflow evidence for new runs and keeps the mode
       current.some((item) => item.id === id),
       id,
     );
+  assert.ok(!current.some((item) => item.id === "c-pair"));
+  assert.ok(
+    checklistEntries({ requirements: "2026-12-v12" }, "compare").some(
+      (item) => item.id === "c-pair",
+    ),
+  );
 });
 test("build rejects changed live owners, archived briefs and checklist digests rather than drifting a run", async (t) => {
   const directory = await mkdtemp(path.join(tmpdir(), "requirements-"));

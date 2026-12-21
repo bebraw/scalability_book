@@ -10,6 +10,7 @@ import { handleSimulation } from "../worker/course-simulation.ts";
 import { simulationStores } from "../worker/course-simulation-store.ts";
 import {
   projectCriteria,
+  type Audit,
   type Course,
   type Envelope,
   type Grade,
@@ -280,15 +281,15 @@ test("grading presets exercise frozen evidence, late arrival, withdrawal, stale 
     assert.equal(result(0).grade, 5);
     assert.equal(result(1).status, "pass");
     assert.equal(result(1).grade, 5);
-    assert.equal(result(1).earned, 147);
+    assert.equal(result(1).earned, 150);
     assert.deepEqual(
       result(1).breakdown.map((r: { completed: number }) => r.completed),
-      [3, 1, 3],
+      [3, 1, 4],
     );
     assert.equal(result(2).status, "fail");
     assert.equal(result(2).earned, 132);
     assert.deepEqual(result(2).unmet, [
-      "Diary entries: 6/9; needs 7 across the course",
+      "Diary entries: 6/10; needs 7 across the course",
     ]);
     assert.equal(result(4).status, "pass");
     assert.equal(result(5).status, "withdrawn");
@@ -314,7 +315,10 @@ test("grading presets exercise frozen evidence, late arrival, withdrawal, stale 
       history.history[0].value.members.length,
       comparison.value.members.length,
     );
-    assert.ok(view.audits.length >= 9);
+    assert.deepEqual(
+      new Set(view.audits.map((record: Envelope<Audit>) => record.value.phase)),
+      new Set(["establish", "challenge"]),
+    );
     const csv = await f.api(`${base}/export`);
     const exported = await csv.text();
     assert.match(exported, /"SIM002","Ben Example".*"5","pass"/);

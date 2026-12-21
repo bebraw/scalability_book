@@ -758,6 +758,13 @@ test("a phase portfolio draft receives only the approved selection and survives 
   await h.run("portfolio");
   await h.click("Add to private draft");
   assert.equal(draft.text, original);
+  const reflection = "I now check the cost of stale reads before caching.";
+  h.select("03 - Compare/Lecture 10 - Looking back.md", reflection, reflection);
+  await h.run("portfolio");
+  await h.click("Add to private draft");
+  assert.ok(draft.text.startsWith(original));
+  assert.match(draft.text, /Course lecture 10 · Portfolio lecture 4/);
+  assert.ok(draft.text.includes(reflection));
 });
 
 for (const kind of ["highlight", "exercise"]) {

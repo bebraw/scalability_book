@@ -89,7 +89,7 @@ The [appendices](/parts/appendices/) preserve deeper evaluation methods, impleme
 
 ## One application, three development systems
 
-In the [course project](/project/introduction/) I run at Aalto University, you build the same [Work Activity Tracker](/project/) three times.
+In the [course project](/project/) I run at Aalto University, you build the same [Work Activity Tracker](/project/contract/) three times.
 What users must be able to do through the browser stays much the same.
 You choose how to represent their work, where to store it, and how to serve it.
 Each phase starts with a fresh implementation.
@@ -111,9 +111,10 @@ Which of those changes caused it?
 Three successive builds alone can’t tell you.
 
 Would you make the same design decisions if you started again?
-In each phase, you [review another team’s application](/project/procedures/#review-another-team-s-application).
+In Establish and Challenge, you [review another team’s application](/project/procedures/#review-another-team-s-application).
 Choose a decision you recorded and see how the other team solved the same problem.
 What did their approach make easier, and what did it cost?
+In Compare, a teaching assistant inspects your submitted code.
 
 ### What do I hand in?
 

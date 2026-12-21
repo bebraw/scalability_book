@@ -5,7 +5,9 @@ Each lecture note is a text file you can edit. [First-time setup with screenshot
 
 On desktop, choosing **Trust author and enable plugins** when opening this course starter enables the **Course diary** commands.
 
-After the first lecture, open [Lecture 1 - Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md) and write your own response to the cache question on a new line below the prompt.
+We strongly recommend [Lecture 1 - Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md) and [Lecture 10 - Looking back](03%20-%20Compare/Lecture%2010%20-%20Looking%20back.md).
+Any seven of the ten lectures can count, even if you miss both sessions.
+Open the first note and write your starting point below the prompt.
 Obsidian saves as you type.
 Next time, expand **01 - Establish** in the file list and open **Lecture 1 - Scalability** to find your prediction again.
 You can paste a screenshot beside an observation in your private notes.
@@ -15,11 +17,11 @@ Start with something you noticed, questioned or tried.
 If the page feels blank, use the lecture question or replace the bracketed words in a sentence starter with your own.
 A few sentences in your own words can capture the idea.
 
-| Phase                                                   | Lecture notes                                                                                                                                                                                                                                                                              | Project                           |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
-| [Establish](01%20-%20Establish/Establish%20Overview.md) | [1 · Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md) · [2 · Agent-supported development](01%20-%20Establish/Lecture%202%20-%20Agent-supported%20development.md) · [3 · Measurement and evidence](01%20-%20Establish/Lecture%203%20-%20Measurement%20and%20evidence.md)   | Build and measure A               |
-| [Challenge](02%20-%20Challenge/Challenge%20Overview.md) | [4 · Web architecture](02%20-%20Challenge/Lecture%204%20-%20Web%20architecture.md) · [5 · Development friction](02%20-%20Challenge/Lecture%205%20-%20Development%20friction.md) · [6 · Assumptions under pressure](02%20-%20Challenge/Lecture%206%20-%20Assumptions%20under%20pressure.md) | Build B and examine an assumption |
-| [Compare](03%20-%20Compare/Compare%20Overview.md)       | [7 · Agent fleets](03%20-%20Compare/Lecture%207%20-%20Agent%20fleets.md) · [8 · Scaling responses](03%20-%20Compare/Lecture%208%20-%20Scaling%20responses.md) · [9 · Engineering judgment](03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md)                                   | Build C and defend a decision     |
+| Phase                                                   | Lecture notes                                                                                                                                                                                                                                                                                                                         | Project                           |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| [Establish](01%20-%20Establish/Establish%20Overview.md) | [1 · Scalability](01%20-%20Establish/Lecture%201%20-%20Scalability.md) · [2 · Agent-supported development](01%20-%20Establish/Lecture%202%20-%20Agent-supported%20development.md) · [3 · Measurement and evidence](01%20-%20Establish/Lecture%203%20-%20Measurement%20and%20evidence.md)                                              | Build and measure A               |
+| [Challenge](02%20-%20Challenge/Challenge%20Overview.md) | [4 · Web architecture](02%20-%20Challenge/Lecture%204%20-%20Web%20architecture.md) · [5 · Development friction](02%20-%20Challenge/Lecture%205%20-%20Development%20friction.md) · [6 · Assumptions under pressure](02%20-%20Challenge/Lecture%206%20-%20Assumptions%20under%20pressure.md)                                            | Build B and examine an assumption |
+| [Compare](03%20-%20Compare/Compare%20Overview.md)       | [7 · Agent fleets](03%20-%20Compare/Lecture%207%20-%20Agent%20fleets.md) · [8 · Scaling responses](03%20-%20Compare/Lecture%208%20-%20Scaling%20responses.md) · [9 · Engineering judgment](03%20-%20Compare/Lecture%209%20-%20Engineering%20judgment.md) · [10 · Looking back](03%20-%20Compare/Lecture%2010%20-%20Looking%20back.md) | Build C and defend a decision     |
 
 ## Before and after class
 

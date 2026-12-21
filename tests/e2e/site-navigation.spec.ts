@@ -112,10 +112,14 @@ test("readers can open the diary guide from the footer and the project introduct
   await expect(
     page.getByRole("heading", { name: "Keep a course diary in Obsidian" }),
   ).toBeVisible();
-  await page.goto("/project/introduction/");
+  await page.goto("/project/");
   await page
     .getByRole("main")
-    .getByRole("link", { name: "Obsidian course starter", exact: true })
+    .getByRole("link", { name: "learning diary guide" })
+    .click();
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Obsidian starter", exact: true })
     .click();
   await expect(page).toHaveURL("/diary/");
 });

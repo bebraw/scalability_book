@@ -198,7 +198,7 @@ Add the review evidence, your response to the review of A, and the completed ind
 
 **Individual.** Submit your lecture diaries and self- and peer-assessment in your private portfolio by its published deadline.
 
-[Establish checklist](https://scalableweb.dev/project/establish/) · [Submission stages](https://scalableweb.dev/project/introduction/#submit-each-phase-in-stages)
+[Establish checklist](https://scalableweb.dev/project/establish/) · [Submission stages](https://scalableweb.dev/project/deadlines/#what-goes-in-each-hand-in)
 
 <!-- speaker-notes -->
 

@@ -27,7 +27,6 @@ Update the relevant specifications and decision log with what B's evidence suppo
 
 Repeat the common acceptance checks and [baseline workload](project_procedures.md#shared-baseline-workload) with A's units and measurement boundary.
 Keep failed attempts.
-Review an assigned frozen build, respond to the independent review of yours, and submit your individual portfolio privately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
 
 ::label[repeat-the-evidence-collection]
 
@@ -42,14 +41,16 @@ Have each member predict the outcome before using the agent, then record the che
 
 ::label[team-focus-in-this-phase]
 
-For one queue, pool or request path in A or B, check [Little's Law](/concepts/#little-law) using an existing run if it captured the needed measurements.
+Use the same run for [Little's Law](/concepts/#little-law) if it captured the measurements below, or use another run from A or B.
+Choose one queue, pool or request path.
 For the same work and observation window, report average work in progress (`L`), completion rate (`λ`) and average time in the system (`W`).
 Check whether `L ≈ λW`, whether arrivals and completions were sufficiently balanced, and what you can infer about that boundary.
 Propose one response to a limit or failed assumption and name the new correctness, operational or recovery obligation it would introduce.
 
 ### Benchmark an unfamiliar implementation
 
-For Chapter 6, compare **your frozen A with the frozen A you reviewed** after the Establish review closes.
+Use your **Chapter 6 team activity** for this comparison.
+After the Establish review closes, compare **your frozen A with the frozen A you reviewed**.
 If that build is unavailable or blocked, ask staff for a runnable unfamiliar reference.
 
 1. Benchmark one shared operation on both A revisions with matched data, workload and measurement window.
@@ -67,6 +68,17 @@ Compare **your own A and B**.
 Choose one difference that affected the product or the effort needed to build, check or change it.
 Show evidence from both revisions, explain what might account for the difference, give one plausible alternative and state what the comparison leaves uncertain.
 Consider the team’s experience with A and any differences in stack, environment or scope when weighing those explanations.
+
+Where did development slow down?
+Show what you tried and the result, or justify your next step.
+The same incident can explain your A–B difference.
+
+## Before you submit
+
+Link B’s checks, ownership card, pressure test, Little’s Law calculation, Chapter 6 entry and A–B comparison in one evidence index.
+Add both peer reviews and your response when available.
+
+[Submission stages](00_introduction.md#submit-each-phase-in-stages) · [Challenge scoring](grading.md#challenge-specific-criteria-10-points)
 
 ---
 

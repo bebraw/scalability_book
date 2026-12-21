@@ -15,14 +15,16 @@ export const lectures = [
   "Agent fleets",
   "Scaling responses",
   "Engineering judgment",
+  "Looking back",
 ].map((topic, index) => {
-  const phase = phases[Math.floor(index / 3)]!;
+  const phaseIndex = Math.min(Math.floor(index / 3), phases.length - 1);
+  const phase = phases[phaseIndex]!;
   const number = index + 1;
   return {
     number,
     topic,
     phase: phase.name,
-    slot: (index % 3) + 1,
+    slot: number - phaseIndex * 3,
     path: `${phase.folder}/Lecture ${number} - ${topic}.md`,
   };
 });

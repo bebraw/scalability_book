@@ -398,7 +398,8 @@ for (const era of ["modern", "legacy"] as const) {
 test("private feedback points to the exact published book, project edition and case passage", async () => {
   const paths = {
     establish: "/parts/establish/",
-    "page--project": "/project/",
+    "page--project": "/project/contract/",
+    "page--project--introduction": "/project/",
     "page--project--establish": "/project/establish/",
     "page--project--requirements--2026-12-v4--establish":
       "/project/requirements/2026-12-v4/establish/",

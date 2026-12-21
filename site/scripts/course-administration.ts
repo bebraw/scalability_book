@@ -31,6 +31,7 @@ import {
 } from "../../shared/course-enrollment.ts";
 import {
   requirementUrl,
+  hasCrossTeamReview,
   requirementsFor,
 } from "../../shared/course-requirements.ts";
 
@@ -91,6 +92,8 @@ export function renderAdministration(
     return `<section class="course-section"><h3>${title(phase)} groups</h3><p>Allocate enrolled students to groups. New groups receive a course identifier when saved. Reuse Establish groups in later phases to keep their identifiers.</p>${staffFormation(course, phase, now)}<aside class="course-note"><strong>${unassigned.length} students awaiting allocation</strong><p>${e(unassigned.map((s) => s.name).join(", ") || "Everyone is assigned.")}</p></aside><form data-form="groups" data-next-group="${schedule.groups.length}"><div data-group-rows class="course-group-grid">${schedule.groups.map((g, i) => groupRow(course, g, i)).join("")}</div><div class="course-form-actions"><button type="button" data-add-group class="course-quiet" ${!course.students.length ? "disabled" : ""}>Add a group</button>${phase !== "establish" ? '<button type="button" data-reuse-groups class="course-quiet">Reuse Establish groups</button>' : ""}</div><p class="course-muted">Frozen membership and groups with saved evidence are retained. Clear any review assignments before removing an unused group.</p>${actions("Save groups")}</form></section>`;
   }
   if (section === "schedule") {
+    if (!hasCrossTeamReview(course, phase))
+      return `<section class="course-section"><h3>${title(phase)} administration</h3><p>A TA inspects the frozen source. Class access opens at the evidence deadline. Approved solo students use a supplied reference.</p><form data-form="schedule"><div class="course-deadline-inputs">${input("freezeAt", "Implementation deadline", localDate(schedule.freezeAt), true, "datetime-local")}${input("evidenceAt", "Evidence and portfolio deadline", localDate(schedule.evidenceAt), true, "datetime-local")}</div>${actions("Save phase administration")}</form></section>`;
     return `<section class="course-section"><h3>${title(phase)} administration</h3><p>Prepare deadlines and review assignments for this phase. Save groups before arranging their reviews.</p><form data-form="schedule"><div class="course-deadline-inputs">${input("freezeAt", "Implementation deadline", localDate(schedule.freezeAt), true, "datetime-local")}${input("auditAt", "Review closes / class access opens", localDate(schedule.auditAt), true, "datetime-local")}${input("evidenceAt", "Evidence and portfolio deadline", localDate(schedule.evidenceAt), true, "datetime-local")}</div><p>Saved groups: ${e(schedule.groups.map((g) => g.id).join(", ") || "none yet")}.</p>${field("audits", "Review assignments: reviewer-group > target-group (one per line)", schedule.audits.map((a) => `${a.from} > ${a.to}`).join("\n"), 5000)}<button type="button" data-match="${phase}" class="course-quiet">Fill circular review assignments</button>${actions("Save phase administration")}</form></section>`;
   }
   const edition = requirementsFor(course);
@@ -173,7 +176,10 @@ export function administrationPayload(
       }),
     };
   const deadlines = Object.fromEntries(
-    ["freezeAt", "auditAt", "evidenceAt"].map((key) => {
+    (hasCrossTeamReview(course, phase)
+      ? ["freezeAt", "auditAt", "evidenceAt"]
+      : ["freezeAt", "evidenceAt"]
+    ).map((key) => {
       const original =
         course.phases[phase][key as "freezeAt" | "auditAt" | "evidenceAt"];
       return [

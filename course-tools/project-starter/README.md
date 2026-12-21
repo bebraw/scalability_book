@@ -26,7 +26,7 @@ You may replace the application code and tests with your chosen stack inside eac
    This records your pristine baseline.
    You can run these commands without a hosted Git account.
 
-3. Read the [project introduction](/project/introduction/), [common contract](/project/), and [Establish brief](/project/establish/).
+3. Read the [project introduction](/project/), [common contract](/project/contract/), and [Establish brief](/project/establish/).
    If you have approval to work alone, see [Solo projects](/project/solo/).
    Record the requirement edition assigned to your course run in [the shared specification](specifications/application.md).
    The starter's contract revision identifies its preparation context; the instructor's assigned edition remains authoritative.
@@ -192,7 +192,9 @@ Open the phase evidence index in the extracted ZIP and follow its relative links
 Those files are your snapshots; you don’t need separate copies in `evidence/`.
 For documents stored elsewhere, use a link reviewers can open at a specific commit or a dated export with its revision.
 A link to `main` alone can show later changes.
-Link each required result once and add the review and your response at the final evidence stage.
+Link each required result once.
+In Establish and Challenge, add the review and your response at the final evidence stage.
+In Compare, submit the frozen code for TA inspection and link your final results to that revision.
 Add the team’s authorship note to the phase evidence index and your own note to your private portfolio. [Authorship examples](/project/procedures/#authorship)
 Private diaries and individual portfolios stay outside the technical bundle.
 

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 for (const [edition, introduction, guide, guideLink] of [
-  ["current", "/project/introduction/", "/diary/", "diary guide"],
+  ["current", "/project/", "/diary/", "diary guide"],
   [
     "archived",
     "/project/requirements/2026-10-v2/introduction/",

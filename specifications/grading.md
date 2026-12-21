@@ -7,12 +7,13 @@
 You pass when you meet all three requirements.
 
 - Earn at least **10 of 30 points on each project**.
-- For **at least seven different lectures**, earn a writing point in your [private diary entry](#mandatory-individual-work).
+- For **any seven of the ten lectures**, earn a writing point in your [private diary entry](#mandatory-individual-work).
 - Earn at least **50% of the points available to you**.
 
-There are **153 points** in total.
+There are **156 points** in total.
+The usual 50% threshold is **78 points**.
 Your team earns up to **90** for three projects (30 each).
-Individually, you earn up to **27** for nine lectures (3 each) and **36** for three self- and peer-assessments (12 each).
+Individually, you earn up to **30** for ten lectures (3 each) and **36** for three self- and peer-assessments (12 each).
 
 ::label[group-and-individual-scores]
 
@@ -114,14 +115,16 @@ Use your private portfolio’s [authorship note](project_procedures.md#authorshi
 ### Participation and learning diary (3 points per lecture)
 
 - **1** for participating live or completing the announced remote activity.
-- **1** for recording a concrete lecture idea, model, failure or trade-off.
-- **1** for connecting that idea to project evidence, an earlier assumption or a decision you would revisit.
+- **1** for describing a concrete idea, observation, question or expectation related to the lecture.
+- **1** for explaining how it shapes your understanding or a decision you might make.
 
 ::label[mandatory-individual-work]
 
 Each lecture counts once toward the seven-lecture minimum if your submitted entry earns a point for the idea, the connection or both.
 Participation alone does not count.
-You can earn writing points even if you missed the session.
+We strongly recommend attending Lectures 1 and 10 and writing the opening and closing reflections.
+Neither attendance nor an entry for either session is required.
+You can earn both writing points even if you missed the session.
 See the [learning diary guide](learning_diary.md) for examples and submission instructions.
 
 ### Self- and peer-assessment (12 points per phase)

@@ -26,7 +26,7 @@ Four TAs each lead a breakout room for up to five teams.
 Every team presents its work and discusses the other teams’ results.
 See the [breakout timetable for up to 60 students](lecture_plan.md#project-presentations).
 Lecture 9 is a discussion across teams.
-After the peer review, teams present Compare in [Lecture 10](slides/session-10-compare.md) on Monday 22 March, 10:15–12:00 Helsinki time.
+Teams submit C for TA inspection before Lecture 9 and present Compare in [Lecture 10](slides/session-10-compare.md) on Monday 22 March, 10:15–12:00 Helsinki time.
 
 | Lecture | Date        | Part and guiding question                                                                           | Teaching and project work                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Evidence produced                                                                                                                                                                                        | Learning outcomes            |
 | ------- | ----------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
@@ -67,7 +67,7 @@ In short:
 - Challenge - build the same required behavior afresh with an approved small model and compare the process and result.
 - Compare - build it again with a declared fleet of small models, large models, or a mixture, analyze its actual execution record with optional trace import into the resulting application, then measure, explain, and critique all three implementations and workflows.
 
-In each peer review, teams revisit one of their own architectural decisions in light of another team’s implementation.
+In Establish and Challenge, teams revisit one of their own architectural decisions in light of another team’s implementation.
 They can try a change to check an assumption.
 
 The course requirements consist of a [common application contract](specifications/00_common_project.md) and separate [Establish](specifications/01_establish.md), [Challenge](specifications/02_challenge.md), and [Compare](specifications/03_compare.md) overlays.
@@ -88,7 +88,7 @@ Establish to Challenge changes the assigned model and potentially its serving co
 Record changes to tools, context, hardware, and hosting so they are not mistaken for effects of model capability alone.
 Challenge to Compare changes orchestration and may also change model assignment; B's small model remains the reference configuration.
 Declare role/task assignments, actual routes, fallback, and the hypothesis about accepted quality, time, and total cost.
-Within Compare, the supplied matched-trace activity examines a narrower single-agent versus fleet contrast under the same small model, checks, routing policy and resource limits, with provenance and missing observations explicit.
+Within Compare, the optional supplied trace activity examines a narrower single-agent versus fleet contrast under the same small model, checks, routing policy and resource limits, with provenance and missing observations explicit.
 Students may run their own bounded matched pair as an optional exploration within the existing rehearsal budget.
 An optional small-only/mixed-fleet comparison holds the task graph fixed and assigns a large model to one named role within the remaining rehearsal budget.
 Mixed fleets are permitted for the main C implementation without requiring another complete application or a new submission.
@@ -163,17 +163,17 @@ The 5 ECTS course budgets 135 hours of work per student across ten lectures and 
 
 - Lectures 1–9 — 15 h 45 min across nine 105-minute meetings.
   Lecture 10 counts toward the Compare project budget.
-- Reading, lecture preparation and the learning diary — 20 h 15 min, averaging 2 h 15 min per lecture for Lectures 1–9.
+- Reading, lecture preparation and the learning diary — 20 h 15 min across ten sessions, including the optional closing reflection.
 - Projects and reflection - 99h in total, distributed approximately as:
   - Establish - 30h: core build 14h, harness and validation 6h, workload and evidence 5h, review 3h, reflection and assessment 2h
   - Challenge - 30h: fresh build 13h, architecture and validation 5h, pressure and comparison evidence 7h, review 3h, reflection and assessment 2h
-  - Compare - 39h: fleet build and correction 18h, scaling response and deployment 9h, final synthesis 6h, review 3h, reflection and assessment 3h
+  - Compare - 39h: fleet build and correction 18h, scaling response and deployment 9h, final synthesis and presentation preparation 9h, reflection and assessment 3h
 
 The phase allocations are planning budgets rather than required time sheets.
 When the common core or evidence cannot fit the budget, reduce optional scope before weakening acceptance, recovery, or review evidence.
 
 The shared engineering sessions replace ordinary project discussion and reflection within these budgets.
-The supplied matched-trace analysis uses the existing Compare study allocation; an optional live pair uses the fleet rehearsal budget and adds no fourth application.
+Teams who choose the supplied trace analysis use the existing Compare study allocation; an optional live pair uses the fleet rehearsal budget and adds no fourth application.
 Maintained specifications, evolving decision records, the standard ownership card and one evidenced friction finding with a response use the existing project evidence.
 Additional pressures and trace import remain optional, with full credit available through the required path.
 Reuse session decisions in existing records rather than adding reports; the total remains 135 hours.

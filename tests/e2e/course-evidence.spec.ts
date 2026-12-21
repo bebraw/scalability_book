@@ -56,10 +56,13 @@ test("student indexes incomplete evidence, appends technical files and links ear
         exception: "Small synthetic browser fixture",
       },
     ];
-    course.phases[phase].audits = [
-      { from: "red", to: "blue" },
-      { from: "blue", to: "red" },
-    ];
+    course.phases[phase].audits =
+      phase === "compare"
+        ? []
+        : [
+            { from: "red", to: "blue" },
+            { from: "blue", to: "red" },
+          ];
   }
   const setup = await page.request.put(`/api/courses/${id}/setup`, {
     headers: { Origin: new URL(page.url()).origin },
@@ -173,7 +176,7 @@ test("student indexes incomplete evidence, appends technical files and links ear
       await expect(form).toContainText("Application model");
       await expect(form).toContainText("One checked fleet correction");
       await expect(form).toContainText("Measured B–C workflow comparison");
-      await expect(form).toContainText(
+      await expect(form).not.toContainText(
         "Supplied matched single-agent/fleet analysis",
       );
       await form.getByText(/Compare requirements ·/).click();
@@ -197,11 +200,23 @@ test("student indexes incomplete evidence, appends technical files and links ear
           ? "Later technical results; baseline limits retained."
           : "Conditional comparison with explicitly missing measurements.",
       );
-    await evidence
-      .getByLabel("Author response: findings, corrections and evidence links", {
-        exact: true,
-      })
-      .fill(
+    const response = evidence.getByLabel(
+      "Author response: findings, corrections and evidence links",
+      { exact: true },
+    );
+    if (phase === "compare") {
+      await expect(response).toHaveCount(0);
+      await expect(
+        student.getByRole("button", { name: "Peer review", exact: true }),
+      ).toHaveCount(0);
+      await expect(evidence).not.toContainText(
+        "Peer reviews and author response",
+      );
+      await expect(
+        student.getByText(/A TA will inspect your frozen code/),
+      ).toBeVisible();
+    } else
+      await response.fill(
         "Audit pending; staff fallback requested and evidence limits declared.",
       );
     if (phase === "establish") {
@@ -253,7 +268,10 @@ test("student indexes incomplete evidence, appends technical files and links ear
     }
     await evidence
       .getByRole("button", {
-        name: "Submit technical evidence and response",
+        name:
+          phase === "compare"
+            ? "Submit technical evidence"
+            : "Submit technical evidence and response",
         exact: true,
       })
       .click();

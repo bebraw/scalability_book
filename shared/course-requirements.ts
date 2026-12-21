@@ -1,13 +1,14 @@
 import {
   legacyRubricVersion,
   rubricVersion,
+  nineLectureRubric,
   submittedDiaryRubric,
   type Course,
   type Phase,
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v12";
+export const requirementVersion = "2026-12-v13";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -531,6 +532,9 @@ const soloGuideChecklist = {
     compare: sharedPhaseEntries("compare"),
   },
 };
+const teamReviewEntries = soloGuideChecklist.common.filter(
+  (item) => item.id === "audit-response",
+);
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
@@ -546,24 +550,55 @@ export const requirementEditions = {
   [peerReviewVersion]: peerReviewChecklist,
   "2026-12-v10": soloGuideChecklist,
   "2026-12-v11": { ...soloGuideChecklist, textDiary: true },
+  "2026-12-v12": {
+    ...soloGuideChecklist,
+    textDiary: true,
+    rubric: nineLectureRubric,
+  },
   [requirementVersion]: {
     ...soloGuideChecklist,
     textDiary: true,
     rubric: rubricVersion,
+    taInspectsCompare: true,
+    common: soloGuideChecklist.common
+      .filter((item) => item.id !== "audit-response")
+      .map((item) =>
+        item.id === "friction"
+          ? {
+              ...item,
+              detail:
+                "Link one observed development bottleneck, what you tried, the result or a justified next step. Distinguish observed outcomes from proposed improvements.",
+            }
+          : item,
+      ),
+    phases: {
+      establish: [...soloGuideChecklist.phases.establish, ...teamReviewEntries],
+      challenge: [...soloGuideChecklist.phases.challenge, ...teamReviewEntries],
+      compare: soloGuideChecklist.phases.compare.filter(
+        (item) => item.id !== "c-pair",
+      ),
+    },
   },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
 export function usesPeerReview(course: RunEdition) {
   return "adrReview" in requirementsFor(course);
 }
+export function hasCrossTeamReview(course: RunEdition, phase: Phase) {
+  return (
+    phase !== "compare" || !("taInspectsCompare" in requirementsFor(course))
+  );
+}
 export function requirementsFor(course: RunEdition) {
   const version =
     course.requirements ??
     (course.rubric === rubricVersion
       ? requirementVersion
-      : course.rubric === legacyRubricVersion
-        ? "2026-11-v1"
-        : "2026-11-v2");
+      : course.rubric === nineLectureRubric
+        ? "2026-12-v12"
+        : course.rubric === legacyRubricVersion
+          ? "2026-11-v1"
+          : "2026-11-v2");
   const edition =
     requirementEditions[version as keyof typeof requirementEditions];
   if (!edition) throw new Error(`Unsupported requirement edition: ${version}`);

@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import {
   phases,
   rubricVersion,
+  lectureCount,
+  individualMaximum,
   usesCourseMinimum,
   individualWorkMinimums,
   adjustmentFor,
@@ -61,6 +63,7 @@ import {
 } from "../shared/course-enrollment.ts";
 import {
   requirementVersion,
+  hasCrossTeamReview,
   usesPeerReview,
   requirementsFor,
 } from "../shared/course-requirements.ts";
@@ -152,7 +155,11 @@ function parseAdjustment(
       availablePointsByPhase: {
         establish: integer(caps.establish, 1, 21),
         challenge: integer(caps.challenge, 1, 21),
-        compare: integer(caps.compare, 1, 21),
+        compare: integer(
+          caps.compare,
+          1,
+          individualMaximum(course.rubric, "compare"),
+        ),
       },
       reason,
     };
@@ -357,11 +364,18 @@ export async function handleCourses(
       );
       const body = await boundedJson(request);
       const courseId = crypto.randomUUID();
-      const scheduleFor = (i: number): Course["phases"][Phase] => {
+      const scheduleFor = (
+        phase: Phase,
+        i: number,
+      ): Course["phases"][Phase] => {
         const start = Date.parse(now) + (i + 1) * 21 * 86400000;
+        const review = hasCrossTeamReview(
+          { requirements: requirementVersion },
+          phase,
+        );
         return {
           freezeAt: new Date(start).toISOString(),
-          auditAt: new Date(start + 3 * 86400000).toISOString(),
+          auditAt: new Date(start + (review ? 3 : 5) * 86400000).toISOString(),
           evidenceAt: new Date(start + 5 * 86400000).toISOString(),
           groups: [],
           audits: [],
@@ -377,9 +391,9 @@ export async function handleCourses(
         students: [],
         adjustments: [],
         phases: {
-          establish: scheduleFor(0),
-          challenge: scheduleFor(1),
-          compare: scheduleFor(2),
+          establish: scheduleFor("establish", 0),
+          challenge: scheduleFor("challenge", 1),
+          compare: scheduleFor("compare", 2),
         },
       };
       const record: Envelope<Course> = {
@@ -768,7 +782,7 @@ export async function handleCourses(
         grades.every(
           (grade) =>
             grade.scores.reduce((a, b) => a + b, 0) <=
-            availableIndividualPoints(adjustment, grade.phase),
+            availableIndividualPoints(adjustment, grade.phase, course.rubric),
         ),
         "Available points cannot be lower than earned individual points.",
       );
@@ -1097,7 +1111,9 @@ export async function handleCourses(
             data.response ?? old.value.response,
             "Author response",
             8000,
-            body.stage === "evidence",
+            body.stage === "evidence" &&
+              (hasCrossTeamReview(course, phase) ||
+                soloGroup(course, phase, subject)),
           ),
           finalEvidence: parseFinalEvidence(
             course,
@@ -1244,7 +1260,8 @@ export async function handleCourses(
         409,
       );
       const data = obj(body.value);
-      const lectures = array(data.lectures, 3).map((item) => {
+      const count = lectureCount(course.rubric, phase);
+      const lectures = array(data.lectures, count).map((item) => {
         const l = obj(item);
         requireThat(
           ["live", "remote", "missing"].includes(l.mode as string),
@@ -1257,7 +1274,10 @@ export async function handleCourses(
           connection: text(l.connection, "Connection", 1800),
         };
       });
-      requireThat(lectures.length === 3, "Keep three lecture entries.");
+      requireThat(
+        lectures.length === count,
+        `Keep ${count} lecture slots, leaving skipped entries blank.`,
+      );
       const fileIds = array(data.files, 10).map((value) =>
         text(value, "Attachment ID", 36, true),
       );
@@ -1338,6 +1358,11 @@ export async function handleCourses(
       );
     }
     if (action === "audit") {
+      requireThat(
+        hasCrossTeamReview(course, phase) || soloGroup(course, phase, subject),
+        "Compare has no cross-team review.",
+        403,
+      );
       const assignment = schedule.audits.find((a) => a.from === subject);
       const solo = records.find(
         (r) =>
@@ -1510,7 +1535,13 @@ export async function handleCourses(
         body.scores,
         project
           ? projectCriteria(phase).map((c) => c[1])
-          : [1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3],
+          : [
+              ...Array(lectureCount(course.rubric, phase) * 3).fill(1),
+              3,
+              3,
+              3,
+              3,
+            ],
       );
       if (body.missing)
         requireThat(
@@ -1519,7 +1550,7 @@ export async function handleCourses(
         );
       if (!project && evidence && !body.missing) {
         const portfolio = evidence.value as Portfolio;
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < portfolio.lectures.length; i++) {
           const entry = portfolio.lectures[i]!;
           requireThat(
             pointScores[i * 3] === 0 ||
@@ -1537,7 +1568,7 @@ export async function handleCourses(
         if (usesCourseMinimum(course.rubric))
           requireThat(
             hasAssessmentEvidence(portfolio) ||
-              pointScores.slice(9, 12).every((score) => score === 0),
+              pointScores.slice(-4, -1).every((score) => score === 0),
             "Self-assessment, peer feedback and reflection points require submitted assessment evidence.",
           );
       }
@@ -1545,7 +1576,7 @@ export async function handleCourses(
       if (!project)
         requireThat(
           pointScores.reduce((a, b) => a + b, 0) <=
-            availableIndividualPoints(adjustment, phase),
+            availableIndividualPoints(adjustment, phase, course.rubric),
           "Scores exceed the approved available individual points.",
         );
       const value: Grade = {

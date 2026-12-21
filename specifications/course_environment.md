@@ -36,7 +36,8 @@ The [earlier Qwen proxy experiment](../docs/course-tooling.md#department-model-c
 The gateway metadata checked on 16 November still advertises this exact Qwen model as 27B with FP8 quantization and a 262,144-token context; the exact weight revision and usable context length have not been independently established.
 
 Using the same Qwen model and serving settings in Challenge and Compare keeps model choice fixed while investigating coordination.
-The fresh full builds still differ in experience and implementation decisions; use the supplied matched traces for the bounded single-agent/fleet comparison.
+The fresh full builds still differ in experience and implementation decisions.
+The supplied matched traces offer an optional comparison with the task and model held fixed.
 The tables below remain the publication template for each run, including actual student setup results, deviations and private operational details.
 
 ## Publication rule
@@ -87,6 +88,8 @@ State the actual submission route separately from note-taking tools and the assi
 | Peer reviews   | Reviewer assignments, common tool policy, report destination, and fallback for missing reports or access.                                                                                     |
 | Assessment     | Published rubric version, feedback timing, group and individual score breakdowns, lectures with diary entries, project minimum, total and passing-status calculation, and correction history. |
 
+Set up cross-team reviews for Establish and Challenge only.
+In Compare, give the TA access to the frozen code and open class browsing at the final evidence deadline.
 Keep the class browsing index focused on technical submissions.
 Give teaching staff access to the private records needed for assessment and each student access to their own results.
 Publish the live and remote participation paths and the completion and correction arrangements for [mandatory individual work](grading.md#mandatory-individual-work).
@@ -95,6 +98,7 @@ For the [Challenge peer benchmark](https://scalableweb.dev/project/challenge/#be
 Have a runnable substitute ready for a team facing an access or setup problem.
 For an approved solo route, publish the phase workload/schedule, instructor discussion arrangements, independent human reviewer and outgoing review arrangements before work begins.
 Announce whether the student will review another group or a frozen reference, along with the access and timing rules.
+Use a frozen reference for Compare.
 Release the assigned source or reference only after the student's implementation is frozen and the review window opens.
 Keep model access and budgets supported for the solo student, and distinguish a check-in from an announced equivalent lecture activity.
 Before launch, test the access paths as an author, a classmate, and an instructor, including access to a frozen source revision.

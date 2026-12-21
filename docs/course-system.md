@@ -264,7 +264,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v12` and rubric `2026-12-diary-credit-v4`.
+New runs use requirements `2026-12-v13` and rubric `2026-12-ten-lectures-v5`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -274,7 +274,8 @@ The common application, three fresh implementations, workload, points and passin
 1. Agree a realistic workload/schedule, supported environments, a human reviewer and a short instructor discussion for each phase.
    In **Groups**, allocate exactly one student, select **Approved solo route**, record instructor approval in the size exception and save/publish the allocation.
    **Reuse Establish groups** retains the solo route for later phases; review and publish each phase normally.
-2. In **Phase administration**, assign the student's outgoing review to another course group when possible.
+2. In **Phase administration**, assign the student's outgoing review to another course group when possible in Establish and Challenge.
+   In Compare from `2026-12-v13`, always supply a frozen reference.
    Otherwise, in **Group submission → Solo route: independent review and reference review**, supply a legitimate reference repository, full commit hash, and setup/validation instructions.
    Reference fields can remain empty when a course group is assigned.
    Save the human reviewer and arrangement reason before work freezes where practical.
@@ -284,7 +285,7 @@ The common application, three fresh implementations, workload, points and passin
 4. Conduct the instructor discussion and independent human review.
    Record the completed prediction/challenge/check/acceptance discussion and incoming review in the solo review form.
    The report is bound to the student's frozen revision.
-   The student submits their outgoing review in **Peer review**, whether it targets another group or the supplied reference, and answers the incoming findings in final technical evidence.
+   The student submits their outgoing review in **Peer review** (**Reference review** in Compare from `2026-12-v13`) and answers the incoming findings in final technical evidence.
 5. **My portfolio** uses independent implementation review and solo reflection prompts.
    The private assessment uses the four solo equivalents, with the twelve-point assessment maximum and the same diary rule as the group route.
    Ordinary solo assessment requires the completed discussion and incoming/outgoing reviews; incomplete work can be explicitly recorded as missing with zero scores and a reason.
@@ -314,7 +315,7 @@ The instructor records a completed discussion and incoming independent review, a
 Incomplete work may be explicitly assessed as missing with zero scores and a reason; it does not waive passing requirements.
 A reviewer or agent recommendation is evidence, not an automatic grade.
 
-Keep the three 30-point projects, nine lecture activities, 153-point maximum, grade thresholds and the minimum of 10 points per project.
+Keep the three 30-point projects, ten lecture activities, 156-point maximum, grade thresholds and the minimum of 10 points per project.
 Count each lecture once when its submitted diary entry earns a writing point.
 Students need at least seven across their portfolios.
 Solo assessment points contribute to the total in the same way as self- and peer-assessment on the group route.
@@ -329,12 +330,14 @@ Historical runs retain their published rubric and requirements.
    Inspect the file listing and reproduce the supported unpack/install/initialize/run/validate path in a clean directory.
    The archive SHA-256, timestamp and registered phase membership are retained.
    The uploader attests that the archive matches the revision; the system does not clone or execute submitted code to verify that claim.
-2. After the implementation deadline, assigned reviewers can download the target's frozen archive and inspect setup/evidence.
+2. In Establish and Challenge, assigned reviewers can download the target's frozen archive and inspect setup/evidence after the implementation deadline.
    Reviewers choose one of their own ADRs, compare the two approaches and share a short review with evidence.
    Trying a change is optional.
    Staff arrange access; teams can start without a prompt or timer.
-3. Authors complete the technical evidence index, checklist and review response by the evidence deadline.
-   Upload final technical attachments using **Attach final technical evidence**, select the files to attach, and save a private evidence draft or submit the completed evidence and response.
+   In Compare from `2026-12-v13`, a TA opens each team's frozen archive in **Group submission** and checks its code, setup and tests.
+   The phase has no cross-team assignments or review deadline.
+3. Authors complete the technical evidence index, checklist and any required review response by the evidence deadline.
+   Upload final technical attachments using **Attach final technical evidence**, select the files to attach, and save a private evidence draft or submit the completed evidence.
    The revision preserves the frozen source, setup, initial evidence, initial checklist and membership.
    Evidence drafts and unattached files remain private to the group and staff; submitted attachments follow the same auditor/class access as the frozen record.
    Private portfolio files cannot be attached to technical evidence.
@@ -342,8 +345,9 @@ Historical runs retain their published rubric and requirements.
    A source correction remains a separate branch/artifact; staff decide whether a late response or portfolio correction is accepted and record a reason.
    For a permitted late initial archive, staff must enter a reason before uploading and freezing it; a frozen archive cannot be replaced.
 4. Classmates can browse technical submissions after the review window closes, even while grading remains unfinished.
+   In Compare from `2026-12-v13`, the stored class-access time (`auditAt`) follows the final evidence deadline.
    The catalogue excludes portfolios, confidential peer reports, student numbers and scores.
-5. Students submit one private portfolio per phase: three lecture entries, self-assessment, private peer reports, reflection and evidence of a consequential decision they challenged, tested or reviewed.
+5. Students submit one private portfolio per phase: selected lecture entries (1–3, 4–6, 7–10), self-assessment, private peer reports, reflection and evidence of a consequential decision they challenged, tested or reviewed.
    Submit diary entries as text only.
    Describe any supporting attachments in the relevant evidence fields.
 
@@ -363,7 +367,7 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v12`.
+New runs use requirement edition `2026-12-v13`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 Use the team’s authorship note to identify what the students wrote, changed or checked and what the AI contributed.
@@ -382,8 +386,9 @@ Runs pinned to `2026-11-v1` or `2026-10-v2` retain the earlier individual passin
 All editions assign a large model to Establish, a small model to Challenge, and a declared small/large or mixed-model fleet to Compare.
 The pre-course scope review retains three fresh builds, maintained specifications and an evolving ADR-style log, with a standard six-field ownership card in each phase's evidence index.
 Required pressure work follows one primary procedure across A–B–C, a bounded correctness or recovery case in B, and one measured scaling response with its new obligation checked in Compare.
-Keep both peer reviews and one evidenced friction finding with a checked improvement or justified follow-up per phase.
-Actual fleet-run analysis and supplied matched-trace analysis remain required; trace import, student-run matched pairs and additional pressure scenarios are optional and unnecessary for grade 5.
+Keep both peer reviews for Establish and Challenge and one evidenced friction finding with a checked improvement or justified follow-up per phase.
+Teams analyze their own fleet run.
+From `2026-12-v13`, the supplied matched traces are optional, as are trace import, student-run matched pairs and additional pressure scenarios.
 Students may reference an exact retained course-configuration version, confirming actual models, routes and environment and recording deviations and material exposed settings.
 The optional course benchmark runner and dedicated private review reference are locally implemented and validated; [course-tooling.md](course-tooling.md) owns their boundaries, release preparation and evidence.
 The [matched pair and curated student evidence packet](course-tooling.md#completed-matched-pair) are complete and retained privately; instructor review and release of the packet, reference backup and actual review assignments remain pending.
@@ -401,7 +406,7 @@ The server does not execute source or infer safety/completeness from archive fil
 The current Challenge checklist includes the team's small-model comparison, pressure and recovery checks, Little's Law analysis and peer benchmark.
 Establish indexes the large-model workflow and baseline claims.
 For Compare, two independent agents may implement and verify in sequence.
-Index one checked correction, the measured B–C workflow comparison, the supplied matched traces, an application model, the scaling experiment and deployed rerun, and the final decision.
+Index one checked correction, the measured B–C workflow comparison, an application model, the scaling experiment and deployed rerun, and the final decision.
 A second debugging finding and a formal workflow model are optional.
 Runs pinned to earlier editions keep their original checklist and briefs.
 The detailed archived briefs and retained rubric remain the requirements; private individual portfolios have their separate workflow.
@@ -433,7 +438,9 @@ One project score applies to every frozen phase member.
 Lecture participation, diaries and self/peer assessments remain individual.
 
 The rubric is versioned per run.
-Rubric `2026-12-diary-credit-v4` requires at least 10/30 on each project, writing credit for seven of the nine lectures and at least 50% of the available 153 points.
+Rubric `2026-12-ten-lectures-v5` requires at least 10/30 on each project, writing credit for any seven of ten lectures and at least 50% of available points (normally 78/156).
+The individual maxima are 21, 21 and 24. Lectures 1 and 10 and their reflections are strongly recommended and optional.
+Rubric `2026-12-diary-credit-v4` retains seven of nine lectures and 153 points.
 Count a submitted entry once when the idea, connection or both earn a point.
 Participation alone does not count.
 Runs pinned to `2026-11-individual-evidence-v3` still count submitted entries even with zero writing points.
@@ -710,7 +717,7 @@ The evidence index names actual fixture files and explicitly marks missing perfo
    Downloads contain valid small source/evidence files; review targets and Compare's A/B references retain frozen revisions.
 3. Open **Compare → Gradebook**.
    Ada Example has a passing provisional result.
-   Ben Example has one Challenge entry and seven across the course.
+   Ben Example has one Challenge entry and eight across the course.
    Cora Example has six diary entries and an explicitly assessed missing Compare portfolio.
    Eli Example is pending because a portfolio correction made its assessment stale.
    Finn Example shows **Withdrawn** with no final grade or numeric total.
@@ -720,7 +727,7 @@ The evidence index names actual fixture files and explicitly marks missing perfo
    Ada and Ben receive grade 5; Cora is one diary entry short of a pass despite her high total.
    Eli's result now passes.
    Jules retains the missing A outcome until any approved course response is documented and assessed through the ordinary workflow.
-6. Switch to Cora and confirm that **My course progress** shows six of nine entries and the required seven.
+6. Switch to Cora and confirm that **My course progress** shows six of ten entries and the required seven.
    Return to instructor and export the results to verify that the rows are marked `Simulation`, Ben has grade 5, Cora has grade 0, and the filename starts with `SIMULATION`.
    Finn's row has status `withdrawn` and blank numeric grade fields, preserving the distinction from a failure.
 7. Switch to Finn and inspect retained work.
@@ -737,18 +744,19 @@ The [browser walkthrough](../tests/e2e/course-simulation-walkthrough.spec.ts) fo
 2. Open Establish formation.
    As Ada, propose a trio with Ben and Cora; switch to each invited student to confirm.
    As instructor, allocate the confirmed proposal and a second trio of Dara, Eli and Finn, then publish.
-   Reuse those groups in Challenge and Compare, publish each phase, and fill circular review assignments in **Phase administration**.
+   Reuse those groups in Challenge and Compare, publish each phase, and fill circular review assignments in **Phase administration** for Establish and Challenge only.
 3. Request Ada's mock email link and confirm it through the inbox.
    Save the team's working agreement, then **Return to instructor**.
 4. Before each phase's implementation deadline, switch to Ada and Dara to upload and freeze each group's source, setup instructions, initial evidence and checklist.
    Identify the fixture's limited scope and mark missing measurement evidence honestly.
    Class access remains closed during the review window.
-5. Advance the clock past implementation freeze but before the review deadline.
-   As each group's representative, download the assigned team's frozen source and submit a review.
+5. Advance the clock past implementation freeze.
+   In Establish and Challenge, download the assigned team's frozen source and submit a review as each group's representative before the review deadline.
+   In Compare, inspect the frozen source as staff.
    As each student, submit a private portfolio with two full lecture activities plus an additional diary entry in Establish; give Ben just one activity in Challenge to exercise the six-entry boundary.
-6. Advance past the review deadline but before final evidence closes.
+6. In Establish and Challenge, advance past the review deadline but before final evidence closes.
    Inspect **Class submissions** and the incoming review, then attach final technical evidence and submit the response.
-   Compare should reference each group's earlier A/B frozen submissions.
+   In Compare, submit evidence referencing the earlier A/B frozen submissions before class access opens, without an author response.
    The class catalogue exposes technical work, while peer feedback remains private.
 7. As instructor, attempt release before assessment and inspect the rejection.
    Record current project and individual assessments, then release the phase with a reason.

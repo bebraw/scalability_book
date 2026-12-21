@@ -8,7 +8,7 @@ In Lectures 4, 7 and 10, teams present Establish, Challenge and Compare in paral
 After the joint reflection with the TAs, the lecturer introduces Challenge in Lecture 4, introduces Compare in Lecture 7 and recaps the course in Lecture 10.
 The session guides below point students to the evidence to bring and the questions to discuss.
 Lecture 9 uses small-group comparisons and a closing word cloud.
-Lecture 10 follows the peer review on the course timeline. [Lecture plan](../lecture_plan.md#10-compare-presentations-on-zoom)
+Lecture 10 follows the Compare source submission and Lecture 9 discussion. [Lecture plan](../lecture_plan.md#10-compare-presentations-on-zoom)
 
 Each Zoom guide covers the group session, joint reflection and project briefing or course recap.
 Source references and operating instructions belong below `<!-- speaker-notes -->`.

@@ -4,13 +4,13 @@
 
 **Given what happened across your three builds, which architecture and development workflow would you choose?**
 Build a fresh version of your [Work Activity Tracker](00_common_project.md) with an agent fleet.
-Freeze and submit C before lecture 9.
+**Before Lecture 9**, submit C’s frozen source, setup instructions, runnable checks and initial evidence so a TA can inspect your code.
+Your team does not review another team’s build or submit a review response in Compare.
 
 ## What to do and submit
 
-Answer the four questions below in the starter’s Compare evidence index.
-Link the frozen A and B records, C's revision and the [common evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase).
-Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) for your source, reviews, response and private individual portfolio.
+Use four sections in C’s [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase): implementation, fleet, scaling and deployment, and your final decision.
+Link the frozen A and B records so reviewers can follow the comparison.
 
 ## What did the fleet build?
 
@@ -52,10 +52,10 @@ Consider whether practice, scope, architecture or model choice could also explai
 
 ::label[compare-one-agent-with-the-fleet]
 
-**The supplied comparison.** Link your existing activity on the instructor's matched single-agent and fleet traces.
-Identify their source, what stayed fixed, what changed and which checks support the reported outcomes.
-Compare elapsed time, human effort, resources and corrections.
-Label synthetic data and missing measurements, and explain how far one pair supports your conclusion.
+**Optional: compare supplied traces.** If you want to hold the task and model fixed, examine the instructor's matched single-agent and fleet traces.
+Which checks support the reported outcomes?
+Keep these results separate from your own measurements.
+You can earn full credit without this activity.
 
 ::label[supplied-matched-single-agent-fleet-analysis]
 
@@ -97,8 +97,15 @@ In one decision narrative, state your constraints, choose an architecture and wo
 Distinguish observations, inferences and proposals.
 Identify who would operate and correct the system and the next signal or measurement that would change your choice.
 
-These four sections can earn full credit.
-A second debugging finding or a formal model of the development workflow is optional and carries no separate points.
+## After the source freeze
+
+Check that a reviewer can run C, follow one fleet correction, compare B and C, reproduce your scaling experiment and find the deployed results and final decision.
+**For Lecture 10**, use the discussion in Lecture 9 to refine your recommendation.
+Submit your final evidence against the frozen revision.
+Each student still submits a private portfolio with self- and teammate assessment.
+A second debugging finding and a formal model of the development workflow are optional.
+
+[Submission stages](00_introduction.md#submit-each-phase-in-stages) ·
 [Compare scoring](grading.md#compare-specific-criteria-10-points) · [Optional Compare experiments](project_procedures.md#optional-compare-experiments)
 
 ---

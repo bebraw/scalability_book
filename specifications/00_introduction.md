@@ -2,54 +2,45 @@
 
 ## Three projects, one application
 
-You’ll build the same Work Activity Tracker from scratch three times.
-How does each version handle more work?
-What makes it easier or harder for your group to change the application?
+Your team will build a [Work Activity Tracker](00_common_project.md) from scratch three times.
+Choose one way to put it under pressure, such as growing the event history.
+How does each build cope?
+Which would you rather change six months from now?
 
 1. [**Establish**](01_establish.md) — Build A with one agent using an approved large model.
-   Measure how the application behaves under load.
+   Measure how it behaves and predict what will become difficult first.
 2. [**Challenge**](02_challenge.md) — Build B with one agent using an approved small model.
-   Test an architectural assumption and identify what slowed development.
+   Repeat the test, check an architectural assumption and explain what slowed development.
 3. [**Compare**](03_compare.md) — Build C with a fleet of agents.
-   Declare which approved model each agent uses and compare the three applications and development workflows.
+   Test one improvement on A, B or C, deploy your chosen revision and recommend an architecture and workflow.
 
-You’ll know more about the tracker each time you build it.
-If B takes half as long as A, for example, how much of that difference might come from solving a familiar problem?
+If B takes half as long as A, how much of that difference might come from solving a familiar problem?
+
+## Getting started
+
+::label[begin-the-first-project]
+
+1. Join a numbered group or ask the instructor privately to place you.
+2. Create your team repository from the [required project starter (ZIP)](/downloads/project/project-starter.zip).
+   You can replace the application stack.
+3. Read the [common contract](00_common_project.md) and try the [first coding session](01_establish.md#your-first-session-with-a-coding-agent) with the model, tools and budget announced for your course run.
+4. Start a private text diary outside the repository.
+   The [learning diary guide](learning_diary.md) has a worked example and submission instructions.
 
 ## Working with your group
 
 ::label[shared-work-and-individual-assessment]
 
-Groups normally have three members.
-With instructor approval, a group can have up to four.
-If you already have teammates, sign up for the same group.
-A pair can leave one place open.
-If you need a group, ask the instructor privately to place you.
-
-Check the group list and report any errors before staff confirm it.
-Stay in the same group and use the same group number throughout all three phases.
-If a teammate withdraws, the remaining members continue as a smaller group.
-Contact the instructor privately if you join late, need individual support or plan to withdraw.
-
-Agree on when to meet and how to stay in touch.
-**Meet with your assigned teaching assistant (TA) once per phase** to discuss what you’ve tried, where you’re stuck and what to do next.
+Stay in the same group, normally three people, across all phases.
+Rotate the [operator, challenger and validator roles](project_procedures.md#working-as-a-three-person-team).
+**Meet with your assigned teaching assistant once per phase.**
+Bring a result, a question or something you tried that failed.
 
 ::label[guidelines-for-course-work]
 
-Rotate the [operator, challenger and validator roles](project_procedures.md#working-as-a-three-person-team).
+Everyone must be able to explain and change the code they accept from an agent.
 
 ::label[protect-learning-not-only-output]
-
-Use agents for hints, critique and checks.
-Practise explaining and changing the code yourself.
-
-## Your learning diary
-
-::label[personal-notes-and-learning-diaries]
-
-Keep a private text diary.
-Connect one idea from each lecture to something you observed or a decision you would revisit.
-The [learning diary guide](learning_diary.md) shows a worked example, explains which entries count and walks you through submission.
 
 ## Submissions and assessment
 
@@ -57,62 +48,27 @@ The [learning diary guide](learning_diary.md) shows a worked example, explains w
 
 ### Submit each phase in stages
 
-One teammate submits the group’s work.
-Everyone in the group must understand and approve it.
-Each student submits a separate private portfolio.
-
-1. **Freeze.** Submit your implementation, setup instructions, runnable checks and initial evidence.
-2. **Review.** Run [another group’s frozen build](project_procedures.md#review-another-team-s-application).
-   Choose one of your own architecture decision records (ADRs), compare approaches and share your review with the authors.
-3. **Complete.** Add your results, the review you received and your response to the same evidence index. Keep the original revision intact.
-4. **Reflect.** Submit your selected diary entries and confidential self- and peer-assessment in your private portfolio.
-
-### What should we record?
+One teammate submits the **frozen source** and **final evidence** with everyone’s approval.
+In Establish and Challenge, also submit a **peer review** of another team’s build.
+In Compare, a TA examines your submitted code.
+Keep one [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase) per phase.
+Link a result once, even when it answers several questions.
 
 ::label[keep-one-evidence-bundle]
 
-Chapter activities build toward [one evidence bundle per phase](project_procedures.md#submit-one-evidence-bundle-per-phase).
-You can use the same evidence for several activities without submitting it again.
+Each student submits a **private portfolio** with selected diary entries, participation evidence, confidential self- and peer-assessment and an authorship note.
 
-::label[record-assistance-and-acceptance-evidence]
-
-Keep your specifications and ADRs up to date.
-In your AI-use log, record the assistance you used, corrections you made and checks that led you to accept the result.
-Include a short [authorship note](project_procedures.md#authorship) in both the group’s evidence index and your private portfolio.
-
-::label[follow-external-contribution-policies]
-
-For external issues and pull requests, check the project’s contribution and AI policies before you write or submit anything. [The contribution-policy guide](/appendices/agent-system-security/#external-contribution-policies) explains what to check.
-
-### Browse other groups’ submissions
-
-Assigned reviewers get access after the implementation deadline.
-Once the review period ends, the class can explore the submitted projects.
-Try changes in your own copy.
-Acknowledge ideas you adopt and follow the [rules on reuse](project_procedures.md#start-each-implementation-fresh).
-Keep personal information, credentials and individual assessments out of shared work.
+::label[personal-notes-and-learning-diaries]
 
 ### How are points shared?
 
-Everyone in your group receives the same project score.
-Your individual scores and feedback are private.
+| Work                             | Score      | Maximum per student |
+| -------------------------------- | ---------- | ------------------: |
+| Three projects                   | Team       |           90 points |
+| Participation and diary writing  | Individual |           30 points |
+| Three self- and peer-assessments | Individual |           36 points |
 
-| Work                                              | Score      | Maximum per student |
-| ------------------------------------------------- | ---------- | ------------------: |
-| Three projects                                    | Group      |           90 points |
-| Participation and diary entries for nine lectures | Individual |           27 points |
-| Three self- and peer-assessments                  | Individual |           36 points |
-
-The required work can earn grade 5. See the [assessment rubric](grading.md) for passing requirements and grade thresholds.
-
-## Getting started
-
-::label[begin-the-first-project]
-
-1. Sign up for a group or ask staff to place you.
-2. Create your group repository from the [required project starter (ZIP)](/downloads/project/project-starter.zip).
-   You can replace the supplied application stack.
-3. Read the [common contract](00_common_project.md) and the [Establish brief](01_establish.md).
-4. Check the [course environment sheet](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) for models, tools and budgets.
-   Set up your development environment and private diary.
-5. Arrange your first meeting with your TA.
+To pass, earn **10/30 or more on each project**, **at least one writing point for any seven of ten lectures**, and **at least 50% overall** (normally 78/156).
+We strongly recommend Lectures 1 and 10 and their diary reflections.
+You can miss both and still pass.
+The [assessment rubric](grading.md) explains how to earn each point.

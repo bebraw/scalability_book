@@ -538,7 +538,7 @@ If you want to compare two workflows, capture the attempts and corrections as th
 
 ## Apply the benchmark to the Work Activity Tracker
 
-The [course project](/project/introduction/) asks teams to build the same application three times.
+The [course project](/project/) asks teams to build the same application three times.
 People create work items, change their status and read a feed of those changes.
 The first implementation, A, gives the team a baseline for comparing the later two, B and C.
 

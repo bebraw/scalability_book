@@ -19,6 +19,7 @@ import {
   legacyRubricVersion,
   submittedDiaryRubric,
   rubricVersion,
+  nineLectureRubric,
   calculateResult,
   csvCell,
   emptyPortfolio,
@@ -44,6 +45,11 @@ const projectScores = [6, 4, 5, 3, 2, 4, 4, 2];
 const individualScores = [1, 1, 1, 1, 1, 1, 0, 0, 0, 2, 1, 2, 1];
 // Same total, with writing credit for three lectures rather than two.
 const threeDiaryScores = [1, 1, 1, 1, 1, 0, 0, 1, 0, 2, 1, 2, 1];
+const phaseScores = {
+  establish: threeDiaryScores,
+  challenge: individualScores,
+  compare: [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 2, 1, 2, 1],
+};
 function fixture(t: test.TestContext) {
   const dir = mkdtempSync(path.join(tmpdir(), "course-system-"));
   const stores = localCourseStores(dir);
@@ -116,11 +122,14 @@ function fixture(t: test.TestContext) {
             exception: "Approved small synthetic fixture",
           },
         ],
-        audits: [
-          { from: "red", to: "blue" },
-          { from: "blue", to: "green" },
-          { from: "green", to: "red" },
-        ],
+        audits:
+          p === "compare"
+            ? []
+            : [
+                { from: "red", to: "blue" },
+                { from: "blue", to: "green" },
+                { from: "green", to: "red" },
+              ],
         published: false,
       };
     record = await good(`/${course.id}/setup`, "PUT", {
@@ -561,7 +570,7 @@ test("withdrawal preserves frozen work and history, prevents new assessment, and
       const submission = await f.submit(id, phase, group, user);
       const portfolio = {
         ...emptyPortfolio(phase, user.id),
-        lectures: [0, 1, 2].map((i) => ({
+        lectures: emptyPortfolio(phase, user.id).lectures.map((_, i) => ({
           mode: i < 2 ? "live" : "missing",
           participation: i < 2 ? "Reviewed the model" : "",
           idea: "A concrete queue",
@@ -589,7 +598,7 @@ test("withdrawal preserves frozen work and history, prevents new assessment, and
       });
       await f.good(`/${id}/individual-grade/${phase}/${user.id}`, "PUT", {
         expected: null,
-        scores: phase === "establish" ? threeDiaryScores : individualScores,
+        scores: phaseScores[phase],
         missing: false,
         feedback: "Current private evidence",
         reason: "Assess active student",
@@ -1053,6 +1062,70 @@ test("older pinned rubrics keep their phase minima, arrangements and pending res
   assert.equal(adjusted.available, 150);
   assert.equal(adjusted.status, "pass");
 });
+test("seven writing points can omit both reflections or include an independent Lecture 10 at the pass boundary", async (t) => {
+  const course = (await fixture(t).create()).value;
+  const portfolios = phases.map((phase) => ({
+    ...emptyPortfolio(phase, alice.id),
+    submittedAt: before,
+  }));
+  const projects = phases.map((phase) => ({
+    phase,
+    subject: "red",
+    scores: [6, 4, 5, 3, 2, 3, 0, 0],
+    missing: false,
+    evidenceRevision: null,
+    feedback: "Checked",
+  }));
+  const individuals = projects.map((g) => ({
+    ...g,
+    subject: alice.id,
+    scores: Array<number>(g.phase === "compare" ? 16 : 13).fill(0),
+  }));
+  const result = () =>
+    calculateResult(
+      course,
+      alice.id,
+      [],
+      portfolios,
+      projects,
+      individuals,
+      true,
+    );
+  const write = (lecture: number, active = true) => {
+    const phaseIndex = lecture <= 3 ? 0 : lecture <= 6 ? 1 : 2;
+    const slot = lecture - phaseIndex * 3 - 1;
+    portfolios[phaseIndex]!.lectures[slot]!.idea = active
+      ? "I expected more workers to reduce database wait time."
+      : "";
+    individuals[phaseIndex]!.scores[slot * 3 + 1] = active ? 1 : 0;
+  };
+  for (let n = 2; n <= 8; n++) write(n);
+  const c = individuals[2]!.scores;
+  c[15] = 1;
+  assert.equal(result().available, 156);
+  assert.equal(result().earned, 77);
+  assert.equal(result().grade, 0);
+  c[15] = 2;
+  assert.equal(result().earned, 78);
+  assert.equal(result().grade, 1);
+  write(8, false);
+  write(10);
+  assert.equal(result().grade, 1);
+  assert.equal(result().breakdown[2]!.lecture, 2);
+  assert.equal(result().breakdown[2]!.assessment, 2);
+  assert.equal(result().breakdown[2]!.contribution, 2);
+  const old = {
+    ...course,
+    requirements: "2026-12-v12",
+    rubric: nineLectureRubric,
+  } as const;
+  assert.equal(
+    emptyPortfolio("compare", alice.id, old.rubric).lectures.length,
+    3,
+  );
+  assert.equal(calculateResult(old, alice.id, [], [], [], []).available, 153);
+});
+
 test("seven distinct lectures require writing credit in new runs and submission in v11", async (t) => {
   const f = fixture(t);
   const course = (await f.create()).value;
@@ -1072,7 +1145,7 @@ test("seven distinct lectures require writing credit in new runs and submission 
   const individuals = phases.map((phase) => ({
     phase,
     subject: alice.id,
-    scores: Array<number>(13).fill(0),
+    scores: Array<number>(phase === "compare" ? 16 : 13).fill(0),
     missing: false,
     evidenceRevision: null,
     feedback: "Assessed without points.",
@@ -1120,7 +1193,7 @@ test("seven distinct lectures require writing credit in new runs and submission 
   individuals[1]!.scores[0] = 1;
   assert.equal(result().grade, 0);
   assert.deepEqual(result().unmet, [
-    "Diary entries: 6/9; needs 7 across the course",
+    "Diary entries: 6/10; needs 7 across the course",
   ]);
   seventh.connection = "After class I checked the number of readers.";
   portfolios[1]!.submittedAt = null;
@@ -1480,7 +1553,7 @@ test("complete course flow scores once per group, releases privately, exports fi
       const submission = await f.submit(id, phase, group, user);
       const portfolio = {
         ...emptyPortfolio(phase, user.id),
-        lectures: [0, 1, 2].map((i) => ({
+        lectures: emptyPortfolio(phase, user.id).lectures.map((_, i) => ({
           mode: i < 2 ? ("live" as const) : ("missing" as const),
           participation: i < 2 ? "Participated in activity" : "",
           idea: "Concrete model",
@@ -1537,7 +1610,7 @@ test("complete course flow scores once per group, releases privately, exports fi
         "PUT",
         {
           expected: null,
-          scores: phase === "establish" ? threeDiaryScores : individualScores,
+          scores: phaseScores[phase],
           feedback: "Corroborated contribution, feedback and lecture evidence",
           missing: false,
           reason: "Initial individual assessment",
@@ -1578,7 +1651,7 @@ test("complete course flow scores once per group, releases privately, exports fi
   assert.equal(student.results[0]!.result.grade, 4);
   assert.equal(student.results[0]!.result.earned, 126);
   const csv = await f.request(`/${id}/export`, "GET", undefined, admin, after);
-  assert.match(await csv.text(), /"126","153","82.35","4","pass"/);
+  assert.match(await csv.text(), /"126","156","80.77","4","pass"/);
   assert.equal(
     (await f.request(`/${id}/export`, "GET", undefined, bob, after)).status,
     403,

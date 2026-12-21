@@ -2,7 +2,11 @@
 
 [Establish overview](Establish%20Overview.md)
 
-After class, use this prompt for your first diary entry.
+What does scalability mean to you today?
+Describe an experience that shaped your answer or a question you hope to resolve.
+You can write this reflection independently, even before starting the project.
+
+If you prefer a specific case, consider the question below.
 
 A team says its cached workspace summary loads twice as fast.
 Would you keep the cache?

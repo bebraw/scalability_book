@@ -350,7 +350,7 @@ export const conceptPages: ConceptPage[] = [
     ],
   },
   {
-    url: "/project/introduction/",
+    url: "/project/",
     title: "Project · Introduction",
     concepts: [
       "agent",
@@ -362,7 +362,7 @@ export const conceptPages: ConceptPage[] = [
     ],
   },
   {
-    url: "/project/",
+    url: "/project/contract/",
     title: "Project · Common contract",
     concepts: ["contract", "invariant", "pressure", "acceptance-criteria"],
   },

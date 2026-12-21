@@ -1,4 +1,5 @@
 const movedPages = new Map([
+  ["/project/introduction", "/project/"],
   ["/case-studies/temper", "/chapters/scalable-development/#temper-scheduler"],
   [
     "/case-studies/modern-web-guidance",

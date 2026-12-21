@@ -29,7 +29,7 @@ That [written lesson can travel to the next build](/project/procedures/#start-ea
 
 Which part of your tracker would you like to understand better?
 Before settling on a familiar stack, consider one you would rarely choose.
-What could it teach you about the same [shared behavior](/project/)?
+What could it teach you about the same [shared behavior](/project/contract/)?
 
 - **Elixir, Phoenix LiveView and PostgreSQL.** How much browser code would we have to write ourselves to keep two people’s views in sync?
   Change an item in one browser and watch what updates in the other.
@@ -40,7 +40,8 @@ What could it teach you about the same [shared behavior](/project/)?
 - **Go’s standard HTTP library and SQLite.** How does one server with an embedded database handle competing writes?
   Have two clients try to start the same item, then check what each client saw and which events were saved.
 
-Share your question and stack choice with the other teams. Who could try a different approach and compare results with you?
+Share your question and stack choice with the other teams.
+Who could try a different approach and compare results with you?
 
 Explain your stack choice in the starter’s first **Architecture Decision Record (ADR)**, `docs/adrs/ADR-001-stack.md`, even if you keep the supplied stack.
 Turn your question into a prediction and record it in the ADR.

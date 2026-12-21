@@ -35,7 +35,7 @@ next: l10-slide-02
 Find the Zoom link, your breakout room and your team’s turn in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
 
 Share your screen and use your final evidence index to explain one decision across builds A, B and C.
-What did the peer review change or confirm? [Compare brief](https://scalableweb.dev/project/compare/)
+Which result changed or confirmed your decision? [Compare brief](https://scalableweb.dev/project/compare/)
 
 Choose the [questions from Lecture 9](https://scalableweb.dev/slides/lecture-9/#your-team-s-compare-presentation) that fit your experience, in any order.
 From 10\:20 to 11\:20, your TA leads a breakout room of five teams.
@@ -80,7 +80,7 @@ If you had another week, which decision would you revisit first?
 What evidence would change your mind? [Learning where to look](https://scalableweb.dev/chapters/recap/#learning-where-to-look)
 
 **Team evidence:** 22 March, 23\:59. **Private portfolio:** 24 March, 23\:59 Helsinki time.
-You can use today’s discussion in your self-assessment.
+**Recommended diary reflection:** What would you answer differently since Lecture 1, and why?
 
 <!-- speaker-notes -->
 

@@ -188,7 +188,10 @@ test("solo allocation, independent reviews, reference audits and portfolios work
         .getByRole("button", { name: "Refresh records", exact: true })
         .click();
       await student
-        .getByRole("button", { name: "Peer review", exact: true })
+        .getByRole("button", {
+          name: phase === "compare" ? "Reference review" : "Peer review",
+          exact: true,
+        })
         .click();
       await expect(
         student.getByRole("heading", {
@@ -218,7 +221,8 @@ test("solo allocation, independent reviews, reference audits and portfolios work
           { exact: true },
         ),
       ).toHaveCount(0);
-      for (let i = 0; i < 3; i++) {
+      const count = phase === "compare" ? 4 : 3;
+      for (let i = 0; i < count; i++) {
         await portfolio.locator(`[name="mode-${i}"]`).selectOption("remote");
         await portfolio
           .locator(`[name="participation-${i}"]`)
@@ -276,8 +280,10 @@ test("solo allocation, independent reviews, reference audits and portfolios work
         }),
       ).toBeVisible();
       const individual = page.locator('form[data-form="individual-grade"]');
-      for (let i = 0; i < 13; i++)
-        await individual.locator(`[name="score-${i}"]`).fill(i < 9 ? "1" : "3");
+      for (let i = 0; i < count * 3 + 4; i++)
+        await individual
+          .locator(`[name="score-${i}"]`)
+          .fill(i < count * 3 ? "1" : "3");
       await individual
         .getByLabel("Criterion reasons, feedback and missing evidence", {
           exact: true,
@@ -308,7 +314,7 @@ test("solo allocation, independent reviews, reference audits and portfolios work
       expect(
         snapshot.individuals.find((r: any) => r.value.phase === phase).value
           .scores,
-      ).toHaveLength(13);
+      ).toHaveLength(count * 3 + 4);
     }
   } finally {
     await context.close();

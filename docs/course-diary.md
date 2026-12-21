@@ -1,6 +1,8 @@
 # Keep a course diary in Obsidian
 
 Your course diary gives you one note per lecture.
+We strongly recommend writing about your starting point in Lecture 1 and looking back in Lecture 10.
+You can write either reflection independently or meet the minimum with seven other lectures. [Writing credit](/project/learning-diary/#how-does-a-lecture-count)
 Keep a prediction, a passage from the book and what you later found out together.
 At the end of each phase, choose the entries you want to share in your individual portfolio.
 See the [learning diary guide](/project/learning-diary/) for a worked example, scoring and submission instructions.
@@ -94,11 +96,13 @@ You can also choose a lecture by number. [Lecture slides and session guides](/sl
 
 ### Prepare for the Zoom presentations
 
-Lectures 4 and 7 meet on Zoom.
-Open **Zoom session guide** in the corresponding lecture note.
+Lectures 4, 7 and 10 meet on Zoom.
+Open **Zoom session guide** for Lectures 4 and 7 or **Lecture 10 slides** in the closing note.
 Your team will present to the other teams in your breakout room, with a teaching assistant facilitating the discussion.
 For Lecture 4, bring a working path and an observation from implementation A.
 For Lecture 7, bring evidence of one difference between A and B.
+For Lecture 10, choose one decision you can explain using all three builds.
+If you miss the session, you can still write about how your thinking changed using your project notes.
 After the discussion, use your lecture note to record a question another team raised or an observation that changed what you want to try next.
 
 ### Read the chapter beside your note (optional)

@@ -41,8 +41,9 @@ Before each phase begins, complete the [course environment sheet](specifications
 Establish uses a large-model single agent, Challenge a small-model single agent, and Compare a declared fleet that may use small models, large models, or a mixture.
 Both single-agent models may be department-hosted; frame size and hosting separately, and keep supplied matched small-model trace analysis and any optional live probe distinct from an optional model-assignment comparison.
 Implementation A is submitted before Lecture 4, B before Lecture 7, and C before Lecture 9.
-Schedule the peer review after each source freeze within the existing project allocation.
-Teams can use findings from the final discussion and peer review when they present Compare on 22 March.
+Schedule peer reviews after the Establish and Challenge source freezes.
+A TA inspects the frozen Compare code.
+Teams use the Lecture 9 discussion to prepare for 22 March.
 
 ## Lecture sequence
 
@@ -57,7 +58,7 @@ Protect ten minutes at the end of each for written questions on any topic.
 | ------- | ----------------------------------------------------------------------------------------------------------------- |
 | 0–10    | Introduce Juho and the TAs, then show the spring MyCourses assignments and a prepared diary note.                 |
 | 10–18   | Introduce the tracker and connect each build to what students will learn to measure, explain and decide.          |
-| 18–32   | Show how 153 points map to grades and explain how students assess their own work and give each teammate feedback. |
+| 18–32   | Show how 156 points map to grades and explain how students assess their own work and give each teammate feedback. |
 | 32–45   | Help students check or join a numbered group in MyCourses, meet teammates or ask staff privately for a match.     |
 | 45–55   | Take general written questions in Lecture Studio.                                                                 |
 | 55–62   | Collect the class word cloud, invite two students to explain a word and save the result.                          |
@@ -355,7 +356,7 @@ They can also choose an idea from the discussion for their portfolio.
 ## 10. Compare presentations on Zoom
 
 **Monday 22 March, 10:15–12:00 Helsinki time.** Teams present Compare on Zoom with the TAs. [Session guide](slides/session-10-compare.md)
-Use the final evidence index to show a decision and discuss what the peer review changed.
+Use the final evidence index to show a decision and discuss which result changed or confirmed it.
 Teams choose their own topics and order.
 The [presentation prompts](docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students) offer starting points.
 
@@ -387,8 +388,8 @@ Ask each TA to bring back one discovery and one recurring difficulty.
 Invite the class to compare explanations before the lecturer’s talk.
 Rooms with fewer teams can use the remaining time to compare results.
 
-During the review window, teams screen-share the evidence they chose.
-Staff share frozen submissions with assigned reviewers and open the technical work for class browsing after the window closes. [Class browsing](specifications/00_introduction.md#browse-other-groups-submissions)
+Teams screen-share the evidence they chose.
+Open class browsing after the Establish and Challenge reviews and after the Compare evidence deadline. [Class browsing](specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 
 ## Shared engineering sessions
 

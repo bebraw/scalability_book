@@ -18,9 +18,11 @@ test.describe("project specification", () => {
     await expect(rows.nth(1).getByRole("cell").nth(1)).toHaveText(
       "Mon 1 Feb, 09:00",
     );
-    await expect(rows.nth(2).getByRole("cell").last()).toHaveText(
-      "Thu 18 Mar, 23:59",
+    await expect(rows.nth(1).getByRole("cell").last()).toHaveText(
+      "Mon 15 Mar, 09:00",
     );
+    await expect(rows.nth(2).getByRole("cell").last()).toHaveText("None");
+    await expect(page.locator("article")).toContainText("for a TA to inspect");
     await expect(rows.nth(3).getByRole("cell").last()).toHaveText(
       "Mon 22 Mar, 23:59",
     );
@@ -108,11 +110,11 @@ test.describe("project specification", () => {
     );
   });
 
-  test("opens the contribution-policy guide from current and archived introductions", async ({
+  test("opens the contribution-policy guide from procedures and the archived introduction", async ({
     page,
   }) => {
     for (const intro of [
-      "/project/introduction/",
+      "/project/procedures/",
       "/project/requirements/2026-10-v2/introduction/",
     ]) {
       await page.goto(intro);
@@ -157,10 +159,11 @@ test.describe("project specification", () => {
       "data-chapter-slug",
       "hosting",
     );
-    await expect(page.locator(":target")).toHaveAttribute(
-      "data-comment-target",
-      savedParagraph,
+    const updatedPassage = page.locator("p[data-comment-target]:has(:target)");
+    await expect(updatedPassage).toContainText(
+      "confirm that your instructor approves the environment",
     );
+    await expect(updatedPassage).toBeInViewport();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `https://scalableweb.dev${guideUrl}`,
@@ -216,7 +219,11 @@ test.describe("project specification", () => {
   }) => {
     const protocol = "#shared-baseline-workload";
     for (const [common, procedures, source] of [
-      ["/project/", "/project/procedures/", "/project/source/procedures.md"],
+      [
+        "/project/contract/",
+        "/project/procedures/",
+        "/project/source/procedures.md",
+      ],
       [
         "/project/requirements/2026-12-v2/common/",
         "/project/requirements/2026-12-v2/procedures/",
@@ -458,7 +465,7 @@ test.describe("project specification", () => {
     ).toBe(404);
   });
 
-  test("keeps supplied trace analysis in Compare and links optional experiments within the reader's edition", async ({
+  test("makes supplied traces optional for new teams and links experiments within each edition", async ({
     page,
   }) => {
     for (const base of ["/project/", "/project/requirements/2026-12-v3/"]) {
@@ -467,6 +474,13 @@ test.describe("project specification", () => {
       await expect(prose).toContainText(
         /instructor's matched single-agent and fleet traces/,
       );
+      if (base === "/project/") {
+        await expect(prose).toContainText(
+          "You can earn full credit without this activity",
+        );
+      } else {
+        await expect(prose).toContainText("Link your existing activity");
+      }
       await expect(
         prose.getByRole("heading", {
           name: /Run a matched single-agent and fleet probe/,
@@ -543,7 +557,7 @@ test.describe("project specification", () => {
     const passRequirements = prose.getByRole("list").first();
     await expect(passRequirements.getByRole("listitem")).toHaveText([
       /at least 10 of 30 points on each project/i,
-      /at least seven different lectures/i,
+      /any seven of the ten lectures/i,
       /at least 50% of the points available to you/i,
     ]);
     await expect(prose.locator(":scope > :last-child")).toHaveAccessibleName(
@@ -584,10 +598,10 @@ test.describe("project specification", () => {
 
     await expect(
       page.getByRole("link", { name: "Project", exact: true }),
-    ).toHaveAttribute("href", "/project/introduction/");
+    ).toHaveAttribute("href", "/project/");
     await expect(
       page.getByRole("link", { name: /Start the course project/ }),
-    ).toHaveAttribute("href", "/project/introduction/");
+    ).toHaveAttribute("href", "/project/");
 
     await page.getByRole("link", { name: "Project", exact: true }).click();
 
@@ -598,17 +612,30 @@ test.describe("project specification", () => {
       page.getByRole("heading", { name: "Getting started" }),
     ).toBeVisible();
     const projectNavigation = page.locator(".project-index ol a");
-    await expect(projectNavigation.nth(0)).toHaveAttribute(
+    await expect(projectNavigation.nth(0)).toHaveAttribute("href", "/project/");
+    await expect(projectNavigation.nth(1)).toHaveAttribute(
       "href",
-      "/project/introduction/",
+      "/project/contract/",
     );
-    await expect(projectNavigation.nth(1)).toHaveAttribute("href", "/project/");
+    await expect(projectNavigation.locator("span")).toHaveText([
+      "",
+      "",
+      "01",
+      "02",
+      "03",
+      "",
+      "",
+      "",
+      "",
+    ]);
 
     const source = await request.get("/project/source/introduction.md");
     expect(source.status()).toBe(200);
     expect(await source.text()).toContain("## Getting started");
 
-    await page.locator('.project-pagination a[href="/project/"]').click();
+    await page
+      .locator('.project-pagination a[href="/project/contract/"]')
+      .click();
 
     await expect(
       page.getByRole("heading", { name: "Common Project Specification" }),
@@ -625,6 +652,24 @@ test.describe("project specification", () => {
     ).toHaveCount(0);
   });
 
+  test("keeps old introduction URLs and contract bookmarks usable", async ({
+    page,
+  }) => {
+    await page.goto("/project/introduction/?from=slides#getting-started");
+    await expect(page).toHaveURL("/project/?from=slides#getting-started");
+    await page.goto("/project/#show-one-item-from-start-to-finish");
+    await page
+      .locator(":target")
+      .getByRole("link", { name: "common contract" })
+      .click();
+    await expect(page.locator("h2:target")).toContainText(
+      "Show one item from start to finish",
+    );
+    await expect(
+      page.getByRole("link", { name: /Download Markdown/ }),
+    ).toHaveAttribute("href", "/project/source/common-project.md");
+  });
+
   test("keeps phase references on canonical web routes and exposes source downloads", async ({
     page,
     request,
@@ -636,7 +681,7 @@ test.describe("project specification", () => {
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: "common project specification" }),
-    ).toHaveAttribute("href", "/project/");
+    ).toHaveAttribute("href", "/project/contract/");
     await expect(
       page.locator('.project-index a[aria-current="page"]'),
     ).toContainText("Challenge");
@@ -651,7 +696,7 @@ test.describe("project specification", () => {
     expect(sourceResponse.status()).toBe(200);
     const source = await sourceResponse.text();
     expect(source).toContain("# Challenge Project");
-    expect(source).toContain("](\/project\/)");
+    expect(source).toContain("](/project/contract/)");
     expect(source).not.toContain("## Instructor Notes");
   });
 
@@ -741,12 +786,12 @@ test.describe("project specification", () => {
 
     await page.goto("/parts/challenge/");
     await expect(
-      page.getByRole("link", { name: "Challenge specification" }),
+      page.getByRole("link", { name: "Challenge project", exact: true }),
     ).toHaveAttribute("href", "/project/challenge/");
 
     await page.goto("/parts/compare/");
     await expect(
-      page.getByRole("link", { name: "Compare project specification" }),
-    ).toHaveAttribute("href", "/project/compare/");
+      page.getByRole("link", { name: "Compare brief", exact: true }),
+    ).toHaveAttribute("href", "/project/compare/#what-to-do-and-submit");
   });
 });

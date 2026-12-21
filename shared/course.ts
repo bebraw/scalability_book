@@ -8,9 +8,16 @@ export const phases = ["establish", "challenge", "compare"] as const;
 export type Phase = (typeof phases)[number];
 export const legacyRubricVersion = "2026-10-solo-equivalence-v2";
 export const submittedDiaryRubric = "2026-11-individual-evidence-v3";
-export const rubricVersion = "2026-12-diary-credit-v4";
+export const nineLectureRubric = "2026-12-diary-credit-v4";
+export const rubricVersion = "2026-12-ten-lectures-v5";
+export const lectureCount = (rubric: Course["rubric"], phase: Phase) =>
+  rubric === rubricVersion && phase === "compare" ? 4 : 3;
+export const totalLectures = (rubric: Course["rubric"]) =>
+  phases.reduce((n, phase) => n + lectureCount(rubric, phase), 0);
+export const individualMaximum = (rubric: Course["rubric"], phase: Phase) =>
+  lectureCount(rubric, phase) * 3 + 12;
 export const usesCourseMinimum = (rubric: Course["rubric"]) =>
-  rubric === rubricVersion || rubric === submittedDiaryRubric;
+  rubric !== legacyRubricVersion;
 export const individualWorkMinimums = { lectures: 7 } as const;
 export const commonCriteria = [
   ["Required behavior and correctness", 6],
@@ -112,6 +119,7 @@ export interface Course {
   name: string;
   rubric:
     | typeof rubricVersion
+    | typeof nineLectureRubric
     | typeof submittedDiaryRubric
     | typeof legacyRubricVersion;
   staff: string[];
@@ -239,10 +247,14 @@ export const recordKey = (
   phase = "",
   subject = "",
 ) => [course, kind, phase, subject].filter(Boolean).join(":");
-export const emptyPortfolio = (phase: Phase, student: string): Portfolio => ({
+export const emptyPortfolio = (
+  phase: Phase,
+  student: string,
+  rubric: Course["rubric"] = rubricVersion,
+): Portfolio => ({
   phase,
   student,
-  lectures: Array.from({ length: 3 }, () => ({
+  lectures: Array.from({ length: lectureCount(rubric, phase) }, () => ({
     mode: "missing",
     participation: "",
     idea: "",
@@ -297,10 +309,11 @@ export function adjustmentFor(course: Course, student: string, phase: Phase) {
 export function availableIndividualPoints(
   adjustment: Adjustment | CourseAdjustment | undefined,
   phase: Phase,
+  rubric: Course["rubric"],
 ) {
   return adjustment?.phase === "course"
     ? adjustment.availablePointsByPhase[phase]
-    : (adjustment?.availablePoints ?? 21);
+    : (adjustment?.availablePoints ?? individualMaximum(rubric, phase));
 }
 export function calculateResult(
   course: Course,
@@ -314,7 +327,7 @@ export function calculateResult(
   const pending: string[] = [],
     unmet: string[] = [];
   let earned = 0,
-    available = 153;
+    available = 90;
   const pooled = usesCourseMinimum(course.rubric);
   const breakdown = phases.map((phase) => {
     const published = course.phases[phase].published;
@@ -331,12 +344,13 @@ export function calculateResult(
       (p) => p.phase === phase && p.student === student,
     );
     const adjustment = adjustmentFor(course, student, phase);
-    available += availableIndividualPoints(adjustment, phase) - 21;
+    available += availableIndividualPoints(adjustment, phase, course.rubric);
+    const offset = lectureCount(course.rubric, phase) * 3;
     const projectPoints = project ? sum(project.scores) : null;
-    const lecture = individual ? sum(individual.scores.slice(0, 9)) : null;
+    const lecture = individual ? sum(individual.scores.slice(0, offset)) : null;
     const completed = countedLectures(course.rubric, individual, portfolio);
-    const assessment = individual ? sum(individual.scores.slice(9)) : null;
-    const contribution = individual?.scores[12] ?? null;
+    const assessment = individual ? sum(individual.scores.slice(offset)) : null;
+    const contribution = individual?.scores[offset + 3] ?? null;
     earned += (projectPoints ?? 0) + (lecture ?? 0) + (assessment ?? 0);
     if (projectPoints === null)
       pending.push(`${title(phase)} project assessment`);
@@ -395,7 +409,7 @@ export function calculateResult(
       adjustment?.lectureMinimum ?? individualWorkMinimums.lectures;
     if (lectures < lecturesRequired)
       unmet.push(
-        `Diary entries: ${lectures}/9; needs ${lecturesRequired} across the course`,
+        `Diary entries: ${lectures}/${totalLectures(course.rubric)}; needs ${lecturesRequired} across the course`,
       );
   }
   if (!pending.length && percentage < 50)

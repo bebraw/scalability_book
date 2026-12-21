@@ -2,7 +2,7 @@
 
 **Workflow:** approved small model, one coding-agent process at a time.
 
-Read the [Challenge brief](/project/challenge/) and [common contract](/project/) using the requirement edition assigned to your course run.
+Read the [Challenge brief](/project/challenge/) and [common contract](/project/contract/) using the requirement edition assigned to your course run.
 The [root walkthrough](../../README.md) explains the first working session; you do not need to fill the entire evidence index before writing code.
 
 ## Run the supplied stub

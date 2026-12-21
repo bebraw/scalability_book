@@ -179,7 +179,7 @@ next: l09-slide-08
 - Which part of your target design still needs testing?
   What would you measure next?
 
-Use the supplied matched pair to discuss what changed under its recorded conditions.
+Optional: use the supplied matched pair to discuss what changed under its recorded conditions.
 Keep those results separate from your team's B–C comparison.
 
 <!-- speaker-notes -->
@@ -196,12 +196,13 @@ next: l09-slide-09
 ```
 
 C’s source was due before class.
-Once you receive the independent review, add the report and your response to your team’s evidence index.
+Your TA will inspect the submitted code.
+Use this week to finish your evidence and prepare your presentation.
 
 | Evidence index         | What to link                                                                                                    |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Implementation         | Frozen C revision, common checks, engineering session, review and response, A and B records                     |
-| Fleet                  | Handoff, checked correction, human acceptance, measured B–C comparison, supplied trace activity                 |
+| Implementation         | Frozen C revision, setup, common checks, engineering session, A and B records                                   |
+| Fleet                  | Handoff, checked correction, human acceptance, measured B–C comparison                                          |
 | Scaling and deployment | Application model, scaling change, before/after results, new failure or recovery check, deployed workload rerun |
 | Decision               | A–B–C matrix, target architecture, trade-offs, owner, when to revisit                                           |
 
@@ -242,7 +243,7 @@ Present live on Zoom with the TAs on **Monday 22 March, 10\:15–12\:00 Helsinki
 Choose the questions that fit your experience, in any order.
 
 - Which measurement or failure made you rethink a decision?
-- Did another team’s question or a review finding change your interpretation?
+- Did a question in Lecture 9 change your interpretation?
 - Which build would you maintain, and what would change your mind?
 
 Find the Zoom link and your team’s turn in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
@@ -269,7 +270,7 @@ Include your self- and peer-assessment.
 Link the evidence for a decision you challenged, tested or reviewed and explain the outcome.
 
 Submit your private portfolio in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) by **Wednesday 24 March, 23\:59 Helsinki time**.
-You can reflect on Lecture 10 in your self-assessment.
+You can include a Lecture 10 diary reflection in your portfolio.
 
 <!-- speaker-notes -->
 

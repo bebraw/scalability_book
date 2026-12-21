@@ -2,6 +2,9 @@
  * their full route so a brief, its archived editions and the book stay distinct.
  * A doubled hyphen cannot occur within a normalized route component. */
 export function feedbackPageKey(pathname: string): string | null {
+  // Keep existing discussions with their brief after the project landing page moved.
+  if (pathname === "/project/") return "page--project--introduction";
+  if (pathname === "/project/contract/") return "page--project";
   const book = /^\/(?:chapters|appendices|parts)\/([a-z0-9-]+)\/$/.exec(
     pathname,
   );

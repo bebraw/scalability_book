@@ -200,6 +200,10 @@ Chapter 3's buffer comparison lets its three short columns fit side by side on a
 
 ## Course project starter
 
+The project introduction lives at `/project/` and the application contract at `/project/contract/`.
+The shared reading redirects preserve `/project/introduction/`; the introduction offers links for old contract bookmarks because the server never receives URL fragments.
+Keep the existing Markdown download names and edition-specific routes stable.
+
 The [student starter](../course-tools/project-starter/README.md) supplies the course’s required reporting structure and a replaceable Node implementation.
 Its three phase directories each run with Node's standard library and have no installation step or shared application dependency.
 Use the pinned `.nvmrc` runtime when rehearsing the student setup.
@@ -377,7 +381,7 @@ The [student guide](course-diary.md) describes each action.
 Its first-use screenshots live in `site/assets/obsidian-setup/`.
 Capture updates in an isolated desktop profile using the downloaded starter and synthetic writing.
 Use a new filename for a changed image, then check that the guide’s linked thumbnail opens the full-size capture.
-The build packages the start and portfolio guides, three phase overviews, nine lecture notes, the exercise template and Base, and the attachment and Templates settings from `docs/diary-pilot/`.
+The build packages the start and portfolio guides, three phase overviews, ten lecture notes, the exercise template and Base, and the attachment and Templates settings from `docs/diary-pilot/`.
 It selects the bundled course plugin for trusted use.
 It bundles `packages/obsidian-course-diary/main.js` and its local dependencies as one CommonJS entry point.
 It puts identical plugin files into the starter and the versioned plugin-only ZIP linked from the diary guide.

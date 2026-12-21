@@ -82,17 +82,21 @@ test("setup and lecture materials open on the book that supplied the vault", asy
           ...(lecture.number === 1
             ? [`${origin}/slides/lecture-1/orientation/`]
             : []),
-          `${origin}/chapters/${chapterSlugs[lecture.number - 1]}/`,
+          `${origin}/chapters/${lecture.number === 10 ? "recap" : chapterSlugs[lecture.number - 1]}/`,
           `${origin}/slides/lecture-${lecture.number}/`,
-          `${origin}/learn/pilot/${study.modules[lecture.number - 1].id}/`,
+          ...(lecture.number === 10
+            ? []
+            : [
+                `${origin}/learn/pilot/${study.modules[lecture.number - 1].id}/`,
+              ]),
         ]),
-        `${lecture.path} opens its own chapter, session materials and self-study activity`,
+        `${lecture.path} opens the assigned reading, session materials and any self-study activity`,
       );
     }
   }
 });
 
-test("the starter opens as one portable vault with all nine lectures and only the course plugin selected for trusted use", async (t) => {
+test("the starter opens as one portable vault with all ten lectures and only the course plugin selected for trusted use", async (t) => {
   const tmp = await mkdtemp(path.join(tmpdir(), "course-diary-"));
   t.after(() => rm(tmp, { recursive: true, force: true }));
   const archive = path.join(tmp, "downloads/course-diary.zip");
@@ -162,6 +166,7 @@ test("the starter opens as one portable vault with all nine lectures and only th
       "03 - Compare",
       "Compare Overview.md",
       [
+        "Lecture 10 - Looking back",
         "Lecture 7 - Agent fleets",
         "Lecture 8 - Scaling responses",
         "Lecture 9 - Engineering judgment",

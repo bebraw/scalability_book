@@ -102,15 +102,21 @@ test("instructor manages a run; student submits privately; rubric grading and re
       .getByRole("button", { name: "Phase administration", exact: true })
       .click();
     const schedule = page.locator('form[data-form="schedule"]');
-    await schedule
-      .getByRole("button", { name: "Fill circular review assignments" })
-      .click();
-    await expect(
-      schedule.getByLabel("Review assignments:", { exact: false }),
-    ).toHaveValue("group-01 > group-02\ngroup-02 > group-01");
+    const match = schedule.getByRole("button", {
+      name: "Fill circular review assignments",
+    });
+    if (phase === "Compare") {
+      await expect(match).toHaveCount(0);
+      await expect(schedule.locator('[name="auditAt"]')).toHaveCount(0);
+    } else {
+      await match.click();
+      await expect(
+        schedule.getByLabel("Review assignments:", { exact: false }),
+      ).toHaveValue("group-01 > group-02\ngroup-02 > group-01");
+    }
     await schedule
       .getByLabel("Reason for change")
-      .fill("Arrange reciprocal audits");
+      .fill("Confirm phase deadlines and assignments");
     await schedule
       .getByRole("button", { name: "Save phase administration", exact: true })
       .click();
@@ -193,10 +199,12 @@ test("instructor manages a run; student submits privately; rubric grading and re
       .getByLabel("Participation or equivalent activity evidence")
       .fill("Participated in the lecture activity.");
     await lecture
-      .getByLabel("One concrete idea, failure, model or trade-off")
+      .getByLabel("One concrete idea, observation, question or expectation")
       .fill("A concrete queueing limit.");
     await lecture
-      .getByLabel("Connection to project evidence, an assumption or a decision")
+      .getByLabel(
+        "How does this shape your understanding or a decision you might make?",
+      )
       .fill("Connected the idea to our workload baseline.");
   }
   await portfolio
@@ -273,7 +281,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
     .click();
   await expect(page.locator("[data-course-notice]")).toContainText("Saved.");
   await page.getByRole("button", { name: "Gradebook", exact: true }).click();
-  await expect(page.getByRole("table").first()).toContainText("39/153");
+  await expect(page.getByRole("table").first()).toContainText("39/156");
   const release = page.locator('form[data-form="publish"]');
   await release
     .getByLabel("Reason for releasing or withdrawing results")
@@ -340,6 +348,9 @@ test("instructor manages a run; student submits privately; rubric grading and re
     "Diary entries required across the course (0–7)",
   );
   await expect(diaryMinimum).toHaveValue("7");
+  await expect(
+    arrangement.getByLabel("Compare available individual points (1–24)"),
+  ).toHaveValue("24");
   await diaryMinimum.fill("6");
   await arrangement
     .getByLabel("Challenge available individual points (1–21)")
@@ -360,12 +371,12 @@ test("instructor manages a run; student submits privately; rubric grading and re
   });
   await expect(releasedPhase.getByRole("cell")).toHaveText([
     "30",
-    "6",
-    "2",
+    "6 /9",
+    "2 /3",
     "3",
     "0",
   ]);
-  await expect(student.locator(".course-score")).toContainText("/ 152");
+  await expect(student.locator(".course-score")).toContainText("/ 155");
   await expect(student.locator("[data-course-content]")).toContainText(
     "Private attendance adjustment",
   );

@@ -4,6 +4,8 @@
 
 **Date:** 2026-12-21
 
+**Amended by:** [ADR-085](ADR-085-review-compare-code-with-a-ta.md) limits cross-team review to Establish and Challenge from `2026-12-v13`.
+
 Supersedes [ADR-023](ADR-023-test-unfamiliar-system-work-through-bounded-audits.md) from requirement edition `2026-12-v9`.
 
 ## Context

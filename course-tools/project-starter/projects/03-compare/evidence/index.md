@@ -73,11 +73,9 @@ Preserve failed checks and incomplete outcomes.
 | Excluded responsibilities | _What this workflow or component does not own._                          |
 | Validation and acceptance | _Checks, results, and who accepts the work._                             |
 
-### Engineering session and peer reviews
+### Engineering session
 
 - Engineering session: _who did what, prediction, challenged assumption, check, acceptance decision and remaining uncertainty_.
-- [Peer review you gave](/project/procedures/#review-another-team-s-application): _link the frozen revision and your short comparison, including the ADR you chose, supporting evidence and what you learned_.
-- Review you received and your response: _link both and any follow-up to your ADR_.
 
 Keep private diaries, self/peer assessment, and individual portfolios outside this technical index.
 
@@ -89,10 +87,9 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 - B–C workflow comparison: _compare accepted work, time through acceptance, human effort and model usage or cost.
   Use waiting, integration, review or rework to explain an observed difference.
   Include retries, failed attempts, accounting basis and limits_.
-- Supplied matched-trace activity: _link your existing comparison, including the trace source, controls, checked outcomes, human and model resources, corrections and limits_.
 
 Use a real fleet for fresh C.
-Supplied observations are not measurements of your own run; label synthetic evidence.
+Optional: if you analyze the supplied traces, link that comparison separately and label synthetic evidence.
 A second debugging finding and a formal workflow model are optional.
 Trace import, a live matched pair and a model-assignment comparison are also extensions.
 
@@ -117,5 +114,6 @@ If your selected claim concerns sustained demand, queue growth, or admission con
 - **Live Compare session for Aalto, spring 2027.** _On Monday 22 March, 10\:15–12\:00 Helsinki time, use this index to discuss your team’s decision with the TAs on Zoom._
 
 Label consequential claims as observed, inferred, or proposed.
-Three fresh builds and one matched trace pair do not establish a general ranking of models or fleets.
-Freeze C source and initial evidence, then add the independent review and author response through the later evidence stage.
+Three fresh builds do not establish a general ranking of models or fleets.
+Submit frozen C source, setup instructions, runnable checks and initial evidence for TA inspection.
+Add final results to this index while keeping the frozen revision intact.

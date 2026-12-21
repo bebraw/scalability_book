@@ -4,6 +4,8 @@ Before signing up, confirm that your instructor approves the environment and tha
 A local SQLite file needs a persistent volume that survives replacement of the application instance.
 If you already have a suitable host, go straight to the [Compare deployment instructions](/project/compare/#validate-one-realistic-deployment).
 
+::label[p-if-this-is-your-first-time-putting-a-19ezt8]
+
 ## Choose a host
 
 - **Render and Neon** suit a tracker that runs a web server and already uses PostgreSQL.

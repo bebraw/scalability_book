@@ -43,10 +43,10 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 
 ## Accepted
 
-| ADR                                                                      | Summary                                                                                        |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| [ADR-070](accepted/ADR-070-use-mycourses-for-aalto-submissions.md)       | Collect spring 2027 Aalto group projects and private individual portfolios in MyCourses.       |
-| [ADR-078](accepted/ADR-078-count-diaries-for-seven-teaching-sessions.md) | Require diaries for five of seven teaching sessions, excluding three team project discussions. |
+| ADR                                                                      | Summary                                                                                  |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [ADR-070](accepted/ADR-070-use-mycourses-for-aalto-submissions.md)       | Collect spring 2027 Aalto group projects and private individual portfolios in MyCourses. |
+| [ADR-078](accepted/ADR-078-count-diaries-for-seven-teaching-sessions.md) | Superseded by ADR-086 before implementation.                                             |
 
 ## Implemented
 
@@ -98,7 +98,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-044](implemented/ADR-044-generalize-the-learning-loop-through-a-contextual-cockpit.md)         | Former browser Cockpit for reading, experiment and reflection (superseded by ADR-069).                                                                      |
 | [ADR-045](implemented/ADR-045-check-published-links-during-verification.md)                         | Check candidate-build targets and external missing pages during validation, explicit deployment and recurring CI.                                           |
 | [ADR-046](implemented/ADR-046-make-fleet-trace-import-an-optional-extension.md)                     | Require actual fleet-run analysis while making transformation and import into C an optional extension with a full-credit required path.                     |
-| [ADR-047](implemented/ADR-047-make-live-paired-experiments-an-optional-extension.md)                | Require supplied matched-trace analysis and make student-run paired experiments optional, preserving full credit through the required path.                 |
+| [ADR-047](implemented/ADR-047-make-live-paired-experiments-an-optional-extension.md)                | Require supplied matched-trace analysis, superseded by ADR-084.                                                                                             |
 | [ADR-048](implemented/ADR-048-require-evolving-decision-records-across-fresh-builds.md)             | Require ADRs or an equivalent log that carries and revisits consequential reasoning across all three fresh builds.                                          |
 | [ADR-049](implemented/ADR-049-focus-required-pressure-investigations-and-offer-extensions.md)       | Require one primary pressure, a bounded correctness or recovery case and a measured scaling response; offer further scenarios as optional exploration.      |
 | [ADR-050](implemented/ADR-050-focus-friction-reporting-on-evidenced-bottlenecks.md)                 | Retain both audits and require one evidenced bottleneck and response per phase; use the eight friction categories as prompts.                               |
@@ -133,6 +133,9 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-081](implemented/ADR-081-cache-site-transforms.md)                                             | Reuse Markdown, concept layout and PNGs across production builds.                                                                                           |
 | [ADR-082](implemented/ADR-082-review-an-architectural-decision.md)                                  | Use a team’s own ADR to guide each peer review.                                                                                                             |
 | [ADR-083](implemented/ADR-083-count-diary-writing-credit.md)                                        | Require a writing point for each qualifying diary entry in new runs.                                                                                        |
+| [ADR-084](implemented/ADR-084-make-supplied-traces-optional.md)                                     | Make the supplied trace comparison optional while retaining evidence from the team’s own fleet.                                                             |
+| [ADR-085](implemented/ADR-085-review-compare-code-with-a-ta.md)                                     | Retain the frozen Compare submission for TA inspection and limit cross-team reviews to Establish and Challenge.                                             |
+| [ADR-086](implemented/ADR-086-count-any-seven-of-ten-lectures.md)                                   | Count writing credit for any seven of ten lectures, including optional opening and closing reflections.                                                     |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

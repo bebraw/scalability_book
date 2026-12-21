@@ -7,7 +7,7 @@ OWASP shows how to enforce that decision with a file reader restricted to permit
 
 Private read permission covers inspecting the repository.
 Before asking the agent to draft an issue, check whether the project permits AI-written public text and whether the material is cleared for disclosure.
-Before submitting an issue or patch, check what the receiving project allows you to do with private assistance, who may write the public text, what you must disclose and who will answer maintainers’ questions. [Course guidelines for external contributions](/project/introduction/#follow-external-contribution-policies)
+Before submitting an issue or patch, check what the receiving project allows you to do with private assistance, who may write the public text, what you must disclose and who will answer maintainers’ questions. [Course guidelines for external contributions](/project/procedures/#external-contributions)
 
 ## Fleet trace debugger
 

@@ -1,9 +1,11 @@
 import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
+import { hasCrossTeamReview } from "../shared/course-requirements.ts";
 import {
   phases,
   projectCriteria,
   emptyPortfolio,
+  lectureCount,
   recordKey,
   type Course,
   type Envelope,
@@ -247,6 +249,7 @@ export async function buildSimulationPlan(
     });
   }
   async function audits(phase: Phase) {
+    if (!hasCrossTeamReview(course.value, phase)) return;
     const schedule = course.value.phases[phase],
       gs = schedule.groups;
     await config(`schedule/${phase}`, {
@@ -344,21 +347,23 @@ export async function buildSimulationPlan(
     index: number,
   ): Portfolio => ({
     ...emptyPortfolio(phase, student),
-    lectures: Array.from({ length: 3 }, (_, i) =>
-      index === 1 && phase === "challenge" && i > 0
-        ? {
-            mode: "missing" as const,
-            participation: "",
-            idea: "",
-            connection: "",
-          }
-        : {
-            mode: i === 1 ? ("remote" as const) : ("live" as const),
-            participation: `Synthetic activity ${i + 1}: reviewed the transition diagram ${i === 1 ? "remotely and wrote an equivalent worked example" : "in the discussion group"}.`,
-            idea: "A summary count is a derived view; keeping it separate requires an explicit consistency rule.",
-            connection:
-              "Compared summary() with advance() and proposed one shared state definition to prevent drift.",
-          },
+    lectures: Array.from(
+      { length: lectureCount(course.value.rubric, phase) },
+      (_, i) =>
+        index === 1 && phase === "challenge" && i > 0
+          ? {
+              mode: "missing" as const,
+              participation: "",
+              idea: "",
+              connection: "",
+            }
+          : {
+              mode: i === 1 ? ("remote" as const) : ("live" as const),
+              participation: `Synthetic activity ${i + 1}: reviewed the transition diagram ${i === 1 ? "remotely and wrote an equivalent worked example" : "in the discussion group"}.`,
+              idea: "A summary count is a derived view; keeping it separate requires an explicit consistency rule.",
+              connection:
+                "Compared summary() with advance() and proposed one shared state definition to prevent drift.",
+            },
     ),
     self: "I owned the summary review and checked the empty-state case. app.test.mjs records that result; no load or persistence claim follows from it.",
     peers:
@@ -456,9 +461,12 @@ export async function buildSimulationPlan(
         recordKey(course.value.id, "submission", phase, group.id),
       );
       if (!submission) continue; // The late arrival has explicit missing A work.
-      const attachment = new TextEncoder().encode(rehearsalAudit);
+      const review = hasCrossTeamReview(course.value, phase);
+      const attachment = new TextEncoder().encode(
+        review ? rehearsalAudit : rehearsalEvidence,
+      );
       const file = await call<Envelope<{ id: string }>>(
-        `/${course.value.id}/files/${phase}/${group.id}?scope=technical&purpose=evidence&name=audit-response.txt`,
+        `/${course.value.id}/files/${phase}/${group.id}?scope=technical&purpose=evidence&name=${review ? "audit-response" : "final-evidence"}.txt`,
         "POST",
         undefined,
         group.members[0],
@@ -485,7 +493,7 @@ export async function buildSimulationPlan(
           expected: submission.revision,
           stage: "evidence",
           value: {
-            response: rehearsalEvidence,
+            response: review ? rehearsalEvidence : "",
             finalEvidence: {
               index: rehearsalEvidence,
               files: [file.value.id],
@@ -523,9 +531,14 @@ export async function buildSimulationPlan(
       const missing = !(await store.get(
         recordKey(course.value.id, "portfolio", phase, id),
       ));
-      const scores = missing
-        ? Array(13).fill(0)
-        : [1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3];
+      const scores = [
+        ...Array(lectureCount(course.value.rubric, phase) * 3).fill(1),
+        3,
+        3,
+        3,
+        3,
+      ];
+      if (missing) scores.fill(0);
       if (!missing && phase === "challenge" && index === 1)
         scores.splice(3, 6, 0, 0, 0, 0, 0, 0);
       await call(`/${course.value.id}/individual-grade/${phase}/${id}`, "PUT", {

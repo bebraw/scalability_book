@@ -158,8 +158,8 @@ const projectSpecificationDefinitions = [
     file: "specifications/00_introduction.md",
     label: "Introduction",
     phase: "introduction",
-    sequence: "Intro",
-    slug: "introduction",
+    sequence: "",
+    slug: "",
     summary: "Three projects and shared course guidelines.",
     runNote: `**Aalto, spring 2027.** Choose a numbered group and submit your work in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783). [Deliverables and deadlines](/project/deadlines/)`,
   },
@@ -167,8 +167,8 @@ const projectSpecificationDefinitions = [
     file: "specifications/00_common_project.md",
     label: "Common contract",
     phase: "common",
-    sequence: "00",
-    slug: "",
+    sequence: "",
+    slug: "contract",
     summary: "Behavior, technical freedom, evidence, and shared evaluation.",
   },
   {
@@ -202,7 +202,7 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     file: "specifications/grading.md",
     label: "Assessment",
     phase: "grading",
-    sequence: "04",
+    sequence: "",
     slug: "grading",
     summary: "Scoring, mandatory individual work, and final grade.",
     runNote:
@@ -212,7 +212,7 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     file: "specifications/learning_diary.md",
     label: "Learning diary",
     phase: "learning-diary",
-    sequence: "Ref",
+    sequence: "",
     slug: "learning-diary",
     summary:
       "Writing an entry, earning credit and submitting your private portfolio.",
@@ -223,7 +223,7 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     file: "specifications/project_procedures.md",
     label: "Project procedures",
     phase: "procedures",
-    sequence: "Ref",
+    sequence: "",
     slug: "procedures",
     summary:
       "How to run the shared workload, collect evidence and review another team’s application.",
@@ -232,7 +232,7 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     file: "specifications/solo.md",
     label: "Solo projects",
     phase: "solo",
-    sequence: "Ref",
+    sequence: "",
     slug: "solo",
     summary: "How to work independently with instructor approval.",
   },
@@ -240,7 +240,7 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     file: "specifications/spring_2027_deadlines.md",
     label: "Deliverables and deadlines",
     phase: "deadlines",
-    sequence: "Dates",
+    sequence: "",
     slug: "deadlines",
     summary:
       "Spring 2027 team and individual hand-ins, deadlines and late-submission policy.",
@@ -477,7 +477,7 @@ const projectSpecifications = await Promise.all(
 
     return {
       ...definition,
-      downloadUrl: `/project/source/${definition.slug || "common-project"}.md`,
+      downloadUrl: `/project/source/${definition.phase === "common" ? "common-project" : definition.phase}.md`,
       source: definition.runNote
         ? source.replace(
             /^# .+$/m,
@@ -1339,6 +1339,50 @@ function renderProjectPage({
 
 // Only a requested bookmark into an earlier brief displays its new destination.
 function renderMovedProjectSections(phase) {
+  if (phase === "introduction") {
+    // URL fragments never reach the server. Keep old contract bookmarks usable.
+    const anchors = [
+      "common-project-specification",
+      "show-one-item-from-start-to-finish",
+      "4-common-acceptance-scenarios",
+      "3-required-behavior",
+      "where-your-design-can-differ",
+      "5-technical-freedom-and-experimentation",
+      "what-to-compare-in-each-phase",
+    ];
+    const destinations = [
+      ...anchors.map((id) => [id, `contract/#${id}`, "common contract"]),
+      ["your-learning-diary", "learning-diary/", "learning diary guide"],
+      [
+        "what-should-we-record",
+        "procedures/#submit-one-evidence-bundle-per-phase",
+        "evidence instructions",
+      ],
+      [
+        "record-assistance-and-acceptance-evidence",
+        "procedures/#effort-and-execution",
+        "evidence instructions",
+      ],
+      [
+        "follow-external-contribution-policies",
+        "procedures/#external-contributions",
+        "external contribution guidelines",
+      ],
+      [
+        "browse-other-groups-submissions",
+        "procedures/#submit-one-evidence-bundle-per-phase",
+        "submission instructions",
+      ],
+    ];
+    return (
+      destinations
+        .map(
+          ([id, path, title]) =>
+            `<p class="project-moved-section" id="${id}">This section moved to the <a href="/project/${path}">${title}</a>.</p>`,
+        )
+        .join("\n") + renderMovedProjectSections("common")
+    );
+  }
   const soloSections = {
     common: [
       ["solo-engineering-session", "engineering-session"],
@@ -1823,7 +1867,7 @@ async function copyProjectSpecificationSources(specifications) {
   await Promise.all(
     specifications.map((specification) =>
       writeFile(
-        path.join(sourceDir, `${specification.slug || "common-project"}.md`),
+        path.join(buildDir, specification.downloadUrl),
         rewriteProjectSpecificationLinks(
           getPublicMarkdownSource(specification.source),
         ),

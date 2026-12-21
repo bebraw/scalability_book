@@ -354,7 +354,7 @@ test("teachers can load both presets, review withdrawal, refresh a stale assessm
   ).toContainText("All met");
   await expect(
     rows.getByRole("row").filter({ hasText: "Cora Example" }),
-  ).toContainText("Diary entries: 6/9; needs 7 across the course");
+  ).toContainText("Diary entries: 6/10; needs 7 across the course");
   const status = await (await request.get(`${control}/status`)).json();
   const exportUrl = `/api/simulation/${discovery.environment}/${status.state.value.generation}/courses/${status.courses[0].id}/export`;
   const exported = await (await request.get(exportUrl)).text();
@@ -412,7 +412,7 @@ test("teachers can load both presets, review withdrawal, refresh a stale assessm
     page.getByRole("heading", { name: "My course progress", exact: true }),
   ).toBeVisible();
   await expect(page.locator("[data-course-content]")).toContainText(
-    "Diary entries: 6/9; needs 7 across the course",
+    "Diary entries: 6/10; needs 7 across the course",
   );
   await expect(
     page.getByRole("button", { name: "Gradebook", exact: true }),

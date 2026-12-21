@@ -532,7 +532,7 @@ Use your [records from B and C](/project/compare/#compare-one-agent-with-the-fle
 In C’s [evidence index](/project/compare/#what-to-do-and-submit), link your handoff plan and trace one correction from the build through the failed check or mistaken assumption, the repair, the rerun and human acceptance.
 You need not introduce an extra defect.
 
-Link your existing analysis of the [supplied matched traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) separately from your own observations.
+If you explore the optional [supplied matched traces](/project/compare/#supplied-matched-single-agent-fleet-analysis), keep their results separate from your own observations.
 These compare the same task under the same small-model configuration and routing policy.
 Running your own matched pair or [varying the model for one role](/project/procedures/#compare-model-assignments) is optional.
 One teammate submits the index with the [final Compare evidence](/project/deadlines/#what-goes-in-each-hand-in).

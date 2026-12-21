@@ -31,7 +31,7 @@ Use the four sections of the starter’s evidence index to answer them, linking 
    Follow one correction from the handoff through a failed check or mistaken assumption to the rerun and human acceptance.
    Compare time, human effort and model use with B.
    The model may have changed between B and C as well.
-   Examine the [supplied traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) separately to see what happened when the task and model stayed the same.
+   Optionally, examine the [supplied traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) to see what happened when the task and model stayed the same.
 3. **Scaling and deployment experiment.** Did your response work?
    Compare all three builds under the same pressure, then choose one for the [experiment](/project/compare/#did-your-scaling-response-work).
    Use a scalability law or formal model to predict what a small change could improve.

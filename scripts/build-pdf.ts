@@ -176,13 +176,13 @@ const groups = [
     entries: [
       entry(
         "Course project introduction",
-        "project/introduction",
-        "build/project/introduction/index.html",
+        "project",
+        "build/project/index.html",
       ),
       entry(
         "Common project specification",
-        "project",
-        "build/project/index.html",
+        "project/contract",
+        "build/project/contract/index.html",
       ),
       entry(
         "Establish project",

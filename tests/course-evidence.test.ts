@@ -88,10 +88,13 @@ async function fixture(t: test.TestContext) {
         { id: "red", members: [alice.id], exception: "Synthetic pair fixture" },
         { id: "blue", members: [bob.id], exception: "Synthetic pair fixture" },
       ],
-      audits: [
-        { from: "blue", to: "red" },
-        { from: "red", to: "blue" },
-      ],
+      audits:
+        phase === "compare"
+          ? []
+          : [
+              { from: "blue", to: "red" },
+              { from: "red", to: "blue" },
+            ],
     };
   config = await good(`/${id}/setup`, "PUT", {
     ...course,
@@ -438,6 +441,31 @@ test("Compare links existing A/B frozen records; invalid references and false pr
     a = await f.freeze("establish"),
     b = await f.freeze("challenge"),
     c = await f.freeze("compare");
+  const archive = `/${f.id}/files/compare/${c.value.archive}`;
+  assert.equal(
+    (await f.request(archive, "GET", undefined, teacher, opened)).status,
+    200,
+  );
+  assert.notEqual(
+    (await f.request(archive, "GET", undefined, bob, opened)).status,
+    200,
+  );
+  assert.equal(
+    (await f.request(archive, "GET", undefined, bob, after)).status,
+    200,
+  );
+  assert.equal(
+    (
+      await f.request(
+        `/${f.id}/audit/compare/red`,
+        "PUT",
+        { report: "Unassigned review" },
+        alice,
+        during,
+      )
+    ).status,
+    403,
+  );
   const references = [a, b].map((r) => ({
     phase: r.value.phase,
     group: r.value.group,
@@ -447,7 +475,6 @@ test("Compare links existing A/B frozen records; invalid references and false pr
     expected: c.revision,
     stage: "evidence",
     value: {
-      response: "Audit and conditional comparison",
       finalEvidence: {
         index: "C's indexed evidence with existing A and B records",
         files: [],

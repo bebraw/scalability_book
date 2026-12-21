@@ -121,8 +121,8 @@ test("reading membership covers the published book, parts, cases, and project", 
   for (const item of config.caseStudies)
     assert.ok(urls.has(`/case-studies/${item.slug}/`), item.slug);
   for (const suffix of [
-    "introduction/",
     "",
+    "contract/",
     "establish/",
     "challenge/",
     "compare/",

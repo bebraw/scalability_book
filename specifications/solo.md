@@ -44,6 +44,8 @@ Explain how you checked your prediction about the scaling response and the new f
 ## Peer review
 
 Follow the [peer review procedure](project_procedures.md#review-another-team-s-application) with another team’s frozen build or a frozen reference supplied by the instructor.
+In Compare, use the instructor’s reference for the solo assessment.
+A TA examines your frozen code.
 Choose one of your own ADRs and link your outgoing review in your private portfolio.
 
 An independent human reviewer examines your frozen build.

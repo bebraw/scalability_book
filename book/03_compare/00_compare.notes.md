@@ -16,7 +16,7 @@ Preserve a negative result when it is informative instead of spending the remain
   Students should identify where each control is enforced and what the trace can establish.
 - Connect the assigned harness to the comparison: large-model single agent for implementation A, small-model single agent for implementation B, and an explicitly designed fleet for implementation C.
 - Use B's small model as the fleet reference and permit approved small/large model mixtures with explicit assignments.
-  Use supplied matched single-agent/fleet traces on the same small model for the required analysis; a student-run matched pair is optional, and an optional model-assignment contrast fixes the task graph.
+  Offer supplied matched single-agent/fleet traces on the same small model as an optional comparison.
   Full mixed-fleet builds compare development systems rather than isolate orchestration.
 - Show how `AGENTS.md` or equivalent project instructions make implicit project knowledge explicit.
   This should tie back to technical debt: missing instructions, unclear architecture, weak tests, and undocumented conventions are forms of friction that agents amplify.
@@ -33,8 +33,8 @@ Preserve a negative result when it is informative instead of spending the remain
 - Frame the third implementation as a fresh build from the common brief.
   The fleet may receive the permitted shared specification, tests, examples, and evidence template, but should not begin by copying either earlier implementation.
 - Make cross-build analysis a first-class output: what differed in architecture, completeness, defects, elapsed time, active human time, resource use, and review burden, and which explanations are supported by evidence?
-- Preserve the peer review after the fleet build.
-  Consider how differences in the chosen decisions limit comparisons across reviews.
+- Have a TA inspect the frozen fleet build.
+  Teams use the final week for evidence and presentation preparation.
 - Offer a self-observation extension: students may transform the fleet run into activity data and load it into implementation C.
   The application becomes a trace-based agent workflow debugger that can expose delegation, task state, failures, retries, handoffs, validation, and human intervention.
 - Keep the optional integration deliberately small.
@@ -89,5 +89,5 @@ Suggested deliverables:
 
 The part should leave students with three connected artifacts: an agent workflow that is bounded and reviewable, a three-way scaling comparison and target design, and a final reflection that uses evidence from the whole project arc.
 
-The artifact should culminate in implementation C, one checked correction, the supplied matched-trace activity, a measured workflow comparison, a three-way implementation comparison and an evidence-based scalability analysis.
+The artifact should culminate in implementation C, one checked correction, a measured workflow comparison, a three-way implementation comparison and an evidence-based scalability analysis.
 Trace import and a student-run matched pair are optional extensions.

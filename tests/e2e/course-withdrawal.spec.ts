@@ -152,7 +152,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
     .filter({ hasText: "Alice Synthetic" });
   await expect(withdrawnRow).toContainText("Withdrawn");
   await expect(withdrawnRow).toContainText("No final grade");
-  await expect(withdrawnRow).not.toContainText("/153");
+  await expect(withdrawnRow).not.toContainText("/156");
   const release = page.locator('form[data-form="publish"]');
   await release
     .getByLabel("Reason for releasing or withdrawing results")

@@ -8,12 +8,23 @@ You choose which passages to share with staff.
 
 ## What should I write?
 
-Start with one moment from the lecture that made you curious or changed your mind.
+**We strongly recommend attending Lectures 1 and 10 and writing both reflections.**
+Both sessions and both entries are optional.
+Any seven of the ten lectures can count.
+If you miss a session, use the reading, slides or your own project notes.
+
+- **Lecture 1 · Starting point.** What does scalability mean to you today?
+  Describe one experience that shaped your answer or one question you hope to resolve.
+- **Lectures 2–9 · Investigating.** Pick a result, a disagreement or a decision that made you curious.
+  What did you learn from trying something or seeing another team’s approach?
+- **Lecture 10 · Looking back.** Revisit your first entry or recall an early assumption.
+  Which experience changed or confirmed your thinking?
+  What would you do on your next project?
+
 A few sentences can be enough:
 
-1. **Name the idea.** Describe a model, failure or trade-off precisely enough for someone else to follow.
-2. **Make a connection.** What does this explain about your project?
-   Which assumption would you check or decision would you revisit?
+1. **Name the idea.** Describe a specific observation, question or expectation.
+2. **Make a connection.** Why does it matter for your understanding or a decision you might make?
 
 You can write before you have results.
 Record a prediction and how you would test it, then come back to it after the experiment.
@@ -38,20 +49,20 @@ It explains why the writer would check the database next, while leaving room for
 
 ## How does a lecture count?
 
-Earn **at least one writing point for each of seven different lectures** across Lectures 1–9.
+Earn **at least one writing point for each of seven different lectures** across Lectures 1–10.
 The seven can come from any combination of phases.
 
-| What earns a point?                                                | Points |
-| ------------------------------------------------------------------ | -----: |
-| Participate live or complete the announced remote activity.        |      1 |
-| Describe a concrete lecture idea, model, failure or trade-off.     |      1 |
-| Connect the idea to evidence, an earlier assumption or a decision. |      1 |
+| What earns a point?                                                                    | Points |
+| -------------------------------------------------------------------------------------- | -----: |
+| Participate live or complete the announced remote activity.                            |      1 |
+| Describe a concrete idea, observation, question or expectation related to the lecture. |      1 |
+| Explain how it shapes your understanding or a decision you might make.                 |      1 |
 
 The last two rows are the writing points.
 Earn either or both and the lecture counts once.
 You can earn both writing points even if you missed the session.
 Participation alone and entries with zero writing points do not count.
-Across nine lectures you can earn up to 27 points. [Assessment rubric](grading.md#participation-and-learning-diary-3-points-per-lecture)
+Across ten lectures you can earn up to 30 points. [Assessment rubric](grading.md#participation-and-learning-diary-3-points-per-lecture)
 
 ## How do I submit my entries?
 
@@ -59,9 +70,7 @@ Submit one private portfolio at the end of each phase:
 
 - **Establish:** Lectures 1–3.
 - **Challenge:** Lectures 4–6.
-- **Compare:** Lectures 7–9.
-  You can draw on the Lecture 10 discussion in your self-assessment.
-  It has no separate diary entry.
+- **Compare:** Lectures 7–10, including the closing reflection if you choose it.
 
 Label each passage with its course lecture number.
 Include your participation evidence, confidential [self- and peer-assessment](grading.md#self-and-peer-assessment-12-points-per-phase) and a short [authorship note](project_procedures.md#authorship).

@@ -45,8 +45,8 @@ Account for that change in your comparison.
   Keep the checks and failed runs that explain your conclusion. [Benchmark and pressure procedures](project_procedures.md#shared-baseline-workload)
 - **Engineering judgment.** Give another team a way to run your build and find the code that changes an item's state.
   Show one decision you accepted or revised after checking the agent's work.
-  Have an independent reviewer try your frozen build and respond to their findings.
-  Review another build in turn. [Team session](project_procedures.md#shared-engineering-sessions) · [Evidence and source bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) · [Peer review](project_procedures.md#review-another-team-s-application)
+  In Establish and Challenge, review another team’s build and respond to the review you receive.
+  In Compare, submit the frozen build for a TA to inspect. [Team session](project_procedures.md#shared-engineering-sessions) · [Evidence and source bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) · [Peer review](project_procedures.md#review-another-team-s-application)
 
 Carry your findings into the next build.
 Each phase brief lists what to submit. [What you may reuse](project_procedures.md#start-each-implementation-fresh) · [Assessment rubric](grading.md)

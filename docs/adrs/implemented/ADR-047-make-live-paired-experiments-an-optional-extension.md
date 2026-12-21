@@ -1,6 +1,6 @@
 # ADR-047: Make live paired experiments an optional extension
 
-**Status:** Implemented
+**Status:** Superseded by [ADR-084](ADR-084-make-supplied-traces-optional.md)
 
 **Date:** 2026-10-22
 

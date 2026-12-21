@@ -28,9 +28,7 @@ const lectureFiles = [
 ];
 
 export async function readLectureSources(directory: string) {
-  // The final presentation has a guide but no separate diary entry.
-  const sessions = [...lectures, { number: 10, phase: "Compare" }];
-  const sources = sessions.flatMap(({ number, phase }) => {
+  const sources = lectures.flatMap(({ number, phase }) => {
     const url = `/slides/lecture-${number}/`;
     const filename = lectureFiles[number - 1]!;
     const session = {

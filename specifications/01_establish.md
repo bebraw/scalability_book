@@ -8,7 +8,16 @@ Freeze and submit A before lecture 4 so the class can discuss the applications, 
 
 ::label[purpose]
 
-## Your first session with a coding agent
+## Work with one approved large model
+
+::label[development-system-constraint]
+
+Run one coding agent at a time across the team.
+Use only the approved large-model route and disable delegation and automatic fallbacks.
+You may restart the agent, work by hand and use deterministic tools and permitted non-generative documentation or search.
+Record your configuration, usage, failed attempts and consequential corrections. [Transfer rules](project_procedures.md#start-each-implementation-fresh)
+
+### Your first session with a coding agent
 
 In the first week, try one small change with the approved large model and one coding agent.
 Work in `projects/01-establish/` in the [course project starter](/downloads/project/project-starter.zip), using the supplied stack or one you choose.
@@ -28,16 +37,6 @@ Work in `projects/01-establish/` in the [course project starter](/downloads/proj
 
 If setup or the check stalls, bring the command you ran and what happened to the course staff.
 The [starter walkthrough](https://github.com/bebraw/scalability_book/blob/main/course-tools/project-starter/README.md#your-first-working-session) shows the same session in its repository layout.
-
-## Work with one approved large model
-
-::label[development-system-constraint]
-
-Start fresh and use one coding agent at a time across the team, without delegation.
-Use only the approved large-model endpoint or departmental service.
-Disable alternative routes and automatic fallbacks.
-You may restart the agent, work by hand, and use deterministic tools and permitted non-generative documentation or search.
-Record the actual configuration, model usage, failed attempts and consequential human interventions as you work. [Transfer rules](project_procedures.md#start-each-implementation-fresh)
 
 ## What to do and submit
 
@@ -94,8 +93,12 @@ Your [ownership card](project_procedures.md#ownership-card) and workflow reflect
 Show what the model handled well and where it needed context, smaller tasks or correction.
 Distinguish model behavior from effects of tools, hardware, project or team.
 
-Link your results, independent review and response in one [evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase).
-Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) for the frozen build, final evidence and private portfolio. [Establish scoring](grading.md#establish-specific-criteria-10-points)
+## Before you submit
+
+In A’s [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase), link the working build and checks, stack decision, baseline, two predictions and ownership card.
+Add the peer reviews and your response when available.
+
+[Submission stages](00_introduction.md#submit-each-phase-in-stages) · [Establish scoring](grading.md#establish-specific-criteria-10-points)
 
 ::label[evaluation-emphasis]
 

@@ -2,6 +2,7 @@ import {
   adjustmentFor,
   availableIndividualPoints,
   individualWorkMinimums,
+  individualMaximum,
   phases,
   usesCourseMinimum,
   title,
@@ -35,8 +36,8 @@ export function arrangementForm(course: Course, student: string, phase: Phase) {
         .map((p) =>
           input(
             `available-${p}`,
-            `${title(p)} available individual points (1–21)`,
-            String(availableIndividualPoints(a, p)),
+            `${title(p)} available individual points (1–${individualMaximum(course.rubric, p)})`,
+            String(availableIndividualPoints(a, p, course.rubric)),
             true,
             "number",
           ),
@@ -66,7 +67,7 @@ export function arrangementForm(course: Course, student: string, phase: Phase) {
       input(
         "availablePoints",
         "Available individual points this phase (1–21)",
-        String(availableIndividualPoints(a, phase)),
+        String(availableIndividualPoints(a, phase, course.rubric)),
         true,
         "number",
       );

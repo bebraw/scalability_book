@@ -2,7 +2,8 @@
 
 CS-E4770 meets on Mondays, **10:15–12:00 Helsinki time**, from **11 January to 22 March 2027**.
 There is a break on **22 February** for Aalto's assessment week.
-Lectures 1–9 have diary entries.
+All ten lectures offer diary credit.
+Strongly encourage attendance and reflection for Lectures 1 and 10, while allowing students to miss both.
 Lecture 10 is the Compare presentation and course recap on Zoom.
 [January and February bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333152) · [March bookings](https://sisu.aalto.fi/kori/api/study-events/aalto-SE-ASIO-9008305-7333158) · [Aalto academic calendar](https://www.aalto.fi/en/student-guide/academic-calendar)
 
@@ -13,7 +14,7 @@ After the joint reflection, the lecturer introduces **Challenge** in Lecture 4 a
 Each of the four TAs leads a breakout room where up to five teams present and discuss one another’s results.
 For **Compare**, teams meet the TAs live on Zoom on **Monday 22 March, 10:15–12:00 Helsinki time**.
 The group presentations come first, followed by the lecturer’s course recap in the main room.
-That leaves Lecture 9 available to discuss what the teams learned, and gives teams time to consider the peer review before presenting. [Project introduction](../specifications/00_introduction.md)
+Teams can use the Lecture 9 discussion to refine their conclusions before presenting. [Project introduction](../specifications/00_introduction.md)
 
 **MyCourses is the submission destination for all three phases.** One teammate submits the group project on behalf of the team.
 Each student submits their own portfolio through a separate private assignment.
@@ -93,7 +94,7 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 | 22 Feb · Assessment week | No lecture.                                                                                                  | Teams can submit B early if they wish.                                                                                      |
 | 1 Mar · 7                | On **Zoom**, teams present an A–B difference and reflect with the TAs, then the lecturer introduces Compare. | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
 | 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                          | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
-| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                | Reviewers review C and students can include the closing reflection in their private portfolios.                             |
+| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                | Teams submit C by 09:00 for TA inspection and prepare their final evidence.                                                 |
 | 22 Mar · 10              | Teams present Compare on Zoom and reflect with the TAs before the lecturer recaps the course.                | Teams submit final technical evidence by 23:59 on 22 March and students submit private portfolios by 23:59 on 24 March.     |
 
 Keep the assessment week free of course deadlines.
@@ -123,7 +124,7 @@ By **19 February**, prepare the matched traces and test one simple deployment ro
 Check that students can use a compact run log to explain a fleet failure and can analyze the supplied traces with the published instructions. [Course workload](../course_plan.md#workload) · [Compare brief](../specifications/03_compare.md#what-to-do-and-submit)
 
 During Lecture 9, ask “What is scalability to you?” a second time and collect the new word cloud before revealing January's.
-Teams can draw on the discussion and subsequent review when they present Compare on 22 March.
+Teams can draw on the discussion when they present Compare on 22 March.
 
 After Lecture 9, offer the opening cache question as a private diary prompt for the Compare portfolio.
 Students first record whether they would keep the cache and what they would measure.
@@ -153,13 +154,19 @@ Use the [spring deliverables and deadlines](../specifications/spring_2027_deadli
 Staff aim to return Establish feedback by **Fri 12 Feb** and Challenge feedback by **Fri 12 Mar**.
 Return Compare feedback by **Wednesday 31 March 2027**.
 Set the Compare portfolio deadline separately from the team deadline in MyCourses.
-Students may draw on Lecture 10 in their self-assessment.
-Count at least seven distinct lectures from Lectures 1–9, each earning a point for the idea or connection. [Learning diary guide](../specifications/learning_diary.md)
+Include Lecture 10 in the Compare portfolio and use the [156-point gradebook](ta-grading-guide.md).
+Count any seven distinct lectures earning a writing point, including reflections written without attendance. [Learning diary guide](../specifications/learning_diary.md)
 Good Friday (26 March) and Easter Monday (29 March) leave three working days after the 24 March portfolio deadline: 25, 30 and 31 March.
-After each freeze, staff give the assigned reviewers the frozen source.
+After the Establish and Challenge freezes, staff give the assigned reviewers the frozen source.
 Teams choose a decision from their own ADRs to investigate.
 Once the review window closes, staff open the technical work for class browsing.
 The team links its response and final evidence to the frozen submission in MyCourses.
+
+For Compare, keep the 15 March source assignment in MyCourses and give the assigned TA access to the frozen revision, setup, checks and initial evidence.
+Do not create a peer-review assignment, response requirement or late deduction for a review.
+Teams link final evidence to the frozen revision by 22 March.
+Open class browsing after that deadline.
+
 Each student submits their diary selections and self- and peer-assessment in the private MyCourses portfolio assignment for that phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)
 
 ### Preparing staff to mark Establish
@@ -180,7 +187,7 @@ If teams struggle to explain what their measurements support, show an example fr
 Mark the evidence against the rubric first.
 For each student, use the [spring late-submission rule](../specifications/spring_2027_deadlines.md#late-submissions) and the due time that applies to them, including any approved extension.
 Show the capped phase deduction as a separate line in their MyCourses grade breakdown.
-If a team misses the source freeze, staff should give its reviewers another frozen submission or adjust their review deadline.
+If a team misses the Establish or Challenge source freeze, staff should give its reviewers another frozen submission or adjust their review deadline.
 Give authors time to respond if their reviewers return a review late.
 
 ## Compare presentation guidance for students

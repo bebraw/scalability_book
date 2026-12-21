@@ -89,7 +89,7 @@ Choose your stack and build the Work Activity Tracker afresh in each phase.
 | One agent, large model | One agent, small model | An agent fleet |
 
 Present Compare live on Zoom with the TAs on **Monday 22 March, 10:15–12:00 Helsinki time**.
-[Three-project brief](https://scalableweb.dev/project/introduction/)
+[Three-project brief](https://scalableweb.dev/project/)
 
 <!-- speaker-notes -->
 
@@ -132,7 +132,7 @@ These outcomes recur across the phases.
 
 Sources: course_plan.md#learning-outcome-alignment
 
-## Slide: Your grade out of 153 points
+## Slide: Your grade out of 156 points
 
 ```yaml
 id: l01-assessment
@@ -143,7 +143,7 @@ source: Grading rubric
 next: l01-grade-scale
 ```
 
-![Of 153 points, three group projects contribute 90, participation and diary 27, and self- and peer-assessment 36.](./assets/lecture-01-points.svg)
+![Of 156 points, three group projects contribute 90, participation and diary 30, and self- and peer-assessment 36.](./assets/lecture-01-points.svg)
 
 Each project is worth 30 points.
 Each phase’s self- and peer-assessment is worth 12.
@@ -164,7 +164,9 @@ source: Grading rubric
 next: l01-self-and-peer
 ```
 
-Earn at least **10/30 on each project** and a [diary writing point](https://scalableweb.dev/project/learning-diary/) for each of at least **7 of 9 lectures**.
+Earn at least **10/30 on each project** and a [diary writing point](https://scalableweb.dev/project/learning-diary/) for **any 7 of 10 lectures**.
+We strongly recommend Lectures 1 and 10 and both reflections.
+Each is optional.
 
 Once you meet both minimums, use your percentage of available points:
 
@@ -174,7 +176,7 @@ Once you meet both minimums, use your percentage of available points:
 <!-- speaker-notes -->
 
 Minutes 18–32 cover points, grades and individual assessment.
-The three projects supply 90 points, lecture participation and diaries 27, and self- and peer-assessment 36. Show how 70% earns grade 3 when the student has at least 10/30 on every project and has earned a writing point for each of at least seven distinct lectures.
+The three projects supply 90 points, lecture participation and diaries 30, and self- and peer-assessment 36. Show how 70% earns grade 3 when the student has at least 10/30 on every project and has earned a writing point for each of at least seven distinct lectures.
 A concrete idea or a connection to evidence in an entry can count with partial credit.
 Attendance alone supplies no diary entry.
 A weak self- or peer-assessment affects the total through the points earned.
