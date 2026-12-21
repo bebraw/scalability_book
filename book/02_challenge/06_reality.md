@@ -32,11 +32,15 @@ This remained invisible during local development because our traffic never appro
 
 Under high production load, the repeated requests exhausted the quota.
 Because the site could not present useful content without GitHub, a rate limit on one external dependency became a site-wide outage.
-During the incident, I debugged the behavior with LLM assistance and found one faulty caching path.
-After the quota reset, traffic exposed a second path with the same problem, causing another period of downtime.
+During the incident, I used an LLM to help me debug the problem.
+I found the caching mistake by reading the code for one section of the site.
+It didn’t occur to me to look for the same mistake elsewhere in the codebase.
+After the quota reset, requests to the other section exhausted it again and the site went down a second time.
 
 We eventually removed the GitHub dependency because it had also become unstable for our needs.
 In retrospect, a load test could have shown whether the [cached copy](/chapters/architecture/#caching-coordinates-controlled-copies) was doing its job: how many GitHub API calls did each page request trigger, and how quickly would we exhaust the quota at production traffic levels?
+I’d warm one page in each section, then repeat both requests and group outbound calls by page.
+A cache hit on the first path says nothing about the second.
 An alert on the remaining quota could have given us time to act.
 
 {{ import "site/includes/dependency-failure-figure.html" }}
@@ -60,25 +64,46 @@ Which assumption in the incident does your own application rely on?
 
 :::::::details[Optional exercise — Investigate an incident before reading its outcome]
 
-Pick a case before reading the comparison table. At each reveal, use the teaching assistant as a second investigator: offer a hypothesis or ask for a starting question. **Discuss** prepares a message with the clues so far. Review it in the assistant and send it when you’re ready.
+Pick a case before reading the comparison table.
+At each reveal, use the teaching assistant as a second investigator: offer a hypothesis or ask for a starting question. **Discuss** prepares a message with the clues so far.
+Review it in the assistant and send it when you’re ready.
 
-Which observation would help you choose between two explanations? Open the next clue to test your reasoning. At the last decision, choose a recovery action and say how you would know it helped. Then compare your plan with the operator’s account.
+Which observation would help you choose between two explanations?
+Open the next clue to test your reasoning.
+At the last decision, choose a recovery action and say how you would know it helped.
+Then compare your plan with the operator’s account.
 
 ::::::details[Discord · November 6, 2023]
 
-**09\:16 PST, during a database upgrade.** Taking one zone offline for ten minutes had produced no visible degradation. Now, with that zone offline for the upgrade, latency and errors still look normal, but one node is rebuilding its disk array much more slowly than its partner. What might explain the difference? What would you want to see before taking the next zone offline?
+**09\:16 PST, during a database upgrade.** Taking one zone offline for ten minutes had produced no visible degradation.
+Now, with that zone offline for the upgrade, latency and errors still look normal, but one node is rebuilding its disk array much more slowly than its partner.
+What might explain the difference?
+What would you want to see before taking the next zone offline?
 
 :::::details[Reveal the next observation]
 
-**10\:52.** Connections drain from the next zone. The share of HTTP requests returning a successful response immediately falls to about 25%. Which measurement would help separate a problem at the API from time spent waiting on authentication?
+**10\:52.** Connections drain from the next zone.
+The share of HTTP requests returning a successful response immediately falls to about 25%.
+Which measurement would help separate a problem at the API from time spent waiting on authentication?
 
 ::::details[Reveal what the responders found]
 
-The downstream timing graph points to authentication. Its database is saturated and queries are slow. The upgrade has already detached the disks; bringing the zone back will take about 45 minutes. What traffic could you shed while preserving sign-in? What would you measure before restarting a remaining node?
+The downstream timing graph points to authentication.
+Its database is saturated and queries are slow.
+The upgrade has already detached the disks; bringing the zone back will take about 45 minutes.
+What traffic could you shed while preserving sign-in?
+What would you measure before restarting a remaining node?
 
 :::details[Compare your recovery plan with Discord’s]
 
-Discord disabled typing events and read receipts. About half of users could then use the service, but the database was still overloaded. With five minutes left on the rebuild, responders waited rather than risk losing quorum with another restart. Once the zone returned, they restarted the two troubled nodes one at a time. Activity returned to normal at 11\:43. The earlier test had used warm caches; the restarted nodes had cold caches, one had a degraded disk, and retries added load. [Read Discord’s account](https://discord.com/blog/authentication-outage).
+Discord disabled typing events and read receipts.
+About half of users could then use the service, but the database was still overloaded.
+Both nodes in zone C were still offline.
+Restarting one of the four remaining nodes would leave some reads without a quorum.
+Responders waited the remaining five minutes for the zone to return.
+Once the zone returned, they restarted the two troubled nodes one at a time.
+Activity returned to normal at 11\:43.
+The earlier test had used warm caches; the restarted nodes had cold caches, one had a degraded disk, and retries added load. [Read Discord’s account](https://discord.com/blog/authentication-outage).
 :::
 ::::
 :::::
@@ -86,19 +111,29 @@ Discord disabled typing events and read receipts. About half of users could then
 
 ::::::details[GitHub · October 21–22, 2018]
 
-**22\:52 UTC.** During network maintenance, a US East Coast data center loses connectivity to its network hub. The link returns after 43 seconds. Two minutes after the interruption began, fault alerts are coming in. What could have changed during those 43 seconds that restoring the link would not undo?
+**22\:52 UTC.** During network maintenance, a US East Coast data center loses connectivity to its network hub.
+The link returns after 43 seconds.
+Two minutes after the interruption began, fault alerts are coming in.
+What could have changed during those 43 seconds that restoring the link would not undo?
 
 :::::details[Reveal the next observation]
 
-**23\:02.** The database failover tool lists only West Coast servers in the replication topology. Before directing writes back east, what would you compare at the two sites? Which result would rule out a simple switch back?
+**23\:02.** The database failover tool lists only West Coast servers in the replication topology.
+Before directing writes back east, what would you compare at the two sites?
+Which result would rule out a simple switch back?
 
 ::::details[Reveal what the responders found]
 
-The East Coast databases contain writes that never reached the west. The new West Coast primaries have also accepted writes absent from the east. Leaving the applications in the east writing across the country makes many requests too slow. Which work would you pause, and what must your recovery plan preserve at *both* sites?
+The East Coast databases contain writes that never reached the west.
+The new West Coast primaries have also accepted writes absent from the east.
+Leaving the applications in the east writing across the country makes many requests too slow.
+Which work would you pause, and what must your recovery plan preserve at _both_ sites?
 
 :::details[Compare your recovery plan with GitHub’s]
 
-GitHub kept the new West Coast writes, captured logs for reconciling East Coast writes, and paused webhook deliveries and Pages builds. Responders rebuilt replicas and waited for them to catch up before restoring the original topology. Faster writes alone did not mean users were reading current data; GitHub also kept its status degraded while it processed the backlog. [Read GitHub’s account](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/).
+GitHub kept the new West Coast writes, captured logs for reconciling East Coast writes, and paused webhook deliveries and Pages builds.
+Responders rebuilt replicas and waited for them to catch up before restoring the original topology.
+Faster writes alone did not mean users were reading current data; GitHub also kept its status degraded while it processed the backlog. [Read GitHub’s account](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/).
 :::
 ::::
 :::::
@@ -106,19 +141,28 @@ GitHub kept the new West Coast writes, captured logs for reconciling East Coast 
 
 ::::::details[Fastly · June 8, 2021]
 
-**09\:47–09\:48 UTC.** A global disruption begins; Fastly’s monitoring detects it within a minute. What could make requests fail in many locations at nearly the same time? Name a competing explanation that doesn’t require every location to have failed independently.
+**09\:47–09\:48 UTC.** A global disruption begins; Fastly’s monitoring detects it within a minute.
+What could make requests fail in many locations at nearly the same time?
+Name a competing explanation that doesn’t require every location to have failed independently.
 
 :::::details[Reveal the scope]
 
-Fastly reports that 85% of its network returned errors. If you could compare an affected location with an unaffected one, which deployment or configuration records would help narrow the search? What difference would you look for?
+Fastly reports that 85% of its network returned errors.
+If you could compare an affected location with an unaffected one, which deployment or configuration records would help narrow the search?
+What difference would you look for?
 
 ::::details[Reveal what the responders found]
 
-**10\:27.** Engineers have identified a particular customer configuration. It is valid. Would you disable it, roll back platform software, or wait for a fix? Say what you expect to see if your first action isolates the trigger but leaves the underlying defect in place.
+**10\:27.** Engineers have identified a particular customer configuration.
+It is valid.
+Would you disable it, roll back platform software, or wait for a fix?
+Say what you expect to see if your first action isolates the trigger but leaves the underlying defect in place.
 
 :::details[Compare your recovery plan with Fastly’s]
 
-Fastly disabled the configuration. Services began recovering at 10\:36, well before deployment of a permanent fix began at 17\:25. The configuration had triggered a bug introduced in a software rollout that began on May 12. Recovery after disabling it supported the choice of mitigation; it did not show that customers had supplied invalid configurations. [Read Fastly’s account](https://www.fastly.com/blog/summary-of-june-8-outage).
+Fastly disabled the configuration.
+Services began recovering at 10\:36, well before deployment of a permanent fix began at 17\:25.
+The configuration had triggered a bug introduced in a software rollout that began on May 12. Recovery after disabling it supported the choice of mitigation; it did not show that customers had supplied invalid configurations. [Read Fastly’s account](https://www.fastly.com/blog/summary-of-june-8-outage).
 :::
 ::::
 :::::
@@ -126,19 +170,32 @@ Fastly disabled the configuration. Services began recovering at 10\:36, well bef
 
 ::::::details[Cloudflare · October 30, 2023]
 
-**18\:58–19\:40 UTC.** A progressive release of Workers KV begins. Alerts fire when the rollout advances. Is the new build failing while handling requests, or are requests going somewhere unintended? What would you compare before increasing the rollout percentage?
+**18\:58–19\:40 UTC.** A progressive release of Workers KV begins.
+Alerts fire when the rollout advances.
+Is the new build failing while handling requests, or are requests going somewhere unintended?
+What would you compare before increasing the rollout percentage?
 
 :::::details[Reveal the next observation]
 
-**19\:54.** An attempted rollback is followed by failures at scale. KV operations return HTTP 401 instead of data. Existing Workers that do not use KV continue serving requests. Which build identifier and environment would you check against the actual production route? Why isn’t the 401 alone evidence that customers’ credentials changed?
+**19\:54.** An attempted rollback is followed by failures at scale.
+KV operations return HTTP 401 instead of data.
+Existing Workers that do not use KV continue serving requests.
+Which build identifier and environment would you check against the actual production route?
+Why isn’t the 401 alone evidence that customers’ credentials changed?
 
 ::::details[Reveal the recovery constraint]
 
-The dashboard and access to the continuous integration system depend on services that themselves use KV. The team has previously tested an automated rollback. What must still work to use it *now*? Propose a way to restore a known-good route and a check that a dependent application has also recovered.
+The dashboard and access to the continuous integration system depend on services that themselves use KV.
+The team has previously tested an automated rollback.
+What must still work to use it _now_?
+Propose a way to restore a known-good route and a check that a dependent application has also recovered.
 
 :::details[Compare your recovery plan with Cloudflare’s]
 
-The deployment tool had returned a staging build identifier among production builds. At 20\:15 engineers used an emergency access route to direct most traffic to the previous working build. KV errors returned to normal at 20\:29; affected services recovered within the following minute. A working rollback command had not guaranteed access to the tools needed to run it. [Read Cloudflare’s account](https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/).
+The deployment tool had returned a staging build identifier among production builds.
+At 20\:15 engineers used an emergency access route to direct most traffic to the previous working build.
+KV errors returned to normal at 20\:29; affected services recovered within the following minute.
+A working rollback command had not guaranteed access to the tools needed to run it. [Read Cloudflare’s account](https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/).
 :::
 ::::
 :::::
@@ -146,12 +203,12 @@ The deployment tool had returned a staging build identifier among production bui
 :::::::
 ::label[investigate-an-incident]
 
-| Incident                                                                                                  | Failure chain                                                                                           | Assumption exposed                                                                      | First useful signal and recovery                                                                                          | Question for your application                                                   |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [Discord authentication outage](https://discord.com/blog/authentication-outage)                           | Zonal maintenance, a degraded disk, cold row caches, limited capacity, timeouts, and retries compounded | Zonal redundancy and a successful short test provided enough margin to continue         | HTTP success collapsed; downstream-service time and saturation led to load shedding while capacity returned               | Which optional actions can stop before retries overwhelm a shared dependency?   |
-| [GitHub database partition](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) | A network partition triggered failover, leaving writes in two data-center histories                     | Automated database failover would produce a topology the application could safely use   | Replication topology and faults exposed divergence; GitHub degraded features, failed forward, rebuilt, and drained queues | Which state must remain authoritative even if availability has to be reduced?   |
-| [Fastly global outage](https://www.fastly.com/blog/summary-of-june-8-outage)                              | A valid customer configuration activated a latent software bug across the edge network                  | A valid configuration change could not trigger a platform-wide failure                  | Monitoring detected global disruption within one minute; disabling the triggering configuration restored most service     | How small is the blast radius of one valid configuration or deployment change?  |
-| [Cloudflare Workers KV incident](https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/)     | Deployment automation selected the wrong build; KV and tools depending on KV failed together            | Tested rollback, authentication, and deployment tooling would remain usable during loss | Immediate alerting identified failure, but recovery required a break-glass route to the previous known-good build         | Can the application be recovered when its ordinary control path is unavailable? |
+| Incident                                                                                                  | Failure chain                                                                                           | Assumption exposed                                                                      | First useful signal and recovery                                                                                      | Question for your application                                                   |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [Discord authentication outage](https://discord.com/blog/authentication-outage)                           | Zonal maintenance, a degraded disk, cold row caches, limited capacity, timeouts, and retries compounded | Zonal redundancy and a successful short test provided enough margin to continue         | HTTP success collapsed; downstream-service time and saturation led to load shedding while capacity returned           | Which optional actions can stop before retries overwhelm a shared dependency?   |
+| [GitHub database partition](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) | A network partition triggered failover, leaving writes in two data-center histories                     | Automated database failover would produce a topology the application could safely use   | GitHub kept the new West Coast writes and saved logs to reconcile East Coast writes missing from the west             | Which state must remain authoritative even if availability has to be reduced?   |
+| [Fastly global outage](https://www.fastly.com/blog/summary-of-june-8-outage)                              | A valid customer configuration activated a latent software bug across the edge network                  | A valid configuration change could not trigger a platform-wide failure                  | Monitoring detected global disruption within one minute; disabling the triggering configuration restored most service | How small is the blast radius of one valid configuration or deployment change?  |
+| [Cloudflare Workers KV incident](https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/)     | Deployment automation selected the wrong build; KV and tools depending on KV failed together            | Tested rollback, authentication, and deployment tooling would remain usable during loss | Immediate alerting identified failure, but recovery required a break-glass route to the previous known-good build     | Can the application be recovered when its ordinary control path is unavailable? |
 
 ::caption[Documented web incidents interpreted as failed assumptions and recovery questions.]
 ::label[table:documented-web-reality-cases]
@@ -160,7 +217,8 @@ The deployment tool had returned a staging build identifier among production bui
 Incorrect handling of explicitly signaled errors featured in 92% of that catastrophic subset.
 The percentage describes error handling in those 48 selected reports.
 The authors examined separately which failures tests could have prevented.
-In the existing pressure probe, follow one dependency error through the handler, retry or fallback, durable state, and user-visible result.
+In your tracker’s pressure run, trace one dependency error from the handler through any retry to stored state and the screen.
+If a growing feed produced no errors, try a separate local run with the store unavailable and label the fault you introduced.
 Checking that an error was detected establishes less than checking how the application recovered from it.
 
 ## Trace one failure across the web boundary
@@ -170,32 +228,40 @@ A production failure becomes understandable when the same roles are traced over 
 
 {{ import "site/includes/event-retry-figure.html" }}
 
-Suppose one click should create one event. What happens if the reply gets lost?
+Suppose one click should create one event.
+What happens if the reply gets lost?
 
 1. A browser sends `POST /events` with command ID `C7` and request ID `R1`.
 2. The origin validates the request and commits the event with both IDs to the authoritative store.
 3. The response is lost after the commit, so the browser sees a timeout.
 4. The browser retries with the same command ID `C7` and a new request ID `R2`.
-5. Another application instance records a second event with `C7` and `R2`. The store allows both events to carry the same command ID.
+5. Another application instance records a second event with `C7` and `R2`.
+   The store allows both events to carry the same command ID.
 6. A cached activity view briefly shows neither event and later shows both.
-7. Request-success metrics look healthy even though one user intent produced duplicate durable state.
+7. The origin counts each committed request for which it generated a success response.
+   It reports two successes.
+   The browser received one confirmation.
 
-Now suppose the first *request* never reached the server.
+Now suppose the first _request_ never reached the server.
 The browser still sees a timeout, and the cached feed still looks empty after the retry.
 Which events would you find in the store?
 
 Look up `C7` in the store and match each event to its [request trace](/concepts/#observability).
-If the reply was lost, you’ll find events from both `R1` and `R2`. If the request was lost, only `R2` wrote an event.
-Recording `C7` lets you spot a duplicate. What would prevent it?
+If the reply was lost, you’ll find events from both `R1` and `R2`.
+If the request was lost, only `R2` wrote an event.
+Recording `C7` lets you spot a duplicate.
+What would prevent it?
 
 [Idempotency](/concepts/#idempotency) is a property of the intended effect: repeating one logical operation must have the same effect at the declared boundary as performing it once.
 First name every outcome the application contract promises, then check whether repeating the operation preserves them together.
 An unchanged work-item status is insufficient when the same command also promises one activity event for that transition.
 The [retry exercise](#exercise-pressure-retries) asks you to inspect both; [Appendix B](/appendices/advanced-web-boundaries/#distinguish-http-method-semantics-from-domain-retry-safety) develops the specific HTTP method semantics.
 
-To use `C7` as an idempotency key, have the store enforce its uniqueness within the caller’s scope.
+For this receiver, scope `C7` to the authenticated caller and workspace.
+The same key in another workspace is a separate command.
+In the same scope, reject reuse with a different operation or arguments.
 Record the key, the mutation, and the result in one transaction.
-If the first reply is lost, the receiver can return the recorded result when the consumer tries again.
+For a matching retry, check the caller’s current permission to read the saved result before returning it.
 Until the consumer gets confirmation, the interface can show the operation as pending.
 
 ## From failed assumptions to useful signals
@@ -225,7 +291,10 @@ This framing turns “Will it scale?” into four more useful questions:
 The [request traces in Appendix E](/appendices/observability/) show how a successful request can hide a failed attempt.
 Which parts of that history would help an agent repair the application?
 TeleGen links browser actions to runtime observations and summarizes those observations in a repair brief for the agent :citep[luo2026telegen].
-The authors report gains on two web-generation benchmarks with different success measures.
+On WebGen-Bench, a browser agent judged whether each interface task succeeded.
+On Web-Bench, the authors counted tasks passing tests within two attempts.
+TeleGen improved both rates.
+Either evaluation could miss a lost edit if the task ended before reload.
 Whether such briefs reduce the cost of maintaining a production application remains open.
 
 :::details[Optional exercise — Compare evidence for an agent repair]
@@ -260,7 +329,7 @@ Before choosing how to recover, find out what the system has already committed a
 | Reject or shed load   | Remaining capacity and core operations                  | [Admission rules](/concepts/#backpressure), retry guidance, and an explicit non-critical boundary | Rejected work may be retried immediately or lost silently                                  |
 | Degrade functionality | Data integrity or one essential user path               | Features that can be paused independently and clear user states                                   | Hidden dependency means the supposedly optional work is still required                     |
 | Roll back             | A known-good code or configuration path                 | Compatible state, retained artifact, health gate, and reachable control                           | Durable writes or migrations may make [reversal](/concepts/#decision-reversibility) unsafe |
-| Fix forward           | Accepted state that cannot safely be discarded          | Reconciliation plan, bounded change, and strong observation                                       | Recovery takes longer while the system remains degraded                                    |
+| Fix forward           | Accepted state that cannot safely be discarded          | Reconcile in batches; check for one stored event per expected check-in ID before continuing       | Recovery takes longer while the system remains degraded                                    |
 | Rebuild and replay    | Authoritative history and deferred effects              | Backups, logs, replayable work, ordering, and deduplication                                       | Backlog load can trigger another saturation cycle                                          |
 | Break glass           | Recovery when the ordinary control plane is unavailable | Independent access, narrow authority, audit, and regular testing                                  | Emergency power can bypass normal safeguards                                               |
 
@@ -268,10 +337,13 @@ Before choosing how to recover, find out what the system has already committed a
 ::label[table:web-recovery-modes]
 
 If the normal deployment tool depends on the service that just failed, how will the operator reach a known-good build?
-An operator can report **service restored** once requests succeed again, even while users see old data or wait for notifications.
+An operator might announce, “We’re accepting check-ins again.
+The attendance count still includes duplicates.
+Keep checking names at the door.”
 Before declaring **recovery complete**, check replica lag, cache freshness, queued work, and outstanding reconciliation.
 
-Suppose the notification queue shows zero messages waiting. Has everyone received their notification?
+Suppose the notification queue shows zero messages waiting.
+Has everyone received their notification?
 [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html), for example, reports separate estimates for messages available to workers and messages already in flight.
 A worker may have picked up the last message and still be waiting for the delivery service to respond.
 What evidence would distinguish a notification the service accepted from one the recipient received?
@@ -297,13 +369,17 @@ Which observation would change your decision?
 The values are invented observations for reasoning practice, not measured deployment capacity or predicted effects of a scaling technique.
 Read each record as evidence with a boundary; do not assume it establishes the cause on its own.
 
-| Time    | Record                                                                                                                                  | Boundary and unresolved question                                                                                                       |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `09:02` | Offered demand rose from 75 to 140 events/s; completed throughput flattened near 110 events/s.                                          | Are these the same population and observation window?                                                                                  |
-| `09:02` | API CPU is 44%; database pool occupancy is 100%; p95 pool wait is 180 ms.                                                               | Work waits for a connection; is the pool too small, or is slow downstream work holding connections?                                    |
-| `09:08` | Four check-ins generate fourteen attempts. The event store shows 4, 4, 3 and 3 events for the four check-in IDs.                      | Each check-in should produce one event. How many extra events did the retries produce?                                                 |
-| `09:10` | The team enables duplicate detection. Twelve attempts for four new check-in IDs produce four events in total.                         | Could the total be right even if one check-in is missing?                                                                             |
-| `09:14` | Importer work is 94 s old; interactive work is 12 s old and rising; global worker CPU is 58%.                                           | Per-class waiting differs; what service-rate or scheduler evidence would distinguish unfair scheduling from a shared downstream limit? |
+| Time                                                                          | Record                                                                                                                                 | Boundary and unresolved question                                                                    |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `09:02`                                                                       | Offered demand rose from 75 to 140 events/s; completed throughput flattened near 110 events/s.                                         | Are these the same population and observation window?                                               |
+| `09:02`                                                                       | API CPU is 44%; database pool occupancy is 100%; p95 pool wait is 180 ms.                                                              | Work waits for a connection; is the pool too small, or is slow downstream work holding connections? |
+| `09:08`                                                                       | Four check-ins generate fourteen attempts.                                                                                             |
+| The event store shows 4, 4, 3 and 3 events for the four check-in IDs.         | Each check-in should produce one event.                                                                                                |
+| How many extra events did the retries produce?                                |
+| `09:10`                                                                       | The team enables duplicate detection.                                                                                                  |
+| Twelve attempts for four new check-in IDs produce four events in total.       | Could the total be right even if one check-in is missing?                                                                              |
+| `09:14`                                                                       | Oldest queued import: 94 s since enqueue.                                                                                              |
+| Oldest queued interactive request: 12 s and rising; global worker CPU is 58%. | Per-class waiting differs; what service-rate or scheduler evidence would distinguish unfair scheduling from a shared downstream limit? |
 
 ::caption[An incident packet separating workload, waiting, attempts and applied effects.]
 ::label[table:incident-evidence-packet]
@@ -322,7 +398,8 @@ Compare the IDs behind the dashboard total with the expected check-ins before de
 
 Now look at `09:14`.
 Even if the count is right, how long are people at the door waiting for their check-ins to appear?
-Which observation would distinguish a delay in accepting a check-in from a delay in updating the dashboard?
+For one check-in ID, compare the time of the tap, enqueue, commit and first appearance on the dashboard.
+Which interval kept that person waiting?
 
 % Web edition only
 If you tried the [worker restart exercise](/chapters/architecture/#check-what-survives-a-worker-restart), reuse the records from just before the restart.

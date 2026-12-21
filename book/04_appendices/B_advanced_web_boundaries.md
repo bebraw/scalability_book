@@ -33,6 +33,10 @@ It must authenticate the caller and check access to the task on each request.
 ::caption[Continuity designs and the deployment obligations they retain.]
 ::label[table:continuity-designs]
 
+Suppose Alice selected workspace W1 earlier.
+With a session ID alone the server must remember that selection.
+With `workspace_id=W1` the request names it directly.
+
 The distinction matters for agent tools too.
 The `2026-07-28` revision of the Model Context Protocol (MCP) removed the initialization handshake and the Streamable HTTP `Mcp-Session-Id` header.
 Servers must not infer protocol context from earlier requests on the same connection :citep[modelcontextprotocol2026spec].
@@ -53,6 +57,8 @@ That distinction matters if the application promises to tell Alice whose action 
 Now suppose Bob has permission to record events elsewhere in the same organization but has no access to Alice’s workspace.
 Knowing its ID doesn’t let him write there.
 If the workspace is later archived and becomes read-only, even Alice’s **new** command should fail with a result such as `workspace_archived`.
+For a matching retry of `C7`, check her current permission to read the receipt.
+If she still has it, return the original success without another write.
 Across the original request, the retry and both rejected writes, the history should show one start.
 
 ### Distinguish HTTP method semantics from domain retry safety
@@ -78,6 +84,8 @@ A `POST` command can have an application-specific retry guarantee.
 For Alice’s command ID to work as an [idempotency key](/concepts/#idempotency), the server must also handle two attempts arriving at once.
 If both check for `C7` before either saves it, what prevents both from applying the change?
 One option is to enforce uniqueness in the shared store as part of the transaction.
+After a uniqueness conflict, roll back the losing attempt and read the winner’s committed receipt in a fresh transaction.
+Check access and compare the command details before returning that same result.
 Specify how long the server retains the result and what happens if a caller reuses the key with different arguments.
 [Appendix D](/appendices/durable-workflows/#audit-the-effect-boundary) follows a retry across a service boundary where the caller’s transaction cannot protect the receiver.
 
@@ -98,7 +106,9 @@ The exact guarantee depends on the selected isolation level rather than on the m
 The work-item lifecycle contains a useful transaction boundary.
 A successful transition changes the current state and records the corresponding activity event.
 If either write escapes alone, the activity feed and work item disagree.
-The same invariant is threatened when two requests make a decision from the same old state or when the application returns success before persistence is durable.
+Two decisions made from the same old state can produce two starts, visible in the history.
+An early success reply risks a different failure: a crash can erase both writes.
+The records agree, yet Alice can show a confirmation for work that disappeared.
 If several replicas can accept the write, examine [what happens when they lose contact](#partitions-and-replicated-state).
 
 ### ACID transaction lab
@@ -112,7 +122,8 @@ For restart, keep the transaction fixed and change only whether acknowledgment p
 {{ import "site/includes/acid-transaction-lab.html" }}
 
 The program traces execute no SQL and do not imply that every database implements an isolation level or durable commit in the same way.
-In `persisted-retry/` in the [course workspace](/downloads/labs/course-workspace.zip), find the SQLite transaction that should save the effect and its receipt together.
+In `persisted-retry/` in the [course workspace](/downloads/labs/course-workspace.zip), locate the unfinished receiver operation.
+Where should its SQLite transaction begin and end to save the effect and receipt together?
 What would the partial-write check catch that restarting a worker after a successful commit would miss?
 For an implementation-specific claim, identify the real transaction boundary, constraints, isolation setting, acknowledgment point and documented failure model, then test the claimed property against that storage path.
 
@@ -167,7 +178,8 @@ For a distributed read-write object in an asynchronous network, a network [parti
 Here **atomic consistency**, or **linearizability**, means each operation appears to take effect at one instant between its invocation and response, in an order that respects real time.
 If a write completes before a read begins, that read must see the written value or a later write in that order.
 **Availability** means every request to a non-failing node eventually completes with a response allowed by the object's contract; this guarantee does not impose a latency bound.
-The partition is the condition that makes those guarantees collide; it is not a feature that an application can disable after communication has already failed.
+The model permits a partition that never heals.
+Waiting for the link to return could leave a request unanswered forever, even though availability allows any finite delay.
 
 **A register proof.** Consider a register initially holding `0`, replicated at nodes L and R, with communication between them partitioned:
 
@@ -210,7 +222,9 @@ Suppose a workspace dashboard currently counts all activity and now needs separa
 An illustrative retained fixture contains `E1: work_started`, `E2: work_completed`, and `E3: work_started`, all for workspace `W1` in that order.
 Replaying those records through the new aggregation gives two starts and one completion.
 The rebuild writes a separate summary and records its last processed position; the application can keep serving the old summary until the new one catches up to an agreed position and is verified.
-Events arriving during the rebuild must be included through that cutover position, then processing must continue without skipping or double-counting them.
+Suppose `E4` arrives during verification.
+If the new summary is verified through `E3`, switch readers to that version and have its worker resume strictly after its saved `E3` checkpoint.
+Commit the effect of `E4` and the new checkpoint together.
 
 Recomputing the summary must not resend the notifications originally triggered by those events.
 Keep the projection that updates the summary separate from notification delivery.
@@ -256,6 +270,10 @@ Inter-island state, navigation, and communication then become architectural cost
 
 **Trace one control.** Use :ref[table:client-activation-approaches] to compare one server-rendered event form:
 
+Suppose this form has no native submission path.
+Until the handler is ready, the submit button is disabled and a click sends nothing.
+Compare that choice with a form whose first click triggers loading or submits directly to the server.
+
 ::label[follow-one-control-from-html-to-interaction]
 
 ```text
@@ -297,6 +315,9 @@ The [implementation](https://github.com/bebraw/slideotter/commit/fa56cd04) accep
 Preview and PDF export eventually shared [one renderer](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0015-dom-first-rendering-and-validation.md), so the author could inspect the layout the audience would see.
 
 ::label[show-the-context-behind-a-generated-view]
+
+For a generated event form, decide which choices belong to the application.
+A model could suggest labels while the application controls when submission is possible and how it reports acceptance.
 
 ## HTTP contracts
 
@@ -407,7 +428,8 @@ No style wins every row: choose from consumers, change patterns, network conditi
 
 :::details[Optional exercise — Check whether an old consumer still works]
 
-In the project's chosen style, preserve one old consumer request or script, add an optional related field on the server, and rerun that unchanged consumer against a fresh fixture.
+Preserve a runnable copy of the old consumer, including its response parser and the code that uses the result.
+Add an optional field on the server and run that unchanged client against a fresh fixture.
 Check its expected response and the state/event outcome; then make an intentionally incompatible change in a disposable copy and confirm that the check detects it.
 This optional extension uses the contract exercise below and the existing project, rather than requiring four API implementations.
 :::

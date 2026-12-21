@@ -17,18 +17,21 @@ A day spent reconstructing an undocumented test environment delays that discover
 To support the filter, the event tracker needs an optional category for each event.
 Follow the change from the form to the running service.
 
-1. **Browser form:** add a control, preserve accessible labels and error states, and decide what an omitted category means.
+1. **Submission form:** label the category control and leave the event uncategorized when the user leaves it blank.
 2. **HTTP contract:** extend the event representation without breaking an older client or independently implemented consumer.
 3. **Validation:** apply the same allowed values and defaulting rules at the untrusted-input boundary.
 4. **Storage:** persist the category, account for existing events, and decide whether a migration or backfill is required.
-5. **Query and view:** filter without changing authorization, pagination, ordering, or the empty state.
+5. **Feed:** clearing the filter shows all authorized categories, including uncategorized events.
+   Preserve ordering, pagination and the empty state.
 6. **Cache:** include the filter in the cache identity and invalidate or tolerate previously derived representations.
 7. **Deployment:** run compatible versions together, observe the new path, and preserve a safe way to stop or reverse the change.
 
 Several stages can live in one module and deploy together.
 They still need different checks.
 If a filtered view shows the wrong events, the query might have selected the wrong rows, or the cache might have served the result of a different filter.
-Inspecting the query result helps distinguish the two.
+Trace the failing request’s filter, cache key and hit or miss.
+On a hit, compare the filter recorded when the entry was filled with the one requested now.
+On a miss, compare the query’s event IDs with the response and screen.
 
 Friction becomes visible when the path is hard to trace, the same rule has several unsynchronized definitions, a local check cannot exercise the changed boundary, or a deployment makes earlier assumptions costly to recover.
 If you’ve worked on a similar filter, which step took longer than you expected?
@@ -86,6 +89,9 @@ Which of these teams faced a delay you recognize from your own work?
 ::caption[Documented cases interpreted as forms of web-development friction.]
 ::label[table:documented-web-friction-cases]
 
+GitHub’s ten seconds measure the developer’s wait.
+Preparing an environment still consumes machine time even if no developer ever opens it.
+
 Consider Stripe’s migration question on a smaller scale.
 If you remove the filter tomorrow, what happens to the categories users entered today?
 
@@ -93,13 +99,23 @@ If you remove the filter tomorrow, what happens to the categories users entered 
 
 In a study of ten open-source database applications, researchers found that schema revisions often went hand in hand with changes to the code that depended on them :citep[qiu2013coevolution].
 
-For the category change, the **[commitment point](/concepts/#commitment-point)** is the first moment when an ordinary code revert no longer restores the prior state.
+For the category change, the **[commitment point](/concepts/#commitment-point)** arrives when a code revert alone can no longer preserve the behavior and information users rely on.
 This may occur when persistent production data adopts the new representation, an independently deployed consumer relies on the extended contract, a queued job carries the new value, or a cached artifact can outlive the deployment.
 Beyond that point, reversal becomes a coordinated change involving compatibility, migration, invalidation, reconciliation, or communication.
 
 Before that point, reverting the code may be enough.
 As the change approaches production, mixed-version tests and a staged rollout can keep old and new consumers working during an expand-and-contract migration.
-Once users have saved categories, a rollback plan must say what happens to those values and what older clients will see.
+Suppose we want to retire category input.
+Readers with access to an event must still see its saved category, and older clients must still be able to submit without one.
+
+Rehearse the reversal on disposable data.
+Create events with and without categories and try the previous reader on both.
+Can it still show the saved values?
+List the clients and queued jobs that send categories, who can migrate them and how long that will take.
+Keep supporting them during migration.
+Then try both submissions again.
+An omitted category should work; a new category should get an explicit rejection.
+Record the observed results and what remains uncertain at production volume.
 
 The [Reality chapter](/chapters/reality/) returns to compatibility, migration, rollback, and fix-forward under production pressure.
 
@@ -129,7 +145,7 @@ Acceptance and implementation status answer different questions from reversibili
 | Context and choice         | Trial an optional category field to support filtering while preserving existing events.                                                |
 | Alternatives and rationale | Defer the field or introduce it now; use the bounded trial to test the change path before committing.                                  |
 | Status and owner           | Accepted for an isolated trial; the team must review the evidence before production adoption.                                          |
-| Evidence and consequences  | Link tests for uncategorized events and older clients; note the compatibility obligation introduced by storing the field.              |
+| Evidence and consequences  | Old client submitted an uncategorized event in the trial; migration and reading categories after rollback remain untested.             |
 | Reversibility              | Soft in the isolated branch; harder once production data and independent clients depend on the representation.                         |
 | Revisit condition          | Review before production adoption, or when a failed compatibility check challenges the choice; name the migration needed for reversal. |
 
@@ -180,7 +196,8 @@ The browser may give immediate feedback, but the server-side input boundary owns
 The database may constrain stored values, but the [application contract](/concepts/#contract) owns what consumers are promised.
 The cache may copy a representation, but it does not own the authoritative event.
 
-Record those responsibilities in the architecture, specification, schema, types, and tests that future developers and agents are likely to inspect.
+If the specification permits a value the database rejects, start with the agreed contract.
+Correct the constraint or agree on a contract change with affected consumers before restricting input.
 Keep duplicate enforcement mechanically connected where possible—for example, generate types from a schema or run the same contract examples against independent implementations.
 The aim is not to place every rule in one file; it is to prevent several files from silently becoming competing authorities.
 
@@ -192,8 +209,8 @@ The cost of that choice includes the work someone else will have to do to mainta
 Two changes can pass the same tests yet take different amounts of work to produce.
 In a preprint, :citet[trivedi2026cleanliness] compared two versions of each of six repositories on 33 tasks using Claude Code with Sonnet 4.6.
 The share of hidden tests that passed differed by less than one percentage point overall, but the agent used fewer tokens and reread edited files less often on the versions the authors classified as cleaner.
-What would a reread mean in your project?
 An agent might be looking for a rule it lost track of, or checking that its edit worked.
+In the tracker, can a new maintainer find the allowed categories in one validation module, or must they compare conditions scattered through several handlers?
 
 :::details[Optional exercise — Compare a new stack with a familiar one]
 
@@ -224,14 +241,15 @@ Agent review can keep producing candidate findings after the useful ones are exh
 Count the findings you can independently confirm and the time you spend checking them.
 Decide whether another review is worth that time given the remaining risk.
 
-For the category change, a validation test gives early feedback; a migration check tells the team whether existing events survive deployment.
+Suppose the team runs the build and core transition tests on every contribution.
+The category change also needs a migration rehearsal with old records because it changes stored events.
 :ref[table:feedback-ladder]{text="The table below"} separates the evidence needed during implementation from the more expensive evidence needed at a changed boundary or release decision.
 
 | Stage             | Evidence returned                                                             | Typical cost          | When it is required                                          |
 | ----------------- | ----------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------ |
 | Focused           | One behavior or local invariant                                               | Seconds               | During implementation                                        |
 | Affected          | Likely consequences of changed files                                          | Seconds to minutes    | Before sharing the change                                    |
-| Baseline          | Ordinary project readiness                                                    | Minutes               | Before accepting non-trivial work                            |
+| Baseline          | Build and core transition tests                                               | Minutes               | Before accepting non-trivial work                            |
 | Boundary-specific | Browser, clean install, workflow, performance, security, or mutation evidence | Potentially expensive | When that boundary changed or release confidence is required |
 
 ::caption[The project feedback ladder from focused checks to boundary-specific evidence.]
@@ -282,7 +300,9 @@ Was it worth doing?
 
 The first run cost 20 person-minutes, two more than before.
 If the saving holds and the script needs no maintenance, two runs cost 32 person-minutes instead of 36.
-What would you need to observe on the next run to tell whether the script helped or the reviewer simply knew where to look?
+Time setup separately.
+Have two fresh reviewers try comparable tasks, one starting with the script and the other with manual setup.
+Does the saving follow the script or the second attempt?
 
 :::details[Optional exercise — Identify one bottleneck]
 

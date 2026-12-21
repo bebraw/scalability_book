@@ -28,6 +28,9 @@ How much of the extra 238 ms can you account for with those two spans?
 Acquiring a connection took 5 ms in A and 67 ms in B, an increase of 62 ms.
 Storing the event took 24 ms in A and 184 ms in B, an increase of 160 ms.
 Together those steps account for 222 of the extra 238 ms, leaving 16 ms elsewhere in the request.
+Publishing took 5 ms in A and 8 ms in B.
+Validation took the same time in both.
+How much of the 16 ms can you assign to publishing, and how much lies between or outside the recorded child spans?
 
 We can add those two differences because the steps ran one after the other in both requests.
 Adding a parent span to its children would count the same time twice.
@@ -35,7 +38,9 @@ For child spans that run in parallel, check the timeline for overlap before addi
 
 I’d look at the write first.
 Before changing the database, I’d compare more traces to see whether slow writes and long waits for connections tend to occur together.
-Could one request be holding a connection that another needs?
+B waited before its own write.
+Did the pool have any free connections during that wait?
+Look for another request whose holding interval overlaps the wait and whose release let B proceed.
 
 ### Can a successful request contain a failure?
 
@@ -45,7 +50,9 @@ What would you have missed if you had recorded only the HTTP response code?
 The first attempt reports `connection_timeout` after 82 ms.
 The second succeeds in 48 ms, and the server reports `201 Created` for the request as a whole.
 The trace shows two attempts.
-To check whether the application recorded exactly one check-in, look up the event in the authoritative store using the check-in’s identifier.
+Give both attempts the same logical check-in ID.
+Count all stored events for that ID in the same workspace.
+Looking up just the event ID returned on success could miss a second event with a different ID.
 
 ### What should you instrument?
 
@@ -57,9 +64,11 @@ To measure how long someone at the door waits for confirmation, [time the intera
 :::details[Optional exercise — Trace a delay or failed attempt]
 
 Choose an operation in your own project and export its spans to a local console or file.
-In a disposable setup, delay one step or make it fail once.
+Capture a normal run first.
+Choose one step to delay or fail once in a disposable setup.
 Which span do you expect to change, and what should the user see?
-Repeat the same workload and compare the two traces.
+Write down your prediction, introduce the fault and repeat the same workload.
+Compare the traces.
 Within each trace, use the shared trace ID and the parent span IDs to follow the work.
 Check the final result independently of the trace.
 :::

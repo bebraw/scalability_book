@@ -4,9 +4,9 @@ _Architecture, measurement, scaling pressure, and agentic workflows_
 
 When you open your team's activity feed on Monday morning, you want to know what changed since Friday.
 You still want a quick, accurate answer when the feed holds a year of history.
-To keep it fast, a developer might cache the latest entries.
+To keep it fast, a developer might cache the latest 20 entries.
 
-Now suppose the team wants completed work to appear first.
+Now suppose the team wants completions above starts within those same 20 entries.
 A developer can change the query and still leave readers looking at entries in the old order.
 The same cache that made the feed fast has made it harder to change.
 
@@ -26,7 +26,8 @@ If I had written this book a few years ago, I would have focused on web technolo
 An agent can implement a feature, leaving the developer to decide what it should do, where it belongs, and whether the result is fit to maintain.
 An agent can also be a user of that feature, reaching it through a browser, an API, or a tool.
 
-When a check fails, you decide what evidence the agent receives on its next attempt and when it must stop for a person's decision.
+Suppose the coding agent changes the query and your browser test still finds a start above a completion.
+You decide whether to give the agent the failing page and cache logs for another attempt or pause for a person's decision.
 The same questions recur when several agents work on a change that someone must review and accept.
 
 While developing this book, I built projects whose complexity would previously have kept me from attempting them.
@@ -48,12 +49,18 @@ Its “Usage in this book” notes explain where a term has a particular meaning
 Writing this book and building its interactive demonstrations gave me a chance to try the human–agent workflow it describes.
 I worked with GPT-5.5 and GPT-5.6 early on and used GPT-6.3 Astra extensively during revision.
 
+What I had to watch most closely was the spine of the book.
+I like to decide how the argument unfolds and how one passage leads into the next.
+An agent’s suggestion could read well on its own and still interrupt that flow.
+
 ### Field note — Letting readers try the argument
 
 Working with agents made me more ambitious about how to present the material and how to teach it.
 Take the question of what happens when you add more workers.
 I could have drawn a curve showing where throughput starts to fall.
 In the [contention curve lab](/appendices/scalability-models/#contention-curve-lab), you can change the assumptions yourself and see whether the curve still turns down.
+Even the wording of the exercise matters. “Find the peak” assumes you can see one.
+What should you report if throughput is still rising at the last worker count you can try?
 
 ## How the argument develops
 
@@ -108,7 +115,9 @@ Whether coordination or model choice improves the quality of the accepted work, 
 By the third build, you know things about the application that you had to discover during the first.
 If a change comes more easily this time, experience is one possible explanation.
 Your design, model, or tools may also have changed.
-The shared specification, acceptance checks, pressures, and reporting categories give you a way to examine which explanation fits the evidence you collected.
+If C took half as long as A to pass the same checks, you can report that difference.
+Which of those changes caused it?
+Three successive builds alone can’t tell you.
 
 How much of what you learned could someone else discover from the repository?
 In each phase, your team [audits another team’s frozen revision](/project/procedures/#audit-another-build) and receives an independent review of its own.
@@ -121,7 +130,9 @@ If the edit takes two minutes but finding the right test takes twenty, what woul
 **Optional demos and exercises** are for practice.
 You can skip them or keep your answers to yourself.
 If your instructor assigns an activity, follow their submission instructions.
-For required project work, record the result in the named phase record or link to it from the phase evidence index.
+In the team’s audit report, record the two minutes editing and twenty minutes looking for the test.
+Link the report from the phase evidence index.
+In your own diary, explain where you looked first and what you would change in your repository to help the next reviewer.
 In Aalto CS-E4770, one teammate submits the group’s technical work in MyCourses.
 Each student submits their own diary entries and assessment in a private portfolio.
 The [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) lists what goes in each submission.

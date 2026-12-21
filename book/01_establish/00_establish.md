@@ -33,6 +33,8 @@ What could it teach you about the same [shared behavior](/project/)?
 
 - **Elixir, Phoenix LiveView and PostgreSQL.** How much browser code would we have to write ourselves to keep two people’s views in sync?
   Change an item in one browser and watch what updates in the other.
+  Inspect the browser hooks and scripts you added.
+  Which updates did LiveView handle on its own?
 - **Clojure, Ring and PostgreSQL.** Could one pure function reconstruct an item's state from its history?
   Store the transitions as events, replay them through the function and check the result against what the user saw.
 - **Go’s standard HTTP library and SQLite.** How does one server with an embedded database handle competing writes?
@@ -45,7 +47,9 @@ Explain your stack choice in the starter’s first **Architecture Decision Recor
 If the agent calls a task too small for an ADR, ask what later work will depend on the choice.
 Choosing how to store the first workspace affects every later write and belongs in that record.
 Renaming a helper that opens the store is easy to reverse and can stay in the commit.
-Revisit your hypothesis after the first check and record any consequential change.
+Record the prediction behind the stack choice in that ADR.
+For example, “LiveView will update both lists without a custom browser hook.”
+Revisit it if the second list needs a hook even though the workspace survived the restart.
 To try the same judgment on real code, consider [whether to share the starter’s three servers](/chapters/friction/#would-you-share-these-three-servers).
 
 ## What makes the first build a useful baseline?

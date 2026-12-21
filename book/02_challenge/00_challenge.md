@@ -21,14 +21,17 @@ When the server began returning one page at a time, it took over sorting the ful
 The browser still sorts each page by the old rule.
 
 Sorting in the browser made sense when it had the whole list.
-Now every change to the ordering rule means finding and updating two copies of it.
+Now the team has to release a matching browser change whenever the server changes the order, or an older browser can undo the new sort.
 If you removed the browser sort, which views would you check before releasing the change?
 
 ### Field note — Codify the development system
 
 Earlier in my agentic-development work, agents produced changes faster than I could evaluate them.
 I have since codified recurring lessons in [Vibe Template](https://github.com/bebraw/vibe-template): initialization, architecture rules, specifications, [decision records](/concepts/#decision-log), instructions, and layered validation.
-The [Kirjolab experience](/case-studies/kirjolab/) added earlier structural feedback when functional progress began hiding architectural confusion.
+
+In [Kirjolab](/case-studies/kirjolab/), editor actions became hard to trace through one coordinator even while browser tests passed.
+I added cognitive-complexity analysis to the template.
+Run it while the agent is editing and you can question a new tangle of branches before the next feature depends on it.
 
 Build your own equivalent by turning repeated mistakes and useful practices into reviewable guidance and commands.
 Revise those controls as the projects, models, and your judgment change.
@@ -52,7 +55,8 @@ Check its explanation against the code, a log or another run.
 What did you learn that you could test in B?
 
 **Your A and your B: what changed the second time?**
-Repeat the baseline and [apply the same pressure](/project/challenge/#apply-runtime-pressure) to see whether B behaves as you predicted.
+Repeat your own A baseline and [primary pressure](/project/challenge/#apply-runtime-pressure) on B.
+If you varied feed history on A, vary it again here, even if you benchmarked a peer’s summary endpoint.
 In your [engineering session](/project/challenge/#team-focus-in-this-phase), have each teammate predict the outcome of a correctness or recovery check before testing the assumption behind it.
 When you [compare the two workflows](/project/challenge/#compare-the-two-single-agent-workflows), consider what you already knew on the second attempt.
 If a change went faster, how much could you explain by knowing where to look?

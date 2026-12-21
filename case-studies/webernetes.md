@@ -8,6 +8,8 @@ The lab runs Webernetes, a partial TypeScript implementation of Kubernetes.
 Sam Rose built it at ngrok so readers could restart containers and watch how a cluster responds, all in their browser.
 He used coding agents to port much of the code.
 How could he check whether the simulator teaches readers the right behavior? [Rose's development account](https://ngrok.com/blog/i-ported-kubernetes-to-the-browser)
+The browser shows how the simulator handles a broken release.
+To check agreement with Kubernetes, Rose needed a separate comparison on a real cluster.
 
 ## When is a pod ready to serve requests?
 
@@ -18,9 +20,12 @@ It starts a pod and checks that both the container and the pod report that they 
 Once the HTTP endpoint starts answering successfully, it checks that both become ready.
 Imagine a simulator that reports the pod as unready while it is pending but marks it ready the instant the container starts running.
 Both checks could pass: the first does not require the container to be running yet.
-How would you keep the endpoint failing long enough to check that a running container with a failing readiness probe is still unready?
+Hold the endpoint in failure after the container starts and wait for a readiness probe.
+At that instant, what should the container report for running and ready, what should the probe report, and should the pod receive ordinary service traffic?
 
 The real cluster can surprise you too.
-While developing his [probe demonstrations](https://ngrok.com/blog/probes), Rose saw Kubernetes check the health of a restarted container before its startup probe had succeeded.
-That check could restart the container again while it was still starting.
+While developing his [probe demonstrations](https://ngrok.com/blog/probes), Rose saw a liveness probe run before the restarted container’s startup probe succeeded.
+A failed liveness check can trigger a restart.
+Readiness controls eligibility for service traffic.
+Both checks should wait for startup to succeed when a startup probe is configured.
 Rose reported what he saw, and Kubernetes maintainers fixed the order of the checks. [Upstream report](https://github.com/kubernetes/kubernetes/issues/141155) · [Merged fix](https://github.com/kubernetes/kubernetes/pull/141342)

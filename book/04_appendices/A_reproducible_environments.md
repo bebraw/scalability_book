@@ -12,7 +12,8 @@ When another contributor, CI worker, or agent sandbox receives the same reposito
 
 For an agent, this state is part of the task rather than neutral background.
 In an internal Anthropic experiment that held the Claude model, agent harness, and Terminal-Bench 2.0 task set constant, reported infrastructure-error rates fell from 5.8% under strict enforcement to 0.5% with uncapped resources across six configurations; above roughly three times the benchmark specification, additional headroom was also associated with solution strategies that could not succeed under tighter limits :citep[segato2026infrastructure].
-The vendor-authored study concerns benchmark infrastructure rather than developer onboarding, but it supports recording CPU and memory allocations, hard limits, and enforcement policy; time limits are a separate run condition worth recording.
+For example, an agent might load an entire archive into memory where a teammate’s machine would need to process it in batches.
+Record memory and CPU limits, how they’re enforced and any time limit.
 
 Keep four related claims separate:
 
@@ -41,15 +42,18 @@ Run it as follows:
 2. Record the host prerequisites already present, then run the documented setup and baseline validation.
 3. Capture the setup time and outcome, any undocumented intervention or retry, the failure stage, and relevant host, resource, or network conditions.
    Record required configuration names, but never secret values.
-4. After a repair, have the authors or CI replay the path from a fresh state.
+4. Replay the repaired instructions on a clean machine or image.
+   If a reviewer installed a missing package by hand, start without it and check that setup installs it or identifies it as a prerequisite.
 
 The result supports a bounded claim about the declared setup, not that production is identical or that a stochastic agent will produce the same patch.
 
 ## Choose the required strength
 
-Not every project needs hermetic execution or bit-for-bit reproducible builds.
-Choose the weakest environment contract that still supports the decision: documented setup for ordinary collaboration, a declared and pinned environment for comparable course evidence, isolation for actions that must not depend on host state, or reproducible artifacts when independent builders must verify identical output.
-State the remaining external boundaries instead of implying that a tool has removed them.
+For course comparisons, document a setup another team can run and declare the environment, pinning the versions that matter to the result.
+These promises can vary independently.
+A setup script can fetch a different dependency tomorrow.
+Even an isolated build can stamp its output with the time supplied for that run.
+Check isolation when host state could change the result, and compare artifact bytes when independent builders need identical files.
 
 ### Field note — Make validation local and proportional
 
@@ -103,12 +107,12 @@ Consider an invented observation of creating a work item in a seeded workspace, 
 :ref[table:operation-timer-boundaries]{text="The checkpoints below"} use the same browser clock.
 These are illustrative values, not measured results or project targets.
 
-| Checkpoint                                                                       | Time since activation |
-| -------------------------------------------------------------------------------- | --------------------: |
-| The user activates Create                                                        |                  0 ms |
-| The browser sends the creation request                                           |                 20 ms |
-| The browser receives and validates the accepted response                         |                 80 ms |
-| The browser check finds the new item and its creation event in the activity view |                160 ms |
+| Checkpoint                                                        | Time since activation |
+| ----------------------------------------------------------------- | --------------------: |
+| The user activates Create                                         |                  0 ms |
+| The browser sends the creation request                            |                 20 ms |
+| The browser receives and validates the accepted response          |                 80 ms |
+| The browser check finds both the item and event in the page’s DOM |                160 ms |
 
 ::caption[Two timer boundaries within one authored work-item creation journey.]
 ::label[table:operation-timer-boundaries]
@@ -118,7 +122,9 @@ From the click until the browser check found the new item and its event, it took
 Of the extra 100 ms, 20 came before dispatch and 80 after validation.
 To explain what occupied either interval, you would need more detailed timing.
 
-For this journey, the browser found the expected item by 160 ms.
+At 160 ms the nodes existed.
+An overlay might still hide the item or block a click.
+Check visibility and try the next action to measure that wait.
 Persistence and uniqueness would need separate checks.
 To see how much that wait varies under these conditions, repeat the workload, retain failed checks, and report the distribution of durations.
 
@@ -161,11 +167,11 @@ To find out how long a user's click actually waits, measure input delay during a
 Suppose the largest element on the page is a banner above the list.
 Compressing the banner image might improve the page’s loading score without changing when readers can use the filter.
 
-| Reader’s question                        | Metric                                                          | What it measures                                                                                                |
-| ---------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| When did the main content appear?        | [Largest Contentful Paint (LCP)](https://web.dev/articles/lcp)  | Time from navigation until the browser renders the largest eligible image, video or text block in the viewport. |
-| Did the page move under my finger?       | [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls)   | The highest unitless score for a burst of unexpected layout shifts during the visit.                            |
-| How quickly did the page react to input? | [Interaction to Next Paint (INP)](https://web.dev/articles/inp) | Time from input to the next paint for one of the slowest qualifying interactions during the visit.              |
+| Reader’s question                             | Metric                                                          | What it measures                                                                                                |
+| --------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| When did the largest eligible element appear? | [Largest Contentful Paint (LCP)](https://web.dev/articles/lcp)  | Time from navigation until the browser renders the largest eligible image, video or text block in the viewport. |
+| Did the page move under my finger?            | [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls)   | The highest unitless score for a burst of unexpected layout shifts during the visit.                            |
+| How quickly did the page react to input?      | [Interaction to Next Paint (INP)](https://web.dev/articles/inp) | Time from input to the next paint for one of the slowest qualifying interactions during the visit.              |
 
 ::caption[Three Core Web Vitals and the questions they help investigate.]
 ::label[table:browser-vitals]
@@ -195,6 +201,8 @@ Use the same tool for both sides of the comparison.
 5. If you control the page, choose one diagnostic, predict which metric should change and make one change.
    Repeat the five runs under the same conditions.
 6. Did the result stand out from the variation between runs?
+   If the median improves but the ranges overlap and the worst run comes after the change, report the lower median and the slower extreme.
+   Repeat with the order alternated if the decision depends on a consistent improvement.
    What would you still need to measure to tell whether the reader’s task got easier?
 
 The PageSpeed Insights result can include Lighthouse lab data and, for sufficiently popular public pages, field data derived from real Chrome visits.

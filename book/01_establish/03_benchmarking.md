@@ -46,7 +46,8 @@ The first run gives us a **baseline**, a result against which to judge the updat
 Suppose the team will keep the update only if more requests get a correct answer in under 120 ms.
 Now we know what to count: correct replies that beat the deadline, divided by **all requests sent**.
 The result is 90% in both runs.
-The dashboard's p95 fell from 240 ms to 40 ms, yet the update gave no additional customer a timely reply.
+The dashboard's p95 fell from 240 ms to 40 ms, yet both runs produced 18 timely correct replies.
+We can’t tell whether the same people benefited.
 The value of benchmarking here is that the team can reject a change that looks like an improvement.
 It can also repeat the comparison when someone proposes a better fix.
 
@@ -74,9 +75,11 @@ Unlike the [opening example](#which-requests-counted), the published figures alo
 
 :::details[Optional exercise — Run your own buffer comparison]
 
-If you can adjust the buffer, repeat the workload above from the same starting state, changing only the capacity.
+For your trial, send 100 posts a second and vary only buffer capacity.
+Count one notification per accepted post for each other client subscribed to that room at acceptance.
 For each run, record admissions, errors, and memory use.
-Match message IDs and timestamps to count notifications delivered by your deadline, then check which missed IDs the client fetches on reconnect.
+Match post and client IDs.
+A notification recovered on reconnect after 30 seconds counts as late, even if the client eventually catches up.
 :::
 ::label[run-your-own-buffer-comparison]
 
@@ -135,7 +138,9 @@ If the run records confirm that all three used the intended workload and revisio
 The median is 90 ms.
 Keep all three values visible: what happened during the 190 ms run is still worth investigating.
 
-Now suppose the report labels the last run “peak hour”, but the load generator’s log shows that it sent only half the planned traffic.
+Now suppose the generator’s startup log for the 190 ms run says `target_rate=50/s` when the plan specified 100/s.
+That’s a configuration error.
+Clients slowing down while waiting for replies would tell a different story.
 Changing the label can’t tell you how the service would have behaved at peak load.
 Keep that run as a separate observation and repeat the missing trial under the agreed conditions.
 
@@ -160,6 +165,7 @@ Compare how many tasks the team accepts under each limit and how much time agent
 ::label[table:application-agent-workflow-evidence]
 
 Keep the **task**, one attempted **trial**, its actual **outcome**, and the **trace** that led there distinct :citep[grace2026demystifying].
+For example: calendar export, trial 1, three patches in one session, two retries, one accepted outcome on the third patch.
 Grade the outcome; use the trace to diagnose failures, account for cost and intervention, and check requirements such as permission compliance.
 Bind the result to the model and runtime where exposed, harness, tools, starting revision, resource limits, and routing or fallback.
 
@@ -177,7 +183,8 @@ For a [historical replay](https://claude.com/resources/articles/dont-let-infrast
 Check what its tools can retrieve, too: a search of the repository’s full history may turn up the fix.
 Keep the later regression test for grading the result.
 If you also run the case with the `09:15` comment, report it separately.
-Now you can ask how much time that finding saved.
+Start both replay clocks at handoff and compare time to diagnosis.
+Giving the clue up front skips the original fifteen minutes of investigation, so keep that interval in any account of the reader’s wait.
 
 How much of that saving would reach the reader?
 Suppose work on a fix starts at `09:00`, the team commits the patch at `09:20`, and it reaches production at `15:00`.
@@ -206,7 +213,8 @@ In a random sample of 500 October pull requests, Litola judged that about one in
 Suppose you need to decide whether to assign more agents to the next indexing change.
 Splitting the same work into smaller pull requests could raise the merge count while leaving the rollout date unchanged.
 For comparable changes, measure elapsed time from assignment until a production rollout meets a target.
-For example, how soon after a repository update do the changed files appear correctly in the index?
+For example, stop the team’s clock when a production check shows every changed file in a test commit indexed correctly within 60 seconds of the push.
+Those 60 seconds measure index freshness.
 
 Track the wait for human decisions, the effort spent on review and rework, and the cost of the agent runs.
 The October account leaves open whether a smaller team of agents could have delivered the same improvement sooner or at lower total cost.
@@ -244,7 +252,8 @@ With a bounded queue, some of those arrivals may be rejected once it fills.
 The [open-versus-closed workload study by Schroeder, Wierman, and Harchol-Balter](https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale) examines how the arrival model changes the interpretation of a benchmark.
 
 To test whether a service can sustain a given arrival rate, schedule arrivals independently of completions.
-Count offered, admitted, and completed work separately.
+For 420 scheduled starts, 410 sent and 400 admitted, report 10 missed starts at the generator, 410 requests offered and 400 admitted.
+Count completions separately.
 Successful requests can get faster even as more work is rejected or left unfinished.
 If the client times out after 300 ms, you know it waited that long without receiving a response.
 The server may already have finished, may still be working, or may never finish.
@@ -267,6 +276,8 @@ In your own run, count any requests the generator missed separately.
 Only requests that reached the service could have joined its queue.
 
 Record when the last outstanding request finishes, then try an ordinary request and compare its result and latency with the baseline.
+Six seconds estimates drain time.
+If the next request takes twice as long as usual, you still need evidence that ordinary service has recovered.
 If work remains at the drain deadline, keep the request IDs so you can check for late or duplicate writes.
 
 ### Simulated benchmark lab
@@ -282,6 +293,8 @@ This is a deterministic percentile investigation; it does not model concurrency,
 
 Keep the deadline at 120 ms and predict what happens to the average and p95 when the share of slow requests drops from 10% to 5%.
 At 5%, all 60 requests finish and three miss the deadline.
+In order from fastest to slowest, where does the 57th result fall relative to the deadline?
+What happens to nearest-rank p95 if a fourth request misses?
 Compare that run with the [opening example](#which-requests-counted), where two of the 20 requests time out.
 In each case, which requests counted toward p95, and how many of the requests sent met the deadline?
 Record the duration population, percentile convention and acceptance threshold together; a separate executed workload is needed for a capacity claim.
@@ -331,7 +344,8 @@ Consider a few examples:
 
 - Test coverage can reveal unexercised code, but a coverage target can reward assertions that execute lines without checking meaningful behavior.
 - A Lighthouse score can direct attention to performance problems, but optimizing only the score can remove valuable functionality or tune a page for the audit rather than its users.
-- Mean latency can improve while tail latency or error rate becomes worse.
+- A team rewarded for low mean latency on successful searches could abort complex searches early.
+  Users searching large archives would see more errors.
 - Agent task pass rate can rise because tasks, judges, or outputs become tailored to the evaluation set rather than because the workflow handles new work better.
 - Commit count, generated lines, and closed tickets can all increase while review and maintenance costs grow elsewhere.
 
@@ -483,7 +497,8 @@ Seeing three IDs in the response but two on screen points to a different repair 
 What would keep the agent from making the list look right by displaying every submission, even one the server rejected?
 The team can define independent checks before the repair begins.
 A valid entry must appear before the success message and survive a restart.
-A rejected entry must never appear.
+Here the list contains only accepted entries.
+Show pending submissions separately and remove them from that area on rejection.
 The agent may change the implementation, but it cannot relax those checks.
 If the checks still fail when the attempt limit is reached, the harness stops and passes the evidence to a person.
 
@@ -501,7 +516,9 @@ Across repeated trials, how often does each approach produce a correct repair, a
 **What did browser telemetry add?** :citet[luo2026telegen] compared two ways to repair generated web applications on WebGen-Bench.
 After repair without telemetry, the applications passed 438 of 647 tasks (67.7%).
 When TeleGen summarized runtime observations from the browser session for the repair agent, they passed 493 (76.2%).
-That is 55 additional task successes, not a measure of how much maintenance time a team would save.
+That’s a net gain of 55 successes.
+Which tasks changed from failure to success, and which went the other way?
+Neither total measures maintenance time saved.
 
 **Did the traces help, or was it the extra agents?** In TraceRepair, several agents compare proposed fixes against variable values recorded during execution.
 :citet[wu2026tracerepair] kept the agents' debate but removed the traces.
@@ -540,7 +557,7 @@ Keep concurrency fixed, grow the history and compare response bytes and latency 
 
 To check the result, put a completion just outside the first page of the [activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
 Friday's last event records a completion and the 20 newer events all record starts.
-When the reader asks for **only** completions, newest first, Friday's event moves from position 21 to position 1.
+With no other events, filtering for **only** completions puts Friday first and leaves no second row.
 If the server takes the latest 20 events before applying the filter, it returns an empty page.
 That response might be the smallest and fastest of the run.
 Count it as a wrong result, even if it beats the deadline.
@@ -559,6 +576,7 @@ The team wants to measure the wait from dispatch until it checks that receipt.
 3. **Check the receipt.** This team checks for an item ID, the intended workspace, title, actor and initial state.
    When these match, the adapter returns `{outcome: "valid"}` and the runner records a valid latency.
    After the run the team checks stored items and creation events, including any writes that might have finished after a timeout.
+   If the receipt passed in 38 ms but its event is missing, keep the 38 ms receipt timing, flag the failed storage check and withdraw the claim that the write succeeded.
 
 To try this against your own application, get the [course runner](/downloads/project/benchmark-runner.zip) and follow “Try one create operation” in its README.
 The included `example-create.mjs` makes the request and checks the receipt.

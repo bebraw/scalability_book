@@ -9,24 +9,6 @@ Choosing a response to that [pressure](/concepts/#pressure) starts with finding 
 Does the feed slow down when one reader opens a long history, or only when many readers open it at once?
 Try varying the history size and the number of readers separately.
 In both cases, check that the feed still returns the latest entries in the right order.
-:ref[table:scaling-response-patterns]{text="The table below"} connects common pressures to the contracts each response adds.
-
-| Pressure or failed assumption                               | Response pattern worth considering                                   | New obligation and evidence                                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Writes and reads compete for one path                       | Separate the authoritative write path from derived read views        | Define freshness, rebuild, and reconciliation; measure write completion and read usefulness  |
-| A burst contains work that need not finish synchronously    | [Queue](/concepts/#queue) or buffer bounded background work          | Expose pending and terminal states, queue age, retry behavior, and worker saturation         |
-| A request may be repeated after an ambiguous result         | Use a stable idempotency key and authoritative deduplication         | Store the mutation and reusable result atomically; test a retry after a lost response        |
-| One tenant or domain instance consumes shared capacity      | Partition, quota, or isolate work by a meaningful domain boundary    | Define routing, fairness, cross-partition operations, and migration                          |
-| Incoming work exceeds the rate at which it can be completed | Apply backpressure, admission control, rate limits, or load shedding | Make rejection explicit, bound waiting, guide retries, and preserve the essential path       |
-| Optional work threatens a core operation                    | Degrade a named capability while preserving the core                 | Define the degraded user state, dependency boundary, recovery trigger, and completion signal |
-| History grows beyond the useful query or retention path     | Add a measured index, derived summary, archival, or deletion path    | Account for write cost, staleness, rebuild, retention policy, and restored-state checks      |
-
-::caption[Scaling response hypotheses and the obligations they introduce.]
-::label[table:scaling-response-patterns]
-
-Combine techniques only where the pressure requires them.
-If a queue delivers the same job twice, a worker can send the same notification twice.
-Clients that immediately retry rejected requests can also add load to a service that is already overloaded.
 
 ### Where did the feed request spend its 400 ms?
 
@@ -57,12 +39,32 @@ Also measure what the index costs in storage and write time. [SQLite query plan 
 **Try it with a slow request of your own.** Match a browser timing to a server trace for the same request.
 How much of the wait can you account for, and where would you look for the rest?
 
+:ref[table:scaling-response-patterns]{text="The table below"} connects common pressures to the contracts each response adds.
+
+| Pressure or failed assumption                               | Response pattern worth considering                                   | New obligation and evidence                                                                  |
+| ----------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Writes and reads compete for one path                       | Separate the authoritative write path from derived read views        | Define freshness, rebuild, and reconciliation; measure write completion and read usefulness  |
+| A burst contains work that need not finish synchronously    | [Queue](/concepts/#queue) or buffer bounded background work          | Expose pending and terminal states, queue age, retry behavior, and worker saturation         |
+| A request may be repeated after an ambiguous result         | Use a stable idempotency key and authoritative deduplication         | Store the mutation and reusable result atomically; test a retry after a lost response        |
+| One tenant or domain instance consumes shared capacity      | Partition, quota, or isolate work by a meaningful domain boundary    | Define routing, fairness, cross-partition operations, and migration                          |
+| Incoming work exceeds the rate at which it can be completed | Apply backpressure, admission control, rate limits, or load shedding | Make rejection explicit, bound waiting, guide retries, and preserve the essential path       |
+| Optional work threatens a core operation                    | Degrade a named capability while preserving the core                 | Define the degraded user state, dependency boundary, recovery trigger, and completion signal |
+| History grows beyond the useful query or retention path     | Add a measured index, derived summary, archival, or deletion path    | Account for write cost, staleness, rebuild, retention policy, and restored-state checks      |
+
+::caption[Scaling response hypotheses and the obligations they introduce.]
+::label[table:scaling-response-patterns]
+
+Combine techniques only where the pressure requires them.
+If a queue delivers the same job twice, a worker can send the same notification twice.
+Clients that immediately retry rejected requests can also add load to a service that is already overloaded.
+
 ### Prepare one scaling decision
 
 For the feed, an index is worth testing if time goes into finding the latest events.
 If a request spends most of its time waiting for a connection, inspect the requests holding connections.
 If they run the same query, an index could shorten their holding time and reduce the wait for the next request.
-Choosing between these explanations gives the team a prediction to check on the same workload.
+If the holders are waiting on a remote service instead, try releasing the connection before making that call.
+Which interval should shrink in each case?
 
 What if the team wants to speed up writes by moving work to a queue?
 Suppose a task manager promises that marking a task complete also records the change in its history.
@@ -88,7 +90,8 @@ If requests are waiting for database connections, adding more application server
 ::label[table:saturation-limit-categories]
 
 Saturation can create reinforcing [feedback loops](/concepts/#feedback-loop): overload causes timeouts, timeouts cause retries, and retries add load.
-Synchronous fan-out can overload an internal service, and blocked threads can make a CPU-based autoscaler misread demand.
+If all workers block waiting for database connections, CPU use can stay low while the queue grows.
+A CPU-based autoscaler may leave the worker count unchanged.
 A resource leak may separate the causal change from the eventual failure by hours or months.
 These dynamics explain why a locally sensible mechanism can worsen a system-wide incident and why the existing pressure record should identify both the first limit and what happens after it is reached :citep[hochstein2026saturation].
 
@@ -105,19 +108,22 @@ Name a real observation that could confirm the limiting stage; the model's enter
 {{ import "exercise:scaling-bottleneck" }}
 
 Treat the rates as a reasoning aid rather than measured capacity.
-The lesson is structural: removing one bottleneck changes the system's limiting factor, while retries can consume headroom before useful demand changes.
+The lab gives each event one visit per stage.
+Outside the model, if ten of every hundred requests retry once, 100 original requests per second become 110 attempts per second.
 
 ## Use a formal model before choosing a technique
 
 Formal models help challenge an intuition about the limit.
+For example, a request waiting 300 ms and running for 5 ms counts toward the number in the system for all 305 ms.
+It counts toward the waiting queue for only 300 ms.
 Choose the question before the equation:
 
-| Question                                        | Model and worked treatment                                                                   |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Do backlog, throughput, and average time agree? | [Little's Law](/chapters/benchmarking/#check-measurements-against-a-model)                   |
-| How much speedup can the parallel part provide? | [Amdahl's Law](/chapters/agent-fleets/#amdahl-s-law-and-the-sequential-bottleneck)           |
-| How do failures across critical steps combine?  | [Series reliability](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) |
-| Can coordination make added concurrency slower? | [Universal Scalability Law](/appendices/scalability-models/#contention-curve-lab)            |
+| Question                                                       | Model and worked treatment                                                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Do average occupancy, throughput and time in the system agree? | [Little's Law](/chapters/benchmarking/#check-measurements-against-a-model)                   |
+| How much speedup can the parallel part provide?                | [Amdahl's Law](/chapters/agent-fleets/#amdahl-s-law-and-the-sequential-bottleneck)           |
+| How do failures across critical steps combine?                 | [Series reliability](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) |
+| Can coordination make added concurrency slower?                | [Universal Scalability Law](/appendices/scalability-models/#contention-curve-lab)            |
 
 ::caption[Questions that guide the choice of a formal model.]
 ::label[table:scalability-model-questions]
@@ -154,12 +160,12 @@ Would you make the same decision halfway through recording a payment?
 | [Spotify podcast-video ingestion](https://engineering.atspotify.com/2026/7/content-ingestion-and-podcast-video-incident-report)                                 | Video processing fell behind; repeat uploads added load              | Stop a batch job, fix resource allocation and add processing capacity         | Some episodes took hours instead of minutes to appear                                              | How will creators know an upload is still being processed?            |
 | [Shopify flash-sale request processing](https://shopify.engineering/17489012-what-does-your-webserver-do-when-a-user-hits-refresh) (2013)                       | Slow requests and browser refreshes consumed application-worker time | Detect and discard requests whose clients had already disconnected            | Tenfold spikes, full request queues, and client disconnects logged by nginx as `499`               | Which work should be refused, cancelled, or shed before adding hosts? |
 
-::caption[Production pressures and the questions to ask before adopting the same response.]
+::caption[GitHub reports a before-and-after measure. The Spotify and Shopify figures describe the original incidents.]
 ::label[table:documented-scaling-cases]
 
 > **Sustainability angle**
 >
-> Scaling techniques have resource profiles.
+> If a cache halves the bytes transferred per feed read, how much can daily readership grow at the same reads per person before the saving disappears?
 > Caches, queues, replicas, CDNs, shards, and multi-region deployments can improve user experience, but each adds infrastructure and operational cost.
 > Ask which pressure justifies the extra resource use.
 
@@ -190,7 +196,8 @@ Treat the replica count as a response hypothesis and measure whether useful capa
 
 ## Latency and geography
 
-Geography becomes a scaling pressure when physical distance, regional failure, data residency, or a geographically distributed user base approaches an application requirement.
+A distant database can consume a request’s time budget.
+A contract requiring all advising records and backups to stay in Finland limits placement even for a fast application.
 The fastest handler still waits for network propagation and every sequential round trip consumes more of the latency budget.
 
 Static assets and public cacheable responses can often move closer to users through a CDN or edge cache without moving the authoritative write path.
@@ -207,7 +214,10 @@ For a distributed read-write object in an asynchronous network, a network [parti
 Suppose Alice and Bob each try to reserve the last seat on a flight through regions that cannot communicate.
 If both regions confirm the booking independently, both passengers have a reservation for the same seat.
 Reconciliation can repair stored state, but it cannot retract the success already observed by either client.
-A protocol can require a majority to agree on the order of reservations and delay or reject requests on the isolated minority.
+Give three regions one vote each.
+Alice’s region can still talk to the third, while Bob’s is isolated.
+With two votes required to confirm a seat, Alice’s side can proceed.
+Bob’s must wait or refuse the booking.
 Any two majorities overlap, but counting votes alone does not establish linearizability.
 The protocol must also prevent conflicting decisions and ensure that later reads reflect completed reservations.
 
@@ -268,7 +278,8 @@ I needed to get it into use quickly and keep it easy to change as our supervisio
 I deliberately chose a lightweight, server-rendered interface instead of a conventional single-page application.
 The [first agent-generated version](https://github.com/bebraw/thesis-journey-tracker/commit/246884b5e84f99f09c63800b76d1ca6942548b29) rendered complete pages, but less than two hours later the agent introduced a narrow [HTML-fragment endpoint for the student panel](https://github.com/bebraw/thesis-journey-tracker/commit/e895c2ace4).
 A small browser script replaced that panel without a full refresh and retained ordinary navigation as a fallback.
-This provided responsiveness where it mattered without requiring a client-side application architecture for the whole system.
+When switching students during supervision, an adviser could keep the list in view while the new panel loaded.
+The commit times tell us how quickly the design changed; timing the switch would tell us how long the adviser waited.
 
 Keep the workload, fixture and checks comparable across revisions so that a change in the result has an interpretable cause.
 If the change makes the application slower or harder to recover, that result can justify keeping the original design.
@@ -304,7 +315,9 @@ Before stopping the cache, predict what the reader will see if the database is h
 
 In this example, the feed returns an error even though a direct database query still returns the expected 20 event IDs in order.
 The cache has become a requirement for serving reads.
-If the team adds a fallback, repeat the test with the cache offline at the same request rate.
+Replay the original arrival schedule with the cache offline and the fallback enabled.
+Send reads independently of earlier replies and count missed starts.
+Four readers waiting for replies would send fewer requests as the fallback slowed.
 Can the database sustain those reads, and do readers get the right events?
 
 ## Project artifact

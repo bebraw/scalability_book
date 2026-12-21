@@ -3,8 +3,9 @@
 [Slideotter](https://github.com/bebraw/slideotter) is a local, structured workbench for creating and reviewing presentations with language models.
 I began building it with coding agents in April 2026, before I started Kirjolab.
 By June I could check whether a slide clipped its text in the exported PDF, yet I still had little evidence about which authoring task people would come back to do.
-In August the studio gained a more specific use.
-A presenter could turn a research paper into a talk with a time limit.
+By August the studio could turn a research paper into a timed outline.
+That gave me a workflow to try with a presenter.
+Would they bring back a second paper after rehearsing the first talk?
 
 ## Case at a glance
 
@@ -27,6 +28,8 @@ Preview, export, and validation later came to share one DOM renderer.
 
 If the preview and export wrap a heading differently, approving the preview tells me little about the PDF my audience will see.
 In the [studio architecture](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/ARCHITECTURE.md), the model proposes a change to a structured slide, the DOM runtime renders it, and the server writes the change when the author applies it.
+Applying an edit saves that slide.
+The author still has to judge whether it represents the paper fairly.
 
 The studio checks for overlap, clipping, margins, and text fit.
 The [repository instructions](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/AGENTS.md) ask contributors to inspect visual changes in the rendered deck.
@@ -38,7 +41,9 @@ That is a decision for the author at the [acceptance step](/concepts/#acceptance
 ::label[field-note-slideotter]
 
 With Qwen3.5-9B running locally through Slideotter's generation harness, I usually got a recognizable presentation on the requested topic.
-Some slides still missed my point.
+Some of the output was simply unusable.
+I also found the same content repeated on different slides.
+I could see that repetition when I read through the whole deck, even when each slide looked fine on its own.
 That judgment came from reading the drafts, not from a separate evaluation.
 I had tried the model, prompts, schemas and validators together, so I couldn't tell how much of the problem belonged to the model alone.
 
@@ -51,7 +56,8 @@ The June [roadmap](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c
 ## Packaging and hosting multiplied the system boundaries
 
 Local filesystem use, a command-line package, a browser studio, a macOS wrapper, and a cloud deployment each introduce different storage, authentication, rendering, and release requirements.
-Supporting them together broadened the operating model before one delivery path had settled.
+Consider adding autosave.
+A local file write raises two more questions in a hosted studio: which workspace owns this draft, and may the signed-in user replace it?
 
 In June, the [cloud setup guide](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/GETTING_STARTED.md#current-limits) identified production workspace authentication, real queued generation and export, and Durable Object serialization as incomplete.
 The Electron path also needed production packaging work.
@@ -66,8 +72,8 @@ The studio keeps the reviewed sources, outline and slides in its own workspace.
 
 One [workflow test](https://github.com/bebraw/slideotter/blob/6845b401eaa3f30861c771839a7e2bb2aca69bc5/tests/paper-workflow.test.ts) follows a paper from import to a timed outline.
 The author approves a digest of the paper, and the studio rejects it if its recorded source fingerprint no longer matches the paper.
-For a 20-minute talk, the test reserves 2½ minutes and allocates the remaining 17½ minutes across four planned slides.
-The presenter still has to rehearse to find out whether those slides fit the time.
+The test sets a 2½-minute delivery buffer for a 20-minute talk.
+Can the presenter explain all four slides in the remaining 17½ minutes without taking time from that reserve?
 
 ## What I would do differently
 
@@ -82,7 +88,8 @@ I would try keeping a link to the source of a copied result, as Denicek does in 
 Suppose a benchmark table reports a nearest-rank 95th percentile of 800 ms for 100 completed searches.
 The author writes “At least 95 of the 100 completed searches took 0.8 seconds or less” on a slide.
 If the source figure is corrected to 600 ms, the studio could flag that sentence on the slide and show the corrected table cell beside it.
-The author could change 0.8 to 0.6, keep the wording chosen for the audience, and approve the revised slide.
+The original sentence is still true: every search within 0.6 seconds also finished within 0.8. The author could keep that looser bound or update the slide to match the table.
+What if the correction went the other way?
 
 ## What Slideotter teaches
 

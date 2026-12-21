@@ -1,6 +1,7 @@
 # Hosting the tracker
 
-If this is your first time putting a web application online, start with a free service that can run your tracker and keep its data between deployments.
+Before signing up, confirm that your instructor approves the environment and that it supports your tracker’s storage.
+A local SQLite file needs a persistent volume that survives replacement of the application instance.
 If you already have a suitable host, go straight to the [Compare deployment instructions](/project/compare/#validate-one-realistic-deployment).
 
 ## Choose a host
@@ -26,8 +27,11 @@ If you already have a suitable host, go straight to the [Compare deployment inst
    Find its creation event in the feed.
 4. Choose **Manual Deploy → Restart service** to replace the running instance with the same commit and configuration.
    Open the same service URL in a fresh browser session, select the workspace you used before the restart, and find the same item and its creation event.
-   This checks that the hosted application can recover the data it wrote. [Render restart guide](https://render.com/docs/deploys#restarting-a-service)
+   You replaced the application instance while the database stayed available.
+   To test database recovery, restore a backup into an empty test database and check the same item and event there. [Render restart guide](https://render.com/docs/deploys#restarting-a-service)
 
-To compare the hosted tracker with your local build, point your existing benchmark adapter at the hosted URL.
+Before pointing the benchmark adapter at the hosted URL, use a separate disposable database with synthetic fixtures only.
+Verify its host and database name against the provider dashboard, inspect the reset command’s scope and use credentials restricted to that database.
+If you can’t confirm isolation, stop before resetting.
 Rerun the [shared baseline](/project/procedures/#shared-baseline-workload) using the same revision, fixture resets, and timing boundary.
 If you tested a year's worth of events only on your own machine, identify that result as local.

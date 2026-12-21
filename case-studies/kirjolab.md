@@ -5,7 +5,7 @@ It connects portable Markdown manuscripts with references, PDF annotations, evid
 I developed the project rapidly with Codex during July 2026.
 
 With GPT-5.6, I revisited an idea combining features of [Zotero](https://www.zotero.org/), [Parsifal](https://parsif.al/), and [Overleaf](https://www.overleaf.com/) and reached a working prototype within days.
-Agents helped me build an integration I could not have achieved alone in the same time.
+A researcher could find a paper in the library, mark the passage supporting a claim and revise the sentence in the manuscript without moving between three tools.
 Weeks later, I could still run a browser test to check that a writer could edit a manuscript.
 Finding the code responsible for that edit had become much harder.
 
@@ -36,8 +36,9 @@ The [Build Week account](https://github.com/bebraw/kirjolab/blob/02141653d503dbf
 
 ## Where architectural understanding fell behind
 
+When I took a closer look at the codebase, I realized how hard it had become to follow.
 By 25 July, `src/client/app.ts` had reached 12,495 lines.
-Finding the owner of an editor action meant tracing the element registry, event bindings, rendering, and feature orchestration through one file. [July diagnostic notes](https://github.com/bebraw/kirjolab/blob/02141653d503dbf78b0acaf2c4bae67ddd8752b6/docs/dependency-reduction-notes-2026-07-25.md)
+Finding the code that decided what happened after an editor action meant tracing the element registry, event bindings, rendering, and feature orchestration through one file. [July diagnostic notes](https://github.com/bebraw/kirjolab/blob/02141653d503dbf78b0acaf2c4bae67ddd8752b6/docs/dependency-reduction-notes-2026-07-25.md)
 
 The reference library exposed a different problem.
 Its shared contract was 1,090 lines long and had 82 dependents.
@@ -45,8 +46,7 @@ A contributor changing how the library represented a PDF had to find which of th
 A passing editor test could tell the contributor whether the editing journey still worked, but it gave little guidance on where to start looking. [July modularization RFC](https://github.com/bebraw/kirjolab/blob/02141653d503dbf78b0acaf2c4bae67ddd8752b6/docs/modularization-and-dependency-rfc-2026-07-29.md)
 
 In the same few weeks, I added structured literature reviews, GitHub synchronization, and LaTeX import to a prototype originally built to connect evidence to prose.
-The template supplied workflows for testing each addition, alongside instructions and skills unrelated to the feature at hand.
-Searching for the owner of a feature also meant sorting through that inherited material.
+The template gave me a way to test each addition, but passing those tests told me little about how the pieces fit together.
 
 ## Refactoring was the revision phase
 
@@ -55,7 +55,12 @@ On 30 July the client and domain files moved into directories named for the capa
 A contributor could now start in the directory for a feature.
 The application still ran as before. [ADR-198 on source organization](https://github.com/bebraw/kirjolab/blob/02141653d503dbf78b0acaf2c4bae67ddd8752b6/docs/adrs/implemented/ADR-198-organize-source-by-capability.md)
 
-I brought this part of the [development loop](/concepts/#feedback-loop) back into my template. [Mutation testing](https://stryker-mutator.io/) checks whether a test catches a change in behavior.
+I’d start from a template again.
+What I particularly like about [Vibe Template’s update packs](https://github.com/bebraw/vibe-template/blob/4428c4351b98769c4ba839d55bc32672ffe02c8b/README.md#template-update-packs) is that I can pull improvements into projects I’ve already started.
+Each pack gives me a focused patch and a short migration guide.
+
+Kirjolab also changed what I put into the template.
+It already used [mutation testing](https://stryker-mutator.io/) to check whether a test catches a change in behavior.
 I added [cognitive-complexity analysis](https://fallow.tools/docs/explanations/health/) to point me toward code a contributor may struggle to follow while the feature still works.
 
 ## What I would do differently
@@ -75,13 +80,15 @@ Both used the existing library and storage, so adding a client interface did not
 
 [Slideotter](/case-studies/slideotter/) found a smaller piece it could reuse.
 It uses Kirjolab's paper-import package to inspect a LaTeX archive or extract text from a PDF, lets the presenter review the import, and saves confirmed material with the presentation.
-That workflow shares parsing code.
+Sharing the parser leaves a correction to a PDF annotation in Kirjolab.
+To flag the correction in a deck already saved in Slideotter, the studio would need a way to follow that source revision.
 Each product still keeps its own project records, and a live corpus shared between them remains a proposal. [Slideotter's import adapter](https://github.com/bebraw/slideotter/blob/6845b401eaa3f30861c771839a7e2bb2aca69bc5/studio/server/services/paper-import/kirjolab-adapter.ts) · [Paper-import decision](https://github.com/bebraw/slideotter/blob/6845b401eaa3f30861c771839a7e2bb2aca69bc5/docs/adr/implemented/0064-reviewed-latex-and-pdf-paper-import.md)
 
 If I were starting again, I would rehearse one likely change before adding the next capability.
 Suppose a PDF arrives in a new edition.
 Who can register it, which claim still points to the old one, and whose approval would move the link?
-The answers give me a reason to keep two responsibilities together or move one out.
+If a single author must register an edition and approve its claim in one indivisible action, I’d keep the two together.
+If a librarian can add the edition while several authors independently reconsider their claims, I’d separate them.
 
 The repositories let us trace where such a change would go.
 Measuring what the new boundaries save would take evidence from the maintainers who use them.

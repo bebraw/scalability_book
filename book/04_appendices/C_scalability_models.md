@@ -68,7 +68,10 @@ Thus `L = 8/6` events, `λ = 4/6` events/s and mean `W = 2` seconds agree.
 This exact accounting for an empty-to-empty cohort does not establish that a running service has reached a stable long-run regime.
 
 Now shorten the window to 0 inclusive through 3 exclusive.
-Which events have arrived but not completed, and which portions of their residence times lie outside the window?
+B finishes at exactly 3. Does its completion count?
+How many seconds between 1 and 3 contribute to occupancy?
+Now account for C separately.
+How much of its stay from 2 to 4 falls inside the window?
 The occupancy area is five event-seconds, while the only completion strictly inside the window is A.
 Multiplying the arrival rate by A's two-second residence time does not recover `5/3` events.
 Explain the incomplete population before interpreting that mismatch as overload.
@@ -111,7 +114,7 @@ This example builds on Jason Gorman's model of errors caught before they spread.
 
 Fix the [task population and step boundary](/concepts/#measurement-boundary) before collecting outcomes.
 Independently adjudicate initial and final correctness for every eligible attempt, including rejected, stopped, and failed attempts; the workflow's own acceptance label cannot reveal its missed errors.
-For the one-step model:
+For the one-step model, suppose every attempt produces a prediction:
 
 - `C = initially correct attempts / all eligible attempts`;
 - `D = detected initial errors / all initial errors`;
@@ -123,6 +126,11 @@ Of the 20 initial errors, 12 reach a correct completion, so `D × K = 12/20 = 0.
 Substitution gives `r = 0.8 + 0.2 × 0.75 × 0.8 = 0.92`: 92 correct completions, three detected but unrepaired errors, and five undetected errors.
 The three unrepaired attempts count as safe stops only if the workflow actually prevents their effects from propagating.
 
+What if a 101st call times out with no prediction and the workflow stops?
+Report one no-output failure, 80 initially correct and 92 correct completions across 101 attempts.
+Detection still covers the 20 incorrect predictions.
+Keep the model above conditional on producing an output, or add a branch for missing output before applying it to the whole workload.
+
 This decomposition assumes initially correct results remain correct and that an initial error reaches correctness only through the modeled detection-and-repair path.
 If review can damage a correct result or a later stage can repair an undetected error, record those transitions and revise the model.
 With no initial errors, `D` is unestimated; with no detected errors, `K` is unestimated.
@@ -131,24 +139,32 @@ Missing adjudication leaves unknown outcomes, which must remain visible and limi
 
 ### Test the independence assumption
 
-Suppose two critical steps are each correct on 90 of 100 runs, but the same ten runs fail both steps because they share a faulty input.
+Suppose we evaluate both steps on every input, even after a failure.
+Each is correct on 90 of 100 runs, but the same ten runs fail both steps because they share a faulty input.
 Their marginal reliabilities are both 0.9, yet both succeed on 90 runs, not the 81 predicted by multiplying the marginals.
 The general relationship is `P(S₁ and S₂) = P(S₁) × P(S₂ | S₁)`; here the second factor is 1, not 0.9.
 If instead the two ten-run failure sets are disjoint, both steps succeed on 80 runs, below the independent prediction of 81.
 Other dependence structures give different results, so the product of marginal rates is not a safe upper or lower bound without further assumptions.
-Measure joint outcomes or conditional rates when steps share causes of failure.
+If the workflow stops at the first failure, you observe step two only on the 90 successes of step one.
+You can measure its conditional rate there.
+To estimate its rate over all 100 inputs, you’d also need its outcomes on the ten skipped cases.
 
 ## Reliability chain lab
 
 The first preset starts with 100 independent critical steps, each with a 95% chance of being correct on the first attempt.
 It detects 90% of initial errors and repairs every error it detects.
 Before changing the controls, predict whether the workflow remains above 50% correct completion.
+Check your prediction against the initial display.
+About 60.6% clears the halfway mark but misses the lab’s 95% target.
+What would have to change to meet that higher standard?
 Then select **Caught, not repaired** and compare correct completion with safe stopping.
 The lab compares the unrounded probability with the 95% target and recommends the lowest whole-percent repair setting that reaches it, if one exists.
 
 {{ import "site/includes/lusser-law-demo.html" }}
 
 The model assumes identical independent steps, treats every step as necessary, and assigns the first terminal outcome to the whole run.
+If step two silently corrupts the result and step three stops safely, the lab counts an undetected error.
+It assumes the first error has already escaped and later steps cannot contain it.
 Real agent workflows can share model blind spots, context, tools, and upstream state; steps can have different reliabilities; and later validation can sometimes repair earlier failures.
 Use the curve as a design probe, not a reliability forecast.
 Estimate `C`, `D`, and `K` from all eligible attempts using the denominators above.
@@ -170,7 +186,9 @@ At the default settings (`α = 0.03`, `β = 0.002`), eight workers give `C(8) = 
 The next-worker verdict compares capacities before rounding; a small gain can leave the displayed value unchanged.
 Two adjacent worker counts can also share the peak: with `α = 0.01` and `β = 0.009`, both 10 and 11 workers give the same capacity (`100/19` times single-worker capacity).
 First set both costs to zero and inspect the ideal linear curve.
-Then add contention, add coherency cost, and find the first concurrency level after the modeled peak.
+Then add contention and coherency cost.
+Find the first decline, or report “no decline observed through 32 workers” if the curve is still rising.
+Try `α = 0.03`, `β = 0.0005`.
 The parameters should ultimately be fitted from measured throughput at several concurrency levels; arbitrary sliders illustrate the model's shape but do not predict a real deployment.
 
 > **Case study: limiting concurrency to protect throughput**
@@ -182,6 +200,8 @@ The parameters should ultimately be fitted from measured throughput at several c
 >
 > The team later reduced the pool to roughly 1,000 and changed full-pool behavior so requests could wait for a slot within a bounded timeout.
 > During a later burst on another shard, demand peaked around 25,000 slot requests per second while reported query throughput stayed near 60,000 per second and fewer than 200 statements executed inside MySQL at once.
+> A slot request and a completed statement count different things.
+> Those rates alone don’t tell us how many statements used each slot.
 > If the 60,000 completions per second count those same statements over the same stable interval, Little's Law gives their mean time inside MySQL as `W < 200 / 60,000` seconds, about 3.3 milliseconds at most.
 > A client can also spend time waiting for a slot before its statement enters MySQL.
 > The important separation is between clients seeking work, work admitted to the constrained resource, and useful work completed.

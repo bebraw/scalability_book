@@ -29,7 +29,8 @@ In both cases, the first clue was what the result left out.
 
 Suppose the team asks for completed work first.
 Should Friday's completion now appear at the top, or should the application reorder only the 20 events already on the page?
-One example, with the completion in position 21, makes the difference visible.
+Suppose the entire history is one completion followed by twenty starts.
+Prioritizing completions across the history puts Friday first and the newest start second. [Filtering for completions only](/chapters/benchmarking/) leaves no second row.
 
 The [architecture](/chapters/architecture/) determines where that decision takes effect.
 A query can return the new order while a cache still serves the old one.
@@ -38,7 +39,7 @@ A small example the team can run again saves someone from having to rediscover t
 
 ### The agentic loop: turn execution into accepted change
 
-An [agent](/chapters/scalable-development/) could implement either interpretation and write passing tests for it.
+An [agent](/chapters/scalable-development/) could implement any of these rules and write passing tests for it.
 Giving a second agent the same ambiguous instruction might buy us two implementations and leave us with the original question.
 
 Once the team agrees on the expected events, a [second agent](/chapters/agent-fleets/) can check what a reader sees with the old page still in the cache.
@@ -55,7 +56,9 @@ Both could be right.
 
 What if the server stopped after committing the event but before putting the update on the queue?
 The event would survive, but the worker could have nothing to process.
-Could the team find the missing update by comparing the summary with the event history?
+A mismatch tells us the summary is behind.
+Trace the event ID through the enqueue record, pending jobs and worker checkpoint.
+Is the job still waiting, or did the commit leave no job and no process to recreate it?
 
 The queue also gave the team a worker to maintain.
 Someone had to decide what a retry could safely repeat, how to spot a growing backlog, and when to call the system recovered.
@@ -64,7 +67,8 @@ This is how a choice about a reader's wait becomes a question about a team's cap
 
 The same shift matters for sustainability.
 A short request can leave a worker recomputing a count after every event, even when nobody opens the summary.
-Looking at the work behind one useful result makes that cost easier to see.
+Count work per up-to-date summary actually viewed.
+With no views, report the worker cost and zero views separately; there’s no per-view ratio.
 
 ## Turn comparison into a decision
 
@@ -88,7 +92,8 @@ If the same expensive query kept running for many readers, I’d try reusing its
 If requests held connections while waiting for another service, I’d first ask whether they could release those connections sooner.
 
 The same caution applies to choosing how to work.
-Suppose the second agent caught the missing completion in the third build.
+Suppose the team chose to put completions first across the entire history and fill the remaining slots with starts.
+In the third build the second agent found twenty starts and no Friday completion.
 That’s an **observation** we could check against the review record.
 Crediting the fleet for making the mistake easier to find is an **inference**.
 Keeping an independent reviewer for the next change is a **proposal**.
@@ -103,7 +108,7 @@ I can act on that proposal and still be curious about what a single agent with t
 The [Compare brief](/project/compare/#final-comparison) uses this matrix to bring together the team's existing evidence.
 Each row can link to the relevant records for the large-model agent (A), the small-model agent (B) and the fleet (C), with `not measured` where evidence is missing.
 Use those records to show the trade-offs of your preferred design in the matrix.
-For example, a faster feed might come with a longer wait for a recent change to appear.
+For example, one illustrative row could read: **Feed p95, 10,000 events, four readers** — A: 180 ms; B: `not measured`; C: 120 ms with a stale first page. **Proposal:** try C’s index on A without the cache and repeat the freshness check.
 
 | Evidence dimension             | What the three builds can tell us                                             |
 | ------------------------------ | ----------------------------------------------------------------------------- |
@@ -138,6 +143,9 @@ That’s the part I’m not ready to delegate yet.
 As in art, part of the skill is knowing where to look.
 Writing this book often brought me to the edge of my own understanding.
 I would think I understood how a system worked until I tried to explain what someone using it would see when something went wrong.
+Take Friday’s completion.
+Describing the first row makes a filter and a change of order sound identical.
+Asking what the reader sees in the second row changes the explanation.
 
 We began with two questions about scale.
 Can an application keep serving people well as demand grows?

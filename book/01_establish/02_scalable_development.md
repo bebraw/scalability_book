@@ -16,9 +16,9 @@ Its **[agent harness](/concepts/#agent-harness)** gives the model context, runs 
 | Goal          | Requested outcome and acceptance criteria         | Task examples, priorities, budgets, and stopping rules   |
 | Environment   | Repository, terminal, browser, and services       | Workspace setup, sandbox, and available services         |
 | Perception    | Instructions, file reads, tool output, and images | Retrieval, provenance, and feedback quality              |
-| Controller    | LLM and its observe–decide–act loop               | Model configuration, context assembly, and orchestration |
+| Controller    | LLM chooses actions; harness runs the loop        | Model configuration, context assembly, and orchestration |
 | Memory        | Session state and durable project knowledge       | Selection, freshness, retention, and source authority    |
-| Actions       | Edits, commands, API calls, and messages          | Permissions, validation, rollback, and rate limits       |
+| Actions       | Harness checks permissions before a file read     | Permissions, validation, rollback, and rate limits       |
 
 ::caption[Parts of a coding agent and the development choices that shape them.]
 ::label[table:coding-agent-anatomy]
@@ -42,8 +42,8 @@ The change is that a probabilistic tool-using system can perform more of the imp
 | Pattern                  | How implementation proceeds                                                        | Where control lives                                                     |
 | ------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Human implementation     | People translate requirements into code through planned stages or short iterations | Design decisions, executable examples, and review                       |
-| Deterministic generation | Generators transform declared models into implementation artifacts                 | Model definitions, transformation rules, and supported escape paths     |
-| Agent execution          | A model interprets context and chooses tool actions through a harness              | Maintained instructions, scoped tools, checks, and acceptance decisions |
+| Deterministic generation | A generator builds field types from the calendar schema                            | Model definitions, transformation rules, and supported escape paths     |
+| Agent execution          | An agent decides where to add CSV quoting and which tests to run                   | Maintained instructions, scoped tools, checks, and acceptance decisions |
 
 ::caption[Three development patterns that can coexist in one project.]
 ::label[table:development-approaches-history]
@@ -65,7 +65,8 @@ The first interval can shrink while a patch waits longer for someone who underst
 
 ::label[loop-engineering]
 
-Give the agent the failing row and the agreed format so it can investigate why the two differ.
+Back in the calendar export, the failing line is `Build, measure, learn,Main hall`.
+Give the agent that line and the agreed format.
 If the format leaves room for interpretation, ask the person who owns it which fields belong in the download.
 Set a retry limit.
 If the check still fails at that limit, stop and give the reviewer the failing example and the attempted repairs.
@@ -78,6 +79,8 @@ Feedback can amplify a problem too.
 In the [Scaling chapter](/chapters/scaling/#name-the-saturation-boundary), timeouts trigger retries that add load and cause further timeouts.
 
 To measure the loop's [throughput](/concepts/#throughput), count each **accepted change** in the period when the team has both accepted and integrated it.
+Agree on units first.
+If quoting, filtering and empty exports are three separately accepted requirements, count three whether they arrive in one patch or three.
 The person accepting the change takes responsibility for it and should be able to explain how it fits the architecture and show which checks confirmed the intended behavior.
 
 ### Constraint feedback through an actual export
@@ -92,6 +95,9 @@ Build, measure, learn,Main hall
 
 Before you run a check or ask the agent, predict how many fields a CSV parser will read.
 Which two values should it return?
+
+Splitting at each comma gives four values: `"Build"`, `" measure"`, `" learn"` and `"Main hall"`.
+The reader needs the entire title, `Build, measure, learn`, followed by `Main hall`.
 
 {{ import "site/includes/coding-loop-figure.html" }}
 
@@ -120,7 +126,6 @@ If they agree, update the expected header before changing the exporter.
 
 **Validate.** Parse the file that the user downloads.
 Compare its rows with the fields and events you agreed the reader could export.
-Each comma in the unquoted data row starts another field, so the parser finds four fields instead of two.
 
 **Revise.** Suppose the agent removes the commas from the title.
 The row now has two fields.
@@ -151,7 +156,8 @@ Clicking the backdrop should dismiss it.
 One published check clicks text inside the dialog.
 Another looks for `getBoundingClientRect` and `.close()` in the script to see whether it includes a fallback.
 Those strings can occur in code that never runs.
-In a browser that needs the fallback, try all three clicks and observe which one closes the dialog. [Dialog checks](https://github.com/GoogleChrome/modern-web-guidance-src/blob/888035b5f606f5366e6c9226e6782ce49af83a6f/guides/ui-behaviors/light-dismiss-a-dialog/grader.ts)
+In a browser without native backdrop dismissal, first disable the fallback and confirm that a backdrop click leaves the dialog open.
+Enable it, set a breakpoint in the handler and try all three clicks. [Dialog checks](https://github.com/GoogleChrome/modern-web-guidance-src/blob/888035b5f606f5366e6c9226e6782ce49af83a6f/guides/ui-behaviors/light-dismiss-a-dialog/grader.ts)
 ::label[checking-a-logout-dialog]
 
 Try the same reasoning on a check in a project you know.
@@ -177,7 +183,9 @@ Ambiguous intent, weak evidence, [irreversible commitments](/concepts/#decision-
 Suppose a team asks an agent to show completed work first in an [activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
 The feed shows the latest 20 events, all task starts, and Friday's completion sits just outside that page.
 An agent could sort those 20 and leave the page unchanged, or search the whole history for completions and put Friday's event at the top.
-Before changing the query, the agent can ask the person who requested the change a concrete question: “Should Friday's completion appear on the first page?”
+Ask the requester: “With only that one completion in the history, should Friday come first?
+If so, should the newest 19 starts follow it or should the list end there?”
+Now move the completion to position 20. Which rule would leave it last?
 
 For the CSV export, the reviewer already knows which decisions the agent can make and can spell them out in the brief.
 
@@ -240,7 +248,6 @@ The paper exercise needs no live data or deployment.
 
 A workspace is where you start a session, inspect a change and answer the agent's questions.
 The harness runs the model's tools.
-If you disconnect, whether the work continues depends on where that process runs.
 A separate checkout keeps edits apart, while the runtime's permissions determine which files and services the agent can access.
 
 I've found [OpenChamber](https://openchamber.dev/) useful for building projects with coding agents.
@@ -261,6 +268,8 @@ You can keep a project plan across sessions, give an agent its own checkout to t
 ::label[table:coding-agent-workspaces]
 
 If you choose Pi in Zed, Zed displays the conversation while Pi determines which model and tools the agent can use.
+Before closing Zed during a test, trace who launched the test process.
+Does quitting also stop Pi and its children, or does a separate service keep the session alive and save the exit status?
 You can also run Pi directly in a terminal.
 :ref[table:terminal-coding-harnesses]{text="The following examples"} show how the choice of harness shapes the work even without a graphical workspace.
 
@@ -293,9 +302,12 @@ Where did they need to ask you for something the repository could have told them
 [vibe-template](https://github.com/bebraw/vibe-template) provides one example of keeping starter code, instructions, architecture rules, and validation together.
 The [Friction chapter](/chapters/friction/) develops fresh-checkout validation and the choice between focused and broader checks.
 
-### Agents learn patterns from your codebase
+### Agents can copy patterns from your codebase
 
-Accepted code also becomes context for later work.
+::label[agents-learn-patterns-from-your-codebase]
+
+A fresh session can repeat a shortcut simply by reading a neighboring handler.
+The model’s weights can stay unchanged.
 :citet[robinson2026maintain] describes allowing duplicated authorization checks on the assumption that an agent could maintain them later; the agent instead copied those shortcuts into subsequent changes.
 Review whether a change leaves a pattern worth repeating, as well as whether its present behavior passes.
 
@@ -315,6 +327,7 @@ The test runner and reviewer supply the evidence.
 Deterministic controls can encode a wrong or incomplete rule.
 The [Architecture chapter](/chapters/architecture/) develops the related controls around data representation and durable state changes.
 
+When you see a green check, ask what finished and which job or revision the result belongs to.
 Consider the scheduler in Temper's Crucible application.
 When its check returns success, the runtime sends `CheckComplete` and the scheduler moves from `Checking` back to `Idle`.
 The code can log a failed request to trigger one job, continue with the others and still return success.
@@ -342,7 +355,8 @@ A real workflow should match the test result to B's revision and wait for B's ow
 ### Reuse practices without cloning the whole project harness
 
 Copying a complete starter repository into an existing project is usually too coarse.
-Package a reusable capability with its fit criteria, files, dependencies, integration instructions, checks, provenance, and update path so a project can adopt the practice without inheriting every source-template decision.
+For the logout check, share the browser test, a minimal dialog fixture and a README with the browser dependencies, run command, source and update instructions.
+The receiving project chooses its supported browsers, maps the test to its own controls and decides whether backdrop clicks should dismiss this dialog.
 
 Before adopting a guide, run a check against the behavior your users need, as in the [logout dialog example](#checking-a-logout-dialog).
 Review the bundled instructions and code as you would another development dependency.
@@ -360,6 +374,10 @@ If you want to revisit your decision, note the restrictions and remaining uncert
 
 An agent can increase the arrival rate of candidate changes while comprehension, [review](/concepts/#review-budget), and integration remain constrained.
 The resulting backlog appears as large diffs, delayed review, shallow acceptance, rework, or [technical debt](/concepts/#technical-debt).
+
+Could a developer finish more pull requests per week yet spend longer on each task?
+Consider what happens when each task produces several smaller pull requests.
+
 Pooling three field experiments with 4,867 developers, :citet[cui2026effects] estimated that developers who used GitHub Copilot for code completion finished about 26% more pull requests per week (standard error: 10.3 percentage points).
 That estimate varied across the experiments.
 A count of pull requests doesn’t tell us how long a particular change took.
@@ -446,7 +464,9 @@ Link the log from A’s evidence index for the [team hand-in](/project/deadlines
 
 A shift lead asks, “How much work is left?” Two items are waiting to start and one is in progress.
 Ask which items should count before you give the agent the task.
-If your summary counts events, what question could the number of starts answer after an item finishes?
+If the active item finishes now, unfinished work falls from three items to two.
+The number of starts recorded so far stays the same.
+Which figure belongs under “Work left” and which under “Starts this shift”?
 
 Have a teammate or the instructor read the finished summary and explain what they would do next.
 If their reading surprises you, revisit the label, the calculation or the assumption in your brief.

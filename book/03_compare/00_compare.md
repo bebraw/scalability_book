@@ -24,7 +24,8 @@ The [Compare brief](/project/compare/#what-to-do-and-submit) asks four questions
 Use the four sections of the starter’s evidence index to answer them, linking to earlier results where you already have them.
 
 1. **Implementation.** What did the fleet build?
-   Start fresh and check C against the same browser behavior as A and B.
+   Start fresh and check C against the shared specification.
+   A rejected transition must leave both the item and its history unchanged, even if A or B only displayed the right error.
    Could another team run your revision and verify the result?
 2. **Fleet evidence.** What did delegation change?
    Follow one correction from the handoff through a failed check or mistaken assumption to the rerun and human acceptance.
@@ -35,7 +36,9 @@ Use the four sections of the starter’s evidence index to answer them, linking 
    Compare all three builds under the same pressure, then choose one for the [experiment](/project/compare/#did-your-scaling-response-work).
    Use a scalability law or formal model to predict what a small change could improve.
    Test the change against the original and check how the system handles a failure the change could introduce.
-   What changes when you deploy the revised application and repeat the baseline?
+   Deploy the revision you select after the experiment.
+   If you reject a slower cache, deploy the original and keep the comparison.
+   What changes when you repeat the baseline there?
 4. **Final decision.** Which architecture and workflow would you choose?
    Use the [evidence matrix](/chapters/recap/#build-the-evidence-matrix) to explain why you rejected an alternative, who would operate the system and what would make you reconsider.
    Distinguish what you observed from what you inferred and what you propose to try next.

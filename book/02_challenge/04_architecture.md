@@ -8,7 +8,7 @@ Who can confirm that the task has started, and what must happen before the appli
 ## A conceptual model: separate roles from locations
 
 Labels such as “serverless application” and “single-page application” describe only part of a request's path.
-For either request, identify :ref[table:web-architecture-roles]{text="four architectural roles"} before deciding where the work should run.
+For the feed read and the task start, identify :ref[table:web-architecture-roles]{text="four architectural roles"} before deciding where the work should run.
 
 | Role                                              | Question it answers                                      | Typical examples                                                       |
 | ------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -29,7 +29,12 @@ Likewise, an edge function may execute application logic without becoming the au
 
 In the tracker, `GET /events` asks for a representation.
 A browser [cache](/concepts/#cache), an edge cache, or the origin may supply it, depending on the freshness policy.
-A lifecycle request, such as `POST /work-items/item-42/transitions`, asks to change an item's state.
+An origin serving a cached summary tells us where the read ran.
+Which store could settle a dispute about the count?
+
+To start a task, a teammate submits a form in the browser.
+The form data travels in `POST /work-items/item-42/transitions`.
+The application server checks the transition and the database preserves the item and event.
 Before confirming success, the application must commit the state change and its matching activity event together.
 A derived summary may catch up later if its freshness policy allows it.
 
@@ -42,7 +47,8 @@ The API authorizes and validates the request, then asks the persistent store to 
 
 The browser knows that it did not receive confirmation; it cannot infer that the mutation failed.
 A retry with the same logical-operation key can return the stored result when the receiver atomically preserves that key and effect.
-A new key can describe a new operation, and storing the receipt after the effect leaves a failure window.
+With separate writes, a crash after the effect but before the receipt leaves the next server looking up `K` and finding nothing.
+Repeating the operation could apply it twice.
 Name the owner of authorization, the transaction and the retry result before drawing a deployment diagram.
 The route and retry contract are examples; the project permits another interface with the same required behavior.
 
@@ -71,7 +77,7 @@ Cooperative crawling rules such as `robots.txt` do not enforce access control.
 >
 > Placement determines resource flow.
 > Chatty APIs, unnecessary round trips, duplicated computation, oversized payloads, heavy client bundles, aggressive polling, and poorly targeted edge execution all turn architectural choices into recurring resource use.
-> Moving work is valuable when it removes a justified constraint rather than merely multiplying infrastructure.
+> Check whether moving work relieves the measured bottleneck within the team’s privacy and cost constraints.
 
 ## Choose where work runs
 
@@ -112,7 +118,8 @@ Those properties let deployment topology change without requiring every consumer
 
 A request method communicates intent, the target identifies what the request concerns, headers carry metadata and control information, and the response status describes the result.
 Correct use of safe and idempotent methods, validators, cache metadata, authentication, and content negotiation affects what browsers and intermediaries are allowed to do.
-HTTP is therefore architectural material rather than plumbing supplied by a framework.
+For a feed that may be five seconds old and is safe to store privately, `Cache-Control: private, max-age=5` lets the browser reuse a matching fresh response.
+That can save a round trip and a query at the origin.
 
 HTTP gives each request understandable semantics independently of its connection.
 Application identity, continuity, and durable state still need explicit owners; the [data section](#stateless-requests-still-depend-on-state) develops those obligations.
@@ -207,6 +214,11 @@ You could generate the HTML when publishing the site (**static site generation**
 If the instructions change often, you could regenerate individual pages after publication (**incremental static regeneration**, ISR).
 How long could readers safely use the previous instructions?
 
+_First Principles of the Web_ uses XSLT, a language for transforming XML, to turn selected data into a document.
+Chrome 158 disables its built-in XSLT processor by default, with temporary exceptions.
+A server can still run the stylesheet and send the resulting HTML to the browser.
+Which work moves to the server, and which work does the browser still do? [The author's discussion of browser support](https://firstprinciplesoftheweb.org/ch09-the-mismatches.html#mismatch-three-the-abandoned-seam) · [Chrome's migration guide](https://developer.chrome.com/docs/web-platform/deprecating-xslt)
+
 ### What does a feed link reproduce?
 
 Imagine bookmarking the tracker's feed with the work-item creation filter selected.
@@ -218,11 +230,6 @@ The HTTP specification illustrates the distinction with two identifiers, one for
 Try this with a filtered list you use often.
 Open its URL in a second browser session with the same access.
 Which settings travelled with the link, and which did the first browser remember for you?
-
-_First Principles of the Web_ uses XSLT, a language for transforming XML, to turn selected data into a document.
-Chrome 158 disables its built-in XSLT processor by default, with temporary exceptions.
-A server can still run the stylesheet and send the resulting HTML to the browser.
-Which work moves to the server, and which work does the browser still do? [The author's discussion of browser support](https://firstprinciplesoftheweb.org/ch09-the-mismatches.html#mismatch-three-the-abandoned-seam) · [Chrome's migration guide](https://developer.chrome.com/docs/web-platform/deprecating-xslt)
 
 ### Activation is a separate architectural decision
 
@@ -253,7 +260,9 @@ Moving execution closer to users without deciding where authority lives can exch
 
 For the event tracker, raw events, current work-item state, and derived summaries have different roles.
 Raw events may support replay or audit, current state must preserve workflow [invariants](/concepts/#invariant), and summaries can often be rebuilt or temporarily stale.
-The architecture should state which data is authoritative, which is derived, where each is placed, and what happens when a location cannot reach its authority.
+If the latest event says “started” and the item says “complete”, check the transition contract, retention policy and commit records before repairing either.
+The tracker requires a matching event for each accepted transition.
+Reconstructing every item field from history would require a further promise.
 
 A derived summary may be rebuilt from retained events only when that history contains the necessary facts.
 Recomputing it must not repeat external effects such as notifications, and new events must not be lost during the rebuild.
@@ -266,7 +275,9 @@ Cloud services make storage independently provisioned and managed, and they make
 Edge execution makes the remaining distance more visible: code may run near a consumer while the authoritative write still has to cross a region or continent.
 
 Choose a data shape from the behavior that must remain correct and the access path that must remain efficient.
-A relational model is useful when constraints and relationships must be enforced together; a document can keep an aggregate together; a key-value store can serve known-key access; object storage can hold large immutable representations; and an append-oriented log can preserve history for replay or derivation.
+A relational database can enforce relationships between records.
+A document might group one item’s title, status and version so you can change them together, leaving its growing history in a separate log.
+A key-value store can retrieve a receipt by key, and object storage can hold large attachments.
 These are composable roles rather than stages of progress.
 One application may use a relational source of truth, object storage for attachments, and a derived search index without giving all three equal authority.
 
@@ -304,15 +315,18 @@ Caching began as a central content-delivery technique, but its architectural rea
 A browser can keep a private response, a shared intermediary can reuse an HTTP representation, an application can retain a computed result, and a data system can expose a replica or materialized view.
 Each case creates a controlled copy whose identity, lifetime, and relationship to authority must be defined.
 
-| Cache location       | Copy being reused                             | Main benefit                         | Main correctness question                                      |
-| -------------------- | --------------------------------------------- | ------------------------------------ | -------------------------------------------------------------- |
-| Browser              | A response for one user agent                 | Avoids transfer and repeated work    | May this user reuse it, and when must it validate?             |
-| CDN or reverse proxy | A response shared across suitable requests    | Reduces latency and origin work      | Which request properties belong in the cache key?              |
-| Application          | A query, computation, or assembled view       | Avoids repeated service or data work | What invalidates it, and can callers accept bounded staleness? |
-| Data layer           | A read replica, index, or materialized result | Moves or accelerates read work       | How far may it lag behind the authoritative write path?        |
+| Cache location       | Copy being reused                            | Main benefit                         | Main correctness question                                      |
+| -------------------- | -------------------------------------------- | ------------------------------------ | -------------------------------------------------------------- |
+| Browser              | A response for one user agent                | Avoids transfer and repeated work    | May this user reuse it, and when must it validate?             |
+| CDN or reverse proxy | A response shared across suitable requests   | Reduces latency and origin work      | Which request properties belong in the cache key?              |
+| Application          | A query, computation, or assembled view      | Avoids repeated service or data work | What invalidates it, and can callers accept bounded staleness? |
+| Data layer           | An asynchronous replica or scheduled summary | Moves or accelerates read work       | How far may it lag behind the authoritative write path?        |
 
 ::caption[Caching layers as controlled copies of authoritative or derived state.]
 ::label[table:web-cache-layers]
+
+An ordinary SQLite index changes in the transaction that updates the item.
+A summary refreshed nightly can still show yesterday’s count after that commit.
 
 ### HTTP cache control is application policy
 
@@ -394,7 +408,7 @@ Agents let me explore technologies before I know every syntax detail or API.
 I am using that capability in an [Apache Jena](https://jena.apache.org/) proof of concept for validating a knowledge base.
 I am not a strong Java developer, and I do not yet know whether this is the right architecture; the immediate question is whether the approach produces useful results.
 
-I can delegate unfamiliar syntax while examining the data model and observed behavior.
+For instance, I could require every claim to cite a source, remove one citation from a known example and check that the validator identifies exactly that claim.
 If the prototype proves useful, its architecture, maintainability, and my ability to own it still need review.
 
 ### Make the implementation architecture reviewable
@@ -447,11 +461,13 @@ With no other changes to the workspace, they predict that every read started at 
 
 One teammate opens the summary and sees three active items.
 Another starts a fourth.
-Six seconds after the application accepts the write, the same edge location still reports three.
+The team starts a timer on receipt of the write acknowledgment.
+At six seconds the reader sends a request to the same edge location and gets three.
 Before changing the cache lifetime, how would you tell whether the fourth item was ever stored or whether the summary is behind?
 
 The team reads the item from the authoritative database: it is active.
-The edge response at six seconds therefore missed the freshness target.
+The read they started at six seconds missed the target.
+A read sent at four seconds and answered at six would fall outside this promise.
 That pair of observations does not yet tell the team whether the edge reused an old response or received an old count from upstream.
 If the origin already returns four and the edge is still serving its earlier response, a shorter cache lifetime is worth testing.
 On the next trial, warm the edge cache with the old count again.

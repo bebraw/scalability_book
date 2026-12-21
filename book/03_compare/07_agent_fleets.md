@@ -8,7 +8,8 @@ How would you tell whether the team would have done better with one agent?
 
 Suppose a task manager requires work to start before anyone can mark it complete.
 Ask one agent to implement the rule.
-In a second, independent run, give another agent the revision and the same rule.
+In a fresh session, give a second agent the revision and the same rule.
+Withhold the implementer’s reasoning and verdict so the reviewer interprets the rule independently.
 Ask it to try finishing an item that has yet to start.
 Suppose the screen reports an error, but the history still gains an event.
 The second agent can hand the first a failing check that exposes the defect.
@@ -40,6 +41,8 @@ A workflow is _Pareto-optimal_ among those tested if no alternative improves one
 Would your choice change if you also counted the time people spent reviewing and correcting the work?
 
 :ref[table:fleet-coordination-options]{text="The table below"} compares options by the work they support and the costs they introduce.
+Choose the order of work separately from who coordinates it.
+An integrated fleet can automate the same sequential handoff you once managed yourself.
 
 | Option                | Structure                                                                              | Useful when                                                              | New cost or risk                                                     |
 | --------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
@@ -82,6 +85,8 @@ If the finding had arrived after both agents had checked the database, what work
 Choose a bug you have investigated and a check that shows when it is fixed.
 If you [replay an old report](/chapters/benchmarking/#observe-the-agentic-workflow-too), keep later findings out of both agents’ starting material.
 Compare runs from the same revision with messaging enabled and disabled, holding the agent count, total token budget, and acceptance check fixed.
+In both runs use isolated checkouts, logs and test outputs until integration.
+Only explicit messages may carry findings between agents.
 Count messages and context summaries against that budget.
 Record which checks both agents repeated, how long either waited for a finding, and when the fix passed review.
 Which messages changed the next action, and how much work did you still have to check yourself?
@@ -98,9 +103,12 @@ How would you catch the missing lookup if the date happened to be right?
 Try the same comparison with the tracker.
 Suppose a reviewer checks that rejecting a transition leaves the event history unchanged.
 You remove the review step and ask the implementer to run that check.
-Give both workflows a version that displays the right error but still appends an event.
-Across repeated runs, record how often each workflow rejects the faulty version and how long it takes to reach a verdict.
-When a run accepts it, inspect the trace: did anyone read the event history?
+Mix two revisions in random order without telling the agents which they received.
+One displays the right error but appends an event.
+The corrected one leaves history unchanged.
+For each workflow, count faulty revisions accepted and correct revisions rejected, keeping the total trials of each kind and the time to verdict.
+How would a reviewer who immediately rejects every patch fare?
+When a faulty revision passes, check who read the history.
 
 ### Separate agent concurrency from human work in progress
 
@@ -160,6 +168,8 @@ Uneven task lengths or a mistaken estimate of the parallel share could also expl
 % Web edition only
 Now suppose some changes need a second review.
 How would you tell from the [review queue](/concepts/#queue) whether adding agents improved [accepted throughput](/concepts/#throughput)?
+Over the same hour, count new submissions, repeat reviews, abandoned changes and distinct changes accepted and integrated.
+Could the queue shrink with no increase in acceptances?
 
 ## What documented web-development cases show
 
@@ -196,13 +206,13 @@ The agent put the edit in a separate Python script, ran it successfully and insp
 Those failed attempts count toward the time and requests in :ref[table:label-comparison]{text="the comparison below"}.
 Neither run received a human repair.
 
-| Observation                             | Single agent | Coordinator and two workers |
-| --------------------------------------- | -----------: | --------------------------: |
-| Elapsed time through integration        |   8 min 38 s |                  9 min 36 s |
-| Model requests                          |           33 |                          64 |
-| Output tokens                           |       11,585 |             At least 18,019 |
-| Independent checks passed after the run |     24 of 24 |                    24 of 24 |
-| Active human review time                |   Unmeasured |                  Unmeasured |
+| Observation                                          | Single agent | Coordinator and two workers |
+| ---------------------------------------------------- | -----------: | --------------------------: |
+| Elapsed time through integration                     |   8 min 38 s |                  9 min 36 s |
+| Model requests                                       |           33 |                          64 |
+| Output tokens                                        |       11,585 |             At least 18,019 |
+| Supplied checks passed (baseline and label behavior) |     24 of 24 |                    24 of 24 |
+| Active human review time                             |   Unmeasured |                  Unmeasured |
 
 ::caption[Two attempts at the same label change. One worker request had no final usage record, so the fleet’s token count is a lower bound.]
 ::label[table:label-comparison]
@@ -226,8 +236,12 @@ A colleague reviewed my work with a different model and found issues my usual re
 Other findings overstated a problem or reflected a design preference.
 To decide which ones to act on, I had to ask what the software should do and which design would get it there most simply.
 
-I usually ask the agent to implement a fix once I agree with its reasoning.
-Different reviewers can broaden the search, but I remain responsible for accepting the direction. [Try the optional AI code review](/chapters/friction/#optional-ai-code-review)
+My impression is that different models pay attention to slightly different things.
+What surprised me was how useful it could be to ask the same model to review the work again.
+Once I agree with a finding, I usually ask the agent to fix it and then review the revised code.
+I’ve found it worth repeating that cycle until a review turns up no new issues, especially with the latest foundation models I’ve tried.
+That gives me a reason to stop the review.
+The change still has to pass the checks that matter to its users. [Try the optional AI code review](/chapters/friction/#optional-ai-code-review)
 
 ## Build a small web-development fleet
 
@@ -252,6 +266,7 @@ Developer-provided files outperformed generated ones, but their improvement over
 The evaluation focuses on Python tasks and does not establish the value of security policy or every project's unusual tooling.
 
 Treat optional guidance as a workflow hypothesis.
+Try omitting “Start by reading the directory tour.” Keep “Never use real student records in tests” in both runs.
 For an optional comparison, use representative tasks in fresh copies with and without that extra guidance, keeping mandatory permissions and project constraints fixed.
 Record accepted behavior, effort, and cost; following more instructions does not itself establish a better outcome.
 
@@ -319,7 +334,10 @@ For each consequential decision, name the performer, accountable owner, and whet
 ::label[table:fleet-decision-responsibility]
 
 For example, an interface agent may discover that a requested field requires changing a shared event schema.
-It should present the affected consumers, compatibility checks, and migration choices to the system owner before either branch adopts a new contract.
+An agent could report: “This diff makes category mandatory.
+The old client omits it and now gets a rejection.
+I’ve paused the migration.
+May I keep the field optional while the layout work continues?”
 State which independent tasks may continue while that decision waits and which must stop.
 
 An effective escalation gives the recipient enough information to understand the state, anticipate the effect, and redirect the work—the observability, predictability, and directability emphasized by Coactive Design :citep[johnson2014coactive].
@@ -363,13 +381,15 @@ Inputs: actual files, contract and prior findings:
 Allowed actions and files; forbidden changes:
 Independent tasks and prerequisites:
 Acceptance command and evidence it must establish:
-Handoff: result, changed files, checks, failures and unknowns:
-If interrupted: where to find unfinished work and who may take over:
-Integration owner and human acceptance decision:
-Model, harness, limits and actual resource records:
+Model, harness and limits; integration owner and takeover plan:
+Worker updates: changed files, results, failures, unknowns and work location:
+Harness updates: resource use and attempt records so far:
+Integration owner at close: accepted or stopped, with evidence:
 ```
 
-For a bottleneck investigation, allow read-only inspection and require a falsifiable claim and measurement plan.
+Fill in the assignment through the takeover plan before dispatch.
+Update the worker and harness records after each attempt so a replacement can resume even if the final decision is still blank.
+
 For a code change, name the editing boundary and the behavior the independent reviewer must check.
 Do not infer completion from a worker's files alone: retain its handoff, unfinished work and failed checks.
 Translate the packet into a [task graph](/concepts/#task-graph) rather than launching every named role automatically.
@@ -453,7 +473,9 @@ You cannot tell from the message alone whether that version worked.
 
 For comparable work, look at three costs:
 
-- **Elapsed time:** How long did it take from the start of the work until someone accepted the result?
+- **Elapsed time:** Stop at acceptance or when the run ends without it.
+  Record “15 minutes, accepted” and “20 minutes, budget exhausted” separately.
+  Both consume time; only one delivered an accepted change.
 - **Human effort:** How much time did your team spend guiding, integrating, reviewing and correcting the work?
 - **Model use:** How much did all the agents consume, including retries and failed attempts?
   State how you counted and where the records are incomplete.
