@@ -38,6 +38,7 @@ export const requirementDocuments: Record<
   "2026-12-v5": documentsWithProcedures,
   "2026-12-v6": documentsWithProcedures,
   "2026-12-v7": documentsWithProcedures,
+  "2026-12-v8": documentsWithProcedures,
   [requirementVersion]: documentsWithProcedures,
 };
 export const requirementDigest = (source: string) =>

@@ -61,7 +61,7 @@ export function updateEnrollment(
         ...prior.withdrawal,
         resolution: text(
           body.resolution,
-          "Group and audit arrangements",
+          "Group and review arrangements",
           2000,
           true,
         ),

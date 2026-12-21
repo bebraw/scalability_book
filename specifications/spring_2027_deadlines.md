@@ -7,12 +7,12 @@ Each student submits their own portfolio in the private assignment. [Open CS-E47
 
 All dates are in **2027** and all times are **Helsinki time**.
 
-| What is due                                        | [Establish (A)](01_establish.md#what-to-do-and-submit) | [Challenge (B)](02_challenge.md#what-to-do-and-submit) | [Compare (C)](03_compare.md#what-to-do-and-submit) |
-| -------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ | -------------------------------------------------- |
-| Team · frozen source and initial evidence          | Mon 1 Feb, 09\:00                                      | Mon 1 Mar, 09\:00                                      | Mon 15 Mar, 09\:00                                 |
-| Team · outgoing peer audit                         | Thu 4 Feb, 23\:59                                      | Thu 4 Mar, 23\:59                                      | Thu 18 Mar, 23\:59                                 |
-| Team · final technical evidence and audit response | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
-| Each student · private portfolio                   | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
+| What is due                                         | [Establish (A)](01_establish.md#what-to-do-and-submit) | [Challenge (B)](02_challenge.md#what-to-do-and-submit) | [Compare (C)](03_compare.md#what-to-do-and-submit) |
+| --------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ | -------------------------------------------------- |
+| Team · frozen source and initial evidence           | Mon 1 Feb, 09\:00                                      | Mon 1 Mar, 09\:00                                      | Mon 15 Mar, 09\:00                                 |
+| Team · outgoing peer review                         | Thu 4 Feb, 23\:59                                      | Thu 4 Mar, 23\:59                                      | Thu 18 Mar, 23\:59                                 |
+| Team · final technical evidence and review response | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
+| Each student · private portfolio                    | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Mon 22 Mar, 23\:59                                 |
 
 **Project briefings.** The lecturer introduces Challenge at the end of Lecture 3 on **25 January** and Compare at the end of Lecture 6 on **15 February**. [Challenge briefing](/slides/lecture-3/#challenge-what-will-you-test-in-b) · [Compare briefing](/slides/lecture-6/#compare-how-will-you-check-the-handoff)
 
@@ -24,17 +24,19 @@ For B, show one important difference from A and ask what else might explain it.
 You can share your running build, a diagram or a measurement from your evidence index.
 
 **Compare (C): Monday 22 March, 10\:15–12\:00 Helsinki time.** Present live on Zoom with the TAs.
-Use your evidence from the three builds and the peer audit to explain one decision.
+Use your evidence from the three builds and the peer review to explain one decision.
 No video submission is required.
 The final technical evidence and private portfolio are still due at 23:59 that day.
 
 ## What goes in each hand-in?
 
-Open [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) and choose the assignment for the phase and hand-in below. One teammate submits items 1–3 for the group. For item 4, each student uses the private portfolio assignment; keep confidential assessments out of the team evidence index.
+Open [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) and choose the assignment for the phase and hand-in below.
+One teammate submits items 1–3 for the group.
+For item 4, each student uses the private portfolio assignment; keep confidential assessments out of the team evidence index.
 
 1. **Frozen source.** Identify the exact revision and include setup instructions, runnable checks and an index linking the common and phase evidence collected so far.
-2. **Outgoing peer audit.** Review the frozen revision assigned to your team and return your report to its authors. [Audit instructions](/project/procedures/#audit-another-build)
-3. **Final technical evidence.** Complete the same index with the phase results, the audit your team received and your response.
+2. **Outgoing peer review.** Review the frozen revision assigned to your team and return your report to its authors. [Review instructions](/project/procedures/#review-another-team-s-application)
+3. **Final technical evidence.** Complete the same index with the phase results, the review your team received and your response.
    Link it to the original frozen revision. [Submission stages](/project/introduction/#submit-each-phase-in-stages)
 4. **Private portfolio.** Submit your selected lecture entries and confidential self- and peer-assessment.
    Label each diary entry by lecture.
@@ -51,7 +53,7 @@ An approved extension replaces the original deadline.
 A late team hand-in counts for each team member.
 A late private portfolio counts only for its author.
 
-For example, an audit submitted 26 hours late costs each teammate 4 points.
+For example, a review submitted 26 hours late costs each teammate 4 points.
 If one teammate also submits their private portfolio 3 hours late, their phase deduction reaches 6 points.
 The other teammates stay at 4.
 
@@ -60,5 +62,5 @@ The project mark determines whether you meet the **10/30 minimum for each phase*
 Your total after deductions determines whether you reach **50% overall** and which grade you earn.
 Accepted late diary entries count toward the seven-lecture minimum. [Assessment rubric](/project/grading/#passing-and-final-grade)
 
-Contact course staff privately in MyCourses if you need an extension, an assignment has closed or a missing peer submission prevents your audit.
+Contact course staff privately in MyCourses if you need an extension, an assignment has closed or a missing peer submission prevents your review.
 Staff will confirm how you can complete the affected work.

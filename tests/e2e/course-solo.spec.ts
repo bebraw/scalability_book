@@ -158,11 +158,7 @@ test("solo allocation, independent reviews, reference audits and portfolios work
       await review
         .getByLabel("Reference setup and validation", { exact: true })
         .fill("Clean checkout, synthetic fixture and supported checks");
-      await review
-        .getByLabel("Released change probe and audit tool policy", {
-          exact: true,
-        })
-        .fill(`${title(phase)} bounded change probe with recorded tools`);
+      await expect(review.locator('[name="referenceProbe"]')).toHaveCount(0);
       await review
         .getByLabel(
           "Instructor discussion: prediction, challenge, checks and acceptance",
@@ -172,12 +168,9 @@ test("solo allocation, independent reviews, reference audits and portfolios work
           "Prediction defended; independent challenge answered; checks and acceptance recorded",
         );
       await review
-        .getByLabel(
-          "Incoming independent audit: setup, timing, prior exposure, checks and findings",
-          { exact: true },
-        )
+        .getByLabel("Incoming independent review", { exact: true })
         .fill(
-          "Independent human audit of frozen source: setup time, probe time and supported findings",
+          "The frozen source defines allowed states twice, in the validator and the summary.",
         );
       await review
         .getByLabel("Solo review arrangement or correction reason", {
@@ -195,11 +188,11 @@ test("solo allocation, independent reviews, reference audits and portfolios work
         .getByRole("button", { name: "Refresh records", exact: true })
         .click();
       await student
-        .getByRole("button", { name: "Assigned audit", exact: true })
+        .getByRole("button", { name: "Peer review", exact: true })
         .click();
       await expect(
         student.getByRole("heading", {
-          name: "Assigned reference audit",
+          name: "Assigned reference review",
           exact: true,
         }),
       ).toBeVisible();
@@ -207,10 +200,10 @@ test("solo allocation, independent reviews, reference audits and portfolios work
       await audit
         .getByRole("textbox")
         .fill(
-          "Prior exposure declared; setup and 30-minute probe timed separately; checks, useful findings and limitations recorded",
+          "Our ADR keeps allowed states together. The reference duplicates them in the summary, so adding a state would require a second edit. I would keep our approach.",
         );
       await audit
-        .getByRole("button", { name: "Submit reference audit", exact: true })
+        .getByRole("button", { name: "Submit reference review", exact: true })
         .click();
       await expect(student.locator("[data-course-notice]")).toContainText(
         "Saved.",

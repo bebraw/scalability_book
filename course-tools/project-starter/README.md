@@ -191,7 +191,7 @@ Open the phase evidence index in the extracted ZIP and follow its relative links
 Those files are your snapshots; you don’t need separate copies in `evidence/`.
 For documents stored elsewhere, use a link reviewers can open at a specific commit or a dated export with its revision.
 A link to `main` alone can show later changes.
-Link each required result once and add the audit and your response at the final evidence stage.
+Link each required result once and add the review and your response at the final evidence stage.
 Add the team’s authorship note to the phase evidence index and your own note to your private portfolio. [Authorship examples](https://scalableweb.dev/project/procedures/#authorship)
 Private diaries and individual portfolios stay outside the technical bundle.
 

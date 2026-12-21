@@ -221,7 +221,7 @@ function validateAudits(value: unknown, groups: Group[]) {
     ) &&
       unique(audits.map((a) => a.from)) &&
       unique(audits.map((a) => a.to)),
-    "Audits need distinct existing groups and one incoming/outgoing assignment per group.",
+    "Peer reviews need distinct existing groups and one incoming/outgoing assignment per group.",
   );
   return audits;
 }
@@ -328,7 +328,7 @@ function setSchedule(
     evidenceAt = date(input.evidenceAt);
   requireThat(
     freezeAt < auditAt && auditAt <= evidenceAt,
-    "Deadlines must run implementation → audit → evidence.",
+    "Deadlines must run implementation → peer review → evidence.",
   );
   requireThat(
     !next.phases[phase].formation ||
@@ -341,12 +341,12 @@ function setSchedule(
   )
     requireThat(
       freezeAt === old.phases[phase].freezeAt,
-      "The implementation deadline is locked once work freezes or the audit opens.",
+      "The implementation deadline is locked once work freezes or peer review opens.",
     );
   if (now >= old.phases[phase].auditAt)
     requireThat(
       auditAt === old.phases[phase].auditAt,
-      "The closed audit window cannot be moved; class access has already opened.",
+      "The closed review window cannot be moved; class access has already opened.",
     );
   const audits = validateAudits(input.audits, next.phases[phase].groups);
   if (
@@ -356,7 +356,7 @@ function setSchedule(
   )
     requireThat(
       JSON.stringify(audits) === JSON.stringify(old.phases[phase].audits),
-      "Assignments with submitted audits are retained.",
+      "Assignments with submitted reviews are retained.",
     );
   Object.assign(next.phases[phase], { freezeAt, auditAt, evidenceAt, audits });
 }

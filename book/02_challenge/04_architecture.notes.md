@@ -32,8 +32,8 @@ Treat placement choices as composable responses to pressure rather than a maturi
 - Keep API behavior and core data semantics stable in the common acceptance suite while allowing internal architecture to differ.
   This creates a meaningful comparison without forcing identical implementations.
 - Replace questions about which interface survives into the “next phase” with questions about which interface should remain invariant across independent builds and why.
-- Use the cross-team audit to test whether diagrams, decisions, and running behavior agree.
-  The audit should report disagreement rather than inherit responsibility for repairing it.
+- Use the cross-team review to test whether diagrams, decisions, and running behavior agree.
+  The review should report disagreement rather than inherit responsibility for repairing it.
 - Keep the chapter suitable for reading before lecture 4. In class, prefer comparing submitted implementation A diagrams and request paths over repeating the full chapter as a lecture.
 - Obsidian candidate: `Clippings/_Processed/Emerging trends in software architecture from the practitioner’s perspective A five-year review.md` could provide a practitioner-facing reference for why cloud native, Kubernetes, serverless, containers, DevOps, AI, and observability keep appearing in architecture discussions.
   It may work best as context, not as a technology checklist students should copy.

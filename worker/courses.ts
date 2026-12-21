@@ -60,6 +60,7 @@ import {
 } from "../shared/course-enrollment.ts";
 import {
   requirementVersion,
+  usesPeerReview,
   requirementsFor,
 } from "../shared/course-requirements.ts";
 import {
@@ -1345,17 +1346,17 @@ export async function handleCourses(
       ) as Envelope<SoloReview> | undefined;
       requireThat(
         assignment || (soloGroup(course, phase, subject) && solo),
-        "No audit assigned. Contact staff.",
+        "No peer review assigned. Contact staff.",
         409,
       );
       requireThat(
         staff || inTeam(course, phase, subject, user),
-        "Assigned auditor access required.",
+        "Assigned reviewer access required.",
         403,
       );
       requireThat(
         staff || (now >= schedule.freezeAt && now <= schedule.auditAt),
-        "The audit window is not open.",
+        "The review window is not open.",
         409,
       );
       if (!assignment && solo) {
@@ -1363,8 +1364,8 @@ export async function handleCourses(
           solo.value.reference.repository &&
             solo.value.reference.commit &&
             solo.value.reference.setup &&
-            solo.value.reference.probe,
-          "Staff must arrange a complete reference audit or assign another course group.",
+            (usesPeerReview(course) || solo.value.reference.probe),
+          "Staff must supply a complete reference or assign another course group.",
           409,
         );
         requireThat(
@@ -1374,7 +1375,7 @@ export async function handleCourses(
               s.group === subject &&
               s.commit.toLowerCase() === solo.value.reference.commit,
           ),
-          "The reference audit must inspect a different implementation.",
+          "The reference review must inspect a different implementation.",
         );
         const value: Audit = {
           phase,
@@ -1382,12 +1383,7 @@ export async function handleCourses(
           to: `reference-${subject}`,
           targetRevision: solo.value.reference.commit,
           reference: solo.value.reference,
-          report: text(
-            body.report,
-            "Setup, timing, prior inspection, tool policy, change probe and findings",
-            10000,
-            true,
-          ),
+          report: text(body.report, "Review report", 10000, true),
           submittedAt: now,
         };
         return reply(
@@ -1398,8 +1394,8 @@ export async function handleCourses(
             value,
             body.expected,
             staff
-              ? text(body.reason, "Staff audit reason", 2000, true)
-              : "Reference audit submitted",
+              ? text(body.reason, "Staff review reason", 2000, true)
+              : "Reference review submitted",
           ),
         );
       }
@@ -1434,12 +1430,7 @@ export async function handleCourses(
         from: subject,
         to: assignment!.to,
         targetRevision: frozen.revision,
-        report: text(
-          body.report,
-          "Setup, timing, prior inspection, tool policy, change probe and findings",
-          10000,
-          true,
-        ),
+        report: text(body.report, "Review report", 10000, true),
         submittedAt: now,
       };
       return reply(
@@ -1450,8 +1441,8 @@ export async function handleCourses(
           value,
           body.expected,
           staff
-            ? text(body.reason, "Staff audit reason", 2000, true)
-            : "Assigned audit submitted",
+            ? text(body.reason, "Staff review reason", 2000, true)
+            : "Peer review submitted",
         ),
       );
     }
@@ -1511,7 +1502,7 @@ export async function handleCourses(
         !isSolo ||
           body.missing ||
           soloReviewReady(soloReview?.value, outgoing?.value, soloSubmission),
-        "Complete the solo instructor discussion, incoming independent audit and outgoing audit before assessment, or explicitly assess missing work.",
+        "Complete the solo instructor discussion, incoming independent review and outgoing review before assessment, or explicitly assess missing work.",
         409,
       );
       const pointScores = scores(

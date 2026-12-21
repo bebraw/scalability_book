@@ -1,6 +1,6 @@
 # ADR-023: Test unfamiliar-system work through bounded audits
 
-**Status:** Implemented
+**Status:** Superseded by [ADR-082](ADR-082-review-an-architectural-decision.md)
 
 **Date:** 2026-10-05
 
@@ -61,7 +61,7 @@ These lack a common effort boundary and do not establish the observed setup/chan
 
 ## Implementation and verification
 
-[The bounded audit procedure](../../../specifications/project_procedures.md#audit-another-build), [instructor probes](../../../specifications/audit_change_probes.instructor.md), and [the project introduction](../../../specifications/00_introduction.md) implement the protocol.
+[The archived audit procedure](../../../requirements/2026-12-v8/project_procedures.md#audit-another-build), [instructor probes](../../../specifications/audit_change_probes.instructor.md), and [the archived project introduction](../../../requirements/2026-12-v8/00_introduction.md) describe the protocol.
 The [course API](../../../worker/courses.ts) records assigned audits against frozen revisions; [API tests](../../../tests/courses.test.ts) verify access and record constraints.
 Actual change-friction evidence still requires the auditor's performed task and report.
 

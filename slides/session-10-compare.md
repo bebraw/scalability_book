@@ -34,7 +34,7 @@ chapter: Compare
 Find the Zoom link, your breakout room and your team’s turn in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
 
 Share your screen and use your final evidence index to explain one decision across builds A, B and C.
-What did the peer audit change or confirm? [Compare brief](https://scalableweb.dev/project/compare/)
+What did the peer review change or confirm? [Compare brief](https://scalableweb.dev/project/compare/)
 
 Choose the [questions from Lecture 9](https://scalableweb.dev/slides/lecture-9/#your-team-s-compare-presentation) that fit your experience, in any order.
 Leave time for questions from the other teams in your TA’s room.

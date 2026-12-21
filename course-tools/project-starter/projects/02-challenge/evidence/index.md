@@ -71,13 +71,12 @@ Preserve failed checks and incomplete outcomes.
 | Excluded responsibilities | _What this workflow or component does not own._                          |
 | Validation and acceptance | _Checks, results, and who accepts the work._                             |
 
-## Engineering session and audits
+## Engineering session and peer reviews
 
 - Engineering session: _prediction, challenged assumption, check, acceptance decision, and responsibility rotation or approved solo passes/instructor discussion_.
-- Incoming independent audit: _reviewer, frozen revision, setup/probe conditions, report, and later author response_.
-- Outgoing assigned audit: _target/reference, frozen revision, report, and comparison limits_.
+- [Peer review you gave](https://scalableweb.dev/project/procedures/#review-another-team-s-application): _link the frozen revision and your short comparison, including the ADR you chose, supporting evidence and what you learned_.
+- Review you received and your response: _link both and any follow-up to your ADR_.
 
-Follow the [bounded audit protocol](https://scalableweb.dev/project/procedures/#audit-another-build), retaining setup time separately from the released change-probe time and recording blocked or incomplete outcomes.
 Keep private diaries, self/peer assessment, and individual portfolios outside this technical index.
 
 ## Challenge additions
@@ -94,4 +93,4 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
   Link the results and relevant code or trace here._
 - One consequential difference between our A and B: _what changed, why it mattered, evidence from both builds, one other plausible explanation, and the limit of our conclusion_.
 
-Freeze source and initial evidence at the implementation deadline; add the audit report and response in the later evidence stage without replacing that frozen record.
+Freeze source and initial evidence at the implementation deadline; add the review report and response in the later evidence stage without replacing that frozen record.

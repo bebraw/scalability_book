@@ -10,7 +10,7 @@ The lecturer introduces **Challenge** at the end of Lecture 3 and **Compare** at
 In Lectures 4 and 7, teams present **Establish** and **Challenge** live on Zoom.
 Each of the four TAs leads a breakout room where up to five teams present and discuss one another’s results.
 For **Compare**, teams meet the TAs live on Zoom on **Monday 22 March, 10:15–12:00 Helsinki time**.
-That leaves Lecture 9 available to discuss what the teams learned, and gives teams time to consider the peer audit before presenting. [Project introduction](../specifications/00_introduction.md)
+That leaves Lecture 9 available to discuss what the teams learned, and gives teams time to consider the peer review before presenting. [Project introduction](../specifications/00_introduction.md)
 
 **MyCourses is the submission destination for all three phases.** One teammate submits the group project on behalf of the team.
 Each student submits their own portfolio through a separate private assignment.
@@ -30,7 +30,7 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
   Try [the three-server question](../book/02_challenge/05_friction.md#would-you-share-these-three-servers) with the pilot student.
   Ask which reason they could substantiate before and after reading the ADR, even if their recommendation stayed the same.
 - **Fri 18 Dec.** Rehearse one Establish hand-in in MyCourses with fictional teams.
-  Have one team submit, its assigned reviewers download that exact revision and return an audit, and a classmate try to open it before and after the audit window closes.
+  Have one team submit, its assigned reviewers download that exact revision and return a review, and a classmate try to open it before and after the review window closes.
   Have a student open the distributed diary ZIP, follow its Establish link through Aalto sign-in, submit a private portfolio and check the returned staff feedback.
   Verify that only the student and authorized staff can read the entries, confidential assessment and individual scores.
 - **Mon 21 Dec.** Publish the assessment criteria in the MyCourses syllabus, including the agreed late-work rule and how to request an extension.
@@ -78,14 +78,14 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 | 11 Jan · 1               | Introduce the tracker and grading, help students find teammates and save the opening scalability word cloud.                   | Teams try their first agent session with staff support and students record their response to the cache question.            |
 | 18 Jan · 2               | Use a coding-agent example to practise deciding whether a change works.                                                        | Teams get A running with one large-model agent and demonstrate a repeatable check, with TAs helping resolve setup problems. |
 | 25 Jan · 3               | Interpret benchmark results, then use the final 15 minutes to introduce Challenge and show what teams can carry from A into B. | Teams finish A’s baseline while staff assign reviewers and arrange the Zoom presentations.                                  |
-| 1 Feb · 4                | On **Zoom**, teams present their baselines and discuss which architectural decisions could explain the results.                | Teams audit an assigned frozen A and begin a fresh build B with one small-model agent.                                      |
+| 1 Feb · 4                | On **Zoom**, teams present their baselines and discuss which architectural decisions could explain the results.                | Teams review an assigned frozen A and begin a fresh build B with one small-model agent.                                     |
 | 8 Feb · 5                | Revisit an Establish prediction and examine a development bottleneck the teams encountered.                                    | Staff return A feedback in time for teams to use it on B.                                                                   |
 | 15 Feb · 6               | Benchmark the two frozen A builds, then use the final 15 minutes to introduce Compare with a worked fleet handoff.             | Teams check an agent’s explanation against the peer code, relate the finding to B and run B’s pressure and recovery checks. |
 | 22 Feb · Assessment week | No lecture.                                                                                                                    | Teams can submit B early if they wish.                                                                                      |
 | 1 Mar · 7                | On **Zoom**, teams present an A–B difference and discuss what evidence could distinguish competing explanations.               | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
 | 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                                            | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
-| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                                  | Reviewers audit C and students can include the closing reflection in their private portfolios.                              |
-| 22 Mar · Compare session | Teams present their final comparison on Zoom with the TAs after the peer audit.                                                | Teams submit final technical evidence and students submit private portfolios by 23:59.                                      |
+| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                                  | Reviewers review C and students can include the closing reflection in their private portfolios.                             |
+| 22 Mar · Compare session | Teams present their final comparison on Zoom with the TAs after the peer review.                                               | Teams submit final technical evidence and students submit private portfolios by 23:59.                                      |
 
 Keep the assessment week free of course deadlines.
 
@@ -96,7 +96,7 @@ Assign five teams to each TA, giving each team 14 minutes in the 70-minute break
 With fewer teams, distribute them evenly across the four rooms.
 The lecturer hosts the main room and leads the debrief using examples the TAs bring back from their rooms. [Presentation timetable and TA prompts](../lecture_plan.md#project-presentations)
 
-Before Lecture 6, check that each team can reopen the Establish submission it audited in early February and run its own frozen A alongside it.
+Before Lecture 6, check that each team can reopen the Establish submission it reviewed in early February and run its own frozen A alongside it.
 Have another frozen build or a runnable staff reference ready for blocked access.
 This comparison uses released Establish work while teams are still building B. [Challenge activity](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation)
 
@@ -112,7 +112,7 @@ By **19 February**, prepare the matched traces and test one simple deployment ro
 Check that students can use a compact run log to explain a fleet failure and can analyze the supplied traces with the published instructions. [Course workload](../course_plan.md#workload) · [Compare brief](../specifications/03_compare.md#what-to-do-and-submit)
 
 During Lecture 9, ask “What is scalability to you?” a second time and collect the new word cloud before revealing January's.
-Teams can draw on the discussion and subsequent audit when they present Compare on 22 March.
+Teams can draw on the discussion and subsequent review when they present Compare on 22 March.
 
 After Lecture 9, offer the opening cache question as a private diary prompt for the Compare portfolio.
 Students first record whether they would keep the cache and what they would measure.
@@ -140,8 +140,9 @@ If we decide to make deployment of a team's own project optional, first identify
 
 Use the [spring deliverables and deadlines](../specifications/spring_2027_deadlines.md) when setting up the MyCourses assignments.
 Staff aim to return Establish feedback by **Fri 12 Feb**, Challenge by **Fri 12 Mar** and Compare by **Fri 2 Apr**.
-After each freeze, staff give the assigned reviewers the frozen source and change probe.
-Once the audit window closes, staff open the technical work for class browsing.
+After each freeze, staff give the assigned reviewers the frozen source.
+Teams choose a decision from their own ADRs to investigate.
+Once the review window closes, staff open the technical work for class browsing.
 The team links its response and final evidence to the frozen submission in MyCourses.
 Each student submits their diary selections and self- and peer-assessment in the private MyCourses portfolio assignment for that phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)
 
@@ -163,8 +164,8 @@ If teams struggle to explain what their measurements support, show an example fr
 Mark the evidence against the rubric first.
 For each student, use the [spring late-submission rule](../specifications/spring_2027_deadlines.md#late-submissions) and the due time that applies to them, including any approved extension.
 Show the capped phase deduction as a separate line in their MyCourses grade breakdown.
-If a team misses the source freeze, staff should give its reviewers another frozen submission or adjust their audit deadline.
-Give authors time to respond if their reviewers return an audit late.
+If a team misses the source freeze, staff should give its reviewers another frozen submission or adjust their review deadline.
+Give authors time to respond if their reviewers return a review late.
 
 ## Compare presentation guidance for students
 
@@ -178,7 +179,7 @@ Choose the questions that best tell your team's story and take them in whatever 
   You might revisit a change that was easy in one build and difficult in another, or a fleet handoff that needed someone to intervene.
 - Which measurement, failure or piece of feedback most influenced your thinking?
   Show it and explain what you think it tells you.
-- Did a question in the final lecture or a peer auditor's finding give you a different interpretation of your results?
+- Did a question in the final lecture or a peer reviewer's finding give you a different interpretation of your results?
 - If you had to maintain the tracker next term, which implementation would you choose and how would you develop it?
   What would change your mind?
 

@@ -41,6 +41,9 @@ Reviewers begin at each phase’s evidence index, which links the team’s recor
 Teams choose their application stack in Establish and can replace the supplied Node implementation.
 Teams add an authorship note to the evidence index, and each student includes one in their private phase portfolio.
 The scoring criteria and point allocations carry forward from `2026-12-v7`.
+Edition `2026-12-v9` replaces the timed change task with a peer review based on one of the reviewing team’s own ADRs.
+A trial change is optional.
+The scoring rules carry forward from `2026-12-v8`.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

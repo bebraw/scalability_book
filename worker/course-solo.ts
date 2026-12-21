@@ -6,6 +6,7 @@ import type {
   Submission,
 } from "../shared/course.ts";
 import { soloGroup, type SoloReview } from "../shared/course-solo.ts";
+import { usesPeerReview } from "../shared/course-requirements.ts";
 import { obj, requireThat, text, Problem } from "./course-validation.ts";
 
 export function parseSoloReview(
@@ -61,7 +62,7 @@ export function parseSoloReview(
   ) as Envelope<Submission> | undefined;
   requireThat(
     !commit || source?.value.commit.toLowerCase() !== commit,
-    "The solo audit must inspect a different implementation.",
+    "The solo review must inspect a different implementation.",
   );
   const nextReference = {
     repository,
@@ -76,7 +77,7 @@ export function parseSoloReview(
       reference.probe,
       "Released change probe and audit tool policy",
       4000,
-      !assignedGroup,
+      !assignedGroup && !usesPeerReview(course),
     ),
   };
   const previous = records.find(
@@ -93,11 +94,11 @@ export function parseSoloReview(
     "The reference assignment is retained once the student's implementation freezes.",
     409,
   );
-  const report = text(data.report, "Incoming independent audit", 10000);
+  const report = text(data.report, "Incoming independent review", 10000);
   const reviewer = text(data.reviewer, "Independent human reviewer", 200, true);
   requireThat(
     !report || source?.value.frozenRevision,
-    "Freeze the student's implementation before recording its independent audit.",
+    "Freeze the student's implementation before recording its independent review.",
     409,
   );
   return {

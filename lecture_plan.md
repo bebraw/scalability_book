@@ -40,8 +40,8 @@ Before each phase begins, complete the [course environment sheet](specifications
 Establish uses a large-model single agent, Challenge a small-model single agent, and Compare a declared fleet that may use small models, large models, or a mixture.
 Both single-agent models may be department-hosted; frame size and hosting separately, and keep supplied matched small-model trace analysis and any optional live probe distinct from an optional model-assignment comparison.
 Implementation A is submitted before Lecture 4, B before Lecture 7, and C before Lecture 9.
-Schedule the bounded cross-team audit after each source freeze within the existing project allocation.
-Teams can use findings from the final discussion and peer audit when they present Compare on 22 March.
+Schedule the peer review after each source freeze within the existing project allocation.
+Teams can use findings from the final discussion and peer review when they present Compare on 22 March.
 
 ## Lecture sequence
 
@@ -241,7 +241,7 @@ Revisit open questions in Lecture 5.
 **Monday 8 February 2027**
 
 Open the discussion by asking students to find one expectation they recorded during Establish in a diary entry or project decision.
-Ask them to recall why they thought so and set that expectation beside one thing they have since observed in their own work, an audit or another team's demonstration.
+Ask them to recall why they thought so and set that expectation beside one thing they have since observed in their own work, a review or another team's demonstration.
 For example, a student might have expected setup to slow a newcomer down, then watched a reviewer start the app in a minute and spend twenty finding where a work item is saved.
 In their usual diary entry, students explain how that observation supports or changes their expectation and what they will do or check in implementation B.
 If the evidence leaves the question open, identify the observation that would help settle it.
@@ -251,15 +251,15 @@ Trace the chapter’s filter change together.
 A reviewer spends twelve minutes recreating an old event to check whether the feed still shows it with the filter off.
 What slowed the reviewer down?
 What would they miss if they skipped that check?
-Have teams use their audit records to identify one place where work stalled and propose a change.
+Have teams use their review records to identify one place where work stalled and propose a change.
 Ask what observation would show that the next reviewer could make progress sooner while still catching the same failure.
 
 ### 6. Assumptions under pressure
 
 **Monday 15 February 2027**
 
-Have teams reopen the frozen Establish build they audited and their own frozen A.
-Outside the timed audit probe, benchmark one common operation on both.
+Have teams reopen the frozen Establish build they reviewed and their own frozen A.
+In this separate activity, benchmark one common operation on both.
 Ask teams to use an approved agent to trace the request in the unfamiliar code, then show how they checked the explanation.
 If a team lacks a runnable peer build, arrange another frozen submission or a staff reference.
 
@@ -324,7 +324,7 @@ Negative or unresolved interventions are worth discussing when the baseline, cha
 **Monday 15 March 2027**
 
 Ask teams to pair up and compare one decision each would make if it had to maintain the tracker next term.
-Each team can use a result, trace or audit finding it already has.
+Each team can use a result, trace or review finding it already has.
 What did the team observe, and what else could explain it?
 What change in load, staffing or review effort might reverse its choice?
 
@@ -351,7 +351,7 @@ They can also choose an idea from the discussion for their portfolio.
 ## 10. Compare presentations on Zoom
 
 **Monday 22 March, 10:15–12:00 Helsinki time.** Teams present Compare on Zoom with the TAs. [Session guide](slides/session-10-compare.md)
-Use the final evidence index to show a decision and discuss what the peer audit changed.
+Use the final evidence index to show a decision and discuss what the peer review changed.
 Teams choose their own topics and order.
 The [presentation prompts](docs/spring-2027-course-plan.md#compare-presentation-guidance-for-students) offer starting points.
 
@@ -374,7 +374,7 @@ Each TA hears five presentations in the 70-minute breakout block.
 Each team has six minutes to show its work, seven for questions and one for the handover, for a total of 14 minutes.
 Rooms with fewer teams can use the remaining time to compare results.
 
-During the audit window, teams screen-share the evidence they chose.
+During the review window, teams screen-share the evidence they chose.
 Staff share frozen submissions with assigned reviewers and open the technical work for class browsing after the window closes. [Class browsing](specifications/00_introduction.md#browse-other-groups-submissions)
 
 ## Shared engineering sessions

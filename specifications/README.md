@@ -15,11 +15,11 @@ The [assessment rubric](grading.md) defines the project, participation, learning
 Begin with the project introduction, then use the current phase brief alongside the common specification.
 Each phase opens with a question and identifies the work to link from its evidence index.
 Use the [project procedures](project_procedures.md) for shared sessions, setup, measurement, reuse, submission and independent review.
-The [pressure record](project_procedures.md#pressure-record-template) and [friction report](project_procedures.md#friction-report) fit into the existing evidence index and audit submission.
+Link the [pressure record](project_procedures.md#pressure-record-template) and [peer reviews](project_procedures.md#review-another-team-s-application) from the phase evidence index.
 Compare includes analysis of the supplied matched traces.
 Teams choosing to run their own comparisons or import a trace can use the [optional experiments](project_procedures.md#optional-compare-experiments).
 Every phase includes an engineering session: rotating responsibilities for groups, or explicit solo passes and an instructor discussion for the [approved solo route](00_introduction.md#approved-solo-route).
-The phase briefs describe the solo equivalents, including independent audits.
+The phase briefs describe the solo equivalents, including independent reviews.
 The rubric gives the points and passing requirements.
 
 ## How chapter artifacts become submissions
@@ -31,7 +31,7 @@ One clearly structured evidence document may satisfy several checkpoints when it
 | Phase     | Chapter checkpoints                                                                                                                                                                     | Where they are submitted                                                                                                                       |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | Establish | Two bounded scalability claims; project harness and representative AI-use record; measurement and observation baseline                                                                  | Common bundle plus the Establish ownership card and large-model workflow reflection                                                            |
-| Challenge | Architecture hypothesis and ownership card; both audits and one evidenced friction finding; primary pressure, bounded correctness or recovery case and Little's Law check               | Common bundle plus one evidenced A–B difference and the [benchmark of an unfamiliar A](02_challenge.md#benchmark-an-unfamiliar-implementation) |
+| Challenge | Architecture hypothesis and ownership card; both reviews and one evidenced friction finding; primary pressure, bounded correctness or recovery case and Little's Law check              | Common bundle plus one evidenced A–B difference and the [benchmark of an unfamiliar A](02_challenge.md#benchmark-an-unfamiliar-implementation) |
 | Compare   | Fleet handoff, checked correction, measured B–C comparison and supplied trace activity; three-way scaling comparison, application model, tested response, deployment and final decision | Common bundle plus the Compare fleet evidence and final A-B-C package                                                                          |
 
 Trace import, a student-run matched pair and additional pressure scenarios are optional; the required path supports full credit.

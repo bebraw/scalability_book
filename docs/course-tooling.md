@@ -71,9 +71,11 @@ The local source must have its own full Git revision; the parent book revision d
 Archive that frozen commit without `.git`, databases, caches, secrets or generated benchmark evidence, then unpack and validate it in a clean directory.
 Keep an instructor-controlled backup of the private source and release packages.
 
-Keep each phase's prompt outside the source archive and give the student only the current package and prompt when its audit window opens.
-Do not merge disposable audit-probe solutions into the frozen reference.
-Using one codebase for multiple audits creates familiarity, which belongs in the audit record and comparison limitations.
+Give the student the frozen package when the review window opens.
+From `2026-12-v9`, students choose one of their own ADRs.
+Only earlier editions use a separate phase prompt.
+Keep the reference frozen even if students try changes in their copies.
+Repeated use of the same reference can affect how easily students find their way around it.
 
 ## Matched-experiment preparation
 

@@ -103,10 +103,10 @@ test("instructor manages a run; student submits privately; rubric grading and re
       .click();
     const schedule = page.locator('form[data-form="schedule"]');
     await schedule
-      .getByRole("button", { name: "Fill circular audit assignments" })
+      .getByRole("button", { name: "Fill circular review assignments" })
       .click();
     await expect(
-      schedule.getByLabel("Audit assignments:", { exact: false }),
+      schedule.getByLabel("Review assignments:", { exact: false }),
     ).toHaveValue("group-01 > group-02\ngroup-02 > group-01");
     await schedule
       .getByLabel("Reason for change")
@@ -213,7 +213,7 @@ test("instructor manages a run; student submits privately; rubric grading and re
     .getByRole("button", { name: "Class submissions", exact: true })
     .click();
   await expect(student.locator("[data-course-content]")).toContainText(
-    "Class access opens after the audit window closes",
+    "Class access opens after the review window closes",
   );
   const otherContext = await browser.newContext({
     extraHTTPHeaders: { "x-course-test-user": "3" },

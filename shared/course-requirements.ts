@@ -5,7 +5,8 @@ import {
   type Phase,
 } from "./course.ts";
 
-export const requirementVersion = "2026-12-v8";
+const peerReviewVersion = "2026-12-v9";
+export const requirementVersion = peerReviewVersion;
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -483,6 +484,27 @@ const starterChecklist = {
     ),
   },
 } as const;
+function peerReviewEntry(item: RequirementEntry): RequirementEntry {
+  if (item.id === "audit-response")
+    return {
+      ...item,
+      title: "Peer reviews and author response",
+      anchor: "review-another-team-s-application",
+      detail:
+        "Link your comparison of one of your own ADRs with the frozen build, the evidence behind it and what you learned. Link the review you received and your response. Keep individual assessment private.",
+    };
+  return { ...item, detail: item.detail.replaceAll("audit", "review") };
+}
+const peerReviewChecklist = {
+  ...starterChecklist,
+  adrReview: true,
+  common: starterChecklist.common.map(peerReviewEntry),
+  phases: {
+    establish: starterChecklist.phases.establish.map(peerReviewEntry),
+    challenge: starterChecklist.phases.challenge.map(peerReviewEntry),
+    compare: starterChecklist.phases.compare.map(peerReviewEntry),
+  },
+};
 export const requirementEditions = {
   "2026-10-v2": octoberChecklist,
   "2026-11-v1": octoberChecklist,
@@ -494,9 +516,13 @@ export const requirementEditions = {
   "2026-12-v5": phaseBriefChecklist,
   "2026-12-v6": compareCoreChecklist,
   "2026-12-v7": compareCoreChecklist,
-  [requirementVersion]: starterChecklist,
+  "2026-12-v8": starterChecklist,
+  [peerReviewVersion]: peerReviewChecklist,
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
+export function usesPeerReview(course: RunEdition) {
+  return "adrReview" in requirementsFor(course);
+}
 export function requirementsFor(course: RunEdition) {
   const version =
     course.requirements ??

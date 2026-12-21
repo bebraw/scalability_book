@@ -1,7 +1,7 @@
 # Reproducible development environments
 
 Use this appendix when setup failures, hidden host state, inconsistent resource limits, or environmental drift make a project difficult to run or evaluate.
-The [Friction chapter](/chapters/friction/) keeps the essential project rule—declare the supported environment and test it from a fresh checkout—while this appendix develops the distinctions and audit procedure in depth.
+The [Friction chapter](/chapters/friction/) keeps the essential project rule—declare the supported environment and test it from a fresh checkout—while this appendix develops the distinctions and setup procedure in depth.
 The [browser measurement procedures](#reproduce-browser-measurements) support the measurement principles introduced in the [Benchmarking chapter](/chapters/benchmarking/).
 
 ## Treat the environment as a versioned input
@@ -34,8 +34,7 @@ Name host kernels, hardware, networks, mutable service data, and external APIs t
 Mutable downloads still need a lock, checksum, digest, or explicit freshness policy.
 Strict pins need an update and security-review policy; reproducibility should not turn an old dependency into an invisible permanent dependency.
 
-Use the existing cross-team audit as the test.
-Run it as follows:
+If setup is the decision you want to explore in your peer review, you can test it as follows:
 
 1. Start from a fresh checkout on another supported machine or container.
    Remove project caches, generated files, and project-owned service state from the starting conditions.

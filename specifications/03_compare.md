@@ -10,7 +10,7 @@ Freeze and submit C before lecture 9.
 
 Answer the four questions below in the starter’s Compare evidence index.
 Link the frozen A and B records, C's revision and the [common evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase).
-Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) for your source, audits, response and private individual portfolio.
+Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) for your source, reviews, response and private individual portfolio.
 
 ## What did the fleet build?
 
@@ -105,7 +105,7 @@ A second debugging finding or a formal model of the development workflow is opti
 
 On the [approved solo route](00_introduction.md#approved-solo-route), you supervise the fleet and record your own integration and review time.
 Use the instructor discussion to defend your prediction and check of the scaling response and its new failure mode.
-Follow the [solo audit arrangements](project_procedures.md#solo-audit-arrangements).
+Follow the [solo review arrangements](project_procedures.md#solo-review-arrangements).
 
 ---
 

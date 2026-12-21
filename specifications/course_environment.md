@@ -81,20 +81,20 @@ State the actual submission route separately from note-taking tools and the assi
 | Detail         | Required course-run decision                                                                                                                                                                  |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Groups         | Registration location, group identifiers and membership, formation deadline, and route for membership changes.                                                                                |
-| Submissions    | Locations and deadlines for the frozen implementation, audit report, completed evidence bundle, and private individual portfolio; late-work and correction rules.                             |
-| Class browsing | Assigned-auditor access after the implementation deadline, course-only submission index opening after the audit window, source and evidence access, and handling of approved exceptions.      |
-| Audits         | Assigned auditing groups, setup and probe time boxes, common tool policy, report destination, and fallback for missing reports or access.                                                     |
+| Submissions    | Locations and deadlines for the frozen implementation, review report, completed evidence bundle, and private individual portfolio; late-work and correction rules.                            |
+| Class browsing | Assigned-reviewer access after the implementation deadline, course-only submission index opening after the review window, source and evidence access, and handling of approved exceptions.    |
+| Peer reviews   | Reviewer assignments, common tool policy, report destination, and fallback for missing reports or access.                                                                                     |
 | Assessment     | Published rubric version, feedback timing, group and individual score breakdowns, lectures with diary entries, project minimum, total and passing-status calculation, and correction history. |
 
 Keep the class browsing index focused on technical submissions.
 Give teaching staff access to the private records needed for assessment and each student access to their own results.
 Publish the live and remote participation paths and the completion and correction arrangements for [mandatory individual work](grading.md#mandatory-individual-work).
 Record approved changes to an individual requirement alongside any points adjustment.
-For the [Challenge peer benchmark](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation), identify the frozen Establish build each team may inspect after the audit closes and the approved coding-agent setup for reading that source.
+For the [Challenge peer benchmark](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation), identify the frozen Establish build each team may inspect after the review closes and the approved coding-agent setup for reading that source.
 Have a runnable substitute ready for a team facing an access or setup problem.
-For an approved solo route, publish the phase workload/schedule, instructor discussion arrangements, independent human reviewer and outgoing audit arrangements before work begins.
-Announce whether the student will audit another group or a frozen reference, along with the access and timing rules.
-Release the assigned source or reference and bounded change probe only after the student's implementation is frozen and the audit window opens.
+For an approved solo route, publish the phase workload/schedule, instructor discussion arrangements, independent human reviewer and outgoing review arrangements before work begins.
+Announce whether the student will review another group or a frozen reference, along with the access and timing rules.
+Release the assigned source or reference only after the student's implementation is frozen and the review window opens.
 Keep model access and budgets supported for the solo student, and distinguish a check-in from an announced equivalent lecture activity.
 Before launch, test the access paths as an author, a classmate, and an instructor, including access to a frozen source revision.
 

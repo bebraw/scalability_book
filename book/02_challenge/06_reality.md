@@ -433,7 +433,7 @@ Were arrivals and completions balanced enough for the comparison?
 In your pressure record, propose one response to a limit you found and explain what you would now have to monitor or recover.
 
 **How does another team’s tracker behave under the same workload as yours?**
-After the Establish audit closes, revisit your frozen A and the frozen A you audited.
+After the Establish review closes, revisit your frozen A and the frozen A you reviewed.
 Use separate checkouts and keep both codebases out of your fresh B implementation.
 If the assigned build is unavailable or cannot run, record the blocker and ask staff for another frozen build or a runnable reference.
 

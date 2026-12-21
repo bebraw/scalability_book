@@ -65,7 +65,7 @@ Use Node 24 or later. Unpack this archive, run npm ci --ignore-scripts --offline
 then npm test and npm run demo. No third-party dependencies or secrets are needed.
 The demo prints one item in doing with history [todo, doing] and counts 0/1/0.
 
-This small controlled fixture exercises source download and audit reproduction.
+This small controlled fixture exercises source download and peer review.
 It implements transitions and summary only: HTTP access, persistence, load tests,
 deployment, fleet integration and complete project requirements are missing.
 Simulation assessments are authored examples of grading outcomes, not a quality
@@ -103,15 +103,13 @@ export function simulationRoster(size: "compact" | "larger") {
   });
 }
 export const rehearsalAudit = `Synthetic rehearsal observations, not measured benchmark results.
-Prior inspection: README and package scripts only; no implementation inspection before the timer.
-Tools: terminal, Node 24 and a text editor; no agent used in the cold-read exercise.
+Our ADR keeps state definitions together so new states appear in every summary.
 Setup: unpacked the supplied archive; offline npm ci completed without dependencies.
 Validation: both transition/history and summary checks passed; demo counts were 0/1/0.
-Illustrative timer log: setup 4 minutes; find transition owner 3; change probe 5; validate 2.
-Change probe: identify the transition guard and propose a blocked state; no change was merged.
 Finding: transition ownership is concentrated in advance(), but states are duplicated in summary().
+We would keep our decision: adding a blocked state here would require checking both functions.
 Limit: no HTTP, restart persistence, concurrency or scalability evidence is present in this tiny fixture.
 Suggested response: put state definitions in one place and collect a comparable load run in the actual project.`;
 export const rehearsalEvidence = `Rehearsal evidence index: README.md owns setup and limits; app.test.mjs owns transition/history and summary checks; app.mjs owns the reproducible demo.
-The authored audit identified duplicated state definitions. We agree and would centralize them before adding a blocked state; that change is not included in the frozen snapshot.
+The peer review identified duplicated state definitions. We agree and would centralize them before adding a blocked state; that change is not included in the frozen snapshot.
 No timing, load or deployment claim is supported by this fixture. Simulation scores illustrate course outcomes and are not inferred from this small archive.`;

@@ -48,7 +48,7 @@ Carry forward [written lessons and specifications](/project/procedures/#start-ea
 The two comparisons in this phase answer different questions.
 
 **Your A and another team’s A: what can you learn from an unfamiliar design?**
-After the Establish audit closes, [benchmark one operation](/project/challenge/#benchmark-an-unfamiliar-implementation) on your frozen A and the frozen A you audited.
+After the Establish review closes, [benchmark one operation](/project/challenge/#benchmark-an-unfamiliar-implementation) on your frozen A and the frozen A you reviewed.
 Use the same data, workload and time window.
 In a separate checkout and agent session, ask the agent to explain a result you observed in the unfamiliar build.
 Check its explanation against the code, a log or another run.

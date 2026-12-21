@@ -11,8 +11,23 @@ import {
   checklistEntries,
   requirementVersion,
   requirementsFor,
+  usesPeerReview,
 } from "../shared/course-requirements.ts";
 import { renderMarkdown } from "../scripts/lib/markdown.ts";
+
+test("ADR reviews start with v9 and preserve the v8 timed task", () => {
+  const previous = { requirements: "2026-12-v8" };
+  const current = { requirements: "2026-12-v9" };
+  assert.equal(usesPeerReview(previous), false);
+  assert.equal(usesPeerReview(current), true);
+  const review = (course: typeof current) =>
+    checklistEntries(course, "establish").find(
+      (item) => item.id === "audit-response",
+    )!;
+  assert.match(review(previous).detail, /probe times/);
+  assert.match(review(current).detail, /own ADRs/);
+  assert.doesNotMatch(review(current).detail, /probe|timing/);
+});
 
 test("run checklists link every entry to its pinned owner and reject unsupported editions", async () => {
   const editions = await readRequirementEditions(process.cwd());
@@ -29,6 +44,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v5",
       "2026-12-v6",
       "2026-12-v7",
+      "2026-12-v8",
       requirementVersion,
     ],
   );

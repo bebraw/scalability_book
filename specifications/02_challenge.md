@@ -27,7 +27,7 @@ Update the relevant specifications and decision log with what B's evidence suppo
 
 Repeat the common acceptance checks and [baseline workload](project_procedures.md#shared-baseline-workload) with A's units and measurement boundary.
 Keep failed attempts.
-Audit an assigned frozen build, respond to the independent audit of yours, and submit your individual portfolio privately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
+Review an assigned frozen build, respond to the independent review of yours, and submit your individual portfolio privately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
 
 ::label[repeat-the-evidence-collection]
 
@@ -49,7 +49,7 @@ Propose one response to a limit or failed assumption and name the new correctnes
 
 ### Benchmark an unfamiliar implementation
 
-For Chapter 6, compare **your frozen A with the frozen A you audited** after the Establish audit closes.
+For Chapter 6, compare **your frozen A with the frozen A you reviewed** after the Establish review closes.
 If that build is unavailable or blocked, ask staff for a runnable unfamiliar reference.
 
 1. Benchmark one shared operation on both A revisions with matched data, workload and measurement window.
@@ -71,7 +71,7 @@ Consider the team’s experience with A and any differences in stack, environmen
 ## Solo route
 
 Use the [approved solo session](project_procedures.md#shared-engineering-sessions) to predict, challenge and check your assumption, then discuss the result with the instructor.
-Follow the [solo audit arrangements](project_procedures.md#solo-audit-arrangements) and account for your own growing familiarity and review effort in the comparison.
+Follow the [solo review arrangements](project_procedures.md#solo-review-arrangements) and account for your own growing familiarity and review effort in the comparison.
 
 ---
 

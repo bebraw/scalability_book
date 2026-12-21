@@ -136,7 +136,7 @@ chapter: Challenge
 next: l06-slide-06
 ```
 
-Open your frozen Establish build and the frozen A your team audited.
+Open your frozen Establish build and the frozen A your team reviewed.
 Try one operation on both, such as reading a workspace summary.
 
 - **Measure.** Match the data, load and measurement boundary.

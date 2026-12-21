@@ -235,15 +235,15 @@ export const bookConcepts: Concept[] = [
     "change-probe",
     "Maintainability assessment",
     "Evidence",
-    "An assessment of the effort and effectiveness of understanding, changing, and validating software. This course gathers evidence through a bounded change task performed by an unfamiliar maintainer.",
-    "Declare the starting version, task, auditor familiarity, completion criteria, and effort boundary. One probe does not represent all future maintenance.",
+    "An assessment of the effort and effectiveness of understanding, changing, and validating software.",
+    "Identify the starting version, the change and the maintainer’s familiarity with the code. Distinguish work you tried from work you expect a change to require.",
     "Ask another team to add one event filter. Record where they looked, what contracts they changed, validation effort, and the accepted result.",
     "A system with passing behavior tests is necessarily easy to change. Navigability and the next-change cost need separate evidence.",
     [
       [
-        "Project: change-probe protocol",
-        "/project/procedures/#change-probe-protocol",
-        "Bound the audit and preserve comparable evidence.",
+        "Project: peer review",
+        "/project/procedures/#review-another-team-s-application",
+        "Compare one architectural decision across two implementations.",
       ],
       [
         "Architecture: assess a repair",
@@ -252,7 +252,7 @@ export const bookConcepts: Concept[] = [
       ],
     ],
     {
-      note: "Change probe names this course's task-based maintainability assessment protocol. One task supplies evidence about that change under the recorded conditions; it is not a complete maintainability assessment or a standardized score.",
+      note: "Trying a small change can reveal maintenance costs. The result applies to that task under the conditions you observed.",
     },
   ),
   concept(

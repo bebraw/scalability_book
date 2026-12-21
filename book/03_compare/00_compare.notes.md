@@ -33,8 +33,8 @@ Preserve a negative result when it is informative instead of spending the remain
 - Frame the third implementation as a fresh build from the common brief.
   The fleet may receive the permitted shared specification, tests, examples, and evidence template, but should not begin by copying either earlier implementation.
 - Make cross-build analysis a first-class output: what differed in architecture, completeness, defects, elapsed time, active human time, resource use, and review burden, and which explanations are supported by evidence?
-- Preserve the bounded cross-team audit after the fleet build.
-  Its coordination-friction findings should be comparable with the earlier audits.
+- Preserve the peer review after the fleet build.
+  Consider how differences in the chosen decisions limit comparisons across reviews.
 - Offer a self-observation extension: students may transform the fleet run into activity data and load it into implementation C.
   The application becomes a trace-based agent workflow debugger that can expose delegation, task state, failures, retries, handoffs, validation, and human intervention.
 - Keep the optional integration deliberately small.

@@ -173,7 +173,7 @@ Use the starter’s `projects/<phase>/evidence/index.md` as the entry point for 
 Identify your group, phase and frozen revision there.
 Keep its reporting sections, link each required result once and identify any gaps.
 Linked evidence may use any readable format.
-Freeze the source, setup and initial evidence first, then link the independent audit and your response by the final evidence deadline.
+Freeze the source, setup and initial evidence first, then link the independent review and your response by the final evidence deadline.
 In Compare, link the earlier A and B submissions.
 Submit private individual portfolios separately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
 
@@ -223,7 +223,7 @@ Describe a resource proxy in its own units, such as CPU time or peak memory.
 Link the ownership card, diagram, architecture note, specification and decision log for this revision.
 Include your pressure record.
 Identify one place where development slowed, the observation that revealed it, what you tried and the result, or a justified next step.
-A test failure or an audit finding can supply that evidence.
+A test failure or a review finding can supply that evidence.
 Distinguish your observations from your explanation and keep unsuccessful changes visible.
 
 ### Package the source
@@ -236,41 +236,34 @@ Explain any vendored or generated file needed for the supported setup.
 Inspect the contents, unpack into a clean directory, and follow your own setup and validation instructions before submission.
 Staff retain the archive with its size and SHA-256 digest.
 
-## Audit another build
+## Review another team’s application
 
-Each phase, your group audits an assigned frozen revision and receives an independent audit of its own.
-Use the same tool policy across phases and, where possible, the same auditors.
-Record changes in tools or reviewers and any prior exposure.
+Each phase, your team reviews another team’s frozen revision and receives a review of its own.
+Work independently of the authors using the tools permitted for peer review.
 
-### Change-probe protocol
+1. **Run it.** Follow the authors’ instructions in a fresh checkout.
+   If you get stuck, explain where and continue with what you can inspect.
+2. **Compare decisions.** Choose one of your own architecture decision records (ADRs).
+   How did the other team solve the same problem?
+   Which assumptions do you share, and where do they differ?
+3. **Explore a change.** What would it take to apply your approach in their application?
+   If you chose similar solutions, consider how each would handle a change in one assumption.
+   Try a small change in your copy if it helps.
+4. **Reflect.** Would you make the same decision again?
+   Why?
 
-1. Follow the submitted setup instructions in a disposable checkout.
-   Time setup separately.
-   Run the documented validation command, try part of the [common walkthrough](00_common_project.md#show-one-item-from-start-to-finish) and locate the code responsible for one behavior.
-2. The instructor releases a small change after submission.
-   Start the group's **30-minute** clock once you have both the prompt and a running checkout.
-   Use the submitted material and permitted tools, without coaching from the authors.
-   Identify the affected code, try the change, run relevant checks and add a focused test if time permits.
-3. Stop when time expires and report how far you got.
-   If setup prevented a runnable checkout, record **not attempted because setup blocked it**.
+Share a short review with the authors and submit it with a link to the frozen revision.
+Support your observations with evidence, such as a test, a code example or a setup error.
+If the comparison changes your thinking, add a follow-up to your ADR so readers can still see the original reasoning.
 
-### Friction report
+When you receive feedback, explain what you learned and what, if anything, you would change.
+Link the review and your response from your phase evidence index.
 
-Use these prompts in the existing audit submission.
+### Solo review arrangements
 
-- **Conditions.** Identify the phase, frozen revision, group or reference, reviewers, tools and prior exposure.
-- **Setup and change.** Give the setup time and outcome, time to locate the affected code, and probe time and outcome (complete, partial, blocked or not attempted).
-- **Evidence.** Link any patch or diff, note affected boundaries or duplicated changes, and record commands, results, regressions and outstanding acceptance checks.
-- **First difficulty.** Describe where progress slowed, which assumption or documentation gap surfaced, and what remains uncertain.
-
-Return the report to the authors and instructors.
-Authors link the original report and their response in the final evidence stage.
-
-### Solo audit arrangements
-
-On the approved solo route, an assigned human independently audits your frozen revision each phase.
-You audit another group or a separate frozen reference supplied when the audit opens, under the same protocol.
-Identify the reference and prior exposure in comparisons, and link your outgoing review evidence in your private portfolio.
+On the approved solo route, an independent reviewer examines your frozen revision.
+Follow the same steps with another team’s build or the supplied frozen reference.
+Link your outgoing review in your private portfolio.
 
 ## Optional Compare experiments
 

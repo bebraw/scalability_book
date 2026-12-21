@@ -196,11 +196,11 @@ next: l09-slide-09
 ```
 
 C’s source was due before class.
-Once you receive the independent audit, add the report and your response to your team’s evidence index.
+Once you receive the independent review, add the report and your response to your team’s evidence index.
 
 | Evidence index         | What to link                                                                                                    |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Implementation         | Frozen C revision, common checks, engineering session, audit and response, A and B records                      |
+| Implementation         | Frozen C revision, common checks, engineering session, review and response, A and B records                     |
 | Fleet                  | Handoff, checked correction, human acceptance, measured B–C comparison, supplied trace activity                 |
 | Scaling and deployment | Application model, scaling change, before/after results, new failure or recovery check, deployed workload rerun |
 | Decision               | A–B–C matrix, target architecture, trade-offs, owner, when to revisit                                           |
@@ -242,7 +242,7 @@ Present live on Zoom with the TAs on **Monday 22 March, 10\:15–12\:00 Helsinki
 Choose the questions that fit your experience, in any order.
 
 - Which measurement or failure made you rethink a decision?
-- Did another team’s question or an audit finding change your interpretation?
+- Did another team’s question or a review finding change your interpretation?
 - Which build would you maintain, and what would change your mind?
 
 Find the Zoom link and your team’s turn in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).

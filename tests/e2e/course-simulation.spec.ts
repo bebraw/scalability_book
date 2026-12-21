@@ -269,10 +269,10 @@ test("teachers can load both presets, review withdrawal, refresh a stale assessm
   const enrollment = page.locator('form[data-form="enrollment"]');
   await enrollment
     .getByLabel(
-      "Group and audit arrangements after withdrawal (private to staff)",
+      "Group and review arrangements after withdrawal (private to staff)",
     )
     .fill(
-      "PRIVATE rehearsal review: remaining members completed work; retain frozen memberships and existing audit fallbacks",
+      "PRIVATE rehearsal review: remaining members completed work; retain frozen memberships and existing review fallbacks",
     );
   await enrollment
     .getByLabel("Enrollment arrangement reason (private to staff)")

@@ -81,10 +81,10 @@ Open `http://127.0.0.1:3000/admin/courses/` and create a run.
   Add group cards and select their members.
   New identifiers are generated automatically, starting at `group-01`; generated numbers are not reused after removing an unused group.
   Later phases can reuse Establish groups and their identifiers.
-- **Phase administration** edits only the selected phase's deadlines and audit assignments.
+- **Phase administration** edits only the selected phase's deadlines and review assignments.
 - **Course settings** edits the run name and staff access and displays the retained published rubric.
 
-The review queue links students awaiting allocation, missing catch-up plans, withdrawal arrangements and incomplete audit arrangements to the relevant workflow.
+The review queue links students awaiting allocation, missing catch-up plans, withdrawal arrangements and incomplete review arrangements to the relevant workflow.
 Course creation, roster import and group allocation are separate operations.
 Forms and navigation controls pause during a save or course refresh, preventing edits to a form that the response will replace.
 Selecting the current phase preserves the open form and its unsaved values.
@@ -189,8 +189,8 @@ The gradebook shows **Withdrawn**, and CSV exports retain an explicitly marked r
 Withdrawal is separate from a failing grade or an exemption from passing requirements.
 Only active students and groups with active members require current assessments for release; staff cannot create new individual assessments for withdrawn students or project assessments for groups with no active members.
 
-The review queue shows **Review withdrawal for …** until you record the group and audit arrangements with a private reason.
-Review remaining members, later-phase allocations and staff audit fallbacks.
+The review queue shows **Review withdrawal for …** until you record the group and review arrangements with a private reason.
+Review remaining members, later-phase allocations and staff review fallbacks.
 Record the actual group/schedule changes in their respective forms; marking the review complete does not make those changes automatically or block grade release.
 Frozen membership, source and assessment provenance remain intact.
 Correct an unfrozen allocation or approve a smaller continuing group in a later phase when transfer would be impractical.
@@ -240,17 +240,17 @@ Open and publish formation for each later phase when using the focused workflow.
 Reused identifiers, display names and exceptions remain; earlier proposals do not become new invitations.
 Once a submission freezes, change its membership in a later phase to retain original submission and assessment ownership.
 Unfrozen allocations can be corrected by staff with a recorded reason; announced correction dates remain in history.
-Clear audit assignments before removing an unused group.
-Groups with saved submissions, audits or assessments cannot be removed.
+Clear review assignments before removing an unused group.
+Groups with saved submissions, reviews or assessments cannot be removed.
 Approved members can save a short shared working agreement in the student Groups view.
 Agreement revisions use the course store/history, are private to the group and staff, and contribute no rubric points.
 Agreement saves require an existing group, including staff saves; a nonexistent identifier creates neither a record nor history.
 Students can read and edit agreements only for their published allocation.
 If staff removes an unused allocation, its agreement history remains available to staff without granting student access to the absent group.
 Late imports reach the unassigned queue and the [catch-up workflow](#late-arrivals-and-catch-up); departures use the [withdrawal review workflow](#withdrawals-and-reinstatement).
-The audit field uses `group-01 > group-02`.
-Circular matching produces one incoming and one outgoing assignment per group; the instructor can edit it before audits are submitted.
-With only one group or a missing frozen implementation, staff arrange and record a fallback audit.
+The review field uses `group-01 > group-02`.
+Circular matching produces one incoming and one outgoing assignment per group; the instructor can edit it before reviews are submitted.
+With only one group or a missing frozen implementation, staff arrange and record a fallback review.
 
 ## Solo route across all three phases
 
@@ -260,7 +260,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v8` and rubric `2026-11-individual-evidence-v3`.
+New runs use requirements `2026-12-v9` and rubric `2026-11-individual-evidence-v3`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [project introduction](../specifications/00_introduction.md#approved-solo-route) and all three phase briefs describe the work for an allocated exception; the [assessment equivalents below](#solo-assessment-equivalents) guide the individual agreement.
 The common application, three fresh implementations, workload, points and passing minima remain required.
@@ -268,29 +268,29 @@ The common application, three fresh implementations, workload, points and passin
 1. Agree a realistic workload/schedule, supported environments, a human reviewer and a short instructor discussion for each phase.
    In **Groups**, allocate exactly one student, select **Approved solo route**, record instructor approval in the size exception and save/publish the allocation.
    **Reuse Establish groups** retains the solo route for later phases; review and publish each phase normally.
-2. In **Phase administration**, assign the student's outgoing audit to another course group when possible.
-   Otherwise, in **Group submission → Solo route: independent review and reference audit**, supply a legitimate reference repository, full commit hash, setup/validation and a phase-specific change probe with the common tool policy.
+2. In **Phase administration**, assign the student's outgoing review to another course group when possible.
+   Otherwise, in **Group submission → Solo route: independent review and reference review**, supply a legitimate reference repository, full commit hash, and setup/validation instructions.
    Reference fields can remain empty when a course group is assigned.
    Save the human reviewer and arrangement reason before work freezes where practical.
 3. The student freezes source and initial evidence through the usual submission flow.
-   Reference details remain hidden from students until the implementation deadline opens the audit window.
-   Once the student's source freezes, an existing reference assignment is retained; the student cannot audit the same implementation commit.
-4. Conduct the instructor discussion and independent human audit.
-   Record the completed prediction/challenge/check/acceptance discussion and incoming audit in the solo review form.
+   Reference details remain hidden from students until the implementation deadline opens the review window.
+   Once the student's source freezes, an existing reference assignment is retained; the student cannot review the same implementation commit.
+4. Conduct the instructor discussion and independent human review.
+   Record the completed prediction/challenge/check/acceptance discussion and incoming review in the solo review form.
    The report is bound to the student's frozen revision.
-   The student submits their outgoing audit in **Assigned audit**, whether it targets another group or the supplied reference, and answers the incoming findings in final technical evidence.
+   The student submits their outgoing review in **Peer review**, whether it targets another group or the supplied reference, and answers the incoming findings in final technical evidence.
 5. **My portfolio** uses independent implementation review and solo reflection prompts.
    The private assessment uses the four solo equivalents, with the twelve-point assessment maximum and the same diary rule as the group route.
-   Ordinary solo assessment requires the completed discussion and incoming/outgoing audits; incomplete work can be explicitly recorded as missing with zero scores and a reason.
+   Ordinary solo assessment requires the completed discussion and incoming/outgoing reviews; incomplete work can be explicitly recorded as missing with zero scores and a reason.
 6. Assess, release and export through the existing gradebook.
-   A changed solo review or outgoing audit makes both project and individual assessments stale until reassessed, in addition to the ordinary submission/portfolio revision checks.
+   A changed solo review or outgoing review makes both project and individual assessments stale until reassessed, in addition to the ordinary submission/portfolio revision checks.
 
 Solo review arrangements are staff-written records at `/api/courses/:course/solo-review/:phase/:group`.
-Student audit reports use the existing audit API and preserve the supplied reference metadata and commit.
-The student's instructor discussion and portfolio stay private to that student and staff; incoming technical audit reports become available with class technical work after the audit window closes.
+Student review reports use the existing `audit` API and preserve the supplied reference metadata and commit.
+The student's instructor discussion and portfolio stay private to that student and staff; incoming technical review reports become available with class technical work after the review window closes.
 Route changes are blocked after frozen source or review/portfolio evidence exists; choose a different route in a later phase instead of reinterpreting saved work.
 Recorded human-review evidence establishes what staff attested, rather than automatically establishing a completed learning outcome or awarding points.
-The [solo API walkthrough](../tests/course-solo.test.ts) covers all three phases through grade release/export, and [browser checks](../tests/e2e/course-solo.spec.ts) exercise allocation, review, reference audit and portfolio/assessment prompts.
+The [solo API walkthrough](../tests/course-solo.test.ts) covers all three phases through grade release/export, and [browser checks](../tests/e2e/course-solo.spec.ts) exercise allocation, review, reference review and portfolio/assessment prompts.
 
 ### Solo assessment equivalents
 
@@ -299,12 +299,12 @@ For an explicitly allocated exception on the solo rubric edition, agree the foll
 | Criterion                                       | Points | Full-credit evidence                                                                                                                                                    |
 | ----------------------------------------------- | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Evidence-based self-assessment                  |    0–3 | Concrete decisions, completed and missed commitments, learning and next improvement linked to the student's work.                                                       |
-| Useful independent implementation review        |    0–3 | Specific, actionable findings from the outgoing reference or cross-group audit, supported by checks and clear limitations.                                              |
-| Response to feedback and solo reflection        |    0–3 | A considered response to the independent human audit/instructor challenge, one adjustment and a working condition that affected the outcome.                            |
+| Useful independent implementation review        |    0–3 | Specific, actionable findings from the outgoing reference or cross-group review, supported by checks and clear limitations.                                             |
+| Response to feedback and solo reflection        |    0–3 | A considered response to the independent human review/instructor challenge, one adjustment and a working condition that affected the outcome.                           |
 | Reliable contribution and accountable ownership |    0–3 | Instructor judgment against project history, checks, the portfolio and completed discussion shows that the student understands and accepts responsibility for the work. |
 
 The private portfolio's review field holds independent-implementation review evidence rather than invented feedback to teammates.
-The instructor records a completed discussion and incoming independent audit, and the student submits the outgoing audit before ordinary solo assessment.
+The instructor records a completed discussion and incoming independent review, and the student submits the outgoing review before ordinary solo assessment.
 Incomplete work may be explicitly assessed as missing with zero scores and a reason; it does not waive passing requirements.
 A reviewer or agent recommendation is evidence, not an automatic grade.
 
@@ -322,9 +322,11 @@ Historical runs retain their published rubric and requirements.
    Inspect the file listing and reproduce the supported unpack/install/initialize/run/validate path in a clean directory.
    The archive SHA-256, timestamp and registered phase membership are retained.
    The uploader attests that the archive matches the revision; the system does not clone or execute submitted code to verify that claim.
-2. After the implementation deadline, assigned auditors can download the target's frozen archive and inspect setup/evidence.
-   Their report identifies the frozen record revision and records setup time, prior inspection, tools, change-probe timing and findings.
-3. Authors complete the technical evidence index, checklist and audit response by the evidence deadline.
+2. After the implementation deadline, assigned reviewers can download the target's frozen archive and inspect setup/evidence.
+   Reviewers choose one of their own ADRs, compare the two approaches and share a short review with evidence.
+   Trying a change is optional.
+   Staff arrange access; teams can start without a prompt or timer.
+3. Authors complete the technical evidence index, checklist and review response by the evidence deadline.
    Upload final technical attachments using **Attach final technical evidence**, select the files to attach, and save a private evidence draft or submit the completed evidence and response.
    The revision preserves the frozen source, setup, initial evidence, initial checklist and membership.
    Evidence drafts and unattached files remain private to the group and staff; submitted attachments follow the same auditor/class access as the frozen record.
@@ -332,7 +334,7 @@ Historical runs retain their published rubric and requirements.
    Compare selects existing frozen A and B records; the references retain their frozen revision and open a read-only technical view without duplicate archive uploads.
    A source correction remains a separate branch/artifact; staff decide whether a late response or portfolio correction is accepted and record a reason.
    For a permitted late initial archive, staff must enter a reason before uploading and freezing it; a frozen archive cannot be replaced.
-4. Classmates can browse technical submissions after the audit window closes, even while grading remains unfinished.
+4. Classmates can browse technical submissions after the review window closes, even while grading remains unfinished.
    The catalogue excludes portfolios, confidential peer reports, student numbers and scores.
 5. Students submit one private portfolio per phase: three lecture entries, self-assessment, private peer reports, reflection and evidence of a consequential decision they challenged, tested or reviewed.
    Text, audio and video attachments are supported; attachments must be described in the relevant evidence fields.
@@ -341,7 +343,7 @@ Private portfolios and attachments are available only to their owner and course 
 Students see their own group feedback and individual scores after release.
 All file downloads go through the authorised API and use attachment responses; there are no public bucket links.
 GitHub OAuth requests identity access, not access to private repositories.
-The uploaded archive supplies a stable course copy for auditors and classmates; a public repository or personal credentials are not required.
+The uploaded archive supplies a stable course copy for reviewers and classmates; a public repository or personal credentials are not required.
 An optional HTTPS repository URL supplies context and does not replace the course archive.
 The read-only `GET /api/courses/:id/submission/:phase/:group` route enforces the same timed access and draft redaction; `frozenRevision` may pin the implementation identity while the response includes currently submitted final evidence.
 
@@ -353,7 +355,7 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v8`.
+New runs use requirement edition `2026-12-v9`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 Use the team’s authorship note to identify what the students wrote, changed or checked and what the AI contributed.
@@ -361,22 +363,22 @@ Each student includes their own note in their private phase portfolio.
 In a book-hosted run, they can put it in **Self-assessment**. [Authorship examples](../specifications/project_procedures.md#authorship)
 The briefs refer students to the submission route announced by their instructor.
 Teams can use a worked walkthrough or equivalent evidence to show how their design satisfies the common application behavior.
-The [project procedures](../specifications/project_procedures.md) give the shared instructions for engineering sessions, measurements, evidence and audits.
+The [project procedures](../specifications/project_procedures.md) give the shared instructions for engineering sessions, measurements, evidence and reviews.
 The rubric and course-wide diary rule follow `2026-11-v2`.
 For the Challenge project, assess one consequential difference between the team’s own A and B.
 Look for evidence from both builds, an alternative explanation and a limit on the conclusion.
 The separate Chapter 6 activity compares the team’s frozen A with another team’s frozen A and uses the approved agent to investigate one observed result.
-After the Establish audit closes, check that each team can still open the assigned revision.
+After the Establish review closes, check that each team can still open the assigned revision.
 Supply another released build or a runnable reference if needed. [Challenge activity](../specifications/02_challenge.md#benchmark-an-unfamiliar-implementation)
 Runs pinned to `2026-11-v1` or `2026-10-v2` retain the earlier individual passing rules.
 All editions assign a large model to Establish, a small model to Challenge, and a declared small/large or mixed-model fleet to Compare.
 The pre-course scope review retains three fresh builds, maintained specifications and an evolving ADR-style log, with a standard six-field ownership card in each phase's evidence index.
 Required pressure work follows one primary procedure across A–B–C, a bounded correctness or recovery case in B, and one measured scaling response with its new obligation checked in Compare.
-Keep both bounded audits and one evidenced friction finding with a checked improvement or justified follow-up per phase.
+Keep both peer reviews and one evidenced friction finding with a checked improvement or justified follow-up per phase.
 Actual fleet-run analysis and supplied matched-trace analysis remain required; trace import, student-run matched pairs and additional pressure scenarios are optional and unnecessary for grade 5.
 Students may reference an exact retained course-configuration version, confirming actual models, routes and environment and recording deviations and material exposed settings.
-The optional course benchmark runner and dedicated private audit reference are locally implemented and validated; [course-tooling.md](course-tooling.md) owns their boundaries, release preparation and evidence.
-The [matched pair and curated student evidence packet](course-tooling.md#completed-matched-pair) are complete and retained privately; instructor review and release of the packet, reference backup and actual audit assignments remain pending.
+The optional course benchmark runner and dedicated private review reference are locally implemented and validated; [course-tooling.md](course-tooling.md) owns their boundaries, release preparation and evidence.
+The [matched pair and curated student evidence packet](course-tooling.md#completed-matched-pair) are complete and retained privately; instructor review and release of the packet, reference backup and actual review assignments remain pending.
 The recorded pair supports a bounded task comparison, not a general claim about model or fleet performance.
 The workspace's project guide, rubric and checklist links open the archived documents for that edition.
 **Course settings** shows the edition; ordinary administration cannot replace it on an existing run.
@@ -416,7 +418,7 @@ Retain the original evidence, score, and reason when correcting a result or appl
 
 ### Review, release, and grade export
 
-The review queue shows frozen implementations, missing incoming audits, author responses, private portfolios and ungraded or stale assessments.
+The review queue shows frozen implementations, missing incoming reviews, author responses, private portfolios and ungraded or stale assessments.
 Staff score each criterion from the [published rubric](../specifications/grading.md), with reasons and missing evidence.
 The contribution criterion is an instructor judgment; peer reports are not automatic grade votes.
 One project score applies to every frozen phase member.
@@ -453,7 +455,7 @@ The legacy staff-only `PUT /api/courses/:id/setup` endpoint remains for existing
 Changed evidence makes its old assessment stale and returns that component to pending until staff reassess it.
 The previous score and evidence remain available in **Record history**.
 History lists revision metadata first and loads a chosen snapshot on demand; the latest 1,000 entries appear in the dialog, while all snapshots remain stored and are retrievable by revision ID.
-Frozen membership and an implementation deadline that has opened the audit are locked; corrections to historical group membership require a separately designed administrative process.
+Frozen membership and an implementation deadline that has opened the review are locked; corrections to historical group membership require a separately designed administrative process.
 
 **Export released grades (CSV)** includes student number, name, stable identity, earned/available points, percentage, final grade, pending assessments and unmet requirements.
 An assessed failure is grade `0`; an incomplete assessment has a blank grade.
@@ -619,7 +621,7 @@ An institutional student session alone does not authorize simulation.
 The persistent **Simulation** banner identifies the rehearsal and its clock.
 **Teacher controls** can start a preparation or grading-review scenario, choose a compact or larger cohort, start an empty rehearsal, switch between instructor and enrolled mock students, advance time, and open a mock inbox.
 Create a course through the ordinary form and import a synthetic institutional CSV through **Students**.
-The group, submission, audit, portfolio and grading forms use the existing authorization and domain handlers.
+The group, submission, review, portfolio and grading forms use the existing authorization and domain handlers.
 Role switching retains student permissions; **Return to instructor** restores the teacher role and revokes the current simulated email login while retaining the real GitHub session.
 Use **Email sign-in**, request a mock student's link, then follow **Confirm mock sign-in** from the banner's inbox to test the actual single-use login flow.
 Advancing the clock controls course windows and mock credential expiry; it does not change saved schedules or real time.
@@ -642,11 +644,11 @@ The default is **Course preparation** with 10 mock students; **Larger** supplies
 All emails use the reserved `.invalid` domain and all institutional numbers start with `SIM`.
 The names, evidence and scores are authored fixtures, never copied from a live course.
 
-| Scenario           | Starting state                                                                                                                 | What to inspect                                                                                                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Course preparation | Roster imported; Establish formation open; one confirmed trio allocated privately                                              | A four-person request needs allocation and an exception; a pair awaits consent; remaining students request allocation privately; publication requires everyone assigned.            |
-| Grading review     | Three phases of frozen source, audit reports, technical responses, private portfolios and assessments; A/B released, C private | Late enrollment, a withdrawal review task with retained work and no final grade, explicit missing work, stale assessment and full project scores that still fail individual minima. |
-| Empty rehearsal    | No courses or students                                                                                                         | Walk through creation/import using the downloadable mock CSV and source in Teacher controls.                                                                                        |
+| Scenario           | Starting state                                                                                                                  | What to inspect                                                                                                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Course preparation | Roster imported; Establish formation open; one confirmed trio allocated privately                                               | A four-person request needs allocation and an exception; a pair awaits consent; remaining students request allocation privately; publication requires everyone assigned.            |
+| Grading review     | Three phases of frozen source, review reports, technical responses, private portfolios and assessments; A/B released, C private | Late enrollment, a withdrawal review task with retained work and no final grade, explicit missing work, stale assessment and full project scores that still fail individual minima. |
+| Empty rehearsal    | No courses or students                                                                                                          | Walk through creation/import using the downloadable mock CSV and source in Teacher controls.                                                                                        |
 
 Fixture edition `2026-10-v2` identifies the starting data and scenario construction, including the grading-review withdrawal case.
 Restart regenerates identities/revisions but retains the edition's authored content, deadlines and expected outcomes.
@@ -662,7 +664,7 @@ Local simulation does not require paid infrastructure.
 The source download contains a tiny dependency-free Node project with a lockfile, tests and a reproducible demo.
 Unpack it, run `npm ci --ignore-scripts --offline`, `npm test`, and `npm run demo` with Node 24 or later.
 The README states what the fixture lacks; it is not a complete project submission.
-Rehearsal audit timings are illustrative, not collected benchmarks.
+Rehearsal reviews illustrate a decision comparison using synthetic evidence.
 Project scores are authored outcomes for an imagined assessed project, not a quality judgment supported by the tiny source archive.
 The evidence index names actual fixture files and explicitly marks missing performance measurements.
 
@@ -692,10 +694,10 @@ The evidence index names actual fixture files and explicitly marks missing perfo
    Later phases place Jules in an approved four-person group.
    Frozen A memberships remain intact.
    Finn Example withdrew on December 12 after submitting evidence and receiving provisional assessments.
-   Open **Review withdrawal for Finn Example**, inspect the retained membership and record the group/audit arrangements with a private reason.
+   Open **Review withdrawal for Finn Example**, inspect the retained membership and record the group/review arrangements with a private reason.
    Historical scores remain stored, and the review does not assign a final grade or rewrite the groups.
-2. Open **Class submissions**, **Assigned audit**, **Group submission**, and **Private portfolios** across the phases.
-   Downloads contain valid small source/evidence files; audit targets and Compare's A/B references retain frozen revisions.
+2. Open **Class submissions**, **Peer review**, **Group submission**, and **Private portfolios** across the phases.
+   Downloads contain valid small source/evidence files; review targets and Compare's A/B references retain frozen revisions.
 3. Open **Compare → Gradebook**.
    Ada Example has a passing provisional result.
    Ben Example has one Challenge entry and seven across the course.
@@ -725,17 +727,17 @@ The [browser walkthrough](../tests/e2e/course-simulation-walkthrough.spec.ts) fo
 2. Open Establish formation.
    As Ada, propose a trio with Ben and Cora; switch to each invited student to confirm.
    As instructor, allocate the confirmed proposal and a second trio of Dara, Eli and Finn, then publish.
-   Reuse those groups in Challenge and Compare, publish each phase, and fill circular audit assignments in **Phase administration**.
+   Reuse those groups in Challenge and Compare, publish each phase, and fill circular review assignments in **Phase administration**.
 3. Request Ada's mock email link and confirm it through the inbox.
    Save the team's working agreement, then **Return to instructor**.
 4. Before each phase's implementation deadline, switch to Ada and Dara to upload and freeze each group's source, setup instructions, initial evidence and checklist.
    Identify the fixture's limited scope and mark missing measurement evidence honestly.
-   Class access remains closed during the audit window.
-5. Advance the clock past implementation freeze but before the audit deadline.
-   As each group's representative, download the assigned team's frozen source and submit an audit.
+   Class access remains closed during the review window.
+5. Advance the clock past implementation freeze but before the review deadline.
+   As each group's representative, download the assigned team's frozen source and submit a review.
    As each student, submit a private portfolio with two full lecture activities plus an additional diary entry in Establish; give Ben just one activity in Challenge to exercise the six-entry boundary.
-6. Advance past the audit deadline but before final evidence closes.
-   Inspect **Class submissions** and the incoming audit, then attach final technical evidence and submit the response.
+6. Advance past the review deadline but before final evidence closes.
+   Inspect **Class submissions** and the incoming review, then attach final technical evidence and submit the response.
    Compare should reference each group's earlier A/B frozen submissions.
    The class catalogue exposes technical work, while peer feedback remains private.
 7. As instructor, attempt release before assessment and inspect the rejection.
@@ -744,7 +746,7 @@ The [browser walkthrough](../tests/e2e/course-simulation-walkthrough.spec.ts) fo
 8. Export released grades and switch to Ben to inspect his failing requirement.
    The automated walkthrough uses 12/30 project points and 18/21 individual points per phase, with 15/21 for Ben's Challenge portfolio.
    Five students meet the seven-entry requirement; Ben receives grade 0 despite exceeding the overall points threshold because his submitted entries cover six lectures.
-   Exports are marked `Simulation`; frozen archives, membership and audit target revisions remain intact.
+   Exports are marked `Simulation`; frozen archives, membership and review target revisions remain intact.
 
 The browser flow also checks delayed-save/refresh behavior, mobile layout, accessibility and the absence of escaped live course/auth requests.
 [ADR-007](adrs/implemented/ADR-007-provide-an-isolated-teacher-simulation.md) records the completed simulation decision and its verification; production resource provisioning remains an operator task.
@@ -829,7 +831,7 @@ They do not send real email.
 Simulation checks cover teacher/student permissions, live sentinels, teacher and reset-generation isolation, scoped expiry/quotas/inbox retention, immutable history, clock, export labels and malformed context.
 Worker adapter tests reject missing/wrong markers, distinct binding objects aliasing the same resources, live-file/database aliases and forged test identities, and prove simulation selects no live mail even when delivery is enabled.
 The simulation browser checks cover synthetic roster import, mock login, role switching, clock, export, reset, both presets, private withdrawal review and read-only student access with a blank exported grade, stale-release rejection/reassessment, failing individual outcomes, mobile/accessibility and the absence of escaped live course/auth requests.
-The complete teaching flow creates two consented/allocated trios, retains their phase identifiers, and submits all three phases through the interface: source freezing, assigned audits, private portfolios, final evidence, current assessments, release and a marked final export.
+The complete teaching flow creates two consented/allocated trios, retains their phase identifiers, and submits all three phases through the interface: source freezing, assigned reviews, private portfolios, final evidence, current assessments, release and a marked final export.
 It verifies that six diary entries fall short despite sufficient overall points, and that delayed saves/refreshes cannot accept edits that would be discarded.
 Preset API checks exercise both cohort sizes, real frozen history/A–B references, late enrollment, withdrawal with retained assessments/private review/no grade, explicit zeros, mandatory minima, interrupted/concurrent preparation, isolation and reproducible source download.
 

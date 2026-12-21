@@ -13,7 +13,7 @@ The required behavior remains substantially stable while the development setup c
 Each later phase also benefits from your growing domain knowledge, so the comparison supports a conditional engineering judgment rather than a universal model ranking.
 
 Start your group repository from the [required course project starter (ZIP)](/downloads/project/project-starter.zip).
-It gives each phase its own evidence index so that teammates, auditors and graders can find your results in the same place.
+It gives each phase its own evidence index so that teammates, reviewers and graders can find your results in the same place.
 You may replace the supplied application stack. [Common project contract](00_common_project.md#where-your-design-can-differ)
 
 ## Personal notes and learning diaries
@@ -58,7 +58,7 @@ Any change to a deadline or passing requirement needs a separate approved arrang
 Keep the group stable across Establish, Challenge, and Compare where practical; agree membership changes with the teaching staff and record which group each student belongs to for the affected phase.
 One member submits the group bundle on behalf of the registered group, and every member remains responsible for understanding and accepting its work.
 
-Use the [three-person teamwork guide](project_procedures.md#working-as-a-three-person-team) to share planning, implementation, measurement, audit, and submission work through rotating operator, challenger, and validator responsibilities.
+Use the [three-person teamwork guide](project_procedures.md#working-as-a-three-person-team) to share planning, implementation, measurement, review, and submission work through rotating operator, challenger, and validator responsibilities.
 Each phase brief explains how those responsibilities change focus as you move from the first baseline to the small-model build and then the fleet comparison.
 
 Each group receives one project score per phase, which every registered member receives.
@@ -78,15 +78,16 @@ For the [individual passing requirement](grading.md#mandatory-individual-work), 
 ### Approved solo route
 
 An instructor may approve a one-person group as an individual exception for all three phases.
-Agree the route, realistic time budget, supported model/hardware access, independent reviewer and audit arrangements before work begins.
+Agree the route, realistic time budget, supported model/hardware access, independent reviewer and review arrangements before work begins.
 Approval is recorded for each phase; it does not reduce application behavior, evidence, points or passing requirements.
 The student completes three fresh implementations and owns their correctness, operation and acceptance.
 Keep optional scope small; the instructor may adjust scheduling explicitly rather than expect one student to supply a three-person team's working hours.
 
 Use the solo instructions in each phase brief.
 Replace rotating human responsibilities with explicit operator, challenger and validator passes, followed by a short instructor discussion in each phase.
-A human reviewer independently audits the student's frozen implementation, and the student audits an assigned group or an instructor-supplied frozen reference implementation.
-An agent can help within the announced phase/audit tool policy; it cannot stand in for the independent human reviewer.
+An independent human reviewer examines your frozen implementation.
+You review another group’s build or a supplied frozen reference.
+An agent can help within the announced phase/review tool policy; it cannot stand in for the independent human reviewer.
 
 Agree any exceptional assessment arrangements with the instructor in writing before work begins, and retain them in the private portfolio.
 Keep lecture participation and diary obligations; a project check-in does not automatically count as a lecture activity.
@@ -99,7 +100,7 @@ Identify the group, phase and frozen implementation revision in it.
 The course instructions publish the deadlines and submission locations before work begins.
 
 1. **Freeze the implementation:** submit the implementation revision, setup and validation instructions, and the available common and phase-specific evidence.
-2. **Audit:** after the implementation deadline, the assigned group inspects that frozen revision and returns the bounded audit report.
+2. **Peer review:** after the implementation deadline, use one of your own ADRs to compare approaches and share a short review with the authors.
 3. **Complete the evidence:** link later technical attachments and the authors' response from the phase evidence index. Preserve the original implementation, setup, initial evidence, checklist and membership.
    Keep evidence drafts private to the group and staff until submission.
    Use the checklist to locate artifacts or declare missing work; it does not assess quality or award points.
@@ -107,20 +108,19 @@ The course instructions publish the deadlines and submission locations before wo
 4. **Assessment:** the instructor records the group project score and each student's individual scores, with criterion-level reasons and any missing evidence.
 
 Label later code corrections separately; they become assessed revisions only when the announced correction policy permits them.
-Report a missing audit or access problem to the teaching staff so they can arrange and record a fallback.
-Use the [submission bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) to assemble the technical evidence and the [audit procedure](project_procedures.md#audit-another-build) to review another team’s build.
+Report a missing review or access problem to the teaching staff so they can arrange and record a fallback.
+Use the [submission bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) to assemble the technical evidence and the [review procedure](project_procedures.md#review-another-team-s-application) to review another team’s build.
 
 ### Browse other groups' submissions
 
-After the phase's common implementation deadline, the assigned auditors receive access to the frozen technical bundles.
-The instructor opens a course-only submission index for general class browsing after the audit window closes, so preparation outside the audit does not silently disappear from the recorded effort.
-Each entry identifies the group and phase and links the frozen implementation revision, setup and validation instructions, evidence index, and audit report with the authors' response when available.
-Classmates receive read access to the submitted source and technical evidence, so browsing supports learning beyond the assigned audit.
+After the phase's common implementation deadline, the assigned reviewers receive access to the frozen technical bundles.
+The instructor opens a course-only submission index for general class browsing after the review window closes.
+Each entry identifies the group and phase and links the frozen implementation revision, setup and validation instructions, evidence index, and review report with the authors' response when available.
+Classmates receive read access to the submitted source and technical evidence, so browsing supports learning beyond the assigned review.
 Course access is sufficient; public publication is optional.
 
 Run checks or try changes in your own checkout, following the announced course tool policy.
 Use synthetic demonstration data and provide access without sharing personal accounts or credentials.
-For an assigned audit, declare any prior inspection of the implementation and follow the audit timing protocol.
 Looking at another submission does not authorize copying its implementation; follow the [transfer policy](project_procedures.md#start-each-implementation-fresh) and acknowledge ideas that materially inform your decisions.
 
 Keep learning diaries, self- and peer-assessment reports, personal support information, and scoring records in the private course submission channel.

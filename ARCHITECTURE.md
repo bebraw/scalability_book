@@ -193,8 +193,11 @@ Working agreements are separate ungraded records, private to their group and sta
 
 Solo participation is an explicitly approved one-person allocation on the current requirements/rubric edition, retained per phase.
 `shared/course-solo.ts` owns route detection, equivalent assessment criteria, review records and grading freshness; `worker/course-solo.ts` validates reference assignments and independent review evidence.
-The staff-only solo-review API persists versioned records through the existing store/history, while outgoing reference audits use the existing audit boundary.
-`site/scripts/course-solo.ts` renders review and reference-audit forms; the ordinary submission, portfolio and grade flows remain shared.
+The staff-only solo-review API persists versioned records through the existing store/history.
+Outgoing peer reviews use the existing `audit` API and record type.
+`site/scripts/course-solo.ts` renders review and reference forms.
+The pinned requirements determine whether a legacy reference prompt is required.
+Submission, portfolio and grade flows remain shared.
 Review corrections invalidate affected assessments, and old runs retain their published editions.
 See [the operating guide](docs/course-system.md#solo-route-across-all-three-phases) for allocation, privacy and assessment boundaries.
 
@@ -286,7 +289,7 @@ Course staff permissions are separate from reader-feedback moderation permission
 Development-only local identities and explicitly enabled browser-test headers are not deployed authentication methods.
 
 Course authorization belongs in the API, including every file download.
-Technical submissions have timed auditor and class access; individual portfolios and grades remain private.
+Reviewers and classmates receive access to technical submissions at separate deadlines; individual portfolios and grades remain private.
 Frozen records, membership snapshots, optimistic revision checks, and assessment freshness preserve what was submitted and assessed.
 The existing [grading decision](docs/adrs/implemented/ADR-008-require-individual-work-for-course-credit.md) and [record/access decision](docs/adrs/implemented/ADR-009-preserve-evidence-and-control-submission-access.md) capture these constraints.
 

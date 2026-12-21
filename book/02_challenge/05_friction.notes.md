@@ -4,7 +4,7 @@
 - Separate protective friction from accidental repeated work.
 - Help students identify commitment points and distinguish cheap introduction from safe reversal.
 - Ground setup, comprehension, change, migration, and feedback friction in linked cases from Spotify, GitHub, Shopify, Stripe, and Slack.
-- Apply phase-specific probes with one stable change shape and audit rubric to implementations A and B.
+- Compare one ADR with another implementation and reconsider the decision.
 - Connect friction to agentic development: agents can reduce, amplify, or relocate it.
 
 ## Implemented spine
@@ -17,20 +17,20 @@
 6. Reduce friction through versioned environments, traceable responsibilities, and explicit contracts without hiding boundaries.
 7. Show how agents can move friction into review, debugging, operations, and ownership.
 8. Match the feedback ladder to the changed boundary.
-9. Reuse workflow and bounded audit evidence to record one bottleneck, response and check result or justified next step per phase.
+9. Reuse workflow and peer review evidence to record one bottleneck, response and check result or justified next step per phase.
 
 ## Notes for further development
 
 - Connect this chapter to the peer assessment process: friction is often felt by teammates first.
 - Consider including a small before/after example where a tangled event handler is split into clearer validation, storage, and presentation pieces.
-- Use the common audit protocol for every build, and retain one compact evidenced friction entry per phase.
-- Make the bounded cross-team audit the primary source of setup and comprehension evidence.
+- Use the common review protocol for every build, and retain one compact evidenced friction entry per phase.
+- Use the peer review as one source of setup and comprehension evidence.
   Authors are poor judges of their own hidden context.
-- Use the defined thirty-minute change probes and audit rubric.
+- Trying a small change is optional.
   Keep the product language phase-specific while holding the affected creation, validation, persistence, display, and testing path stable.
 - Separate generated-code friction from workflow friction.
   A clean final repository may still have required excessive retries, prompt repair, integration, or human review to produce.
-- For implementation C, use fleet handoffs and parallel work as possible sources of the required finding without changing the base audit rubric or requiring another category report.
+- For implementation C, use fleet handoffs and parallel work as possible sources of the required finding.
 - Obsidian candidate: `Clippings/_Processed/Harness engineering for coding agent users.md` could strengthen the chapter's feedback-loop framing.
   The feedforward/feedback distinction maps well to setup instructions, tests, linters, architecture notes, and review prompts as friction reducers.
 - Obsidian candidate: `Clippings/_Processed/Every layer of review makes you 10x slower.md` could support a short section on review friction.
@@ -83,7 +83,7 @@ Possible techniques:
 
 ### Exercise ideas
 
-- Ask students to perform a friction audit of implementation A.
+- Ask students to perform a friction review of implementation A.
 - As an optional prediction exercise, identify a plausible expensive change, then name the observation that could test the prediction.
 - Ask them to improve one feedback loop: setup, tests, linting, seed data, logging, or documentation.
 - Ask them to time one focused, affected, baseline, and boundary-specific validation path and explain what distinct evidence each adds.

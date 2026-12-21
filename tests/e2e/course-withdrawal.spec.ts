@@ -124,7 +124,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
   ).toBeVisible();
   await enrollment
     .getByLabel(
-      "Group and audit arrangements after withdrawal (private to staff)",
+      "Group and review arrangements after withdrawal (private to staff)",
     )
     .fill(
       "PRIVATE review: preserve frozen trio; approve a continuing pair in the next phase; no audit fallback needed",

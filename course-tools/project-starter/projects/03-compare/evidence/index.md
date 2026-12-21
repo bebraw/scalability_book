@@ -73,13 +73,12 @@ Preserve failed checks and incomplete outcomes.
 | Excluded responsibilities | _What this workflow or component does not own._                          |
 | Validation and acceptance | _Checks, results, and who accepts the work._                             |
 
-### Engineering session and audits
+### Engineering session and peer reviews
 
 - Engineering session: _prediction, challenged assumption, check, acceptance decision, and responsibility rotation or approved solo passes/instructor discussion_.
-- Incoming independent audit: _reviewer, frozen revision, setup/probe conditions, report, and later author response_.
-- Outgoing assigned audit: _target/reference, frozen revision, report, and comparison limits_.
+- [Peer review you gave](https://scalableweb.dev/project/procedures/#review-another-team-s-application): _link the frozen revision and your short comparison, including the ADR you chose, supporting evidence and what you learned_.
+- Review you received and your response: _link both and any follow-up to your ADR_.
 
-Follow the [bounded audit protocol](https://scalableweb.dev/project/procedures/#audit-another-build), retaining setup time separately from the released change-probe time and recording blocked or incomplete outcomes.
 Keep private diaries, self/peer assessment, and individual portfolios outside this technical index.
 
 ## Fleet evidence
@@ -119,4 +118,4 @@ If your selected claim concerns sustained demand, queue growth, or admission con
 
 Label consequential claims as observed, inferred, or proposed.
 Three fresh builds and one matched trace pair do not establish a general ranking of models or fleets.
-Freeze C source and initial evidence, then add the independent audit and author response through the later evidence stage.
+Freeze C source and initial evidence, then add the independent review and author response through the later evidence stage.

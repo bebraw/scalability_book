@@ -364,7 +364,7 @@ export async function buildSimulationPlan(
     peers:
       "A teammate explained transition ownership clearly. I asked them to document what happens after done, and reviewed the guard together.",
     reflection:
-      "The cold-read audit exposed duplicated state names. We would centralize that list and repeat the same checks; the frozen archive retains the original design.",
+      "The peer review exposed duplicated state names. We would centralize that list and repeat the same checks; the frozen archive retains the original design.",
     contribution:
       "I challenged the claim that passing small functional checks implied scalable operation and requested a separate comparable load experiment.",
   });
@@ -431,7 +431,7 @@ export async function buildSimulationPlan(
         "PUT",
         {
           expected: null,
-          text: "Synthetic agreement: rotate driver and reviewer each meeting; review reproducibility before freezing; ask the instructor about blocked audit access.",
+          text: "Synthetic agreement: rotate driver and reviewer each meeting; review reproducibility before freezing; ask the instructor about blocked review access.",
         },
         group.members[0],
       );
@@ -596,7 +596,7 @@ export async function buildSimulationPlan(
     student: students[5],
     action: "withdraw",
     reason:
-      "PRIVATE rehearsal departure after submitted work; review remaining members and audit arrangements",
+      "PRIVATE rehearsal departure after submitted work; review remaining members and peer review arrangements",
   });
   now = instant("2026-12-13");
   return {

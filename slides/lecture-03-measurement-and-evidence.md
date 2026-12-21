@@ -193,8 +193,8 @@ Include the shared baseline and two claims.
 Define one repeatable primary pressure.
 Run it if feasible and label any projection.
 
-**After the freeze.** Audit the assigned revision.
-Add the audit evidence, your response to the audit of A, and the completed index to the same group record by the evidence deadline.
+**After the freeze.** Review the assigned revision.
+Add the review evidence, your response to the review of A, and the completed index to the same group record by the evidence deadline.
 
 **Individual.** Submit your lecture diaries and self- and peer-assessment in your private portfolio by its published deadline.
 

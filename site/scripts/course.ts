@@ -2,6 +2,7 @@ import { e, option, field, input, localDate } from "./course-ui.ts";
 import {
   requirementUrl,
   requirementsFor,
+  usesPeerReview,
 } from "../../shared/course-requirements.ts";
 import {
   arrangementForm,
@@ -261,7 +262,7 @@ function header() {
     ...(!view!.staff ? [["formation", "Groups"]] : []),
     ["submission", "Group submission"],
     ["portfolio", view!.staff ? "Private portfolios" : "My portfolio"],
-    ["audit", "Assigned audit"],
+    ["audit", "Peer review"],
     ["gallery", "Class submissions"],
     ...(view!.staff
       ? [
@@ -386,8 +387,8 @@ function overview() {
     ).length;
   return `<section class="course-section"><div class="course-section-heading"><h3>${title(phase)} review queue</h3><button type="button" data-tab="schedule" class="course-quiet">Manage this phase</button></div>
   <div class="course-metrics"><div><strong>${frozen}<span> / ${requiredGroups.size}</span></strong><p>Implementations frozen</p></div><div><strong>${submitted}<span> / ${requiredStudents.size}</span></strong><p>Private portfolios submitted</p></div><div><strong>${graded}<span> / ${requiredGroups.size + requiredStudents.size}</span></strong><p>Assessments recorded</p></div></div>
-  <div class="course-deadlines"><p><strong>Implementation</strong>${when(schedule.freezeAt)}</p><p><strong>Audit closes / class access opens</strong>${when(schedule.auditAt)}</p><p><strong>Evidence & portfolios</strong>${when(schedule.evidenceAt)}</p></div>
-  ${!course.students.length ? '<aside class="course-note">Start in Students: import the roster, then form groups and prepare phase deadlines and audits.</aside>' : ""}
+  <div class="course-deadlines"><p><strong>Implementation</strong>${when(schedule.freezeAt)}</p><p><strong>Review closes / class access opens</strong>${when(schedule.auditAt)}</p><p><strong>Evidence & portfolios</strong>${when(schedule.evidenceAt)}</p></div>
+  ${!course.students.length ? '<aside class="course-note">Start in Students: import the roster, then form groups and prepare phase deadlines and reviews.</aside>' : ""}
   ${catchUpQueue(course)}${withdrawalQueue(course)}
   ${
     activeStudents(course).some(
@@ -403,7 +404,7 @@ function overview() {
         )}</p><button type="button" data-tab="groups" class="course-quiet">Allocate groups</button></aside>`
       : ""
   }
-  ${activeGroups(course, phase).some((g) => !soloGroup(course, phase, g.id) && (!schedule.audits.some((a) => a.from === g.id) || !schedule.audits.some((a) => a.to === g.id))) ? '<aside class="course-note"><strong>Audit arrangements incomplete</strong><p>Each group needs an incoming and outgoing audit, or a staff-arranged fallback.</p><button type="button" data-tab="schedule" class="course-quiet">Arrange audits</button></aside>' : ""}
+  ${activeGroups(course, phase).some((g) => !soloGroup(course, phase, g.id) && (!schedule.audits.some((a) => a.from === g.id) || !schedule.audits.some((a) => a.to === g.id))) ? '<aside class="course-note"><strong>Review arrangements incomplete</strong><p>Each group needs an incoming and outgoing review, or a staff-arranged fallback.</p><button type="button" data-tab="schedule" class="course-quiet">Arrange reviews</button></aside>' : ""}
   ${
     activeGroups(course, phase).some((g) => {
       if (!soloGroup(course, phase, g.id)) return false;
@@ -416,10 +417,10 @@ function overview() {
           !review.value.reference.commit)
       );
     })
-      ? '<aside class="course-note"><strong>Solo review arrangements incomplete</strong><p>Arrange an independent human reviewer and an outgoing audit of another course group or a supplied reference. Record the plan in Group submission before the phase starts.</p><button type="button" data-tab="submission" class="course-quiet">Arrange solo review</button></aside>'
+      ? '<aside class="course-note"><strong>Solo review arrangements incomplete</strong><p>Arrange an independent human reviewer and an outgoing review of another course group or a supplied reference. Record the plan in Group submission before the phase starts.</p><button type="button" data-tab="submission" class="course-quiet">Arrange solo review</button></aside>'
       : ""
   }
-  <div class="course-table-scroll" tabindex="0" role="region" aria-label="Scrollable assessment table"><table class="course-table"><caption>Group review status</caption><thead><tr><th>Group</th><th>Implementation</th><th>Incoming audit</th><th>Author response</th><th>Assessment</th><th>Review</th></tr></thead><tbody>${schedule.groups
+  <div class="course-table-scroll" tabindex="0" role="region" aria-label="Scrollable assessment table"><table class="course-table"><caption>Group review status</caption><thead><tr><th>Group</th><th>Implementation</th><th>Incoming review</th><th>Author response</th><th>Assessment</th><th>Review</th></tr></thead><tbody>${schedule.groups
     .map((g) => {
       const s = v.submissions.find(
           (r) => r.value.phase === phase && r.value.group === g.id,
@@ -467,7 +468,7 @@ function upload(
         ? "Attach final technical evidence"
         : "Upload source archive";
   const hint = `course-upload-${scope}-${purpose}`;
-  return `<label class="course-field">${label}<input type="file" aria-label="${label}" aria-describedby="${hint}" data-upload="${scope}" data-purpose="${purpose}" ${scope === "technical" && purpose === "source" ? 'accept=".zip,.tar,.tgz,.gz"' : ""}><small id="${hint}">Maximum 20 MiB per file. ${scope === "private" ? "Visible only to you and course staff." : purpose === "evidence" ? "Technical work only. Submitted attachments follow audit/class access; exclude private portfolios and peer reports." : "Archive should match the full commit hash; include setup and evidence."} Upload first, then save the form.</small></label>`;
+  return `<label class="course-field">${label}<input type="file" aria-label="${label}" aria-describedby="${hint}" data-upload="${scope}" data-purpose="${purpose}" ${scope === "technical" && purpose === "source" ? 'accept=".zip,.tar,.tgz,.gz"' : ""}><small id="${hint}">Maximum 20 MiB per file. ${scope === "private" ? "Visible only to you and course staff." : purpose === "evidence" ? "Technical work only. Submitted attachments follow review/class access; exclude private portfolios and peer reports." : "Archive should match the full commit hash; include setup and evidence."} Upload first, then save the form.</small></label>`;
 }
 function gradeForm(
   kind: "project-grade" | "individual-grade",
@@ -517,10 +518,11 @@ function submission() {
   );
   return `<section class="course-section">${groupPicker()}<div class="course-section-heading"><h3>${s?.frozenAt ? "Frozen implementation" : "Prepare implementation"}</h3>${historyButton(record)}</div><p>Implementation deadline: ${when(v.config.value.phases[phase].freezeAt)}. One member submits for the whole group.</p>${
     solo
-      ? `<aside class="course-note"><strong>Approved solo route</strong><p>Keep the common application and phase evidence. Complete the instructor discussion, incoming independent audit and outgoing audit. <a href="${requirementUrl(requirementsFor(v.config.value).version, phase, "solo-route")}">${title(phase)} solo instructions ↗</a></p></aside>${
+      ? `<aside class="course-note"><strong>Approved solo route</strong><p>Keep the common application and phase evidence. Complete the instructor discussion, incoming independent review and outgoing review. <a href="${requirementUrl(requirementsFor(v.config.value).version, phase, "solo-route")}">${title(phase)} solo instructions ↗</a></p></aside>${
           v.staff
             ? soloReviewForm(
                 soloReview,
+                usesPeerReview(v.config.value),
                 v.config.value.phases[phase].audits.some(
                   (a) => a.from === selectedGroup,
                 ),
@@ -537,7 +539,7 @@ function submission() {
           .join(
             "",
           )}</p><h4>Setup and validation</h4><p class="course-evidence">${e(s.setup)}</p><h4>Initial evidence and limitations</h4><p class="course-evidence">${e(s.evidence)}</p><details><summary>Frozen initial checklist</summary>${checklistMarkup(v.config.value, phase, s.checklist)}</details>
-  <h4>Incoming audit</h4>${incoming || soloReview?.value.report ? `<p class="course-evidence">${e(incoming?.value.report ?? soloReview?.value.report ?? "")}</p>` : '<p class="course-muted">No audit submitted yet. Contact staff if a fallback is needed.</p>'}
+  <h4>Incoming review</h4>${incoming || soloReview?.value.report ? `<p class="course-evidence">${e(incoming?.value.report ?? soloReview?.value.report ?? "")}</p>` : '<p class="course-muted">No review submitted yet. Contact staff if a fallback is needed.</p>'}
   <h4>Complete technical evidence</h4><p>Evidence deadline: ${when(v.config.value.phases[phase].evidenceAt)}. ${s.submittedAt ? `Submitted ${when(s.submittedAt)}.` : "Final evidence is private to the group and staff until submitted."}</p><form data-form="evidence"><div class="course-evidence-layout"><div>${field("finalIndex", "Completed technical evidence index and limitations", s.finalEvidence?.index ?? "", 8000)}${field("response", "Author response: findings, corrections and evidence links", s.response, 8000, true)}${upload("technical", "evidence")}${archives
     .filter((f) => f.value.purpose === "evidence")
     .map(
@@ -612,7 +614,7 @@ function audit() {
     const review = v.soloReviews.find(
       (r) => r.value.phase === phase && r.value.group === selectedGroup,
     );
-    return `<section class="course-section">${groupPicker()}${referenceAudit(review, record?.value.report ?? "", v.staff)}</section>`;
+    return `<section class="course-section">${groupPicker()}${referenceAudit(review, record?.value.report ?? "", v.staff, usesPeerReview(v.config.value))}</section>`;
   }
   const target = v.submissions.find(
     (r) =>
@@ -620,8 +622,8 @@ function audit() {
       r.value.group === assignment?.to &&
       r.value.frozenAt,
   );
-  return `<section class="course-section">${groupPicker()}<h3>Assigned change audit</h3>${assignment ? `<p><strong>${e(assignment.from)} → ${e(assignment.to)}</strong> · Closes ${when(v.config.value.phases[phase].auditAt)}.</p>` : "<p>No audit assigned. Contact course staff.</p>"}
-  <p>Use a disposable copy of the frozen revision. Record prior inspection, setup time, tools and policy; begin the approximately 30-minute change probe after setup works. Use the <a href="/project/">common audit protocol</a>.</p>
+  return `<section class="course-section">${groupPicker()}<h3>Assigned peer review</h3>${assignment ? `<p><strong>${e(assignment.from)} → ${e(assignment.to)}</strong> · Closes ${when(v.config.value.phases[phase].auditAt)}.</p>` : "<p>No review assigned. Contact course staff.</p>"}
+  <p>${usesPeerReview(v.config.value) ? `Run the frozen build and compare one of your own ADRs with the other team’s approach. Try a change if useful. <a href="${requirementUrl(requirementsFor(v.config.value).version, "procedures", "review-another-team-s-application")}">Peer review instructions</a>` : "Record prior inspection, setup time, tools and policy. Begin the 30-minute change probe once setup works and you have the prompt."}</p>
   ${
     target
       ? `<details open><summary>Assigned frozen implementation · ${e(target.value.group)}</summary><p><code>${e(target.value.commit)}</code></p>${v.files
@@ -630,9 +632,9 @@ function audit() {
           .join(
             "",
           )}<p class="course-evidence">${e(target.value.setup)}</p><p class="course-evidence">${e(target.value.evidence)}</p>${checklistMarkup(v.config.value, phase, target.value.checklist)}</details>`
-      : '<aside class="course-note">The frozen implementation will be available when the audit window opens. If it is missing during the window, ask staff for a fallback.</aside>'
+      : '<aside class="course-note">The frozen implementation will be available when the review window opens. If it is missing during the window, ask staff for a fallback.</aside>'
   }
-  ${assignment ? `<form data-form="audit">${field("report", "Audit report: setup, timing, prior inspection, change probe, findings and evidence", record?.value.report ?? "", 10000, true)}${v.staff ? input("reason", "Staff audit reason", "") : ""}<div class="course-form-actions"><button type="submit" ${!target ? "disabled" : ""}>${record ? "Resubmit audit" : "Submit assigned audit"}</button>${historyButton(record)}</div></form>` : ""}</section>`;
+  ${assignment ? `<form data-form="audit">${field("report", usesPeerReview(v.config.value) ? "Peer review: decision, evidence and what you learned" : "Report: setup, timing, change probe and findings", record?.value.report ?? "", 10000, true)}${v.staff ? input("reason", "Staff review reason", "") : ""}<div class="course-form-actions"><button type="submit" ${!target ? "disabled" : ""}>${record ? "Resubmit review" : "Submit peer review"}</button>${historyButton(record)}</div></form>` : ""}</section>`;
 }
 function technicalCard(record: Envelope<Submission>) {
   const v = view!,
@@ -646,7 +648,7 @@ function technicalCard(record: Envelope<Submission>) {
     .map((f) => `<p>${fileLink(f.value)}</p>`)
     .join(
       "",
-    )}<details><summary>Setup & validation</summary><p class="course-evidence">${e(s.setup)}</p></details><details><summary>Initial evidence</summary><p class="course-evidence">${e(s.evidence)}</p>${checklistMarkup(v.config.value, s.phase, s.checklist)}</details><details><summary>Completed technical evidence</summary><p class="course-evidence">${e(s.finalEvidence?.index || "Final evidence pending")}</p>${s.finalEvidence ? checklistMarkup(v.config.value, s.phase, s.finalEvidence.checklist) : ""}${referenceLinks(s.finalEvidence?.references)}</details><details><summary>Audit & author response</summary><p class="course-evidence">${e(audit?.value.report ?? v.soloReviews.find((r) => r.value.phase === s.phase && r.value.group === s.group)?.value.report ?? "Audit pending")}</p><p class="course-evidence">${e(s.response || "Author response pending")}</p></details></article>`;
+    )}<details><summary>Setup & validation</summary><p class="course-evidence">${e(s.setup)}</p></details><details><summary>Initial evidence</summary><p class="course-evidence">${e(s.evidence)}</p>${checklistMarkup(v.config.value, s.phase, s.checklist)}</details><details><summary>Completed technical evidence</summary><p class="course-evidence">${e(s.finalEvidence?.index || "Final evidence pending")}</p>${s.finalEvidence ? checklistMarkup(v.config.value, s.phase, s.finalEvidence.checklist) : ""}${referenceLinks(s.finalEvidence?.references)}</details><details><summary>Review & author response</summary><p class="course-evidence">${e(audit?.value.report ?? v.soloReviews.find((r) => r.value.phase === s.phase && r.value.group === s.group)?.value.report ?? "Review pending")}</p><p class="course-evidence">${e(s.response || "Author response pending")}</p></details></article>`;
 }
 function referencedSubmission() {
   const record = view!.submissions.find(
@@ -662,8 +664,8 @@ function gallery() {
     open = v.now >= v.config.value.phases[phase].auditAt;
   return `<section class="course-section"><h3>Class submission catalogue</h3><p>Technical evidence only. Portfolios, individual reports and grades stay private.</p>${
     !open && !v.staff
-      ? `<aside class="course-note">Class access opens after the audit window closes: ${when(v.config.value.phases[phase].auditAt)}. Your assigned audit is available in Assigned audit.</aside>`
-      : `${!open ? '<aside class="course-note">Staff preview. Students cannot browse this catalogue until the audit window closes.</aside>' : ""}<div class="course-gallery">${
+      ? `<aside class="course-note">Class access opens after the review window closes: ${when(v.config.value.phases[phase].auditAt)}. Your assigned review is available in Peer review.</aside>`
+      : `${!open ? '<aside class="course-note">Staff preview. Students cannot browse this catalogue until the review window closes.</aside>' : ""}<div class="course-gallery">${
           v.submissions
             .filter((r) => r.value.phase === phase && r.value.frozenAt)
             .map(technicalCard)
@@ -1052,7 +1054,7 @@ content.addEventListener("click", async (event) => {
       const form = button.closest("form")!;
       const groups = view!.config.value.phases[phase].groups.map((g) => g.id);
       if (groups.length < 2)
-        throw new Error("Save at least two groups before assigning audits.");
+        throw new Error("Save at least two groups before assigning reviews.");
       (form.elements.namedItem("audits") as HTMLTextAreaElement).value = groups
         .map((g, i) => `${g} > ${groups[(i + 1) % groups.length]}`)
         .join("\n");

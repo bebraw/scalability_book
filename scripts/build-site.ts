@@ -217,7 +217,7 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     sequence: "Ref",
     slug: "procedures",
     summary:
-      "How to run the shared workload, collect evidence, and audit another implementation.",
+      "How to run the shared workload, collect evidence and review another team’s application.",
   },
   {
     file: "specifications/spring_2027_deadlines.md",
@@ -757,7 +757,7 @@ for (const [destination, admin] of [
     renderer.renderLayout({
       title: `${pageTitle} - ${config.title}`,
       description: admin
-        ? "Course submissions, audit assignments, private portfolios and assessment."
+        ? "Course submissions, peer review assignments, private portfolios and assessment."
         : "Submit your work and view your grades for Aalto’s spring 2027 course in MyCourses.",
       currentUrl: `/${destination}/`,
       stylesheets: ["/styles/course.css"],
@@ -1357,10 +1357,22 @@ function renderMovedProjectSections(phase) {
       ["Product evidence", "9-3-product-evidence"],
       ["Engineering explanation", "9-4-engineering-explanation"],
       ["Package the source", "9-5-package-the-source"],
-      ["Audit another build", "10-bounded-cross-team-audit"],
-      ["Change-probe protocol", "10-1-change-probe-protocol"],
-      ["Friction report", "10-2-friction-report"],
-      ["Solo audit arrangements", "solo-audit-arrangements"],
+      [
+        "Review another team’s application",
+        "10-bounded-cross-team-audit",
+        "10-1-change-probe-protocol",
+        "10-2-friction-report",
+      ],
+      ["Solo review arrangements", "solo-audit-arrangements"],
+    ],
+    procedures: [
+      [
+        "Review another team’s application",
+        "audit-another-build",
+        "change-probe-protocol",
+        "friction-report",
+      ],
+      ["Solo review arrangements", "solo-audit-arrangements"],
     ],
     compare: [
       ["Import a fleet trace", "optional-import-the-trace-into-c"],

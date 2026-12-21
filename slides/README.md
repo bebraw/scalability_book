@@ -7,7 +7,7 @@ Lectures 3 and 6 close with the Challenge and Compare briefs, respectively.
 In Lectures 4, 7 and 10, teams present Establish, Challenge and Compare in parallel Zoom breakout rooms with teaching staff.
 The session guides below point students to the evidence to bring and the questions to discuss.
 Lecture 9 uses small-group comparisons and a closing word cloud.
-Lecture 10 follows the peer audit on the course timeline. [Lecture plan](../lecture_plan.md#10-compare-presentations-on-zoom)
+Lecture 10 follows the peer review on the course timeline. [Lecture plan](../lecture_plan.md#10-compare-presentations-on-zoom)
 
 The Zoom sessions each use a one-slide Studio guide.
 Source references and operating instructions belong below `<!-- speaker-notes -->`.

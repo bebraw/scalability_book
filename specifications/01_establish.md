@@ -81,7 +81,7 @@ Beyond the baseline, two claims are enough for A.
    For example, keep four workers, grow the event history and ask whether a feed read returns more bytes or takes longer.
    Run the change if feasible and label any projection.
    Before a long run, you can check a short trial report for the build revision, exact condition labels and repetition counts.
-2. **Contributors or change.** Use a change scenario or peer audit to explain where a contributor may struggle.
+2. **Contributors or change.** Use a change scenario or peer review to explain where a contributor may struggle.
    For example, where would a teammate need help to add a state transition?
 
 For each claim, use the [pressure record](project_procedures.md#pressure-record-template) to show its scope, the first likely limit and signal, a possible response and its cost, and the evidence.
@@ -94,7 +94,7 @@ Your [ownership card](project_procedures.md#ownership-card) and workflow reflect
 Show what the model handled well and where it needed context, smaller tasks or correction.
 Distinguish model behavior from effects of tools, hardware, project or team.
 
-Link your results, independent audit and response in one [evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase).
+Link your results, independent review and response in one [evidence bundle](project_procedures.md#submit-one-evidence-bundle-per-phase).
 Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) for the frozen build, final evidence and private portfolio. [Establish scoring](grading.md#establish-specific-criteria-10-points)
 
 ::label[evaluation-emphasis]
@@ -102,7 +102,7 @@ Follow the [submission stages](00_introduction.md#submit-each-phase-in-stages) f
 ## Solo route
 
 For an approved solo project, agree on access and timing with the instructor.
-Follow the [solo session](project_procedures.md#shared-engineering-sessions) and [audit arrangements](project_procedures.md#solo-audit-arrangements).
+Follow the [solo session](project_procedures.md#shared-engineering-sessions) and [review arrangements](project_procedures.md#solo-review-arrangements).
 Predict which event a transition should produce, test a failure case and discuss the result with the instructor.
 Use the independent reviewer's experience to distinguish observed difficulties from predictions about a future contributor. [Solo portfolio and lecture work](00_introduction.md#approved-solo-route)
 

@@ -191,7 +191,7 @@ Inject secrets at runtime and name external dependencies that the declaration ca
 Ask someone new to the project to follow the instructions.
 Where did they need your help?
 Try the revised instructions from a fresh checkout.
-[Appendix A](/appendices/reproducible-environments/) develops the audit and distinguishes declared setup, isolation, and bit-for-bit reproducibility.
+[Appendix A](/appendices/reproducible-environments/) explores setup checks and distinguishes declared setup, isolation, and bit-for-bit reproducibility.
 
 ### Make ownership and contracts traceable
 
@@ -333,13 +333,10 @@ Where did the work differ, and how much of that difference might be due to famil
 
 ## Project artifact
 
-**Required for the course: friction report.**
-Use your existing setup or [change-probe record](/project/procedures/#change-probe-protocol) to describe the first difficulty in your [audit report](/project/procedures/#friction-report).
-Link the observation that shows where progress slowed.
-Return the report to the authors and submit it in the team’s [outgoing peer audit hand-in](/project/deadlines/#what-goes-in-each-hand-in).
-When comparing audits across phases, consider how familiarity with earlier tasks or differences in setup might explain the results.
-
-On the approved solo route, use your own change record or the independent reviewer’s audit.
+In your phase evidence index, describe one place where work slowed down.
+Use evidence from your own work or a [peer review](/project/procedures/#review-another-team-s-application).
+What did you try, and what happened?
+If you deferred a change, explain why and what you would check next.
 
 For example, if the reviewer had to ask how to run a check, cite that exchange as evidence of setup friction.
 To find out whether revised instructions helped, check whether someone can now run it without asking.

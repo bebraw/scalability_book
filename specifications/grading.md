@@ -69,7 +69,7 @@ Assessors look at how you used your specifications and decision records.
 - **3 — Comparable build.** Did B start fresh with one approved small-model agent, complete the common behavior and document differences from A?
 - **5 — Architecture under pressure.** Did the repeated pressure and a correctness or recovery check support your hypothesis about B?
   Explain your Little’s Law result for A or B.
-  Link your ownership card and both audits.
+  Link your ownership card and both reviews.
   For one development bottleneck, show what you tried and the result, or justify your next step.
 - **2 — A–B comparison.** What consequential difference did you find between your A and B?
   Show evidence from both, another plausible explanation and what remains uncertain.

@@ -110,20 +110,18 @@ If C took half as long as A to pass the same checks, you can report that differe
 Which of those changes caused it?
 Three successive builds alone can’t tell you.
 
-How much of what you learned could someone else discover from the repository?
-In each phase, your team [audits another team’s frozen revision](/project/procedures/#audit-another-build) and receives an independent review of its own.
-You time setup separately.
-Once you have a running application and the change request, you have 30 minutes to try the change without the authors’ help.
-If the edit takes two minutes but finding the right test takes twenty, what would you tell the authors?
+Would you make the same design decisions if you started again?
+In each phase, you [review another team’s application](/project/procedures/#review-another-team-s-application).
+Choose a decision you recorded and see how the other team solved the same problem.
+What did their approach make easier, and what did it cost?
 
 ### What do I hand in?
 
 **Optional demos and exercises** are for practice.
 You can skip them or keep your answers to yourself.
 If your instructor assigns an activity, follow their submission instructions.
-In the team’s audit report, record the two minutes editing and twenty minutes looking for the test.
-Link the report from the phase evidence index.
-In your own diary, explain where you looked first and what you would change in your repository to help the next reviewer.
+In the team’s peer review, point to the evidence behind your comparison.
+In your own diary, explain what you would keep or reconsider in your design and why.
 In Aalto CS-E4770, one teammate submits the group’s technical work in MyCourses.
 Each student submits their own diary entries and assessment in a private portfolio.
 The [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) lists what goes in each submission.

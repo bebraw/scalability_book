@@ -43,5 +43,5 @@ Maintain [architecture.md](architecture.md) as the explanation of this implement
 The [optional course benchmark runner](https://scalableweb.dev/downloads/project/benchmark-runner.zip) supplies generic scheduling; you still implement the adapter that exercises your real application and persistence path.
 
 At phase freeze, identify the full submitted commit and retain readable snapshots of the shared specification and relevant decision history with your evidence.
-Follow the course's staged submission and audit process; add the later audit response without rewriting the original frozen source or results.
+Follow the course's staged submission and review process; add the later review response without rewriting the original frozen source or results.
 Keep private individual work outside this technical bundle.

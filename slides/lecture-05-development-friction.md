@@ -53,7 +53,7 @@ next: l05-slide-03
 Reopen an Establish diary entry or project decision about setting up, changing or checking A.
 
 1. What did you expect, and why?
-2. What did you actually see in an audit, your own work or another team’s demonstration?
+2. What did you actually see in a review, your own work or another team’s demonstration?
 3. Which expectation will you keep, revise or test in B?
    If the question is still open, what would help settle it?
 
@@ -118,24 +118,19 @@ chapter: Challenge
 next: l05-slide-06
 ```
 
-In the assigned audit, start from the other implementation’s frozen revision and submitted instructions.
+Follow the other team’s instructions from a fresh checkout of their frozen revision.
 
-Observe:
+- Can you get the application running?
+- Where would you look for the code behind one behavior?
+- What did the authors know that a newcomer might miss?
 
-- time to first successful run;
-- commands and documentation used;
-- boundaries found or missed;
-- questions the repository could not answer;
-- checks completed;
-- the first point where progress slowed or stopped.
-
-Author familiarity can hide structural costs.
+If setup fails, explain where you got stuck and use what you can inspect.
 
 <!-- speaker-notes -->
 
-Sources: book/02_challenge/05_friction.md; specifications/project_procedures.md#audit-another-build
+Sources: book/02_challenge/05_friction.md; specifications/project_procedures.md#review-another-team-s-application
 
-## Slide: A change probe turns friction into evidence
+## Slide: Would you make the same decision again?
 
 ```yaml
 id: l05-slide-06
@@ -144,17 +139,15 @@ chapter: Challenge
 next: l05-slide-07
 ```
 
-The instructor releases a different probe after each phase freezes.
-Record setup time separately.
-Start the **30-minute probe** when you have the prompt and a runnable checkout.
+Choose one of your team’s architecture decision records (ADRs).
 
-1. Locate the likely change surface.
-2. Run relevant existing checks.
-3. Attempt the assigned change in a disposable branch or copy.
-4. Add a focused test if time permits.
-5. Stop at 30 minutes and report the actual outcome, including unfinished checks.
+1. How did the other team address the same problem?
+2. What would it take to use your approach there?
+   Try a small change if it helps.
+3. Which assumptions would make you reconsider your choice?
 
-If setup blocks you, report the probe as **not attempted because setup blocked it**.
+Share a short review with evidence.
+If your thinking changed, append a note to your ADR.
 
 <!-- speaker-notes -->
 
@@ -197,8 +190,8 @@ chapter: Challenge
 **While building B**, keep one concrete friction finding in the evidence index. Record what you observed, how you responded and what happened, or why you chose a follow-up.
 An unchanged or worse result still counts as evidence.
 
-**After B freezes**, complete the phase record with the audit you performed and the one you received.
-Preserve the actual setup and probe outcomes and add your response to the incoming report.
+**After B freezes**, complete the phase record with the review you wrote and the one you received.
+Explain what you learned from the feedback and what you would change.
 
 <!-- speaker-notes -->
 

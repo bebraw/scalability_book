@@ -284,7 +284,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
     const schedule = page.locator('form[data-form="schedule"]');
     await schedule
       .getByRole("button", {
-        name: "Fill circular audit assignments",
+        name: "Fill circular review assignments",
         exact: true,
       })
       .click();
@@ -505,7 +505,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           .getByRole("button", { name: "Class submissions", exact: true })
           .click();
         await expect(page.locator("[data-course-content]")).toContainText(
-          "Class access opens after the audit window closes",
+          "Class access opens after the review window closes",
         );
       }
       await role("Instructor");
@@ -520,7 +520,7 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
         await role(name);
         await phaseButton(phase).click();
         await page
-          .getByRole("button", { name: "Assigned audit", exact: true })
+          .getByRole("button", { name: "Peer review", exact: true })
           .click();
         const copy = await download(
           page.getByRole("link", {
@@ -531,11 +531,11 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
         expect(copy.bytes).toEqual(source.bytes);
         const form = page.locator('form[data-form="audit"]');
         await form
-          .getByLabel("Audit report:", { exact: false })
+          .getByLabel("Peer review:", { exact: false })
           .fill(rehearsalAudit);
         await saved(
           form.getByRole("button", {
-            name: "Submit assigned audit",
+            name: "Submit peer review",
             exact: true,
           }),
           `/audit/${phase}/${name === "Ada Example" ? "group-01" : "group-02"}`,

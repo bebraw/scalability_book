@@ -1,5 +1,9 @@
 # Instructor-only Audit Change Probes
 
+Historical material for requirement editions through `2026-12-v8`.
+From `2026-12-v9`, teams [choose their own ADR](project_procedures.md#review-another-team-s-application) for peer review.
+No prompt is released.
+
 > Do not include this file in the student-facing site or distribute all three prompts at the start of the course.
 > Release only the prompt for the implementation that has already been submitted.
 
