@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import type { PngCache } from "./png-cache.ts";
 
 export type OpenGraphCard = {
   imagePath: string;
@@ -18,6 +19,7 @@ type OpenGraphBrand = {
 type OpenGraphWriterOptions = OpenGraphBrand & {
   buildDir: string;
   cacheDir?: string;
+  pngCache?: Promise<PngCache | undefined>;
 };
 
 const imageWidth = 1200;
@@ -119,6 +121,7 @@ async function renderPng(svg: string, cacheFile?: string) {
 export function createOpenGraphWriter({
   buildDir,
   cacheDir,
+  pngCache,
   ...brand
 }: OpenGraphWriterOptions) {
   const uniqueCards = new Map<string, OpenGraphCard>();
@@ -130,10 +133,14 @@ export function createOpenGraphWriter({
 
   async function write(card: OpenGraphCard, outputPath: string) {
     await cacheReady;
-    const result = await renderPng(
-      renderOpenGraphSvg(card, brand),
-      cacheDir && path.join(cacheDir, `${path.basename(outputPath)}.cache`),
-    );
+    const cache = await pngCache;
+    const svg = renderOpenGraphSvg(card, brand);
+    const result = cache
+      ? await cache.render(svg, pngOptions)
+      : await renderPng(
+          svg,
+          cacheDir && path.join(cacheDir, `${path.basename(outputPath)}.cache`),
+        );
     if (result.reused) reused++;
     await mkdir(path.dirname(outputPath), { recursive: true });
     await writeFile(outputPath, result.png);
@@ -172,6 +179,7 @@ export function createOpenGraphWriter({
     await Promise.all(jobs);
     if (failures.length)
       throw new AggregateError(failures, "Open Graph image generation failed");
+    await (await pngCache)?.finish();
     return { reused, total: jobs.length };
   }
   return { add, finish };

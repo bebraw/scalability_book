@@ -38,12 +38,17 @@ import {
   renderConceptGraphMarkdown,
 } from "./lib/concept-export.ts";
 import { buildStudy } from "./lib/study-build.ts";
-import { withSlideCache, withStudyCache } from "./lib/export-cache.ts";
+import { openPngCache } from "./lib/png-cache.ts";
+import {
+  openMarkdownCache,
+  withLayoutCache,
+  withSlideCache,
+  withStudyCache,
+} from "./lib/export-cache.ts";
 import { readLectureBundle } from "./lib/lecture-slides.ts";
 import { build as viteBuild, transformWithOxc } from "vite";
 import {
   getPublicMarkdownSource,
-  renderMarkdown,
   resolveTrustedHtmlImports,
 } from "./lib/markdown.ts";
 import { renderHtmlisp } from "./lib/htmlisp.ts";
@@ -89,7 +94,10 @@ function reportStage(name: string, start = stageStart) {
 const root = process.cwd();
 reportStage("Node startup and imports", 0);
 // Only the two whole-book maps need the routed layout.
-const overview = buildConceptOverview().finally(() =>
+const markdownCache = openMarkdownCache(root);
+const cards = openPngCache(root, "cards");
+const figures = openPngCache(root, "figures");
+const overview = withLayoutCache(root, buildConceptOverview).finally(() =>
   reportStage("concept layout", started),
 );
 const overviewResult = Promise.allSettled([overview]);
@@ -380,12 +388,14 @@ const conceptVisuals = Promise.allSettled([
     overview,
     siteUrl,
     bookDiagramHtml,
+    figures,
   ).finally(() => reportStage("concept visuals", visualStart)),
 ]);
 const [loaded] = await chapterLoad;
 if (loaded.status === "rejected") throw loaded.reason;
 const chapters = loaded.value;
 stageStart = reportStage("waiting for chapters");
+const { renderMarkdown, finish: finishMarkdown } = await markdownCache;
 const chapterByFile = new Map(
   chapters.map((chapter) => [chapter.file, chapter]),
 );
@@ -473,6 +483,7 @@ const caseStudies = await Promise.all(
   }),
 );
 const openGraph = createOpenGraphWriter({
+  pngCache: cards,
   author: config.author.name,
   buildDir,
   domain: config.domain,
@@ -906,6 +917,7 @@ await writePage(
 );
 
 stageStart = reportStage("remaining pages");
+const markdownWrite = finishMarkdown();
 await copyStaticAssets();
 await writePage(
   "concepts/passages.json",
@@ -948,6 +960,7 @@ stageStart = reportStage(
 const [study] = await studyExport;
 if (study.status === "rejected") throw study.reason;
 reportStage("waiting for self-study");
+await markdownWrite;
 reportStage("site total", 0);
 
 async function writePage(relativePath, content) {

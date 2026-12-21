@@ -238,6 +238,13 @@ const webEditionMarker = "% Web edition only";
 const webEditionToken = "\uE000" + webEditionMarker.slice(1);
 const webEditionLine = new RegExp(webEditionToken + "(?:\\n|$)", "g");
 
+export function markdownImports(source: string): string[] {
+  if (!source.includes("{{")) return [];
+  return prepareMarkdownImports(getPublicMarkdownSource(source)).imports.map(
+    ({ html }) => html,
+  );
+}
+
 function prepareMarkdownImports(source: string): {
   source: string;
   imports: MarkdownImport[];

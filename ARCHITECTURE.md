@@ -58,7 +58,8 @@ These presentation owners do not change the public graph schema or require a bro
 [The explicit browser floors](package.json) drive every site-owned JavaScript transform through [browser-targets.ts](scripts/lib/browser-targets.ts), including lazy vendor bundles.
 CSS is inlined without compatibility transformation; the browser baseline covers its required features as well as JavaScript and DOM APIs.
 [The development guide](docs/development.md#browser-support) owns supported versions and verification limits; the separately pinned study exporter owns its generated assets.
-Production builds can restore self-study output and lecture handouts independently from a [signed R2 build cache](scripts/lib/export-cache.ts). [ADR-080](docs/adrs/implemented/ADR-080-cache-self-study-exports.md) records the trust boundary and fallback.
+Production builds can restore self-study output, lecture handouts, concept layout, Markdown renders and PNGs independently from a [signed R2 build cache](scripts/lib/export-cache.ts).
+[ADR-080](docs/adrs/implemented/ADR-080-cache-self-study-exports.md) records the trust boundary and fallback; [ADR-081](docs/adrs/implemented/ADR-081-cache-site-transforms.md) explains the per-input reuse and snapshot storage.
 [The published-link checker](scripts/check-links.ts) reads the candidate static build through [its inspection and HTTP-check module](scripts/lib/link-check.ts), independently of runtime application state.
 Local targets and fragments are checked during validation and deployment; external missing-page checks run through [CI](.github/workflows/links.yml), with generated reports kept in `.local/`.
 See [the development guide](docs/development.md#published-link-checks) for failure criteria and inconclusive external responses.

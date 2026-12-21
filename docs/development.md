@@ -803,7 +803,7 @@ The timing log reports the final wait and the number reused.
 Local builds keep one entry per route under `.local/open-graph/`.
 The rendered SVG, Sharp versions, platform, PNG options and image bytes are checked before reuse.
 Remove that directory after changing system fonts or to measure a cold build.
-CI renders the cards from source.
+Production Workers Builds can restore cards from R2; other CI builds render them from source.
 
 ### Export build cache
 
@@ -812,15 +812,29 @@ The deploy command needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` with R2
 Keep the signing key separate from preview builds and Worker runtime settings.
 Local builds, branch previews and GitHub Actions export from source.
 
-Look for `Study cache` and `Slides cache` hits, misses or writes in the build log.
-Both keys cover `scripts/lib/study-build.ts`, Node version, platform and architecture.
+Look for cache hits, misses and writes in the build log.
+All keys cover Node version, platform and architecture.
+The study and slide keys also cover `scripts/lib/study-build.ts`.
 
 - `study/`: hashes `study/pilot/` and `study/exporter.json`.
   Keep all course inputs under `study/pilot/`.
 - `slides/`: hashes `slides/` (including the pin and images), the handout and index renderers, text helpers and diary lecture layout.
   The build always applies the current site layout to the index, assembles the course CSS and copies the reviewed PDFs.
+- `layout/`: hashes the concept and relationship registries, presentation groups, routing and layout code, and npm lockfile.
+- `markdown/`: hashes the renderer, text helpers, cache code and lockfile.
+  Within the snapshot each render depends on source, numbering, bibliography and resolved imports (including exercises).
+  The site always applies current navigation, diagrams and concept links and rebuilds search.
+- `cards/` and `figures/`: cache Open Graph and diagram PNGs separately by rendered SVG, Sharp versions, PNG options and `BUILD_FONT_REVISION` (default `1`).
+  Changes to the npm lockfile or the corresponding rendering and cache modules invalidate the snapshot.
+  Change that build variable when the build environment's fonts change.
+
+For these last three snapshots, a cache hit means the archive was available.
+Check the `reused` and `computed` counts for individual results.
+Only changed snapshots are uploaded, and each retains just the entries used in that build.
+The [adapter](../scripts/lib/export-cache.ts) limits each signed archive to 8 MiB compressed and 32 MiB expanded.
+Oversized archives are skipped.
 
 Update the fingerprint when adding an external dependency, and bump the format version for incompatible archive changes.
-Remove `study/<key>` or `slides/<key>` from the bucket to force a fresh export, or unset the signing key to disable reuse for both.
+Remove `<prefix>/<key>` from the bucket to force a fresh export, or unset the signing key to disable all remote reuse.
 Rotating the key rejects old signatures.
 Unused objects are disposable.

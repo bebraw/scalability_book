@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import type { PngCache } from "./png-cache.ts";
 import { conceptRelationships } from "../../shared/concept-relationships.ts";
 import { neighborhood } from "../../shared/concept-graph.ts";
 import {
@@ -112,6 +113,7 @@ export async function writeConceptVisuals(
   overview: Promise<ConceptOverview>,
   siteUrl = "https://scalableweb.dev/",
   bookDiagrams = renderBookDiagrams(),
+  pngCache?: Promise<PngCache | undefined>,
 ) {
   const [theme, figures, graph] = await Promise.all([
     readFile(path.join(root, "site/styles/theme.css"), "utf8"),
@@ -159,9 +161,10 @@ export async function writeConceptVisuals(
       isGraph,
     );
     await writeFile(path.join(output, `${resource.id}.svg`), framed);
-    await sharp(Buffer.from(framed))
-      .png()
-      .toFile(path.join(output, `${resource.id}.png`));
+    const target = path.join(output, `${resource.id}.png`);
+    const cache = await pngCache;
+    if (cache) await writeFile(target, (await cache.render(framed)).png);
+    else await sharp(Buffer.from(framed)).png().toFile(target);
   }
   // Share one queue so only four rasterizations hold image buffers at a time.
   const pending = [...graphResources, ...bookGraphicResources].values();
@@ -169,6 +172,7 @@ export async function writeConceptVisuals(
     for (const resource of pending) await writeVisual(resource);
   }
   await Promise.all(Array.from({ length: 4 }, worker));
+  await (await pngCache)?.finish();
   for (const resource of demoResources)
     await copyFile(
       path.join(root, "site/assets/demo-previews", `${resource.id}.png`),

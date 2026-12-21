@@ -130,6 +130,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-077](implemented/ADR-077-serve-reader-search-as-static-assets.md)                              | Search published passages and concepts in the browser with on-demand static assets.                                                                         |
 | [ADR-079](implemented/ADR-079-use-lecture-studio-for-every-session.md)                              | Extend the Lecture Studio source and rendering contract to all nine sessions.                                                                               |
 | [ADR-080](implemented/ADR-080-cache-self-study-exports.md)                                          | Reuse signed public self-study and lecture exports across production builds.                                                                                |
+| [ADR-081](implemented/ADR-081-cache-site-transforms.md)                                             | Reuse Markdown, concept layout and PNGs across production builds.                                                                                           |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

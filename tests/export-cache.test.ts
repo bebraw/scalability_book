@@ -10,7 +10,14 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { withSlideCache, withStudyCache } from "../scripts/lib/export-cache.ts";
+import {
+  openMarkdownCache,
+  withLayoutCache,
+  withSlideCache,
+  withStudyCache,
+} from "../scripts/lib/export-cache.ts";
+import { renderMarkdown } from "../scripts/lib/markdown.ts";
+import { openPngCache } from "../scripts/lib/png-cache.ts";
 
 const env = {
   WORKERS_CI: "1",
@@ -19,6 +26,131 @@ const env = {
   CLOUDFLARE_API_TOKEN: "test",
   STUDY_CACHE_SIGNING_KEY: "test",
 };
+
+test("one signed snapshot reuses independent pages and invalidates imported HTML, numbering and bibliography", async (t) => {
+  await mkdir(".local", { recursive: true });
+  const dir = await mkdtemp(path.resolve(".local/markdown-test-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = path.join(dir, "figure.html");
+  await writeFile(file, "<p>before</p>");
+  const source = `# Heading\n\n{{ import "${path.relative(process.cwd(), file)}" }}\n`;
+  let bundle: ArrayBuffer | undefined;
+  let reads = 0;
+  let writes = 0;
+  const request: typeof fetch = async (url, init) => {
+    assert.match(String(url), /\/markdown\//);
+    if (init?.method === "PUT") {
+      writes++;
+      bundle = await new Response(init.body).arrayBuffer();
+      return new Response();
+    }
+    reads++;
+    return bundle ? new Response(bundle) : new Response(null, { status: 404 });
+  };
+  const open = () => openMarkdownCache(process.cwd(), env, request);
+  const first = await open();
+  first.renderMarkdown(source, { number: "1" }).content = "page decoration";
+  const citation = "See :citet[example].";
+  const bib = (year: number) =>
+    `@article{example, author={Little, John}, title={Queues}, year={${year}}}`;
+  first.renderMarkdown(citation, { number: "2" }, bib(1961));
+  await first.finish();
+  const warm = await open();
+  assert.deepEqual(
+    warm.renderMarkdown(source, { number: "1" }),
+    renderMarkdown(source, { number: "1" }),
+  );
+  warm.renderMarkdown(citation, { number: "2" }, bib(1961));
+  await warm.finish();
+  assert.deepEqual([reads, writes], [2, 1]);
+  await writeFile(file, "<p>after</p>");
+  const edited = await open();
+  assert.match(edited.renderMarkdown(source, { number: "1" }).content, /after/);
+  assert.deepEqual(
+    edited.renderMarkdown(source, { number: "3" }),
+    renderMarkdown(source, { number: "3" }),
+  );
+  assert.match(
+    edited.renderMarkdown(citation, { number: "2" }, bib(1970)).content,
+    /Little \(1970\)/,
+  );
+  await edited.finish();
+  assert.deepEqual([reads, writes], [3, 2]);
+  const preview = await openMarkdownCache(
+    process.cwd(),
+    { ...env, WORKERS_CI_BRANCH: "preview" },
+    request,
+  );
+  preview.renderMarkdown(source, { number: "1" });
+  await preview.finish();
+  assert.deepEqual([reads, writes], [3, 2]);
+});
+
+test("PNG reuse tracks the complete SVG, renderer settings and font revision", async () => {
+  let bundle: ArrayBuffer | undefined;
+  const request: typeof fetch = async (_, init) => {
+    if (init?.method === "PUT") {
+      bundle = await new Response(init.body).arrayBuffer();
+      return new Response();
+    }
+    return bundle ? new Response(bundle) : new Response(null, { status: 404 });
+  };
+  const open = async (revision = "1") => {
+    const cache = await openPngCache(
+      process.cwd(),
+      "cards",
+      { ...env, BUILD_FONT_REVISION: revision },
+      request,
+    );
+    assert.ok(cache);
+    return cache;
+  };
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="red"/></svg>';
+  const cold = await open();
+  const first = await cold.render(svg);
+  await cold.finish();
+  const warm = await open();
+  assert.deepEqual(await warm.render(svg), { png: first.png, reused: true });
+  assert.notDeepEqual(
+    (await warm.render(svg.replace("red", "blue"))).png,
+    first.png,
+  );
+  assert.equal((await warm.render(svg, { compressionLevel: 9 })).reused, false);
+  assert.equal((await (await open("2")).render(svg)).reused, false);
+  new Uint8Array(bundle!)[0] ^= 1;
+  assert.equal((await (await open()).render(svg)).reused, false);
+});
+
+test("concept layout snapshot skips the routing worker on a hit", async () => {
+  let bundle: ArrayBuffer | undefined;
+  const request: typeof fetch = async (url, init) => {
+    assert.match(String(url), /\/layout\//);
+    if (init?.method === "PUT") {
+      bundle = await new Response(init.body).arrayBuffer();
+      return new Response();
+    }
+    return bundle ? new Response(bundle) : new Response(null, { status: 404 });
+  };
+  const layout = {
+    width: 100,
+    height: 100,
+    points: [],
+    clusters: [],
+    subgroups: [],
+    routes: [],
+  };
+  await withLayoutCache(process.cwd(), async () => layout, env, request);
+  assert.deepEqual(
+    await withLayoutCache(
+      process.cwd(),
+      async () => assert.fail("routing ran twice"),
+      env,
+      request,
+    ),
+    layout,
+  );
+});
 
 test("slide hits reuse handouts and Studio CSS, but changes to assets or phase mapping rebuild them", async (t) => {
   const root = await mkdtemp(path.join(tmpdir(), "slide-cache-"));
