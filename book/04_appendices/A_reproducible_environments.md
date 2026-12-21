@@ -3,6 +3,7 @@
 Use this appendix when setup failures, hidden host state, inconsistent resource limits, or environmental drift make a project difficult to run or evaluate.
 The [Friction chapter](/chapters/friction/) keeps the essential project rule—declare the supported environment and test it from a fresh checkout—while this appendix develops the distinctions and setup procedure in depth.
 The [browser measurement procedures](#reproduce-browser-measurements) support the measurement principles introduced in the [Benchmarking chapter](/chapters/benchmarking/).
+Use the [energy comparison](#measure-the-energy-cost-of-a-change) to weigh the cost of developing an optimization against the savings each time someone uses it.
 
 ## Treat the environment as a versioned input
 
@@ -227,3 +228,69 @@ Check which matching rows remain visible and which other rows disappear.
 Inspect the trace to verify what was acted on and rendered, then use Lighthouse or another suitable performance tool separately; the flow can be correct but slow, or appear fast because it failed to perform the intended work.
 
 For a repeatable CI gate, [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) can collect runs and assert a budget; measure the runner's normal variation before choosing its threshold.
+
+## Measure the energy cost of a change
+
+Suppose an agent rewrites the event filter so the browser can update just the rows that changed.
+The agent may try several patches and run the browser tests after each one.
+Once you ship the change, every reader who filters the list runs the new code.
+How often would readers have to use the filter for the energy savings to cover the work of changing it?
+
+### What did it take to produce the change?
+
+In the SWEnergy study, :citet[tripathy2026swenergy] ran four agent frameworks with two small language models on the same hardware.
+They measured CPU and GPU energy above idle during attempts to resolve software issues.
+With Gemma 3 4B, AutoCodeRover used about 9.4 times as much energy per run on average as OpenHands.
+Across the study, the agents resolved almost none of the issues.
+How useful is a low energy cost per attempt if you rarely get a working patch?
+
+For your own comparison, record the attempts, including failed ones, from the first request through acceptance.
+Include the builds and tests and say which machines your measurements cover.
+If a remote model provider reports only tokens and fees, keep those figures alongside the local energy readings.
+The energy used for remote inference remains unknown.
+
+### What does it cost to run the code?
+
+Two implementations can pass the same checks and use different amounts of energy.
+In a preprint covering 878 LeetCode problems, :citet[islam2025energy] found that correct model-generated solutions often used more energy than the human-written reference solutions.
+Those programming problems tell us little about the cost of updating a list in a browser.
+For that, we can measure the interaction itself.
+
+Cache state matters even before a reader applies the filter.
+In a study of 100 websites across five countries, :citet[kalliola2026frontend] used Firefox Profiler on a MacBook with an M3 Pro chip.
+For a visitor who accepts cookies and scrolls partway down the front page, they estimated an average of 4.36 milliwatt-hours (mWh) for a fresh load and 3.23 mWh for a subsequent load.
+Those estimates cover front-end CPU energy on that machine.
+To estimate energy across the whole system, you would also need evidence about the network and servers :citep[kalliola2025energy].
+
+On supported hardware, select **Power** in [Firefox Profiler](https://profiler.firefox.com/) and record a visit with an empty cache.
+Repeat with the cache warm, keeping the page, cookie choices and scrolling behavior the same.
+Inspect the [power track](https://www.thegreenwebfoundation.org/news/carbon-emissions-in-browser-devtools-firefox-profiler-and-co2-js/) from navigation to the same visible milestone and record which components it covers.
+Compare energy over that interval in mWh.
+Peak power in watts tells you how quickly energy was used at one instant.
+
+:::details[Optional exercise — Measure a frontend optimization]
+
+1. Record a filter interaction on the original revision, then ask an agent to reduce the work needed to update the list.
+2. Use the same event list and filter on both revisions.
+   Check that the expected rows appear and the other rows disappear.
+3. If one filter action is too short to measure reliably, replay a fixed sequence of filter and reset actions.
+   Measure energy over the whole sequence in mWh.
+4. Alternate revisions, keeping the browser, cache state, machine and background activity as consistent as possible.
+   Start with five runs per revision and compare the medians and ranges.
+   If you can measure only CPU time or transferred bytes, report that quantity and leave energy savings open.
+
+If the browser transfers fewer bytes on the second run, what would the network record show if the browser reused a cached copy?
+How would you check whether the edit itself shrank an asset?
+:::
+::label[measure-a-frontend-optimization]
+
+### How often will people use the change?
+
+Suppose the extra development work used 2 Wh and the change saves 0.1 mWh per completed filter action.
+These are illustrative figures.
+At 2,000 mWh divided by 0.1 mWh per action, it takes 20,000 actions to break even.
+At 1,000 actions a day, that takes 20 days.
+Would you expect the filter to stay in use that long?
+
+That calculation assumes the saving holds across visits and other energy costs stay the same.
+If the new filter sends a request to the server on every keystroke, what else would you need to measure?

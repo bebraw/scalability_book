@@ -1,23 +1,21 @@
 # What can a benchmark tell you?
 
-How much can you conclude from a benchmark, and what might the numbers leave out?
+After an update, the dashboard’s response time figure drops from 240 ms to 40 ms.
+The support team hears from customers who never got a reply.
+Would you keep the update?
 
-We’ll design a comparison around a decision and see how a test can hide failures.
-Whether we’re measuring an application or the work of developing it with agents, we’ll ask where to start and stop the clock, which outcomes to count and how to investigate a surprising result.
+We’ll work out which requests the dashboard counted, design a comparison we can repeat and investigate why the results differ.
+We’ll apply the same questions to the agents that help us develop the application.
 
 ## Why benchmark?
 
 ::label[which-requests-counted]
 
-After a software update, a dashboard shows that response times have fallen sharply.
-The support team hears from customers who never got a reply.
-How could both reports be accurate, and should the team keep the update?
-
-::label[did-the-service-get-faster]
-
 The team's goal is a correct answer in under 120 ms.
 It sends the same 20 requests before and after a change.
 Every reply it receives is correct.
+::label[did-the-service-get-faster]
+
 The dashboard shows the [95th percentile (p95)](/concepts/#latency) of completed responses.
 It sorts their durations from shortest to longest and takes the observation at rank `ceil(0.95 × number of responses)`.
 Which requests in :ref[table:completed-request-latency] disappear from that calculation?
@@ -47,8 +45,13 @@ A **[benchmark](/concepts/#benchmark)** uses declared conditions to compare that
 The first run gives us a **baseline**, a result against which to judge the update.
 
 Divide the number of correct replies that beat the deadline by **all requests sent**.
-If the team wanted to increase that share, it can reject the update: the result was 90% in both runs.
-It can also repeat the comparison when someone proposes a better fix.
+If the team agreed to keep the update only if that share increased, the decision is easy: both runs scored 90%.
+In the first run, two replies arrived late.
+In the second, the client gave up waiting for two replies.
+
+What would it take to claim that the update causes timeouts?
+We’ve seen just two, both in the second run.
+Repeating the comparison would help us find out whether the failures follow the revision or come and go on both.
 
 ### Worked case — A larger buffer changes the result
 
@@ -90,7 +93,8 @@ Each question puts the [measurement boundary](/concepts/#measurement-boundary) i
 
 ### Choose a tool for the question
 
-Start with a question in :ref[table:benchmark-areas] and check what the suggested tool can actually observe.
+The examples in :ref[table:benchmark-areas] pair questions about an application and its development with tools that can observe different parts of the work.
+Which would you use to investigate a reader’s complaint?
 
 | Area                | What could you compare?                                                                 | Tool and procedure                                                                                                                                                                           |
 | ------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -102,7 +106,7 @@ Start with a question in :ref[table:benchmark-areas] and check what the suggeste
 | Kubernetes cluster  | How long do new pods take to start as the search service scales out?                    | [ClusterLoader2](https://github.com/kubernetes/perf-tests/tree/master/clusterloader2) — vary the number of pods requested and compare pod startup latency.                                   |
 | Coding agent        | Which setup passes the checks for more issues under the same budget?                    | [SWE-bench](https://www.swebench.com/SWE-bench/guides/evaluation/) — evaluate patches on the same tasks and record the time and cost of each attempt separately.                             |
 
-::caption[Examples of benchmark questions and procedures. The tool links lead to the documentation for each method.]
+::caption[The book’s examples of benchmark questions and procedures. Each tool links to its documentation.]
 ::label[table:benchmark-areas]
 
 A faster page load can leave the wait after clicking Search unchanged.
@@ -127,6 +131,8 @@ Before running the comparison, agree on a protocol:
 An agent can help draft a load script.
 Before running it, check what the script would count if the service returned an empty page for every search.
 
+{{ import "exercise:measurement-experiment" }}
+
 ### Do you need to run the benchmark again?
 
 Suppose your team agrees to repeat the peak-hour search workload three times and report the median of the three p95 latencies.
@@ -148,12 +154,53 @@ Keep that run as a separate observation and repeat the missing trial under the a
 What if the script counted empty responses as successful searches even when you expected a match?
 Which records would let you correct the count without sending another request?
 
+### How much of a difference would matter?
+
+Suppose the team is considering a second search index.
+Keeping it up to date will slow down writes, so the team wants at least a 10 ms reduction in median search time before it investigates the write cost.
+Each run replays the same searches and checks the results.
+Here are five illustrative pairs of run medians, in milliseconds:
+
+- **Original:** 103, 98, 105, 101, 96.
+- **Second index:** 97, 101, 99, 94, 102.
+
+Compare the first pair and you’d report a 6 ms improvement.
+Compare the last pair and you’d report a 6 ms slowdown.
+Across the five runs the median of the run medians falls from 101 to 99 ms.
+Would you take on the extra work of maintaining that index?
+
+The observed 2 ms difference falls short of the team’s threshold.
+Even if a 2 ms saving mattered, we’d still have to ask how precisely we’ve estimated it.
+If the original always ran first, what might the second run have found in the cache?
+
+Decide whether you care about a cold start or steady use.
+For a cold start, reset the relevant state before each run.
+For steady use, warm up both versions with the same workload before timing them.
+Alternate which revision goes first and keep the individual results.
+
+:citet[kalibera2013rigorous] show how to direct repetitions toward the largest sources of uncertainty and report a confidence interval for the size of the effect.
+If most variation occurs between server restarts, another thousand searches against one running process tell you little about that variation.
+Restart the server between trials.
+If the plausible savings still span both sides of your decision threshold, decide whether a more precise estimate is worth the cost of more runs.
+
+### Field note — When I would reconsider the architecture
+
+I don’t have a fixed threshold for accepting a performance improvement.
+In my experience, a good architecture can solve a lot of performance problems out of the box.
+A poor one can make you jump through hoops.
+
+That’s one reason I like [hypermedia-driven applications](/chapters/architecture/#web-architecture-lens) for many kinds of web development.
+The server can return HTML with the results and the actions available to the reader :citep[gross2022hda].
+If the browser can display that directly, how much code do I still need to ship to build the same view on the client?
+
+I’d want to try the search over a slow connection, too.
+Filtering a list that’s already in the browser can save a round trip on every change.
+
 ### Observe the agentic workflow too
 
-An agentic workflow lets a software agent take actions, inspect the results and decide what to try next.
-Suppose you let the agent retry a failed change more often.
-Compare how many tasks the team accepts under each limit and how much time agents and reviewers spend on all attempts, including failures.
-:ref[table:application-agent-workflow-evidence] pairs the evidence for that comparison with its counterpart in a running web application.
+Suppose an agent can usually fix a search bug on its second or third attempt.
+Would you let it keep trying after the first failure?
+The book’s comparison in :ref[table:application-agent-workflow-evidence] shows how the questions we asked about a running application carry over to the work of changing it.
 
 | Evidence role         | Web application                                         | Agentic development workflow                               |
 | --------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
@@ -166,15 +213,39 @@ Compare how many tasks the team accepts under each limit and how much time agent
 ::caption[Parallel evidence roles in a running web application and its agentic development workflow.]
 ::label[table:application-agent-workflow-evidence]
 
-Keep the **task**, one attempted **trial**, its actual **outcome**, and the **trace** that led there distinct :citep[grace2026demystifying].
-For example: calendar export, trial 1, three patches in one session, two retries, one accepted outcome on the third patch.
-Grade the outcome; use the trace to diagnose failures, account for cost and intervention, and check requirements such as permission compliance.
-Bind the result to the model and runtime where exposed, harness, tools, starting revision, resource limits, and routing or fallback.
+Consider [Chapter 2’s calendar export](/chapters/scalable-development/).
+Preserving a title containing a comma is the **task**.
+One session starting from the broken revision is a **trial**.
+The third patch passes the agreed checks and the reviewer accepts it.
+That’s one **outcome**.
+The **trace** records how the agent got there, including the two failed attempts :citep[grace2026demystifying].
 
-Use the same reporting categories across workflows: accepted outcome, checks, elapsed time, retries, cost or resource use, human correction, and known limits.
-Generated lines and transcript length can hide work shifted into review or maintenance; they do not replace these outcome measures.
+Try both retry limits on the same ten tasks, starting each trial from a fresh copy of the relevant revision.
+Keep the model, harness, available tools and acceptance checks fixed.
+Suppose you get these results, including the fees and review time spent on failures:
 
-If you want to design your own evaluation, two sections of Anthropic’s _Demystifying evals for AI agents_ show how to check what an agent actually changed. [The structure of an evaluation](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#the-structure-of-an-evaluation) · [Evaluating coding agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents#evaluating-coding-agents)
+- **One attempt per task:** six accepted changes, €12 in model fees and 60 minutes of review.
+- **Up to three attempts per task:** eight accepted changes, €24 in model fees and 64 minutes of review.
+
+Model fees per accepted change rose from €2 to €3.
+Review time per accepted change fell from ten minutes to eight, even though the reviewer spent four more minutes in total.
+If you have one hour of review time available, which run fits?
+If the team needs all ten changes, what would it cost to finish the remaining tasks?
+
+These illustrative totals give us a reason to look at the individual tasks.
+Did the second setup solve all six that the first one solved?
+Repeat the trials to see how often the same tasks succeed, and record any human corrections along with the actual model and tool versions used.
+
+### Field note — Why I’d build my own evals
+
+I haven’t experimented systematically enough with different models and harnesses to draw firm conclusions about their relative performance.
+That’s one reason we investigate them in the course.
+
+I think it makes sense to build your own evaluations, or _evals_, around work you do regularly.
+I’d like to know which tasks a model handles well, where I have to step in and what it costs to get a change I can use.
+Those differences matter particularly when you’re paying for repeated runs in a commercial project or working with limited resources.
+
+### What did the agent know at the start?
 
 Suppose you replay an old bug report to see how quickly an agent can diagnose and fix it.
 At `09:00` a reader reported that a renamed task still showed its old name after a refresh.
@@ -194,6 +265,8 @@ Writing the patch took 20 minutes.
 Another 5 hours and 40 minutes passed between commit and deployment.
 If the team always deploys at `15:00`, would finishing the patch ten minutes earlier get the fix to users sooner?
 
+:::details[Practical guide — Check the token count]
+
 During those 20 minutes, the agent displayed a generation rate of 30 tokens per second.
 Did the model produce 36,000 tokens?
 Suppose it generated text for only 40 seconds in total and spent the rest of the time waiting for tests and human review.
@@ -203,6 +276,7 @@ Neither figure tells you how many input tokens the model processed.
 Look for separate input and output counts for each request, including retries.
 For example, [Ollama’s generation API](https://docs.ollama.com/api/generate) reports `prompt_eval_count` and `eval_count` separately from the time spent generating the response.
 If a retry has no usage record, how would you describe the total you can verify?
+:::
 
 ### What did nearly 2,500 merges deliver?
 
@@ -251,7 +325,9 @@ Every request arrives on schedule and the service admits them all.
 
 If the open-loop run continues at 20 arrivals per second and the service completes four per second, the queue grows by 16 requests per second.
 With a bounded queue, some of those arrivals may be rejected once it fills.
-The [open-versus-closed workload study by Schroeder, Wierman, and Harchol-Balter](https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale) examines how the arrival model changes the interpretation of a benchmark.
+:citet[schroeder2006open] found that the choice of arrival model can change how users experience the same scheduling policy.
+Which model would you use for four people who each wait for a reply before trying again?
+What if the requests come from sensors reporting every minute regardless of earlier replies?
 
 To test whether a service can sustain a given arrival rate, schedule arrivals independently of completions.
 For 420 scheduled starts, 410 sent and 400 admitted, report 10 missed starts at the generator, 410 requests offered and 400 admitted.
@@ -376,13 +452,11 @@ Its age tells the lead where to ask first.
 
 ### Challenge a coverage target
 
-In this authored case, a team requires at least 95% line coverage.
-A candidate adds tests that execute the transition handler but never assert the resulting state or event history.
-Before revealing the explanation, predict whether the candidate could meet the target while missing a regression, and name one observation that would challenge your prediction.
+Suppose a team requires 95% line coverage.
+Its tests execute the transition handler but never check the resulting state or event history.
+Could the tests meet the target even if a rejected transition added an event?
 
 {{ import "site/includes/coverage-target-explanation.html" }}
-
-The [Slideotter case study](/case-studies/slideotter/#field-note-slideotter) shows a similar gap between a slide passing layout checks and getting the author's point across.
 
 :::details[Optional exercise — Can one assertion catch the faulty variant?]
 
@@ -392,22 +466,11 @@ The subscriber ends both runs with the same row.
 What must it check when the event arrives to distinguish the valid insert from the invalid update?
 Once TanStack made the subscriber reject updates for absent rows, sequences the tests already generated exposed the fault.
 
-Suppose a similar fault survives your tests.
-Did you specify that an update requires an existing row?
-Did any run deliver an update before the insert?
-If so, would the subscriber reject it even if the final row looked right?
-Which of these gaps could you close by generating more sequences alone?
-
 Open `concern-directed-mutation/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) and use your model and harness.
 Strengthen one black-box assertion so that it passes the baseline, rejects a named faulty variant with an ordinary assertion failure, and still passes the harmless storage refactor.
 Preserve the first result and explain the behavior it distinguishes in your existing specification and decision notes.
 :::
 ::label[check-a-faulty-variant]
-
-Monitoring coverage can remain useful; the independent behavior check tests a different claim.
-One detected fault and one tolerated refactor do not establish a complete acceptance gate.
-
-For an example of how to check whether a sequence of operations can violate a rule, see [TLA-ts](https://github.com/aidenybai/tla-ts), which translates TypeScript into TLA+ for model checking.
 
 ### Does a smaller download save energy?
 
@@ -416,40 +479,10 @@ For an example of how to check whether a sequence of operations can violate a ru
 A browser can reuse a cached script without downloading it again and still spend energy executing it.
 Transferred bytes and elapsed time alone cannot tell us how much energy a visit used :citep[kalliola2025energy].
 
-In a study of 100 websites across five countries, :citet[kalliola2026frontend] used Firefox Profiler on a MacBook with an M3 Pro chip.
-For a visitor who accepts cookies and scrolls partway down the front page, they estimated an average of 4.36 milliwatt-hours (mWh) for a fresh load and 3.23 mWh for a subsequent load.
-Those estimates cover front-end CPU energy on that machine, not the energy cost of the network and servers or a prediction for every device.
-
-To try the comparison, select **Power** in [Firefox Profiler](https://profiler.firefox.com/) on a supported device.
-Record a visit with an empty cache and repeat it with the cache warm.
-Keep the page, cookie choices and scrolling behavior the same.
-Select the interval from navigation to the same visible milestone in each recording and inspect the [power track](https://www.thegreenwebfoundation.org/news/carbon-emissions-in-browser-devtools-firefox-profiler-and-co2-js/).
-Compare **energy over the interval** in mWh, rather than peak power in watts.
-Record which components the track covers, minimize other activity on the machine and repeat both conditions.
-
-:::details[Optional exercise — Measure a frontend optimization]
-
-Run one bounded optimization experiment in a working project you control:
-
-1. Choose one representative Playwright journey and preserve its baseline.
-2. Make one targeted AI-assisted frontend optimization.
-3. Run the same journey under the same declared conditions before and after the change.
-   If the chosen signal varies, repeat each condition at least five times.
-4. Report energy only if you can identify what the platform's counters cover.
-   Otherwise label transferred bytes, JavaScript or asset size, CPU time, or long-task time as **resource proxies**, not energy or carbon.
-5. For a deterministic measure such as built asset size, report one value per condition.
-   For a run-varying measure, report the median and range.
-6. Re-run the functional checks, inspect for visual or accessibility regressions, note rejected suggestions or regressions, and state what the comparison cannot establish.
-
-Suppose the browser transfers fewer bytes on the second run.
-Did the edit shrink an asset, or did the browser reuse a cached copy?
-What would you expect to see in the network record for that asset in each case?
-
-If you want to keep the result, write the before/after comparison, functional checks and one limitation in your own notes.
-:::
+Suppose an agent rewrites the script to save energy on every visit.
+How many visits would it take to recover the energy spent making and checking the change?
+[Appendix A](/appendices/reproducible-environments/#measure-the-energy-cost-of-a-change) shows how to investigate both sides of that comparison.
 ::label[measure-a-frontend-optimization]
-
-{{ import "exercise:measurement-experiment" }}
 
 ## Why do we need observability?
 
@@ -465,6 +498,22 @@ Metrics can show when a slowdown began and how many requests it affected.
 A trace connects the steps of one request and shows where it spent its time.
 Logs can explain what happened at a particular step, such as a failed write that triggered a retry.
 [Appendix E](/appendices/observability/#simulated-opentelemetry-trace-lab) lets you inspect such a request.
+
+### Field note — How I investigate performance
+
+I usually look at the numbers myself first.
+When something catches my attention, I ask an agent to investigate the cause.
+A longer history helps here.
+Has the operation been getting slower for weeks, or did the time jump after yesterday’s deployment?
+
+In [Chapter 2](/chapters/scalable-development/#field-note-i-no-longer-write-code) I estimated that the build of this book had become a couple of times faster.
+What I notice as an author is how soon I can see the result of an edit.
+A clean build and a local rebuild can do quite different amounts of work.
+For example, [a local rebuild can reuse preview images](/appendices/observability/#field-note-how-much-of-the-build-could-we-skip) for pages I haven’t changed.
+
+To check my estimate, I’d make the same edit to the same book with each version of the build tools.
+I’d start with a built site in both cases and stop the clock when I could see the edit in the browser.
+I’d also check that the changed page got a fresh preview image.
 
 ### What should an agent try next?
 
@@ -485,30 +534,42 @@ The evidence narrows the search without identifying a faulty line of code or est
 
 ### From observation to automatic repair
 
-A team can automate the next steps for a narrow class of failures.
-When the browser check fails, a test harness can give an agent the failed check, the relevant trace and a fresh copy of the failing revision.
-The agent can reproduce the problem, change the code and rerun the same checks.
-For instance, if the list still shows only two entries, the agent can check whether the browser requested an updated list and which IDs came back.
+When the browser check fails, a harness can give an agent the failed check, a trace and a fresh copy of the failing revision.
+Did the browser request an updated list?
 Seeing three IDs in the response but two on screen points to a different repair than seeing no request at all.
 
 What would keep the agent from making the list look right by displaying every submission, even one the server rejected?
-The team can define independent checks before the repair begins.
-A valid entry must appear before the success message and survive a restart.
-Here the list contains only accepted entries.
-Show pending submissions separately and remove them from that area on rejection.
-The agent may change the implementation, but it cannot relax those checks.
-If the checks still fail when the attempt limit is reached, the harness stops and passes the evidence to a person.
+Give the harness independent checks that the agent cannot change.
+In this application, a valid entry must appear by the time the browser reports success and survive a restart.
+A rejected entry must stay out of the list.
+If the checks still fail at the attempt limit, pass the evidence to a person.
 
 The agent's actions need to be observable too.
 If the third attempt passes, which new observation changed the agent's approach?
 Connecting each patch to the checks it ran and their results helps a reviewer distinguish a correction from a lucky rerun.
 
+### Field note — What I’d let an agent see
+
+I expect agents to take a more active role in maintaining running applications.
+If I can ask an agent to investigate a slowdown, giving it access to the relevant telemetry seems like a natural next step.
+I can also imagine routine repairs going through automated checks while people review changes with more serious consequences.
+
+I’d start by asking what we’re allowed to log in the first place.
+If I’m investigating a missing entry, I may need to know when it was saved and whether its ID came back in the next response.
+Why would I need the text someone wrote?
+
 ### Does runtime evidence improve repairs?
 
-We can benchmark the repair loop itself.
+Before sharing production traces, check which fields contain personal data, where the agent sends them and who can access the resulting records.
+[OpenTelemetry’s guidance](https://opentelemetry.io/docs/security/handling-sensitive-data/) describes how to limit collection and remove sensitive attributes.
+Where the [EU General Data Protection Regulation](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) applies, Article 5 requires purpose limitation, data minimisation and storage limitation.
+For a repeatable experiment, try reproducing the failure with fictional entries.
+
 Give one run the failure report alone and another the same report with runtime observations.
 Keep the starting revision, model, tools, checks and budget fixed.
 Across repeated trials, how often does each approach produce a correct repair, and how much review does it require?
+
+:::details[Research note — Three ways to evaluate a repair]
 
 **What did browser telemetry add?** :citet[luo2026telegen] compared two ways to repair generated web applications on WebGen-Bench.
 After repair without telemetry, the applications passed 438 of 647 tasks (67.7%).
@@ -526,6 +587,11 @@ This comparison isolates the contribution of the traces within that setup.
 They ran a broader set of developer tests on the patches produced by three tools.
 On average, 7.8% of those passing patches failed the broader suite.
 For our missing entry, this is the difference between checking that a saved entry appears and also checking that a rejected one stays out.
+:::
+
+Suppose a team starts letting some fixes through without individual human review.
+If it checks only the repairs escalated to a person, which failures could go unnoticed?
+Sample automatically accepted changes too, and track regressions and rollbacks after release.
 
 ### Field note — Preserve accepted context, not every interaction
 
@@ -559,52 +625,63 @@ If the server takes the latest 20 events before applying the filter, it returns 
 That response might be the smallest and fastest of the run.
 Count it as a wrong result, even if it beats the deadline.
 
-### Measure one operation in your own tracker
+### Try different tools on the same feature
 
-For a write, the team needs a different check.
-Suppose the application returns a receipt after committing a work item and its creation event.
-The team wants to measure the wait from dispatch until it checks that receipt.
+::label[measure-one-operation-in-your-own-tracker]
 
-1. **Give the runner a real target.** The course runner supplies a `create` operation with a fixture workspace key, actor and unique title.
-   When seeding the application, the team records which workspace ID its database assigned to each fixture key.
-2. **Call the application.** The adapter looks up that ID and sends the title and actor to the team's item-creation endpoint.
-   It passes along the runner's deadline signal.
-   Your own adapter can call a different interface and use your own state names.
-3. **Check the receipt.** This team checks for an item ID, the intended workspace, title, actor and initial state.
-   When these match, the adapter returns `{outcome: "valid"}` and the runner records a valid latency.
-   After the run the team checks stored items and creation events, including any writes that might have finished after a timeout.
-   If the receipt passed in 38 ms but its event is missing, keep the 38 ms receipt timing, flag the failed storage check and withdraw the claim that the write succeeded.
+You can try several tools from :ref[table:benchmark-areas] or bring others that fit your implementation.
 
-To try this against your own application, get the [course runner](/downloads/project/benchmark-runner.zip) and follow “Try one create operation” in its README.
-The included `example-create.mjs` makes the request and checks the receipt.
+When a reader selects “Completions,” where does your tracker do the filtering?
+Open the browser’s network panel and try it.
+Does the browser request a new page, fetch a fragment or filter events it already has?
 
-An illustrative runner report contains this observation for one creation.
+What can each tool tell you about that same click?
 
-```json
-{
-  "id": "steady-1-create-0",
-  "kind": "create",
-  "status": "valid",
-  "dispatchedAtMs": 12,
-  "latencyMs": 38
-}
-```
+- **How long does the reader wait?** With Playwright, start the clock when you apply the filter and stop when Friday’s completion is visible and the newer starts have disappeared.
+  Try the [browser journey in Appendix A](/appendices/reproducible-environments/#study-a-repeatable-playwright-journey) to practise checking the result.
+- **How does the server handle concurrent reads?** If the click sends an HTTP request, use k6 to replay it with several clients.
+  Check the returned HTML or data for the expected events.
+  If the browser already has everything it needs, what would replaying the initial page request measure instead?
+- **Would an index help?** If the filter runs in PostgreSQL, use a custom pgbench script to compare the query with and without the index on the same history.
+  Check the effect on writes too.
 
-The runner dispatched the operation 12 ms after the repetition began.
-It had a checked receipt 38 ms later.
-That tells us how long the creation took at the team's chosen boundary.
-It leaves open how long a user waited to see the item or how the same operation behaves under load.
-[Appendix A compares two timers for a single creation](/appendices/reproducible-environments/#read-two-durations-from-one-operation).
+Suppose the query takes 8 ms and the browser takes 300 ms from click to correct display.
+Before attributing the other 292 ms to rendering, what would you need to know about the work between the click and the query?
+Can you tie both timings to the same request?
+
+### Make the useful checks easy to repeat
+
+Which of these measurements would you want to see the next time someone changes the feed?
+Try integrating the tools you find useful into your team’s development workflow.
+For example:
+
+- **While developing**, give the team and its agents one command to seed the history and run the Playwright check.
+  Try deliberately returning the wrong row once to see whether the check catches it.
+- **On a pull request**, run the check in continuous integration and save a trace on failure.
+  If you also collect timings on a shared runner, measure how much they vary before using them to block a merge.
+- **Before a release**, run a heavier k6 workload against an isolated test deployment.
+  Save the script, revision, fixture, environment and results so a teammate can repeat the comparison.
+
+Ask a teammate to run the checks from a fresh checkout.
+If the browser journey slows down while the HTTP timings stay steady, which tool would you open next?
 
 ### Read your first baseline
 
-Once one operation works, connect the remaining operations and run the [shared baseline workload](/project/procedures/#shared-baseline-workload).
+For the course comparison, choose a boundary you can measure across all three implementations.
+If A filters in the browser and B filters on the server, you can still time both from the click to the correct display.
+Comparing A’s browser time with B’s query time would give B a head start.
+
+Use your chosen tools to reproduce the [shared baseline workload](/project/procedures/#shared-baseline-workload), or adapt the [course runner](/downloads/project/benchmark-runner.zip).
+Keep the fixture, operation mix, concurrency, deadlines and checks consistent across builds.
+The baseline must exercise the real application and its persistence path.
+Report narrower investigations such as the index experiment separately.
+
 Read one repetition in this order:
 
 1. **What finished?** Start with the scheduled count.
    How many operations never started, remained unfinished, timed out, failed or passed their checks?
-2. **How long did valid operations take?** The 38 ms creation belongs in this distribution.
-   A quick response with the wrong workspace does not.
+2. **How long did valid operations take?** Include the time to return the correctly filtered feed.
+   Exclude the fast, empty result from the valid timings and count it as a failure.
 3. **What does the p95 leave out?** In the [opening example](#which-requests-counted), the clearest way to report the second run is “18 of 20 met the goal; two timed out.”
    The 40 ms p95 describes only the 18 replies.
 
@@ -618,14 +695,21 @@ Link the measurements and the conditions you tested from A’s evidence index fo
 
 ## Summary
 
-A benchmark can tell you whether a change helped under the conditions you tested.
-Start with the decision you need to make.
-Choose a workload that reflects how people use the system and apply the same timing and correctness checks to both runs.
+Would you keep the update that brought the dashboard’s p95 down from 240 ms to 40 ms?
+If the goal was to get more correct replies to customers in under 120 ms, the update failed to earn its place.
+Eighteen of twenty requests met the goal in each run, and two late replies became timeouts.
 
-Check what went missing from the comparison.
-Did the load generator send less work when the service slowed down?
-Did timeouts disappear from the reported latency?
-When comparing coding agents, did you include failed attempts and the time people spent reviewing and correcting the work?
+Start with the decision and the smallest improvement that would justify a change.
+Choose a workload that reflects how people use the system.
+Repeat the comparison with the same timing and correctness checks and report how much the result varies.
+Check whether the generator sent less work when the service slowed down.
+
+When comparing coding agents, count accepted changes and include the cost of failed attempts, review and correction.
+An extra retry can raise the model bill while saving reviewer time per accepted change.
 
 Use traces, metrics and logs to investigate why the results differed.
 After a repair, repeat the original comparison to see whether the outcome improved.
+
+## References
+
+::bibliography[]

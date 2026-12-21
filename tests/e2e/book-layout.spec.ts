@@ -269,9 +269,7 @@ test.describe("book reading layout", () => {
   }) => {
     await page.goto("/chapters/benchmarking/");
 
-    const introduction = page
-      .locator(".prose > p")
-      .filter({ hasText: /^Consider a few examples:/ });
+    const introduction = page.locator(".prose > p + p:has(+ ul)").first();
     const precedingParagraph = introduction.locator(
       "xpath=preceding-sibling::p[1]",
     );

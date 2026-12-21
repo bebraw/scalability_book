@@ -53,7 +53,12 @@ A write can succeed even when its response is lost.
 For the full baseline, populate `workspaceIds` in `reset`.
 In your adapter’s `execute(operation, context)`, handle `operation.kind === "create"` by returning `executeCreate(baseUrl, workspaceIds, operation, context)`.
 The runner then times the call and records the outcome.
-Add your other operations and the checks below for the full workload. [Reading a runner observation](https://scalableweb.dev/chapters/benchmarking/#measure-one-operation-in-your-own-tracker)
+Add your other operations and the checks below for the full workload.
+
+For example, `dispatchedAtMs: 12` and `latencyMs: 38` mean the runner dispatched the operation 12 ms into the repetition and the adapter returned 38 ms later.
+If the adapter checked only the receipt, a `valid` result tells you the receipt passed those checks.
+If reconciliation later reveals a missing creation event, keep the receipt timing and report the failed storage check.
+See [Read your first baseline](https://scalableweb.dev/chapters/benchmarking/#read-your-first-baseline) for how to interpret the run.
 
 ## Fixed procedure
 

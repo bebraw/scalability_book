@@ -1,16 +1,25 @@
-## Chapter purpose moved from reader content
+## Teaching sequence
 
-In this chapter, we will discuss topics like why systems behave different during development and in production under load with real data and slow networks while there are many concurrent users and failures you might not expect.
-
-## Implemented spine
-
-1. Why benchmark? A baseline and a decision rule let us test a claim about improvement.
-2. What can we benchmark? Compare components, services, user journeys and the workflows that change them.
-3. What makes benchmarking difficult? Workload design, incomplete samples and incentives can change what a number means.
-4. Why do we need observability? Runtime evidence can guide automatic repair; independent checks and a fresh comparison tell us whether it worked.
+1. Why benchmark?
+   Ask for a decision before revealing which requests counted toward the dashboard’s p95.
+   Distinguish rejecting the update under an agreed rule from establishing what caused the timeouts.
+2. What can we benchmark?
+   Compare the search timings in pairs before summarizing them.
+   Ask what would make a 2 ms difference worth pursuing and which source of variation needs more repetitions.
+   For the retry example, distinguish total review time from time per accepted change.
+3. What makes benchmarking difficult?
+   Ask students to predict what happens to offered load when responses slow down.
+   Use [Appendix A](/appendices/reproducible-environments/#measure-the-energy-cost-of-a-change) to compare the cost of making a change with recurring energy savings.
+4. Why do we need observability?
+   Revisit the build estimate from Chapter 2.
+   For the missing entry, ask what evidence the agent needs and which user data the team can leave out.
+   Treat selective human review as a proposed workflow and ask how to detect failures among automatically accepted changes.
 
 Develop these ideas without assuming familiarity with the course.
 Use the timeout puzzle and Campfire case to motivate the protocol, then apply it to the Work Activity Tracker in the closing project section.
+Invite teams to try several tools on the feed and keep useful checks in their local workflow or continuous integration.
+There is no required tool count or separate submission for this exploration.
+Compare two different implementations at the same user-visible boundary before discussing any database or HTTP timings.
 The accepted application behavior or implementation is the outcome; request traces and agent transcripts are diagnostic evidence rather than proof of correctness.
 
 Possible event tracking benchmarks:
