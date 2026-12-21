@@ -8,6 +8,31 @@
 - Show that scaling choices have costs in complexity, consistency, operations, and development speed.
 - Prepare the transition from application scaling to development-process fortification.
 
+## Teaching sequence
+
+1. Ask for an index decision before revealing the two traces.
+   A faster query can help both readers if it releases a connection earlier.
+   Two traces cannot establish a percentile.
+2. Compare eliminating work with deferring it.
+   The dashboard backlog drains in 60 seconds at a net 20 updates per second, assuming it started empty.
+3. Use the saturation lab to find the next limit.
+   Ask which five additional requests must improve for the cache example to meet its target.
+   Discuss how shared dependencies affect the fan-out calculation.
+4. Run the SQLite example in a fresh database.
+   Check tied timestamps, query plans and allocated pages separately from elapsed time.
+   The 300 ms timing is fictional.
+5. Use Webernetes to distinguish replica recovery from successful requests.
+   Compare the time to provision capacity with the length of a burst.
+6. Use the latency lab to compare placement and batching.
+   Ask which parts of a seat reservation can tolerate stale information.
+7. With €50 monthly maintenance the net saving is €100 a month and payback takes six months.
+   Ask which existing costs would survive a migration.
+8. Compare the two build clocks before discussing attribution.
+   The historical windows contain successful main builds only.
+   Pair each build’s own timestamps to measure waiting.
+   The image cache exercise is optional.
+9. Return to the two traces and ask which evidence would justify keeping the original design.
+
 ## Notes for further development
 
 - Connect the end of the chapter to the recap: once architecture grows, scalability becomes a technical, organizational, and development-process concern.

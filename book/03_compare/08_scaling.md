@@ -1,18 +1,19 @@
 # Which bottleneck should you tackle first?
 
-When a web application slows down, how do you decide what to change first?
-How much improvement could you expect even if you removed the bottleneck entirely?
+Two readers open the activity feed.
+Both wait 400 milliseconds.
+A coding agent suggests adding an index to the database.
+What would you want to see before asking it to go ahead?
 
-We’ll trace delays to the [pressure](/concepts/#pressure) that exposes them and use simple models to estimate what a change could achieve.
-We’ll compare how teams handled overload in production, then look at how to test a change, measure its cost and prepare for failures it might introduce.
+## Where did the 400 milliseconds go?
 
-## Start with the pressure
+::label[where-did-the-feed-request-spend-its-400-ms]
 
-Does an [activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed) slow down when one reader opens a long history, or only when many readers open it at once?
-Try varying the history size and the number of readers separately.
-In both cases, check that the feed still returns the latest entries in the right order.
-
-### Where did the feed request spend its 400 ms?
+The [feed in Chapter 1](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed) had a target.
+Every response had to contain the right events in the right order, and at least 95% of requests had to pass validation within 200 ms.
+Both requests missed the 200 ms target.
+Two observations alone can’t tell us whether the run passed.
+How much of the delay could an index remove?
 
 The two illustrative requests in :ref[table:feed-request-timings] each fetch the latest 20 events in one workspace.
 The browser times each request from dispatch until it validates the response.
@@ -24,36 +25,60 @@ Which request would lead you to try an index first?
 | A          |          400 ms |                            300 ms |                   5 ms |
 | B          |          400 ms |                              5 ms |                 300 ms |
 
-::caption[Two requests for the same feed. The two server timings leave 95 ms of each browser request unexplained.]
+::caption[The book’s illustrative feed traces. The two server timings leave 95 ms of each browser request unexplained.]
 ::label[table:feed-request-timings]
 
 **For A, inspect who held the connections.** Even eliminating all 5 ms of query time would save only 5 ms on this request if the wait stayed the same.
 Check when other requests acquired and released their connections during those 300 ms.
 A request that held a connection while calling another service would give you a reason to test releasing it earlier.
 
-**For B, inspect the query plan.** In a separate SQLite example with 10,000 events, the plan for fetching the latest 20 event IDs in one workspace showed `SCAN event` and `USE TEMP B-TREE FOR ORDER BY`.
-SQLite scanned the table and sorted the matches.
-With an index on `(workspace_id, occurred_at DESC, id DESC)`, the query used the index to return the same 20 IDs in the same order, even where timestamps tied.
-To see whether users would benefit, repeat the workload and compare browser and query times.
-Also measure what the index costs in storage and write time. [SQLite query plan guide](https://sqlite.org/eqp.html)
+**For B, inspect the query plan.** How many rows did the database examine to find those 20 events?
+If it read the entire history and sorted the matches, an index that supplies the rows in order is worth testing.
+If the other 100 ms stay fixed, how fast would the query have to become for B to meet the deadline?
+
+### Start with the pressure
+
+Does the feed slow down when one reader opens a long history, or only when many readers open it at once?
+Vary the history size and the number of readers separately to identify the [pressure](/concepts/#pressure) that exposes the delay.
+Check the result against known event IDs in both experiments.
+
+Now suppose the requests holding the connections in A are all running B’s slow query.
+An index could shorten their holding time and reduce the wait for A as well.
+How would you distinguish that situation from connections held open during a remote call?
 
 % Web edition only
 **Try it with a slow request of your own.** Match a browser timing to a server trace for the same request.
 How much of the wait can you account for, and where would you look for the rest?
 
-:ref[table:scaling-response-patterns] connects common pressures to the contracts each response adds.
+## What can you do about a bottleneck?
 
-| Pressure or failed assumption                               | Response pattern worth considering                                   | New obligation and evidence                                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Writes and reads compete for one path                       | Separate the authoritative write path from derived read views        | Define freshness, rebuild, and reconciliation; measure write completion and read usefulness  |
-| A burst contains work that need not finish synchronously    | [Queue](/concepts/#queue) or buffer bounded background work          | Expose pending and terminal states, queue age, retry behavior, and worker saturation         |
-| A request may be repeated after an ambiguous result         | Use a stable idempotency key and authoritative deduplication         | Store the mutation and reusable result atomically; test a retry after a lost response        |
-| One tenant or domain instance consumes shared capacity      | Partition, quota, or isolate work by a meaningful domain boundary    | Define routing, fairness, cross-partition operations, and migration                          |
-| Incoming work exceeds the rate at which it can be completed | Apply backpressure, admission control, rate limits, or load shedding | Make rejection explicit, bound waiting, guide retries, and preserve the essential path       |
-| Optional work threatens a core operation                    | Degrade a named capability while preserving the core                 | Define the degraded user state, dependency boundary, recovery trigger, and completion signal |
-| History grows beyond the useful query or retention path     | Add a measured index, derived summary, archival, or deletion path    | Account for write cost, staleness, rebuild, retention policy, and restored-state checks      |
+### Field note — How much scalability do I design for?
 
-::caption[Scaling response hypotheses and the obligations they introduce.]
+For my personal projects, I’m confident that my usual architecture and technology choices will scale well beyond what I’m likely to need.
+I rarely do any additional design work specifically for scalability.
+The situation could be quite different in a commercial project with constraints of its own.
+
+### Which work does the user need?
+
+Suppose the feed can serve 150 reads per second while meeting its target, and you expect a peak of 100.
+That leaves 50 reads per second of _headroom_ under the conditions you tested.
+Would you still expect that margin if a single workspace doubled its history?
+
+Imagine that opening the feed also generates a report nobody reads.
+How much faster could you make the feed by leaving that report out?
+Before adding capacity, use :ref[table:scaling-response-patterns] to identify at least two ways to address the same pressure.
+
+| Strategy          | Example                                  | What would you check?                          |
+| ----------------- | ---------------------------------------- | ---------------------------------------------- |
+| Eliminate work    | Stop generating an unused report         | Does a downstream process still consume it?    |
+| Reduce work       | Use an index to find the newest events   | How much more does each write cost?            |
+| Reuse work        | Cache a public feed                      | How long can readers see an old result?        |
+| Defer work        | [Queue](/concepts/#queue) a notification | How old is the oldest pending delivery?        |
+| Distribute work   | Divide workspaces among databases        | Can one busy workspace exhaust its share?      |
+| Increase capacity | Give the database more memory            | Do disk reads and user waiting time fall?      |
+| Limit demand      | Restrict concurrent exports              | Can people still open the feed during a burst? |
+
+::caption[Seven ways to respond to pressure, illustrated with the book’s tracker.]
 ::label[table:scaling-response-patterns]
 
 Combine techniques only where the pressure requires them.
@@ -62,20 +87,45 @@ Clients that immediately retry rejected requests can also add load to a service 
 
 ### Prepare one scaling decision
 
-For the feed, an index is worth testing if time goes into finding the latest events.
-If a request spends most of its time waiting for a connection, inspect the requests holding connections.
-If they run the same query, an index could shorten their holding time and reduce the wait for the next request.
-If the holders are waiting on a remote service instead, try releasing the connection before making that call.
-Which interval should shrink in each case?
-
 What if the team wants to speed up writes by moving work to a queue?
 Suppose a task manager promises that marking a task complete also records the change in its history.
 The application can save both together and update a dashboard count later.
 If it queues the history entry instead, a reader can see a completed task with no record of who finished it.
+
+In the staged event-driven architecture (SEDA), :citet[welsh2001seda] connected processing stages with explicit queues and controlled the resources available to each stage.
+Suppose your dashboard receives 120 updates per second and can apply 100.
+After a minute, another 1,200 updates are waiting, assuming every update is admitted and none are combined or dropped.
+If arrivals then fall to 80 per second, how long will the dashboard take to catch up?
+What should the interface tell readers in the meantime?
+
+If a worker crashes just after sending a notification, can its replacement safely repeat the work?
+The [durable workflows appendix](/appendices/durable-workflows/#audit-the-effect-boundary) follows that failure across the boundary between the worker and the receiving service.
+
 % Web edition only
 If you tried `http-cache/` or `persisted-retry/` in the [course workspace](/downloads/labs/course-workspace.zip), which of its checks would catch a regression after your change?
 
-## Name the saturation boundary
+### Three documented cases of web scaling pressure
+
+The three engineering teams in :ref[table:documented-scaling-cases] changed different parts of the request path.
+Which team could eliminate work entirely, and which still owed its users a result?
+
+| Operator’s account                                                                                                                                   | What changed?                                                                      | What did the team report?                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Shopify flash sales](https://shopify.engineering/17489012-what-does-your-webserver-do-when-a-user-hits-refresh) (2013)                              | Discard abandoned requests before spending worker time rendering pages.            | Tenfold spikes, full queues and client disconnects logged as `499`.                                 |
+| [GitHub Issues](https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/) | Cache data in the browser, anticipate likely navigation and refresh stale entries. | The share of React navigations rendering primary content in under 200 ms rose from 4% to about 22%. |
+| [Spotify video ingestion](https://engineering.atspotify.com/2026/7/content-ingestion-and-podcast-video-incident-report)                              | Stop a batch job, fix resource allocation and add processing capacity.             | Some episodes took hours instead of minutes to appear, and repeat uploads added load.               |
+
+::caption[The linked operator reports describe a before-and-after measure for GitHub and the original pressure at Shopify and Spotify.]
+::label[table:documented-scaling-cases]
+
+Shopify checked whether the client was still connected before asking the application to render a page.
+Would you make the same decision halfway through recording a payment?
+For Spotify, what could you show a creator to prevent an unnecessary second upload?
+For GitHub, how would you separate the effects of caching and prefetching when both changed?
+
+## How much improvement is possible?
+
+### Name the saturation boundary
 
 Which resource reaches [saturation](/concepts/#saturation) first as you increase the workload?
 If requests are waiting for database connections, adding more application servers could send still more requests to the same database.
@@ -88,7 +138,7 @@ If requests are waiting for database connections, adding more application server
 | Dependency capacity  | Databases, identity providers, third-party APIs, provisioning systems              | Timeouts, blocked callers, correlated downstream errors, or delayed scaling                     |
 | Operational capacity | On-call attention, deployment speed, diagnostic access, coordination               | Slow decisions, unsafe workarounds, competing responders, or recovery blocked by normal process |
 
-::caption[Categories of saturation limits and their observable signals.]
+::caption[The book’s examples of saturation signals at four different limits.]
 ::label[table:saturation-limit-categories]
 
 Saturation can create reinforcing [feedback loops](/concepts/#feedback-loop): overload causes timeouts, timeouts cause retries, and retries add load.
@@ -113,7 +163,7 @@ Treat the rates as a reasoning aid rather than measured capacity.
 The lab gives each event one visit per stage.
 Outside the model, if ten of every hundred requests retry once, 100 original requests per second become 110 attempts per second.
 
-## Use a formal model before choosing a technique
+### Use a formal model before choosing a technique
 
 Formal models help challenge an intuition about the limit.
 For example, a request waiting 300 ms and running for 5 ms counts toward the number in the system for all 305 ms.
@@ -127,7 +177,7 @@ Start with the question in :ref[table:scalability-model-questions] that best mat
 | How do failures across critical steps combine?                 | [Series reliability](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) |
 | Can coordination make added concurrency slower?                | [Universal Scalability Law](/appendices/scalability-models/#contention-curve-lab)            |
 
-::caption[Questions that guide the choice of a formal model.]
+::caption[The book’s guide to the models developed in Chapters 3 and 7 and Appendix C.]
 ::label[table:scalability-model-questions]
 
 [Appendix C](/appendices/scalability-models/#choose-a-model) collects the equations, assumptions, and limits.
@@ -142,35 +192,149 @@ What would you still need to measure before recommending more workers?
 Connect the answer to [throughput](/concepts/#throughput), [latency](/concepts/#latency), and the assumptions of the chosen model.
 
 Amdahl's fixed sequential share omits [coordination costs](/concepts/#contention) that grow with concurrency.
-The [contention curve in Appendix C](/appendices/scalability-models/#contention-curve-lab) makes that difference visible and examines a production case of limiting admitted work.
+The [contention curve in Appendix C](/appendices/scalability-models/#contention-curve-lab) uses the Universal Scalability Law :citep[gunther2008scalability] to make that difference visible and examines a production case of limiting admitted work.
 Fit its parameters to representative throughput measurements before using it for a capacity claim.
 ::label[contention-beyond-amdahl-s-bound]
 
-## Three documented cases of web scaling pressure
+### Would caching the feed help?
 
-GitHub, Spotify, and Shopify each describe what their users experienced, how engineers located the pressure, and what they changed.
-Several things can change at once in a production system, which limits how confidently a company can attribute an improvement to any one intervention.
+In :ref[table:feed-request-timings]{text="the opening comparison"}, request B spent 300 of its 400 ms running the query.
+Suppose a cache hit eliminated all 300 ms and everything else took the same time.
+Applying Amdahl’s reasoning :citep[amdahl1967validity], the remaining 100 ms puts an upper bound of `400 / 100 = 4×` on the speedup for that request.
+What would that mean for the slowest requests?
 
-If a production case in :ref[table:documented-scaling-cases] resembles your workload, compare the symptoms and evidence before borrowing its response.
-For example, Shopify checked whether the client was still connected before asking the application to render a page.
-Would you make the same decision halfway through recording a payment?
+Suppose 100 requests each took 400 ms before the change.
+Now 90 hit the cache and take 100 ms each.
+The other 10 miss and still take 400 ms each.
+Even ignoring lookup costs, the median falls to 100 ms while the 95th percentile stays at 400 ms.
+Only 90% finished within 200 ms, short of the feed’s 95% target.
+How many of the ten misses would have to meet the deadline too?
+Even if all 100 met it, we’d still have to check the event IDs and order.
 
-| Production case                                                                                                                                                 | Observed pressure                                                    | Intervention described by the source                                          | Reported evidence                                                                                  | Question for your application                                         |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [GitHub Issues navigation](https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/) | Repeat visits still paid network and rendering costs                 | Cache data in the browser, fetch likely next issues and refresh stale entries | The share of React navigations rendering primary content in under 200 ms rose from 4% to about 22% | How often does the cached view differ from the server’s?              |
-| [Spotify podcast-video ingestion](https://engineering.atspotify.com/2026/7/content-ingestion-and-podcast-video-incident-report)                                 | Video processing fell behind; repeat uploads added load              | Stop a batch job, fix resource allocation and add processing capacity         | Some episodes took hours instead of minutes to appear                                              | How will creators know an upload is still being processed?            |
-| [Shopify flash-sale request processing](https://shopify.engineering/17489012-what-does-your-webserver-do-when-a-user-hits-refresh) (2013)                       | Slow requests and browser refreshes consumed application-worker time | Detect and discard requests whose clients had already disconnected            | Tenfold spikes, full request queues, and client disconnects logged by nginx as `499`               | Which work should be refused, cancelled, or shed before adding hosts? |
+### Why does one slow response matter?
 
-::caption[GitHub reports a before-and-after measure. The Spotify and Shopify figures describe the original incidents.]
-::label[table:documented-scaling-cases]
+Imagine that opening a dashboard starts ten requests in parallel.
+The dashboard waits for all ten before showing anything.
+Each request has a 99% chance of finishing within its allotted time.
+How often will someone wait longer than planned?
 
-> **Sustainability angle**
->
-> If a cache halves the bytes transferred per feed read, how much can daily readership grow at the same reads per person before the saving disappears?
-> Caches, queues, replicas, CDNs, shards, and multi-region deployments can improve user experience, but each adds infrastructure and operational cost.
-> Ask which pressure justifies the extra resource use.
+Following the example in :citet[dean2013tail], assume the requests start together, share a deadline and have independent delays.
+All `N` requests meet the deadline with probability `0.99ᴺ`.
+The probability that at least one misses it is `1 − 0.99ᴺ`.
+For ten requests that’s about 9.6%. For a hundred it’s about 63.4%.
 
-## Orchestration maintains declared capacity
+If every panel waits for the same database, delays may be correlated.
+Check the distribution of whole dashboard times as well as individual requests.
+Which panels could appear independently, and which must agree on the same version of the data?
+
+## How do you scale the data?
+
+### Can the database stop after 20 rows?
+
+Return to request B.
+The following experiment uses a fresh SQLite database with ten workspaces and 10,000 synthetic events.
+It gives groups of events the same timestamp so the query has to break ties.
+Before running it, predict the newest ID in workspace 3 and the next three IDs.
+
+```sql
+CREATE TABLE event(id INTEGER PRIMARY KEY, workspace_id INT, occurred_at INT);
+WITH RECURSIVE seq(i) AS (
+  VALUES(0) UNION ALL SELECT i + 1 FROM seq WHERE i < 9999
+)
+INSERT INTO event SELECT i, i % 10, i / 40 FROM seq;
+```
+
+Run this block twice, once before creating the index below and once afterwards.
+The first two statements report the page size in bytes and the number of pages in the database.
+The [query plan](https://sqlite.org/eqp.html) describes how SQLite intends to find the rows.
+The final statement returns the IDs so you can check the result independently.
+
+```sql
+PRAGMA page_size;
+PRAGMA page_count;
+EXPLAIN QUERY PLAN
+SELECT id FROM event WHERE workspace_id = 3
+ORDER BY occurred_at DESC, id DESC LIMIT 20;
+SELECT id FROM event WHERE workspace_id = 3
+ORDER BY occurred_at DESC, id DESC LIMIT 20;
+```
+
+```sql
+CREATE INDEX feed ON event(workspace_id, occurred_at DESC, id DESC);
+```
+
+In our run with SQLite 3.55.0, the first plan showed `SCAN event` and `USE TEMP B-TREE FOR ORDER BY`.
+SQLite scanned the table and sorted the matches.
+With the index it reported `SEARCH event USING COVERING INDEX feed`.
+The database could find the workspace, read the IDs in order from the index and stop after 20.
+Both runs returned the same IDs, starting at 9993 and counting down by ten to 9803.
+
+At 4,096 bytes per page, the database grew from 30 pages (120 KiB) to 66 (264 KiB).
+The plan and storage figures are observations from this small experiment.
+The 300 ms query in the opening story was hypothetical.
+To find out whether the index helps your readers, repeat the workload and measure both query time and browser time.
+What happens to write latency when every insert has to update the index too?
+
+### Which work moves to the writer?
+
+Reading thousands of rows to display a handful of events is an example of _read amplification_.
+Updating a table and several indexes for one logical insert can cause _write amplification_.
+Say whether you’re counting rows, page accesses or physical bytes when comparing designs.
+
+Suppose a dashboard repeatedly counts active tasks over a long history.
+You could store the result of that computation as a _materialized view_ and update it as tasks start and finish.
+Updating the count in the same transaction makes writers compete for the same counter.
+Updating it later lets the dashboard lag behind.
+How would you rebuild the count and check it against the history after a worker failed?
+
+### Do you need another copy or a smaller share?
+
+**Replication** keeps copies of the same data.
+A read replica could serve dashboard queries while the primary handles writes.
+If replication falls behind, a reader can start a task and then see it listed as waiting.
+Revisit [Chapter 4’s freshness experiment](/chapters/architecture/#how-fresh-is-the-activity-summary) before choosing which reads can go to a replica.
+
+**Partitioning** divides the data.
+Using the workspace ID as the partition key keeps a workspace’s feed together.
+Suppose one workspace generates 80% of all writes.
+Even with ten equal partitions, the partition serving that workspace must handle at least 80% of the writes.
+This is a _hot partition_.
+Splitting that workspace by time could help archive older events, but where would all of today’s writes go?
+
+You can replicate each partition too.
+Trace a request for the latest 20 events across all workspaces.
+Who combines the results, how many partitions must answer and what should the reader see if one is unavailable?
+
+## When should you add machines?
+
+If the database repeatedly reads from disk because the working set no longer fits in memory, you could give the machine more memory.
+Adding resources to one machine is **vertical scaling**, or scaling up.
+Running more machines to share the work is **horizontal scaling**, or scaling out.
+Which would you try first if every request still had to update the same counter?
+
+In a study of eleven Hadoop analytics jobs, :citet[appuswamy2013scale] found that a single larger server was competitive with a cluster across the jobs they tested.
+They modified the runtime to use the larger machine effectively.
+For a web application you’d also have to consider what happens to interactive requests during a machine failure.
+How would that change your comparison?
+
+### Field note — When infrastructure makes the decision for me
+
+For my own projects I use Cloudflare Workers.
+That choice has taken the question of upgrading individual machines or adding more of them off my hands.
+Workers have [resource limits](https://developers.cloudflare.com/workers/platform/limits/), but those haven’t been a concern for the kinds of applications I build.
+
+### Can capacity arrive in time?
+
+A service might sustain twice the demand with twice as many instances once they’re ready.
+**Elasticity** concerns how closely automatic provisioning and removal of resources track changing demand :citep[herbst2013elasticity].
+If a flash sale lasts two minutes and new instances take three minutes to become ready, who benefits from the extra capacity?
+Compare the arrival rate, ready capacity, queue age and rejected requests on the same timeline.
+
+### Orchestration maintains declared capacity
+
+:citet[verma2015borg] describe how Google’s Borg cluster manager schedules, starts, monitors and restarts tasks according to declared requirements.
+Separating the desired state from the work of maintaining it lets us ask two different questions.
+How many replicas should we request, and what keeps that many running?
 
 If you declare that three replicas should be running and one disappears, who notices?
 An orchestrator repeatedly compares the state it observes with the desired state and acts to close the gap.
@@ -195,10 +359,36 @@ Replica orchestration cannot make every component horizontally scalable.
 If each application instance depends on one saturated database, holds incompatible local state, or performs the same expensive downstream work, adding pods may move or amplify the bottleneck.
 Treat the replica count as a response hypothesis and measure whether useful capacity or availability improves.
 
-## Latency and geography
+## How does geography affect scaling?
+
+::label[latency-and-geography]
+
+### Field note — Returning to the foundations of the web
+
+My doctoral research made me more aware of the technical constraints of the web and the kinds of architectures that make sense for it.
+In our [work on islands](/chapters/architecture/#field-note-how-i-rediscovered-hypermedia), we explored which parts of a page could be delivered from the network edge :citep[vepsalainen2025islands].
+
+The simple fact is that the web is a hypermedia system.
+I think much of the development community veered away from that foundation.
+The original ideas still have considerable value when we interpret them through a modern lens :citep[vepsalainen2026htmlfirst].
+
+### Which part of the page needs to travel?
+
+Think of the book’s chapter pages, interactive exercises and feedback forms.
+An address lets a reader link directly to a chapter.
+An intermediary can reuse a public response when its caching policy permits it.
+A form can tell the browser where to send feedback and which inputs to supply.
+These properties let the reading and feedback paths evolve separately :citep[fielding2000architectural].
+
+Suppose an edge handler makes three sequential calls to a database 80 ms away by round trip.
+That’s 240 ms of network waiting before counting query execution or the trip to the reader.
+It already exceeds the feed’s 200 ms target.
+Compare combining the calls with moving the handler closer to the database.
+Which trips would each change remove?
 
 A distant database can consume a request’s time budget.
-A contract requiring all advising records and backups to stay in Finland limits placement even for a fast application.
+Suppose a contract requires all advising records and backups to stay in Finland.
+Which parts of a supervision dashboard could you still distribute internationally?
 The fastest handler still waits for network propagation and every sequential round trip consumes more of the latency budget.
 
 Static assets and public cacheable responses can often move closer to users through a CDN or edge cache without moving the authoritative write path.
@@ -229,6 +419,17 @@ Which requirement would justify running your application in several regions?
 Serving distant readers faster might only require distributing copies of public content.
 Accepting reservations during a regional outage also requires a way to decide who can sell each seat.
 
+### What do you pay when the network is healthy?
+
+:citet[abadi2012consistency] frames the choice for replicated databases as **PACELC**.
+During a **partition**, consider **availability** and **consistency**.
+**Else**, during ordinary operation, consider **latency** and **consistency**.
+
+Reading seat availability from a nearby copy could save a round trip while showing a seat that has just been sold.
+Confirming the reservation may require coordination with another region even when every link works.
+Which promise would you make for the seat map, and which for the confirmation?
+Would a newspaper publishing a correction need the same guarantees?
+
 ### Latency budget lab
 
 The demonstration below treats latency as a budget.
@@ -242,30 +443,101 @@ Distance alone does not determine a primary/replica design or a hardware class.
 Real latency also depends on providers, routing, congestion, TLS, database load, and query plans.
 Distance sets a lower bound on each round trip, and a handler that makes three database calls in sequence pays that cost three times.
 
-## Trade-offs
+## What does scaling cost?
 
-For each mechanism, explain what becomes simpler and what becomes harder:
+::label[trade-offs]
 
-- Caching reduces repeated computation but adds freshness and invalidation decisions.
-- Moving work to a queue can let the request finish sooner while jobs wait in a backlog.
-  If the queue delivers a job twice, the worker and any service it calls must protect effects the application promises to apply once.
-  If a worker calls another service, the [durable workflows appendix](/appendices/durable-workflows/#audit-the-effect-boundary) shows how to investigate a crash after that service acts but before the worker records completion.
-- Partitioning reduces shared-resource pressure but adds routing, migration, and cross-partition queries.
+### Field note — When infrastructure costs matter
 
-Ask what pressure justifies the mechanism, why a simpler design is insufficient, and which new failure would make you reconsider.
+Infrastructure cost isn’t a significant factor in the architectural decisions I make for my personal projects.
+I’d approach the question differently in a commercial environment, particularly one with substantial operating or capital expenditure already committed.
 
-> **Sustainability angle**
->
-> Suppose the [activity feed](/chapters/benchmarking/#what-should-a-feed-read-return) returns the same 20 events in the same order with half the data: 10 kB per read instead of 20 kB.
-> At 10,000 reads a day, that cuts daily response traffic from 200 MB to 100 MB.
-> How much can demand grow before the saving disappears?
->
-> At 20,000 reads a day, the smaller responses add up to the original 200 MB.
-> At 30,000, they add up to 300 MB.
-> Each read still transfers half as much, even as the daily total rises by 50% over the original.
-> These figures tell us how much data the server sent, not how much energy it used or what emissions resulted.
+### What does one successful operation cost?
 
-## Implement the smallest justified response
+Buying servers is an example of **capital expenditure (CapEx)**.
+Electricity, hosting fees and ongoing operations contribute to **operating expenditure (OpEx)**.
+When comparing the **total cost of ownership**, choose a time horizon and include the work of building, running, maintaining and eventually retiring the system.
+Which expenses would actually disappear if you moved the feed to a managed service tomorrow?
+
+With provisioned capacity you can pay for idle machines between peaks.
+With usage-based pricing, a burst of retries can increase your bill even when no additional work succeeds.
+Count all the relevant charges in the numerator and only successful operations in the denominator.
+For the feed, define success using the same correctness and timing checks across designs.
+
+Suppose €100 a month buys ten million successful reads.
+Doubling the volume requires a larger deployment costing €300 a month.
+The cost per million successful reads rises from €10 to €15.
+An agent proposes an index that would let you serve the same twenty million reads for €150 a month.
+What would you have to measure to verify that estimate?
+
+Suppose implementing and verifying the change costs €600.
+At €150 saved each month, it would take four months to recover the investment if demand and prices stayed fixed.
+If the change adds €50 a month in maintenance, how long would it take?
+Would it still be worth doing if you expected to retire the service in three months?
+
+### Can a more efficient system consume more resources?
+
+Suppose the [activity feed](/chapters/benchmarking/#what-should-a-feed-read-return) returns the same 20 events in the same order with half the data: 10 kB per read instead of 20 kB.
+At 10,000 reads a day, that cuts daily response traffic from 200 MB to 100 MB.
+How much can demand grow before the saving disappears?
+
+At 20,000 reads a day, the smaller responses add up to the original 200 MB.
+At 30,000, they add up to 300 MB.
+Each read still transfers half as much, even as the daily total rises by 50% over the original.
+If cheaper or faster reads encourage more use, the extra demand can offset some or all of the saving, a _rebound effect_.
+Traffic figures alone can’t establish why usage grew or [how much energy the system consumed](/appendices/reproducible-environments/#measure-the-energy-cost-of-a-change).
+
+## Did your scaling response work?
+
+### Field note — Optimizing this book with agents
+
+I’ve found coding agents excellent at optimization tasks.
+Take the website you’re reading.
+At one point I could wait over four minutes for a production build to finish.
+After a series of changes, I was typically waiting about a minute.
+
+One discovery stands out.
+We were generating the entire site twice during deployment.
+Before asking how to make the build faster, we could ask why we were doing it again.
+
+### Where did the time go?
+
+The [deployment change on December 17](https://github.com/bebraw/scalability_book/commit/4e6fed3415e77dd34a2bfa757727608a66ba1e47) removed the duplicate build and left external link checking to a separate CI workflow.
+We kept local link validation in the deployment path.
+Later changes [ran concept layout alongside compilation](https://github.com/bebraw/scalability_book/commit/989c4db21c50f9ede4868df7fcd708966b6bf8d7) and [reused Markdown, layouts and images across builds](https://github.com/bebraw/scalability_book/commit/f7c237e2dffed51b80aae766cef7ae1ee47e579e).
+[Appendix E](/appendices/observability/#field-note-how-much-of-the-build-could-we-skip) describes how timing individual stages helped us find work to skip.
+
+Compare the two clocks in :ref[table:book-build-times].
+The first starts when Cloudflare creates a build record, so it includes waiting and initialization.
+The second starts when the build enters the running state.
+Both stop when the job ends, including deployment.
+
+| Median elapsed time    | December 15–17, 2026 | December 21, 2026 |
+| ---------------------- | -------------------: | ----------------: |
+| Creation to completion |                167 s |              58 s |
+| Running to completion  |                138 s |              46 s |
+
+::caption[The author’s Cloudflare Workers Builds records for this book, rounded to seconds. Each period covers 20 successful builds on main.]
+::label[table:book-build-times]
+
+We took the last 20 successful builds before the duplicate build was removed (`7d1b2b5` through `cc54a91`) and the 20 ending with the Chapter 7 revision (`5f82c60` through `5c20e96`).
+The median wait from creation fell by about 65%.
+The first group ranged from 131 to 279 seconds, the second from 46 to 85 seconds.
+At `5c20e96` the site generator itself reported just 17.1 seconds.
+Which of these measurements would you use to decide whether another optimization to the generator was worth pursuing?
+
+These are historical observations across changing revisions.
+Queueing, cache contents, the book itself and the checks on the deployment path could all change between runs.
+The comparison excludes failures and can’t tell us how much time any one change saved.
+Subtracting the two medians in a column wouldn’t give us the median time spent waiting and initializing either.
+Which timestamps would you pair to calculate that?
+
+To isolate the effect of image reuse, ask an agent to run the same revision with an empty image cache and again with a populated one, keeping other inputs fixed.
+Compare the generated images as well as elapsed time.
+Then change one page title.
+Which preview should be regenerated, and how would you detect a stale one?
+
+### Implement the smallest justified response
 
 Before redesigning an application, try one change that should move the limit you observed.
 What would convince you to keep the simpler design?
@@ -290,22 +562,10 @@ A small browser script replaced that panel without a full refresh and retained o
 When switching students during supervision, an adviser could keep the list in view while the new panel loaded.
 The commit times tell us how quickly the design changed; timing the switch would tell us how long the adviser waited.
 
-## Would caching the feed help?
+### What if the cache stops working?
 
-In :ref[table:feed-request-timings]{text="the opening comparison"}, request B spent 300 of its 400 ms running the query.
-Suppose a team tries caching the result.
-If a cache hit eliminated all 300 ms and everything else took the same time, the request would still take 100 ms.
-Amdahl's Law puts the best possible speedup for that request at 400 / 100 = 4×.
-What would that mean for the slowest requests?
-
-Suppose 100 requests each took 400 ms before the change.
-Now 90 hit the cache and take 100 ms each.
-The other 10 miss and still take 400 ms each.
-Even ignoring lookup costs, the median falls to 100 ms while the 95th percentile stays at 400 ms.
-Only 90% of requests finished within 200 ms, short of the [feed’s 95% target](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
-Even if all 100 had met the deadline, we’d still need to check that each returned the right events in order.
-
-The team replays the same sequence of feed reads and writes on both revisions, checking the time and the returned event IDs.
+Return to the team that [cached the feed](#would-caching-the-feed-help).
+They replay the same sequence of reads and writes on both revisions, checking the time and the returned event IDs.
 Before stopping the cache, predict what the reader will see if the database is healthy: a slower feed with the same 20 events, or an error?
 
 In this example, the feed returns an error even though a direct database query still returns the expected 20 event IDs in order.
@@ -315,24 +575,27 @@ Send reads independently of earlier replies and count missed starts.
 Four readers waiting for replies would send fewer requests as the fallback slowed.
 Can the database sustain those reads, and do readers get the right events?
 
-## Project artifact
+### Project artifact
 
-For the course project, compare the three implementations under the same pressure.
+For the course project, repeat your primary pressure on C and compare A, B and C under the same conditions.
+If the fleet built more components, what evidence shows whether those components helped?
 Use one formal model to guide an application decision and compare its prediction or bound with your measurements.
 Choose one implementation and preserve its accepted revision and baseline before making a small change.
 Repeat the walkthrough and pressure test with the same data, workload and checks.
-Keep every run, including any regression.
+Keep every run, including any regression, and compare latency, throughput, errors, correctness and resource use.
 Did the change help enough to justify the extra work of operating it?
-Test a failure the change could introduce, then deploy the selected revision and rerun the shared baseline.
+Test a failure the change could introduce, then deploy the selected post-experiment revision in an approved environment and rerun the shared baseline.
 
 The [Compare brief](/project/compare/#did-your-scaling-response-work) describes the before-and-after evidence, recovery check and deployed rerun for your chosen response.
 Link those results from the third implementation’s evidence index for the [final Compare hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
 ## Summary
 
-Two readers can wait just as long for different reasons.
-Vary one pressure at a time and trace where requests wait and where they do useful work.
-When every request visits the same stages, the stage with the lowest capacity sets a ceiling on throughput.
+Request A spent 300 ms waiting for a connection.
+Find out who held it and why.
+Request B spent 300 ms running the query.
+Inspect the plan and test whether an index reduces that work.
+If the same query occupied the connections A needed, one change could help both readers.
 
 Use a model to check how much of the delay your proposed change could remove.
 Even a large saving on one request can leave the slowest requests untouched.
@@ -341,3 +604,7 @@ As one limit eases, another can become visible.
 Repeat the workload and check correctness, delays, errors and resource use.
 Exercise a failure the change could introduce.
 Who benefited, who still had to wait and what will the team have to do to keep the system running?
+
+## References
+
+::bibliography[]

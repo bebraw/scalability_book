@@ -458,6 +458,9 @@ Could the tests meet the target even if a rejected transition added an event?
 
 {{ import "site/includes/coverage-target-explanation.html" }}
 
+In the [Slideotter case study](/case-studies/slideotter/#field-note-slideotter), individual slides could pass layout checks while the deck repeated the same point.
+What would you have to check across slides?
+
 :::details[Optional exercise — Can one assertion catch the faulty variant?]
 
 In [TanStack's account of testing database changes](https://tanstack.com/blog/introducing-tanstack-oracles), the test subscriber silently created a row when it received an update for a missing row.
