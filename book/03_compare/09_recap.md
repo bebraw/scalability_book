@@ -104,8 +104,8 @@ You can practise [distinguishing observations, inferences and proposals](/chapte
 ::label[build-the-evidence-matrix]
 
 In the [course project](/project/compare/#final-comparison), teams build the same application three times: with one agent using a large model (A), one using a smaller model (B) and a fleet of agents (C).
-:ref[table:final-evidence-matrix] brings together the evidence for choosing an architecture and a way of working.
-Link each row to the relevant records for A, B and C, marking gaps as `not measured`.
+Use :ref[table:final-evidence-matrix] as an example when designing your own comparison table.
+Choose rows that help explain your decision, link to the relevant records for A, B and C and mark gaps as `not measured`.
 Show which trade-offs you’d accept in your preferred design.
 
 | Evidence dimension             | What the three builds can tell us                                             |

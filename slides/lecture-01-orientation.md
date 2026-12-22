@@ -195,9 +195,10 @@ source: Grading rubric
 next: l01-formation
 ```
 
-**Your work.** Propose grade 1–5 using evidence across all three builds.
-Link one decision you challenged, tested or reviewed.
-What happened?
+**Your work.** Propose a grade from 1 to 5.
+Which result changed your thinking?
+Which decision or check did you influence?
+What would you do differently?
 
 **Your team.** Rate yourself and each teammate in five categories.
 Give one contribution and one improvement.

@@ -31,5 +31,6 @@ Treat this as an optional reflection on a useful side effect of the course, with
 ## Evidence packaging
 
 Use the same four bundles in the specification, chapter, builder, and discussion: implementation, fleet evidence, scaling and deployment experiment, and final decision.
-The matrix and narrative belong to the final decision bundle and refer to earlier evidence; they are not additional reports.
+Teams design one comparison table for the final decision and link earlier evidence.
+Offer the chapter’s matrix as an example.
 Preserve the three connected perspectives as synthesis, while using constrain–generate–validate–revise for the agentic workflow.

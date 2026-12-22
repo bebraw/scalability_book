@@ -332,7 +332,8 @@ What convinced you?
 Ask teams to choose one work-item transition and predict its stored result before consulting the agent.
 The operator guides the agent, the challenger questions the claim and the validator inspects the result.
 Someone other than the operator explains whether to accept the work.
-For the 30-minute shared engineering session, put the decision and evidence in the existing project log.
+Teams can explore this question or another course topic in their shared engineering session.
+Keep the decision and evidence in the existing project log.
 The linked specification covers pairs and the solo equivalent.
 
 Return to two replies from the first poll.
@@ -341,4 +342,4 @@ Which observation changed a student’s answer?
 Finish by reading the audience’s written questions from the private Ask a question panel, omitting names.
 Save any questions worth retaining in a dated instructor note before loading the next deck.
 
-Sources: specifications/00_common_project.md#shared-engineering-sessions; lecture_plan.md
+Sources: specifications/project_procedures.md#shared-engineering-sessions; lecture_plan.md

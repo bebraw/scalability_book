@@ -31,23 +31,17 @@ By the end of the course, these artifacts should form a small engineering portfo
 - Chapter 5: one evidenced friction finding and response, reusing peer review and task records.
 - Chapter 6: repeated primary pressure, a bounded correctness or recovery case and an optional peer benchmark.
 - Chapter 7: agent instructions, task boundaries, and review workflow.
-- Chapter 8: three-way scaling comparison, target design, and scaling trade-off table.
-- Chapter 9: final evidence-based reflection.
+- Chapter 8: scaling experiment and deployment on one selected build.
+- Chapter 9: one A–B–C table showing trade-offs and a recommendation grounded in the results.
 
 ## 5 ECTS scope guidance moved from reader content
 
 The complete book is broader than the required reading contract for one course run.
-For the nine-lecture, 5 ECTS course, the introduction, three part openings, and nine numbered chapters form the required conceptual path.
+For the ten-lecture, 5 ECTS course, the introduction, three part openings, and nine numbered chapters form the required conceptual path.
 The project specifications are working references used while producing evidence.
 Case studies and appendices are selected extensions: read one when the instructor assigns it or when it answers a problem the project has reached, not simply because it appears in the book.
 
-The planned 135 hours are divided as follows:
-
-| Activity                                         | Planned time | Scope                                                                                                    |
-| ------------------------------------------------ | -----------: | -------------------------------------------------------------------------------------------------------- |
-| Lectures or equivalent activities                |     18 hours | Nine two-hour sessions                                                                                   |
-| Reading, lecture preparation, and learning diary |     18 hours | Approximately two hours per lecture for the aligned chapter, preparation, and a concise reflective entry |
-| Group projects, evidence, and reflection         |     99 hours | Three bounded builds and their cumulative evidence rather than three polished products                   |
+The [135-hour workload](../course_plan.md#workload) counts the Lecture 10 presentations within Compare.
 
 Suggested reading contract:
 

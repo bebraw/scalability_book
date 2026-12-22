@@ -49,7 +49,8 @@ Your project compares your own A and B.
 You can also explore another team’s design in class.
 
 **Explore in Lecture 6: what can you learn from an unfamiliar design?**
-After the Establish review closes, [benchmark one operation](/project/challenge/#benchmark-an-unfamiliar-implementation) on your frozen A and the frozen A you reviewed.
+After the Establish review closes, you can [benchmark one operation](/project/challenge/#benchmark-an-unfamiliar-implementation) on your frozen A and the frozen A you reviewed.
+This optional exercise has no hand-in.
 Use the same data, workload and time window.
 In a separate checkout and agent session, ask the agent to explain a result you observed in the unfamiliar build.
 Check its explanation against the code, a log or another run.
@@ -58,6 +59,7 @@ What did you learn that you could test in B?
 **Your A and your B: what changed the second time?**
 Repeat your own A baseline and [primary pressure](/project/challenge/#apply-runtime-pressure) on B.
 If you varied feed history on A, vary it again here, even if you benchmarked a peer’s summary endpoint.
-In your [engineering session](/project/challenge/#team-focus-in-this-phase), have each teammate predict the outcome of a correctness or recovery check before testing the assumption behind it.
+Have each teammate predict the outcome of a correctness or recovery check before testing the assumption behind it.
+You can use your [engineering session](/project/procedures/#shared-engineering-sessions) for this.
 When you [compare the two workflows](/project/challenge/#compare-the-two-single-agent-workflows), consider what you already knew on the second attempt.
 If a change went faster, how much could you explain by knowing where to look?

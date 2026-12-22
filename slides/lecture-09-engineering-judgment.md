@@ -65,7 +65,7 @@ The shared specification and protocol make differences discussable, not perfectl
 
 Sources: book/00_introduction.md; book/03_compare/09_recap.md
 
-## Slide: Build one evidence matrix across both systems
+## Slide: What belongs in your comparison table?
 
 ```yaml
 id: l09-slide-03
@@ -74,7 +74,7 @@ chapter: Compare
 next: l09-slide-04
 ```
 
-Compare each implementation across:
+Choose which of these to show in your A–B–C table:
 
 - required behavior and correctness;
 - runtime pressure and resource use;
@@ -197,14 +197,14 @@ next: l09-slide-09
 
 C’s source was due before class.
 Your TA will inspect the submitted code.
-Use this week to finish your evidence and prepare your presentation.
+Finish the experiment and deployment on a separate copy or branch of A, B or C for Lecture 10.
 
 | Evidence index         | What to link                                                                                                    |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Implementation         | Frozen C revision, setup, common checks, engineering session, A and B records                                   |
 | Fleet                  | Handoff, checked correction, human acceptance, measured B–C comparison                                          |
 | Scaling and deployment | Application model, scaling change, before/after results, new failure or recovery check, deployed workload rerun |
-| Decision               | A–B–C matrix, target architecture, trade-offs, owner, when to revisit                                           |
+| Decision               | A–B–C table, chosen architecture and workflow, trade-offs, owner, when to revisit                               |
 
 <!-- speaker-notes -->
 
@@ -268,7 +268,7 @@ Check that you have a [writing point](https://scalableweb.dev/project/learning-d
 
 After Lecture 10, submit your confidential final assessment covering A, B and C.
 Propose a grade and assess yourself and each teammate.
-Link the evidence for a decision you challenged, tested or reviewed and explain the outcome.
+Use a result that changed your thinking, a decision or check you influenced and what you’d do differently.
 
 Submit your private portfolio in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783) by **Wednesday 24 March, 23\:59 Helsinki time**.
 You can include a Lecture 10 diary reflection in your portfolio.

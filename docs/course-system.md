@@ -419,7 +419,7 @@ Saving a course draft or uploading a file makes it accessible to staff.
 Keep private individual portfolios together by phase, scoring participation and diary entries by lecture.
 
 Release the group project breakdown and feedback to the group, and each student’s individual breakdown, total, and status against every passing requirement to that student.
-Show completed lecture activities and each phase’s assessment and contribution scores so unmet minima are visible.
+Show each phase’s project score, writing credit by lecture and the status of the confidential final assessment so students can identify unmet requirements.
 Confidential peer reports remain available to staff; the class submission index excludes scores and private records.
 Retain the original evidence, score, and reason when correcting a result or applying an approved arrangement, and explain the adjustment to affected students.
 

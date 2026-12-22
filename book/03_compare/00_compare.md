@@ -40,5 +40,7 @@ Use the four sections of the starter’s evidence index to answer them, linking 
    If you reject a slower cache, deploy the original and keep the comparison.
    What changes when you repeat the baseline there?
 4. **Final decision.** Which architecture and workflow would you choose?
-   Use the [evidence matrix](/chapters/recap/#build-the-evidence-matrix) to explain why you rejected an alternative, who would operate the system and what would make you reconsider.
+   Compare A, B and C in one table of your own design.
+   The [evidence matrix](/chapters/recap/#build-the-evidence-matrix) is one example.
+   Explain why you rejected an alternative, who would operate the system and what would make you reconsider.
    Distinguish what you observed from what you inferred and what you propose to try next.

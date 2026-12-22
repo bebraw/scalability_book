@@ -37,7 +37,7 @@ Reuse the common rows in B and C.
 | B     | A–B comparison                  |   3 | Evidence from both builds, competing explanations and one explanation checked against code, a trace or a rerun |
 | C     | Fleet and integration           |   3 | Handoff, checked correction and acceptance, comparison with B                                                  |
 | C     | Scaling and deployment          |   4 | Model prediction, matched experiment, new failure or recovery check, deployed rerun                            |
-| C     | Final decision                  |   3 | Evidence matrix, justified choice and rejected alternative, operational responsibility and decision trigger    |
+| C     | Final decision                  |   3 | Team’s A–B–C table, justified choice and rejected alternative, operational responsibility and decision trigger |
 
 Give each team one specific observation and one useful next check.
 For example: “Your cache cut database reads, but the measured p95 stayed flat.

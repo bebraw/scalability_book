@@ -200,7 +200,7 @@ Choose **Tests pass** to enable release.
 If projection fails, draw two boxes labeled “checks” and “review” and clear both when the patch changes.
 
 Close by asking which step in the team’s first build they would delegate now and what observation would make them reconsider.
-Direct teams to the existing 30-minute [engineering session](specifications/project_procedures.md#shared-engineering-sessions) to try their chosen check.
+Teams can try this check or explore another course question in their [engineering session](specifications/project_procedures.md#shared-engineering-sessions).
 Someone other than the operator explains the result and the team records its decision in the existing project log.
 
 ### 3. Measurement and observability
@@ -304,7 +304,7 @@ Invite students to name a measurement they could carry into C to distinguish tho
 **11:35–11:55 · Introduce Compare.** Open the [Compare brief](specifications/03_compare.md) and demonstrate two independent agent runs in sequence.
 Show the handoff, a failed check on the integrated revision and the correction a team member accepts after rerunning the check.
 Explain how teams will record one such correction in a compact redacted record and compare a measured workflow cost with B when they start C on 1 March.
-Point out the matched-trace activity in the brief and explain what the staff handout will provide.
+Point out the optional matched-trace activity in the brief and explain what the staff handout will provide.
 
 ### 8. Scaling pressure and justified responses
 
@@ -329,6 +329,8 @@ Negative or unresolved interventions are worth discussing when the baseline, cha
 
 **Monday 15 March 2027**
 
+Confirm that the TA can inspect frozen C.
+Teams can finish the scaling experiment and deployment on a separate copy or branch of A, B or C for Lecture 10.
 Ask teams to pair up and compare one decision each would make if it had to maintain the tracker next term.
 Each team can use a result, trace or review finding it already has.
 What did the team observe, and what else could explain it?
@@ -394,7 +396,7 @@ Open class browsing after the Establish and Challenge reviews and after the Comp
 
 ## Shared engineering sessions
 
-Schedule one approximately 30-minute shared engineering session within each phase's project work, following the [common protocol](specifications/project_procedures.md#shared-engineering-sessions).
+In each phase, have teams choose a course topic to explore together during project work, following the [common protocol](specifications/project_procedures.md#shared-engineering-sessions).
 Rotate operator, challenger, and validator responsibilities across Establish, Challenge, and Compare.
 Use the existing decision record or AI-use log for its evidence.
 These sessions take place within project work and replace ordinary discussion and reflection; they are not additional lecture activities or submissions.
@@ -410,7 +412,7 @@ Entries do not need a rigid lecture template, but prompts can be offered when us
 - What did I personally contribute to or investigate in the current phase?
 - What remains uncertain, and how might I learn more?
 
-In the final assessment, ask for a decision the student challenged, tested or reviewed, with evidence and the outcome. [Rubric](specifications/grading.md#final-self-and-peer-assessment)
+For the final grade proposal, ask what changed the student’s thinking, which decision or check they influenced and what they would do differently. [Rubric](specifications/grading.md#final-self-and-peer-assessment)
 
 At the end of each phase, students can reflect on the relationship between the group's evidence and their own current understanding.
 This does not require every student to have completed every task.

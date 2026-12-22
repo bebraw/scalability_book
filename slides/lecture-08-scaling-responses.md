@@ -202,8 +202,8 @@ chapter: Compare
 - Deploy the revision you select after the experiment in an instructor-approved, realistic environment outside your development process.
   Rerun the shared baseline workload and explain what differed from the local run.
 
-Use this evidence in your [final matrix and decision narrative](https://scalableweb.dev/project/compare/#final-comparison).
-Which architecture and workflow would you choose, and what measurement would change your mind?
+**Lecture 9:** Freeze C for inspection before class.
+**Lecture 10:** Present your choice and submit the [comparison, experiment and deployment results](https://scalableweb.dev/project/compare/#final-comparison).
 
 <!-- speaker-notes -->
 
