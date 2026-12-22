@@ -6,7 +6,7 @@ Link each result once, even when it answers several questions.
 
 1. **Get started.** [Form your team](#working-as-a-three-person-team) and [check what you can reuse](#start-each-implementation-fresh).
 2. **Build.** [Set up the application](#set-up-a-reproducible-build) and [investigate one question together](#shared-engineering-sessions).
-3. **Measure.** [Run the baseline](#measure-the-application), then [change one condition](#investigate-one-pressure-across-builds).
+3. **Measure.** [Design your benchmark](#measure-the-application), then [change one condition](#investigate-one-pressure-across-builds).
 4. **Submit.** [Check the index](#submit-one-evidence-bundle-per-phase) and [test the archive](#package-the-source).
 5. **Establish and Challenge only.** [Review another team’s application](#review-another-team-s-application) and respond to your reviewers.
 
@@ -23,8 +23,9 @@ Report errors before staff confirm the groups.
 Keep your number for all three phases, even if a member withdraws and you continue as a smaller team.
 Contact the instructor privately about late enrolment, support or withdrawal.
 
-Rotate three responsibilities across phases so everyone practices each one.
-The operator works with the agent, the challenger questions its assumptions, and the validator runs a check and explains whether to accept the result.
+We adapt [cooperative problem solving](/chapters/scalable-development/#working-with-an-agent-as-a-team) to working with a coding agent.
+The **operator** works with the agent, the **challenger** questions the plan and the agent’s assumptions, and the **validator** runs a check and explains whether to accept the result.
+Rotate these roles across phases so everyone practices each one.
 At handoff, share the revision, the check already run and the next open question.
 In Establish and Challenge only one coding agent runs at a time across the team.
 In Compare the team supervises the fleet's integrated work.
@@ -35,9 +36,14 @@ In a larger group, share active investigation and validation.
 
 Begin each build in its own clean phase directory from the course starter.
 
-- **Bring:** course materials and checks, behavior-level specifications, decision history, terminology, user-facing copy, technology-neutral diagrams and generic tools.
+- **Bring:** course materials and checks, behavior-level specifications, implementation-independent black-box acceptance checks and benchmarks, decision history, terminology, user-facing copy, technology-neutral diagrams and generic tools.
 - **Leave behind:** earlier application source, implementation-specific tests, generated components and implementation-specific configuration.
   This also applies to other teams’ work and code embedded in prompts.
+
+**Can this check travel?** A script that drives the public interface and checks the promised result can travel.
+If it imports a handler, seeds private tables or relies on a particular storage layout, rewrite that part in the new phase.
+Keep portable checks and workload definitions in the starter’s shared `specifications/` directory, with a version or commit for each run.
+Keep implementation-specific setup, bindings and tests inside the active build.
 
 You may use documented third-party libraries, public starters and framework generators inside the phase directory.
 Acknowledge ideas from others and disclose uncertain reuse in the evidence index.
@@ -51,15 +57,15 @@ You may replace the supplied Node application and tests with your chosen stack a
 
 Give another team one path from a clean checkout to a working application.
 In the phase README, identify the stack, required prerequisites and reproducible runtime and dependency versions.
-Include any example configuration, instructions to run the application, repeatable demo data, a workload adapter and an automated validation command.
-Test the lifecycle and event recording together.
+Include any example configuration, instructions to run the application, repeatable demo data, instructions to repeat your benchmark and an automated validation command.
+Test a change and the history it produces together.
 Keep secrets out of the repository.
 
-Keep project instructions for your agents and maintain the intended behavior, constraints, assumptions and acceptance checks for the event workflow and consequential tasks.
+Keep project instructions for your agents and maintain the intended behavior, constraints, assumptions and acceptance checks for your chosen workflow and consequential tasks.
 A document, issue or executable scenario is fine.
 Link a readable snapshot so a reviewer can see what you intended, what works and where they differ.
 
-Start a decision log with the stack choice.
+Use the decision log for the application rules that shape your architecture, your stack and the design of your benchmark.
 For a decision that affects later work, a few sentences can be enough.
 What did you choose over the alternative, why, and what cost did you accept?
 What would make you reconsider?
@@ -109,8 +115,8 @@ In your own entry, link the starting revision, configuration, usage and test out
 In `architecture.md`, draw a small diagram and use a real change to explain how your application works.
 These questions can guide your explanation:
 
-- When someone starts an item, where does the request go?
-  Which component keeps the item and its events consistent?
+- When someone changes the work, where does the request go?
+  Which component keeps the state and history consistent?
 - Why did you choose this design?
   What did you give up?
 - If demand grew, what would you expect to change first, and why?
@@ -120,35 +126,41 @@ You can use the investigation from your shared session.
 
 ## Measure the application
 
-Run the same workload on A, B and C so you can compare them.
-The [course-provided benchmark runner](/downloads/project/benchmark-runner.zip) schedules operations, enforces deadlines and calculates throughput and latency.
-You write the **adapter** that calls your application and checks what it saved.
+::label[shared-baseline-workload]
 
-1. **Try one write.** Open `benchmark/README.md` in the ZIP.
-   Adapt `example-create.mjs` to a disposable instance.
-   Check that the item and its creation event both exist.
-2. **Connect the other operations.** Follow the README to reset and load the test data, check responses and stored results, and measure one application resource.
-   Try the 20-operation diagnostic on disposable data before the full run.
-   The ZIP includes a working in-memory example for practice.
-3. **Run the baseline.** Use the README command with a new report filename.
-   Expect one warm-up and six measured repetitions.
-   Check for failures before interpreting timings.
-4. **Save the report.** Link the JSON under **Product and measurement evidence**.
-   Add missing context or checks alongside it.
-   You can use the runner’s statistics directly.
+Design a benchmark that could change a decision about your application.
+Start with [Chapter 3](/chapters/benchmarking/#design-a-repeatable-comparison).
+One meaningful operation and one pressure are enough. Your team chooses the tools, data, schedule and number of repetitions.
+Other teams may ask different questions. Compare your own builds.
 
-In A, choose where a logical user operation starts and finishes.
-Use that [measurement boundary](/concepts/#measurement-boundary) for B and C.
-Your adapter must exercise the real application and persistence path, validate the response and say what the acknowledgement guarantees.
-Report additional boundaries separately.
+1. **Make a prediction.** Whose work are you modelling? Which promise might fail first, and what result would surprise you?
+   In your decision log, explain why this workload represents that use, what alternative you considered and when you would reconsider.
+2. **Define success.** Name the start and end of an operation, the units and what an acknowledgement guarantees.
+   Exercise the real application and its persistence path. Check the returned result against expected data and verify stored effects where relevant.
+   How would you catch a fast but wrong answer?
+3. **Make it repeatable.** Provide runnable instructions, synthetic inputs and a way to restore comparable starting conditions.
+   Describe how you schedule work, the duration or count, any warm-up, concurrency, retries, deadlines, cache state and the environment where they matter.
+   Use disposable data and test only systems where you have permission to run that load.
+4. **Run two conditions.** Measure ordinary use as your baseline. Increase one pressure and keep other relevant conditions stable.
+   Repeat both conditions, explain why you chose that many trials and show how the results vary.
+   Keep the revision, benchmark version and results of every attempt, including failures.
+5. **Account for outcomes.** For each run, report latency and the population it covers, correct completions per unit time, failures and at least one relevant application resource in its own units.
+   Account for expected rejections, timeouts and unfinished work. A timed-out write may still commit. Check uncertain outcomes before resetting or explain what remains unknown.
+   Distinguish observations from projections. What limits the conclusion?
 
-The [baseline protocol](#shared-baseline-workload) below applies whether you use the supplied runner or write your own.
+### When the method changes
+
+Keep the same user promise, data, timing boundary, pressure and checks across builds wherever possible.
+Suppose A acknowledges receipt while B waits for durable storage. Which comparison would tell you when the user’s work is safe?
+Preserve the original result, record why you revised the benchmark and rerun earlier frozen builds with the revised method where feasible.
+If you cannot, separate the results, name the mismatch and limit the claim.
+Do the same when comparing a change with its baseline or interpreting a deployment.
 
 ### Investigate one pressure across builds
 
 - **Establish.** Choose one change to the baseline likely to expose a limit.
   Possible pressures include more workspaces, concurrent updates to different or identical items, event bursts, storage growth, a slow or unavailable dependency, retries, automated traffic, historical queries and retention or deletion of old events.
-  Define a repeatable procedure and change one main condition at a time where practical.
+  Run both conditions and check the prediction against your results.
 - **Challenge.** Repeat the primary pressure on B.
   Add one bounded correctness or recovery case.
   You may use the engineering session for it.
@@ -156,7 +168,7 @@ The [baseline protocol](#shared-baseline-workload) below applies whether you use
   Implement one justified scaling response in A, B or C, measure before and after, and check one failure or recovery obligation it introduces.
   Follow the [Compare brief](03_compare.md) to apply an application model, explain the workflow using measurements and rerun the baseline after deployment.
 
-Use measurements where feasible and label projections.
+Use measured results for the comparison and label any extrapolation.
 Teams can choose different pressures and earn full credit with this investigation.
 Identify optional extensions, conditions and limits in your final comparison.
 For automated use or data exposure, distinguish cooperating, authorized and abusive consumers, identify intentionally public or retained information and account for false positives and accessibility costs.
@@ -267,7 +279,7 @@ For one representative agent-assisted task, show the brief, relevant configurati
 
 Use **Product and measurement evidence**.
 
-Link your walkthrough or equivalent observations, automated test results, every baseline repetition and its resource measure, known defects and evidence of a working local or deployed application.
+Link your walkthrough or equivalent observations, automated test results, your benchmark instructions, repetitions for both conditions and resource observations, known defects and evidence of a working local or deployed application.
 Compare also requires a realistic deployment.
 Describe a resource proxy in its own units, such as CPU time or peak memory.
 
@@ -280,6 +292,11 @@ A test failure or a review finding can supply that evidence.
 Distinguish your observations from your explanation and keep unsuccessful changes visible.
 
 ### Package the source
+
+The [starter’s packaging guide](https://github.com/bebraw/scalability_book/blob/main/course-tools/project-starter/README.md#package-one-phase-for-submission) gives manual steps and two optional commands.
+From the starter root, run `npm run submission:check -- 01-establish` to review the committed files, then `npm run submission:prepare -- 01-establish` to create the ZIP, a manifest and a team preview.
+For B or C, substitute `02-challenge` or `03-compare`.
+Review the contents together. The helper does not upload anything or assess your evidence.
 
 Supply the full commit hash and a source archive another group can run without your credentials.
 Include required source, tests, small synthetic fixtures, manifests and lockfiles, migrations, setup scripts, example configuration and curated evidence.
@@ -320,69 +337,6 @@ We would keep our transaction because our readers need the event immediately.”
 When you receive feedback, explain what you learned and what, if anything, you would change.
 Link the review and your response from your phase evidence index.
 
-## Shared baseline workload
-
-Use this reference when wiring up the adapter or checking a custom runner. [Back to the measurement steps](#measure-the-application)
-
-### Test data and operations
-
-Create eight workspaces named `workspace-01` through `workspace-08`.
-Give each 50 items, with 20 initial, 15 active and 15 finished, and all their creation and transition events.
-Distribute four actors (`actor-01` through `actor-04`) deterministically.
-Map stable fixture keys to your application's identifiers.
-Fix and record the seed for the operation order.
-Concurrent transitions and rejections use distinct items.
-
-| Share | Operation                         | Target                                                                            |
-| ----: | --------------------------------- | --------------------------------------------------------------------------------- |
-|   30% | Read the feed                     | Split evenly across unfiltered, workspace-filtered and event-type-filtered reads. |
-|   15% | Read a summary                    | Rotate through all eight workspaces evenly.                                       |
-|   20% | Create an item                    | Rotate workspaces and actors, and use a unique deterministic title for each item. |
-|   15% | Start an item                     | Use a distinct initial item for each operation.                                   |
-|   10% | Finish an item                    | Use a distinct active item for each operation.                                    |
-|   10% | Attempt an unsupported transition | Check the rejection and verify that the item's state and events stayed the same.  |
-
-### Schedule and deadlines
-
-| Profile            | Operations | Maximum concurrency |  Repetitions |
-| ------------------ | ---------: | ------------------: | -----------: |
-| Warm-up            |        100 |                   1 | 1 unmeasured |
-| Steady             |        500 |                   4 |   3 measured |
-| Higher concurrency |        200 |                  16 |   3 measured |
-
-Start from the fixture, then reset and reseed after warm-up and before every measured repetition.
-Each worker takes the next operation in the seeded sequence as soon as its previous one completes or times out.
-Disable adapter retries.
-Record the cache policy and any application retries, counting internal attempts separately.
-
-The defaults are 10 seconds per operation and five minutes per measured repetition.
-You may change either limit without prior approval.
-Record the limits and your reason with the results, including any failed runs.
-Use the same limits for direct comparisons.
-If you cannot rerun an earlier build with matching limits, explain how the difference affects your conclusion.
-At the run deadline, stop dispatching and save the IDs of queued (not started) and active (unfinished) operations.
-A timed-out write may still commit.
-Reconcile state and events for timed-out or unfinished writes, report unresolved outcomes, and let outstanding work finish or isolate it before resetting.
-
-### Reading the results
-
-Keep the following evidence for every repetition, including incomplete runs.
-Label any reduced diagnostic run.
-
-- The revision, implementation, environment, configuration, adapter version, seed and elapsed time.
-- Scheduled, dispatched and valid completions, plus valid completions per second.
-  Break out reads, writes and expected rejections.
-  An expected rejection counts only after checking unchanged state and events.
-- Not-started, unfinished and timed-out counts with known waits or deadline lower bounds.
-  Report crashes, unexpected rejections, invalid responses and other errors separately.
-- Raw valid completion latencies, sample count, median and nearest-rank p95 (sorted observation at `ceil(0.95 × n)`).
-  These latencies describe only the operations with a valid outcome by the deadline.
-- Post-run checks of states, events, filters and summaries, and one consistent application resource measure such as CPU time, memory use or storage growth.
-
-For each measured profile, report the median of the repetition throughput rates and the median of the repetition p95s.
-If any repetition has zero valid completions, its p95 and the profile's median p95 are unavailable.
-Keep small samples descriptive and identify environmental differences when comparing results.
-
 ## Optional Compare experiments
 
 Choose an experiment if it answers a question left by your [Compare work](03_compare.md) and fits the rehearsal budget.
@@ -392,7 +346,7 @@ Link any findings from your existing fleet evidence section.
 
 Use your application to investigate two questions about your actual fleet run.
 For example, where did a handoff stall, and which check caught an integration error?
-Map the run to a workspace, the delegated tasks to work items, the agents and people to actors, and the changes or handoffs you observed to activity events.
+Explain how your application represents the run, delegated tasks, participants and handoffs.
 Preserve task states, model assignments and substitutions on individual attempts.
 Remove secrets and unnecessary prompts or source code.
 

@@ -28,7 +28,7 @@ Link your prediction, check and decision in the phase evidence index.
 
 ### Establish
 
-For [build A](01_establish.md), predict which event a state transition should produce and test a failure case.
+For [build A](01_establish.md), predict how your chosen change should appear in the history and test a failure case.
 When you receive feedback, distinguish difficulties the reviewer encountered from ones you expect a future contributor might face.
 
 ### Challenge

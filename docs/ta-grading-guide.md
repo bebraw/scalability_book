@@ -14,6 +14,12 @@ Use the five common rows and the three rows for the current phase.
 In MyCourses, set the group assignment maximum to **30**, choose **Rubric** and create levels from zero through each row’s maximum.
 Use the [numbered items](../specifications/grading.md#common-criteria-20-points) as the scoring key.
 Award one whole point per verified item and add the points in that row.
+From `2026-12-v21`, start with the team’s acceptance examples and ADRs.
+Check each shared property in the team’s own terms.
+Ask what a fast but incorrect result would look like and how the team would detect it.
+Judge whether the workload represents the stated use and whether changes in method limit the A–B–C comparison.
+Teams can earn full credit with different domains, tools and workloads.
+Raw throughput across teams is not a grading criterion.
 Items are independent.
 For setup, choose a single level: 2 for independent setup, 1 for success with help, 0 if the reviewer cannot complete setup.
 Distinguish a check that reports a defect from an inability to run the check.

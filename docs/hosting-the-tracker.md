@@ -42,5 +42,5 @@ If the free tier cannot run your workload, check alternatives or ask your TA for
 Before pointing the benchmark adapter at the hosted URL, use a separate disposable database with synthetic fixtures only.
 Verify its host and database name against the provider dashboard, inspect the reset command’s scope and use credentials restricted to that database.
 If you can’t confirm isolation, stop before resetting.
-Rerun the [shared baseline](/project/procedures/#shared-baseline-workload) using the same revision, fixture resets, and timing boundary.
+Rerun the [your baseline](/project/procedures/#measure-the-application) using the same revision, fixture resets, and timing boundary.
 If you tested a year's worth of events only on your own machine, identify that result as local.

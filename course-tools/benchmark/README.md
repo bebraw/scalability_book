@@ -1,6 +1,7 @@
 # Optional course workload runner
 
-Measure the [Work Activity Tracker baseline](https://scalableweb.dev/project/procedures/#shared-baseline-workload) with this runner or your own tool following the same protocol.
+This runner supports earlier editions of the [Work Activity Tracker baseline](https://scalableweb.dev/project/requirements/2026-12-v20/procedures/#shared-baseline-workload) and instructor demonstrations.
+From edition `2026-12-v21`, teams [design their own benchmark](https://scalableweb.dev/project/procedures/#measure-the-application).
 The runner schedules operations and writes a report.
 **You supply an adapter** that calls your tracker and checks what it saved.
 

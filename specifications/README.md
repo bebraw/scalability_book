@@ -13,6 +13,7 @@ The [course environment sheet](course_environment.md) defines the model, harness
 The [assessment rubric](grading.md) defines project, participation and diary scoring and explains how the final assessment informs grade confirmation.
 The [learning diary guide](learning_diary.md) explains how to write an entry, earn credit and submit a private portfolio.
 
+Teams resolve domain ambiguity in their specification and ADRs and design one repeatable benchmark for all three builds.
 Begin with the project introduction, then use the current phase brief alongside the common specification.
 Each phase opens with a question and identifies the work to link from its evidence index.
 Use the [project procedures](project_procedures.md) for shared sessions, setup, measurement, reuse, submission and independent review.

@@ -1,4 +1,5 @@
 node_modules/
+/submissions/
 .obsidian/
 .trash/
 test-results/

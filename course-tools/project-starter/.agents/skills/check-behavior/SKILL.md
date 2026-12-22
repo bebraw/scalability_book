@@ -9,9 +9,9 @@ Ask what plausible defect would produce a different result.
 A successful stub smoke test only shows that the stub runs.
 
 Use the active phase's setup instructions, a separate port, synthetic input, and a disposable store.
-For T2, create a workspace with a new name.
+For T2, perform the action specified in T1 with distinctive data.
 Stop the test server normally.
-Restart it with the same store and look for that name in the list.
+Restart it with the same store and verify the promised state and history.
 This checks an ordinary restart; it does not test a crash.
 
 Record the revision, actual commands or manual steps, expected result, and observed result in the phase's `evidence/index.md`.

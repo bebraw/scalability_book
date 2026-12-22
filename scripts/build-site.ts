@@ -226,7 +226,7 @@ Choose any [reflection questions from Lecture 9](https://scalableweb.dev/slides/
     sequence: "",
     slug: "procedures",
     summary:
-      "How to run the shared workload, collect evidence and review another team’s application.",
+      "How to design your benchmark, collect evidence and review another team’s application.",
   },
   {
     file: "specifications/solo.md",
@@ -1343,7 +1343,6 @@ function renderMovedProjectSections(phase) {
     // URL fragments never reach the server. Keep old contract bookmarks usable.
     const anchors = [
       "common-project-specification",
-      "show-one-item-from-start-to-finish",
       "4-common-acceptance-scenarios",
       "3-required-behavior",
       "where-your-design-can-differ",
@@ -1351,6 +1350,11 @@ function renderMovedProjectSections(phase) {
       "what-to-compare-in-each-phase",
     ];
     const destinations = [
+      [
+        "show-one-item-from-start-to-finish",
+        "contract/#define-what-your-application-promises",
+        "common contract",
+      ],
       ...anchors.map((id) => [id, `contract/#${id}`, "common contract"]),
       ["your-learning-diary", "learning-diary/", "learning diary guide"],
       [
@@ -1417,8 +1421,8 @@ function renderMovedProjectSections(phase) {
       [
         "Measure the application",
         "7-shared-runtime-workload-and-progressive-scalability-analysis",
+        "7-1-shared-baseline-workload",
       ],
-      ["Shared baseline workload", "7-1-shared-baseline-workload"],
       [
         "Investigate one pressure across builds",
         "7-2-progressive-pressure-analysis",

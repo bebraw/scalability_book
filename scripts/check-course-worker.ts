@@ -273,8 +273,7 @@ const response = await call<Envelope<Submission>>(
     value: {
       response: "Responded to audit; source revision retained",
       finalEvidence: {
-        index:
-          "Technical lifecycle results; shared baseline remains incomplete.",
+        index: "Technical lifecycle results; team baseline remains incomplete.",
         files: [technicalFile.value.id],
         checklist: [
           {
@@ -286,7 +285,7 @@ const response = await call<Envelope<Submission>>(
             id: "baseline",
             status: "missing",
             location:
-              "Synthetic fixture does not contain full measured profiles.",
+              "Synthetic fixture does not contain both measured conditions.",
           },
         ],
         references: [],

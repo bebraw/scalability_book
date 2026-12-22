@@ -9,7 +9,7 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v20";
+export const requirementVersion = "2026-12-v21";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -695,16 +695,69 @@ const flexibleHosting = {
     ),
   },
 } as const;
+const flexibleGroups = {
+  ...flexibleHosting,
+  allowPairs: true,
+  courseWideSoloApproval: true,
+} as const;
+
 export const requirementEditions = {
   ...archivedEditions,
   "2026-12-v16": checkedComparison,
   "2026-12-v17": checkedComparison,
   "2026-12-v18": flexibleStack,
   "2026-12-v19": flexibleHosting,
+  "2026-12-v20": flexibleGroups,
   [requirementVersion]: {
-    ...flexibleHosting,
-    allowPairs: true,
-    courseWideSoloApproval: true,
+    ...flexibleGroups,
+    common: flexibleGroups.common.map((item) => {
+      switch (item.id) {
+        case "behavior":
+          return {
+            ...item,
+            anchor: "what-must-a-reviewer-be-able-to-check",
+            detail:
+              "Link your specification and acceptance examples. Show a change and its history, selection across contexts, an independently checked overview, restart and safe failure. Include known defects.",
+          };
+        case "architecture":
+          return {
+            ...item,
+            detail:
+              "Link the architecture note and diagram. Trace a change, identify who keeps state and history consistent and show what a check confirmed or changed in your ADR.",
+          };
+        case "baseline":
+          return {
+            ...item,
+            title: "Team benchmark and results",
+            anchor: "measure-the-application",
+            detail:
+              "Link the workload decision, reproducible inputs, boundary and checks. Show repeated baseline and pressure results, variation, latency, throughput, resource use and unsuccessful outcomes. Explain changes in method and limits on comparison.",
+          };
+        default:
+          return item;
+      }
+    }),
+    phases: {
+      ...flexibleGroups.phases,
+      challenge: flexibleGroups.phases.challenge.map((item) =>
+        item.id === "b-pressure"
+          ? {
+              ...item,
+              detail:
+                "Repeat A’s baseline and pressure. Challenge an assumption in the method and justify keeping or revising it. Link a bounded correctness or recovery case, your prediction, checked outcome and acceptance.",
+            }
+          : item,
+      ),
+      compare: flexibleGroups.phases.compare.map((item) =>
+        item.id === "c-deployment"
+          ? {
+              ...item,
+              detail:
+                "Deploy the selected post-experiment revision on an external host you choose. Repeat your team’s baseline locally and on the host. Report configuration, operation, differences, first constraint and limits.",
+            }
+          : item,
+      ),
+    },
   },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;

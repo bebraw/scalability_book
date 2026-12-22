@@ -7,7 +7,7 @@ Read the selected requirement from the assigned edition, the shared `specificati
 Ask for the relevant excerpts if they are outside the workspace.
 
 Look for a brief with the same outcome.
-For example, keeping a workspace after an ordinary restart is already T2.
+For example, T2 checks the team’s persistence promise after an ordinary restart.
 Reuse its ID.
 Give a materially different brief a new ID so an earlier build's history still refers to the original.
 

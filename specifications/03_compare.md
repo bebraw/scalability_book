@@ -27,7 +27,7 @@ For example, the first agent implements a transition and hands the revision and 
 The second agent checks it through the running application and reports what it observed.
 Correct a problem found during the build, rerun the check and have a team member accept the integrated result.
 Parallel branches also qualify if their outputs come together for checking and human acceptance.
-Run the common acceptance checks and the shared baseline on the finished build.
+Run your acceptance checks and the team’s baseline on the finished build.
 
 ### Fleet plan
 
@@ -68,7 +68,7 @@ You can earn full credit without this activity.
 
 ::label[analyze-the-three-applications]
 
-Repeat the primary pressure on C and compare A, B and C under the same conditions.
+Repeat the primary pressure on C. Compare A, B and C with the same method and identify [any limits on comparability](project_procedures.md#when-the-method-changes).
 Use one scalability law or model to predict the effect of your change.
 You can reuse Little’s Law with measurements from your own application.
 Show your variables, assumptions and calculation or reasoning, and where the measurements support or limit the model.
@@ -77,7 +77,7 @@ Choose A, B or C and preserve its accepted revision and baseline.
 Run the experiment in a separate copy or branch of that revision.
 Record the original and changed commits so the TA can still inspect frozen C.
 Implement one small response to a limit you can exercise.
-Repeat the common walkthrough and the selected pressure with the same fixture, workload and checks.
+Repeat your acceptance examples, baseline and selected pressure with the same fixture, workload and checks.
 Report every repetition and compare latency, throughput, errors, correctness and resource use before and after.
 Exercise a new failure or recovery obligation introduced by the change.
 Keep the result even if the change made things worse.
@@ -94,9 +94,9 @@ Predict the effect of the change and a failure it could introduce, then have ano
 Your team chooses the host.
 You don’t need instructor approval or a paid plan.
 The department does not provide hosting.
-Choose a service that supports your storage needs and permits the shared workload.
+Choose a service that supports your storage needs and permits your workload.
 Deploy the selected post-experiment revision outside your development process using synthetic data.
-Rerun the [shared baseline](project_procedures.md#shared-baseline-workload).
+Rerun [your baseline](project_procedures.md#measure-the-application) on that revision locally and on the host.
 Record the configuration, operational steps, differences from the local run, the first observed limit and what remains uncertain.
 
 **Example interpretation.** “We used the same revision, data and steady workload in both environments.

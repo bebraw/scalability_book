@@ -204,7 +204,7 @@ chapter: Compare
 - For the response you tried on A, B or C, show the before-and-after measurements and what happened when you exercised its new failure or recovery case.
 - Deploy the revision you select after the experiment on a [host your team chooses](https://scalableweb.dev/appendices/hosting/).
   A free tier is fine.
-  Rerun the shared baseline workload and explain what differed from the local run.
+  Rerun the team’s benchmark and explain what differed from the local run.
 
 **Lecture 9:** Bring a result or open question.
 Nothing is due.

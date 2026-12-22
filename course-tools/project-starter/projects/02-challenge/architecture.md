@@ -13,7 +13,7 @@ The source and tests in this directory are independent of the shared documentati
 ## Our running system
 
 _Draw a small diagram and trace a real change through it.
-Which component keeps the item and its events consistent?
+Which component keeps the state and history consistent?
 Explain why you chose this design and what you predict will happen under pressure.
 Link your decision and the result of your check._
 

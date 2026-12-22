@@ -608,7 +608,7 @@ If you want to compare two workflows, capture the attempts and corrections as th
 ## Apply the benchmark to the Work Activity Tracker
 
 The [course project](/project/) asks teams to build the same application three times.
-People create work items, change their status and read a feed of those changes.
+In this example, people create work items, change their status and read a feed of those changes.
 The first implementation uses one agent with a large model (A).
 It gives the team a baseline for comparison with one agent using a smaller model (B) and a group of cooperating agents (C).
 
@@ -671,10 +671,11 @@ For the course comparison, choose a boundary you can measure across all three im
 If A filters in the browser and B filters on the server, you can still time both from the click to the correct display.
 Comparing A’s browser time with B’s query time would give B a head start.
 
-Use your chosen tools to reproduce the [shared baseline workload](/project/procedures/#shared-baseline-workload), or adapt the [course runner](/downloads/project/benchmark-runner.zip).
-Keep the fixture, operation mix, concurrency, deadlines and checks consistent across builds.
-The baseline must exercise the real application and its persistence path.
-Report narrower investigations such as the index experiment separately.
+[Design a benchmark](/project/procedures/#measure-the-application) for a decision your team faces.
+Which user action would expose the difference between two designs?
+Explain why you chose it over another plausible workload.
+Exercise the real application and its persistence path, then increase one pressure.
+Repeat both conditions. Keep the inputs, schedule, boundary and checks so you can test the same claim on B and C.
 
 Read one repetition in this order:
 
@@ -685,8 +686,7 @@ Read one repetition in this order:
 3. **What does the p95 leave out?** In the [opening example](#which-requests-counted), the clearest way to report the second run is “18 of 20 met the goal; two timed out.”
    The 40 ms p95 describes only the 18 replies.
 
-The baseline uses a [closed-loop workload](#check-whether-the-generator-hides-overload).
-Its higher-concurrency profile cannot establish that the tracker sustains an independent arrival rate.
+If you choose a [closed-loop workload](#check-whether-the-generator-hides-overload), adding workers cannot establish that the tracker sustains an independent arrival rate.
 For claims about sustained demand, queue growth or admission control, use the [arrival-controlled procedure](/project/procedures/#arrival-controlled-overload-and-recovery).
 
 Use the baseline to support your [Establish claim](/project/establish/#analyze-initial-scalability).

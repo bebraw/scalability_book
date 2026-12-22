@@ -272,7 +272,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v20` and rubric `2026-12-project-evidence-v6`.
+New runs use requirements `2026-12-v21` and rubric `2026-12-project-evidence-v6`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -362,7 +362,11 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v20`.
+New runs use requirement edition `2026-12-v21`.
+Teams specify the application’s domain rules and acceptance examples, record consequential decisions and design their own repeatable benchmark.
+Use the pinned grading guide to assess each team’s promises, repeated baseline and pressure results, and comparability across A, B and C.
+Portable black-box checks and benchmarks may travel between builds.
+Application code, private setup and implementation-specific tests stay in their phase.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 Teams may change stacks between builds without approval.
 Use their existing decision log and comparison to assess their reasoning.
@@ -391,7 +395,7 @@ In Challenge, include one evidenced development bottleneck with a checked improv
 Teams analyze their own fleet run.
 From `2026-12-v13`, the supplied matched traces are optional, as are trace import, student-run matched pairs and additional pressure scenarios.
 Students may reference an exact retained course-configuration version, confirming actual models, routes and environment and recording deviations and material exposed settings.
-The optional course benchmark runner and dedicated private review reference are locally implemented and validated; [course-tooling.md](course-tooling.md) owns their boundaries, release preparation and evidence.
+The benchmark runner remains available for older editions and staff use. [Course tooling](course-tooling.md) covers its release and the private review reference.
 The [matched pair and curated student evidence packet](course-tooling.md#completed-matched-pair) are complete and retained privately; instructor review and release of the packet, reference backup and actual review assignments remain pending.
 The recorded pair supports a bounded task comparison, not a general claim about model or fleet performance.
 The workspace's project guide, rubric and checklist links open the archived documents for that edition.

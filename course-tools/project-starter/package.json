@@ -1,0 +1,8 @@
+{
+  "name": "course-submission",
+  "private": true,
+  "scripts": {
+    "submission:check": "node submission.mjs check",
+    "submission:prepare": "node submission.mjs prepare"
+  }
+}

@@ -157,8 +157,8 @@ export const bookConcepts: Concept[] = [
         "Declare the protocol before interpreting numbers.",
       ],
       [
-        "Project: common workload",
-        "/project/procedures/#shared-baseline-workload",
+        "Project: design your benchmark",
+        "/project/procedures/#measure-the-application",
         "Hold logical operations constant across implementations.",
       ],
       [

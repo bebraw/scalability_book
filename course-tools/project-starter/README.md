@@ -1,7 +1,7 @@
 # Three-project starter
 
 Build the **Work Activity Tracker** three times from scratch.
-Your first goal is to create a workspace, restart the server and find the workspace again.
+Choose one action with two plausible meanings. Decide what it should do and how to verify it after a restart.
 The supplied server only serves a static page.
 
 Use this starter from requirement edition `2026-12-v8` onward.
@@ -67,7 +67,7 @@ Verify the actual route and tools, and disable unapproved fallback and delegatio
 
 Open only the active phase as your agent workspace.
 Run commands there.
-There’s no root npm workspace.
+The root npm commands only help prepare submissions. Each application has its own setup.
 
 | Phase                                            | Agent setup                           | Evidence                                           |
 | ------------------------------------------------ | ------------------------------------- | -------------------------------------------------- |
@@ -84,15 +84,16 @@ Leave all reporting files in their supplied locations.
 Work in `projects/01-establish` with the approved single agent.
 
 1. In [ADR-001](docs/adrs/ADR-001-stack.md), record your provisional stack choice, why you chose it, one risk and what would make you reconsider. [When does a task need an ADR?](docs/adrs/README.md#does-this-task-need-an-adr)
-2. Clarify the workspace behavior in [application.md](specifications/application.md).
+2. Describe your user, rule and acceptance example in [application.md](specifications/application.md).
+   Record the alternative and its consequences in your decision log.
    Adapt and commit the two briefs in [tasks.md](tasks.md).
    Find your agent’s usage report and [record the starting counts](#record-token-usage) if it shows cumulative totals.
-3. **T1: Create and list a workspace.** Give the agent the first brief and check.
+3. **T1: Try your chosen change.** Give the agent the first brief and check.
    Ask it to explain the behavior and where state will live before editing, then add a focused test and update setup instructions.
    Use a spare port and a fresh disposable store.
    Inspect the change and run the check yourself.
 4. **T2: Keep it across a restart.** Give the second brief after checking T1.
-   Create a workspace with a new name, restart with the same store and find it in the list.
+   Restart with the same store and check the promised state and history.
    Preserve failures, corrections and reruns.
 5. In [A’s evidence index](projects/01-establish/evidence/index.md), link the briefs and record the actual model, harness, commands, results, corrections, acceptance decision, token counts and remaining limits.
    Update the [architecture note](projects/01-establish/architecture.md) with the actual state owner.
@@ -100,10 +101,8 @@ Work in `projects/01-establish` with the approved single agent.
 One session can cover the representative task, the team's check and the decision to accept or revise the change.
 See the [worked Establish index](docs/establish-example.md) and [good and excellent entries](/chapters/scalable-development/#what-makes-a-good-evidence-entry).
 
-Next, implement the work-item lifecycle and activity events.
-Create and start an item, then filter for creations.
-Only the creation should remain visible.
-Finish the common behavior and acceptance checks before measuring the baseline.
+Complete your acceptance examples. Then [design a benchmark](https://scalableweb.dev/project/procedures/#measure-the-application) for a promise your users rely on.
+Record why you chose that workload, run it under ordinary and increased pressure, and keep the checks and results.
 
 ### Record token usage
 
@@ -146,8 +145,8 @@ Leave unused phases untouched.
 Compare each with the original ZIP before starting.
 Review differences and restore only the unused phase if needed.
 Generate any generic scaffold afresh with the same recorded version.
-Carry over permitted specifications, reasoning and generic tools under the [transfer policy](https://scalableweb.dev/project/procedures/#start-each-implementation-fresh).
-Never copy earlier application code, tests or configuration. [Agent instructions](AGENTS.md) don’t enforce filesystem isolation.
+Carry over permitted specifications, portable black-box checks and benchmarks, reasoning and generic tools under the [transfer policy](https://scalableweb.dev/project/procedures/#start-each-implementation-fresh).
+Never copy earlier application code, implementation-specific tests or configuration. [Agent instructions](AGENTS.md) don’t enforce filesystem isolation.
 
 If teammates change, start a new private repository from the starter and transfer only permitted context.
 The original team keeps its repository.
@@ -160,6 +159,38 @@ Neither exception lets you seed fresh C with earlier source.
 ## Package one phase for submission
 
 Commit source, setup instructions, tests and initial evidence.
+One teammate prepares the ZIP and reviews it with the team before submitting.
+Use **either** the optional helper or the manual steps below. Both work with any application stack.
+
+### Check and prepare with the helper
+
+From the starter repository root, use Node.js 24, npm, Git and `unzip` with `-Z1` support. No dependency installation is needed.
+Choose `01-establish`, `02-challenge` or `03-compare`. Both commands read committed files at `HEAD`.
+To select another commit, append its hash after the phase in both commands.
+
+```sh
+npm run submission:check -- 01-establish
+npm run submission:prepare -- 01-establish
+```
+
+**Check** writes no files. Review warnings about uncommitted changes, unchanged templates, unfinished prompts and missing files linked from your Markdown reports.
+Fix what you can, describe remaining gaps in the index, commit changes and check again.
+The helper checks ordinary inline relative file links. Check headings, reference links and external evidence yourself.
+
+**Prepare** repeats the checks and creates a new folder under `submissions/` each time:
+
+- The **ZIP** contains the selected phase, shared specifications and ADRs, root README, agent instructions, task briefs, worked example and starter manifest when present.
+- **preview.txt** lists the files, review notes and evidence index for your teammates.
+- **manifest.json** records the full commit, ZIP size and SHA-256 digest, plus sizes and digests for each file.
+
+Keep the preview and manifest for your own review. Nothing is uploaded.
+Missing required reports, suspicious filenames, likely secrets and unsupported entries such as symlinks stop preparation.
+Inspect any flagged file privately. If a real credential was committed, revoke it and consult staff before sharing the repository.
+These checks can miss sensitive content and flag legitimate files. They cannot establish evidence quality or run your application.
+If you need extra files outside the selected paths, use the manual route. The helper is intended for small archives and limits each command’s buffered output to 128 MiB.
+
+### Package manually
+
 From the starter root, set `phase` to `01-establish`, `02-challenge` or `03-compare`.
 Include any additional committed files needed to run or review the phase.
 For a source checkout, replace `starter-manifest.json` with your recorded starter revision file.
@@ -169,8 +200,15 @@ phase=03-compare
 revision=$(git rev-parse HEAD)
 archive="../$phase-$revision.zip"
 git archive --format=zip -o "$archive" "$revision" -- \
-  "projects/$phase" tasks.md specifications docs/adrs README.md AGENTS.md starter-manifest.json
+  "projects/$phase" tasks.md specifications docs/adrs docs/establish-example.md README.md AGENTS.md starter-manifest.json
 unzip -l "$archive"
+```
+
+### Verify either ZIP before submission
+
+If you used the helper, set `archive` to the path of its ZIP. Inspect the file list and unpack into a fresh directory:
+
+```sh
 review_dir=$(mktemp -d)
 unzip -q "$archive" -d "$review_dir"
 ```

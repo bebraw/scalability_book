@@ -24,7 +24,8 @@ It uses npm and the Node version range in [package.json](package.json).
 | Portable editions            | [scripts/build-pdf.ts](scripts/build-pdf.ts), [scripts/build-lecture-pdfs.ts](scripts/build-lecture-pdfs.ts)                                     | Generate reading and lecture PDFs from versioned content.                                                               |
 
 Course preparation tooling is separate from the website application and course records.
-[The optional benchmark CLI](course-tools/benchmark/cli.mjs) composes the public protocol and scheduler with an application-specific adapter; [the tooling guide](docs/course-tooling.md) owns that contract and validation.
+From `2026-12-v21`, teams own their specifications, portable acceptance checks and benchmark under the [project procedures](specifications/project_procedures.md#measure-the-application).
+[The legacy benchmark CLI](course-tools/benchmark/cli.mjs) remains available for pinned editions and staff use; [the tooling guide](docs/course-tooling.md) owns that contract and validation.
 The generic tool does not import the private reference, whose standalone source, SQLite state, adapter, frozen archives and withheld probes stay under ignored `.local/course-preparation/`.
 The site download builder packages only `course-tools/benchmark/`; reference source never enters the public build or download inputs.
 
@@ -33,6 +34,7 @@ It contains shared student specifications and decision history, a first-session 
 Each phase's `server.mjs` is its own loopback HTTP entry point and owns no domain state; no phase imports runtime code, configuration or tests from another.
 The shared documents carry behavioral intent and reasoning, while each phase owns its implementation, architecture and evidence.
 [project-starter-download.ts](scripts/lib/project-starter-download.ts) packages an explicit file allowlist and a generated source/contract provenance manifest at `/downloads/project/project-starter.zip`.
+Inside the starter, [submission.mjs](course-tools/project-starter/submission.mjs) optionally reads a team’s local Git commit, checks the selected phase and shared records, and prepares a verified ZIP and review files under ignored `submissions/`. It has no application runtime or course service dependency.
 Each run’s requirement edition defines what teams submit.
 The starter’s smoke checks exercise the supplied application stubs.
 

@@ -141,6 +141,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-089](implemented/ADR-089-use-the-architecture-note-for-assessment.md)                          | Assess architecture through the existing note, diagram and checks.                                                                                          |
 | [ADR-090](implemented/ADR-090-assess-the-teams-own-comparison.md)                                   | Assess a checked explanation of the team’s own A–B comparison and keep the peer benchmark exploratory.                                                      |
 | [ADR-091](implemented/ADR-091-consolidate-supplementary-readings.md)                                | Move trace and readiness investigations into the chapters and keep two independent cases.                                                                   |
+| [ADR-092](implemented/ADR-092-team-specifications-and-benchmarks.md)                                | Teams define domain rules and design a repeatable comparison across three fresh builds.                                                                     |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

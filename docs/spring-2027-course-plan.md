@@ -83,7 +83,7 @@ Teams start each implementation from fresh source.
 A team can earn full credit with the same stack throughout. [Technical freedom](../specifications/00_common_project.md#where-your-design-can-differ) · [Fresh-build rules](../specifications/project_procedures.md#start-each-implementation-fresh)
 
 Teams can change stacks between builds without instructor approval.
-Ask them to record their learning question in the existing decision log and keep the acceptance scenarios and shared workload the same.
+Ask them to record their learning question in the existing decision log and keep the acceptance scenarios and team benchmark comparable.
 For example, if B takes longer to build after a framework switch, both learning the framework and working with the smaller model could explain the extra time.
 Discuss those possibilities in the final comparison. [Challenge starting conditions](../specifications/02_challenge.md#starting-conditions)
 
@@ -120,7 +120,7 @@ This comparison uses released Establish work while teams are still building B. [
 
 Before Lecture 4, verify the small-model setup so the lecturer can walk teams through the first steps for B.
 At the start of each build, give teams time to make one small change with the assigned model and their chosen harness and run its check.
-In week one, help teams run the [first Establish session](../specifications/01_establish.md#your-first-session-with-a-coding-agent) and check their own workspace after a restart.
+In week one, help teams run the [first Establish session](../specifications/01_establish.md#your-first-session-with-a-coding-agent) and check their chosen action after a restart.
 In Compare, use two independent agent runs in sequence and help teams check the handoff.
 For the Zoom presentations, teams can share their running application or a result from their existing evidence index.
 
@@ -144,8 +144,8 @@ One deployment can serve both outcomes when students use it to test whether a co
 
 Teams choose their own host without instructor approval.
 The department provides no hosting.
-A free service such as Render with a suitable database is sufficient if it supports the application and permits the shared workload.
-Each team chooses A, B or C, deploys the revision from its scaling experiment, reruns the shared baseline workload and explains one observed difference or limit.
+A free service such as Render with a suitable database is sufficient if it supports the application and permits the team’s workload.
+Each team chooses A, B or C, deploys the revision from its scaling experiment, reruns the team’s benchmark and explains one observed difference or limit.
 Use the existing evidence index for the steps and results.
 Local run evidence is sufficient for the operational requirement in Establish and Challenge.
 The deployed baseline rerun and interpretation earn one of the four points for scaling and deployment in Compare.

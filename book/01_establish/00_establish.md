@@ -54,7 +54,7 @@ If the second list needs a hook after all, would you still choose LiveView?
 
 ## What makes the first build a useful baseline?
 
-Keep the revision, data, workload and checks with your [baseline results](/project/procedures/#shared-baseline-workload) so another team can repeat the run.
+Keep the revision, data, workload and checks with your [baseline results](/project/procedures/#measure-the-application) so another team can repeat the run.
 Then [investigate two limits](/project/establish/#investigate-two-limits):
 
 - **Using the application.** With the same number of readers, does fetching the latest 20 entries take longer or transfer more data as the history grows?

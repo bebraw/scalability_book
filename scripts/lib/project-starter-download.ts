@@ -24,6 +24,8 @@ const phaseFiles = [
   "tests/smoke.test.mjs",
 ];
 const sourceFiles = [
+  "package.json",
+  "submission.mjs",
   "README.md",
   "AGENTS.md",
   "tasks.md",

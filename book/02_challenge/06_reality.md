@@ -696,10 +696,10 @@ For your own application, propose one response to a limit you found and explain 
 **Explore in Lecture 6.** How does another team’s tracker behave under the same workload as yours?
 After the Establish review closes, revisit your frozen A and the frozen A you reviewed.
 Use separate checkouts and keep both codebases out of your fresh B implementation.
-If the other build is unavailable, try the comparison on your own A and B or skip this exercise.
+If the other build is unavailable or your applications have no comparable operation, try the comparison on your own A and B or skip this exercise.
 
 1. Pick one operation, such as reading a workspace summary.
-   Run it on both builds with the same fixture, request count, concurrency and measurement boundary.
+   Check that success means the same thing on both builds. Use equivalent synthetic data and match the request count, concurrency and measurement boundary.
    Use the same machine where practical.
    Record the two revisions, successful responses, errors or timeouts, and a measure such as latency.
    Note any setup differences that could affect the result.

@@ -13,7 +13,7 @@ Do not silently replace your assigned edition when the public website changes.
 
 Specifications describe intent; each phase's architecture note describes the running implementation, and the decision log preserves why choices were made.
 Link known gaps from the active phase's evidence index so an unimplemented requirement is not mistaken for an optional feature.
-Behavior-level clarifications and written lessons may transfer between builds; earlier source, implementation-specific tests and configuration may not.
+Under edition 2026-12-v21, portable black-box checks and benchmarks in this folder, behavior-level clarifications and written lessons may transfer between builds; earlier source, implementation-specific tests and configuration may not.
 
 Before freezing a phase, retain a readable snapshot or export of this folder and the relevant decision history with that phase's evidence.
 Identify its revision and link it from the evidence index.

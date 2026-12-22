@@ -1,39 +1,49 @@
 # Common Project Specification
 
-Design a **Work Activity Tracker** for a kind of work you choose.
-Decide what counts as a work item, how items belong together in a workspace, and what it means for that work to start and finish.
-Build three fresh versions of your web application so you can compare how each behaves as demand grows and how the development workflow affects the result.
-Use a large model and one agent in [Establish](01_establish.md), a small model and one agent in [Challenge](02_challenge.md), and a declared agent fleet in [Compare](03_compare.md).
+Choose a setting where people need to know what work has happened and what remains to be done.
+Build a web application that helps them answer those questions.
+We call it a **Work Activity Tracker**. Your team decides what counts as work, who acts and which changes matter.
+Build it afresh with a large model and one agent in [Establish](01_establish.md), a small model and one agent in [Challenge](02_challenge.md), and a declared fleet in [Compare](03_compare.md).
 
-## Show one item from start to finish
+## Define what your application promises
+
+::label[show-one-item-from-start-to-finish]
+
+Before asking an agent to build a feature, describe a person, a situation and the decision they need to make.
+Find a rule two teammates could reasonably interpret differently.
+For example, if someone repeats an action, does that mean new work happened or that they missed the first confirmation?
+What would a user see under each interpretation?
+
+Write your chosen behavior, exclusions and concrete acceptance examples in the starter’s shared specification.
+Use your architecture decision records (ADRs) to explain consequential choices as you make them.
+What alternative did you consider, what cost did you accept and what observation would change your mind?
+Link the decision to a check, then record what the evidence confirmed or changed.
+Keep earlier reasoning visible when you revise a decision.
+
+## What must a reviewer be able to check?
 
 ::label[4-common-acceptance-scenarios]
 
-Use your own terms and data to demonstrate the following behavior.
-Give each workspace, item and event a unique identifier so a reviewer can follow an item through its history.
+Use your own terms and synthetic data to show these properties in each build:
 
 ::label[3-required-behavior]
 
-1. **Organize the work.** Create two named workspaces and add a titled item to each.
-   Each item starts in its initial state and has one creation event.
-2. **Follow a change.** Try finishing an item before starting it.
-   The application explains why it refused the change, keeps the item in its initial state and records no successful transition.
-   Then move the item from its initial state to active and finally to finished.
-   Each successful transition records exactly one corresponding event.
-3. **Read the history.** For each event, show what happened, which item and workspace it concerned, who acted and when.
-   Document the order in which events appear so a reviewer can reproduce it.
-   Show that filtering by workspace excludes other workspaces and that filtering the full feed by event type excludes other types.
-4. **Check the result.** For one workspace, verify a summary against its items or history.
-   Count either items by state or events by type.
-   After an application restart, the workspaces, items, states and events are still there.
-   Missing or invalid input produces an understandable error, keeps stored data intact and keeps secrets and stack traces private.
+1. **Change.** Perform a meaningful action in the browser. Show what changed and how the recorded history accounts for it.
+2. **Selection.** Distinguish at least two contexts of work. Show how a user finds relevant activity and check that unrelated activity stays out.
+3. **Overview.** Derive a useful result from the work or its history. Check it independently against the underlying records.
+4. **Persistence.** Restart the application. Verify the promised state and history with the same data.
+5. **Failure.** Try an invalid or disallowed action. Show a safe, understandable response and verify that the attempt neither corrupts data nor appears as a success.
+
+The book’s workspaces, task states and feed filters illustrate one interpretation.
+Choose your own domain rules, interface and storage. A small application can earn full credit.
 
 ## Where your design can differ
 
 ::label[5-technical-freedom-and-experimentation]
 
-Choose the terminology, interface, architecture and storage that suit your interpretation.
-Give a reviewer enough context to identify a workspace, follow an item and check that its current state agrees with its history.
+Carry the same essential promises and acceptance examples through A, B and C.
+If you uncover an ambiguity, preserve the earlier specification, explain the clarification and identify which results remain comparable.
+Record a failed check as a finding even if you later change the requirement.
 Use the course project starter for all three builds.
 Keep its shared specification, decision log and phase reporting structure when you replace the supplied application code, language or framework. [Setup and reporting](project_procedures.md#set-up-a-reproducible-build)
 
@@ -43,15 +53,15 @@ A more complex stack earns no extra points.
 
 You may change stacks between builds without instructor approval.
 In your existing decision log, explain what you hope to learn from the change.
-Keep the application requirements and shared workload the same.
+Keep your application promises and benchmark comparable.
 When comparing results, explain what the switch might account for.
 For example, if B took longer, how much time did you spend learning the new framework?
 
 ## What to compare in each phase
 
-- **Behavior under pressure.** Run the same baseline on all three builds and choose one pressure that matters to yours.
-  Keep the checks and failed runs that explain your conclusion. [Benchmark and pressure procedures](project_procedures.md#shared-baseline-workload)
-- **Engineering judgment.** Give another team a way to run your build and find the code that changes an item's state.
+- **Behavior under pressure.** [Design your benchmark](project_procedures.md#measure-the-application) around one promise. Repeat your baseline and one increased pressure across all three builds.
+  Keep the checks and failed runs that explain your conclusion.
+- **Engineering judgment.** Give another team a way to run your build and trace a change to stored state and history.
   Show one decision you accepted or revised after checking the agent's work.
   In Establish and Challenge, review another team’s build and respond to the review you receive.
   In Compare, submit the frozen build for a TA to inspect. [Team session](project_procedures.md#shared-engineering-sessions) · [Evidence and source bundle](project_procedures.md#submit-one-evidence-bundle-per-phase) · [Peer review](project_procedures.md#review-another-team-s-application)

@@ -13,6 +13,7 @@ Record the actual route, model, affected work, usage and comparison limits in th
 - Do not inspect, import, copy, or adapt sibling implementation source, implementation-specific tests, generated components, or configuration when building a later phase.
   Ask the student to supply permitted written lessons and behavior-level context instead.
 - Shared `specifications/` owns intended behavior and acceptance, and `docs/adrs/` owns reasoning and history.
+  If the assigned edition permits it, share black-box acceptance checks and benchmarks here. Keep bindings and private setup inside the phase.
   Do not put shared application runtime code there or create a shared application package between builds.
 - When given a task from the root [tasks.md](tasks.md), use its brief and check in the active phase.
   Keep implementation details and run evidence in that phase.
@@ -36,7 +37,7 @@ The starter's smoke checks only establish that the stub runs; add meaningful app
 Do not weaken the specification to fit a defect or claim acceptance from an agent's completion message alone.
 
 Keep setup and architecture notes current.
-The course requires a decision log starting with the team’s stack choice.
+Use the team’s decision log for consequential domain, stack and benchmark choices.
 Even on a small task, surface any choice that changes what later work can rely on, explain a credible alternative, and let the student decide.
 Use the existing ADR when it covers the choice. [First-session ADR guidance](docs/adrs/README.md#does-this-task-need-an-adr)
 For consequential choices, record the reason, alternative, cost and what would trigger review.

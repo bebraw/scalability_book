@@ -300,6 +300,25 @@ Suppose the export owner approved a patch and the agent then added a field.
 Which approval and test results still apply to the file your users will download?
 The [Agent Fleets chapter](/chapters/agent-fleets/#map-authority-and-acceptance) extends this question across delegated tasks.
 
+### Working with an agent as a team
+
+How can three people learn from a change when only one controls the keyboard?
+
+In physics education, Heller and Hollabaugh studied how to structure groups for cooperative problem solving :citep[heller1992structuring].
+In the [University of Minnesota approach](https://groups.physics.umn.edu/physed/Research/CGPS/FAQcps.html), three students take turns as manager, skeptic and recorder/checker.
+The skeptic questions the plan. The recorder/checker makes sure everyone can explain the solution.
+Rotating roles gives each student practice with reasoning they’ll need when working alone.
+
+We adapt that idea to working with a coding agent. Consider the request to show completed work first:
+
+- **Operator:** What should we ask the agent to do? “Before you edit the feed, show us where the code selects the latest 20 events.”
+- **Challenger:** What might we be overlooking? “If every completion in our test data is already on the first page, could the wrong implementation pass?”
+- **Validator:** What evidence would convince us? “I’ll put Friday’s completion just outside the first page and check the result against the rule we agreed with the requester.”
+
+Here the validator runs an independent technical check and explains whether to accept the change.
+Before the operator consults the agent, each person predicts what the check will show.
+Where do your predictions differ?
+
 ### Sustainable throughput requires ownership
 
 A disposable experiment may need little maintenance.
@@ -652,7 +671,7 @@ The [guided project launcher](/notebook/setup/#start-a-course-coding-project) se
 Follow the [model and agent rules for your phase](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record your configuration.
 The [project harness requirements](/project/procedures/#set-up-a-reproducible-build) describe what another team should find in your repository.
 
-In [shared engineering sessions](/project/procedures/#shared-engineering-sessions), predict behavior and rotate responsibilities.
+In [shared engineering sessions](/project/procedures/#shared-engineering-sessions), predict behavior together. Rotate the [three roles](#working-with-an-agent-as-a-team) across phases.
 For your [first agent-assisted change](/project/establish/#establish-the-evidence-baseline), which check convinced you to accept the change or ask for a correction?
 Use **Effort and representative task** in A’s evidence index for both the session and the agent-assisted change.
 If you already recorded the work elsewhere, link it there once for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).

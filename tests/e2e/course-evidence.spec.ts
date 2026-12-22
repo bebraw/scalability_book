@@ -140,16 +140,16 @@ test("student indexes incomplete evidence, appends technical files and links ear
         )
         .fill("README.md; app.test.mjs");
       await form
-        .getByLabel("Shared workload and resource baseline evidence status", {
+        .getByLabel("Team benchmark and results evidence status", {
           exact: true,
         })
         .selectOption("missing");
       await form
         .getByLabel(
-          "Shared workload and resource baseline evidence location or missing-work note",
+          "Team benchmark and results evidence location or missing-work note",
           { exact: true },
         )
-        .fill("Shared baseline measurements still missing.");
+        .fill("Team baseline measurements still missing.");
       await expect(
         form.getByRole("link", {
           name: "Run's published rubric ↗",

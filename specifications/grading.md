@@ -64,15 +64,14 @@ Reviewers use the authorship note to identify what the team produced, checked an
 
 ::label[working-application]
 
-Use the [common walkthrough](00_common_project.md#show-one-item-from-start-to-finish) on the submitted revision.
+Use the team’s specification and [acceptance examples](00_common_project.md#what-must-a-reviewer-be-able-to-check) on the submitted revision.
+Assess the promised outcomes in the team’s own terms.
 
-1. Create items in two workspaces and show the initial states and creation events.
-2. Start and finish an item.
-   Show exactly one matching event for each transition.
-3. Show the ordered history with actors and times.
-   Verify both workspace and event-type filters.
-4. Check a workspace summary against the underlying data and verify that the data survives a restart.
-5. Demonstrate that invalid input and forbidden transitions give safe, understandable errors without corrupting data or adding success events.
+1. Demonstrate a meaningful change through the browser and verify that the history accounts for it.
+2. Show that a user can select relevant activity across distinct contexts and exclude unrelated records.
+3. Check a useful overview independently against its underlying records.
+4. Verify that the promised state and history survive a restart.
+5. Show a safe, understandable response to a disallowed or invalid action and verify that it caused no corruption or false success.
 
 #### Reproducible setup · 2 points
 
@@ -91,13 +90,12 @@ Reviewers score other items from whatever evidence they can verify.
 
 ::label[scalability]
 
-**Design the measurement (1–2), report observations (3–4) and interpret them (5–6).** Use the [shared workload](project_procedures.md#shared-baseline-workload).
+**Design the measurement (1–2), report observations (3–4) and interpret them (5–6).** Use [your team’s benchmark](project_procedures.md#measure-the-application).
 
-1. Define where an operation starts and ends, what completion guarantees and which units you use.
-2. Specify the data, operation mix, concurrency and conditions so someone else can repeat the workload.
-3. Show results for each required repetition, including latency and throughput, and identify the revision tested.
-4. Account for completions, errors and timeouts.
-   Show how you checked the responses for correctness.
+1. State a testable claim, justify the workload against a user need and supply reproducible inputs and instructions.
+2. Define the measurement boundary, units and successful outcome, including what completion guarantees.
+3. Identify the revision and show repeated baseline and pressure results for latency, throughput and a relevant resource. Justify the repetitions and describe variation.
+4. Account for correct completions, failures, timeouts and unfinished work. Show how you checked correctness under pressure.
 5. Use the observations to explain a limit or trade-off.
    Point to the signal that supports your explanation.
 6. Bound your claim: identify an uncertainty or a condition under which the conclusion could change.
@@ -111,8 +109,8 @@ You can earn all six points when a change makes performance worse or the expecte
 Use a real change, your [architecture note and diagram](project_procedures.md#explain-your-architecture) and the relevant decision record.
 
 1. Trace the change from its entry point through the components responsible for it.
-2. Identify who owns the affected state and how updates keep it consistent with the event history.
-3. Explain the constraint that motivated a design choice and how the design addresses it.
+2. Identify who owns the affected state and how updates keep it consistent with the recorded history.
+3. Use your decision history to explain how a constraint shaped a choice and what a check confirmed or changed.
 4. Compare a credible alternative and explain a cost you accepted by choosing your design.
 5. Show which parts would have to change under a specific increase in demand, data or development effort, and why.
 
@@ -145,7 +143,7 @@ Optional activities carry no separate points.
 
 #### Ownership and reflection · 3 points
 
-1. Explain what the event workflow promises, what lies outside its responsibility and which check verified that promise.
+1. Explain what your chosen workflow promises, what lies outside its responsibility and which check verified that promise.
 2. Use a specific change to explain where the model succeeded or needed help.
 3. Explain how tools, environment or team decisions could account for part of that outcome.
 
@@ -155,7 +153,7 @@ Optional activities carry no separate points.
 
 1. Show that B started fresh with the approved small model and one agent at a time.
    Identify what you carried over from A.
-2. Match A’s acceptance checks and measurement boundary.
+2. Repeat A’s acceptance examples and question the measurement boundary. Justify keeping or changing it and explain comparability.
    Explain any differences in behavior, stack or test conditions that affect the comparison.
 
 #### Architecture under pressure · 5 points
@@ -192,11 +190,11 @@ They can support the points above, for example by revealing a change risk.
    State the assumptions and compare the prediction with observations.
 2. Implement one response and compare before and after using the same fixture, workload and correctness checks.
 3. Exercise a failure or recovery obligation introduced by the change and show what happened.
-4. Deploy the selected revision, rerun the shared baseline and explain how the deployment conditions affect the result.
+4. Deploy the selected revision, rerun your baseline and explain how the deployment conditions affect the result.
 
 #### Final decision · 3 points
 
-1. Compare A, B and C under the same primary pressure in one table.
+1. Compare A, B and C under the same primary pressure in one table. Flag any differences in method that limit comparison.
    Separate observations, inferences and proposals.
 2. Choose an architecture and workflow for your constraints.
    Use evidence to explain why you rejected an alternative.
@@ -216,7 +214,7 @@ Here is one possible assessment of their submission.
 | ---------------------- | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Working application    |    4/5 | The tracker passed checks 1–4, but the team supplied no check of invalid actions.                                                                    |
 | Reproducible setup     |    1/2 | The reviewer needed help loading the fixture.                                                                                                        |
-| Scalability            |    4/6 | The team defined the boundary and workload, reported repeated runs and explained the hit counts, but omitted timeout totals and limits on the claim. |
+| Scalability            |    4/6 | The team justified a repeatable workload and boundary, showed both conditions, variation and resource use, and explained hits. Timeouts and limits were missing. |
 | Architecture           |    3/5 | The team traced the read path and justified caching over direct reads, but left state ownership and the effects of growth unclear.                   |
 | Development workflow   |    2/2 | The log covered attempts, resource use and the human check that justified accepting the rollback.                                                    |
 | Fleet and integration  |    2/3 | The team showed the handoff and correction but omitted the comparison of effort with B.                                                              |

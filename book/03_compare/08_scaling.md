@@ -617,7 +617,7 @@ Choose one implementation and preserve its accepted revision and baseline before
 Repeat the walkthrough and pressure test with the same data, workload and checks.
 Keep every run, including any regression, and compare latency, throughput, errors, correctness and resource use.
 Did the change help enough to justify the extra work of operating it?
-Test a failure the change could introduce, then deploy the selected post-experiment revision on a host your team chooses and rerun the shared baseline.
+Test a failure the change could introduce, then deploy the selected post-experiment revision on a host your team chooses and rerun the team’s baseline.
 
 The [Compare brief](/project/compare/#did-your-scaling-response-work) describes the before-and-after evidence, recovery check and deployed rerun for your chosen response.
 Link those results from the third implementation’s evidence index for the [final Compare hand-in](/project/deadlines/#what-goes-in-each-hand-in).

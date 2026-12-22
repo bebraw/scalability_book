@@ -27,7 +27,7 @@ Keep private portfolios separate.
 ### Product and measurement evidence
 
 - Link the walkthrough, application checks, failed cases, local run and known gaps.
-- [Baseline](/project/procedures/#measure-the-application): link the adapter, fixture, boundary, every repetition, correctness checks and resource measure.
+- [Baseline](/project/procedures/#measure-the-application): link your workload decision, instructions, inputs, boundary, all baseline and pressure trials, variation, outcome checks and resource use.
 
 ### Engineering explanation
 

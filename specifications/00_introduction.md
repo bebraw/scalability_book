@@ -3,14 +3,15 @@
 ## Three projects, one application
 
 Your team will build a [Work Activity Tracker](00_common_project.md) from scratch three times.
-Choose one way to put it under pressure, such as growing the event history.
+Start by deciding what a user should be able to do and how you’ll know it worked.
+Design a benchmark to find out what happens to that promise under pressure.
 How does each build cope?
 Which would you rather change six months from now?
 
 1. [**Establish**](01_establish.md) — Build A with one agent using an approved large model.
-   Measure how it behaves and predict what will become difficult first.
+   Resolve an ambiguity in your team’s specification, record the decision and test one prediction.
 2. [**Challenge**](02_challenge.md) — Build B with one agent using an approved small model.
-   Repeat the test, check an architectural assumption and explain what slowed development.
+   Challenge your benchmark, check an architectural assumption and explain what slowed development.
 3. [**Compare**](03_compare.md) — Build C with a fleet of agents.
    Test one improvement on A, B or C, deploy your chosen revision and recommend an architecture and workflow.
 

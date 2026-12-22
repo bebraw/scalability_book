@@ -1,8 +1,9 @@
 # Course preparation tooling
 
-This guide covers the required student project starter, the instructor's private audit reference and the optional public workload runner.
-The [common specification](../specifications/00_common_project.md) defines the application behavior.
-The [baseline procedure](../specifications/project_procedures.md#shared-baseline-workload) defines what every runner must measure.
+This guide covers the required student project starter, the instructor's private audit reference and the legacy workload runner.
+From `2026-12-v21`, teams interpret the [common specification](../specifications/00_common_project.md) and [design their own benchmark](../specifications/project_procedures.md#measure-the-application).
+The runner remains available for earlier editions and staff calibration.
+Keep it out of the current starter and teaching path.
 
 ## Ownership
 
@@ -35,7 +36,7 @@ node --test course-tools/benchmark/tests/*.test.mjs
 node course-tools/benchmark/cli.mjs /path/to/adapter.mjs /path/to/new-report.json
 ```
 
-The supplied runner is optional; custom tools must follow the same course protocol.
+For earlier editions, follow the protocol in the assigned brief when using custom tools.
 Its tests exercise reporting with synthetic adapters, not an application performance claim.
 Full reference validation needs the actual private app and adapter and is recorded separately.
 
@@ -44,6 +45,10 @@ Full reference validation needs the actual private app and adapter and is record
 Teams on edition `2026-12-v8` or later start from the [project starter](../course-tools/project-starter/README.md), available on the project pages at `/downloads/project/project-starter.zip`.
 They keep shared specifications and decision records, and use each phase’s README, architecture note and evidence index to report their work.
 Reviewers start at `projects/<phase>/evidence/index.md`.
+The [optional submission helper](../course-tools/project-starter/README.md#package-one-phase-for-submission) checks the selected Git snapshot and prepares a team preview and digest manifest alongside the source ZIP.
+The script runs locally from the team’s checkout. It compares the Git archive’s file list and uncompressed bytes with the inspected tree before retaining the output.
+Warnings about missing links and placeholders are advisory. Filename and credential heuristics can both miss sensitive data and block legitimate files.
+Teams remain responsible for reviewing contents and running the unpacked application. Accept manually packaged submissions under the same rules; the preview and manifest carry no marks.
 Teams can use one [tasks.md](../course-tools/project-starter/tasks.md) across the three builds to keep reusable agent briefs and record which steps each build followed.
 The ZIP includes four optional [project skills](../course-tools/project-starter/README.md#use-a-project-skill) for task briefs, decisions, behavior checks, and read-only review.
 Each skill works as plain instructions when the assigned harness cannot discover it.

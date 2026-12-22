@@ -42,10 +42,11 @@ Simultaneous starts remain untested.
 
 - `walkthrough.md` and `tests.log`: two workspaces, lifecycle, invalid transitions, filters, summary and restart passed locally.
   Filtering for creations hid item 17’s start and kept its creation.
-- `adapter.mjs` and `baseline.json`: shared fixture, seed 42, reset between runs.
+- `load.mjs` and `baseline.json`: we modelled a shift change because people start work together. ADR-003 explains why we varied concurrency instead of history size.
+  We restored the same synthetic shift and replayed the same 350 requests per trial. Three trials per condition let us check whether the direction repeated, but tell us little about rare delays.
   Timed from sending the HTTP request to reading the full response.
   Writes acknowledge commit.
-  The adapter checked state and event history after each write.
+  Our script checked state and event history after each write.
 - `baseline.json` covers the frozen revision.
   At four workers, p95 latency was 12, 14 and 13 ms and throughput was 495, 481 and 489 valid operations/s.
   At sixteen, p95 was 31, 29 and 34 ms and throughput was 775, 791 and 762 valid operations/s.
@@ -53,8 +54,7 @@ Simultaneous starts remain untested.
   No timeouts.
   Peak server memory was 74 MiB.
 - We completed more work per second at sixteen workers, but p95 latency more than doubled.
-  The profiles also differ in length.
-  We need a breakdown by operation before blaming feed reads.
+  We need a breakdown by operation before blaming the writes.
 
 ## Engineering explanation
 
@@ -76,10 +76,7 @@ We linked the check that sends both requests and verifies that the feed shows on
 - First working loop: create a workspace and list it after restart.
   We deferred search.
   ADR-001 explains why we chose SQLite and when we would revisit it.
-- **Runtime prediction:** repeat the four-worker workload with ten times the historical events, keeping the seed, page size and machine fixed.
-  We expect feed p95 to rise as sorting costs grow.
-  A time index could help reads but adds write work.
-  We have yet to run this variant.
+- **Runtime prediction:** more concurrent users would increase waiting on writes. Latency rose under pressure, but we would need lock timings to distinguish contention from other delays.
 - **Contributor prediction:** adding a transition could leave the summary out of date because it has its own state list.
   Check whether a teammate has to edit both lists.
   A shared definition would reduce duplication but couple the summary to lifecycle changes.

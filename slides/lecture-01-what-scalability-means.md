@@ -269,8 +269,8 @@ source: Establish project brief
 next: l01-final-questions
 ```
 
-Ask one approved large-model agent to let you create and list a workspace.
-Enter a name yourself, restart the server and check the list. [First working session](https://scalableweb.dev/project/establish/#your-first-session-with-a-coding-agent)
+Choose between two interpretations of a user action. Record why and brief one approved large-model agent.
+Check the rule yourself, restart and verify the history. [First working session](https://scalableweb.dev/project/establish/#your-first-session-with-a-coding-agent)
 
 What will you check as demand or data grows?
 What will you check as contributors or requirements change?
@@ -283,7 +283,7 @@ Submit A before Lecture 4.
 Minutes 89–95.
 Discuss Implementation A using the demo as an example of a claim a measurement can overturn.
 Ask for a possible running-tracker claim and a possible team-workflow claim.
-Open the first working session and ask how students would verify the saved workspace after a restart.
+Open the first working session and ask how students would verify the promised result after a restart.
 Remind them of the Establish brief and that A is due before Lecture 4.
 
 Sources: book/01_establish/01_what_is_scalability.md#project-artifact; specifications/01_establish.md

@@ -68,7 +68,7 @@ Protect ten minutes at the end of each for written questions on any topic.
 | 62–68   | Introduce the book’s definition, then apply it to the running tracker and the team developing it.             |
 | 68–76   | Use one tracker example each for demand, data, contributor and change pressure.                               |
 | 76–89   | Run the pipeline demo and ask for a prediction before each change.                                            |
-| 89–95   | Show the first agent brief and ask how students would check a saved workspace after a restart.                |
+| 89–95   | Show the first agent brief and ask how students would check their chosen action after a restart.                |
 | 95–105  | Take general written questions in Lecture Studio.                                                             |
 
 For each deck, turn **Live** on and show the audience link so students can use **Ask a question** as questions occur to them.
@@ -104,8 +104,8 @@ Offer 150 events in one second and let students work out the excess before and a
 
 After the demo, ask what the team could check about its running tracker and what it could check about changing the code.
 Show the [first agent session](specifications/01_establish.md#your-first-session-with-a-coding-agent) and where students can reach staff during the first week.
-Ask someone to choose a new workspace name and describe what they would expect to see after the server restarts.
-During the first week’s project work, help newcomers complete this create, list and restart check on their own machines.
+Ask someone to describe two interpretations of an action and a check that distinguishes them.
+During the first week’s project work, help newcomers complete their change and restart check on their own machines.
 Have the student enter the name, inspect the change and decide whether to accept it.
 If setup fails, help the team run the application before extending the task.
 Teams keep the two scalability claims for later checks on A and submit before Lecture 4.
@@ -140,7 +140,7 @@ Give students who have never used a coding agent time to answer.
 If many are new, explain how a coding agent reads files, chooses a tool, edits the code and sees the result of a command.
 If many have run agents, ask for a recent change that took longer to check than to write.
 For either group, ask what would make them give the tool more or less responsibility.
-Invite one team to share its workspace restart check and the [token counts it recorded](course-tools/project-starter/README.md#record-token-usage).
+Invite one team to share its restart check and the [token counts it recorded](course-tools/project-starter/README.md#record-token-usage).
 Which attempts did those counts cover?
 What would the team change in its next brief, and how would it check whether that helped?
 Students can use **Ask a question** throughout; review their written questions at the end.
@@ -221,7 +221,7 @@ Possible elements:
 - introduce Little's Law as a way to check whether measurements at one declared boundary are coherent;
 - use the book's [event-to-review question](https://scalableweb.dev/chapters/benchmarking/#exercise-measurement-transfer) for a brief individual calculation, then compare boundaries and assumptions in pairs;
 - demonstrate a benchmark, browser measurement, request trace, or observability workflow;
-- connect the examples to the shared baseline workload, one repeatable primary pressure, and development-workflow evidence teams will reuse across A, B, and C.
+- connect the examples to the team’s benchmark, one repeatable primary pressure, and development-workflow evidence teams will reuse across A, B, and C.
 
 One or two live demonstrations can be used depending on time and what the teams have already managed to implement.
 By the end of the measurement activities, teams should be able to create and interpret a modest, repeatable baseline.
@@ -323,7 +323,7 @@ Possible elements:
 - use the [feature-and-review exercise](https://scalableweb.dev/chapters/agent-fleets/#exercise-fleets-amdahl): have students predict individually whether doubling agents doubles accepted output, calculate in pairs, then explain the review backlog and challenge one assumption before revealing the worked answer;
 - revisit Little's Law and Amdahl's Law through the [model-choice question](https://scalableweb.dev/chapters/scaling/#exercise-scaling-model-choice), asking students to justify the choice before opening the references;
 - examine how each response moves complexity and creates another failure or recovery obligation;
-- connect the discussion to the before-and-after intervention in one selected implementation, a check of its new failure or recovery obligation, and the shared workload rerun after realistic deployment required for Compare.
+- connect the discussion to the before-and-after intervention in one selected implementation, a check of its new failure or recovery obligation, and the team’s workload rerun after realistic deployment required for Compare.
 
 The balance between cases, interactive demonstrations, and project clinics can follow the evidence teams have available.
 Negative or unresolved interventions are worth discussing when the baseline, change, and uncertainty are clear.

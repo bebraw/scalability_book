@@ -280,16 +280,37 @@ test.describe("project specification", () => {
     await expect(archivedLink).not.toContainText(/required/i);
   });
 
-  test("opens the baseline protocol from each contract and offers the public runner", async ({
+  test("distinguishes team benchmarks from the archived runner protocol", async ({
     page,
     request,
   }) => {
-    const protocol = "#shared-baseline-workload";
+    const protocol = "#measure-the-application";
+    for (const [common, procedures] of [
+      ["/project/contract/", "/project/procedures/"],
+      [
+        "/project/requirements/2026-12-v21/common/",
+        "/project/requirements/2026-12-v21/procedures/",
+      ],
+    ]) {
+      await page.goto(common);
+      await page
+        .locator(`.project-prose a[href="${procedures}${protocol}"]`)
+        .click();
+      await expect(page.locator(":target")).toContainText(
+        "Measure the application",
+      );
+      await expect(page.locator(".project-prose")).toContainText(
+        "Your team chooses the tools",
+      );
+      await expect(page.locator('a[href$="benchmark-runner.zip"]')).toHaveCount(
+        0,
+      );
+    }
     for (const [common, procedures, source] of [
       [
-        "/project/contract/",
-        "/project/procedures/",
-        "/project/source/procedures.md",
+        "/project/requirements/2026-12-v20/common/",
+        "/project/requirements/2026-12-v20/procedures/",
+        "/project/requirements/2026-12-v20/procedures/source.md",
       ],
       [
         "/project/requirements/2026-12-v2/common/",
@@ -298,6 +319,7 @@ test.describe("project specification", () => {
       ],
     ]) {
       await page.goto(common);
+      const protocol = "#shared-baseline-workload";
       await page
         .locator(`.project-prose a[href="${procedures}${protocol}"]`)
         .click();
@@ -327,7 +349,7 @@ test.describe("project specification", () => {
     );
     await movedSection.click();
     await expect(page.locator(":target")).toContainText(
-      "Shared baseline workload",
+      "Measure the application",
     );
 
     await page.goto(
@@ -730,7 +752,7 @@ test.describe("project specification", () => {
       .getByRole("link", { name: "common contract" })
       .click();
     await expect(page.locator("h2:target")).toContainText(
-      "Show one item from start to finish",
+      "Define what your application promises",
     );
     await expect(
       page.getByRole("link", { name: /Download Markdown/ }),

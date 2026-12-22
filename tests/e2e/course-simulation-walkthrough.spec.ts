@@ -478,13 +478,13 @@ test("a teacher rehearses creation, consent, all three submission/audit/portfoli
           )
           .fill("README.md; package-lock.json; app.test.mjs");
         await form
-          .getByLabel("Shared workload and resource baseline evidence status", {
+          .getByLabel("Team benchmark and results evidence status", {
             exact: true,
           })
           .selectOption("missing");
         await form
           .getByLabel(
-            "Shared workload and resource baseline evidence location or missing-work note",
+            "Team benchmark and results evidence location or missing-work note",
             { exact: true },
           )
           .fill("No load measurements in this small synthetic source.");

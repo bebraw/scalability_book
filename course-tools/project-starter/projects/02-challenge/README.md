@@ -41,7 +41,7 @@ Use the actual model, route, harness, and budget assigned to this phase.
 
 Use [evidence/index.md](evidence/index.md) as the single index for the existing course bundle, linking results rather than creating a separate report for every prompt.
 Maintain [architecture.md](architecture.md) as the explanation of this implementation.
-The [optional course benchmark runner](/downloads/project/benchmark-runner.zip) supplies generic scheduling; you still implement the adapter that exercises your real application and persistence path.
+Link your [benchmark design](/project/procedures/#measure-the-application), inputs, checks and repeated results for both conditions. Explain any changes in method.
 
 At phase freeze, identify the full submitted commit and retain readable snapshots of the shared specification and relevant decision history with your evidence.
 Follow the course's staged submission and review process; add the later review response without rewriting the original frozen source or results.

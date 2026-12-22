@@ -81,6 +81,10 @@ The deployed baseline rerun, interpretation and scoring rules stay the same.
 Edition `2026-12-v20` allows documented benchmark timeout changes and pairs after allocation or withdrawal without prior approval.
 An initial solo approval carries forward for the same student.
 Independent review arrangements remain phase-specific.
+Edition `2026-12-v21` gives teams responsibility for their domain rules, acceptance examples and benchmark design.
+The shared properties and assessment questions support different workloads.
+Teams can reuse portable black-box checks and benchmarks across fresh builds.
+The numerical rubric is unchanged.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

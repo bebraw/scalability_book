@@ -156,7 +156,7 @@ It checks consistency; it does not identify the cause of delay.
 
 Sources: book/01_establish/03_benchmarking.md
 
-## Slide: Run the shared baseline on A, B and C
+## Slide: Design a benchmark for A, B and C
 
 ```yaml
 id: l03-slide-07
@@ -165,15 +165,13 @@ chapter: Establish
 next: l03-slide-08
 ```
 
-| Closed-loop profile | Operations | Concurrent workers | Repetitions  |
-| ------------------- | ---------: | -----------------: | ------------ |
-| Warm-up             |        100 |                  1 | 1 unmeasured |
-| Steady              |        500 |                  4 | 3 measured   |
-| Higher concurrency  |        200 |                 16 | 3 measured   |
+Which user action matters? What would count as a fast but wrong answer?
 
-Reset and reseed after warm-up and before each measured repetition.
-Keep the operation mix, timing boundary and deadlines consistent.
-Record environment differences, outcomes, and the resource proxy alongside latency. [Shared workload and reporting rules](https://scalableweb.dev/project/procedures/#shared-baseline-workload)
+Choose a baseline and increase one pressure. Predict what will change.
+
+Repeat both conditions. Explain variation in latency, correct completions per second, failures and resource use.
+
+[What would another team need to repeat your experiment?](https://scalableweb.dev/project/procedures/#measure-the-application)
 
 <!-- speaker-notes -->
 
@@ -189,7 +187,7 @@ next: l03-slide-09
 ```
 
 **Group.** One member submits the source archive, full revision, setup and checks, and available evidence.
-Include the shared baseline and two claims.
+Include the team’s baseline and two claims.
 Define one repeatable primary pressure.
 Run it if feasible and label any projection.
 

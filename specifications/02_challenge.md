@@ -23,10 +23,12 @@ Record the actual model, hosting, harness and consequential manual corrections.
 ## What to do and submit
 
 Use B's [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase) for the work below.
-In B’s [architecture note](project_procedures.md#explain-your-architecture), show how your design handles the event workflow.
+In B’s [architecture note](project_procedures.md#explain-your-architecture), show how your design handles the change and its history.
 Update the relevant specifications and decision log with what B's evidence supports or changes, preserving A's reasoning.
 
-Repeat the common acceptance checks and [baseline workload](project_procedures.md#shared-baseline-workload) with A's units and measurement boundary.
+Repeat your acceptance examples and [benchmark](project_procedures.md#measure-the-application) with A’s units and measurement boundary.
+Challenge one assumption in the method. Could the same result mean something different on B?
+Explain why you kept or revised the method. If it changed, [check comparability](project_procedures.md#when-the-method-changes).
 Keep failed attempts.
 
 ::label[repeat-the-evidence-collection]
@@ -92,4 +94,4 @@ Add both peer reviews and your response when available.
 - Keep the single-agent boundary operationally clear.
   A tool that silently delegates to several agents may invalidate the intended comparison.
 - If a team changed stacks, ask which results the switch might explain.
-- Require the published baseline workload and the group's primary-pressure transformation to remain stable so architectural comparisons include measured behavior.
+- Check that the team compared equivalent work and explained any change of method.

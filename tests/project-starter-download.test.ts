@@ -24,6 +24,8 @@ const runtimeFiles = [
   "tests/smoke.test.mjs",
 ];
 const expectedFiles = [
+  "package.json",
+  "submission.mjs",
   "README.md",
   "AGENTS.md",
   "tasks.md",

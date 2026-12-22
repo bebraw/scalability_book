@@ -222,7 +222,7 @@ Its three phase directories each run with Node's standard library and have no in
 Use the pinned `.nvmrc` runtime when rehearsing the student setup.
 
 ```sh
-node --test tests/project-starter-download.test.ts tests/zip.test.ts
+node --test tests/project-starter-download.test.ts tests/project-submission.test.ts tests/zip.test.ts
 cd course-tools/project-starter/projects/01-establish
 npm test
 npm start
