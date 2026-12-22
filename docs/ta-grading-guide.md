@@ -21,11 +21,8 @@ Score other verifiable evidence even if setup fails.
 Before marking, have each TA independently score the [worked Compare example](../specifications/grading.md#a-worked-compare-score) and discuss any differences.
 Reuse the common rows in B and C.
 
-Apply the [spring correction policy](../specifications/spring_2027_deadlines.md#what-can-we-correct-after-submission) to all three builds.
-Keep clarifications alongside the original instructions.
-Award one setup point if the reviewer needed a clarification to succeed.
-For example, if a duplicate start produced two events at freeze, a later passing check can illustrate learning in the review response.
-Score the original behavior against the application criteria.
+Score application behavior on the frozen revision.
+Later fixes can illustrate learning in the review response.
 Assess the separately submitted Compare scaling experiment and deployment on their declared revisions as usual.
 
 | Criterion            |    Max | Look for                                                                              |

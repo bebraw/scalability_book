@@ -68,8 +68,8 @@ An asynchronous event writer would shorten the request but could leave readers s
 `review-given.md`: we compared ADR-002 with Pine’s queued writer at `c287e9a`.
 Their worker can retry after a crash.
 We kept the transaction because our feed must reflect a successful start immediately.
-`review-received.md`: Ash could not find the reset command.
-We added it to the setup guide and linked the clarification separately from frozen A.
+`review-received.md`: Ash followed the README from a clean copy and asked what happens if two users start the same item.
+We linked the check that sends both requests and verifies that the feed shows one start event.
 
 ## Establish additions
 

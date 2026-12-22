@@ -143,7 +143,8 @@ There’s nothing extra to submit.
 ## What goes in each hand-in?
 
 1. **Frozen source.** Identify the exact revision.
-   Include setup instructions, runnable checks and an index of common and phase evidence so far.
+   Include setup instructions, runnable checks and your evidence index so far.
+   Before submitting, use only your instructions to start the application from a clean copy, load demo data and run the checks.
 2. **Peer review (Establish and Challenge only).** [Review the assigned frozen build](/project/procedures/#review-another-team-s-application) and send your report to its authors.
 3. **Final evidence.** Add your results to the [same index](/project/procedures/#submit-one-evidence-bundle-per-phase).
    In Establish and Challenge, include the review you received and your response.
@@ -151,18 +152,6 @@ There’s nothing extra to submit.
 4. **Private portfolio.** Include your participation evidence, [diary entries and authorship note](/project/learning-diary/#how-do-i-submit-my-entries).
    After Lecture 10, submit the [confidential final assessment](/project/grading/#final-self-and-peer-assessment) once by **24 March at 23\:59** for grade confirmation.
    Keep assessments out of the team index.
-
-### What can we correct after submission?
-
-You can clarify documentation or setup instructions without asking for permission.
-Send staff a short note in MyCourses naming the phase, frozen revision and clarification.
-Leave the submitted archive and original results intact.
-If a reviewer needs a missing instruction to complete setup, the [setup rubric](/project/grading/#reproducible-setup) awards one of two points.
-
-Staff assess application functionality on the frozen revision.
-If you fix a defect later, you can show what you learned in your review response or evidence index.
-Label the new revision and show the original failure alongside the rerun.
-The fix does not change the original result or score for that functionality.
 
 ### Can I study another team’s code?
 

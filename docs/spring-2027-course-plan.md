@@ -199,7 +199,6 @@ If teams struggle to explain what their measurements support, show an example fr
 ### Late submissions
 
 Accept each hand-in through the same Helsinki time seven calendar days after its deadline, including any approved extension.
-Follow the [spring correction policy](../specifications/spring_2027_deadlines.md#what-can-we-correct-after-submission) for later clarifications and fixes.
 Keep frozen archives intact and arrange late first submissions privately in MyCourses.
 Mark the evidence against the rubric first.
 For each student, use the [spring late-submission rule](../specifications/spring_2027_deadlines.md#late-submissions) and the due time that applies to them, including any approved extension.

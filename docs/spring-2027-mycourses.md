@@ -13,7 +13,7 @@ Activity names are suggestions.
       The [delivery plan](spring-2027-course-plan.md#before-the-first-lecture) set 21 December as the publication target.
 - [ ] Name the responsible teacher, the TA for each team and the staff contacts for matching, technical problems and private extension requests.
       Publish the class forum and link [participation without attending live](https://scalableweb.dev/project/deadlines/#participation-without-attending-live) in each portfolio activity.
-- [ ] Publish the [late policy](../specifications/spring_2027_deadlines.md#late-submissions), private contact for late archives and [correction policy](../specifications/spring_2027_deadlines.md#what-can-we-correct-after-submission).
+- [ ] Publish the [late policy](../specifications/spring_2027_deadlines.md#late-submissions) and private contact for late archives.
       Keep the due dates for calculating deductions.
       Set the acceptance cutoff to the same Helsinki time seven calendar days later, counting from any approved extension.
       Check Compare after the clock change: 29 March at 23:59 for teams and 31 March at 23:59 for portfolios.
@@ -71,7 +71,6 @@ Aalto warns these settings can become locked. [Assignment settings](https://www.
       Keep the original due date unless an extension was approved.
       A due date alone can leave files editable.
       Preserve the submitted copy, timestamp, team, byte size and SHA-256 in approved storage before releasing a copy.
-      Keep setup clarifications as dated notes against the frozen revision and relay them to assigned reviewers without reopening the Assignment.
 - [ ] **Peer review:** collect one timestamped [short review](../specifications/project_procedures.md#review-another-teams-application) per team.
       Reviewers choose one of their own architecture decisions and compare it with the assigned build.
       A trial change is optional.
@@ -174,10 +173,10 @@ Keep personal data and grades out of this checklist.
 - [ ] **Birch** submits A.
       A teammate sees the same submission.
       After the freeze neither can replace it.
-      Send a missing setup command to staff and check that Pine receives the clarification separately from the original ZIP.
       Test a late first submission for Ash without reopening Birch’s archive.
       Check that submissions close after the late window and a private extension shifts only the intended deadline and cutoff.
 - [ ] **Pine** downloads Birch’s exact ZIP.
+      Start from a clean copy and use only Birch’s instructions to run the application, load demo data and run the checks.
       Match its SHA-256, return a report and confirm Birch can read it. **Ash** cannot open either file by direct URL during review.
 - [ ] After release, Ash can browse Birch’s permitted code.
       Pine’s ZIP, Ash’s ZIP and Pine’s report on Birch stay out of class browsing.
