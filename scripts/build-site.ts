@@ -947,6 +947,12 @@ await writePage(
 stageStart = reportStage("remaining pages");
 const markdownWrite = finishMarkdown();
 await copyStaticAssets();
+for (const file of ["favicon.svg", "assets/fonts/literata-v40/latin.woff2"]) {
+  await copyFile(
+    path.join(siteDir, file),
+    path.join(buildDir, "search", path.basename(file)),
+  );
+}
 await writePage(
   "concepts/passages.json",
   JSON.stringify(exportBookPassages(publicPassages)) + "\n",
@@ -1105,7 +1111,8 @@ ${exerciseImports.slice(1).join("\n")}`
             : demoImport;
           return `<section class="demo-gallery-item" id="${escapeAttribute(galleryId)}">
 ${content}
-${links.length ? `<footer class="demo-gallery-chapter-link">${links.join("\n")}</footer>` : ""}
+<footer class="demo-gallery-chapter-link">${links.join("\n")}
+<button type="button" popovertarget="demo-picker">Jump to demo ↓</button></footer>
 </section>`;
         })
         .join("\n\n");
@@ -1152,6 +1159,9 @@ ${cards}
 </div>
 
 ${sections}
+<nav id="demo-picker" popover aria-label="Jump to demo">
+<button type="button" popovertarget="demo-picker" popovertargetaction="hide">Close</button>
+${demoIndex}</nav>
 <section class="demo-gallery-practice" id="more-practice" aria-labelledby="more-practice-title">
 <header class="demo-gallery-practice-header">
 <p class="demo-gallery-practice-kicker">${standaloneEntries.length} exercises</p>
@@ -1306,9 +1316,9 @@ function renderProjectPage({
   archivedEdition,
 }) {
   const isProjectBrief = specification.phase !== "deadlines";
-  const introduction =
-    !archivedEdition && specification.phase === "introduction";
+  const introduction = specification.phase === "introduction";
   const downloads = renderHtmlisp(templates.projectDownloads, {
+    showWorkspaces: !archivedEdition && isProjectBrief && !introduction,
     isProjectBrief,
     downloadUrl: specification.downloadUrl,
     starterLabel: archivedEdition
@@ -1316,12 +1326,11 @@ function renderProjectPage({
       : "Required reporting structure",
   });
   return renderHtmlisp(templates.projectPage, {
-    content: introduction
-      ? content.replace("</p>", `</p>${downloads}`)
-      : content,
-    downloads: introduction ? "" : downloads,
-    currentBrief: !archivedEdition,
-    showDocumentHeader: isProjectBrief && !introduction,
+    content: archivedEdition
+      ? content
+      : content.replace(introduction ? "</p>" : "</h1>", `$&${downloads}`),
+    downloads: archivedEdition ? downloads : "",
+    showDocumentHeader: isProjectBrief && !!archivedEdition,
     feedbackKey: feedbackPageKey(specification.url),
     movedSections: archivedEdition
       ? ""

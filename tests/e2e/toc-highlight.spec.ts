@@ -128,9 +128,10 @@ test("a tablet reader can navigate within the published project edition", async 
   const edition = "/project/requirements/2026-10-v2/";
   await page.setViewportSize({ width: 1024, height: 844 });
   await page.goto("/project/introduction/");
-  const myCourses = page.getByRole("link", {
-    name: /Aalto spring 2027.*MyCourses/,
-  });
+  const myCourses = page.getByRole("link", { name: "MyCourses", exact: true });
+  await expect(page.locator(".project-prose > p").first()).toContainText(
+    "Aalto, spring 2027",
+  );
   await expect(myCourses).toBeVisible();
   await expect(myCourses).toHaveAttribute(
     "href",

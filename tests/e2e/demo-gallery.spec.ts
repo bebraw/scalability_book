@@ -361,6 +361,22 @@ test.describe("demo showcase", () => {
     expect(pageOverflow).toBeLessThanOrEqual(1);
   });
 
+  test("jump between demos without returning to the top", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/demos/");
+    const jump = page.getByRole("button", { name: /Jump to demo/ });
+    await expect(jump).toHaveCount(expectedDemoCount);
+    await jump.last().click();
+    const picker = page.getByRole("navigation", { name: "Jump to demo" });
+    await expect(picker.getByRole("link")).toHaveCount(expectedDemoCount);
+    await picker.getByRole("link", { name: "Cache decision lab" }).click();
+    await expect(picker).toBeHidden();
+    await expect(
+      page.locator("#demo-cache-decision-lab h3").first(),
+    ).toBeInViewport();
+  });
+
   test("links directly to a demo from the gallery and a chapter", async ({
     page,
   }) => {

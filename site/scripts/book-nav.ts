@@ -12,6 +12,20 @@ function enableBookNavigation(panel: HTMLDetailsElement) {
   const outline = lists.querySelector<HTMLElement>(".local-toc")!;
   const chapterOutline = lists.firstElementChild === outline;
   const wide = matchMedia("(min-width: 76.0625rem)");
+  let lastScroll = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const top = Math.max(0, window.scrollY);
+      if (top > 0 && Math.abs(top - lastScroll) < 12) return;
+      panel.classList.toggle(
+        "reading-down",
+        !wide.matches && !panel.open && top > 80 && top > lastScroll,
+      );
+      lastScroll = top;
+    },
+    { passive: true },
+  );
   let desktopOpen = true;
   try {
     desktopOpen = localStorage.getItem("book-navigation-collapsed") !== "true";
@@ -20,6 +34,7 @@ function enableBookNavigation(panel: HTMLDetailsElement) {
   }
 
   function applyLayout() {
+    panel.classList.remove("reading-down");
     if (chapterOutline) {
       label.textContent = wide.matches ? "Navigation" : "Chapter outline";
       if (wide.matches) lists.append(outline);

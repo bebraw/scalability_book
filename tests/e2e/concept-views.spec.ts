@@ -3,6 +3,23 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { concepts } from "../../shared/concepts.ts";
 
+test("phone topic graphs open with readable neighbors and still fit on demand", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/concepts/?topic=latency");
+  const graph = page.locator("#concept-graph");
+  await expect(graph.locator("[data-concept-zoom-level]")).toHaveText("100%");
+  for (const id of ["latency", "queue"])
+    await expect(graph.locator(`[data-concept-node="${id}"]`)).toBeInViewport({
+      ratio: 0.99,
+    });
+  await graph.getByRole("button", { name: "Fit", exact: true }).click();
+  await expect(graph.locator("[data-concept-node=consistency]")).toBeInViewport(
+    { ratio: 0.99 },
+  );
+});
+
 test("graph and list share one search, filters, and a persistent camera", async ({
   page,
 }) => {

@@ -5,17 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <Raw &html="(resolve themeBootstrap)"></Raw>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/search/favicon.svg" />
     <link rel="stylesheet" &href="(resolve stylesheet)" />
     <title &children="(resolve title)"></title>
     <script type="module" &src="(resolve loader)"></script>
   </head>
   <body class="reader-search-page">
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-      <a href="/" &children="(resolve siteTitle)"></a> ·
-      <a href="/contents/">Contents</a>
+      <a href="/"
+        ><img
+          src="/search/favicon.svg"
+          width="40"
+          height="40"
+          &alt="(resolve siteTitle)"
+      /></a>
+      <nav aria-label="Primary">
+        <a href="/contents/">Contents</a>
+        <a href="/project/">Project</a>
+        <a href="/case-studies/">Cases</a>
+        <a href="/demos/">Demos</a>
+        <a href="/concepts/">Concepts</a>
+      </nav>
     </header>
-    <main class="reader-search" data-standalone-search>
+    <main id="content" class="reader-search" data-standalone-search>
       <h1 &children="(resolve title)"></h1>
       <p &visibleIf="(resolve notFound)">
         This page may have moved. Browse the

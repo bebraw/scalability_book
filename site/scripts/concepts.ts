@@ -115,6 +115,11 @@ enableDiagramViewer();
     let presentation =
       explorer?.dataset.initialView === "list" ? "list" : "graph";
     let needsFit = false;
+    const phone = matchMedia("(max-width: 38rem)");
+    if (complete)
+      phone.addEventListener("change", () => {
+        if (select?.value) update();
+      });
     map
       .querySelector<HTMLElement>("[data-concept-view-switch]")
       ?.removeAttribute("hidden");
@@ -472,6 +477,7 @@ enableDiagramViewer();
       practiceLabels.textContent = labels.checked
         ? "Hide labels to try"
         : "Compare with the labels";
+      const narrowTopic = complete && !!focus && phone.matches;
       const layout: GraphLayout | null = overviewVisible
         ? labeledOverview
           ? layoutLabeledOverview(
@@ -484,7 +490,12 @@ enableDiagramViewer();
               Number(svg.dataset.height),
             )
           : null
-        : layoutNeighborhood([...(focused ?? visible)], focus, labels.checked);
+        : layoutNeighborhood(
+            [...(focused ?? visible)],
+            focus,
+            labels.checked,
+            narrowTopic,
+          );
       const points = new Map(
         layout?.points.map((point) => [point.id, point]) || [],
       );
@@ -662,12 +673,15 @@ enableDiagramViewer();
       if (complete && restoreGroupViewport) {
         viewport!.restore(restoreGroupViewport);
         groupViewport = null;
-      } else if (complete && !preserveViewport) {
-        if (presentation === "list") needsFit = true;
-        else fit();
-      }
-      if (complete && presentation === "graph" && needsFit) {
+      } else if (complete && presentation === "list" && !preserveViewport) {
+        needsFit = true;
+      } else if (
+        complete &&
+        presentation === "graph" &&
+        (!preserveViewport || needsFit)
+      ) {
         fit();
+        if (narrowTopic && viewport) viewport.readFromTop();
         needsFit = false;
       }
       if (complete) {

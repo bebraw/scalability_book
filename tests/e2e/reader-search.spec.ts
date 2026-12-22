@@ -62,7 +62,7 @@ test("navigation search keeps the reading open and shares its theme with the ful
   await opener.click();
   await dialog.getByRole("link", { name: "Open full search page" }).click();
   await expect(page).toHaveURL(/\/search\/\?q=Measurement\+boundary/);
-  await expect(page.getByRole("main")).toHaveCSS(
+  await expect(page.getByLabel("Find a concept or passage")).toHaveCSS(
     "background-color",
     panelColor,
   );
@@ -80,6 +80,11 @@ test("reader search defers the index and connects a concept to its reading", asy
       indexRequests.push(request.url());
   });
   await page.goto("/search/");
+  await expect(
+    page
+      .getByRole("navigation", { name: "Primary" })
+      .getByRole("link", { name: "Contents" }),
+  ).toHaveAttribute("href", "/contents/");
   const search = page.getByLabel("Find a concept or passage");
   await search.fill("measurement b");
   await expect(

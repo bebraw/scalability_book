@@ -2,6 +2,42 @@ import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("book reading layout", () => {
+  test("mobile reading collapses the outline until scrolling up or focusing it", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/chapters/benchmarking/");
+    const toggle = page.locator("#book-navigation summary");
+    const label = toggle.locator(".book-panel-label");
+    await expect(toggle).toBeInViewport();
+    await page.evaluate(() => scrollBy({ top: 500, behavior: "instant" }));
+    await expect(label).toBeHidden();
+    await expect(toggle.locator("svg")).toBeInViewport();
+    await page.evaluate(() => scrollBy({ top: -60, behavior: "instant" }));
+    await expect(label).toBeVisible();
+    await page.evaluate(() => scrollBy({ top: 100, behavior: "instant" }));
+    await expect(label).toBeHidden();
+    await toggle.focus();
+    await expect(label).toBeVisible();
+  });
+
+  test("current project briefs start with the title before downloads", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of [
+      "/project/contract/",
+      "/project/grading/",
+      "/project/establish/",
+      "/project/deadlines/",
+    ]) {
+      await page.goto(path);
+      const title = page.locator("main h1");
+      await expect(title).toBeInViewport({ ratio: 1 });
+      expect((await title.boundingBox())!.y).toBeLessThan(200);
+      await expect(page.locator("main h1 ~ .project-downloads")).toBeVisible();
+    }
+  });
   test("skip navigation includes the homepage introduction and first action", async ({
     page,
   }) => {

@@ -1392,7 +1392,11 @@
     content: "Zoom ";
   }
 }
-@container (max-width: 19rem) {
+@container (max-width: 38rem) {
+  .concept-map-navigation button {
+    min-width: clamp(1.5rem, 8.5cqi, 2rem);
+    min-height: 2.5rem;
+  }
   [data-concept-zoom="readable"] span {
     display: none;
   }

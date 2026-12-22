@@ -102,6 +102,8 @@ The site build writes the search page, client, and Pagefind shards under `build/
 The main navigation's Search link opens a keyboard-accessible dialog without leaving the reading; a modified click or the dialog's full-page link opens `/search/`.
 Both surfaces share the form, result renderer and theme tokens.
 The standalone page applies the book's saved theme through the same pre-paint bootstrap.
+It shares the book’s primary destinations and serif heading style.
+The build copies the icon and heading font under `/search/` so search and the 404 page remain independent of application services.
 The index contains one record per published reading passage and concept definition.
 After two typed characters, both search forms fetch a small static list of concept names and reading headings once and filter it locally.
 Arrow keys select a suggestion, Enter searches, and Escape dismisses the suggestions.
@@ -141,6 +143,8 @@ HTMLisp templates live under [site/](../site/): page-level templates are in `sit
 Put static book-diagram styles in [figures.css](../site/styles/figures.css).
 The website, reading PDF, and standalone figure downloads all use this stylesheet.
 On the website, the **Expand diagram** icon opens a copy of the inline SVG that follows the current book theme.
+The icon appears above the diagram on the right.
+A fading edge indicates additional content in that direction.
 The standalone SVG and PNG downloads retain their fixed light palette.
 Use **+**, **−** and **0** for zoom and fit, the arrow keys to scroll the focused image region and **Escape** to close.
 Drag to pan and pinch or use Ctrl/⌘ + scroll to zoom around a point.
@@ -365,6 +369,8 @@ Folding the sidebar gives figures and demos more room.
 The [navigation script](../site/scripts/book-nav.ts) remembers the reader's desktop fold choice across chapters.
 It runs inline immediately after the disclosure markup so the saved width and list order are in place before the chapter is painted.
 At 76rem and below, **Chapter outline** opens the current chapter's sections first, followed by the book contents.
+The closed navigation collapses to an icon while scrolling down.
+Its label returns on upward scrolling or keyboard focus.
 Other reading pages retain the **Navigation** button.
 Both controls sit in the lower left.
 When a learning tool occupies the bottom of a phone screen, the button sits just above it.
@@ -475,8 +481,8 @@ Use arrow keys to scroll a focused block or diagram.
 The viewer keeps focus on its zoom buttons at either limit.
 The contents page lists chapters and appendices in reading order, one link per row.
 On phones, reserve space for feedback beside the first line of a paragraph and let later lines use the full width.
-The current project introduction leads with its title and course links, followed by the starter and Markdown downloads.
-Other briefs and archived editions retain their specification headers.
+Current project pages lead with their title and compact links to the applicable course resources and downloads.
+Archived briefs retain their specification headers.
 Shell blocks in prose and standalone URL blocks in setup guides offer a copy button.
 Copying preserves internal newlines and excludes the final newline added by the Markdown renderer.
 If clipboard access fails, the browser selects the example for manual copying.
@@ -498,6 +504,7 @@ Saved links to `/#contents-heading` land on that overview, where readers can ope
 
 The homepage invites readers to try Chapter 3’s tail latency simulator and links students to the course project.
 The demo gallery renders Explore and Practice as fragment links before its script runs.
+Each demo footer opens a shared **Jump to demo** menu with the same grouped links as the gallery index.
 The script enhances the same controls with keyboard tab navigation and completion status.
 Shared practice links and the gallery remain usable without JavaScript.
 For optional investigations, use `:::details[Optional exercise — Title]` followed by a stable `::label[...]` after the closing `:::`.
@@ -507,6 +514,7 @@ When a demo slider changes, keep the track, surrounding controls and following c
 Reserve space for longer values and explanations at the available panel width, allowing text to wrap rather than clipping it.
 The slider check in `tests/e2e/demo-gallery.spec.ts` exercises the shared embeds at phone and desktop widths.
 The concept explorer opens the searchable list by default and reserves space for lookup from first paint.
+At 38rem and below, focused topic graphs start at the top with one column of neighbors at reading size. **Fit** shows all connections and **Aa** restores the readable scale.
 Explicit graph (`?view=all`) and list (`?view=list`) links select the initial view during parsing.
 Existing filtered links without a view open the graph.
 Without JavaScript, the list still opens each definition inline.

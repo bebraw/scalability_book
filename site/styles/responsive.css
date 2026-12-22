@@ -29,6 +29,30 @@
     /* An explicitly opened list must be usable in front of the learning tools. */
     z-index: 81;
   }
+  .book-navigation details.reading-down:not([open]):not(:focus-within) summary {
+    padding: 0;
+    width: 2.75rem;
+    justify-content: center;
+  }
+  .book-navigation
+    details.reading-down:not([open]):not(:focus-within)
+    summary::after,
+  .book-navigation
+    details.reading-down:not([open]):not(:focus-within)
+    .book-panel-label {
+    display: none;
+  }
+  .book-navigation
+    details.reading-down:not([open]):not(:focus-within)
+    .book-panel-icon {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--accent-strong);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
   .book-navigation summary {
     align-items: center;
     display: inline-flex;

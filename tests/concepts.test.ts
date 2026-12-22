@@ -437,11 +437,14 @@ test("each focused relationship has a separate path through its label to its aut
       label: "connects to",
     })),
   };
-  for (const { focus, edges } of [...views, dense]) {
+  for (const { focus, edges, narrow } of [...views, dense].flatMap((view) =>
+    [false, true].map((narrow) => ({ ...view, narrow })),
+  )) {
     const layout = layoutNeighborhood(
       [...neighborhood(focus, edges)],
       focus,
       true,
+      narrow,
     );
     const captions = layoutEdgeLabels(layout.points, edges, layout, focus);
     const earlierSegments: ReturnType<typeof bounds>[] = [];

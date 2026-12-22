@@ -219,6 +219,17 @@ export class ConceptViewport {
   readable() {
     this.zoom(this.bounds.width);
   }
+  readFromTop() {
+    this.scale = this.clamp(
+      Math.min(1, this.graphic.clientWidth / this.bounds.width),
+    );
+    this.x = this.bounds.width / 2;
+    this.y = Math.min(
+      this.bounds.height / 2,
+      this.graphic.clientHeight / (2 * this.scale),
+    );
+    this.render();
+  }
   focusBounds(bounds: Bounds & Point) {
     this.scale = this.clamp(
       Math.min(
@@ -231,11 +242,13 @@ export class ConceptViewport {
     this.render();
   }
   reveal(point: Point) {
+    // Keep a visible card still between touch focus and click. Allow 5px
+    // around its 190 × 60 box for the focus outline.
     const halfWidth = this.graphic.clientWidth / this.scale / 2;
     const halfHeight = this.graphic.clientHeight / this.scale / 2;
     if (
-      Math.abs(point.x - this.x) + 110 > halfWidth ||
-      Math.abs(point.y - this.y) + 50 > halfHeight
+      Math.abs(point.x - this.x) + 100 > halfWidth ||
+      Math.abs(point.y - this.y) + 35 > halfHeight
     ) {
       this.x = point.x;
       this.y = point.y;

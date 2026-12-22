@@ -9,6 +9,12 @@ const feedbackAdminLink = document.querySelector<HTMLAnchorElement>(
 );
 const activeTheme = root.dataset.theme || "light";
 
+const demoPicker = document.getElementById("demo-picker");
+demoPicker?.addEventListener("click", (event) => {
+  if (event.target instanceof Element && event.target.closest("a"))
+    demoPicker.hidePopover();
+});
+
 // Only add a tab stop when a reader actually needs to scroll the content.
 const readingOverflow = new ResizeObserver((entries) => {
   for (const { target } of entries) {

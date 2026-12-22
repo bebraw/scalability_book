@@ -1089,6 +1089,7 @@
   min-inline-size: 0;
 }
 .prose .demo-gallery-chapter-link {
+  align-items: center;
   border-block-start: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
@@ -1097,6 +1098,45 @@
   margin: 0;
   max-inline-size: none;
   padding: 1rem clamp(1.2rem, 3vw, 2rem);
+}
+.demo-gallery-chapter-link button,
+#demo-picker button {
+  background: var(--panel);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font: 650 0.9rem var(--font-ui);
+  margin-inline-start: auto;
+  padding: 0.7rem;
+}
+#demo-picker {
+  background: var(--panel);
+  color: var(--text);
+  font: 600 1rem/1.5 var(--font-ui);
+  width: min(26rem, 94vw);
+  max-height: 80dvh;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+#demo-picker::backdrop {
+  background: #0006;
+}
+#demo-picker button {
+  float: right;
+}
+#demo-picker ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+}
+#demo-picker a {
+  display: block;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
 }
 @media (max-width: 48rem) {
   .demo-gallery-practice-index,

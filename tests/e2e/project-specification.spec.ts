@@ -849,31 +849,19 @@ test.describe("project specification", () => {
     const sourceLink = page.getByRole("link", { name: /Download Markdown/ });
     await expect(sourceLink).toBeVisible();
 
-    const layout = await sourceLink.evaluate((link) => {
-      const label = link.querySelector("span");
-      const title = link.querySelector("strong");
-
-      if (!label || !title) {
-        throw new Error("Download link is missing its label or title");
-      }
-
-      const labelBox = label.getBoundingClientRect();
-      const titleBox = title.getBoundingClientRect();
-
-      return {
-        labelDisplay: getComputedStyle(label).display,
-        noOverflow: link.scrollWidth <= link.clientWidth,
-        titleDisplay: getComputedStyle(title).display,
-        titleStartsBelowLabel: titleBox.top >= labelBox.bottom,
-      };
-    });
-
-    expect(layout).toEqual({
-      labelDisplay: "block",
-      noOverflow: true,
-      titleDisplay: "block",
-      titleStartsBelowLabel: true,
-    });
+    await expect(sourceLink).toHaveAccessibleName(
+      /Source file Download Markdown/,
+    );
+    await expect(sourceLink.locator("strong")).toBeVisible();
+    expect(
+      await sourceLink.evaluate((link) => {
+        const title = link.querySelector("strong")!.getBoundingClientRect();
+        const arrow = link.querySelector("b")!.getBoundingClientRect();
+        return (
+          link.scrollWidth <= link.clientWidth && title.right <= arrow.left
+        );
+      }),
+    ).toBe(true);
   });
 
   test("links the book project arc to the canonical briefs", async ({

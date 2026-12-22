@@ -1,2 +1,52 @@
 @import "../styles/theme.css";
+@import "../styles/base.css";
 @import "../styles/reader-search.css";
+
+@font-face {
+  font-family: "Search Literata";
+  src: url("/search/latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+.reader-search-page > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem clamp(0.5rem, 3vw, 2.5rem);
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.reader-search-page img {
+  display: block;
+}
+.reader-search-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.4rem, 2vw, 1.5rem);
+  font-size: clamp(0.8rem, 3.4vw, 1rem);
+}
+.reader-search-page nav a {
+  padding-block: 0.45rem;
+  text-decoration: none;
+}
+.reader-search-page nav a:hover {
+  text-decoration: underline;
+}
+.reader-search-page main {
+  margin: clamp(1.5rem, 5vw, 4rem) auto;
+  max-width: 52rem;
+  border: 0;
+  background: none;
+  padding: 0 1rem;
+}
+.reader-search-page h1 {
+  font:
+    500 clamp(2.2rem, 6vw, 4rem)/1.1 "Search Literata",
+    Georgia,
+    serif;
+  margin-bottom: 1.5rem;
+}
+.reader-search-page input {
+  background: var(--panel);
+}

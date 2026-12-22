@@ -162,20 +162,27 @@ const focusCaptionOffset = 62;
 
 // Each neighbor has a separate path from the bottom of the focal card.
 // The outermost lanes turn first, leaving the inner lanes clear for later rows.
-function layoutFocusedNeighborhood(focus: string, neighbors: string[]) {
-  const rows = Math.ceil(neighbors.length / 2);
+function layoutFocusedNeighborhood(
+  focus: string,
+  neighbors: string[],
+  narrow: boolean,
+) {
+  const columns = narrow ? 1 : 2;
+  const rows = Math.ceil(neighbors.length / columns);
   // Keep every port on the straight bottom edge even as more neighbors are authored.
-  const laneSpacing = Math.min(20, 80 / Math.max(rows, 1));
-  const center = 220 + rows * laneSpacing;
+  const laneSpacing = Math.min(20, (narrow ? 56 : 80) / Math.max(rows, 1));
+  const center = narrow ? 106 : 220 + rows * laneSpacing;
   const focusY = 42;
   const points: GraphPoint[] = [{ id: focus, x: center, y: focusY }];
   const routes = new Map<string, RoutePoint[]>();
   neighbors.forEach((id, index) => {
-    const row = Math.floor(index / 2);
+    const row = Math.floor(index / columns);
     const left = index % 2 === 0;
-    const x = left ? 110 : center * 2 - 110;
+    const x = narrow ? 184 : left ? 110 : center * 2 - 110;
     const y = 176 + row * 128;
-    const laneX = center + (left ? -1 : 1) * (rows - row) * laneSpacing;
+    const laneX = narrow
+      ? 78 - row * laneSpacing
+      : center + (left ? -1 : 1) * (rows - row) * laneSpacing;
     const captionY = y - focusCaptionOffset;
     points.push({ id, x, y });
     routes.set(id, [
@@ -187,7 +194,7 @@ function layoutFocusedNeighborhood(focus: string, neighbors: string[]) {
   });
   return {
     points,
-    width: center * 2,
+    width: narrow ? 294 : center * 2,
     height: Math.max(100, points.at(-1)!.y + 40),
     routeFor({ source, target }: GraphEdge) {
       if (source === focus) return routes.get(target);
@@ -200,11 +207,13 @@ export function layoutNeighborhood(
   ids: string[],
   focus = "",
   labels = false,
+  narrow = false,
 ): GraphLayout {
   if (focus && ids.includes(focus))
     return layoutFocusedNeighborhood(
       focus,
       ids.filter((id) => id !== focus),
+      narrow,
     );
   const points = ids.map((id, index) => ({
     id,

@@ -34,6 +34,14 @@ test("the expanded diagram matches the reading theme and retains its own arrows"
   const open = page.getByRole("button", { name: "Expand diagram" });
   await expect(open.locator("svg")).toBeVisible();
   await expect(open).toHaveAttribute("title", "Expand diagram");
+  const canvas = page.locator(".book-diagram-canvas");
+  expect((await open.boundingBox())!.y).toBeLessThan(
+    (await canvas.boundingBox())!.y,
+  );
+  await expect(canvas).not.toHaveCSS("mask-image", "none");
+  await canvas.evaluate((el) => (el.scrollLeft = el.scrollWidth));
+  await expect(canvas).toHaveClass(/more-left/);
+  await expect(canvas).not.toHaveClass(/more-right/);
   const colors = new Set<string>();
   for (const theme of ["light", "dark", "sepia", "contrast", "calm"]) {
     await selectBookTheme(page, theme);

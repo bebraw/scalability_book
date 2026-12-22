@@ -12,7 +12,20 @@ export function enableDiagramViewer() {
     if (title?.id) open.setAttribute("aria-describedby", title.id);
     open.innerHTML = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/></svg>`;
     open.setAttribute("aria-haspopup", "dialog");
-    canvas.after(open);
+    canvas.before(open);
+    if (canvas !== diagram) {
+      const updateEdges = () => {
+        canvas.classList.toggle("more-left", canvas.scrollLeft > 1);
+        canvas.classList.toggle(
+          "more-right",
+          canvas.scrollLeft + canvas.clientWidth < canvas.scrollWidth - 1,
+        );
+      };
+      canvas.addEventListener("scroll", updateEdges, { passive: true });
+      const observer = new ResizeObserver(updateEdges);
+      observer.observe(canvas);
+      observer.observe(diagram);
+    }
     open.addEventListener("click", () => {
       const base = `/concepts/visuals/${diagram.dataset.bookDiagram}`;
       const dialog = document.createElement("dialog");
