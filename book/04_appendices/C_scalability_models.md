@@ -182,11 +182,15 @@ The curve can rise, flatten, and eventually fall: adding workers may reduce tota
 At the default settings (`α = 0.03`, `β = 0.002`), eight workers give `C(8) = 8 / (1 + 0.03 × 7 + 0.002 × 8 × 7) ≈ 6.05` times single-worker capacity.
 The next-worker verdict compares capacities before rounding; a small gain can leave the displayed value unchanged.
 Two adjacent worker counts can also share the peak: with `α = 0.01` and `β = 0.009`, both 10 and 11 workers give the same capacity (`100/19` times single-worker capacity).
+
 First set both costs to zero and inspect the ideal linear curve.
-Then add contention and coherency cost.
-Find the first decline, or report “no decline observed through 32 workers” if the curve is still rising.
-Try `α = 0.03`, `β = 0.0005`.
-The parameters should ultimately be fitted from measured throughput at several concurrency levels; arbitrary sliders illustrate the model's shape but do not predict a real deployment.
+Then try `α = 0.03`, `β = 0.0005`.
+Find the first decline, or report the range you checked if you don’t see one.
+
+With those settings, capacity is still rising at 32 workers.
+Of the worker counts shown, 32 gives the highest modeled capacity.
+To check whether the next worker helps, compare `C(33)` with `C(32)` using the formula above.
+For a prediction about a real deployment, fit the parameters to measured throughput at several concurrency levels and check the prediction at a level you left out.
 
 > **Case study: limiting concurrency to protect throughput**
 >

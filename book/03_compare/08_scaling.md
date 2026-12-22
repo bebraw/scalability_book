@@ -511,8 +511,13 @@ What would you have to measure to verify that estimate?
 
 Suppose implementing and verifying the change costs €600.
 At €150 saved each month, it would take four months to recover the investment if demand and prices stayed fixed.
-If the change adds €50 a month in maintenance, how long would it take?
-Would it still be worth doing if you expected to retire the service in three months?
+If the change adds €50 a month in maintenance, which design would cost less over the remaining three months of the service?
+
+Keeping the larger deployment costs `3 × €300 = €900`.
+Adding the index costs `€600 + 3 × (€150 + €50) = €1,200`.
+At a net saving of €100 a month, the two options cost the same after six months.
+That comparison assumes both meet the same service goals and cost the same to retire.
+If the larger deployment misses the deadline for reads, what else would you need to know before deciding?
 
 ### Can a more efficient system consume more resources?
 

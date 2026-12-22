@@ -225,16 +225,17 @@ Name a future change that would be costly to repeat across all three projects an
 
 ::label[agents-can-move-friction-rather-than-remove-it]
 
-Give a coding agent the three servers and ask it to remove duplication.
-What would you have to tell it to preserve the independence of the three projects?
-Where could you put that information so the next contributor can find it too?
+Give a coding agent the three starter servers and ask it to propose how to handle a bug shared by all three.
+Tell it that changing B must leave the baseline for A intact.
+Before accepting the proposal, try a change that belongs only in B and check which files and behavior change in A.
+If the agent needs a reminder about independence, where could you record that constraint for the next contributor?
 
 Within one project, suppose the agent copies the feed’s category filter into the summary view.
 If the original filter silently drops uncategorized events, which results will you have to check after the fix?
 
 ### Make ownership and contracts traceable
 
-The category path should have one understandable owner for each rule even if several layers enforce it.
+When several layers enforce a category rule, identify which one settles a disagreement.
 The browser may give immediate feedback, but the server-side input boundary owns acceptance.
 The database may constrain stored values, but the [application contract](/concepts/#contract) owns what consumers are promised.
 The cache may copy a representation, but it does not own the authoritative event.
@@ -242,7 +243,7 @@ The cache may copy a representation, but it does not own the authoritative event
 If the specification permits a value the database rejects, start with the agreed contract.
 Correct the constraint or agree on a contract change with affected consumers before restricting input.
 Keep duplicate enforcement mechanically connected where possible—for example, generate types from a schema or run the same contract examples against independent implementations.
-The aim is not to place every rule in one file; it is to prevent several files from silently becoming competing authorities.
+The same rule can appear in several files as long as a contributor can tell which definition to change and detect when the copies disagree.
 
 ### How much work does it take to find a rule?
 

@@ -160,14 +160,18 @@ What evidence would show that the reader’s task got easier?
 
 ### Study a repeatable Playwright journey
 
-The standalone lab opens a local fixture with three event rows.
+Playwright automates a browser so you can repeat the same actions and check what a reader sees.
+The standalone lab opens a local test page with three event rows.
 [Study the source](https://github.com/bebraw/scalability_book/tree/main/labs/playwright-journey) or [download the standalone lab](/downloads/labs/playwright-journey.zip).
 
 The test types `retry` in “Filter events”.
 Of the three fixture rows, only `storage.retry` should remain visible.
-Replace the fixture URL with your project’s route and adapt the accessible names.
 Inspect the trace for both missing matches and rows that should have disappeared.
-How would you keep a failed filter from counting as a fast result?
+An empty list hides every unwanted row and still fails the check.
+
+To adapt the test, replace the fixture URL with your project’s route and use the names your controls expose to assistive technology.
+Choose rows with known matches and nonmatches.
+Record a fast but incorrect result as a failure and keep its trace so you can see which row first differed from your prediction.
 
 ## Measure the energy cost of a change
 

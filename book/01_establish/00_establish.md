@@ -31,7 +31,8 @@ Keeping the same stack for all three builds makes it easier to interpret differe
 You can use the starter’s Node stack throughout and earn full credit.
 You can also [change stacks between builds](/project/contract/#where-your-design-can-differ) to investigate a question of your own.
 
-What could an unfamiliar stack teach you about the same [shared behavior](/project/contract/)?
+Here are three examples of questions you could investigate about the same [shared behavior](/project/contract/).
+You can ask a question of your own using the stack you already know.
 
 - **Elixir, Phoenix LiveView and PostgreSQL.** How much browser code would we have to write ourselves to keep two people’s views in sync?
   Change an item in one browser and watch what updates in the other.
@@ -48,7 +49,9 @@ Who could try a different approach and compare results with you?
 Explain your stack choice in the starter’s first **Architecture Decision Record (ADR)**, `docs/adrs/ADR-001-stack.md`, even if you keep the supplied stack.
 Turn your question into a prediction and record it in the ADR.
 For example, “LiveView will update both lists without a custom browser hook.”
-If the second list needs a hook after all, would you still choose LiveView?
+If the second list needs a hook after all, the prediction failed.
+You might still choose LiveView if maintaining that hook costs less than keeping both views in sync yourself.
+What result would change your choice?
 
 ## What makes the first build a useful baseline?
 

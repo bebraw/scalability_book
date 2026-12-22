@@ -56,8 +56,10 @@ In [RFC 9110, sections 9.2.1–9.2.2](https://www.rfc-editor.org/rfc/rfc9110.htm
 ::caption[Selected HTTP methods and their standardized properties.]
 ::label[table:http-method-properties]
 
-Identical responses are unnecessary.
-For example, an API could return `204` after deletion and `404` on a retry because the resource is already absent; the intended removal still happened once.
+A `DELETE` request asks the server to remove a resource, so it’s unsafe in the HTTP sense.
+It can still be idempotent.
+The server might confirm deletion with `204 No Content` and answer a retry with `404 Not Found` because the resource is already absent.
+The replies differ, yet the intended removal happened once.
 The RFC also permits incidental effects such as an access-log entry per request.
 In Alice’s case, recording exactly one activity event for the transition is part of the promise to the user.
 

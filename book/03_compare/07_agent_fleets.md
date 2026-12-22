@@ -59,13 +59,17 @@ Agents running inside a delivered application have their own users, data, and op
 Suppose a task tracker keeps a history of status changes and requires work to start before anyone can mark it complete.
 Ask one agent to implement the rule.
 In a fresh session, give a second agent the revision and the same rule.
-Withhold the implementer’s reasoning and verdict so the reviewer interprets the rule independently.
+Give the reviewer a chance to interpret the rule before seeing the implementer’s reasoning or verdict.
 Ask the reviewer to try finishing an item that has yet to start.
 
 Imagine the reviewer sees an error on screen, yet the history gains an event.
 The second agent can hand the first a failing check that exposes the defect.
 After the repair, a team member repeats the rejected transition, checks that the item and history are unchanged, and tries a valid transition before accepting the revision.
-Where did the second agent help even though the two never ran at the same time?
+
+The two agents never ran at the same time.
+The second contributed a check the first had missed.
+To judge the value of a second agent, try the same starting revision and time budget with one agent doing both implementation and review.
+Compare which defects each workflow catches and how much human review each needs.
 
 ### Field note — Letting the agent decide
 
@@ -165,8 +169,9 @@ They can have Git worktrees of their own as well.
 
 ### What should cross a boundary?
 
-A fresh conversation lets a reviewer approach the requirement without reading the first agent’s verdict.
-It also loses the discussion in which you decided that labels must survive a restart.
+A reviewer who sees the whole conversation can recover why you decided that labels must survive a restart.
+They also see the implementer’s explanation of why the patch works, which may steer them toward the same checks.
+Suppose you start the review in a fresh conversation instead.
 Where would the reviewer find that decision?
 
 Give both agents the agreed contract and the revision it applies to.

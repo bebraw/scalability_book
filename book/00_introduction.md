@@ -56,8 +56,10 @@ Working with agents made me more ambitious about how to present the material and
 Take the question of what happens when you add more workers.
 I could have drawn a curve showing where throughput starts to fall.
 In the [contention curve lab](/appendices/scalability-models/#contention-curve-lab), you can change the assumptions yourself and see whether the curve still turns down.
-Even the wording of the exercise matters. “Find the peak” assumes you can see one.
-What should you report if throughput is still rising at the last worker count you can try?
+Even the wording of the exercise matters.
+If I ask you to “find the peak”, I’m assuming you can see one.
+If throughput is still rising at the last worker count you can try, how would you describe what you’ve learned about the limit?
+Someone reading your answer should be able to tell where you stopped testing and whether you saw throughput fall.
 
 ## How the argument develops
 

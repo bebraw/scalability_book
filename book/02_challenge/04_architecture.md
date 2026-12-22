@@ -370,9 +370,13 @@ An extra copy organized for that read can help, provided readers know how far be
 
 ### Stateless requests still depend on state
 
-A workspace handle identifies a workspace but grants no access.
-Each server must authenticate the caller, authorize access and find the authoritative state.
-If only one server holds that state, requests must return to it.
+A workspace handle identifies a workspace.
+Knowing its name gives Lee no right to read it.
+For each private feed request, the tracker has to establish who Lee is (authentication) and whether Lee can read that workspace (authorization).
+
+A stateless application server can interpret the next request without remembering an earlier exchange with Lee’s browser.
+It can still consult a shared database for workspace membership.
+If the tracker instead keeps the only copy of Lee’s session in one server’s memory, the next request needs a way back to that server to continue the session.
 
 An [idempotent](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) retry preserves the intended effect, not necessarily the reply.
 A second `DELETE` may report that the resource is gone.

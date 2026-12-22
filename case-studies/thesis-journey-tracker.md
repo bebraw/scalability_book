@@ -59,7 +59,8 @@ The [browser test](https://github.com/bebraw/thesis-journey-tracker/blob/4e0fdcd
 
 ## Who can put a change into production?
 
-The [July CI workflow](https://github.com/bebraw/thesis-journey-tracker/blob/f10a26716cb4e005d37e8885df8fb808806566ba/.github/workflows/ci.yml) audited dependencies, checked generated Worker types, ran unit and D1-backed integration tests, exercised browser workflows, and enforced a Lighthouse performance threshold.
+The [July continuous integration (CI) workflow](https://github.com/bebraw/thesis-journey-tracker/blob/f10a26716cb4e005d37e8885df8fb808806566ba/.github/workflows/ci.yml) ran automated checks on proposed changes.
+It audited dependencies, checked generated Worker types, ran unit and D1-backed integration tests, exercised browser workflows, and enforced a Lighthouse performance threshold.
 An agent could run the same workflow locally before pushing a change.
 
 The [July deployment guide](https://github.com/bebraw/thesis-journey-tracker/blob/f10a26716cb4e005d37e8885df8fb808806566ba/docs/deployment.md) called for uploading a Worker version, waiting for CI, and explicitly promoting the version that matched the reviewed commit.
@@ -93,7 +94,8 @@ A consistent pair from the previous week would fail.
 
 Now test the account mapping.
 Sign in as the assigned advisor and open the note.
-Can an advisor assigned only to another thesis open it too?
+Try opening the same note as an advisor assigned only to another thesis.
+If both advisors can read it, check the restored assignments and the server’s access decision before trusting the restored system.
 
 ## What Thesis Journey Tracker teaches
 

@@ -224,8 +224,8 @@ Suppose the CSV export must include every event that matches a filter.
 If the test has just one matching event, an implementation that stops after the first match could still pass.
 ::label[engineer-the-verification-loop]
 
-Clicking the question inside a logout dialog or the empty padding around it should leave the dialog open.
-Clicking the backdrop should dismiss it.
+Consider a logout dialog with this rule: clicking the question or the empty space inside the dialog leaves it open.
+Clicking the shaded area outside it, the backdrop, dismisses it.
 One published check clicks text inside the dialog.
 Another looks for `getBoundingClientRect` and `.close()` in the script to see whether it includes a fallback.
 Those strings can occur in code that never runs.
@@ -240,10 +240,18 @@ The `concern-directed-mutation` lab in the [course workspace](/downloads/labs/co
 :::details[Optional exercise — Check a CSV export with quoted fields]
 
 Download the [course workspace](/downloads/labs/course-workspace.zip) and open `csv-export/README.md`.
-Its working page supplies filtering and download handling; `TASK.md` scopes the missing serialization function and the supplied checks retain their own expected values.
-Give the task to your agent and inspect a filtered download.
-If a check fails, what evidence would help the agent correct the next attempt?
-If you’re working on paper, choose a title that would expose a different mistake and write down what the parser should return.
+The page already filters events and downloads the file.
+`TASK.md` describes the missing function that turns the selected events into CSV.
+Choose an event with a comma or quotation mark in its title.
+Before asking your agent to implement the function, record the values you expect a CSV reader to return and how you’ll check them in `SPEC.md`.
+
+Parse a filtered download and compare both values character by character with the original event.
+Two fields can still hide a missing comma or quote.
+If you find a mismatch, give the agent the original values, the exported row and the values the reader returned.
+
+On paper, try the title `API "office hours"` at `Online`.
+Write the CSV row, then use the quoting rules in `SPEC.md` to read it back.
+Check that both quotation marks survive.
 :::
 ::label[check-a-csv-export-with-quoted-fields]
 

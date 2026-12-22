@@ -597,8 +597,10 @@ Compare a few [application holotypes](/chapters/architecture/#what-kind-of-appli
 A portfolio might remain fully readable from static files.
 A newspaper might show the last published edition with its timestamp.
 A storefront could keep the catalog open while pausing checkout, and a social network could pause posting while serving a feed if it can still enforce access rules.
-For an immersive drawing tool, would you let people keep drawing offline?
-How would you reconcile two versions when the connection returns?
+For a shared drawing, pausing edits during a disconnection can prevent conflicting changes at the cost of interrupting the artist.
+Keeping a local draft lets the artist continue but leaves two versions to reconcile.
+Suppose one artist deletes a layer while another edits it offline.
+Which policy would you choose, and what would each artist see when the connection returns?
 
 ### How much time and data can you afford to lose?
 
@@ -610,8 +612,12 @@ Two [recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/rel
 Suppose check-ins stop at 09:00.
 The team aims to resume accepting them within ten minutes and to lose at most one minute of records.
 At 09:08 staff can accept new check-ins again, but the latest restored records are from 08:55.
-Which objective has it met?
-What would a log covering the missing five minutes let you recover?
+Judge each objective separately before reading on.
+
+The eight-minute interruption meets the recovery time objective.
+The restored data is five minutes behind the point of failure, outside the one-minute recovery point objective.
+If a separate log covers the gap, compare the check-in IDs in the log with the restored records.
+Which entries could you replay without counting anyone twice?
 
 Use :ref[table:web-recovery-modes] to choose a response for the check-in service.
 Which choices would you still have if the normal deployment tool depended on the failing service?

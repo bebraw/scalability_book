@@ -87,6 +87,10 @@ For a saved deck to flag an annotation corrected in Kirjolab, it would need to t
 The shared corpus in the diagram remains a proposal.
 ::label[shared-paper-import]
 
+For a published deck, keeping the reviewed annotation unchanged can be useful: the slides still show what the presenter saw.
+For a deck under revision, the author might welcome a notice that the annotation changed.
+Both designs can preserve the original wording, but the second needs a way to find later revisions and someone to review them.
+
 If I were starting again, I would rehearse one likely change before adding the next capability.
 Suppose a PDF arrives in a new edition.
 Who can register it, which claim still points to the old one, and whose approval would move the link?

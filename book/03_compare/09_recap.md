@@ -118,7 +118,11 @@ Show which trade-offs you’d accept in your preferred design.
 
 In your decision, name the alternative you rejected and explain which constraint tipped the balance.
 Who would operate the system and correct a mistake?
-What observation would make you reconsider?
+
+One way to check your reasoning is to make the strongest case you can for the alternative.
+For example, a team might accept a longer build time to reduce the hours it spends reviewing changes each week.
+Use the same time horizon for both options.
+Which observation would make you reconsider?
 
 ## What changes when implementation becomes inexpensive?
 

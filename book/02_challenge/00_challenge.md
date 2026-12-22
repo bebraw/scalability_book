@@ -20,9 +20,13 @@ Suppose the first version of the feed let readers sort a short list in the brows
 When the server began returning one page at a time, it took over sorting the full history.
 The browser still sorts each page by the old rule.
 
-That extra sort now ties the two releases together.
-Whenever the server changes the order, the team has to update the browser code too, or an older client can undo the new sort.
-If you removed the browser sort, which views would you check before releasing the change?
+That extra sort ties the two releases together: even if the server puts completed work first, an older browser can undo the new order within each page.
+
+To distinguish sorting the visible page from sorting the whole history, start with the only completed task on page two and ask for completed work first.
+Predict where it belongs under each rule.
+Compare the first page the server sends with what the browser displays.
+If the task arrives first but appears farther down the page, inspect the browser’s sort.
+If it never arrives on page one, sorting that page alone can’t bring it into view.
 
 ### Field note — Codify the development system
 

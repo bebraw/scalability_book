@@ -38,7 +38,7 @@ Link to earlier results where you already have them.
    Use a scalability law or formal model to predict what a small change could improve.
    Test the change against the original and check how the system handles a failure the change could introduce.
    Deploy the revision you select after the experiment.
-   If you reject a slower cache, deploy the original and keep the comparison.
+   For example, if the original already meets the goal and a cache slows the feed down, you can deploy the original and keep the comparison.
    What changes when you repeat the baseline there?
 4. **Final decision.** Which architecture and workflow would you choose?
    Compare A, B and C in one table of your own design.

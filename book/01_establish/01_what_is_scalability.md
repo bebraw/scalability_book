@@ -244,8 +244,11 @@ In cloud computing, :citet[herbst2013elasticity] use scalability in the narrower
 They distinguish this from **elasticity**, how closely automatic provisioning and removal of resources track demand over time.
 We can see the difference during the morning rush.
 Eight servers might handle the peak easily once they’re running.
-If it takes ten minutes to start them and the rush lasts five, most readers will have left before the extra capacity arrives.
-Which questions in :ref[table:scalability-related-properties] could you answer by timing a single visit?
+If the system starts them automatically as the rush begins and startup takes ten minutes, the extra capacity arrives too late for a five-minute rush.
+Testing eight servers that are already running would miss that delay.
+
+Suppose you know only how long one reader waited this morning.
+Choose a question in :ref[table:scalability-related-properties] and identify the additional observation you’d need to answer it.
 
 | Property    | Question for the tracker                                                |
 | ----------- | ----------------------------------------------------------------------- |
@@ -257,6 +260,10 @@ Which questions in :ref[table:scalability-related-properties] could you answer b
 
 ::caption[Five questions we can ask about the same morning rush.]
 ::label[table:scalability-related-properties]
+
+For elasticity, compare the incoming request rate with the capacity ready to serve those requests, both in requests per second.
+If capacity arrives late, check when the system requested more servers and when they began taking traffic.
+That separates a late decision from a slow startup.
 
 ## Reason from pressure to evidence
 

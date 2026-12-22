@@ -3,7 +3,8 @@
 Choose an appendix by the question you need to answer.
 For example, if visitors are waiting at the door, use Appendix A to measure the time from a tap on the check-in screen to confirmation.
 If the browser spends most of that time waiting for a response, [inspect the request trace in Chapter 6](/chapters/reality/#simulated-opentelemetry-trace-lab).
-A short server trace would leave part of the wait unexplained, including the time the request and response spent on the network.
+A short server trace leaves part of the wait unexplained.
+Before blaming the network, check when the browser sent the request and when the server started timing it.
 
 - [**A · Reproducible experiments**](/appendices/reproducible-environments/) — Can a teammate reproduce your setup and browser measurements from a fresh checkout?
 - [**B · State, contracts and failure boundaries**](/appendices/advanced-web-boundaries/) — Which guarantees belong in the store, the browser, or the HTTP contract?

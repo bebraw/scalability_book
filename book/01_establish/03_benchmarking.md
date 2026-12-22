@@ -619,9 +619,14 @@ It gives the team a baseline for comparison with one agent using a smaller model
 
 ### What should a feed read return?
 
-Suppose the tracker displays the latest 20 events but downloads the whole history.
-Should the server return just the 20 events the reader needs?
-Keep concurrency fixed, grow the history and compare response bytes and latency for both designs.
+Suppose the tracker displays the latest 20 events but downloads the whole history the reader is allowed to see.
+With a short history, the browser can then try several filters without another request.
+Having the server filter and return one page at a time can shrink the initial download, but a new filter may require another round trip.
+
+Compare the same sequence of actions in both designs: open the feed, select completions, then clear the filter.
+Keep the number of concurrent readers fixed as you grow the history.
+Measure the initial wait, the wait after each click and the total bytes transferred.
+Would you make the same choice for readers who leave after the first page?
 
 To check the result, put a completion just outside the first page of the [activity feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
 Friday's last event records a completion and the 20 newer events all record starts.

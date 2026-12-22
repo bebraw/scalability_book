@@ -19,15 +19,18 @@ Suppose the worker delivers the notification by sending a webhook for event `E42
 In both crash histories the workflow records “deliver `E42` scheduled” but has no delivery result.
 If the worker crashed before sending the webhook, skipping the [retry](/concepts/#retry) loses the notification.
 If the receiver already accepted it, retrying risks a duplicate.
-Temporal documents this boundary explicitly for Activities: an Activity may be retried and should therefore tolerate repeated execution, and a stable business idempotency key enforced by the called service is one way to make a non-idempotent effect safe to repeat :citep[temporal2026activitydefinition].
-The caller must reuse that key across attempts, and the called service must apply the effect and record the key atomically.
+
+In Temporal, a workflow can schedule a unit of work called an _Activity_.
+An Activity can run again after a failure.
+One way to protect a delivery is to give it an idempotency key that the subscriber’s service recognizes :citep[temporal2026activitydefinition].
+For this approach to work, the caller must reuse the key across attempts and the receiver must save the key and the inbox entry together, so either both survive or neither does.
 The receiver may get two requests for `E42` even when it applies the effect only once.
 If it cannot recognize the retry, it may apply the effect a second time.
 Identify what an operator could compensate or repair if that happens.
 
 The event store is [authoritative](/concepts/#state-authority) for whether `E42` happened.
 The workflow history tells you what the worker recorded.
-Only the subscriber’s service can confirm what reached its inbox.
+To confirm what reached the inbox, look for a receipt from the subscriber’s service.
 
 When the worker can’t confirm delivery, limit how long it retries and how much it can spend.
 Identify permanent errors and make the final outcome visible to the operator.
