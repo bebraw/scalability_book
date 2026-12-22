@@ -66,6 +66,41 @@ Say which commitments remain.
 - Let a field note develop a personal observation.
   On returning to the main discussion, restore the context needed for the next step.
 
+## Decide what earns a place
+
+Introduce a concept when the reader has a reason to use it.
+Try removing a passage: which later explanation, decision or exercise becomes harder to follow?
+Cut repetition that adds no understanding.
+Keep a reminder when readers need it to resume an example or enter a chapter independently.
+If a distinction appears only once, see whether ordinary language will do.
+
+Move between the concrete and the general.
+Start with a recognizable difficulty, explain the principle it illustrates, then return to the example to show what the principle helps the reader decide.
+Give a condition under which that reasoning would change.
+For instance, a falling review queue might suggest faster reviews until you learn that fewer patches arrived.
+
+Use the same term for the same concept across chapters, exercises and the [concept reference](../shared/concepts.ts).
+Check definitions against the reference before introducing a synonym.
+Explain a distinction at the point where it changes a prediction or decision, such as when a request succeeds but the user's task remains unfinished.
+
+## Give questions a job
+
+Identify what the reader should do with each question: predict, explain, compare, recall or decide.
+If the next sentence simply supplies a fact the reader could only guess, try stating it directly.
+When several questions compete, choose the one that advances the argument and turn supporting details into context.
+Keep pairs that invite a controlled comparison.
+
+Follow a central question through to an answer, a way to investigate it or an explicit reason it remains open.
+Check the heading, prose and exercise together so they don't ask the reader to do the same work three times.
+
+## Listen for the author's voice
+
+Read a passage aloud if the rhythm feels mechanical.
+Listen for repeated openings, strings of questions, forced contrasts and conclusions that merely restate a heading.
+Vary the pace where the reasoning changes.
+Keep distinctive phrasing, personal observations and honest uncertainty.
+When revising a field note, check that the author still claims only what they did, observed or believe.
+
 ## Review a section
 
 Read only the first and last sentences of each paragraph, including the paragraphs on either side of interruptions.
@@ -85,3 +120,22 @@ For each marked passage, ask:
 Make the smallest edit that resolves the difficulty.
 Read the result in context, including headings, captions and exercises.
 Keep deliberate suspense, short transitions and conversational questions when they serve the reader.
+
+## Reverse outline a chapter
+
+After drafting, put the original plan aside and summarize each paragraph in one sentence.
+Capture what it contributes: “The older client exposes a gap in the transition check” is more useful than “Example of a client.”
+Include the work done by tables, demonstrations and exercises.
+
+Read the outline on its own:
+
+1. What question does the opening raise?
+   What does each section contribute to answering it?
+2. Where does a step rely on an idea the reader has yet to meet?
+   Move the prerequisite or supply just enough context.
+3. Which entries repeat a point, interrupt an example or lead away from the chapter's purpose?
+4. Does the summary answer the opening question?
+   Name one thing a reader can now do and locate where they learned to do it.
+
+Return to the manuscript to verify each suspected gap or repetition before editing.
+Keep the outline as a working aid unless someone needs it for review.
