@@ -15,7 +15,9 @@ Enrollment must not depend on having an established group.
 
 Target three members per group.
 Allow a fourth member as an instructor-approved exception when needed, with four as the normal maximum.
-An explicitly approved smaller group may continue after a withdrawal when transfer would be impractical; it is not the default formation target.
+From `2026-12-v20`, pairs left after allocation or withdrawal may continue without a separate size exception.
+One initial solo approval covers later solo allocations for the same student.
+Staff still arrange independent reviews for each phase.
 
 Open a group formation period with a published deadline before project work.
 Offer students **Propose a group** and **Assign me a group**.
@@ -79,7 +81,8 @@ This cannot handle every cohort size or later withdrawal without unnecessary dis
 ## Implementation and verification
 
 The formation API and staff/student interface implement deadlines, partial proposals, individual confirmations, assignment requests, opt-in names, private matching notes, instructor allocation and publication/correction dates.
-Three members is the default; new/changed groups are limited to four, with an explicit instructor exception for any other size.
+Three members is the default; new or changed groups are limited to four.
+Earlier editions require exceptions for all sizes other than three.
 Stable generated IDs and optional display names can be reused across phases.
 Later-phase transfers preserve frozen membership and assessment history.
 Shared working agreements are private group records and are not graded.
@@ -101,7 +104,7 @@ Withdrawal, private group-review notes and reinstatement use the existing staff 
 Active-student/group projections govern allocation, new assessments and release; frozen membership and existing evidence/grades remain unchanged.
 Withdrawn students retain read-only access under existing privacy/time rules, and cannot submit or upload new work.
 Roster corrections preserve the state, pending invitations cannot gain new consent, and approved allocation corrections retain their original proposal provenance.
-Later-phase reuse excludes withdrawn members and requires fresh approval for a changed group size.
+Later-phase reuse excludes withdrawn members and applies the size rules of the run’s edition.
 
 API and browser checks exercise departure/review/reinstatement, retained source and assessment history, no-grade exports, active-only release, privacy, stale/unauthorized changes, future allocation and ordinary requirements after reinstatement.
 The local Worker check verifies this enrollment state and history with actual D1/R2 bindings.

@@ -139,8 +139,10 @@ Transitions and rejections use distinct targets.
 
 Each worker waits for completion or timeout before sending the next operation.
 Do not retry in the adapter.
-The limits are 10 seconds per operation and five minutes per repetition.
-Get instructor approval before changing either limit.
+The defaults are 10 seconds per operation and five minutes per repetition.
+You can change either without prior approval using the `operationTimeoutMs` and `runDeadlineMs` options of `runBaseline`.
+Record the limits and why you changed them, and keep failed runs.
+Match limits for direct comparisons or explain how different cutoffs limit your conclusions.
 
 ## Read the report
 

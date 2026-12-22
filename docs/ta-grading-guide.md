@@ -21,6 +21,13 @@ Score other verifiable evidence even if setup fails.
 Before marking, have each TA independently score the [worked Compare example](../specifications/grading.md#a-worked-compare-score) and discuss any differences.
 Reuse the common rows in B and C.
 
+Apply the [spring correction policy](../specifications/spring_2027_deadlines.md#what-can-we-correct-after-submission) to all three builds.
+Keep clarifications alongside the original instructions.
+Award one setup point if the reviewer needed a clarification to succeed.
+For example, if a duplicate start produced two events at freeze, a later passing check can illustrate learning in the review response.
+Score the original behavior against the application criteria.
+Assess the separately submitted Compare scaling experiment and deployment on their declared revisions as usual.
+
 | Criterion            |    Max | Look for                                                                              |
 | -------------------- | -----: | ------------------------------------------------------------------------------------- |
 | Working application  |      5 | Creation, transitions, history and filters, summary and restart, invalid actions      |
@@ -53,6 +60,8 @@ Keep individual comments private.
 ## Private portfolio · mark once per student
 
 For each of Lectures 1–10, award one point for live participation or the announced remote equivalent.
+For spring 2027, award the remote point for a two- or three-sentence response to that lecture’s [Apply question](../specifications/spring_2027_deadlines.md#weekly-reading-guide) under **Participation** in the private phase portfolio.
+Score participation once per lecture and assess the diary separately.
 Award the two writing points independently: one for a specific idea, observation, question or expectation and one for explaining its significance for understanding or a decision.
 **Count a lecture toward the seven-entry minimum only if the diary earns a point for the idea, the connection or both.**
 A zero-point entry does not count, even if the student earned the participation point.
@@ -106,6 +115,8 @@ A formula can treat a blank as zero.
 | `PA`, `PB`, `PC`   | Confirmed deductions per student and phase, each 0–6 | Subtract once from course points.                          |
 
 For each late hand-in, use the effective deadline including approved extensions.
+Accept work through the same Helsinki time seven calendar days later.
+Refer later submissions to the teacher for a private extension decision.
 Deduct two points per started 24 hours.
 In A and B, count source, peer review and final evidence separately.
 In C, count the combined source and final evidence once.

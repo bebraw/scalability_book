@@ -1,5 +1,6 @@
 import type { Course, Envelope, Phase } from "../../shared/course.ts";
 import { activeStudents } from "../../shared/course-enrollment.ts";
+import { standardGroupSize } from "../../shared/course-requirements.ts";
 import {
   groupLabel,
   proposalAllocation,
@@ -32,7 +33,10 @@ export function staffFormation(course: Course, phase: Phase, now: string) {
   const correction =
     formation?.correctionUntil ??
     new Date(Date.parse(deadline) + 2 * 86400000).toISOString();
-  return `<aside class="course-note"><h4>Formation and publication</h4><p>Target three members. A fourth or a smaller continuing group needs an explicit instructor exception. Proposals do not grant submission access.</p><form data-form="formation"><div class="course-deadline-inputs">${input("deadline", "Group formation deadline", localDate(deadline), true, "datetime-local")}${input("correctionUntil", "Group correction window ends", localDate(correction), true, "datetime-local")}</div>${input("reason", "Formation change reason", "")}<div class="course-form-actions"><button type="submit" value="dates">${formation ? "Save formation dates" : "Open group formation"}</button><button type="submit" value="publish" ${formation?.publishedAt ? "disabled" : ""}>Publish approved groups</button></div></form><p>${formation?.publishedAt ? `Groups published ${e(when(formation.publishedAt))}; corrections requested by ${e(when(formation.correctionUntil))}.` : formation ? `Students can propose or request allocation until ${e(when(formation.deadline))}. Save the allocation below, then publish it.` : "Open formation before creating the initial allocation. Retained legacy allocations remain active."}</p></aside>
+  const sizes = standardGroupSize(course, 2)
+    ? "Pairs can continue without an exception. A fourth member needs instructor approval."
+    : "A fourth or a smaller continuing group needs an explicit instructor exception.";
+  return `<aside class="course-note"><h4>Formation and publication</h4><p>Target three members. ${sizes} Proposals do not grant submission access.</p><form data-form="formation"><div class="course-deadline-inputs">${input("deadline", "Group formation deadline", localDate(deadline), true, "datetime-local")}${input("correctionUntil", "Group correction window ends", localDate(correction), true, "datetime-local")}</div>${input("reason", "Formation change reason", "")}<div class="course-form-actions"><button type="submit" value="dates">${formation ? "Save formation dates" : "Open group formation"}</button><button type="submit" value="publish" ${formation?.publishedAt ? "disabled" : ""}>Publish approved groups</button></div></form><p>${formation?.publishedAt ? `Groups published ${e(when(formation.publishedAt))}; corrections requested by ${e(when(formation.correctionUntil))}.` : formation ? `Students can propose or request allocation until ${e(when(formation.deadline))}. Save the allocation below, then publish it.` : "Open formation before creating the initial allocation. Retained legacy allocations remain active."}</p></aside>
   ${
     formation
       ? `<h4>Student proposals</h4><div class="course-group-grid">${

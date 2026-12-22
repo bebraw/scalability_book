@@ -18,6 +18,7 @@ Follow the [solo arrangements](solo.md) for team activities.
 
 Sign up with your teammates under one group number.
 A pair can leave one place open; a fourth member needs instructor approval.
+If you’re still a pair after allocation or a teammate withdraws and leaves two of you, continue together without asking for permission.
 Report errors before staff confirm the groups.
 Keep your number for all three phases, even if a member withdraws and you continue as a smaller team.
 Contact the instructor privately about late enrolment, support or withdrawal.
@@ -27,7 +28,7 @@ The operator works with the agent, the challenger questions its assumptions, and
 At handoff, share the revision, the check already run and the next open question.
 In Establish and Challenge only one coding agent runs at a time across the team.
 In Compare the team supervises the fleet's integrated work.
-An approved pair combines challenger and validator and rotates the operator.
+A pair combines challenger and validator and rotates the operator.
 In a larger group, share active investigation and validation.
 
 ## Start each implementation fresh
@@ -354,8 +355,11 @@ Each worker takes the next operation in the seeded sequence as soon as its previ
 Disable adapter retries.
 Record the cache policy and any application retries, counting internal attempts separately.
 
-Use 10 seconds per operation and five minutes per measured repetition across comparable runs.
-Obtain instructor approval before the comparison for boundary-specific alternatives.
+The defaults are 10 seconds per operation and five minutes per measured repetition.
+You may change either limit without prior approval.
+Record the limits and your reason with the results, including any failed runs.
+Use the same limits for direct comparisons.
+If you cannot rerun an earlier build with matching limits, explain how the difference affects your conclusion.
 At the run deadline, stop dispatching and save the IDs of queued (not started) and active (unfinished) operations.
 A timed-out write may still commit.
 Reconcile state and events for timed-out or unfinished writes, report unresolved outcomes, and let outstanding work finish or isolate it before resetting.

@@ -195,7 +195,9 @@ From `2026-12-v14`, `site/scripts/course-final.ts` renders the confidential Comp
 `worker/courses.ts` stores `final-assessment` and `calibration` separately from scored portfolios, checks the review roster and binds decisions to the relevant revisions.
 `shared/course.ts` defines the eligible grade options and confirmation rules used by staff, released results and CSV export.
 
-Solo participation is an explicitly approved one-person allocation on the current requirements/rubric edition, retained per phase.
+From `2026-12-v20`, staff can allocate pairs without a size exception and reuse one student’s initial solo approval across phases.
+The run’s requirement edition governs these rules.
+Allocations and independent reviews remain phase-specific.
 `shared/course-solo.ts` owns route detection, equivalent assessment criteria, review records and grading freshness; `worker/course-solo.ts` validates reference assignments and independent review evidence.
 The staff-only solo-review API persists versioned records through the existing store/history.
 Outgoing peer reviews use the existing `audit` API and record type.

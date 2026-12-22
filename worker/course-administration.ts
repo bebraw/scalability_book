@@ -15,7 +15,11 @@ import {
   type Grade,
 } from "../shared/course.ts";
 import { soloSupported } from "../shared/course-solo.ts";
-import { hasCrossTeamReview } from "../shared/course-requirements.ts";
+import {
+  hasCrossTeamReview,
+  requirementsFor,
+  standardGroupSize,
+} from "../shared/course-requirements.ts";
 import type {
   AdministrationRevisions,
   AdministrationSection,
@@ -81,14 +85,32 @@ export function parseGroups(
       "New allocations can include only active students; retain historical membership where work has frozen.",
     );
     const name = text(g.name ?? "", "Optional group name", 80);
-    const exception = text(g.exception ?? "", "Group size exception", 2000);
+    let exception = text(g.exception ?? "", "Group size exception", 2000);
+    if (
+      !exception &&
+      g.route === "solo" &&
+      members.length === 1 &&
+      soloSupported(course) &&
+      "courseWideSoloApproval" in requirementsFor(course)
+    ) {
+      const approval = phases
+        .slice(0, phases.indexOf(phase))
+        .flatMap((p) => course.phases[p].groups)
+        .find(
+          (group) =>
+            group.route === "solo" &&
+            group.members[0] === members[0] &&
+            group.exception,
+        );
+      exception = approval?.exception ?? "";
+    }
     requireThat(
       members.length <= 4 || retained,
       "New or changed groups have at most four members.",
     );
     requireThat(
-      members.length === 3 || exception || retained,
-      "Three members is the default. Explain instructor approval for a fourth member or a smaller group.",
+      exception || retained || standardGroupSize(course, members.length),
+      "Explain instructor approval for this group size.",
     );
     const proposal = text(g.proposal ?? "", "Group proposal", 48);
     requireThat(

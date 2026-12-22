@@ -25,6 +25,8 @@ Changing a submission link has no effect on records or backups already held. [St
 ## Spring setup
 
 Follow the [MyCourses setup checklist](../../spring-2027-mycourses.md) for permissions, activities, grading and rehearsal.
+Collect [separate permissions](../../spring-2027-mycourses.md#sharing-choices) for assigned review and optional class browsing.
+Keep assessed originals private and release permitted technical copies through restricted MyCourses folders for this run only.
 Establish and Challenge use [decision-based peer review](../implemented/ADR-082-review-an-architectural-decision.md).
 Compare has [one team submission for TA inspection](../implemented/ADR-085-review-compare-code-with-a-ta.md).
 Students submit text portfolios privately each phase and include the confidential self- and peer-assessment once alongside Compare. [Submission stages](../../../specifications/00_introduction.md#submit-each-phase-in-stages)

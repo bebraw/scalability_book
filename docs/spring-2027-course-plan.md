@@ -165,9 +165,10 @@ Set the Compare portfolio deadline separately from the team deadline in MyCourse
 Include Lecture 10 in the Compare portfolio and use the [120-point gradebook](ta-grading-guide.md).
 Count any seven distinct lectures earning a writing point, including reflections written without attendance. [Learning diary guide](../specifications/learning_diary.md)
 Good Friday (26 March) and Easter Monday (29 March) leave three working days after the 24 March portfolio deadline: 25, 30 and 31 March.
-After the Establish and Challenge freezes, staff give the assigned reviewers the frozen source.
+Collect [separate sharing choices](spring-2027-mycourses.md#sharing-choices) once at course entry.
+After the Establish and Challenge freezes, staff give the assigned reviewers the permitted frozen source or a staff reference build.
 Teams choose a decision from their own ADRs to investigate.
-Once the review window closes, staff open the technical work for class browsing.
+Once the review window closes, staff open permitted technical work for optional study in [Learn from other teams](spring-2027-mycourses.md#learn-from-other-teams).
 The team links its response and final evidence to the frozen submission in MyCourses.
 
 For Compare, create one MyCourses group assignment due **22 March at 23:59 Helsinki time**.
@@ -175,9 +176,10 @@ Leave 15 March free of deadlines.
 Give the assigned TA access to the frozen revision, setup, checks and completed evidence index. Count a late submission once.
 Do not create a peer-review assignment, response requirement or late deduction for a review.
 Teams link the baseline, experiment and deployment revisions in their index.
-Open class browsing after that deadline.
+Open class browsing for permitted Compare submissions after that deadline.
 
 Each student submits diary selections, participation evidence and an authorship note privately each phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)
+For [remote participation](../specifications/spring_2027_deadlines.md#participation-without-attending-live), use the existing portfolio and the weekly Apply question.
 Collect the confidential final self- and peer-assessment once alongside Compare by 24 March at 23:59.
 Offer a completion opportunity for missing assessments and reserve instructor time for [boundary reviews](ta-grading-guide.md#grade-confirmation).
 
@@ -196,6 +198,9 @@ If teams struggle to explain what their measurements support, show an example fr
 
 ### Late submissions
 
+Accept each hand-in through the same Helsinki time seven calendar days after its deadline, including any approved extension.
+Follow the [spring correction policy](../specifications/spring_2027_deadlines.md#what-can-we-correct-after-submission) for later clarifications and fixes.
+Keep frozen archives intact and arrange late first submissions privately in MyCourses.
 Mark the evidence against the rubric first.
 For each student, use the [spring late-submission rule](../specifications/spring_2027_deadlines.md#late-submissions) and the due time that applies to them, including any approved extension.
 Show the capped phase deduction as a separate line in their MyCourses grade breakdown.

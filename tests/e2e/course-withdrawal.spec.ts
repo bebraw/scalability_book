@@ -127,7 +127,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
       "Group and review arrangements after withdrawal (private to staff)",
     )
     .fill(
-      "PRIVATE review: preserve frozen trio; approve a continuing pair in the next phase; no audit fallback needed",
+      "PRIVATE review: preserve frozen trio; keep the pair in the next phase; no audit fallback needed",
     );
   await enrollment
     .getByLabel("Enrollment arrangement reason (private to staff)")
@@ -180,8 +180,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
     '""',
   ]);
 
-  // Reusing a frozen allocation for future work omits withdrawn members and
-  // requires an explicit smaller-group exception instead of inventing one.
+  // The remaining pair continues without a new size exception.
   await page.getByRole("button", { name: /02 Challenge/ }).click();
   await page
     .getByRole("button", { name: "Administration", exact: true })
@@ -194,11 +193,7 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
   await expect(groups.locator('[name="members-0"] option:checked')).toHaveCount(
     2,
   );
-  await groups
-    .getByLabel(
-      "Instructor group size exception (required unless three members)",
-    )
-    .fill("Approve a continuing pair after withdrawal");
+  await expect(groups.locator('[name="exception-0"]')).toHaveValue("");
   await groups
     .getByLabel("Reason for change")
     .fill("Keep the group identifier for remaining active members");
@@ -207,6 +202,9 @@ test("teacher withdraws, reviews and reinstates a student without changing froze
     .click();
   await expect(page.locator("[data-course-notice]")).toContainText("Saved.");
   const retained = await good(`/${id}`);
+  expect(
+    retained.config.value.phases.challenge.groups[0].exception,
+  ).toBeUndefined();
   expect(retained.config.value.phases.establish.groups).toEqual(
     course.phases.establish.groups,
   );

@@ -201,7 +201,8 @@ Review remaining members, later-phase allocations and staff review fallbacks.
 Record the actual group/schedule changes in their respective forms; marking the review complete does not make those changes automatically or block grade release.
 Frozen membership, source and assessment provenance remain intact.
 Correct an unfrozen allocation or approve a smaller continuing group in a later phase when transfer would be impractical.
-**Reuse Establish groups** omits withdrawn members and empty teams; a changed non-three-person allocation needs a new explicit size exception.
+**Reuse Establish groups** omits withdrawn members and empty teams.
+From `2026-12-v20`, remaining pairs can continue without a size exception.
 New proposals and allocations cannot add withdrawn students, and invitations containing a withdrawn member cannot gain further confirmations.
 Existing allocated proposals remain historical consent records after approved membership corrections.
 
@@ -230,7 +231,10 @@ A confirmed pair can be completed with an instructor-allocated third member.
 Allocate others through group cards, reviewing **Private matching notes and allocation requests** as needed.
 Group cards display the saved identifier and a multiple selection of enrolled students.
 Each student belongs to one group per phase.
-Three members is the default; a fourth or smaller group needs an explicit instructor exception recorded with the allocation.
+Three members is the default.
+From `2026-12-v20`, staff can allocate pairs without a size exception.
+Earlier editions require one.
+One-person and four-person groups still require an instructor decision.
 New or changed groups cannot exceed four members, including through the legacy setup API.
 Unchanged historical larger groups retain their frozen evidence; use later phases to bring new allocations within policy.
 An optional display name does not change the generated identifier (`group-01`, shown as **Group 01**).
@@ -261,13 +265,14 @@ With only one group or a missing frozen implementation, staff arrange and record
 
 ## Solo route across all three phases
 
-Solo participation is an individually approved exception.
+From `2026-12-v20`, one initial approval covers the student’s remaining solo phases.
+Staff still allocate the student and arrange independent review each phase.
 The public grading page publishes the standard group criteria; staff agree any equivalent assessment arrangements with the student in writing before work begins and retain them in the private portfolio.
 
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v19` and rubric `2026-12-project-evidence-v6`.
+New runs use requirements `2026-12-v20` and rubric `2026-12-project-evidence-v6`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -277,6 +282,7 @@ The common application, three fresh implementations, workload, points and passin
 1. Agree a realistic workload/schedule, supported environments, a human reviewer and a short instructor discussion for each phase.
    In **Groups**, allocate exactly one student, select **Approved solo route**, record instructor approval in the size exception and save/publish the allocation.
    **Reuse Establish groups** retains the solo route for later phases; review and publish each phase normally.
+   When entering a later solo allocation manually, leave the exception blank to reuse the same student’s earlier solo approval.
 2. In **Phase administration**, assign the student's outgoing review to another course group when possible in Establish and Challenge.
    In Compare from `2026-12-v13`, always supply a frozen reference.
    Otherwise, in **Group submission → Solo route: independent review and reference review**, supply a legitimate reference repository, full commit hash, and setup/validation instructions.
@@ -356,7 +362,7 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v19`.
+New runs use requirement edition `2026-12-v20`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 Teams may change stacks between builds without approval.
 Use their existing decision log and comparison to assess their reasoning.

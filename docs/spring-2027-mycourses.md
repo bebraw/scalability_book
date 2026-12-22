@@ -12,12 +12,13 @@ Activity names are suggestions.
 - [ ] Confirm the syllabus contains the assessment criteria, late rule, extension route and completion policy.
       The [delivery plan](spring-2027-course-plan.md#before-the-first-lecture) set 21 December as the publication target.
 - [ ] Name the responsible teacher, the TA for each team and the staff contacts for matching, technical problems and private extension requests.
-      Publish the class forum and the remote participation option.
-- [ ] Decide and publish the final cutoff for late work, how staff accept late frozen archives and when corrections can be assessed.
-      The six-point deduction cap does not set a cutoff.
-- [ ] Confirm permission for assigned reviewers and the enrolled class to see technical work, including reports and responses.
-      Explain who sees what and when before collecting it.
-      Where permission is missing, keep the work private and arrange a staff reference or alternative review with course staff. [Aalto Assignment guidance](https://www.aalto.fi/en/services/mycourses-assignment-activity)
+      Publish the class forum and link [participation without attending live](https://scalableweb.dev/project/deadlines/#participation-without-attending-live) in each portfolio activity.
+- [ ] Publish the [late policy](../specifications/spring_2027_deadlines.md#late-submissions), private contact for late archives and [correction policy](../specifications/spring_2027_deadlines.md#what-can-we-correct-after-submission).
+      Keep the due dates for calculating deductions.
+      Set the acceptance cutoff to the same Helsinki time seven calendar days later, counting from any approved extension.
+      Check Compare after the clock change: 29 March at 23:59 for teams and 31 March at 23:59 for portfolios.
+- [ ] In **Start here**, link the [student sharing rules](https://scalableweb.dev/project/deadlines/#can-i-study-another-team-s-code) and collect [two separate permissions](#sharing-choices) before the first freeze.
+      Repeat the audience and timing in each technical Assignment. [Aalto Assignment guidance](https://www.aalto.fi/en/services/mycourses-assignment-activity)
 - [ ] Add **Start here**, **01 Establish**, **02 Challenge** and **03 Compare**.
       In Start here link the [project](https://scalableweb.dev/project/), [weekly reading guide](https://scalableweb.dev/project/deadlines/#weekly-reading-guide), [deadlines](https://scalableweb.dev/project/deadlines/), [grading](https://scalableweb.dev/project/grading/), [starter ZIP](https://scalableweb.dev/downloads/project/project-starter.zip) and [optional diary tools](https://scalableweb.dev/diary/).
 - [ ] By **8 January**, test the [first session](../specifications/01_establish.md#your-first-session-with-a-coding-agent) with student access.
@@ -38,7 +39,9 @@ Activity names are suggestions.
 - [ ] By **15 January**, place remaining students and publish memberships and TA contacts.
       Allow corrections through **18 January**.
       Check each student belongs to exactly one project team.
-      Handle [approved solo arrangements](../specifications/solo.md) separately.
+      Pairs left after allocation or withdrawal can continue without an exception.
+      Record [solo approval](../specifications/solo.md) once for the remaining course.
+      A fourth member still needs approval.
       Keep the same teams across phases and retain membership at each freeze.
 - [ ] Assign five teams per TA at full enrollment.
       Schedule one meeting per team per phase.
@@ -62,9 +65,13 @@ Aalto warns these settings can become locked. [Assignment settings](https://www.
       Require membership.
       One teammate submits with the team’s agreement; disable any requirement for every member to click Submit.
       Check file types, file count and size with the rehearsal ZIP.
-- [ ] **Frozen source:** request the [source ZIP](../specifications/project_procedures.md#package-the-source), full commit, setup, runnable checks and initial evidence index. Set the normal cut-off to the freeze time and use staff-managed exceptions for late submissions.
+- [ ] **Frozen source:** request the [source ZIP](../specifications/project_procedures.md#package-the-source), full commit, setup, runnable checks and initial evidence index.
+      For activities collecting source, including combined Compare, lock submissions at the freeze time.
+      During the seven-day window, reopen only for teams missing their first submission and lock the archive on receipt.
+      Keep the original due date unless an extension was approved.
       A due date alone can leave files editable.
       Preserve the submitted copy, timestamp, team, byte size and SHA-256 in approved storage before releasing a copy.
+      Keep setup clarifications as dated notes against the frozen revision and relay them to assigned reviewers without reopening the Assignment.
 - [ ] **Peer review:** collect one timestamped [short review](../specifications/project_procedures.md#review-another-teams-application) per team.
       Reviewers choose one of their own architecture decisions and compare it with the assigned build.
       A trial change is optional.
@@ -73,6 +80,8 @@ Aalto warns these settings can become locked. [Assignment settings](https://www.
       Retain the original archive.
 - [ ] **Private portfolio:** use an individual Assignment with group submission off.
       Accept text with lecture numbers, selected diary passages, participation evidence and an authorship note.
+      For each missed lecture, students can include a two- or three-sentence answer to its **Apply** question under **Participation**.
+      Use the same portfolio deadline.
       Keep the rest of the diary private.
       Record points in the lecture items only. [Portfolio instructions](../specifications/learning_diary.md#how-do-i-submit-my-entries)
 - [ ] Put the published portfolio name and direct link in the distributed diary’s **Start here**, **Establish Overview** and **04-Portfolio**.
@@ -81,18 +90,60 @@ Aalto warns these settings can become locked. [Assignment settings](https://www.
 
 ## 4. Arrange access for the technical review
 
+### Sharing choices
+
+Create one ungraded **Feedback** activity called **Sharing project work** for the whole run.
+Record names, restrict results to teachers and leave both questions optional with no preselected answer. [Aalto survey tools](https://www.aalto.fi/en/services/mycourses-survey-tools)
+Use the following introduction and two yes/no questions:
+
+> These choices cover your contributions during spring 2027. Technical files may identify authors and can be downloaded.
+> Sharing is optional.
+> Your choices do not affect grades or access to examples.
+> Contact staff privately to change a choice.
+> We can remove access but cannot recall downloaded copies.
+>
+> 1. May staff share my team’s frozen code, setup, checks and technical evidence with our assigned reviewers in Establish and Challenge, and our review reports with the teams we review?
+> 2. May staff share my contributions to the code, setup, checks, technical evidence, reviews and responses with enrolled students for study after each review deadline, or after the Compare team deadline?
+
+Keep two staff-only columns per team: **Review** and **Class**.
+Mark each yes only when every contributor agreed to that use.
+Missing answers count as no.
+Check the authors at each freeze and recheck after team changes or a private request.
+For reports, responses and linked files involving two teams, check both teams before release.
+Remove affected copies and links promptly if permission changes.
+Keep the assessment originals private.
+
+### Assigned exchange in Establish and Challenge
+
 - [ ] Assign one outgoing and one incoming review per team.
       For 20 teams, Team 1 reviews Team 2 and so on, with Team 20 reviewing Team 1. Keep this assignment list in MyCourses.
 - [ ] Keep Assignment originals private.
-      For a simple staff-mediated exchange, use a restricted MyCourses resource for each reviewing team’s copy and return its submitted report privately to the authors.
+      Create one ordinary **Folder** per recipient team, restricted to its project group.
+      Reuse it for both phases after checking membership and removing obsolete copies.
+      Put the permitted frozen ZIP for that team to review and the incoming report on its own build there, clearly labelled by phase and purpose.
+      If permission is missing, use a staff reference build for the outgoing review and arrange staff feedback for the affected authors.
       Verify actual file access from each role.
       A hidden link alone provides no access control.
 - [ ] Assign a TA to handle missing archives or reports.
       Supply another frozen build or adjust the reviewer’s deadline.
       Give authors time to respond to late feedback.
-- [ ] After the review deadline, release the permitted technical index to enrolled students.
-      Include source, setup, checks, evidence and, when available, reviews and responses.
-      Check that reviewers can reopen A for Lecture 6. Keep grades, portfolios and confidential assessments private throughout.
+
+### Learn from other teams
+
+- [ ] Create one **Learn from other teams** section.
+      Set **Restrict access → Role → Student** so a general Aalto login is insufficient.
+      Add a date restriction to each phase’s materials: after 4 February, 4 March and 22 March at 23:59 Helsinki time respectively.
+      Check extensions before opening access and delay release where needed to protect an independent review. [Aalto access settings](https://www.aalto.fi/en/services/mycourses-editing-the-workspace)
+- [ ] Try one **Student folder** per phase, importing from its source Assignment with teacher-controlled publication.
+      Start hidden and verify that a group ZIP appears once and stays private until released.
+      Never enable automatic publication.
+      If imports duplicate group files, expose unwanted details or cannot be held for review, use an ordinary staff-managed **Folder** per phase with checked copies instead.
+      Neither approach requires a second student upload. [Aalto Student folder instructions](https://www.aalto.fi/en/services/mycourses-adding-resources)
+- [ ] Use team numbers in the index. Include permitted source, setup, checks and evidence, adding reports and responses as available.
+      Check archive contents and linked destinations for credentials, personal records, confidential feedback and material without sharing rights.
+      Withhold unsafe files.
+      Keep grades, portfolios and confidential assessments out of all shared folders.
+      Check that assigned reviewers can reopen A for Lecture 6. Close student access to shared copies at the end of the run.
 
 ## 5. Set up Grades
 
@@ -118,16 +169,22 @@ Use three fictional teams and test accounts with student permissions.
 Use short test deadlines.
 Keep personal data and grades out of this checklist.
 
+- [ ] Give Birch both permissions, Pine review only and Ash one missing answer for class browsing.
+      Verify students cannot see anyone else’s choices.
 - [ ] **Birch** submits A.
       A teammate sees the same submission.
-      After cutoff neither can replace it.
-      Test a late exception without changing the original or opening submissions for everyone.
+      After the freeze neither can replace it.
+      Send a missing setup command to staff and check that Pine receives the clarification separately from the original ZIP.
+      Test a late first submission for Ash without reopening Birch’s archive.
+      Check that submissions close after the late window and a private extension shifts only the intended deadline and cutoff.
 - [ ] **Pine** downloads Birch’s exact ZIP.
       Match its SHA-256, return a report and confirm Birch can read it. **Ash** cannot open either file by direct URL during review.
-- [ ] After release, Ash can browse the permitted technical work.
+- [ ] After release, Ash can browse Birch’s permitted code.
+      Pine’s ZIP, Ash’s ZIP and Pine’s report on Birch stay out of class browsing.
       Birch adds a response and final evidence.
       Verify the original archive still matches.
-      Check an unenrolled visitor cannot access the index.
+      Check the index and direct file links as a non-enrolled user.
+      Withdraw Birch’s class permission and verify Ash can no longer download Birch’s ZIP.
 - [ ] Starting signed out, follow the diary link, submit a private portfolio and read returned feedback.
       A teammate and both other teams must be denied access to the portfolio, individual comments and marks.
 - [ ] Give two teammates the same project mark and different lecture marks.

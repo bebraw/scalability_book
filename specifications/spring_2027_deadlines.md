@@ -26,7 +26,8 @@ You have until 24 March to submit your portfolio, including a Lecture 10 diary r
 
 Plan for **45–60 minutes per lecture** to read the suggested sections and try one activity.
 Use more or less time as you need.
-We don’t track your time or grade these exercises.
+We don’t track your time.
+Reading and practice are ungraded.
 The [weekly reading guide](#weekly-reading-guide) suggests where to start.
 Explore the rest of the book as questions come up.
 Use work you already have for discussion.
@@ -47,6 +48,15 @@ The [hand-in dates](#when-is-each-hand-in-due) are separate.
 
 There is no lecture on 22 February (exam week).
 For your private portfolio, use Lectures 1–3 for A, 4–6 for B and 7–10 for C. [Diary guide](learning_diary.md#how-do-i-submit-my-entries)
+
+## Participation without attending live
+
+You can earn the same **one participation point per lecture** by answering that lecture’s **Apply** question in the [weekly reading guide](#weekly-reading-guide).
+Write two or three sentences under **Participation** in your private MyCourses portfolio for that phase, with the lecture number.
+Keep the answer separate from your diary entry.
+Only diary writing counts toward the seven-entry minimum.
+Use the usual portfolio deadline.
+If you participated live, you don’t need to answer the question.
 
 ## Weekly reading guide
 
@@ -142,6 +152,42 @@ There’s nothing extra to submit.
    After Lecture 10, submit the [confidential final assessment](/project/grading/#final-self-and-peer-assessment) once by **24 March at 23\:59** for grade confirmation.
    Keep assessments out of the team index.
 
+### What can we correct after submission?
+
+You can clarify documentation or setup instructions without asking for permission.
+Send staff a short note in MyCourses naming the phase, frozen revision and clarification.
+Leave the submitted archive and original results intact.
+If a reviewer needs a missing instruction to complete setup, the [setup rubric](/project/grading/#reproducible-setup) awards one of two points.
+
+Staff assess application functionality on the frozen revision.
+If you fix a defect later, you can show what you learned in your review response or evidence index.
+Label the new revision and show the original failure alongside the rerun.
+The fix does not change the original result or score for that functionality.
+
+### Can I study another team’s code?
+
+Yes.
+In MyCourses, open **Learn from other teams** to explore any shared build, beyond the one you review.
+Establish and Challenge open after the peer review deadlines (4 February and 4 March at 23\:59 Helsinki time).
+Compare opens after the team deadline (22 March at 23\:59).
+Until then, use only the work staff assign you for review.
+
+Try tracing one operation, such as starting a task twice.
+Where does each build prevent a duplicate event?
+You can run checks in an isolated copy with synthetic data.
+Keep the files within the course.
+Don’t upload them to an AI service or copy another team’s implementation, tests or configuration into your build.
+Credit ideas you use in your [evidence index](/project/procedures/#submit-one-evidence-bundle-per-phase).
+Browsing is optional and earns no extra points.
+
+In **Start here**, each student can give separate permission for the assigned review exchange and for class browsing.
+Staff share a file only with permission from all its authors.
+Declining or leaving a question unanswered has no effect on marks or access to shared examples.
+Staff arrange alternative review material when needed.
+Contact staff privately to change your choices.
+Files already downloaded cannot be recalled.
+Portfolios, grades and individual feedback stay private.
+
 ### What should we present on Zoom?
 
 Find your Zoom link, room and speaking order in MyCourses.
@@ -172,6 +218,13 @@ You don’t need to pay for access.
 Contact staff privately in MyCourses if the outage blocks your work or threatens a deadline.
 
 ## Late submissions
+
+You can submit late until **the same Helsinki time seven calendar days after your deadline**.
+If staff approve an extension, count from your new deadline.
+Without an extension, the Compare cutoffs are **29 March at 23\:59** for the team submission and **31 March at 23\:59** for the private portfolio.
+
+If you miss a source freeze, contact staff privately in MyCourses right away to arrange your first submission.
+The late window does not let you replace a frozen archive or move your other deadlines.
 
 Each late hand-in costs **2 course points per started 24 hours**, up to **6 points per student per phase** across the hand-ins due that phase.
 A late team submission affects everyone on the team.

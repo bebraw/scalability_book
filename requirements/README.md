@@ -78,6 +78,9 @@ They explain the learning question in the existing decision log and account for 
 The application requirements, shared workload and scoring rules stay the same.
 Edition `2026-12-v19` lets teams select their own deployment host without instructor approval.
 The deployed baseline rerun, interpretation and scoring rules stay the same.
+Edition `2026-12-v20` allows documented benchmark timeout changes and pairs after allocation or withdrawal without prior approval.
+An initial solo approval carries forward for the same student.
+Independent review arrangements remain phase-specific.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

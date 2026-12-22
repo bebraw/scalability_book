@@ -81,6 +81,9 @@ test.describe("project specification", () => {
     await expect(page.locator("article")).toContainText(
       "one team submission by 23:59",
     );
+    await expect(page.locator("#late-submissions + p")).toContainText(
+      "29 March at 23:59 for the team submission and 31 March at 23:59 for the private portfolio",
+    );
     await expect(rows.nth(2).getByRole("cell").last()).toHaveText("None");
     await expect(page.locator("article")).toContainText("for a TA to inspect");
     await expect(rows.nth(3).getByRole("cell").last()).toHaveText(

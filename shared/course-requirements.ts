@@ -9,7 +9,7 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v19";
+export const requirementVersion = "2026-12-v20";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -680,28 +680,37 @@ const flexibleStack = {
     ),
   },
 } as const;
+const flexibleHosting = {
+  ...flexibleStack,
+  phases: {
+    ...flexibleStack.phases,
+    compare: flexibleStack.phases.compare.map((item) =>
+      item.id === "c-deployment"
+        ? {
+            ...item,
+            detail:
+              "Deploy the selected post-experiment revision outside your development process on a host your team chooses. Rerun the shared baseline and report configuration, operation, local/deployed differences, first constraint and limits.",
+          }
+        : item,
+    ),
+  },
+} as const;
 export const requirementEditions = {
   ...archivedEditions,
   "2026-12-v16": checkedComparison,
   "2026-12-v17": checkedComparison,
   "2026-12-v18": flexibleStack,
+  "2026-12-v19": flexibleHosting,
   [requirementVersion]: {
-    ...flexibleStack,
-    phases: {
-      ...flexibleStack.phases,
-      compare: flexibleStack.phases.compare.map((item) =>
-        item.id === "c-deployment"
-          ? {
-              ...item,
-              detail:
-                "Deploy the selected post-experiment revision outside your development process on a host your team chooses. Rerun the shared baseline and report configuration, operation, local/deployed differences, first constraint and limits.",
-            }
-          : item,
-      ),
-    },
+    ...flexibleHosting,
+    allowPairs: true,
+    courseWideSoloApproval: true,
   },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;
+export function standardGroupSize(course: RunEdition, size: number) {
+  return size === 3 || (size === 2 && "allowPairs" in requirementsFor(course));
+}
 export function usesPeerReview(course: RunEdition) {
   return "adrReview" in requirementsFor(course);
 }

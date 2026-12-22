@@ -122,14 +122,17 @@ State the actual submission route separately from note-taking tools and the assi
 | Assessment     | Published rubric version, feedback timing, group and individual score breakdowns, lectures with diary entries, project minimum, total and passing-status calculation, and correction history. |
 
 Set up cross-team reviews for Establish and Challenge only.
-In Compare, collect frozen code and final evidence in one team assignment, give the TA access and open class browsing at the deadline.
+In Compare, collect frozen code and final evidence in one team assignment, give the TA access and open class browsing after the deadline.
+For spring 2027, collect separate permissions for assigned exchange and enrolled-class browsing.
+Share only files cleared for that audience and supply an alternative when needed. [Student sharing rules](https://scalableweb.dev/project/deadlines/#can-i-study-another-team-s-code)
 Keep the class browsing index focused on technical submissions.
 Give teaching staff access to the private records needed for assessment and each student access to their own results.
 Publish the live and remote participation paths and the completion and correction arrangements for [mandatory individual work](grading.md#mandatory-individual-work).
 Record approved changes to an individual requirement alongside any points adjustment.
 For the [optional Lecture 6 exercise](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation), specify which frozen builds and read-only agent setup are approved after the review closes.
 Teams without access can use their own builds.
-For an approved solo route, publish the phase workload/schedule, instructor discussion arrangements, independent human reviewer and outgoing review arrangements before work begins.
+Approve solo participation once for the course.
+Confirm the workload, schedule, instructor discussion, independent human reviewer and outgoing review arrangements for each phase.
 Announce whether the student will review another group or a frozen reference, along with the access and timing rules.
 Use a frozen reference for Compare.
 Release the assigned source or reference only after the student's implementation is frozen and the review window opens.

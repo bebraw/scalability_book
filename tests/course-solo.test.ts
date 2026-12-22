@@ -18,6 +18,7 @@ import {
 import { soloSupported, type SoloReview } from "../shared/course-solo.ts";
 import {
   updateAdministration,
+  parseGroups,
   administrationRevisions,
 } from "../worker/course-administration.ts";
 
@@ -436,6 +437,27 @@ test("a solo student completes all three phases with independent review, portfol
   );
 });
 
+test("solo approval follows the student across phases only in the new edition", async (t) => {
+  const { config } = await fixture(t);
+  const course = config.value;
+  const original = course.phases.establish.groups[0]!;
+  const request = [{ ...original, id: "later", exception: "" }];
+  assert.equal(
+    parseGroups(request, course, "challenge")[0]?.exception,
+    original.exception,
+  );
+  assert.throws(
+    () =>
+      parseGroups(
+        request,
+        { ...course, requirements: "2026-12-v19" },
+        "challenge",
+      ),
+    /approval/,
+  );
+  course.phases.establish.groups = [{ ...original, members: ["github:999"] }];
+  assert.throws(() => parseGroups(request, course, "challenge"), /approval/);
+});
 test("solo allocation requires explicit approval and a supported edition; frozen routes cannot be rewritten", async (t) => {
   const f = await fixture(t),
     course = f.config.value;

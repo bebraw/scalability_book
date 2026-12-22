@@ -33,6 +33,7 @@ import {
   requirementUrl,
   hasCrossTeamReview,
   requirementsFor,
+  standardGroupSize,
 } from "../../shared/course-requirements.ts";
 
 const labels: Record<AdministrationSection, string> = {
@@ -50,6 +51,13 @@ export function administrationNavigation(current: string) {
 }
 
 export function groupRow(course: Course, group: Group, index: number) {
+  const exceptionLabel = standardGroupSize(course, 2)
+    ? "Instructor group size exception (one or four members)"
+    : "Instructor group size exception (required unless three members)";
+  const soloHelp =
+    "courseWideSoloApproval" in requirementsFor(course)
+      ? "Select one member. Record approval once; later phases reuse it for that student."
+      : "Select one member and record approval below.";
   return `<fieldset class="course-group-row" data-group-row="${index}"><legend>${e(group.id ? groupLabel(group) : "New group")}</legend><p class="course-muted">${e(group.id || "Identifier assigned on save")}</p><input type="hidden" name="id-${index}" value="${e(group.id)}"><input type="hidden" name="proposal-${index}" value="${e(group.proposal || "")}">${input(`name-${index}`, "Group display name (optional)", group.name ?? "", false)}<label class="course-field">Members<select multiple name="members-${index}" size="4">${course.students
     .filter((s) => activeStudent(s) || group.members.includes(s.id))
     .map(
@@ -58,7 +66,7 @@ export function groupRow(course: Course, group: Group, index: number) {
     )
     .join(
       "",
-    )}</select><small>Choose three active members normally; four is the maximum for new allocations. Review withdrawn members before future work; frozen membership is retained.</small></label>${soloSupported(course) ? `<label class="course-field">Course route<select name="route-${index}" aria-label="Course route" aria-describedby="route-help-${index}"><option value="group" ${!group.route ? "selected" : ""}>Group route</option><option value="solo" ${group.route === "solo" ? "selected" : ""}>Approved solo route</option></select><small id="route-help-${index}">Solo keeps all three projects and passing requirements, with independent review and solo assessment equivalents. Select one member and record approval below.</small></label>` : ""}${field(`exception-${index}`, "Instructor group size exception (required unless three members)", group.exception ?? "", 2000)}<button type="button" class="course-quiet" data-remove-group>Remove from this allocation</button></fieldset>`;
+    )}</select><small>Choose three active members normally; four is the maximum for new allocations. Review withdrawn members before future work; frozen membership is retained.</small></label>${soloSupported(course) ? `<label class="course-field">Course route<select name="route-${index}" aria-label="Course route" aria-describedby="route-help-${index}"><option value="group" ${!group.route ? "selected" : ""}>Group route</option><option value="solo" ${group.route === "solo" ? "selected" : ""}>Approved solo route</option></select><small id="route-help-${index}">Solo keeps all three projects and passing requirements, with independent review and solo assessment equivalents. ${soloHelp}</small></label>` : ""}${field(`exception-${index}`, exceptionLabel, group.exception ?? "", 2000)}<button type="button" class="course-quiet" data-remove-group>Remove from this allocation</button></fieldset>`;
 }
 
 export function renderAdministration(

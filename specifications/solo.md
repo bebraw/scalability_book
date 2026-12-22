@@ -6,8 +6,8 @@ What changes is how you challenge your decisions, get independent feedback and a
 
 ## Before you start
 
-Ask your instructor for approval before you begin.
-Approval is recorded for each phase.
+Ask your instructor once before you begin working alone.
+That approval covers the rest of the course, including later phases.
 Agree on a realistic workload, model and hardware access, an independent human reviewer and the build you will review.
 Keep optional work small.
 Confirm any changes to the schedule or assessment arrangements in writing and keep them in your private portfolio.

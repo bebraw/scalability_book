@@ -66,22 +66,28 @@ test("solo allocation, independent reviews, reference audits and portfolios work
   for (const phase of phases) {
     await page.locator(`[data-phase="${phase}"]`).click();
     const groups = page.locator('form[data-form="groups"]');
-    if (phase !== "establish")
+    const approval = "Approved solo route, agreed workload, independent review";
+    if (phase !== "establish") {
       await groups
         .getByRole("button", { name: "Reuse Establish groups", exact: true })
         .click();
-    await groups
-      .getByLabel("Course route", { exact: true })
-      .selectOption("solo");
-    await groups
-      .getByRole("textbox", {
-        name: "Instructor group size exception (required unless three members)",
-        exact: true,
-      })
-      .fill("Approved solo route, agreed workload, independent review");
+      await expect(
+        groups.getByLabel("Course route", { exact: true }),
+      ).toHaveValue("solo");
+      await expect(groups.locator('[name="exception-0"]')).toHaveValue(
+        approval,
+      );
+    } else {
+      await groups
+        .getByLabel("Course route", { exact: true })
+        .selectOption("solo");
+      await groups
+        .getByLabel("Instructor group size exception", { exact: false })
+        .fill(approval);
+    }
     await groups
       .getByLabel("Reason for change", { exact: true })
-      .fill(`Approve ${phase} solo route`);
+      .fill(`Allocate ${phase} using the course-wide solo agreement`);
     await groups
       .getByRole("button", { name: "Save groups", exact: true })
       .click();

@@ -5,6 +5,7 @@ import type {
   FormationPreference,
 } from "../shared/course-formation.ts";
 import { proposalAllocation } from "../shared/course-formation.ts";
+import { standardGroupSize } from "../shared/course-requirements.ts";
 import { administrationRevisions } from "./course-administration.ts";
 import {
   activeStudent,
@@ -88,7 +89,7 @@ export function configureFormation(
       activeGroups(course, phase).every(
         (g) =>
           g.members.length <= 4 &&
-          (g.members.length === 3 || Boolean(g.exception)),
+          (Boolean(g.exception) || standardGroupSize(course, g.members.length)),
       ),
       "Approve and explain every group size exception before publishing.",
     );

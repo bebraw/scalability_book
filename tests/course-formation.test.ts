@@ -126,6 +126,23 @@ async function fixture(t: test.TestContext) {
   }
   return { ...stores, request, good, open, groups, propose, confirm, id };
 }
+test("staff can allocate and publish a trio and two pairs without size exceptions", async (t) => {
+  const f = await fixture(t);
+  await f.open();
+  await f.groups("establish", [
+    { id: "", members: students.slice(0, 3).map((s) => s.id) },
+    { id: "", members: students.slice(3, 5).map((s) => s.id) },
+    { id: "", members: students.slice(5).map((s) => s.id) },
+  ]);
+  await f.open("establish", true);
+  const view = await f.good(`/${f.id}`, undefined, students[6]!);
+  const groups = view.config.value.phases.establish.groups;
+  assert.deepEqual(
+    groups[2].members,
+    students.slice(5).map((s) => s.id),
+  );
+  assert.equal(groups[2].exception, undefined);
+});
 test("partial proposals require every member's confirmation; allocation, publication and four-member exceptions are distinct", async (t) => {
   const f = await fixture(t);
   assert.equal(
@@ -561,7 +578,6 @@ test("withdrawal closes pending invitations and removes allocation requirements 
     {
       ...groups[0],
       members: students.slice(0, 2).map((s) => s.id),
-      exception: "Approve a continuing pair after withdrawal",
     },
     groups[1],
   ]);
@@ -608,7 +624,7 @@ test("withdrawal closes pending invitations and removes allocation requirements 
     400,
   );
 });
-test("later-phase transfers retain frozen ownership and grade history; small continuing groups require an exception", async (t) => {
+test("later-phase transfers to a pair retain frozen ownership and grade history", async (t) => {
   const f = await fixture(t);
   await f.open();
   const roster = students.map((s) => s.id);
@@ -658,7 +674,6 @@ test("later-phase transfers retain frozen ownership and grade history; small con
     {
       ...original[0],
       members: [roster[0], roster[1]],
-      exception: "Approved smaller continuing group after transfer",
     },
     {
       ...original[1],
