@@ -8,6 +8,7 @@
 - [docs/development.md](docs/development.md) owns development commands and verification guidance.
 - [docs/adrs/README.md](docs/adrs/README.md) records lasting decisions and their implementation status.
 - `book/` owns the reading material; `case-studies/` owns supporting examples.
+  Use the [editorial guidelines](docs/editorial-guidelines.md) when writing or reviewing reader-facing prose.
   Follow the publishing and ScholarMark conventions in the development guide.
 - `specifications/` contains student-facing course contracts, not software implementation specs.
   Course behavior and operating instructions live in [docs/course-system.md](docs/course-system.md).
