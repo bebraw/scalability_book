@@ -84,7 +84,7 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
     const groupHelp = map.querySelector<HTMLElement>(
       "[data-concept-group-help]",
     );
-    const explorer = page?.querySelector<HTMLDetailsElement>(
+    const explorer = page?.querySelector<HTMLElement>(
       "[data-concept-explorer]",
     );
     const lookup = page?.querySelector<HTMLFormElement>(
@@ -109,18 +109,19 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
     const labelToggle = labels.closest<HTMLElement>(
       ".concept-map-label-toggle",
     );
-    let presentation = params?.get("view") === "list" ? "list" : "graph";
+    let presentation =
+      explorer?.dataset.initialView === "list" ? "list" : "graph";
     let needsFit = false;
     map
       .querySelector<HTMLElement>("[data-concept-view-switch]")
       ?.removeAttribute("hidden");
     if (graphPanel) {
       graphPanel.setAttribute("role", "tabpanel");
-      graphPanel.setAttribute("aria-labelledby", viewTabs[0]!.id);
+      graphPanel.setAttribute("aria-labelledby", viewTabs[1]!.id);
     }
     if (directory) {
       directory.setAttribute("role", "tabpanel");
-      directory.setAttribute("aria-labelledby", viewTabs[1]!.id);
+      directory.setAttribute("aria-labelledby", viewTabs[0]!.id);
     }
     const graphic = map.querySelector<HTMLElement>(".concept-map-graphic")!;
     const svg = graphic.querySelector<SVGSVGElement>("svg")!;
@@ -286,7 +287,7 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
         });
       }
 
-    function updateContext(size: number) {
+    function updateContext() {
       if (!page || !explorer) return;
       const context = page.querySelector<HTMLElement>(
         "[data-concept-context]",
@@ -339,17 +340,6 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
       link.hidden = !readingTitle;
       link.href = reading?.value || "/concepts/";
       link.textContent = `Continue in ${readingTitle} →`;
-      page.querySelector<HTMLElement>(
-        "[data-concept-explorer-title]",
-      )!.textContent = readingTitle
-        ? "Explore this reading"
-        : context.hidden
-          ? "Explore the whole book"
-          : "Explore these concepts";
-      page.querySelector<HTMLElement>(
-        "[data-concept-explorer-description]",
-      )!.textContent =
-        `${size} concepts${context.hidden ? " and their connections" : " in this view"}`;
     }
     function clearFilters() {
       for (const control of [select, search, reading, group, subgroup])
@@ -620,13 +610,15 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
       const directoryCount = directory?.querySelector<HTMLElement>(
         "[data-concept-directory-count]",
       );
-      if (directoryCount)
+      if (directoryCount) {
+        directoryCount.hidden = visible.size === nodes.length;
         directoryCount.textContent = `${visible.size} of ${nodes.length} topics in this view`;
+      }
       const empty = directory?.querySelector<HTMLElement>(
         "[data-concept-empty]",
       );
       if (empty) empty.hidden = visible.size !== 0;
-      updateContext(visible.size);
+      updateContext();
       bounds = {
         width: layout?.width ?? Number(svg.dataset.width),
         height: layout?.height ?? Number(svg.dataset.height),
@@ -678,14 +670,11 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
       if (complete) {
         const url = new URL(location.href);
         let view = "";
-        if (explorer?.open) {
-          if (presentation === "list") view = location.hash ? "" : "list";
-          else if (
-            location.hash ||
-            !(focus || query || reading?.value || groupName)
-          )
-            view = "all";
-        }
+        const filtered = focus || query || reading?.value || groupName;
+        if (presentation === "list") {
+          if (!location.hash && (filtered || url.searchParams.has("view")))
+            view = "list";
+        } else if (location.hash || !filtered) view = "all";
         for (const [key, value] of [
           ["view", view],
           ["topic", focus],
@@ -737,19 +726,6 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
         presentation = "list";
         clearFilters();
       }
-      explorer.open = Boolean(
-        search?.value ||
-        select?.value ||
-        reading?.value ||
-        group?.value ||
-        params?.get("view") === "all" ||
-        params?.get("view") === "list" ||
-        (target && explorer.contains(target)),
-      );
-      explorer.addEventListener("toggle", () => {
-        if (!explorer.open) clearFilters();
-        update();
-      });
       page!
         .querySelector("[data-concept-all]")
         ?.addEventListener("click", () => {
@@ -761,16 +737,14 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
         });
       lookup?.addEventListener("submit", (event) => {
         event.preventDefault();
-        explorer.open = true;
         update(true);
-        if (explorer.open) explorer.scrollIntoView({ block: "start" });
+        explorer.scrollIntoView({ block: "start" });
       });
       window.addEventListener("hashchange", () => {
         const target = document.getElementById(location.hash.slice(1));
         if (!target || !directory?.contains(target)) return;
         presentation = "list";
         clearFilters();
-        explorer.open = true;
         update();
         const item = target.closest<HTMLDetailsElement>(
           ".concept-directory-item",
@@ -816,14 +790,6 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
     for (const control of [search, reading])
       control?.addEventListener(control === search ? "input" : "change", () => {
         if (select) select.value = "";
-        if (
-          control === search &&
-          explorer &&
-          !explorer.open &&
-          search?.value.trim()
-        ) {
-          explorer.open = true;
-        }
         update();
       });
     group?.addEventListener("change", () => {
@@ -855,7 +821,6 @@ import { bindTopicConnections } from "./concept-topic-connections.ts";
           history.replaceState(history.state, "", url);
         }
       }
-      if (explorer) explorer.open = true;
       update();
     }
     subgroup?.addEventListener("change", () => selectSubgroup(subgroup.value));

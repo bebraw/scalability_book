@@ -35,7 +35,7 @@ test("subcategories share their exact concept subset between Graph, List and a s
   const subgroup = map.locator("[data-concept-subgroup]");
   const control = map.locator("[data-concept-subgroup-control]");
   const reading = map.locator("[data-concept-reading]");
-  const search = page.getByLabel("Find a concept");
+  const search = page.getByLabel("Find a concept", { exact: true });
   const graphIds = () =>
     map
       .locator("[data-concept-node]:not(.is-hidden)")

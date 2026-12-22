@@ -162,29 +162,28 @@ export function renderConceptPage(
   return `<main class="concept-reference" id="content">
   <header class="concept-reference-header">
     <h1>Concept explorer</h1>
-    <form class="concept-lookup" role="search" aria-label="Concept lookup" data-concept-lookup><label for="concept-lookup">Find a concept</label><div><input id="concept-lookup" type="search" placeholder="Name or keyword" data-concept-lookup-input disabled><button type="submit" disabled>Search</button></div></form>
-    <noscript><style>.concept-lookup { display: none; }</style></noscript>
+    <form class="concept-lookup" role="search" aria-label="Concept lookup" data-concept-lookup><label for="concept-lookup">Find a concept</label><div><input id="concept-lookup" type="search" placeholder="Find a concept, e.g. latency" data-concept-lookup-input disabled><button type="submit" disabled>Search</button></div></form>
+    <noscript><style>.concept-lookup, #concept-graph { display: none; }</style></noscript>
   </header>
-  <details class="concept-explorer" id="concept-explorer" data-concept-explorer><summary><span data-concept-explorer-title>Explore the whole book</span><span class="concept-explorer-description" data-concept-explorer-description>${concepts.length} concepts and their connections</span></summary>
+  <div class="concept-explorer" id="concept-explorer" data-concept-explorer>
   <script>{
-    const view = new URLSearchParams(location.search).get("view");
-    if (view === "all" || view === "list") {
-      const explorer = document.currentScript.parentElement;
-      explorer.open = true;
-      explorer.dataset.initialView = view;
-    }
+    const params = new URLSearchParams(location.search);
+    const graph = params.get("view") === "all" || (!params.has("view") &&
+      ["topic", "reading", "theme", "subtopic", "q"].some(key => params.has(key)));
+    document.currentScript.parentElement.dataset.initialView = graph ? "all" : "list";
   }</script>
   <section class="concept-exploration-context" data-concept-context hidden aria-labelledby="concept-context-title"><div class="concept-exploration-heading"><div><p class="concept-context-label" data-concept-context-label></p><h2 id="concept-context-title" tabindex="-1" data-concept-context-title></h2></div><button type="button" data-concept-all>Explore the whole book →</button></div><p class="concept-prediction" data-concept-context-prompt></p><a data-concept-context-reading></a></section>
   <section id="concept-graph" aria-label="Explore concept connections">${renderConceptOverview(overview)}</section>
   <section class="concept-directory" id="concept-directory" aria-labelledby="concept-directory-title">
-    <header class="concept-directory-heading"><div><h2 id="concept-directory-title">Concept list</h2><p data-concept-directory-count>${concepts.length} topics</p></div></header>
+    <h2 class="visually-hidden" id="concept-directory-title">Concept list</h2>
+    <p data-concept-directory-count hidden></p>
     <p class="concept-directory-empty" data-concept-empty hidden>No topics match. Clear the search or reset the view above.</p>
     <ul class="concept-directory-list">${[...concepts]
       .sort((a, b) => a.title.localeCompare(b.title))
       .map(renderConceptSummary)
       .join("\n")}</ul>
   </section>
-  </details>
+  </div>
   <section class="concept-agent" aria-labelledby="concept-agent-guide-title">
     <details><summary id="concept-agent-guide-title">Explore with your own agent</summary>
       <div class="concept-agent-access"><label for="concept-agent-guide-url">Give your agent this guide</label><div class="concept-agent-copy"><input id="concept-agent-guide-url" type="text" inputmode="url" value="${escapeAttribute(guideUrl)}" readonly data-concept-agent-url><button type="button" data-concept-agent-copy hidden>Copy URL</button></div><p class="concept-agent-status" data-concept-agent-status role="status"></p><p class="concept-agent-files"><a href="/concepts/agent-guide.md">Read the guide</a><a href="/concepts/graph.json">Graph as JSON</a><a href="/concepts/graph.md">Graph as Markdown</a></p></div>
@@ -319,7 +318,7 @@ export function renderConceptGraph(
       ? `<div class="concept-map-toolbar">
     <p class="concept-map-status" data-concept-map-status role="status">${items.length} concepts · ${relations.length} connections</p>
     <div class="concept-map-heading-actions">
-      <div class="concept-view-switch" role="tablist" aria-label="Concept view" data-concept-view-switch hidden><button type="button" role="tab" id="${prefix}-view-graph" aria-controls="${prefix}-graph-panel" aria-selected="true" data-concept-view="graph">Graph</button><button type="button" role="tab" id="${prefix}-view-list" aria-controls="concept-directory" aria-selected="false" tabindex="-1" data-concept-view="list">List</button></div>
+      <div class="concept-view-switch" role="tablist" aria-label="Concept view" data-concept-view-switch hidden><button type="button" role="tab" id="${prefix}-view-list" aria-controls="concept-directory" aria-selected="true" data-concept-view="list">List</button><button type="button" role="tab" id="${prefix}-view-graph" aria-controls="${prefix}-graph-panel" aria-selected="false" tabindex="-1" data-concept-view="graph">Graph</button></div>
       <button type="button" data-concept-map-tools aria-controls="${prefix}-filters" aria-expanded="false" hidden>Filters</button>
       <button type="button" data-concept-expand aria-pressed="false" aria-controls="${prefix}-graphic" title="Expand graph" hidden><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path class="expand-icon" d="M9 2h5v5M14 2 9 7M7 14H2V9M2 14l5-5"/><path class="restore-icon" d="M14 7H9V2M9 7l5-5M2 9h5v5M7 9l-5 5"/></svg><span>Expand graph</span></button>
       <div class="concept-map-navigation" role="group" aria-label="Graph navigation" data-concept-navigation hidden>

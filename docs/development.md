@@ -479,7 +479,10 @@ Keep required course evidence outside the disclosure, naming the existing hand-i
 When a demo slider changes, keep the track, surrounding controls and following content in place.
 Reserve space for longer values and explanations at the available panel width, allowing text to wrap rather than clipping it.
 The slider check in `tests/e2e/demo-gallery.spec.ts` exercises the shared embeds at phone and desktop widths.
-The concept explorer reserves space for lookup from first paint and opens explicit graph (`?view=all`) and list (`?view=list`) links during parsing.
+The concept explorer opens the searchable list by default and reserves space for lookup from first paint.
+Explicit graph (`?view=all`) and list (`?view=list`) links select the initial view during parsing.
+Existing filtered links without a view open the graph.
+Without JavaScript, the list still opens each definition inline.
 If a reader selects a prediction before the simulator script loads, the run button becomes available at startup without a second selection.
 It features the first case study listed in `site.config.jsonc` and links to the complete collection at `/case-studies/`.
 When a published page moves into a chapter, [reading redirects](../shared/reading-redirects.ts) take readers from the old URL to the relevant passage in both the local development server and the deployed Worker.

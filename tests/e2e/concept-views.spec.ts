@@ -12,7 +12,7 @@ test("graph and list share one search, filters, and a persistent camera", async 
   const directory = page.locator(".concept-directory");
   const graph = page.getByRole("tab", { name: "Graph", exact: true });
   const list = page.getByRole("tab", { name: "List", exact: true });
-  const search = page.getByLabel("Find a concept");
+  const search = page.getByLabel("Find a concept", { exact: true });
   const reading = map.getByRole("combobox", { name: "Reading", exact: true });
   const group = map.getByRole("combobox", { name: "Topic group", exact: true });
   await expect(page.getByRole("searchbox")).toHaveCount(1);
@@ -156,10 +156,10 @@ test("graph and list share one search, filters, and a persistent camera", async 
   await page.reload();
   await expect(list).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("searchbox")).toHaveCount(1);
-  await list.press("Home");
+  await list.press("End");
   await expect(graph).toBeFocused();
   await expect(graph).toHaveAttribute("aria-selected", "true");
-  await graph.press("End");
+  await graph.press("Home");
   await expect(list).toBeFocused();
   expect(
     (await new AxeBuilder({ page }).include(".concept-reference").analyze())
@@ -175,7 +175,9 @@ test("concept fragments reveal the list and retain a usable reference", async ({
   const graph = page.getByRole("tab", { name: "Graph", exact: true });
   await expect(list).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#queue")).toBeVisible();
-  await expect(page.getByLabel("Find a concept")).toHaveValue("");
+  await expect(page.getByLabel("Find a concept", { exact: true })).toHaveValue(
+    "",
+  );
   await graph.click();
   await page.reload();
   await expect(graph).toHaveAttribute("aria-selected", "true");
@@ -215,7 +217,9 @@ test("shared search and view switching remain usable on mobile", async ({
   await selectBookTheme(page, "dark");
   const list = page.getByRole("tab", { name: "List", exact: true });
   const graph = page.getByRole("tab", { name: "Graph", exact: true });
-  await expect(page.getByLabel("Find a concept")).toHaveValue("retry");
+  await expect(page.getByLabel("Find a concept", { exact: true })).toHaveValue(
+    "retry",
+  );
   await expect(page.locator("[data-concept-result]:visible")).toHaveCount(1);
   await page.locator("[data-concept-select=retry]").click();
   const pane = page.getByRole("dialog", { name: "Retry policy", exact: true });
@@ -234,7 +238,9 @@ test("shared search and view switching remain usable on mobile", async ({
   await expect(
     page.locator("#concept-graph [data-concept-node]:visible"),
   ).toHaveCount(1);
-  await expect(page.getByLabel("Find a concept")).toHaveValue("retry");
+  await expect(page.getByLabel("Find a concept", { exact: true })).toHaveValue(
+    "retry",
+  );
   await page.screenshot({
     path: test.info().outputPath("concept-graph-mobile.png"),
   });

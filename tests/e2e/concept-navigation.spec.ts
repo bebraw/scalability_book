@@ -118,7 +118,6 @@ test("the Coding agent card and agent guide retain distinct accessible names wit
   try {
     const page = await context.newPage();
     await page.goto("/concepts/");
-    await page.locator("#concept-explorer > summary").click();
     await page.locator('[data-concept-select="agent"]').click();
     const card = page.locator('[data-concept-card="agent"]');
     await expect(card).toBeVisible();
@@ -420,7 +419,7 @@ test("the lookup and requested graph occupy their final positions before initial
     await page.goto("/concepts/?view=all", { waitUntil: "commit" });
     await expect(lookup).toBeVisible();
     await expect(lookup).toBeDisabled();
-    await expect(explorer).toHaveJSProperty("open", true);
+    await expect(explorer).toBeVisible();
     await expect(graphic).toBeInViewport();
     before = await graphic.boundingBox();
   } finally {

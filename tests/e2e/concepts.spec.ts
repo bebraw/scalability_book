@@ -6,7 +6,7 @@ import { concepts } from "../../shared/concepts.ts";
 import { conceptRelationships } from "../../shared/concept-relationships.ts";
 import type { LearningResource } from "../../shared/learning-resources.ts";
 
-test("the entry page offers lookup with the explorer and agent guide closed", async ({
+test("the entry page searches the list first and shares results with the graph", async ({
   page,
 }) => {
   await page.goto("/concepts/");
@@ -22,9 +22,14 @@ test("the entry page offers lookup with the explorer and agent guide closed", as
     agentGuide.getByLabel("Give your agent this guide"),
   ).toBeHidden();
   await expect(page.locator("[data-concept-question]")).toHaveCount(0);
-  await expect(explorer).not.toHaveAttribute("open", "");
+  await expect(page.getByRole("tab", { name: "List" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await expect(page.locator("[data-concept-node]:visible")).toHaveCount(0);
-  await expect(page.locator("[data-concept-result]:visible")).toHaveCount(0);
+  await expect(page.locator("[data-concept-result]:visible")).toHaveCount(
+    concepts.length,
+  );
   expect((await explorer.boundingBox())!.y).toBeLessThan(
     (await agentGuide.boundingBox())!.y,
   );
@@ -34,7 +39,7 @@ test("the entry page offers lookup with the explorer and agent guide closed", as
   ).toEqual([]);
   await page.screenshot({
     path: test.info().outputPath("concept-entry-desktop.png"),
-    fullPage: true,
+    fullPage: false,
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await selectBookTheme(page, "dark");
@@ -49,10 +54,14 @@ test("the entry page offers lookup with the explorer and agent guide closed", as
   ).toEqual([]);
   await page.screenshot({
     path: test.info().outputPath("concept-entry-mobile.png"),
-    fullPage: true,
+    fullPage: false,
   });
   const lookup = page.getByRole("search", { name: "Concept lookup" });
   await lookup.getByLabel("Find a concept").fill("retry");
+  await expect(page.locator("[data-concept-result]:visible")).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator("[data-concept-result]:visible")).toHaveCount(1);
+  await page.getByRole("tab", { name: "Graph" }).click();
   await expect(
     page.locator("#concept-graph [data-concept-node]:visible"),
   ).toHaveCount(1);
@@ -75,11 +84,6 @@ test("the entry page offers lookup with the explorer and agent guide closed", as
   ).toContainText("No topics match");
   await lookup.getByLabel("Find a concept").fill("");
   const topics = explorer.getByRole("button", { name: /^Zoom to / });
-  await expect(topics).toHaveCount(4);
-  await expect(page).toHaveURL(/view=all/);
-  await explorer.locator(":scope > summary").click();
-  await expect(page).toHaveURL(/\/concepts\/$/);
-  await explorer.locator(":scope > summary").click();
   await expect(topics).toHaveCount(4);
   await expect(page).toHaveURL(/view=all/);
   await page.reload();
@@ -1222,9 +1226,9 @@ test("the compact directory opens concepts without losing the browsing position"
   expect(
     await page.evaluate(() => document.documentElement.scrollHeight),
   ).toBeLessThan(8000);
-  await expect(directory.locator("[data-concept-directory-count]")).toHaveText(
-    `${concepts.length} of ${concepts.length} topics in this view`,
-  );
+  await expect(
+    directory.locator("[data-concept-directory-count]"),
+  ).toBeHidden();
   const summary = directory.locator('[data-concept-select="queue"]');
   await summary.scrollIntoViewIfNeeded();
   await summary.focus();
@@ -1328,7 +1332,7 @@ test("the complete map supports discovery, filtering, zoom, and shared views", a
     name: "Find a concept",
     exact: true,
   });
-  await lookup.fill("change probe");
+  await lookup.fill("maintenance costs");
   await expect(map.locator("[data-concept-node]:visible")).toHaveCount(1);
   await assertDirectoryMatches();
   await map
@@ -1342,7 +1346,7 @@ test("the complete map supports discovery, filtering, zoom, and shared views", a
     exact: true,
   });
   await expect(assessmentPane.locator("[data-concept-usage]")).toContainText(
-    "this course's task-based maintainability assessment protocol",
+    "The result applies to that task under the conditions you observed.",
   );
   expect(
     await assessmentPane.evaluate((element) => {
