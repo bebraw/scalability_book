@@ -307,6 +307,22 @@ Updating the count in the same transaction makes writers compete for the same co
 Updating it later lets the dashboard lag behind.
 How would you rebuild the count and check it against the history after a worker failed?
 
+### Scaling code intelligence
+
+The [tracker’s code graph](/chapters/agent-fleets/#should-agents-share-their-understanding-of-the-codebase) works much like the dashboard count.
+Instead of tracing calls through the source on every query, an indexer does that work ahead of time.
+Ten developers with separate local indexes might repeat the same work ten times.
+Publishing one graph for a common revision saves repeated indexing but adds a network request for each remote lookup and gives the team a shared service to maintain.
+
+Suppose the team merges the bulk action at `10:00` and the next successful graph update finishes at `10:05`.
+At `10:02` a reviewer asks for every caller of the completion rule.
+Could a strongly consistent read from Spanner still miss the bulk action?
+
+The database can return the latest committed graph even while the indexer is two minutes behind the source repository.
+Compare the indexed commit with the revision under review.
+If they differ, inspect the intervening changes or rebuild the index for that revision.
+If they match, what evidence would distinguish a call the indexer failed to recognize from one that never existed?
+
 ### Do you need another copy or a smaller share?
 
 **Replication** keeps copies of the same data.

@@ -10,6 +10,9 @@ Help students decide when another agent contributes enough to justify the work o
 2. Contrast two independent sessions in sequence with one agent playing several roles.
    Let students identify who coordinates the work and who enforces limits.
 3. Decide what to share with an independent reviewer.
+   For the code graph example, show the original caller list, then reveal the bulk action in the diff.
+   Ask students to predict the result of querying the unchanged index again before checking the new call in the source.
+   Reuse the saved list to simulate a delayed publication without provisioning Spanner.
    Compare model assignments separately from delegation and consider spending extra requests on planning.
 4. Work through the fixed-work estimate before adding coordination costs.
    The five minutes per extra agent are hypothetical.

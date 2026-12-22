@@ -170,6 +170,34 @@ Share discoveries that change what the next worker needs to do.
 For an independent review, let the reviewer predict the outcome before sharing the implementer’s explanation.
 Even agents in separate sessions can repeat the same mistake if both rely on an incomplete specification.
 
+### Should agents share their understanding of the codebase?
+
+Which parts of the tracker could break if you change the rule for completing a task?
+Each agent could search the files and trace calls back from the function that enforces the rule.
+A _code graph_ records relationships such as “this handler calls that function” so several agents can reuse the work.
+
+[CodeGraph](https://github.com/colbymchenry/codegraph) builds a local SQLite index and watches the checkout for edits.
+[SpannerCG](https://github.com/cloudspannerecosystem/spannercg), derived from CodeGraph, lets a team publish a graph to Google Cloud Spanner and query it even without a local checkout.
+
+Suppose the published graph shows one caller, the handler for the **Complete** button.
+Your branch adds a bulk action that calls the same function.
+Two agents consult the published graph and agree that only the button needs testing.
+What would you ask the reviewer to check before accepting that conclusion?
+
+:::details[Optional experiment — Trace a change in your tracker]
+
+Pick a transition rule and trace its callers yourself.
+In two fresh sessions, give the same model the same revision and ask which actions depend on the rule and where each calls it.
+Allow ordinary file searches in both sessions and give only one access to a local CodeGraph index.
+Check the tool logs to see what each agent actually used.
+
+Verify each claimed call against the source and look for callers either agent missed.
+Compare elapsed time and [tokens processed](/chapters/benchmarking/#what-did-the-agent-know-at-the-start), recording index construction time separately.
+How many times would you expect to reuse the index before the next change?
+:::
+
+Once agents work in separate checkouts, [scaling code intelligence](/chapters/scaling/#scaling-code-intelligence) raises another question: which revision can they safely share?
+
 ### Field note — Which model should I use?
 
 I tend to use the strongest model available to me because it fits my budget.

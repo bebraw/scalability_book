@@ -284,6 +284,12 @@ Neither figure tells you how many input tokens the model processed.
 Look for separate input and output counts for each request, including retries.
 For example, [Ollama’s generation API](https://docs.ollama.com/api/generate) reports `prompt_eval_count` and `eval_count` separately from the time spent generating the response.
 If a retry has no usage record, how would you describe the total you can verify?
+
+Can an agent process fewer tokens and still have less room for your next question?
+[CodeGraph’s authors](https://github.com/colbymchenry/codegraph#benchmark-results) report that agents using a prebuilt index of code relationships processed fewer tokens on average across seven repositories.
+In a separate measurement over several turns, more retrieved material remained in the context window at the end.
+One lookup can replace many searches and leave a long extract in the conversation.
+Which measurement would you use to estimate the bill, and which to decide whether the next file will fit?
 :::
 
 ### What did nearly 2,500 merges deliver?
