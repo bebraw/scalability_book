@@ -1,6 +1,7 @@
 # ADR-072: Narrow the supplementary reading
 
 **Status:** Implemented
+The placement of Webernetes was superseded by [ADR-091](ADR-091-consolidate-supplementary-readings.md).
 The decision to retain published appendix letters was superseded by [ADR-073](ADR-073-letter-appendices-in-reading-order.md).
 
 **Date:** 2026-12-03
@@ -40,5 +41,5 @@ Several signed-off project introductions link to the former security appendix’
 A [short guide at the published URL](../../agent-security-reading.md) keeps those links and saved debugger bookmarks usable.
 Rendered introductions use the guide’s current name.
 Downloadable requirement editions retain their original wording.
-The [Webernetes case](../../../case-studies/webernetes.md) connects readiness to the Chapter 8 lab.
+The [historical Webernetes case](https://github.com/bebraw/scalability_book/blob/ac58665/case-studies/webernetes.md) connected readiness to the Chapter 8 lab.
 The [publication configuration](../../../site.config.jsonc) and [PDF contents](../../../scripts/build-pdf.ts) select the readings for the two editions.

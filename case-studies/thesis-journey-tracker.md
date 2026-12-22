@@ -91,7 +91,7 @@ Can an advisor assigned only to another thesis open it too?
 
 ## What Thesis Journey Tracker teaches
 
-In Slideotter and Kirjolab, building a feature often helped me discover what the product should become.
+In Kirjolab, building a feature often helped me discover what the product should become.
 With the tracker I already had a decision waiting at the end of each meeting.
 Recording the next date answered my question.
 Taking responsibility for sending invitations and keeping calendars in sync would add another system to operate.

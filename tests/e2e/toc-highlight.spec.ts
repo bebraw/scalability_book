@@ -165,7 +165,7 @@ test("a phone reader can use the outline and leave a case from inside the articl
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/case-studies/slideotter/#what-slideotter-teaches");
+  await page.goto("/case-studies/kirjolab/#what-i-would-do-differently");
   const navigation = page.getByRole("complementary", {
     name: "Case study navigation",
   });
@@ -177,7 +177,7 @@ test("a phone reader can use the outline and leave a case from inside the articl
   await expect(toggle).toBeFocused();
   await toggle.press("Enter");
   await section.press("Enter");
-  await expect(page).toHaveURL("/case-studies/slideotter/#case-at-a-glance");
+  await expect(page).toHaveURL("/case-studies/kirjolab/#case-at-a-glance");
   await expect(page.locator("h2:target")).toBeFocused();
   await expectUncoveredHeading(page.locator("h2:target"));
   await toggle.click();
@@ -241,7 +241,7 @@ test.describe("optional prose exercises", () => {
       await expect(bodyLink).toBeHidden();
       const outline = page.locator(".local-toc");
       await expect(
-        outline.locator('a[href="#caching-coordinates-controlled-copies"]'),
+        outline.locator('a[href="#when-can-we-reuse-previous-work"]'),
       ).toHaveCount(1);
       await expect(outline.locator(`a[href="#${cacheId}"]`)).toHaveCount(0);
 

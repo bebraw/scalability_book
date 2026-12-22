@@ -355,7 +355,7 @@ test.describe("book reading layout", () => {
     expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
   });
 
-  test("lists appendices A through E in reading order across three columns", async ({
+  test("lists appendices A through D in reading order across three columns", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
@@ -369,7 +369,6 @@ test.describe("book reading layout", () => {
       ["Appendix B", "/appendices/advanced-web-boundaries/"],
       ["Appendix C", "/appendices/scalability-models/"],
       ["Appendix D", "/appendices/durable-workflows/"],
-      ["Appendix E", "/appendices/observability/"],
     ] as const;
     await expect(cards).toHaveCount(appendices.length);
     for (const [index, [label, url]] of appendices.entries()) {
@@ -387,7 +386,7 @@ test.describe("book reading layout", () => {
       return [...rows.values()];
     });
 
-    expect(rowCounts).toEqual([3, 2]);
+    expect(rowCounts).toEqual([3, 1]);
   });
 
   test("renders scientific citations and the chapter bibliography", async ({

@@ -284,12 +284,9 @@ Deciding where to split it meant understanding which parts needed to change toge
 
 ::label[field-note-a-boundary-discovered-across-projects]
 
-Agents helped me expand Slideotter before its product and backend responsibilities had settled.
-When Kirjolab also needed to read research papers, the two projects had a reason to share code.
-Slideotter now uses Kirjolab’s paper-import package to read a paper and keeps the author’s decision about what belongs in the talk.
-Sharing a library settled who maintains the import code.
-Sharing a researcher’s annotations across a manuscript and a presentation would require a further decision about who stores the annotations and which revision each author approved.
-The [Kirjolab case study](/case-studies/kirjolab/#what-i-would-do-differently) follows that distinction.
+A manuscript editor and a presentation tool can use the same code to read a paper.
+If an author corrects a source annotation in the editor, should an existing presentation change too?
+The [Kirjolab case study](/case-studies/kirjolab/#what-i-would-do-differently) explores the difference between sharing a parser and sharing the records it produces.
 
 For an optional investigation, try a static analysis tool on one of your implementations.
 Pick a finding and describe a change it might make difficult.

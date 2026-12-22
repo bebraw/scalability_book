@@ -10,6 +10,18 @@ test("retired reading bookmarks land on the relevant chapter passage", async ({
 }) => {
   for (const [bookmark, passage] of [
     [
+      "/case-studies/slideotter/#what-slideotter-teaches",
+      "/case-studies/kirjolab/#shared-paper-import",
+    ],
+    [
+      "/case-studies/webernetes/",
+      "/chapters/scaling/#shared-tests-created-a-behavioral-contrast",
+    ],
+    [
+      "/appendices/observability/index.html",
+      "/chapters/reality/#simulated-opentelemetry-trace-lab",
+    ],
+    [
       "/case-studies/temper/",
       "/chapters/scalable-development/#temper-scheduler",
     ],

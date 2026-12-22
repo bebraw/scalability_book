@@ -1,5 +1,14 @@
 const movedPages = new Map([
   ["/project/introduction", "/project/"],
+  ["/case-studies/slideotter", "/case-studies/kirjolab/#shared-paper-import"],
+  [
+    "/case-studies/webernetes",
+    "/chapters/scaling/#shared-tests-created-a-behavioral-contrast",
+  ],
+  [
+    "/appendices/observability",
+    "/chapters/reality/#simulated-opentelemetry-trace-lab",
+  ],
   ["/case-studies/temper", "/chapters/scalable-development/#temper-scheduler"],
   [
     "/case-studies/modern-web-guidance",

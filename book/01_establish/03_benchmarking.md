@@ -496,7 +496,7 @@ The evidence a system emits is called _telemetry_.
 Metrics can show when a slowdown began and how many requests it affected.
 A trace connects the steps of one request and shows where it spent its time.
 Logs can explain what happened at a particular step, such as a failed write that triggered a retry.
-[Appendix E](/appendices/observability/#simulated-opentelemetry-trace-lab) lets you inspect such a request.
+[Chapter 6’s trace lab](/chapters/reality/#simulated-opentelemetry-trace-lab) lets you inspect such a request.
 
 ### Field note — How I investigate performance
 
@@ -508,7 +508,7 @@ Has the operation been getting slower for weeks, or did the time jump after yest
 I [estimated](/chapters/scalable-development/#field-note-i-no-longer-write-code) that the build of this book had become a couple of times faster.
 What I notice as an author is how soon I can see the result of an edit.
 A clean build and a local rebuild can do quite different amounts of work.
-For example, [a local rebuild can reuse preview images](/appendices/observability/#field-note-how-much-of-the-build-could-we-skip) for pages I haven’t changed.
+For example, [a local rebuild can reuse preview images](/chapters/scaling/#where-did-the-time-go) for pages I haven’t changed.
 
 To check my estimate, I’d make the same edit to the same book with each version of the build tools.
 I’d start with a built site in both cases and stop the clock when I could see the edit in the browser.

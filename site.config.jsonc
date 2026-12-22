@@ -26,7 +26,6 @@
     "book/04_appendices/B_advanced_web_boundaries.md",
     "book/04_appendices/C_scalability_models.md",
     "book/04_appendices/D_durable_workflows.md",
-    "book/04_appendices/E_observability.md",
   ],
 
   // Optional guides retain their published reading URLs and feedback identifiers.
@@ -42,12 +41,6 @@
   // Each source is published below /case-studies/{slug}/.
   "caseStudies": [
     {
-      "file": "case-studies/slideotter.md",
-      "slug": "slideotter",
-      "repositoryUrl": "https://github.com/bebraw/slideotter",
-      "summary": "A slide can fit the page and still miss the speaker’s point. Slideotter’s paper-to-talk workflow gives the author a way to review both.",
-    },
-    {
       "file": "case-studies/thesis-journey-tracker.md",
       "slug": "thesis-journey-tracker",
       "repositoryUrl": "https://github.com/bebraw/thesis-journey-tracker",
@@ -58,12 +51,6 @@
       "slug": "kirjolab",
       "repositoryUrl": "https://github.com/bebraw/kirjolab",
       "summary": "The editor passed its tests while one file grew to 12,495 lines. How could a contributor find the code responsible for a manuscript edit?",
-    },
-    {
-      "file": "case-studies/webernetes.md",
-      "slug": "webernetes",
-      "repositoryUrl": "https://github.com/ngrok/webernetes",
-      "summary": "A pod is running. Is it ready to serve requests? Try the browser lab and see how its author checked the simulator against a real Kubernetes cluster.",
     },
   ],
 
@@ -113,7 +100,6 @@
         "book/04_appendices/B_advanced_web_boundaries.md",
         "book/04_appendices/C_scalability_models.md",
         "book/04_appendices/D_durable_workflows.md",
-        "book/04_appendices/E_observability.md",
       ],
     },
   ],

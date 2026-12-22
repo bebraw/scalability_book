@@ -75,8 +75,8 @@ test("derives stable card paths and context labels from public routes", () => {
     "/assets/og/chapters--introduction.png",
   );
   assert.equal(
-    getOpenGraphImagePath("/case-studies/slideotter/"),
-    "/assets/og/case-studies--slideotter.png",
+    getOpenGraphImagePath("/case-studies/kirjolab/"),
+    "/assets/og/case-studies--kirjolab.png",
   );
   assert.equal(
     getOpenGraphLabel("/appendices/scalability-models/"),

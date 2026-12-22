@@ -517,7 +517,7 @@ Can the agent still finish the right task without new instructions?
 The form may already be out of date by the time the agent submits it.
 The server must still check permission and the current state.
 An authorized agent can also make many more requests than a person clicking through the same feed.
-[Appendix B](/appendices/advanced-web-boundaries/#automated-consumers-change-demand-and-exposure) examines quotas and crawler policy.
+[Appendix B](/appendices/advanced-web-boundaries/#automated-consumers-change-demand-and-exposure) explores how a shared address can affect a request quota.
 ::label[automated-consumers-change-demand-and-exposure]
 
 ### Field note — Designing architecture for agents

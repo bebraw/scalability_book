@@ -78,11 +78,11 @@ Manuscripts, claims, and review decisions stayed with Kirjolab.
 By the November snapshot, an upload through the new service and one through the existing library route called the same PDF intake operation.
 Both used the existing library and storage, so adding a client interface did not require copying every researcher's files or reconciling competing writes. [Research Corpus decision](https://github.com/bebraw/kirjolab/blob/403cd8109529822d20b481b639afe499099425a3/docs/adrs/implemented/ADR-227-extract-research-corpus-service.md) · [PDF intake implementation](https://github.com/bebraw/kirjolab/blob/403cd8109529822d20b481b639afe499099425a3/src/library-pdf-ingest.ts)
 
-[Slideotter](/case-studies/slideotter/) found a smaller piece it could reuse.
-It uses Kirjolab's paper-import package to inspect a LaTeX archive or extract text from a PDF, lets the presenter review the import, and saves confirmed material with the presentation.
-Sharing the parser leaves a correction to a PDF annotation in Kirjolab.
-To flag the correction in a deck already saved in Slideotter, the studio would need a way to follow that source revision.
-Each product still keeps its own project records, and a live corpus shared between them remains a proposal. [Slideotter's import adapter](https://github.com/bebraw/slideotter/blob/6845b401eaa3f30861c771839a7e2bb2aca69bc5/studio/server/services/paper-import/kirjolab-adapter.ts) · [Paper-import decision](https://github.com/bebraw/slideotter/blob/6845b401eaa3f30861c771839a7e2bb2aca69bc5/docs/adr/implemented/0064-reviewed-latex-and-pdf-paper-import.md)
+[Slideotter’s import adapter](https://github.com/bebraw/slideotter/blob/6845b401eaa3f30861c771839a7e2bb2aca69bc5/studio/server/services/paper-import/kirjolab-adapter.ts) uses Kirjolab’s parser to turn a paper into material for a presentation.
+Each product keeps its own records.
+For a saved deck to flag an annotation corrected in Kirjolab, it would need to track the source revision.
+The shared corpus in the diagram remains a proposal.
+::label[shared-paper-import]
 
 If I were starting again, I would rehearse one likely change before adding the next capability.
 Suppose a PDF arrives in a new edition.

@@ -29,7 +29,6 @@ An agent can implement a feature, leaving the developer to decide what it should
 An agent can also be a user of that feature, reaching it through a browser, an API, or a tool.
 
 While developing this book, I built projects whose complexity would previously have kept me from attempting them.
-With [Slideotter](/case-studies/slideotter/), I could generate and export slide decks before I knew which authoring workflow was worth pursuing.
 In [Kirjolab](/case-studies/kirjolab/), tests could tell me whether the editor worked.
 They gave me less help deciding where the next change belonged.
 With [Thesis Journey Tracker](/case-studies/thesis-journey-tracker/), I kept the scope small enough to put a tool to work in my own thesis supervision.
@@ -85,7 +84,7 @@ What should you report if throughput is still rising at the last worker count yo
 The main chapters provide the shortest path through the argument.
 Let your current task or question guide deeper exploration through the [concept graph](/concepts/) and [curated starting points](/explore/).
 Each starting point has a URL you can give directly to your agent, with a scenario to investigate one question at a time; you can also work through it yourself.
-The [appendices](/parts/appendices/) preserve deeper evaluation methods, implementation details, security controls, and formal models for readers who need them.
+The [appendices](/parts/appendices/) cover reproducible experiments, application boundaries, formal models and durable workflows.
 
 ## One application, three development systems
 

@@ -193,7 +193,7 @@ export const conceptPages: ConceptPage[] = [
   },
   {
     url: "/appendices/reproducible-environments/",
-    title: "A · Reproducible environments",
+    title: "A · Reproducible experiments",
     concepts: [
       "reproducible-environment",
       "harness",
@@ -205,7 +205,7 @@ export const conceptPages: ConceptPage[] = [
   },
   {
     url: "/appendices/advanced-web-boundaries/",
-    title: "B · Advanced web boundaries",
+    title: "B · State, contracts and failure boundaries",
     concepts: [
       "contract",
       "state-authority",
@@ -242,11 +242,6 @@ export const conceptPages: ConceptPage[] = [
       "state-authority",
       "transaction",
     ],
-  },
-  {
-    url: "/appendices/observability/",
-    title: "E · Observability and request tracing",
-    concepts: ["observability", "latency", "measurement-boundary", "retry"],
   },
   {
     url: "/parts/establish/",
@@ -301,17 +296,6 @@ export const conceptPages: ConceptPage[] = [
     ],
   },
   {
-    url: "/case-studies/slideotter/",
-    title: "Case · Slideotter",
-    concepts: [
-      "harness",
-      "state-authority",
-      "acceptance-criteria",
-      "decision-log",
-      "trade-off",
-    ],
-  },
-  {
     url: "/case-studies/thesis-journey-tracker/",
     title: "Case · Thesis Journey Tracker",
     concepts: [
@@ -335,17 +319,6 @@ export const conceptPages: ConceptPage[] = [
       "contract",
       "trade-off",
       "decision-log",
-      "feedback-loop",
-    ],
-  },
-  {
-    url: "/case-studies/webernetes/",
-    title: "Case · Webernetes",
-    concepts: [
-      "contract",
-      "acceptance-criteria",
-      "harness",
-      "eval",
       "feedback-loop",
     ],
   },

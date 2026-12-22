@@ -410,6 +410,51 @@ If arrivals outnumber completions, check whether the backlog keeps growing under
 If the dashboard starts timing when a worker picks up an event, which earlier timestamp would let you check whether the other thirteen seconds went into waiting?
 The [scaling response guide](/chapters/scaling/#what-can-you-do-about-a-bottleneck) connects the pressure you identify to the operating obligations of each response.
 
+### Simulated OpenTelemetry trace lab
+
+In this optional lab, two people check in at the door.
+The server takes 48 ms to record Request A and 286 ms for Request B.
+Did B spend the extra time waiting for a connection or writing the event?
+
+Each bar in an [OpenTelemetry trace](https://opentelemetry.io/docs/what-is-opentelemetry/) represents a timed operation called a **span**.
+The server span covers the whole request.
+Select **acquire connection** and **store event** in each trace.
+How much of the extra 238 ms do these child spans explain?
+
+{{ import "site/includes/otel-trace-demo.html" }}
+
+**Where did the extra time go?** Acquiring a connection took 5 ms in A and 67 ms in B.
+Storing the event took 24 ms in A and 184 ms in B.
+Together the increases account for 62 + 160 = 222 ms.
+Publishing took 5 ms in A and 8 ms in B, and validation took the same time in both.
+How much of the difference lies outside those spans?
+
+These steps ran one after another.
+When spans overlap, adding their durations counts the overlap twice.
+The parent span already includes the time spent in its children.
+
+B waited for a connection before its own write began.
+To find out whether another request held the last connection, which interval in its trace would you compare with B’s wait?
+To measure the wait at the door, [time the interaction in the browser](/appendices/reproducible-environments/#read-two-durations-from-one-operation).
+
+**Can a successful request contain a failure?** Select Request C.
+What would you miss if you recorded only the HTTP response code?
+
+The first attempt to store the event reports `connection_timeout` after 82 ms.
+The second succeeds in 48 ms, and the server returns `201 Created`.
+To check whether both attempts wrote an event, count all events for the logical check-in ID in that workspace.
+Looking up only the event ID returned on success could miss a duplicate with a different ID.
+
+:::details[Optional exercise — Trace a delay or failed attempt]
+
+Capture a normal trace for one operation in a disposable setup.
+Choose a step to delay or fail once.
+Predict which span will change and what the user will see, then repeat the workload with that fault.
+Use the trace ID and parent span IDs to follow the work.
+Check the stored result independently.
+:::
+::label[trace-a-delay-or-failed-attempt]
+
 ### Investigate an incident evidence packet
 
 The illustrative incident in :ref[table:incident-evidence-packet] concerns a conference check-in service with an authoritative event store and derived dashboard.
@@ -477,7 +522,7 @@ Could both be true?
 Start with read-only access to the relevant evidence.
 Use synthetic IDs in a reproduction, keep personal data and credentials out of prompts and treat text supplied by visitors in logs as untrusted input.
 When you ask an agent to investigate a failure, include the attempts that preceded recovery.
-As the [traces in Appendix E](/appendices/observability/) show, a successful request can hide a failed attempt.
+As [Request C](#simulated-opentelemetry-trace-lab) shows, a successful request can hide a failed attempt.
 ::label[use-runtime-evidence-during-repair]
 
 Check the repair against the user’s original goal.

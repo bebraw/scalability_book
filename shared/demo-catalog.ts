@@ -44,14 +44,14 @@ export const demoCatalog = [
   {
     title: "Browser performance workbench",
     category: "reading",
-    chapter: "Appendix A: Reproducible environments",
+    chapter: "Appendix A: Reproducible experiments",
     include: "site/includes/browser-performance-workbench.html",
     script: "/browser-performance-workbench.js",
   },
   {
     title: "OpenTelemetry trace explorer",
     category: "reading",
-    chapter: "Appendix E: Observability and request tracing",
+    chapter: "Reality",
     include: "site/includes/otel-trace-demo.html",
     script: "/otel-trace-demo.js",
   },
@@ -107,7 +107,7 @@ export const demoCatalog = [
   {
     title: "CAP partition lab",
     category: "advanced",
-    chapter: "Appendix B: Advanced web boundaries",
+    chapter: "Appendix B: State, contracts and failure boundaries",
     include: "site/includes/cap-partition-lab.html",
     script: "/cap-partition-lab.js",
   },

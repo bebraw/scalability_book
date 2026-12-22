@@ -42,14 +42,14 @@ test.describe("case studies", () => {
     await expect(preview.getByRole("link")).toHaveCount(2);
     await expect(
       preview.getByRole("link", {
-        name: /Slideotter – Learning faster than the product converged/,
+        name: /Thesis Journey Tracker – Keeping a supervision dashboard small/,
       }),
-    ).toHaveAttribute("href", "/case-studies/slideotter/");
+    ).toHaveAttribute("href", "/case-studies/thesis-journey-tracker/");
     await expect(
       preview.getByRole("link", { name: "All case studies" }),
     ).toHaveAttribute("href", "/case-studies/");
 
-    await page.goto("/chapters/benchmarking/");
+    await page.goto("/chapters/friction/");
 
     await expect(
       page.getByRole("navigation", { name: "Primary" }).getByRole("link", {
@@ -58,25 +58,16 @@ test.describe("case studies", () => {
       }),
     ).toHaveAttribute("href", "/case-studies/");
     await expect(
-      page.getByRole("link", { name: "Slideotter case study" }),
+      page.getByRole("link", { name: "Kirjolab case study" }),
     ).toHaveAttribute(
       "href",
-      "/case-studies/slideotter/#field-note-slideotter",
+      "/case-studies/kirjolab/#what-i-would-do-differently",
     );
-    await page.goto("/chapters/scaling/");
-    await expect(
-      page.getByRole("link", { name: "Webernetes case study" }),
-    ).toHaveAttribute("href", "/case-studies/webernetes/");
 
     await page.goto("/case-studies/");
     await expect(
       page.getByRole("heading", { name: "Case studies" }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("link", {
-        name: /Slideotter – Learning faster than the product converged/,
-      }),
-    ).toHaveAttribute("href", "/case-studies/slideotter/");
     await expect(
       page.getByRole("link", {
         name: /Thesis Journey Tracker – Keeping a supervision dashboard small/,
@@ -87,31 +78,13 @@ test.describe("case studies", () => {
         name: /Kirjolab – When code production scaled faster than architecture/,
       }),
     ).toHaveAttribute("href", "/case-studies/kirjolab/");
-    await expect(
-      page.getByRole("link", {
-        name: /Webernetes – Comparing generated behavior with a real cluster/,
-      }),
-    ).toHaveAttribute("href", "/case-studies/webernetes/");
-    await expect(page.locator(".case-study-grid a")).toHaveCount(4);
+    await expect(page.locator(".case-study-grid a")).toHaveCount(2);
     const cardHeights = await page
       .locator(".case-study-grid a")
       .evaluateAll((cards) =>
         cards.map((card) => card.getBoundingClientRect().height),
       );
     expect(new Set(cardHeights).size).toBe(1);
-
-    await page.goto("/case-studies/slideotter/");
-    await expect(
-      page.getByRole("heading", {
-        name: "Slideotter – Learning faster than the product converged",
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "workflow test" }),
-    ).toHaveAttribute("href", /\/tests\/paper-workflow\.test\.ts$/);
-    await expect(
-      page.getByRole("link", { name: "View source project" }),
-    ).toHaveAttribute("href", "https://github.com/bebraw/slideotter");
 
     await page.goto("/case-studies/thesis-journey-tracker/");
     await expect(
@@ -145,17 +118,9 @@ test.describe("case studies", () => {
       page.getByRole("link", { name: "View source project" }),
     ).toHaveAttribute("href", "https://github.com/bebraw/kirjolab");
 
-    await page.goto("/case-studies/webernetes/");
-    await expect(
-      page.getByRole("heading", {
-        name: "Webernetes – Comparing generated behavior with a real cluster",
-      }),
-    ).toBeVisible();
+    await page.goto("/chapters/scaling/");
     await expect(
       page.getByRole("link", { name: "shared readiness test" }),
     ).toHaveAttribute("href", /\/src\/client\/tests\/probe\.test\.ts$/);
-    await expect(
-      page.getByRole("link", { name: "View source project" }),
-    ).toHaveAttribute("href", "https://github.com/ngrok/webernetes");
   });
 });

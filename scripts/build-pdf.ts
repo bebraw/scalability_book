@@ -118,12 +118,12 @@ const groups = [
         "part",
       ),
       entry(
-        "A. Reproducible development environments",
+        "A. Reproducible experiments",
         "appendices/reproducible-environments",
         "build/appendices/reproducible-environments/index.html",
       ),
       entry(
-        "B. Advanced control boundaries in web applications",
+        "B. State, contracts and failure boundaries",
         "appendices/advanced-web-boundaries",
         "build/appendices/advanced-web-boundaries/index.html",
       ),
@@ -137,22 +137,12 @@ const groups = [
         "appendices/durable-workflows",
         "build/appendices/durable-workflows/index.html",
       ),
-      entry(
-        "E. Observability and request tracing",
-        "appendices/observability",
-        "build/appendices/observability/index.html",
-      ),
     ],
   },
   {
     label: "Case studies",
     divider: true,
     entries: [
-      entry(
-        "Slideotter - Learning faster than the product converged",
-        "case-studies/slideotter",
-        "build/case-studies/slideotter/index.html",
-      ),
       entry(
         "Thesis Journey Tracker - Keeping a supervision dashboard small",
         "case-studies/thesis-journey-tracker",
@@ -162,11 +152,6 @@ const groups = [
         "Kirjolab - When code production scaled faster than architecture",
         "case-studies/kirjolab",
         "build/case-studies/kirjolab/index.html",
-      ),
-      entry(
-        "Webernetes - Comparing generated behavior with a real cluster",
-        "case-studies/webernetes",
-        "build/case-studies/webernetes/index.html",
       ),
     ],
   },

@@ -379,7 +379,6 @@ In Kubernetes, a Deployment declares a replica count and pod template, while a S
 ### Orchestration control-loop lab
 
 The online lab uses Webernetes, a partial browser-based port of Kubernetes.
-The [Webernetes case study](/case-studies/webernetes/) shows how its author checked readiness against a real cluster.
 Change the desired replica count, send requests through a service, terminate a pod, and inspect a rolling update.
 Watch for the distinction between the operator's instruction, the temporary mismatch, and the controller action that restores the declared state.
 The deliberately broken release adds a second question: can the replica count converge while application requests fail?
@@ -390,6 +389,17 @@ Inspect the response evidence and roll back, keeping running replicas separate f
 This is a mechanism demonstration, not a capacity benchmark or a production Kubernetes environment.
 The browser runs compatible control logic and a simulated network, but it does not execute real container images or model persistent volumes, resource limits, autoscaling, and the full production networking stack.
 Ask which component noticed the mismatch, what action it took, and which scaling problem remains unsolved.
+
+**How would you check the simulator?** Sam Rose [describes porting Kubernetes to the browser](https://ngrok.com/blog/i-ported-kubernetes-to-the-browser).
+His [shared readiness test](https://github.com/ngrok/webernetes/blob/ccf55325db72e644ad10df60a29e01c70aa8e2b0/src/client/tests/probe.test.ts) checks a pod in the simulator and on a real k3s cluster.
+It checks that the pod and container start unready and become ready once the HTTP endpoint succeeds.
+::label[shared-tests-created-a-behavioral-contrast]
+
+Could a simulator pass both checks while marking the pod ready the instant its container starts running?
+The first check could run while the container is still pending.
+Keep the endpoint failing after the container starts and wait for a readiness probe.
+Should the pod receive ordinary service traffic then?
+Even the reference system deserves scrutiny: Rose [reported a probe ordering bug](https://github.com/kubernetes/kubernetes/issues/141155) that [Kubernetes maintainers fixed](https://github.com/kubernetes/kubernetes/pull/141342).
 
 Replica orchestration cannot make every component horizontally scalable.
 If each application instance depends on one saturated database, holds incompatible local state, or performs the same expensive downstream work, adding pods may move or amplify the bottleneck.
@@ -527,7 +537,6 @@ Before asking how to make the build faster, we could ask why we were doing it ag
 The [deployment change on December 17](https://github.com/bebraw/scalability_book/commit/4e6fed3415e77dd34a2bfa757727608a66ba1e47) removed the duplicate build and left external link checking to a separate CI workflow.
 We kept local link validation in the deployment path.
 Later changes [ran concept layout alongside compilation](https://github.com/bebraw/scalability_book/commit/989c4db21c50f9ede4868df7fcd708966b6bf8d7) and [reused Markdown, layouts and images across builds](https://github.com/bebraw/scalability_book/commit/f7c237e2dffed51b80aae766cef7ae1ee47e579e).
-[Appendix E](/appendices/observability/#field-note-how-much-of-the-build-could-we-skip) describes how timing individual stages helped us find work to skip.
 
 Compare the two clocks in :ref[table:book-build-times].
 The first starts when Cloudflare creates a build record, so it includes waiting and initialization.

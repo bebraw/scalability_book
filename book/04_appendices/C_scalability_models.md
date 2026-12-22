@@ -5,21 +5,8 @@ Where did the extra work go?
 [Little’s Law](#derive-averages-from-one-observation-window) can help you check how long queries spend in the system.
 The [contention curve](#contention-curve-lab) shows how workers competing for the same resources can slow one another down.
 
-## Author perspective — Use models to see the limits
-
-I do not use these laws directly in my everyday development work.
-I include them because they have educational value: they make the limits behind scalability visible.
-
-Parallelization cannot remove work that must remain sequential.
-Additional workers still share resources and require coordination.
-Longer workflows accumulate more opportunities for failure.
-These constraints exist regardless of how quickly code can be generated or how much infrastructure can be provisioned.
-
-The purpose of the models and labs is therefore not formula memorization or precise prediction.
-It is to make relationships concrete enough to challenge claims such as “more agents will make the work proportionally faster” or “adding capacity will continue increasing throughput.”
-
-Use the equations to recognize the shape of a limit and identify what should be measured.
-Real decisions still require evidence from the actual system.
+Use each model to make a prediction you can check.
+If doubling the workers should double throughput, which work must be independent, and what would you expect to see at the database?
 
 ## Choose a model
 

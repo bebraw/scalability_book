@@ -140,6 +140,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-088](implemented/ADR-088-calibrate-individual-grades.md)                                       | Confirm individual grades with a confidential final assessment and review passing grade boundaries.                                                         |
 | [ADR-089](implemented/ADR-089-use-the-architecture-note-for-assessment.md)                          | Assess architecture through the existing note, diagram and checks.                                                                                          |
 | [ADR-090](implemented/ADR-090-assess-the-teams-own-comparison.md)                                   | Assess a checked explanation of the team’s own A–B comparison and keep the peer benchmark exploratory.                                                      |
+| [ADR-091](implemented/ADR-091-consolidate-supplementary-readings.md)                                | Move trace and readiness investigations into the chapters and keep two independent cases.                                                                   |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

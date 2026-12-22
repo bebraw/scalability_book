@@ -1,4 +1,4 @@
-# Reproducible development environments
+# Reproducible experiments
 
 Use this appendix when setup failures, hidden host state, inconsistent resource limits, or environmental drift make a project difficult to run or evaluate.
 The [Friction chapter](/chapters/friction/) keeps the essential project rule—declare the supported environment and test it from a fresh checkout—while this appendix develops the distinctions and setup procedure in depth.
@@ -22,13 +22,6 @@ Keep four related claims separate:
 - A **[declared environment](/concepts/#reproducible-environment)** records and, where possible, pins the toolchain, dependencies, service definitions, configuration schema, seed-data revision, and supported platform and resource scope needed to reconstruct setup and run the baseline checks.
 - **Hermetic execution** isolates an action from undeclared host state and external services and restricts it to declared inputs and controlled tools; running inside a container does not establish this by itself.
 - A **[reproducible build](https://reproducible-builds.org/docs/definition/)** means that, given the same source, build environment, and build instructions, independent builders produce bit-for-bit identical copies of the specified artifacts.
-
-[devenv](https://devenv.sh/) is one Nix-based example: it can declare packages, languages, tasks, services, processes, tests, hooks, profiles, and containers, while its lock file records external inputs.
-It is an implementation example rather than evidence that one tool or Nix fits every project.
-Across 17 historical Nixpkgs snapshots covering 709,816 package builds, :citet[malka2025functional] successfully rebuilt more than 99% of packages in each snapshot.
-The share that produced bit-for-bit identical results ranged from 69% to 91% except in June 2020, when it fell to about 63% (Figure 7 in the study).
-That result concerns package builds, not interactive development workflows or cross-platform equivalence, and shows that declared inputs alone do not guarantee bitwise-identical outputs.
-Native setup scripts, development containers, and other environment managers can support the same project contract.
 
 Declare which secrets are required and how they are supplied, but inject their values at runtime rather than pinning or committing them in the environment definition.
 Name host kernels, hardware, networks, mutable service data, and external APIs that remain non-reproducible boundaries; prefer local or demonstration substitutes for the baseline and never require production credentials.
@@ -57,27 +50,12 @@ Check isolation when host state could change the result, and compare artifact by
 
 ### Field note — Make validation local and proportional
 
-I value a development environment that is easy to bootstrap and safe to bootstrap again.
-Setup should be idempotent: rerunning it should converge on the supported project state or report a clear incompatibility instead of accumulating hidden changes.
-Without that property, stale dependencies and one-off repairs can eventually leave a project insecure or unable to run.
-
 In my agent-assisted projects, remote CI has usually been too slow for the primary [feedback loop](/concepts/#feedback-loop): an agent can produce several changes during one cycle.
 I use local validation during iteration and retain clean, independent CI where the acceptance risk justifies it.
 
-I have tried to encode this approach in [Vibe Template](https://github.com/bebraw/vibe-template), whose [affected-guardrail decision](https://github.com/bebraw/vibe-template/blob/4428c4351b98769c4ba839d55bc32672ffe02c8b/docs/adrs/implemented/ADR-026-run-affected-guardrails-when-possible.md) documents the focused path and its fallbacks to broader validation.
-The validation loop has several strengths:
-
-1. **Run focused checks during ordinary iteration.** Select tests, diagnostics, and mutation targets from the affected files where the dependency information is reliable.
-2. **Run a broader gate before accepting substantial work.** Use the project's baseline validation when a change crosses boundaries or the affected-file analysis may be incomplete.
-3. **Reserve expensive checks for justified cases.** A full mutation run can be too costly for every iteration, so use it for high-risk changes, explicit audits, or scheduled validation.
-4. **Retain CI where independence matters.** Larger projects still benefit from a clean remote environment before merge or deployment.
-5. **Use containers when isolation earns its cost.** A container-based local run is safer when setup requires difficult system dependencies or could otherwise disturb the developer's machine.
-   Simpler projects may not need that boundary.
-
-Affected validation introduces its own obligation: the selector must recognize configuration changes, deleted files, shared dependencies, and other cases that should widen the check.
-When the selector cannot tell which checks a change affects, run the project's baseline validation.
-
-Give agents fast, trustworthy local feedback, and widen validation when the change's risk or scope requires it.
+If a change affects only one feature, I start with its tests.
+When I can’t tell which features depend on the change, I run the full suite.
+What would a clean build catch that running the suite in my existing checkout could miss?
 
 ## Reproduce browser measurements
 
@@ -86,20 +64,9 @@ Where would you start and stop the clock to check each claim?
 
 ### Benchmark browser journeys with Playwright and Lighthouse
 
-Server latency does not describe the whole user experience.
-A browser still has to download resources, parse and execute JavaScript, calculate styles, lay out the page, paint it, and respond to input.
-Three related tools expose different parts of that work:
-
-- The browser's [Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API) can measure marks, durations, resources, and selected rendering events in the page itself.
-- [Playwright](https://playwright.dev/) drives a real browser through a repeatable user journey and checks whether the expected behavior occurred.
-- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audits a page in a controlled lab setup and reports performance metrics and diagnostics.
-
-A Playwright test can check that filtering the event list produces the expected rows.
-Its timer covers whatever steps the test runs.
-To report a Web Vital, collect it using that metric's measurement rules.
-A Lighthouse navigation audit can help explain a slow initial load.
-To audit later interactions, Lighthouse user flows require automation with browser-control privileges outside the page.
-If the question is when the reader can use a correctly filtered list, measure that interval and check the rows.
+Use [Playwright](https://playwright.dev/) to check which events remain after filtering.
+Use a [Lighthouse navigation audit](https://developer.chrome.com/docs/lighthouse/overview/) to investigate the initial load.
+For the delay between selecting a filter and seeing the right rows, decide which two events to time with the browser’s [Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API).
 
 ### Read two durations from one operation
 
@@ -164,70 +131,36 @@ To find out how long a user's click actually waits, measure input delay during a
 
 ### From page metrics to product metrics
 
-Suppose the largest element on the page is a banner above the list.
-Compressing the banner image might improve the page’s loading score without changing when readers can use the filter.
-Which of the metrics in :ref[table:browser-vitals] would you expect the smaller image to affect?
+Suppose a banner is the largest visible element on the page.
+It appears a second earlier after a redesign, but the list underneath still takes five seconds to become usable.
+Which improvement would [Largest Contentful Paint](https://web.dev/articles/lcp) capture?
+What would you measure to check whether a reader can find an event sooner?
 
-| Reader’s question                             | Metric                                                          | What it measures                                                                                                |
-| --------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| When did the largest eligible element appear? | [Largest Contentful Paint (LCP)](https://web.dev/articles/lcp)  | Time from navigation until the browser renders the largest eligible image, video or text block in the viewport. |
-| Did the page move under my finger?            | [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls)   | The highest unitless score for a burst of unexpected layout shifts during the visit.                            |
-| How quickly did the page react to input?      | [Interaction to Next Paint (INP)](https://web.dev/articles/inp) | Time from input to the next paint for one of the slowest qualifying interactions during the visit.              |
-
-::caption[Three Core Web Vitals and the questions they help investigate.]
-::label[table:browser-vitals]
-
-You can collect these metrics during real visits with the [web-vitals library](https://github.com/GoogleChrome/web-vitals).
-A standard Lighthouse navigation audit has no reader clicking the filter.
-Instead, [Total Blocking Time (TBT)](https://web.dev/articles/tbt) adds up the part of each long main-thread task that exceeds 50 ms during the measurement window.
-For example, a 120 ms task contributes 70 ms to TBT.
-Those 70 ms count even if nobody clicked during the task.
-
-Even a quick response to a click can be misleading.
-The browser might paint a spinner immediately and display the filtered rows a second later.
-To measure the reader’s wait, start when they apply the filter and stop when the expected rows are visible and usable.
-[Element Timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) can report when a supported, annotated element renders.
-Check the rows and try opening a result to verify that the filter worked.
+Use the [Web Vitals guide](https://web.dev/articles/vitals) to choose a metric for loading, responsiveness or visual stability.
+Keep results from real visits separate from measurements in a controlled browser run.
+For instance, a navigation audit can report [Total Blocking Time](https://web.dev/articles/tbt) even when no reader has tried to use the filter.
 
 ### Audit a representative page
 
-For a public page, [PageSpeed Insights](https://pagespeed.web.dev/) runs Lighthouse remotely.
-For a private page or a development server at `localhost`, open the page in Chrome and select **Developer Tools → Lighthouse**.
-Use the same tool for both sides of the comparison.
+Choose a task, a page and a metric you expect to change.
+Run the same Lighthouse audit five times on the unchanged page, keeping the browser, machine and profile fixed.
+Record the median and range.
+:citet[hericko2021representative] found that taking the median of five consecutive runs reduced variability in their experiment.
 
-1. Choose a page and name the task a reader wants to complete there.
-2. Select the mobile profile and run the same URL five times without changing the application.
-3. Record LCP, TBT, CLS, transferred bytes, and the overall performance score for every run.
-4. Compare the median and range of each metric across the five runs.
-5. If you control the page, choose one diagnostic, predict which metric should change and make one change.
-   Repeat the five runs under the same conditions.
-6. Did the result stand out from the variation between runs?
-   If the median improves but the ranges overlap and the worst run comes after the change, report the lower median and the slower extreme.
-   Repeat with the order alternated if the decision depends on a consistent improvement.
-   What would you still need to measure to tell whether the reader’s task got easier?
-
-The PageSpeed Insights result can include Lighthouse lab data and, for sufficiently popular public pages, field data derived from real Chrome visits.
-Keep those sources separate: lab and field measurements use different populations and conditions.
-
-For local audits, close unrelated applications where practical, run one audit at a time and keep the browser version, profile, URL and machine consistent.
-
-Performance values vary even when the application has not changed because the browser, client hardware, resource contention, network, and server introduce noise.
-:citet[hericko2021representative] found that five consecutive Lighthouse runs aggregated with the median greatly reduced variability in their experiment.
+Make one change and repeat the comparison.
+If the median improves but the worst run gets slower, alternate the two versions and inspect the individual results before deciding whether to ship.
+What evidence would show that the reader’s task got easier?
 
 ### Study a repeatable Playwright journey
 
-PageSpeed Insights is convenient for navigation audits, but it cannot exercise a private or multi-step project flow.
-The standalone Playwright lab separates a small event-filter fixture from the browser journey that exercises it, so you can inspect locators, interaction, assertions, and trace collection without first adapting the example to a framework.
+The standalone lab opens a local fixture with three event rows.
 [Study the source](https://github.com/bebraw/scalability_book/tree/main/labs/playwright-journey) or [download the standalone lab](/downloads/labs/playwright-journey.zip).
 
 The test types `retry` in “Filter events”.
 Of the three fixture rows, only `storage.retry` should remain visible.
-It does not measure application loading, network behavior, or Web Vitals because it opens a local fixture.
-After it passes, replace the fixture URL with the project's real route and adapt the accessible names.
-Check which matching rows remain visible and which other rows disappear.
-Inspect the trace to verify what was acted on and rendered, then use Lighthouse or another suitable performance tool separately; the flow can be correct but slow, or appear fast because it failed to perform the intended work.
-
-For a repeatable CI gate, [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) can collect runs and assert a budget; measure the runner's normal variation before choosing its threshold.
+Replace the fixture URL with your project’s route and adapt the accessible names.
+Inspect the trace for both missing matches and rows that should have disappeared.
+How would you keep a failed filter from counting as a fast result?
 
 ## Measure the energy cost of a change
 

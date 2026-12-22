@@ -352,7 +352,7 @@ export const bookConcepts: Concept[] = [
       ],
       [
         "Webernetes: shared behavioral tests",
-        "/case-studies/webernetes/#shared-tests-created-a-behavioral-contrast",
+        "/chapters/scaling/#shared-tests-created-a-behavioral-contrast",
         "Test generated behavior against a reference.",
       ],
     ],

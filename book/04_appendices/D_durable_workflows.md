@@ -30,26 +30,6 @@ Bound total retry time and resource cost, classify permanent errors, and expose 
 Cancellation is a request to stop: it may not preempt an in-flight external effect and does not by itself undo one that already completed.
 Every approach adds durable state and operational ownership; replay-based engines also require replay-compatible code evolution and management of history growth and retention.
 
-### Field note — Preserve partial value during model refinement
-
-In [Slideotter](/case-studies/slideotter/) I also need to resume without discarding useful work.
-Here I can see what the local model returned.
-The question is which parts of the slide to keep.
-A model may return structurally valid slide data that still contains metadata-like language in audience-visible fields.
-Slideotter treats this as a [semantic leak](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0050-visible-text-quarantine.md): authoring instructions, schema labels, sourcing notes, or layout guidance have crossed into presentation content.
-
-The [implemented progressive-generation workflow](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0012-progressive-slide-generation-preview.md) preserves completed slides and allows generation to resume from the failed slide.
-That is better than restarting the entire deck, but retry is not always the right product concept.
-Parts of the rejected slide may already be correct, and blindly regenerating it can discard useful work.
-
-I now see this as a refinement problem.
-Transport failures and malformed structured output can be retried internally, but semantically questionable content should become a partial candidate.
-The system should preserve valid fields, quarantine the rejected parts, and let the user edit them, regenerate only those fields, or request a broader rewrite.
-
-This changes the workflow state from `failed → retry` to something closer to `drafted → needs refinement → approved`.
-Suppose the author saves a corrected title and generation crashes while rewriting the body.
-On reopening, I’d want the corrected title, the last saved body and a clear indication that the rewrite is unfinished.
-
 ## Durable effect retry lab
 
 The same webhook reaches a subscriber twice because the worker crashes before recording the first delivery.

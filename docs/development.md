@@ -129,6 +129,10 @@ Give published appendix files consecutive uppercase prefixes starting at A in re
 For example, `A_topic.md` appears as Appendix A at `/appendices/topic/`.
 When the order changes, update the prefixes, the configured source paths, the PDF contents and references that cite an appendix by letter.
 Keep the topic slug and named anchors stable so existing links still reach the same reading.
+The four appendices follow Chapters 1–9.
+The trace lab lives in Chapter 6 and the Webernetes readiness example in Chapter 8.
+The two cases are Thesis Journey Tracker and Kirjolab.
+Keep the [redirects for retired readings](../shared/reading-redirects.ts) aligned with the surviving passages, including the Slideotter example in Kirjolab.
 The optional [tracker hosting walkthrough](hosting-the-tracker.md) accompanies the Compare deployment task.
 Its permanent URL, `/appendices/hosting/`, also identifies saved notes and peer discussions.
 Use the guide for provider instructions and the Compare brief for the deployment evidence students submit.

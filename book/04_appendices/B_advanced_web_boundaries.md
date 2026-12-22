@@ -1,4 +1,4 @@
-# Advanced control boundaries in web applications
+# State, contracts and failure boundaries
 
 Where would you look if a retry recorded the same action twice, a button appeared before it worked, or a cache returned the wrong page?
 Start with [state and retries](#state-and-retries), [interface delivery](#interface-delivery) or [HTTP contracts](#http-contracts), depending on what went wrong.
@@ -22,26 +22,6 @@ Three identifiers answer different questions:
 
 None of these identifiers tells the server whether Alice may start the task.
 It must authenticate the caller and check access to the task on each request.
-
-:ref[table:continuity-designs] compares what a client carries forward and what the deployment must still provide.
-
-| Continuity design           | What a later request carries             | Deployment obligation                                                                                     |
-| --------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Hidden protocol session     | A session identifier                     | Route to the instance that owns it, or share the protocol-session state                                   |
-| Explicit application handle | A resource handle such as `workspace_id` | Authorize the operation and resolve the referenced state from every eligible instance, or retain affinity |
-
-::caption[Continuity designs and the deployment obligations they retain.]
-::label[table:continuity-designs]
-
-Suppose Alice selected workspace W1 earlier.
-With a session ID alone the server must remember that selection.
-With `workspace_id=W1` the request names it directly.
-
-The distinction matters for agent tools too.
-The `2026-07-28` revision of the Model Context Protocol (MCP) removed the initialization handshake and the Streamable HTTP `Mcp-Session-Id` header.
-Servers must not infer protocol context from earlier requests on the same connection :citep[modelcontextprotocol2026spec].
-An agent can still pass a workspace ID to a tool.
-If only the server that created the workspace can resolve that ID, the next call still depends on reaching that server.
 
 ### What survives a retry on another server?
 
@@ -129,26 +109,9 @@ For an implementation-specific claim, identify the real transaction boundary, co
 
 ### Model valid data combinations
 
-A transaction constrains how a valid state change becomes durable.
-Constructive data modeling asks which combinations ordinary code should be able to construct before that boundary is reached.
-In _The Unreasonable Effectiveness of Constructive Data Modeling_, Alexis King describes defining the supported "positive space" with ordinary records and tagged variants, then using exhaustive case analysis where the language supports it :citep[king2026constructive].
-King's earlier _Parse, Don't Validate_ frames a boundary check as a transformation that returns a more precise representation carrying what it learned rather than only reporting success :citep[king2019parse].
-These are design arguments rather than comparative evidence, and the goal is not maximum type precision.
-
-For the result of a state-transition decision, a loose record does not require the payload that each outcome needs:
-
-```ts
-type TransitionDecision = {
-  accepted: boolean;
-  next?: WorkItem;
-  current?: WorkItem;
-  event?: ActivityEvent;
-  reason?: TransitionError;
-};
-```
-
-It permits `accepted: true` without a next item or event, and `accepted: false` without a current item or reason.
-Model the required payload for each branch instead:
+Suppose a transition result has an `accepted` flag and optional fields for the next item, event and rejection reason.
+What prevents a caller from receiving a success with no event?
+A tagged union makes each outcome carry its own required fields:
 
 ```ts
 type TransitionDecision =
@@ -156,18 +119,10 @@ type TransitionDecision =
   | { kind: "rejected"; current: WorkItem; reason: TransitionError };
 ```
 
-The discriminator makes each branch's required payload explicit, and narrowed type-checked code cannot treat a rejected decision as if it exposed a transition event.
-It does not prove that the event matches the correct transition unless the inner types or constructor also enforce that relationship.
-The value is an in-memory decision, not a durable fact.
-Untrusted, untyped, or deserialized input crossing a boundary still needs runtime parsing.
-Before committing a decision, the request path must authenticate and authorize the caller; the persistence operation must conditionally match the authoritative state or version, then atomically update the item and append the event.
-Malformed deserialization, mutation, or unsafe casts can bypass the representation, while concurrency and retries can violate surrounding invariants even when each individual value is valid.
-
-**Selected-invariant check.**
-In the specification or acceptance material you maintain, show one broad record or result and one contradictory value it permits.
-Replace it with a stack-native tagged union, sealed hierarchy, or guarded constructor.
-Where the stack supports checked variants, add a compile-fail type fixture; add a runtime test for any parser or guarded constructor at a data boundary, and reuse an existing supported-behavior test.
-Record one important invariant that remains enforced elsewhere, such as authorization or atomic concurrent transition.
+A caller that checks `kind` can use the fields in that branch.
+The type still allows a well-formed event for the wrong work item.
+Which check would reject that pairing before commit?
+What would you validate if the decision arrived as JSON?
 
 ### Partitions and replicated state
 
@@ -242,10 +197,7 @@ Follow the form from the first HTML response to the moment a user can submit it.
 
 ### Activate delivered interfaces
 
-[Rendering](/concepts/#rendering) and navigation do not explain how delivered HTML becomes interactive.
-A server-rendered page may contain useful content while the browser still has to recover or load the behavior behind its controls.
-That activation work affects payload size, client processing, first-interaction latency, and application structure.
-Compare when the controls become usable under each approach in :ref[table:client-activation-approaches].
+Compare when the controls become usable under each [activation strategy](/concepts/#rendering) in :ref[table:client-activation-approaches].
 
 | Approach              | Activation unit                         | Main benefit                                           | Main constraint                                                  |
 | --------------------- | --------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -257,17 +209,9 @@ Compare when the controls become usable under each approach in :ref[table:client
 ::caption[Client activation approaches and their principal trade-offs.]
 ::label[table:client-activation-approaches]
 
-These approaches describe different choices about boundaries and activation, and they can be combined.
-Islands can use hydration for their interactive regions.
-A page can also combine server-only output with hydrated client components: [React Server Components](https://react.dev/reference/rsc/server-components) keep their implementation out of the browser bundle while composing their output with Client Components.
-
-Islands partition a page into static and interactive regions and attach a loading strategy to each interactive region.
-Resumability changes how execution crosses the server-client boundary: component boundaries, application state, and listener references are serialized into the delivered HTML so the browser can continue without replaying the application :citep[vepsalainen2024resumability].
-A resumable framework can therefore create fine-grained islands automatically.
-
-The strongest fit for explicit islands is an application with meaningful static regions and a smaller amount of separable interactivity.
-Research on edge-powered islands found that work could be deferred or avoided, but also concluded that the benefit becomes harder to obtain as an application grows more dynamic and difficult to divide into independent portions :citep[vepsalainen2025islands].
-Inter-island state, navigation, and communication then become architectural costs rather than incidental implementation details.
+A page can combine these strategies.
+An island can use hydration to make one region interactive while the surrounding text stays static.
+If two islands edit the same item, which one learns about a change first, and how does the other find out?
 
 **Trace one control.** Use :ref[table:client-activation-approaches] to compare one server-rendered event form:
 
@@ -296,33 +240,12 @@ One inspected build does not compare frameworks, and this exercise does not requ
 :::
 ::label[trace-a-form-to-submission]
 
-### Field note — Constrain generation around the hard part
-
-::label[runtime-ui-generation-changes-the-control-boundary]
-
-For [Slideotter](/case-studies/slideotter/), reliable layout was essential.
-[Geometry](https://github.com/bebraw/slideotter/commit/f7d004f4), [text-fit](https://github.com/bebraw/slideotter/commit/684e4b7c), and [render-baseline](https://github.com/bebraw/slideotter/commit/79301707) checks appeared before the browser studio.
-
-I let the model choose content and select a supported layout.
-The application controlled geometry, spacing, overflow, and media placement.
-
-::label[table:runtime-ui-control-boundary]
-
-The [authoring plan](https://github.com/bebraw/slideotter/commit/24d335ec) put validation and approval on the server.
-The [implementation](https://github.com/bebraw/slideotter/commit/fa56cd04) accepted only components the renderer already supported.
-
-::label[descriptor-boundary-audit]
-
-Preview and PDF export eventually shared [one renderer](https://github.com/bebraw/slideotter/blob/ab84d4ff679d485640c1774d20b86ad5a650d5a8/docs/adr/implemented/0015-dom-first-rendering-and-validation.md), so the author could inspect the layout the audience would see.
-
-::label[show-the-context-behind-a-generated-view]
-
 For a generated event form, decide which choices belong to the application.
 A model could suggest labels while the application controls when submission is possible and how it reports acceptance.
 
 ## HTTP contracts
 
-The examples below express the same work-item transition through four interaction styles.
+Who decides which URL the client should use to start a work item?
 Choose an exchange that fits your clients, [test the state and event they should observe](#executable-http-contracts), and [check what shared caches may reuse](#endpoint-and-cache-policy).
 
 ### Choose an application interaction style
@@ -340,16 +263,10 @@ The interaction styles in :ref[table:api-interaction-styles] can expose the same
 ::caption[Application interaction styles and where each places coupling.]
 ::label[table:api-interaction-styles]
 
-Resource-oriented HTTP uses the uniform method and status semantics of HTTP.
-Hypermedia-driven REST adds links or controls so representations advertise available transitions; HATEOAS is therefore a REST constraint rather than a separate peer to REST :citep[fielding2000architectural].
-[GraphQL](https://spec.graphql.org/September2025/) lets a consumer select a response shape against a typed schema.
-[RPC](https://grpc.io/docs/what-is-grpc/core-concepts/) exposes named operations and explicit messages.
-GraphQL and RPC commonly travel over HTTP, so transport and application interaction style remain separate choices.
+[GraphQL](https://spec.graphql.org/September2025/) and [RPC](https://grpc.io/docs/what-is-grpc/core-concepts/) can both use HTTP.
+Knowing the transport alone tells you little about what a client must know in advance.
 
-Event streams, queues, webhooks, and publish-subscribe interfaces add another decision: communication can become asynchronous.
-That can reduce temporal coupling while making delivery guarantees, ordering, replay, idempotency, and schema evolution explicit parts of the contract.
-
-**Four ways to start work on item 42.** In each exchange, the client starts the item and retrieves its current state, title, workspace and available next action.
+**Two ways to start work on item 42.** Compare a client that constructs the request with one that follows a control supplied by the server :citep[fielding2000architectural].
 These compact exchanges are illustrative contracts, not executed requests or interchangeable protocol definitions.
 Every server still owns authorization, lifecycle validation and the atomic state-and-event commit.
 
@@ -369,8 +286,7 @@ Content-Type: application/json
 {"id":"42","state":"in_progress","title":"Prepare room","workspace":{"id":"w7","name":"Course"},"allowedTransitions":["done"]}
 ```
 
-Requesting an assignee name requires a documented representation extension or another known resource request.
-Resource URLs and HTTP methods alone do not give the client a discoverable workflow.
+What happens to this client if the server moves transitions to a separate endpoint?
 
 **Hypermedia-driven REST.** The consumer knows the entry resource and the media type's `start` relation, including its POST semantics; it follows the advertised address.
 
@@ -390,49 +306,14 @@ Content-Type: application/vnd.course.work-item+json
 {"id":"42","state":"in_progress","title":"Prepare room","workspace":{"id":"w7","name":"Course"},"_links":{"complete":{"href":"/actions/complete-42"}}}
 ```
 
-An advertised `assignee` relation can supply the next address, but the client must already understand that relation's meaning.
-Changing a URL does not require client reconstruction when it actually follows the control; changing relation semantics still requires coordination.
-
-**GraphQL.** The consumer knows the schema and selects the result fields; the transport status is separate from the operation's result and errors.
-
-```text
-mutation Start($id: ID!) {
-  startWorkItem(id: $id) {
-    item { id state title workspace { name } availableActions }
-  }
-}
-variables: {"id":"42"}
-
-result:
-{"data":{"startWorkItem":{"item":{"id":"42","state":"in_progress","title":"Prepare room","workspace":{"name":"Course"},"availableActions":["complete"]}}}}
-```
-
-Adding `assignee { name }` changes the selection when that field is available.
-The server still has to authorize and execute its resolver work; one endpoint is not a cost bound.
-
-**RPC.** The consumer knows the service, method and message schema, often through a generated client.
-
-```text
-WorkItemService.StartWork({work_item_id: "42"})
-
-=> WorkItemView {
-  id: "42", state: IN_PROGRESS, title: "Prepare room",
-  workspace_name: "Course", available_actions: [COMPLETE]
-}
-```
-
-Returning an assignee name requires a compatible message change or another method call.
-The function-like notation does not remove deadlines, ambiguous outcomes or retry obligations.
-
-Use :ref[table:api-interaction-styles] to locate the consumer knowledge in each exchange.
-No style wins every row: choose from consumers, change patterns, network conditions, tooling and ownership.
+If the server changes `/actions/start-42`, a client that follows `start` can still find the operation.
+What if the address stays the same but the meaning of `start` changes?
 
 :::details[Optional exercise — Check whether an old consumer still works]
 
 Preserve a runnable copy of the old consumer, including its response parser and the code that uses the result.
 Add an optional field on the server and run that unchanged client against a fresh fixture.
 Check its expected response and the state/event outcome; then make an intentionally incompatible change in a disposable copy and confirm that the check detects it.
-This optional extension uses the contract exercise below and the existing project, rather than requiring four API implementations.
 :::
 ::label[check-an-old-consumer]
 
@@ -486,74 +367,32 @@ hurl --test --variable base_url=http://localhost:3000 --variable test_token=fixt
 This integration test assumes that both reads see the committed transition immediately.
 For repeatable results, reset the fixture before each run, isolate it from other writers and control any external dependencies.
 If the activity feed updates asynchronously, poll until the agreed deadline instead of assuming the first read is current.
-It can be run locally or in continuous integration, and a failure points to the request or assertion that no longer matches the implementation.
-If implementations A, B, and C expose a compatible HTTP boundary and equivalent fixtures, use the same scenario with each instance’s base URL and test token.
-These checks cover one successful transition; separate rejection, retry, and concurrency cases are needed to establish their corresponding guarantees.
-
-Hurl does not replace browser testing: it checks the HTTP boundary, while a tool such as Playwright checks behavior through a browser, including rendering and interaction.
-Although Hurl can repeat requests and assert response duration, a small contract scenario is not evidence that the system will behave well under representative load.
-The common project specification does not require an HTTP API, so this technique is optional for implementations that expose one rather than a universal project requirement.
+A passing check covers one successful HTTP transition.
+What would you add to catch a duplicated event after a retry?
+Use a browser test to check what the person who clicked **Start** actually sees.
 
 ### Endpoint and cache policy
 
-Use these details when automated demand or fragmented cache reuse is a relevant pressure in the [Architecture chapter](/chapters/architecture/).
-
-**Automated consumers.** A crawler, integration, monitoring probe, authorized agent, and abusive bot can send technically similar HTTP requests while creating different value, cost, and risk.
-Agents can traverse interfaces quickly, retry ambiguous failures, and act without a person inspecting every screen.
-The same operation should retain its authoritative meaning whether invoked by a form, integration, or agent.
-Architecture should therefore distinguish which representations are intentionally public, which actions require identity and authorization, which expensive paths need a quota or admission boundary, and which automated uses the product is willing to support.
-
+**Automated consumers.** Suppose a team dashboard polls the feed every second.
+What happens to a quota per IP address if a classroom shares one public address?
+An HTTP [`429 Too Many Requests`](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) response can include `Retry-After`.
+The server still checks access to the workspace on every request.
 ::label[automated-consumers-change-demand-and-exposure]
 
-The [Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html) lets a cooperating crawler discover access preferences in `/robots.txt`.
-It is not authorization or a content-security boundary, and listing a path there makes the path discoverable.
-Information that must remain private still needs an application-layer access control; public information should be designed with the assumption that a permitted consumer can copy it.
-
-Rate limiting controls resource use rather than deciding whether every automated consumer is malicious.
-An HTTP `429 Too Many Requests` response can explain the limit and carry `Retry-After`, but [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) deliberately leaves the identity and counting policy to the application.
-Limits based only on an IP address can group unrelated users or be distributed across many addresses, while limits tied to an account, tenant, capability, or costly operation require their own fairness and privacy decisions.
-
-The [OWASP automated-threat catalog](https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-011_Scraping) treats scraping as one form of automated use among several, and its practical implication here is to begin from the endpoint and intended outcome rather than from a generic “block bots” goal.
-For one exposed path, record the legitimate consumers, information returned, authoritative action or cost triggered, likely abuse pattern, first useful signal, control point, acceptable false-positive cost, and recovery or override path.
-Cache safe public reads, minimize exposed and retained data, protect expensive or consequential actions, and observe origin work per useful outcome before adding a challenge to every request.
-
-**Cache identity.** Query parameters can fragment the [cache](/concepts/#cache) even when the response is identical.
-For example, `/offer?utm_source=newsletter` and `/offer?utm_source=search` may serve the same page but occupy separate cache entries.
-The proposed `No-Vary-Search` response header lets an origin declare which query parameters a supporting cache may ignore when matching URLs:
-
+**Cache identity.** Compare `/feed?category=urgent` with `/feed?category=all`.
+What happens if the [cache](/concepts/#cache) uses only the path?
+Which other inputs could change the response even when the URLs match?
 ::label[query-parameters-and-cache-identity]
 
-```http
-No-Vary-Search: params=("utm_source" "utm_medium")
-```
-
-With this policy, differences in those campaign parameters can permit reuse of a stored response, while a content-changing parameter such as `colour` still distinguishes responses.
-Unlike `Vary`, which selects responses using request headers, `No-Vary-Search` concerns the URL's query component.
-It changes matching, without rewriting the URL or relaxing storage, freshness, or validation requirements.
-
-List only parameters known to be safe to ignore so that new, unknown parameters still distinguish responses.
-Identical HTML is insufficient if reuse would bypass required server processing, such as authorization or signature verification.
-An ignored parameter also cannot be relied on to bypass the cache for debugging.
-As of October 2026, the [HTTP Working Group specification](https://httpwg.org/http-extensions/draft-ietf-httpbis-no-vary-search.html) remains a draft: verify syntax and behavior in the target caches before relying on it.
-Harry Roberts's [practical introduction](https://csswizardry.com/2026/05/better-browser-caching-with-no-vary-search/) develops the campaign-URL example further.
+Try two accounts with different permissions on the same workspace.
+Before sharing a cached response, check who may receive it and whether a cache hit would bypass a required access check.
 
 ### HTTP cache directives and validators
 
 When checking [the tracker’s cache policy](/chapters/architecture/#http-cache-control-is-application-policy), inspect the response that actually reaches each cache.
-The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) distinguishes permission to store a response from permission to reuse it:
-
-- `public` explicitly permits shared caching.
-  An unqualified `private` limits storage to private caches.
-- `max-age` sets the freshness lifetime.
-  For shared caches, [`s-maxage`](https://httpwg.org/specs/rfc9111.html#cache-response-directive.s-maxage) overrides `max-age` and requires successful validation before stale reuse.
-- `no-cache` permits storage but requires successful validation before reuse.
-- `no-store` prohibits storing the response or using it to satisfy another request.
-- `must-revalidate` prevents reuse of a stale response without successful validation.
-
-Without an explicit lifetime, a cache may [estimate freshness](https://httpwg.org/specs/rfc9111.html#heuristic.freshness) for eligible responses.
-The [`stale-while-revalidate`](https://httpwg.org/specs/rfc5861.html) extension can allow a cache to serve a stale response for a bounded period while checking for changes in the background.
-`Vary` names request headers that affect selection of a stored response.
-Each additional distinction can reduce reuse.
+The [HTTP caching specification](https://httpwg.org/specs/rfc9111.html) distinguishes permission to store a response from permission to reuse it.
+For instance, `no-cache` allows storage but requires validation before reuse, while `no-store` prohibits storage.
+See [MDN’s caching guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) for freshness and shared-cache rules.
 
 Suppose the origin includes `ETag: "v7"` with a summary.
 To validate that copy, the cache can send `If-None-Match: "v7"`.
