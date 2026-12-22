@@ -1,36 +1,21 @@
 # Optional course workload runner
 
-This runner implements the fixed [Work Activity Tracker baseline](https://scalableweb.dev/project/procedures/#shared-baseline-workload).
-Students may use it or build another runner under the same protocol.
-It schedules and measures logical operations; a small application-specific adapter exercises and validates the real application and persistence path.
-The runner contains no reference application or preferred storage schema.
+Measure the [Work Activity Tracker baseline](https://scalableweb.dev/project/procedures/#shared-baseline-workload) with this runner or your own tool following the same protocol.
+The runner schedules operations and writes a report.
+**You supply an adapter** that calls your tracker and checks what it saved.
 
-Node.js 24 or newer is required; there are no package dependencies.
-
-```sh
-npm test
-node cli.mjs /path/to/your-adapter.mjs /path/to/new-report.json course-2026
-```
-
-Choose a new output file for each attempt.
-The CLI reserves it before starting, checkpoints completed repetitions through atomic file replacement, retains failed and partial runs and exits with code 2 when results are incomplete or checks/resources are missing.
-Inspect the report rather than treating an exit code or checklist as a grade.
-Preserve reports from unsuccessful attempts and disclose why another attempt was made.
-
-`protocolVersion` identifies the workload the runner implements.
-To record the course edition in the same report, set `metadata.requirementVersion` in your adapter to the edition your instructor assigned.
-Older reports always wrote `requirements: "2026-10-v2"`.
-For those reports, look up the assigned edition in the team's shared specification.
+Unpack the [runner ZIP](https://scalableweb.dev/downloads/project/benchmark-runner.zip) and open `benchmark/` with Node.js 24 or newer.
+No dependency installation is needed.
+Run `npm test` here to check the runner with synthetic adapters.
+To measure your application, [try one write](#try-one-create-operation), [implement the adapter](#adapter-contract), then [run the baseline](#run-the-baseline).
 
 ## Try one create operation
 
-Start with a disposable workspace in a local test instance of your tracker.
-[The example](example-create.mjs) sends a real request and checks the receipt.
-Adapt its route, payload and response fields to the interface your team built.
-The application in this example returns HTTP 201 and a JSON item after committing its creation event and item together.
+Use a disposable workspace in a local test instance.
+Adapt [example-create.mjs](example-create.mjs) to your route, payload and response.
+The example expects HTTP 201 and a JSON item after the application commits the item and its creation event together.
 
-From the runner directory, open `node` and enter the following.
-Substitute the URL of your test instance and the ID of your disposable workspace.
+Start `node` in this directory and paste the following, replacing the workspace ID and server URL:
 
 ```js
 const { executeCreate } = await import("./example-create.mjs");
@@ -45,103 +30,103 @@ await executeCreate("http://localhost:3000", workspaceIds, create, {
 });
 ```
 
-A valid result means the response contained an item ID and matched the requested workspace, title, actor and initial state.
-Open the tracker and check that the item and its creation event appear once.
-If the receipt check fails, inspect the stored outcome before trying again.
-A write can succeed even when its response is lost.
-
-For the full baseline, populate `workspaceIds` in `reset`.
-In your adapter’s `execute(operation, context)`, handle `operation.kind === "create"` by returning `executeCreate(baseUrl, workspaceIds, operation, context)`.
-The runner then times the call and records the outcome.
-Add your other operations and the checks below for the full workload.
-
-For example, `dispatchedAtMs: 12` and `latencyMs: 38` mean the runner dispatched the operation 12 ms into the repetition and the adapter returned 38 ms later.
-If the adapter checked only the receipt, a `valid` result tells you the receipt passed those checks.
-If reconciliation later reveals a missing creation event, keep the receipt timing and report the failed storage check.
-See [Read your first baseline](https://scalableweb.dev/chapters/benchmarking/#read-your-first-baseline) for how to interpret the run.
-
-## Fixed procedure
-
-The fixture is eight workspaces with fifty items each: twenty initial, fifteen active and fifteen finished, plus their implied events and four deterministically distributed actors.
-`protocol.mjs` defines stable fixture keys and a seeded operation sequence; the adapter maps keys to actual identifiers.
-Transition and rejection operations use distinct existing targets so the baseline does not create same-item contention.
-
-| Profile                                   | Operations | Maximum concurrency | Repetitions |
-| ----------------------------------------- | ---------: | ------------------: | ----------: |
-| Warm-up, excluded from measured summaries |        100 |                   1 |           1 |
-| Steady                                    |        500 |                   4 |           3 |
-| Higher concurrency                        |        200 |                  16 |           3 |
-
-Reset and reseed before each profile/repetition, including after warm-up.
-The mix is 30% feed, 15% summary, 20% creation, 15% start, 10% finish and 10% expected unsupported transitions.
-Feed reads divide evenly among unfiltered, workspace-filtered and event-type-filtered reads.
-Each worker dispatches its next logical operation only after the previous operation completes or reaches its deadline.
-The default limits are ten seconds per operation and five minutes per repetition; library overrides require the instructor's advance agreement for a comparison.
-There are no adapter retries in the baseline.
-
-The report retains operations, observations, failures, censored outcomes, queued work, write reconciliation, post-run checks and an application resource proxy.
-Valid latencies include expected rejections only after unchanged state and history are checked.
-The p95 is the nearest-rank observation at `ceil(0.95*n)` and is conditional on valid completion; a timeout is a lower bound, never a successful completion latency.
-The report keeps each measured repetition, with read, write and expected-rejection counts shown separately.
-For each profile it takes the median of the repetitions’ throughput values and the median of their p95 latencies.
-If any repetition has no valid completions, the profile’s median p95 is unavailable.
-Do not rank hardware, APIs and browser-visible boundaries as if their conditions were controlled.
+`{ outcome: "valid" }` means the receipt contained an item ID and matched the workspace, title, actor and initial state.
+Check that the tracker shows the item and its creation event exactly once.
+**Check storage before retrying a failed request.** The write may have succeeded even if the reply was lost.
 
 ## Adapter contract
 
-Export `async function createAdapter()` returning these properties and methods.
-The operation context contains an `AbortSignal`; pass it to external requests and bounded waits.
-An abort does not establish that an application write was cancelled.
+Export `async function createAdapter()` from your `.mjs` file.
+Return an object with `metadata` and the six methods below.
+Pass each `signal` to requests and waits.
+An abort leaves the write outcome uncertain.
 
-| Property or method                                                    | Required responsibility                                                                                                                                             |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `metadata`                                                            | Nonempty strings for `name`, `version`, `implementation`, `commit`, `environment`, `configuration`, `boundary`, `persistence`, `retryPolicy`, `cachePolicy`         |
-| `reset(fixture, {signal})`                                            | Quiescently replace only the isolated synthetic fixture; map stable workspace/item keys to real identifiers and record all implied creation/transition events       |
-| `execute(operation, {signal})`                                        | Exercise the actual application, validate its response and return `{outcome: "valid"}` or the specifically checked `{outcome: "expected_rejection"}`                |
-| `quiesce({signal})`                                                   | Establish that outstanding work cannot contaminate the next reset and return literal `true`; an unproven result stops the suite                                     |
-| `reconcile(operations, {signal})`                                     | Return each uncertain write's `id`, outcome `committed`, `not_committed` or `unresolved`, and optional explanatory `detail`                                         |
-| `verify({fixture, operations, observations, reconciliation, signal})` | Return `{checks: [{name, ok, detail?}]}` covering actual state, events, filters and summaries, including missing and unexpected changes                             |
-| `resource({signal})`                                                  | Observe the application resource proxy, returning `{name, unit, kind, value, boundary}` with kind `cumulative` or `gauge`; unavailable observations remain explicit |
+Set these `metadata` fields to nonempty strings:
 
-This is a conceptual shape, not a required API design for the application itself:
+- Adapter: `name`, `version`.
+- Build: `implementation`, `commit`, `environment`, `configuration`.
+- Measurement: `boundary`, `persistence`, `retryPolicy`, `cachePolicy`.
+  Describe what the timed response proves and how you handle retries and caches.
 
-```js
-export async function createAdapter() {
-  return {
-    metadata: {
-      name: "my-application-adapter",
-      version: "1",
-      implementation: "implementation-A",
-      commit: "the-full-submitted-revision",
-      environment: "the-actual-runtime-and-hardware",
-      configuration: "published-config-version-and-actual-deviations",
-      boundary: "request-to-validated-acknowledged-result",
-      persistence: "what-the-acknowledgement-establishes",
-      retryPolicy: "no-adapter-retries; application-policy-described",
-      cachePolicy: "actual-reset-and-cache-policy",
-    },
-    // Implement the six methods above for your real application.
-  };
-}
+Use `metadata.requirementVersion` to record the instructor-assigned edition.
+The report’s `protocolVersion` identifies the workload.
+For older reports with a fixed `requirements: "2026-10-v2"`, check the team’s shared specification for the assigned edition.
+
+Implement these methods:
+
+- `reset(fixture, {signal})`: Once previous work has stopped, replace only the isolated test data.
+  Create all implied events and map fixture keys to real workspace and item IDs.
+- `execute(operation, {signal})`: Call the application and check its response.
+  Return `{outcome: "valid"}` or `{outcome: "expected_rejection"}` after the checks below.
+- `quiesce({signal})`: Return `true` only when outstanding work cannot affect the next reset.
+  Otherwise the suite stops.
+- `reconcile(operations, {signal})`: Return an array of `{id, outcome, detail?}` for uncertain writes.
+  Use `committed`, `not_committed` or `unresolved`.
+- `verify({fixture, operations, observations, reconciliation, signal})`: Return `{checks: [{name, ok, detail?}]}` with boolean results.
+  Check stored items, events, filters and summaries for missing or unexpected changes.
+- `resource({signal})`: Measure the application’s resource use.
+  Return `{name, unit, kind, value, boundary}` with kind `cumulative` or `gauge`.
+
+Inspect `makeFixture()` and `makeOperations()` in [protocol.mjs](protocol.mjs) for the exact inputs.
+Handle `feed`, `summary`, `create`, `start`, `finish` and `reject` in `execute`.
+For `create`, reuse `executeCreate(baseUrl, workspaceIds, operation, context)` with the map populated by `reset`.
+For `reject`, try finishing an initial item directly.
+Check the rejection **and** unchanged item and history before returning `expected_rejection`.
+
+## Run the baseline
+
+From this directory, substitute your adapter path and a **new report filename** for each attempt:
+
+```sh
+node cli.mjs /path/to/your-adapter.mjs /path/to/new-report.json course-2026
 ```
 
-`makeFixture()` and `makeOperations()` export the precise payloads for inspection.
-Operations have `id` and `kind`, plus relevant `workspaceKey`, `itemKey`, `title`, `actor`, `state` or `eventType`.
-Kinds are `feed`, `summary`, `create`, `start`, `finish`, `reject`.
-The `reject` case targets an initial item with a direct finish attempt; validate its rejection and unchanged item/events inside the timed logical operation.
-Never acknowledge a request as valid merely because it returned HTTP 200.
+The CLI reserves the file and saves each completed repetition.
+Exit `1` indicates a command or execution failure.
+Exit `2` means the run was incomplete, an operation or check failed, or resource evidence was missing.
+Keep partial and failed reports and explain any rerun.
 
-Quiescence, reconciliation, resource observations and correctness checks occur outside the reported operation-latency window, and have their own bounded observation deadline.
-The resource boundary must say whether these observations are included; cumulative counters use after minus before, while gauges report the observed final value and are not labeled as a peak.
-Do not substitute the runner's own memory or CPU for the application's resource use.
-If verification or reconciliation is unavailable, retain the missing evidence rather than inventing a successful check or a zero.
+## Fixed procedure
+
+Each repetition starts with eight workspaces of 50 items each (20 initial, 15 active, 15 finished), their events and four actors.
+Reset and reseed even after warm-up.
+
+| Profile            | Operations | Maximum concurrency | Repetitions |
+| ------------------ | ---------: | ------------------: | ----------: |
+| Warm-up (excluded) |        100 |                   1 |           1 |
+| Steady             |        500 |                   4 |           3 |
+| Higher concurrency |        200 |                  16 |           3 |
+
+The mix is 30% feed, 15% summary, 20% create, 15% start, 10% finish and 10% reject.
+Feed reads split evenly between unfiltered, workspace-filtered and event-type-filtered reads.
+Transitions and rejections use distinct targets.
+
+Each worker waits for completion or timeout before sending the next operation.
+Do not retry in the adapter.
+The limits are 10 seconds per operation and five minutes per repetition.
+Get instructor approval before changing either limit.
+
+## Read the report
+
+- **Latency** runs from dispatch until `execute` returns its checked result.
+  A timeout gives a lower bound.
+  Keep receipt timings even if later storage checks fail.
+- **Throughput and p95** use valid completions, including checked rejections.
+  For each repetition, p95 is the sorted latency at rank `ceil(0.95 × n)`.
+  Each profile reports the median throughput and median p95 across repetitions.
+  A repetition with no valid completions makes the profile’s median p95 unavailable.
+- **Follow-up checks** for outstanding work, uncertain writes, stored results and resources have separate deadlines outside operation latency.
+  Report missing evidence explicitly.
+- **Resources** measure the application, not the runner.
+  State whether follow-up checks are included.
+  Cumulative counters use the difference between readings; gauges show the final reading, not a peak.
+
+Compare runs with matching hardware, configuration and measurement boundaries.
+[Read your first baseline](https://scalableweb.dev/chapters/benchmarking/#read-your-first-baseline) explains how to interpret failures alongside timings.
 
 ## Scope
 
-The runner implements the closed-loop baseline only.
-For claims about sustained demand, queue growth, or admission control, use a generator that can schedule arrivals independently of completions. [Project evidence requirements](https://scalableweb.dev/project/procedures/#arrival-controlled-overload-and-recovery)
-Custom pressure tooling may reuse this protocol module, but diagnostic runs with different counts or conditions must be labeled and do not replace a required baseline.
-Before a full custom run, try the summary on a small trial.
-Check that it selects the exact implementation revision and condition, and counts the expected repetitions for each group.
-For example, a summary for a concurrency limit of 2 should exclude runs with a limit of 20.
-The tests use explicitly synthetic adapters to test scheduling and reporting; their observations are not application performance evidence.
+This is a closed-loop baseline.
+To study sustained demand, queue growth or admission control, [schedule arrivals independently of completions](https://scalableweb.dev/project/procedures/#arrival-controlled-overload-and-recovery).
+Label custom trials separately and keep the required baseline.
+Before summarizing trials, check the exact revision, conditions and repetition count for each group.

@@ -72,4 +72,4 @@ Canonical exporter contract: [Lecture Studio self-study handover](https://github
 Every module has five sections, formative feedback, an application prompt, and a chapter link.
 The established course ID and `/learn/pilot/` URLs remain stable during this expansion.
 Existing modules retain their IDs and content so adding modules does not invalidate their saved progress.
-Relative links currently use `./` prefixes to work around Studio’s URL filter (upstream report, finding 5).
+Prefix relative links with `./` until the pinned exporter supports [root-relative and parent-relative links](UPSTREAM-REPORT.md#relative-links).
