@@ -14,6 +14,13 @@ I've listed the learning outcomes of the course below as it's vital to cover the
 5. Can evaluate the scalability of web applications at multiple abstraction levels.
 6. Has practical experience in designing, building, and deploying web applications that scale. 
 
+## Broader teaching aims
+
+When agents can produce code quickly, what still limits a team’s ability to deliver a reliable change?
+Across the three builds, we want students to practice directing and checking agent work, recognizing limits on human review and coordination, and taking responsibility for decisions made with incomplete evidence.
+These aims guide teaching and discussion.
+They carry no additional submission or grading requirements.
+
 ## Time plan
 
 The spring 2027 lectures meet on Mondays from 10:15 to 12:00 Helsinki time.

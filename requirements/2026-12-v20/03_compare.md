@@ -99,6 +99,11 @@ Deploy the selected post-experiment revision outside your development process us
 Rerun the [shared baseline](project_procedures.md#shared-baseline-workload).
 Record the configuration, operational steps, differences from the local run, the first observed limit and what remains uncertain.
 
+**Example interpretation.** “We used the same revision, data and steady workload in both environments.
+Across three runs, the median p95 for feed reads was 80 ms locally and 210 ms after deployment.
+All reads returned the expected events.
+Our laptop now reaches the application over the internet, so these timings alone can’t tell us whether the server took longer to handle each request.”
+
 ## Which architecture and workflow would you choose?
 
 ::label[final-comparison]

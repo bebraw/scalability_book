@@ -391,6 +391,8 @@ Each TA hears five teams in an hour.
 Give each team six minutes to present and four for questions.
 That leaves ten minutes per room for handovers, technical problems and further discussion.
 Teams can use existing evidence without preparing a slide deck.
+If the cause of a result is unclear, the TA can ask, “What would you measure one level deeper to check that explanation?”
+Naming the next measurement is enough.
 Ask each TA to bring back one discovery and one recurring difficulty.
 Invite the class to compare explanations before the lecturer’s talk.
 Rooms with fewer teams can use the remaining time to compare results.

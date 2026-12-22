@@ -161,6 +161,9 @@ For delegation, check the handoffs, waits and corrections that actually occurred
 
 <!-- speaker-notes -->
 
+Before showing this slide, ask whether a larger connection pool would help and whether another agent would shorten delivery.
+“Which question is about average occupancy, and which is about the fastest we could finish a fixed amount of work? Which law would you reach for in each case?”
+
 Sources: book/03_compare/08_scaling.md; specifications/03_compare.md#compare-one-agent-with-the-fleet; specifications/03_compare.md#analyze-the-three-applications
 
 ## Slide: Every response creates a new operational obligation
