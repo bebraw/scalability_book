@@ -264,7 +264,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v14` and rubric `2026-12-project-evidence-v6`.
+New runs use requirements `2026-12-v15` and rubric `2026-12-project-evidence-v6`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -353,9 +353,12 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v14`.
+New runs use requirement edition `2026-12-v15`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
+Accept one record for the engineering session and representative task, or a link to each from the effort entry.
+Use the architecture note and diagram to follow a real change in each phase.
+Assess the team’s explanation of state ownership and consistency against the linked checks.
 Use the team’s authorship note to identify what the students wrote, changed or checked and what the AI contributed.
 Each student includes their own note in their private phase portfolio.
 In a book-hosted run, they can put it in **Authorship note**. [Authorship examples](../specifications/project_procedures.md#authorship)
@@ -370,7 +373,7 @@ After the Establish review closes, check that each team can still open the assig
 Supply another released build or a runnable reference if needed. [Challenge activity](../specifications/02_challenge.md#benchmark-an-unfamiliar-implementation)
 Runs pinned to `2026-11-v1` or `2026-10-v2` retain the earlier individual passing rules.
 All editions assign a large model to Establish, a small model to Challenge, and a declared small/large or mixed-model fleet to Compare.
-The pre-course scope review retains three fresh builds, maintained specifications and an evolving ADR-style log, with a standard six-field ownership card in each phase's evidence index.
+The project requires three fresh builds, maintained specifications and an evolving ADR-style log.
 Required pressure work follows one primary procedure across A–B–C, a bounded correctness or recovery case in B, and one measured scaling response with its new obligation checked in Compare.
 Keep both peer reviews for Establish and Challenge and one evidenced friction finding with a checked improvement or justified follow-up per phase.
 Teams analyze their own fleet run.

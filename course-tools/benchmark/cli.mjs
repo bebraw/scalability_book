@@ -45,6 +45,32 @@ try {
   console.log(
     `Saved ${report.runs.length} runs to ${args[1]}; complete=${report.complete}.`,
   );
+  if (report.failure) console.error(report.failure);
+  for (const run of report.runs) {
+    const issues = [];
+    if (run.counts.valid !== run.counts.scheduled)
+      issues.push(
+        `${run.counts.valid}/${run.counts.scheduled} valid (see observations)`,
+      );
+    if (!run.verification.ok)
+      issues.push(
+        `failed checks: ${run.verification.checks
+          .filter((c) => !c.ok)
+          .map((c) => c.name)
+          .join(", ")}`,
+      );
+    if (!run.resource.available) issues.push("missing resource measurement");
+    if (run.reconciliation.some((write) => write.outcome === "unresolved"))
+      issues.push("unresolved writes (see reconciliation)");
+    if (issues.length) console.error(`${run.runKey}: ${issues.join("; ")}`);
+  }
+  const display = (value, unit) =>
+    Number.isFinite(value) ? `${value.toFixed(2)} ${unit}` : "unavailable";
+  for (const summary of report.summaries) {
+    console.log(
+      `${summary.profile}: median throughput ${display(summary.medianValidCompletionsPerSecond, "valid/s")}; median p95 ${display(summary.medianP95Ms, "ms")}`,
+    );
+  }
   if (
     !report.complete ||
     report.summaries.some(

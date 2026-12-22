@@ -1413,7 +1413,7 @@ function renderMovedProjectSections(phase) {
         "6-minimum-project-harness",
         "maintained-specifications-and-decision-records",
       ],
-      ["Ownership card", "ownership-card"],
+      ["Explain your architecture", "ownership-card"],
       [
         "Measure the application",
         "7-shared-runtime-workload-and-progressive-scalability-analysis",

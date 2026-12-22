@@ -45,7 +45,8 @@ Reviewers use the starter’s [phase evidence index](project_procedures.md#submi
 You can earn later points even if you miss an earlier one.
 For setup, use the single 0–2 score described below.
 Use your existing evidence index. One result can answer several different questions.
-For example, the same run can show that you recorded timeouts and that you tested a prediction about a queue.
+For example, a single [engineering session](project_procedures.md#shared-engineering-sessions) can show how you worked with the agent, which failure slowed you down and how you checked the fix.
+Link it once and point to the relevant observation for each claim.
 Repeating a claim earns no extra credit.
 Reviewers use the authorship note to identify what the team produced, checked and decided when applying these criteria. [Example notes](project_procedures.md#authorship)
 
@@ -107,7 +108,7 @@ You can earn all six points when a change makes performance worse or the expecte
 
 ::label[architecture]
 
-Use a real change, your ownership card and the relevant decision record.
+Use a real change, your [architecture note and diagram](project_procedures.md#explain-your-architecture) and the relevant decision record.
 
 1. Trace the change from its entry point through the components responsible for it.
 2. Identify who owns the affected state and how updates keep it consistent with the event history.
@@ -144,7 +145,7 @@ Optional activities carry no separate points.
 
 #### Ownership and reflection · 3 points
 
-1. Use the ownership card to explain what the event workflow promises, what lies outside its responsibility and which check verified that promise.
+1. Explain what the event workflow promises, what lies outside its responsibility and which check verified that promise.
 2. Use a specific change to explain where the model succeeded or needed help.
 3. Explain how tools, environment or team decisions could account for part of that outcome.
 
@@ -159,7 +160,7 @@ Optional activities carry no separate points.
 
 #### Architecture under pressure · 5 points
 
-1. Use B’s ownership card to predict how a particular design choice will behave under pressure.
+1. Predict how a specific design choice in B will behave under pressure and explain why.
 2. Repeat A’s primary pressure on B and explain how the result supports or challenges that prediction.
 3. Test a correctness or recovery case.
    Explain what held or broke and what a proposed response would need to protect.

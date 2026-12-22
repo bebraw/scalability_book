@@ -9,6 +9,45 @@ import { fileURLToPath } from "node:url";
 const run = promisify(execFile);
 const cli = fileURLToPath(new URL("../cli.mjs", import.meta.url));
 
+test("CLI distinguishes a finished run with failed checks from a successful baseline", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "course-runner-cli-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const adapter = join(directory, "synthetic.mjs");
+  const output = join(directory, "report.json");
+  await writeFile(
+    adapter,
+    `
+    export function createAdapter() {
+      let run = 0;
+      return {
+        metadata: Object.fromEntries("name version implementation commit environment configuration boundary persistence retryPolicy cachePolicy".split(" ").map(key => [key, "synthetic"])),
+        reset() { run++; },
+        execute(op) { return {outcome: op.kind === "reject" ? "expected_rejection" : "valid"}; },
+        quiesce() { return true; },
+        reconcile() { return []; },
+        verify() { return {checks: [{name:"event count", ok:run !== 3}]}; },
+        resource() { return {name:"synthetic", unit:"bytes", kind:"gauge", value:1, boundary:"test"}; }
+      };
+    }`,
+  );
+  await assert.rejects(
+    run(process.execPath, [cli, adapter, output]),
+    (error) => {
+      assert.equal(error.code, 2);
+      assert.match(error.stderr, /steady-2: failed checks: event count/);
+      assert.doesNotMatch(error.stderr, /steady-1:/);
+      assert.match(
+        error.stdout,
+        /higher-concurrency: median throughput .* valid\/s; median p95 .* ms/,
+      );
+      return true;
+    },
+  );
+  const report = JSON.parse(await readFile(output, "utf8"));
+  assert.equal(report.complete, true);
+  assert.equal(report.summaries[0].allChecksPassed, false);
+});
+
 test("CLI refuses an existing evidence file before loading the adapter", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "course-runner-cli-"));
   t.after(() => rm(directory, { recursive: true, force: true }));

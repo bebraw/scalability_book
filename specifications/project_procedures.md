@@ -1,8 +1,18 @@
 # Project Procedures
 
-Use these instructions when you set up a build, measure it or review someone else's work.
-The [common contract](00_common_project.md) describes the outcomes your application must demonstrate.
-Your phase brief lists the additional work for [Establish](01_establish.md), [Challenge](02_challenge.md) or [Compare](03_compare.md).
+**Your evidence index is your team report.** Open `projects/<phase>/evidence/index.md` in the [project starter (ZIP)](/downloads/project/project-starter.zip).
+Fill it in as you work.
+Link each result once, even when it answers several questions.
+
+1. **Get started.** [Form your team](#working-as-a-three-person-team) and [check what you can reuse](#start-each-implementation-fresh).
+2. **Build.** [Set up the application](#set-up-a-reproducible-build) and [investigate one question together](#shared-engineering-sessions).
+3. **Measure.** [Run the baseline](#measure-the-application), then [change one condition](#investigate-one-pressure-across-builds).
+4. **Submit.** [Check the index](#submit-one-evidence-bundle-per-phase) and [test the archive](#package-the-source).
+5. **Establish and Challenge only.** [Review another team’s application](#review-another-team-s-application) and respond to your reviewers.
+
+Use the [common contract](00_common_project.md) for what to build and your phase brief for what changes: [Establish (A)](01_establish.md), [Challenge (B)](02_challenge.md) or [Compare (C)](03_compare.md).
+Working alone?
+Follow the [solo arrangements](solo.md) for team activities.
 
 ## Working as a three-person team
 
@@ -17,21 +27,23 @@ The operator works with the agent, the challenger questions its assumptions, and
 At handoff, share the revision, the check already run and the next open question.
 In Establish and Challenge only one coding agent runs at a time across the team.
 In Compare the team supervises the fleet's integrated work.
-
-### Shared engineering sessions
-
-Spend about 30 minutes per phase investigating one question together.
-Before using the agent, each person predicts the outcome or proposes a design.
-Compare predictions, investigate, and have someone other than the operator run or interpret the check and explain the decision.
-Record who did what, the prediction or disagreement, the result, and what you accepted or still doubt in your existing evidence.
-
-Choose a question about correctness in A, behavior under pressure in B, or a scaling response and its new failure mode in C.
 An approved pair combines challenger and validator and rotates the operator.
 In a larger group, share active investigation and validation.
 
+## Start each implementation fresh
+
+Begin each build in its own clean phase directory from the course starter.
+
+- **Bring:** course materials and checks, behavior-level specifications, decision history, terminology, user-facing copy, technology-neutral diagrams and generic tools.
+- **Leave behind:** earlier application source, implementation-specific tests, generated components and implementation-specific configuration.
+  This also applies to other teams’ work and code embedded in prompts.
+
+You may use documented third-party libraries, public starters and framework generators inside the phase directory.
+Acknowledge ideas from others and disclose uncertain reuse in the evidence index.
+The [optional paired experiment](#run-a-matched-single-agent-and-fleet-probe) uses copies of a frozen revision for that experiment only.
+
 ## Set up a reproducible build
 
-Start from the [course project starter (ZIP)](/downloads/project/project-starter.zip).
 Keep the shared application specification in `specifications/` and the decision log in `docs/adrs/`.
 Use each phase’s directory under `projects/` for its implementation, README, architecture note and evidence index.
 You may replace the supplied Node application and tests with your chosen stack and checks.
@@ -49,78 +61,83 @@ Link a readable snapshot so a reviewer can see what you intended, what works and
 Start a decision log with the stack choice.
 For consequential decisions, record who owns the choice, alternatives, reasons, assumptions and consequences, how reversible it is and what evidence would prompt a review.
 Revisit decisions in later phases, keeping the earlier reasoning and linking the status and evidence for each revision.
-Use a diagram and a short architecture note to explain the running system.
 
-### Ownership card
+**Example decision.** “Mia chose one database transaction for the item and event.
+Separate writes could leave a started item without a matching event if the second write failed.
+This assumes one database.
+Splitting the stores would require a migration.
+Revisit if lock waits slow down writes.”
 
-In each evidence index, use the heading **Ownership card** and name the phase and revision.
-For the event workflow, identify its code entry points, who owns and changes the state, the interfaces and behavior it promises, which components depend on which others, what lies outside its responsibility, and the checks, results and person or role that accepted it.
-Short answers or links to your evidence are enough.
+### Shared engineering sessions
+
+In each phase, get together to explore a course topic you want to understand better.
+Choose a question from your project and decide together how long to spend on it.
+If a result surprises you, follow up on it.
+It’s fine to finish with an open question.
+
+For example, what happens if saving an event fails halfway through an update?
+Why did adding workers slow down your application?
+What could go wrong if you cached the feed?
+
+Before using the agent, share your predictions or design ideas and discuss why you expect them to work.
+Have someone other than the operator run or interpret a check.
+Talk through what the result taught you, what you now accept and what you still doubt.
+
+In your [representative task](#effort-and-execution) entry, briefly record who did what, your predictions or disagreement, the result and your conclusions.
+If you chose a different task for that entry, link to your session notes instead.
+
+**Example session and task.** “Our brief was to start an item and record one event under the transaction decision above.
+Jo and Mia expected both writes to roll back.
+Lee predicted a partial update.
+Jo asked the agent to implement the change.
+Lee challenged the success-only test.
+Mia forced the event insert to fail and found the item active.
+After Jo moved both writes into the transaction, Mia repeated the check.
+The item stayed initial and no event appeared.
+We accepted rollback for this case.
+Concurrent starts remain untested.”
+
+In your own entry, link the starting revision, configuration, usage and test output alongside the account.
+
+### Explain your architecture
+
+::label[ownership-card]
+
+In `architecture.md`, draw a small diagram and use a real change to explain how your application works.
+These questions can guide your explanation:
+
+- When someone starts an item, where does the request go?
+  Which component keeps the item and its events consistent?
+- Why did you choose this design?
+  What did you give up?
+- If demand grew, what would you expect to change first, and why?
+
+Link the relevant decision and a check that shows what happened.
+You can use the investigation from your shared session.
 
 ## Measure the application
 
-Use the fixed baseline to compare all three builds.
-Choose one pressure that matters to your design and investigate it across the phases.
+Run the same workload on A, B and C so you can compare them.
+The [course-provided benchmark runner](/downloads/project/benchmark-runner.zip) schedules operations, enforces deadlines and calculates throughput and latency.
+You write the **adapter** that calls your application and checks what it saved.
 
-### Shared baseline workload
+1. **Try one write.** Open `benchmark/README.md` in the ZIP.
+   Adapt `example-create.mjs` to a disposable instance.
+   Check that the item and its creation event both exist.
+2. **Connect the other operations.** Follow the README to reset and load the test data, check responses and stored results, and measure one application resource.
+3. **Run the baseline.** Use the README command with a new report filename.
+   Expect one warm-up and six measured repetitions.
+   Check for failures before interpreting timings.
+4. **Save the report.** Link the JSON under **Product and measurement evidence**.
+   Add missing context or checks alongside it.
+   You can use the runner’s statistics directly.
 
-Use the [course-provided benchmark runner](/downloads/project/benchmark-runner.zip) or your own reproducible runner.
-Both follow this protocol.
 In A, choose where a logical user operation starts and finishes.
 Use that [measurement boundary](/concepts/#measurement-boundary) for B and C.
 Your adapter must exercise the real application and persistence path, validate the response and say what the acknowledgement guarantees.
 Report additional boundaries separately.
 
-**Fixture.** Create eight workspaces named `workspace-01` through `workspace-08`.
-Give each 50 items, with 20 initial, 15 active and 15 finished, and all their creation and transition events.
-Distribute four actors (`actor-01` through `actor-04`) deterministically.
-Map stable fixture keys to your application's identifiers.
-
-**Operations.** Fix and record the seed for the operation order.
-Concurrent transitions and rejections use distinct items.
-
-| Share | Operation                         | Target                                                                            |
-| ----: | --------------------------------- | --------------------------------------------------------------------------------- |
-|   30% | Read the feed                     | Split evenly across unfiltered, workspace-filtered and event-type-filtered reads. |
-|   15% | Read a summary                    | Rotate through all eight workspaces evenly.                                       |
-|   20% | Create an item                    | Rotate workspaces and actors, and use a unique deterministic title for each item. |
-|   15% | Start an item                     | Use a distinct initial item for each operation.                                   |
-|   10% | Finish an item                    | Use a distinct active item for each operation.                                    |
-|   10% | Attempt an unsupported transition | Check the rejection and verify that the item's state and events stayed the same.  |
-
-| Profile            | Operations | Maximum concurrency |  Repetitions |
-| ------------------ | ---------: | ------------------: | -----------: |
-| Warm-up            |        100 |                   1 | 1 unmeasured |
-| Steady             |        500 |                   4 |   3 measured |
-| Higher concurrency |        200 |                  16 |   3 measured |
-
-Start from the fixture, then reset and reseed after warm-up and before every measured repetition.
-Each worker takes the next operation in the seeded sequence as soon as its previous one completes or times out.
-Disable adapter retries.
-Record the cache policy and any application retries, counting internal attempts separately.
-
-**Deadlines.** Use 10 seconds per operation and five minutes per measured repetition across comparable runs.
-Obtain instructor approval before the comparison for boundary-specific alternatives.
-At the run deadline, stop dispatching and save the IDs of queued (not started) and active (unfinished) operations.
-A timed-out write may still commit.
-Reconcile state and events for timed-out or unfinished writes, report unresolved outcomes, and let outstanding work finish or isolate it before resetting.
-
-**Results.** Keep the following evidence for every repetition, including incomplete runs.
-Label any reduced diagnostic run.
-
-- The revision, implementation, environment, configuration, adapter version, seed and elapsed time.
-- Scheduled, dispatched and valid completions, plus valid completions per second.
-  Break out reads, writes and expected rejections.
-  An expected rejection counts only after checking unchanged state and events.
-- Not-started, unfinished and timed-out counts with known waits or deadline lower bounds.
-  Report crashes, unexpected rejections, invalid responses and other errors separately.
-- Raw valid completion latencies, sample count, median and nearest-rank p95 (sorted observation at `ceil(0.95 × n)`).
-  These latencies describe only the operations with a valid outcome by the deadline.
-- Post-run checks of states, events, filters and summaries, and one consistent application resource measure such as CPU time, memory use or storage growth.
-
-For each measured profile, report the median of the repetition throughput rates and the median of the repetition p95s.
-If any repetition has zero valid completions, its p95 and the profile's median p95 are unavailable.
-Keep small samples descriptive and identify environmental differences when comparing results.
+The [baseline protocol](#shared-baseline-workload) below applies whether you use the supplied runner or write your own.
 
 ### Investigate one pressure across builds
 
@@ -153,6 +170,17 @@ For Establish's contributor or change claim, use a change scenario and explain a
 | Response and recovery  | What would you change, what cost or failure would it introduce, and how could you recover?                                       |
 | Evidence               | Identify the revision, observations and projections, and link the repetitions and their measurement conditions.                  |
 
+**Example plan for A.** “Can we keep feed reads under 200 ms at p95 as history grows?
+Repeat the same four-worker feed test with 1,000 and 10,000 events on one machine.
+Keep page size fixed and exclude writes.
+We predict a full scan will dominate.
+Check rows scanned and latency.
+An index might help reads but slow writes.
+Measure both before keeping it; drop the index if needed.”
+
+Add your revision and results to the plan.
+For A’s second claim, describe a [contributor change](01_establish.md#what-to-do-and-submit) such as adding a transition.
+
 ### Arrival-controlled overload and recovery
 
 For claims about sustained demand, queue growth or admission control, schedule arrivals independently of completions.
@@ -160,26 +188,15 @@ Record work offered, completed, rejected and left unfinished.
 To claim recovery, observe the service after arrivals stop.
 Use the same procedure across implementations. [Worked example in Chapter 3](/chapters/benchmarking/#worked-example-measure-overload-and-recovery)
 
-## Start each implementation fresh
-
-Begin each build in its own clean phase directory from the course starter.
-Bring course materials and checks, behavior-level specifications, decision history, terminology, user-facing copy, technology-neutral diagrams and generic tools.
-You may use documented third-party libraries, public starters and framework generators for the implementation inside that directory.
-
-Leave earlier application source, implementation-specific tests, generated components and implementation-specific configuration in their original build.
-This applies to other teams' work and to code embedded in prompts.
-Acknowledge ideas from others and disclose uncertain reuse in the evidence index. The [optional bounded paired task](#run-a-matched-single-agent-and-fleet-probe) uses copies of a frozen revision for that experiment only.
-
 ## Submit one evidence bundle per phase
 
-Use the starter’s `projects/<phase>/evidence/index.md` as the entry point for grading.
-Identify your group, phase and frozen revision there.
-Keep its reporting sections, link each required result once and identify any gaps.
-Linked evidence may use any readable format.
-Freeze the source, setup and initial evidence first.
-In Establish and Challenge, link both reviews and your response by the final evidence deadline.
-In Compare, submit C’s code for TA inspection and link the earlier A and B submissions.
-Submit private individual portfolios separately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
+1. **At source freeze:** identify your group, phase and frozen revision in the index. Keep the starter headings.
+   Link your results in any readable format and mark gaps.
+   Freeze the [source archive](#package-the-source), setup and initial evidence.
+   For Compare, submit C for TA inspection and link A and B.
+2. **By the final evidence deadline:** add later results.
+   For Establish and Challenge, link the review you gave, the one you received and your response.
+3. **Individually:** submit your private portfolio separately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
 
 Keep drafts within your group and the teaching staff until submission.
 Use the checklist to point reviewers to evidence or identify missing work.
@@ -221,6 +238,8 @@ Before writing or submitting an external issue or pull request, check the projec
 
 ### Development setup
 
+Use **Setup and provenance** in the index.
+
 Identify the commit, stack, storage and deployment.
 Link the exact course configuration and confirm which models, roles, routes and environment actually ran.
 Record changes and fallbacks.
@@ -229,6 +248,10 @@ Include exposed model and serving settings that matter to your claim, and identi
 
 ### Effort and execution
 
+Use **Effort and representative task**.
+A [shared session](#shared-engineering-sessions) can supply the entire task record.
+If you documented them separately, link both from this entry.
+
 Record elapsed time, estimated active human time and model usage, cost or resource use across workers and retries.
 Explain the cost basis and gaps in measurement.
 Keep consequential failures, abandoned attempts and human corrections.
@@ -236,14 +259,16 @@ For one representative agent-assisted task, show the brief, relevant configurati
 
 ### Product evidence
 
+Use **Product and measurement evidence**.
+
 Link your walkthrough or equivalent observations, automated test results, every baseline repetition and its resource measure, known defects and evidence of a working local or deployed application.
 Compare also requires a realistic deployment.
 Describe a resource proxy in its own units, such as CPU time or peak memory.
 
 ### Engineering explanation
 
-Link the ownership card, diagram, architecture note, specification and decision log for this revision.
-Include your pressure record.
+Link the [architecture note and diagram](#explain-your-architecture), specification and decision log for this revision.
+Keep the pressure record with your measurements.
 Identify one place where development slowed, the observation that revealed it, what you tried and the result, or a justified next step.
 A test failure or a review finding can supply that evidence.
 Distinguish your observations from your explanation and keep unsuccessful changes visible.
@@ -279,8 +304,75 @@ Share a short review with the authors and submit it with a link to the frozen re
 Support your observations with evidence, such as a test, a code example or a setup error.
 If the comparison changes your thinking, add a follow-up to your ADR so readers can still see the original reasoning.
 
+**Example review excerpt.** “We both assume a start must survive a restart.
+Our ADR 2 uses one transaction.
+Your service saves the item first and retries the event separately.
+In our copy, stopping the worker left the feed empty until restart.
+Our approach would require moving your event store into the same database.
+We would keep our transaction because our readers need the event immediately.”
+
 When you receive feedback, explain what you learned and what, if anything, you would change.
 Link the review and your response from your phase evidence index.
+
+## Shared baseline workload
+
+Use this reference when wiring up the adapter or checking a custom runner. [Back to the measurement steps](#measure-the-application)
+
+### Test data and operations
+
+Create eight workspaces named `workspace-01` through `workspace-08`.
+Give each 50 items, with 20 initial, 15 active and 15 finished, and all their creation and transition events.
+Distribute four actors (`actor-01` through `actor-04`) deterministically.
+Map stable fixture keys to your application's identifiers.
+Fix and record the seed for the operation order.
+Concurrent transitions and rejections use distinct items.
+
+| Share | Operation                         | Target                                                                            |
+| ----: | --------------------------------- | --------------------------------------------------------------------------------- |
+|   30% | Read the feed                     | Split evenly across unfiltered, workspace-filtered and event-type-filtered reads. |
+|   15% | Read a summary                    | Rotate through all eight workspaces evenly.                                       |
+|   20% | Create an item                    | Rotate workspaces and actors, and use a unique deterministic title for each item. |
+|   15% | Start an item                     | Use a distinct initial item for each operation.                                   |
+|   10% | Finish an item                    | Use a distinct active item for each operation.                                    |
+|   10% | Attempt an unsupported transition | Check the rejection and verify that the item's state and events stayed the same.  |
+
+### Schedule and deadlines
+
+| Profile            | Operations | Maximum concurrency |  Repetitions |
+| ------------------ | ---------: | ------------------: | -----------: |
+| Warm-up            |        100 |                   1 | 1 unmeasured |
+| Steady             |        500 |                   4 |   3 measured |
+| Higher concurrency |        200 |                  16 |   3 measured |
+
+Start from the fixture, then reset and reseed after warm-up and before every measured repetition.
+Each worker takes the next operation in the seeded sequence as soon as its previous one completes or times out.
+Disable adapter retries.
+Record the cache policy and any application retries, counting internal attempts separately.
+
+Use 10 seconds per operation and five minutes per measured repetition across comparable runs.
+Obtain instructor approval before the comparison for boundary-specific alternatives.
+At the run deadline, stop dispatching and save the IDs of queued (not started) and active (unfinished) operations.
+A timed-out write may still commit.
+Reconcile state and events for timed-out or unfinished writes, report unresolved outcomes, and let outstanding work finish or isolate it before resetting.
+
+### Reading the results
+
+Keep the following evidence for every repetition, including incomplete runs.
+Label any reduced diagnostic run.
+
+- The revision, implementation, environment, configuration, adapter version, seed and elapsed time.
+- Scheduled, dispatched and valid completions, plus valid completions per second.
+  Break out reads, writes and expected rejections.
+  An expected rejection counts only after checking unchanged state and events.
+- Not-started, unfinished and timed-out counts with known waits or deadline lower bounds.
+  Report crashes, unexpected rejections, invalid responses and other errors separately.
+- Raw valid completion latencies, sample count, median and nearest-rank p95 (sorted observation at `ceil(0.95 × n)`).
+  These latencies describe only the operations with a valid outcome by the deadline.
+- Post-run checks of states, events, filters and summaries, and one consistent application resource measure such as CPU time, memory use or storage growth.
+
+For each measured profile, report the median of the repetition throughput rates and the median of the repetition p95s.
+If any repetition has zero valid completions, its p95 and the profile's median p95 are unavailable.
+Keep small samples descriptive and identify environmental differences when comparing results.
 
 ## Optional Compare experiments
 

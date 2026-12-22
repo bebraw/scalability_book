@@ -28,6 +28,8 @@ Explain the pricing or departmental resource-cost basis separately from personal
 
 For one representative AI-assisted task, capture this compact record as the work happens:
 
+- [Engineering session](/project/procedures/#shared-engineering-sessions): _who did what, predictions before agent use and challenged assumption.
+  Use the checks and decision below, or link a separate session record._
 - **Brief and starting revision.** _Name the entry in the [shared task list](../../../tasks.md) or quote the brief you used.
   Give the commit you started this task from and the relevant specification or decision._
 - Actual model/harness and attempt conditions: _link the setup above and any deviations_.
@@ -47,7 +49,7 @@ Keep a curated account; an unredacted transcript is not the submission.
 - Repeated shared baseline workload: _adapter, synthetic fixture/reset, measurement boundary, profiles, repetitions, correctness checks, and results_.
 - Resource-efficiency proxy: _signal, procedure, units, and limits; do not relabel a resource proxy as energy or carbon_.
 - Operational evidence: _local run or deployment, environment, known defects, and incomplete requirements_.
-- Primary-pressure record: _link the declared pressure, procedure, observations, interpretation, and limits; extend it under the current phase brief_.
+- [Runtime pressure](/project/procedures/#pressure-record-template): _prediction, boundary, range, excluded variable, repeatable workload change, first limit and signal, checks and repetitions, results or projections, response, cost and recovery_.
 
 Use the [common workload and pressure record](/project/procedures/#measure-the-application) rather than inventing a different baseline.
 Preserve failed checks and incomplete outcomes.
@@ -59,22 +61,8 @@ Preserve failed checks and incomplete outcomes.
 - One evidenced development bottleneck: _phase/revision, observation, response and rationale, check result or justified next step_.
 - Reflection: _separate observation from possible explanation and unsupported inference_.
 
-### Ownership card
+## Peer reviews
 
-**Phase and submitted revision:** A, _full commit_.
-
-| Field                     | Answer or evidence link                                                  |
-| ------------------------- | ------------------------------------------------------------------------ |
-| Code entry points         | _Source root and composition/request entry for the core event workflow._ |
-| State authority           | _Authoritative state and the component allowed to change it._            |
-| Public contracts          | _Interfaces, lifecycle, and event-recording obligations._                |
-| Dependency direction      | _Which components may depend on which others._                           |
-| Excluded responsibilities | _What this workflow or component does not own._                          |
-| Validation and acceptance | _Checks, results, and who accepts the work._                             |
-
-## Engineering session and peer reviews
-
-- Engineering session: _who did what, prediction, challenged assumption, check, acceptance decision and remaining uncertainty_.
 - [Peer review you gave](/project/procedures/#review-another-team-s-application): _link the frozen revision and your short comparison, including the ADR you chose, supporting evidence and what you learned_.
 - Review you received and your response: _link both and any follow-up to your ADR_.
 
@@ -84,8 +72,9 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 
 - First closed product loop and deliberately deferred optional scope: _describe and link accepted behavior_.
 - Stack hypothesis and evolving decisions: [ADR-001](../../../docs/adrs/ADR-001-stack.md), with the actual choice, learning question, risks, and revisit condition.
-- Two bounded scalability claims: _one about runtime demand/data and one about contributors/change; name pressure, boundary, range, first limit/signal, response, trade-off, evidence, and an excluded dimension_.
-- Repeatable primary pressure: _hypothesis, declared fixture/workload transformation and resource limit, correctness/failure checks, repetitions, observations, and limits_.
+- Second claim, about contributors or change: _use the same pressure fields as the runtime claim above.
+  Describe the change scenario, evidence and limits.
+  Explain any inapplicable steps._
 - Large-model workflow reflection: _what worked, what needed smaller tasks/context/correction or manual work, which limits belonged to model/harness/project, and supporting evidence_.
 
 Freeze source and initial evidence at the implementation deadline; add the review report and response in the later evidence stage without replacing that frozen record.

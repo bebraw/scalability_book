@@ -138,6 +138,7 @@ Current behavior belongs in the owning contract and operating guide; old follow-
 | [ADR-086](implemented/ADR-086-count-any-seven-of-ten-lectures.md)                                   | Count writing credit for any seven of ten lectures, including optional opening and closing reflections.                                                     |
 | [ADR-087](implemented/ADR-087-score-project-evidence.md)                                            | Publish point-by-point project criteria and give more weight to scalability and architecture.                                                               |
 | [ADR-088](implemented/ADR-088-calibrate-individual-grades.md)                                       | Confirm individual grades with a confidential final assessment and review passing grade boundaries.                                                         |
+| [ADR-089](implemented/ADR-089-use-the-architecture-note-for-assessment.md)                          | Assess architecture through the existing note, diagram and checks.                                                                                          |
 
 [The learning workspace guide](../learning-workspace.md) records current companion and peer behavior, rollout requirements and learner-evaluation limits.
 

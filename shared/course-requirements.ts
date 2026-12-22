@@ -9,7 +9,7 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v14";
+export const requirementVersion = "2026-12-v15";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -581,11 +581,50 @@ const earlierEditions = {
     },
   },
 } as const;
+const projectEvidenceEdition = {
+  ...earlierEditions["2026-12-v13"],
+  rubric: rubricVersion,
+} as const;
 export const requirementEditions = {
   ...earlierEditions,
+  "2026-12-v14": projectEvidenceEdition,
   [requirementVersion]: {
-    ...earlierEditions["2026-12-v13"],
-    rubric: rubricVersion,
+    ...projectEvidenceEdition,
+    common: projectEvidenceEdition.common
+      .filter((item) => item.id !== "shared-session")
+      .map((item) => {
+        if (item.id === "architecture")
+          return {
+            ...item,
+            detail:
+              "Link your architecture note and diagram. Trace a real change, explain who keeps the item and events consistent and link the decision and check.",
+            anchor: "explain-your-architecture",
+          };
+        if (item.id === "effort")
+          return {
+            ...item,
+            title: "Effort, representative task and engineering session",
+            detail:
+              "Link phase time, human effort, usage or cost and gaps. One entry can cover the task and session: brief, configuration, roles, predictions, challenge, checks, failures or corrections, acceptance and remaining doubt. If recorded separately, link both here.",
+          };
+        return item;
+      }),
+    phases: {
+      ...projectEvidenceEdition.phases,
+      establish: projectEvidenceEdition.phases.establish.filter(
+        (item) => item.id !== "a-ownership",
+      ),
+      challenge: projectEvidenceEdition.phases.challenge.map((item) =>
+        item.id === "b-architecture"
+          ? {
+              ...item,
+              title: "Architecture hypothesis",
+              detail:
+                "Link your prediction for B and the pressure test that checked it.",
+            }
+          : item,
+      ),
+    },
   },
 } as const;
 type RunEdition = Partial<Pick<Course, "requirements" | "rubric">>;

@@ -82,6 +82,14 @@ node cli.mjs /path/to/your-adapter.mjs /path/to/new-report.json course-2026
 ```
 
 The CLI reserves the file and saves each completed repetition.
+Read any warnings first.
+For example, `steady-2` means the second steady repetition.
+Find that `runKey` in `runs` and inspect `observations` for individual operations, `verification.checks` for stored results and `reconciliation` for uncertain writes.
+If a create times out, look up its unique title and creation event after outstanding work stops.
+If you cannot establish what happened, record `unresolved`.
+The terminal shows rounded profile medians.
+Link the JSON report directly in your evidence index for the full results.
+
 Exit `1` indicates a command or execution failure.
 Exit `2` means the run was incomplete, an operation or check failed, or resource evidence was missing.
 Keep partial and failed reports and explain any rerun.

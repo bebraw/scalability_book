@@ -22,7 +22,7 @@ Record the actual model, hosting, harness and consequential manual corrections.
 ## What to do and submit
 
 Use B's [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase) for the work below.
-Document the event workflow in B’s [ownership card](project_procedures.md#ownership-card).
+In B’s [architecture note](project_procedures.md#explain-your-architecture), show how your design handles the event workflow.
 Update the relevant specifications and decision log with what B's evidence supports or changes, preserving A's reasoning.
 
 Repeat the common acceptance checks and [baseline workload](project_procedures.md#shared-baseline-workload) with A's units and measurement boundary.
@@ -75,7 +75,7 @@ The same incident can explain your A–B difference.
 
 ## Before you submit
 
-Link B’s checks, ownership card, pressure test, Little’s Law calculation, Chapter 6 entry and A–B comparison in one evidence index.
+Link B’s checks, architecture note, pressure test, Little’s Law calculation, Chapter 6 entry and A–B comparison in one evidence index.
 Add both peer reviews and your response when available.
 
 [Submission stages](00_introduction.md#submit-each-phase-in-stages) · [Challenge scoring](grading.md#challenge-specific-criteria-10-points)

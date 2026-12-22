@@ -629,9 +629,9 @@ What would you measure before choosing between a shorter lifetime, explicit inva
 In the [course project](/project/challenge/), you build the same Work Activity Tracker first with a large-model agent (A) and then from scratch with a smaller-model agent (B).
 Which architectural decision from the class discussion of A would you revisit in B?
 If an agent suggested it, which alternative did your team consider and why did you accept its suggestion?
-Use the [ownership card](/project/procedures/#ownership-card) to connect the decision to the code, the state it changes and the promise it makes to callers.
+Use your [architecture diagram](/project/procedures/#explain-your-architecture) to connect the decision to the code, the state it changes and the promise it makes to callers.
 Predict what will happen under pressure and [check the prediction](/project/challenge/#apply-runtime-pressure).
-Link your hypothesis, ownership card and observed result from B’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+Link your hypothesis, diagram and observed result from B’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
 
 The Lecture 4 note in the [course diary starter](/diary/) lets you try the [bookmark comparison](#what-does-a-feed-link-reproduce) with the tracker.
 

@@ -24,9 +24,37 @@ import {
   rubricVersion,
 } from "../shared/course.ts";
 
+test("v15 combines evidence locations without changing frozen v14 checklists or scoring", () => {
+  const previous = { requirements: "2026-12-v14" };
+  const current = { requirements: "2026-12-v15" };
+  assert.equal(
+    requirementsFor(current).rubric,
+    requirementsFor(previous).rubric,
+  );
+  for (const phase of phases) {
+    const oldIds = checklistEntries(previous, phase).map((item) => item.id);
+    assert.ok(oldIds.includes("shared-session"));
+    assert.equal(oldIds.includes("a-ownership"), phase === "establish");
+    const entries = checklistEntries(current, phase);
+    assert.deepEqual(
+      entries.map((item) => item.id),
+      oldIds.filter((id) => !["shared-session", "a-ownership"].includes(id)),
+    );
+    assert.match(
+      entries.find((item) => item.id === "effort")!.title,
+      /engineering session/i,
+    );
+    assert.match(
+      entries.find((item) => item.id === "architecture")!.detail,
+      /architecture note and diagram/i,
+    );
+    assert.doesNotMatch(JSON.stringify(entries), /ownership card/i);
+  }
+});
+
 test("v14 reweights the eight project scores and preserves the published v13 rubric", () => {
   const previous = requirementsFor({ requirements: "2026-12-v13" });
-  const current = requirementsFor({ requirements: requirementVersion });
+  const current = requirementsFor({ requirements: "2026-12-v14" });
   assert.equal(previous.rubric, tenLectureRubric);
   assert.equal(current.rubric, rubricVersion);
   assert.equal(
@@ -118,6 +146,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v11",
       "2026-12-v12",
       "2026-12-v13",
+      "2026-12-v14",
       requirementVersion,
     ],
   );

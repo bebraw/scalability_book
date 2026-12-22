@@ -89,13 +89,13 @@ For each claim, use the [pressure record](project_procedures.md#pressure-record-
 
 ::label[establish-the-evidence-baseline]
 
-Your [ownership card](project_procedures.md#ownership-card) and workflow reflection can draw on the same change.
+Use the same change to [explain your architecture](project_procedures.md#explain-your-architecture) and reflect on how you worked.
 Show what the model handled well and where it needed context, smaller tasks or correction.
 Distinguish model behavior from effects of tools, hardware, project or team.
 
 ## Before you submit
 
-In A’s [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase), link the working build and checks, stack decision, baseline, two predictions and ownership card.
+In A’s [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase), link the working build and checks, stack decision, baseline, two predictions and architecture note.
 Add the peer reviews and your response when available.
 
 [Submission stages](00_introduction.md#submit-each-phase-in-stages) · [Establish scoring](grading.md#establish-specific-criteria-10-points)

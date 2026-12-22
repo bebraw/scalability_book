@@ -24,7 +24,7 @@
 7. Revisit the architecture through a workflow change and a decision record.
    Distinguish the author’s Cloudflare default from the constraints of the teams’ own applications.
 8. Use the final table to connect an architectural decision to a check for implementation B.
-   Keep the existing ownership card and phase evidence requirements.
+   Ask teams to trace the change on their existing diagram.
 
 Appendix B covers crawler policy, cache keys, HTTP directives and validation, transaction isolation and the event-view rebuild.
 

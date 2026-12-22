@@ -29,6 +29,8 @@ State the pricing or departmental resource-cost basis separately from personal s
 
 For one representative AI-assisted task, capture this compact record as the work happens:
 
+- [Engineering session](/project/procedures/#shared-engineering-sessions): _who did what, predictions before agent use and challenged assumption.
+  Use the checks and decision below, or link a separate session record._
 - **Brief and starting revision.** _Name the entry in the [shared task list](../../../tasks.md) or quote the brief you used.
   Give the commit you started this task from and the relevant specification or decision._
 - Actual model/harness and attempt conditions: _link the setup above and any deviations_.
@@ -60,30 +62,14 @@ Preserve failed checks and incomplete outcomes.
 - One evidenced development bottleneck: _phase/revision, observation, response and rationale, check result or justified next step_.
 - Reflection: _separate observation from possible explanation and unsupported inference_.
 
-#### Ownership card
-
-**Phase and submitted revision:** C, _full commit_.
-
-| Field                     | Answer or evidence link                                                  |
-| ------------------------- | ------------------------------------------------------------------------ |
-| Code entry points         | _Source root and composition/request entry for the core event workflow._ |
-| State authority           | _Authoritative state and the component allowed to change it._            |
-| Public contracts          | _Interfaces, lifecycle, and event-recording obligations._                |
-| Dependency direction      | _Which components may depend on which others._                           |
-| Excluded responsibilities | _What this workflow or component does not own._                          |
-| Validation and acceptance | _Checks, results, and who accepts the work._                             |
-
-### Engineering session
-
-- Engineering session: _who did what, prediction, challenged assumption, check, acceptance decision and remaining uncertainty_.
-
 Keep private diaries, self/peer assessment, and individual portfolios outside this technical index.
 
 ## Fleet evidence
 
 - Fleet plan before implementation: _tasks, approved models, permitted changes, expected outputs, handoff, integration owner and stop conditions.
   Record access and budgets under the assigned configuration_.
-- Actual-run record: _actual models and routes, handoff, failed check or mistaken assumption, correction, result of the rerun and who accepted the integrated revision_.
+- Actual-run record: _link the representative task above if it covers the fleet correction.
+  Include actual models and routes, handoff, failed check or mistaken assumption, correction, result of the rerun and who accepted the integrated revision_.
 - B–C workflow comparison: _compare accepted work, time through acceptance, human effort and model usage or cost.
   Use waiting, integration, review or rework to explain an observed difference.
   Include retries, failed attempts, accounting basis and limits_.

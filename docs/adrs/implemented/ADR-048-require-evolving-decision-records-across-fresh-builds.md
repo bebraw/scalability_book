@@ -4,6 +4,8 @@
 
 **Date:** 2026-10-22
 
+Ownership card requirement: **Superseded by [ADR-089](ADR-089-use-the-architecture-note-for-assessment.md)** from `2026-12-v15`.
+
 [ADR-075](ADR-075-require-the-project-starter-for-reporting.md) sets a common location for shared decisions and phase evidence in runs on edition `2026-12-v8` and later.
 
 ## Context
