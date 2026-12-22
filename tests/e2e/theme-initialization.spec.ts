@@ -91,7 +91,7 @@ for (const width of [390, 1440]) {
     const navigation = header.getByRole("navigation", { name: "Primary" });
     const account = header.getByRole("button", { name: "Account & settings" });
     const assistant = header.getByRole("button", {
-      name: "Teaching assistant",
+      name: "Study tools",
     });
     const geometry = () =>
       Promise.all(
@@ -196,7 +196,7 @@ for (const width of [390, 320]) {
       "Search",
     ].map((name) => nav.getByRole("link", { name, exact: true }));
     const assistant = header.getByRole("button", {
-      name: "Teaching assistant",
+      name: "Study tools",
       exact: true,
     });
     const settingsButton = header.getByRole("button", {
@@ -284,6 +284,9 @@ for (const width of [390, 320]) {
     await expect(settings).toBeHidden();
     await expect(settingsButton).toBeFocused();
     await assistant.click();
+    await header
+      .getByRole("button", { name: "Ask the teaching assistant" })
+      .click();
     await expect(
       page.getByRole("dialog", { name: "Teaching assistant" }),
     ).toBeVisible();
@@ -301,7 +304,7 @@ test("the home logo and editorial chapter tools fit on one row at 1104px", async
   const controls = [
     home,
     header.getByRole("navigation", { name: "Primary" }),
-    header.getByRole("button", { name: "Teaching assistant" }),
+    header.getByRole("button", { name: "Study tools" }),
     header.getByRole("button", { name: "Account & settings" }),
     header.getByRole("button", { name: "Editorial tools", exact: true }),
   ];

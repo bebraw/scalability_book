@@ -1,5 +1,13 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
+export async function toggleTeachingAssistant(page: Page) {
+  const header = page.getByRole("banner");
+  await header.getByRole("button", { name: "Study tools" }).click();
+  await header
+    .getByRole("button", { name: /^(Ask|Close) the teaching assistant$/ })
+    .click();
+}
+
 export function assistantPanel(page: Page) {
   return page.locator("#learning-assistant");
 }

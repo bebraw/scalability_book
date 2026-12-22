@@ -41,7 +41,7 @@ function setOpen(open: boolean) {
   document.body.dataset.learningAssistantOpen = String(open);
   if (returnFocus)
     document
-      .querySelector<HTMLButtonElement>('[data-learning-toggle="assistant"]')
+      .querySelector<HTMLButtonElement>("[data-study-tools]")
       ?.focus({ preventScroll: true });
   saveLearningSession(session);
 }

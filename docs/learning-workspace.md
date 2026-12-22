@@ -50,7 +50,8 @@ The **Course diary guide** link in the footer and the **Obsidian course starter*
 Selecting a passage on a reading offers **Copy highlight**, which copies a Markdown quote and its public source link.
 Readers paste it where they want it in their open lecture note or other editor.
 This also works in Obsidian’s Restricted Mode.
-The **Teaching assistant** launcher opens discussion in the book.
+Choose **Study tools → Ask the teaching assistant** to open discussion in the book.
+**Study tools → Use your own agent** opens the [external agent guide](external-agent-setup.md).
 On desktop, drag the panel’s upper-left corner or focus it and use the arrow keys to resize it.
 Click the grip or press Enter to expand the default panel or restore a resized panel to its default size.
 The size lasts for the current page; phones use the bottom sheet.

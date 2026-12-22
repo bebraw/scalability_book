@@ -11,6 +11,7 @@ import {
 } from "../fixtures/learning-local-server.ts";
 import {
   openStandaloneConnection,
+  toggleTeachingAssistant,
   chooseAssistantTool,
   openAssistantSettings,
 } from "./learning-workspace.helpers.ts";
@@ -91,9 +92,7 @@ for (const native of [false, true])
         });
       });
       await page.goto("/demos/#demo-cache-decision-lab");
-      await page
-        .locator('.site-header [data-learning-toggle="assistant"]')
-        .click();
+      await toggleTeachingAssistant(page);
       const assistant = page.locator("#learning-assistant");
       await openStandaloneConnection(assistant);
       await assistant

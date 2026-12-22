@@ -1,17 +1,14 @@
 import { test, expect, type Page } from "@playwright/test";
 import { demoResources } from "../../shared/learning-resources.ts";
+import { toggleTeachingAssistant } from "./learning-workspace.helpers.ts";
 
 async function openDemoBridge(page: Page, id?: string) {
   await page.goto(id ? `/demos/#${id}` : "/demos/");
-  await page
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
   await expect(
     page.getByRole("dialog", { name: "Teaching assistant" }),
   ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
 }
 
 async function observeDemo(page: Page, id: string) {
@@ -47,13 +44,14 @@ async function changeDemoControl(
   );
 }
 
-test("assistant button action submits the ACID trace form", async ({
+test("the assistant can change the ACID write boundary but cannot submit unrelated forms", async ({
   page,
 }) => {
   const id = "demo-acid-transaction-lab";
   await openDemoBridge(page, id);
   const demo = page.locator(`#${id}`);
-  await expect(demo).toHaveAttribute("data-acid-result", "ready");
+  await expect(demo).toHaveAttribute("data-acid-result", "broken");
+  await expect(demo.locator("[data-acid-item-state]")).toHaveText("Finished");
   await demo.evaluate((root) => {
     const externalForm = document.createElement("form");
     externalForm.id = "synthetic-external-form";
@@ -77,18 +75,18 @@ test("assistant button action submits the ACID trace form", async ({
   expect(before.controls.map((control) => control.label)).not.toContain(
     "Submit without a form",
   );
-  const run = before.controls.find(
-    (control) => control.label === "Reveal modeled trace",
+  const boundary = before.controls.find((control) =>
+    String(control.label).startsWith("Write boundary"),
   );
-  expect(run).toMatchObject({ type: "button" });
-  const after = await changeDemoControl(page, id, run!.id, null);
+  expect(boundary).toMatchObject({ type: "select", value: "application" });
+  const after = await changeDemoControl(page, id, boundary!.id, "transaction");
 
-  await expect(demo).toHaveAttribute("data-acid-result", "broken");
-  await expect(demo.locator("[data-acid-item-state]")).toHaveText("Finished");
+  await expect(demo).toHaveAttribute("data-acid-result", "protected");
+  await expect(demo.locator("[data-acid-item-state]")).toHaveText("Active");
   await expect(demo.locator("[data-acid-events]")).toContainText(
     "No activity events stored",
   );
-  expect(after.visibleText).toContain("Finished");
+  expect(after.visibleText).toContain("ROLLBACK");
   await expect(page).toHaveURL(`/demos/#${id}`);
 });
 

@@ -96,7 +96,7 @@
   background: var(--bg);
   color: var(--accent-strong);
 }
-.learning-toggle[aria-expanded="true"] {
+.learning-toggle:has(+ #study-tools:popover-open) {
   background: color-mix(in srgb, var(--accent) 12%, var(--panel));
   border-color: var(--accent-strong);
   color: var(--accent-strong);
@@ -104,6 +104,44 @@
 .learning-toggle:focus-visible {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
+}
+#study-tools {
+  position: fixed;
+  inset: auto;
+  left: clamp(1rem, var(--study-left), 100% - 22rem);
+  margin: 0;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  box-shadow: var(--shadow);
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.4rem;
+}
+#study-tools > :is(button, a) {
+  display: flex;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.8rem;
+  color: var(--accent-strong);
+  background: transparent;
+  border: 0;
+  text-align: start;
+  text-decoration: none;
+  font: 0.92rem/1.35 var(--font-ui);
+  cursor: pointer;
+}
+#study-tools > a {
+  border-top: 1px solid var(--border);
+}
+#study-tools > :is(button, a):is(:hover, :focus-visible) {
+  background: var(--bg);
+}
+#study-tools small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font: 0.83rem/1.45 var(--font-ui);
 }
 .site-tools-panel {
   align-items: stretch;

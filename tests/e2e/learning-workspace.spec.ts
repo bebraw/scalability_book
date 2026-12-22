@@ -1,6 +1,7 @@
 import {
   openStandaloneConnection,
   assistantPanel,
+  toggleTeachingAssistant,
   openAssistantSettings,
   selectReading,
   downloadedMarkdown,
@@ -175,10 +176,7 @@ for (const width of [1440, 390]) {
       },
     );
     await page.goto("/chapters/benchmarking/");
-    await page
-      .locator(".site-header")
-      .getByRole("button", { name: "Teaching assistant", exact: true })
-      .click();
+    await toggleTeachingAssistant(page);
     const panel = assistantPanel(page);
     await openStandaloneConnection(panel);
     await panel.getByLabel("Companion address").fill(companionAddress);
@@ -303,10 +301,7 @@ async function connectSyntheticDiscussion(
   page: import("@playwright/test").Page,
 ) {
   await page.goto("/chapters/benchmarking/");
-  await page
-    .locator(".site-header")
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
   const panel = assistantPanel(page);
   await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);
@@ -609,10 +604,7 @@ test("the conversation picker immediately follows new discussions and retains a 
   page,
 }) => {
   await page.goto("/chapters/benchmarking/");
-  await page
-    .locator(".site-header")
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
   const panel = assistantPanel(page);
   await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);
@@ -711,10 +703,7 @@ test("first connection offers Obsidian, with terminal setup available on request
       requests.push(request.url());
   });
   await page.goto("/chapters/benchmarking/");
-  await page
-    .locator(".site-header")
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
   const panel = assistantPanel(page);
   await expect(
     panel.getByRole("button", { name: "Connect to Obsidian" }),
@@ -794,10 +783,7 @@ test("notebook-only connections explain setup before sending and retain the ques
       posts.push(request.url());
   });
   await page.goto("/chapters/benchmarking/");
-  await page
-    .locator(".site-header")
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
   const panel = assistantPanel(page);
   await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);
@@ -848,6 +834,39 @@ test("notebook-only connections explain setup before sending and retain the ques
   expect(posts).toEqual([]);
 });
 
+test("Study tools separates the assistant from external agent setup", async ({
+  page,
+}) => {
+  await page.goto("/concepts/");
+  const trigger = page.getByRole("button", { name: "Study tools" });
+  const choices = page.getByRole("group", { name: "Study tools" });
+  const ask = choices.getByRole("button", {
+    name: "Ask the teaching assistant",
+  });
+  const agent = choices.getByRole("link", { name: "Use your own agent" });
+  await trigger.press("Enter");
+  await expect(agent).toHaveAttribute("href", "/agents/");
+  await expect(page.locator("#learning-assistant")).toHaveCount(0);
+  await ask.press("Escape");
+  await expect(choices).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.press("Enter");
+  await ask.press("Enter");
+  await expect(choices).toBeHidden();
+  const panel = assistantPanel(page);
+  await expect(panel).toBeVisible();
+  await panel.locator("[data-learning-close]").press("Escape");
+  await expect(trigger).toBeFocused();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await trigger.click();
+  await expect(agent).toBeInViewport({ ratio: 1 });
+  await agent.click();
+  await expect(page).toHaveURL(/\/agents\/$/);
+  await expect(
+    page.getByRole("heading", { name: /Explore with your own agent/ }),
+  ).toBeVisible();
+});
+
 test("whole-book entry points keep learning tools lazy and exclude administrative records", async ({
   page,
 }) => {
@@ -873,7 +892,7 @@ test("whole-book entry points keep learning tools lazy and exclude administrativ
     await expect(
       page
         .locator(".site-header")
-        .getByRole("button", { name: "Teaching assistant", exact: true }),
+        .getByRole("button", { name: "Study tools", exact: true }),
     ).toBeVisible();
     await expect(page.locator(".learning-workspace")).toHaveCount(0);
     await expect(page.locator(".paragraph-notebook-button")).toHaveCount(0);
@@ -893,10 +912,7 @@ test("students choose task support and direct explanations without a saved initi
   // The browser sees a provider, but the companion has none when asked to reply.
   await advertiseProvider(page);
   await page.goto("/chapters/benchmarking/");
-  await page
-    .locator(".site-header")
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
   const panel = assistantPanel(page);
   await openStandaloneConnection(panel);
   await panel.getByLabel("Companion address").fill(companionAddress);

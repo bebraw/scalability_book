@@ -44,8 +44,8 @@ For recovery without a provider, use `npx --yes @scalableweb/companion@0.4.1 set
 
 Keep the start command running while you use the assistant or recover your old notes.
 It prints a local address and the websites it allows.
-In the book, choose **Teaching assistant → Connect → Use a standalone companion**, enter the address if needed, and choose **Connect companion**.
-On the book website, use the **Teaching assistant** menu.
+In the book, choose **Study tools → Ask the teaching assistant**.
+Open **Connect → Use a standalone companion**, enter the address if needed, and choose **Connect companion**.
 The connection instructions offer **Copy setup command** and **Copy start command** with this website's exact origin.
 When you already have a connected notebook, both commands retain its directory and port.
 If clipboard access is unavailable, the command is selected for keyboard copying.

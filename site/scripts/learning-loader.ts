@@ -61,9 +61,31 @@ const requestedSection = search.has("inquiry")
   : search.get("assistant") === "1"
     ? "agent"
     : undefined;
-if (assistant) {
-  assistant.disabled = false;
-  assistant.addEventListener("click", () => void openAssistant());
+const studyTools =
+  document.querySelector<HTMLButtonElement>("[data-study-tools]");
+const choices = document.getElementById("study-tools");
+if (assistant && studyTools && choices) {
+  studyTools.disabled = false;
+  const placeChoices = () => {
+    const { left, bottom } = studyTools.getBoundingClientRect();
+    choices.style.setProperty("--study-left", `${left}px`);
+    choices.style.top = `${bottom + 6}px`;
+    choices.style.maxHeight = `calc(100dvh - ${bottom + 22}px)`;
+  };
+  choices.addEventListener("beforetoggle", (event) => {
+    if (event.newState === "open") {
+      placeChoices();
+      window.addEventListener("resize", placeChoices);
+      window.addEventListener("scroll", placeChoices);
+    } else {
+      window.removeEventListener("resize", placeChoices);
+      window.removeEventListener("scroll", placeChoices);
+    }
+  });
+  assistant.addEventListener("click", () => {
+    choices.hidePopover();
+    void openAssistant();
+  });
   if (!legacyRecovery) {
     if (requestedSection) void openAssistant(false, requestedSection);
     else if (readLearningSession().assistantOpen) void openAssistant(true);

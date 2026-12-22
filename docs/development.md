@@ -443,9 +443,10 @@ Run `npx playwright test tests/e2e/setup-guide-navigation.spec.ts` to follow the
 The header uses the book’s favicon as its home link, with the full book title as the image’s accessible name and the link’s tooltip.
 **Contents** opens the full chapter list at `/contents/`.
 At 48rem and below, the smaller logo and primary navigation share a row when there is room.
-The next row contains **Assistant** on learning pages and **Account & settings** across the site, followed by any available editorial actions.
+The next row contains **Study tools** on learning pages and **Account & settings** across the site, followed by any available editorial actions.
+**Study tools** opens a popover with the in-book teaching assistant and a link to the external agent guide at `/agents/`.
 The controls can wrap and their labels stay visible.
-Assistant and account buttons occupy their final positions from first paint and remain disabled until their handlers are ready.
+Study tools and account buttons occupy their final positions from first paint and remain disabled until their handlers are ready.
 Without JavaScript, the header omits both controls.
 The theme picker is at the top of **Account & settings** and works while signed out or while account status is loading.
 Feedback sign-in is available from the same dialog and from a paragraph’s feedback control.

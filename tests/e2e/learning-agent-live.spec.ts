@@ -1,6 +1,7 @@
 import {
   openStandaloneConnection,
   assistantPanel,
+  toggleTeachingAssistant,
   chooseAssistantTool,
   downloadedMarkdown,
   openAssistantSettings,
@@ -61,10 +62,7 @@ test("real Codex observes and changes the browser demo, resumes and exports a st
       });
     });
     await page.goto("/demos/#demo-cache-decision-lab");
-    await page
-      .locator(".site-header")
-      .getByRole("button", { name: "Teaching assistant", exact: true })
-      .click();
+    await toggleTeachingAssistant(page);
     const panel = assistantPanel(page);
     await openStandaloneConnection(panel);
     await panel.getByLabel("Companion address").fill("http://127.0.0.1:18889");

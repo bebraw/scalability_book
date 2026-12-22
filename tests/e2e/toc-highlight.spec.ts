@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readBookPassage } from "../../shared/book-retrieval.ts";
+import { toggleTeachingAssistant } from "./learning-workspace.helpers.ts";
 
 const chapter = "/chapters/what-is-scalability/";
 const nextChapter = "/chapters/benchmarking/";
@@ -354,10 +355,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 }
 
 async function openAssistant(page: Page) {
-  await page
-    .getByRole("banner")
-    .getByRole("button", { name: "Teaching assistant", exact: true })
-    .click();
+  await toggleTeachingAssistant(page);
   const notebook = page.locator("#learning-assistant");
   await expect(notebook).toBeVisible();
   return notebook;

@@ -6,6 +6,11 @@ export function syncLearningLaunchers(panel: HTMLDialogElement) {
   );
   button?.setAttribute("aria-expanded", String(!panel.hidden));
   button?.setAttribute("aria-controls", panel.id);
+  const label = document.getElementById("study-assistant-label");
+  if (label)
+    label.textContent = panel.hidden
+      ? "Ask the teaching assistant"
+      : "Close the teaching assistant";
 }
 
 /** Experience navigation owns presentation only, independently of providers/stores. */

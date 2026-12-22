@@ -118,6 +118,10 @@
   }
   .learning-toggle {
     margin-inline-end: auto;
+    padding-inline: 0.2rem;
+  }
+  .learning-toggle .learning-launcher-icon {
+    display: none;
   }
   .header-controls .account-toggle {
     padding-inline: 0.5rem;
