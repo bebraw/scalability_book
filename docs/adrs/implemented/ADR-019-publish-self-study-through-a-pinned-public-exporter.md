@@ -16,7 +16,7 @@ A Lecture Studio exporter exists; hosting its authoring server would introduce a
 Maintain versioned public module sources under `study/pilot/`, adapted from the corresponding chapter and lecture.
 Integrate their export into the normal book build and serve the public bundle at `/learn/pilot/`.
 Pin the exporter to a full upstream Git revision and install its locked dependencies with install scripts disabled.
-Cache that toolchain locally; upgrade the pin deliberately and review the complete resulting bundle.
+Build and cache the standalone exporter package locally; upgrade the pin deliberately and review the complete resulting bundle.
 Only public generated output is copied to the site, not the Studio server or source decks.
 
 Exclude classroom logistics and private speaker notes from publication.
@@ -63,6 +63,11 @@ A moving dependency would change export behavior without a deliberate source-pin
 [Study build adapter](../../../scripts/lib/study-build.ts), [exporter pin](../../../study/exporter.json), [study headers](../../../shared/study-headers.ts), and [study documentation](../../../study/README.md) implement the boundary.
 [Header tests](../../../tests/study-headers.test.ts) and [self-study browser tests](../../../tests/e2e/self-study.spec.ts) cover serving, navigation, static fallbacks, and export content.
 The study README owns setup details and current upstream limitations.
+
+**2026-12-22:** The first build packages the pinned Studio source and discards the temporary checkout.
+This keeps the reviewed lockfile as the source of dependencies while allowing subsequent exports without Studio or a registry release.
+The package prebuilds the browser runtime once per pin.
+Slide handouts and PDFs retain separate toolchains.
 
 ## Historical evidence
 

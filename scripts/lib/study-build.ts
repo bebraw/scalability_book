@@ -24,7 +24,7 @@ async function run(command: string, args: string[], cwd: string) {
 export async function studioCheckout(
   root: string,
   pin: string,
-  mode: "full" | "handouts" = "full",
+  mode: "full" | "handouts" | "study" = "full",
 ) {
   const { repository, revision } = JSON.parse(
     await readFile(path.join(root, pin), "utf8"),
@@ -36,7 +36,7 @@ export async function studioCheckout(
   const checkout = path.join(
     root,
     ".local/study-exporter",
-    handouts ? `${revision}-handouts` : revision,
+    mode === "full" ? revision : `${revision}-${mode}`,
   );
   const ready = path.join(checkout, ".study-ready");
   const installed = await access(ready).then(
@@ -62,9 +62,19 @@ export async function studioCheckout(
         ],
         staging,
       );
-      await writeFile(path.join(staging, ".study-ready"), revision + "\n");
+      // Cache only the standalone exporter. Slide tools still need the checkout.
+      const prepared =
+        mode === "study" ? path.join(staging, "study-package") : staging;
+      if (mode === "study") {
+        await run(
+          process.execPath,
+          ["--import", "tsx", "scripts/package-study.ts", prepared],
+          staging,
+        );
+      }
+      await writeFile(path.join(prepared, ".study-ready"), revision + "\n");
       try {
-        await rename(staging, checkout);
+        await rename(prepared, checkout);
       } catch (error) {
         // Another build may have published the same complete installation.
         if (
@@ -83,16 +93,14 @@ export async function studioCheckout(
 }
 
 export async function buildStudy(root: string, output: string) {
-  const checkout = await studioCheckout(root, "study/exporter.json");
+  const exporter = await studioCheckout(root, "study/exporter.json", "study");
   await run(
     process.execPath,
     [
-      "--import",
-      "tsx",
-      "scripts/export-study.ts",
+      "cli.mjs",
       path.join(root, "study/pilot/course.json"),
       path.resolve(output),
     ],
-    checkout,
+    exporter,
   );
 }

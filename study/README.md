@@ -12,15 +12,17 @@ For an independent export, run `rtk npm run study:export -- /tmp/study-review-1`
 Do not open the generated pages through `file://`.
 
 `exporter.json` pins the public Lecture Studio repository to a full commit.
-On the first build, `scripts/lib/study-build.ts` fetches that commit into `.local/study-exporter/<revision>` and runs `npm ci` with the upstream lockfile and install scripts disabled.
+On a cold build, `scripts/lib/study-build.ts` fetches that commit into a temporary directory, runs `npm ci` with the upstream lockfile and install scripts disabled, then builds `@bebraw/study-exporter`.
+Only the standalone package remains in `.local/study-exporter/<revision>-study/`.
+It includes the CLI, JavaScript API, learner runtime, Mermaid and styles.
 The site build prepares the slide handouts first, then restores the [production build cache](../docs/development.md#export-build-cache) or starts the self-study export while the rest of the site builds.
 This keeps the two npm installs from competing for disk access.
-Git, Node 24+, npm, and network access to GitHub and npm are required for this first build.
+The first build needs Git, [the book’s Node version](../docs/development.md#local-development), npm and network access to GitHub and npm.
 Later builds reuse the cached toolchain.
 Only the generated public bundle is copied into the site output; the Studio server and source decks are never hosted.
 
 Update the pin deliberately when Studio changes, then rebuild and review the complete bundle.
-An npm exporter package can replace this checkout adapter later without changing the course configuration or public content.
+For a separate consumer, run `npm pack ./.local/study-exporter/<revision>-study --pack-destination .local` with the actual revision substituted, then follow the [standalone package instructions](https://github.com/bebraw/lecture-studio/blob/9a6947663e3c0e6ea2fd3acc9d63e0333e451e1b/docs/self-study-handover.md#standalone-exporter).
 
 ## Editing and publication
 
@@ -49,11 +51,10 @@ Progress and demo state stay in the learner's browser, keyed by module revision;
 
 The production Worker and development server use `shared/study-headers.ts` to sandbox direct demo responses, serve `.mjs` as JavaScript, and revalidate stable export filenames.
 The exporter retains its iframe sandbox and restrictive demo CSP.
-Studio commit `186da32` fixes document assembly, duplicate posters, and empty no-JavaScript demo containers.
 The site uses the generated bundle directly, without HTML normalization or CSS fallback patches.
 No audience service, authentication, or Studio server is required to use the pilot.
 
-Canonical exporter contract: [Lecture Studio self-study handover](https://github.com/bebraw/lecture-studio/blob/186da328a3deea328c85b566d107174ce645552c/docs/self-study-handover.md).
+Canonical exporter contract: [Lecture Studio self-study handover](https://github.com/bebraw/lecture-studio/blob/9a6947663e3c0e6ea2fd3acc9d63e0333e451e1b/docs/self-study-handover.md).
 
 ## Module map
 
@@ -72,4 +73,5 @@ Canonical exporter contract: [Lecture Studio self-study handover](https://github
 Every module has five sections, formative feedback, an application prompt, and a chapter link.
 The established course ID and `/learn/pilot/` URLs remain stable during this expansion.
 Existing modules retain their IDs and content so adding modules does not invalidate their saved progress.
-Prefix relative links with `./` until the pinned exporter supports [root-relative and parent-relative links](UPSTREAM-REPORT.md#relative-links).
+Use `/chapters/benchmarking/` or `/` for pages on the book host and `../scalability/index.html` for a sibling module.
+Check the exported anchors in a browser: an unsupported URL can appear as literal Markdown without triggering a broken-link report.

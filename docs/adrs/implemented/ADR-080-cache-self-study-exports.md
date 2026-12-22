@@ -15,7 +15,8 @@ The Worker serves ordinary static assets and has no cache binding.
 The lecture handouts use the same policy with an independent fingerprint and R2 prefix.
 Cache the renderer's public HTML, navigation metadata and Studio CSS, rather than the finished `/slides/` directory, so changes to the site layout, theme and reviewed PDFs apply even on a hit.
 Handout generation needs only production dependencies.
-PDF and self-study tools retain separate full installs.
+PDF rendering retains a full install.
+Self-study caches the [standalone exporter package](ADR-019-publish-self-study-through-a-pinned-public-exporter.md) after a temporary full install.
 
 The [cache tests](../../../tests/export-cache.test.ts) exercise reuse, stale and damaged objects and preview isolation.
 See the [build guide](../../development.md#export-build-cache) for provisioning and invalidation.

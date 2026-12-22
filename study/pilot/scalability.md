@@ -27,7 +27,7 @@ Under **what pressure** should the system preserve **which behavior**?
 
 For example: “At 20 concurrent users, p95 accepted-write latency remains below 500 ms in this environment.” This is an illustrative target, not a measured result.
 
-[Read the chapter: What is scalability?](./../../../chapters/what-is-scalability/)
+[Read the chapter: What is scalability?](/chapters/what-is-scalability/)
 
 <!-- speaker-notes -->
 
@@ -111,10 +111,10 @@ study:
     There is no single correct split. A useful answer names concrete work, such as independent implementations followed by shared integration. Record elapsed time for the same accepted outcome, including review and rework. Compare the measured speedup with the model and investigate the difference.
 ```
 
-[Explore connections across the book](./../../../concepts/?reading=%2Fchapters%2Fwhat-is-scalability%2F).
+[Explore connections across the book](/concepts/?reading=%2Fchapters%2Fwhat-is-scalability%2F).
 Explain one connection before opening the definition, then follow it to another reading and check where the analogy stops.
 
-[Continue with measurement](./../measurement/index.html) or [return to the book](./../../../).
+[Continue with measurement](../measurement/index.html) or [return to the book](/).
 
 ## Slide: Classroom-only context
 
