@@ -569,15 +569,6 @@ I rely heavily on Architecture Decision Records (ADRs) to inform subsequent deci
 I also tend to benchmark what we’ve built and optimize based on what I observe.
 If I’m revisiting a storage choice, I want to know what led us to it and whether the measurements still support it.
 
-### Field note — When syntax familiarity stopped deciding the stack
-
-Agents let me explore technologies before I know every syntax detail or API.
-I am using that capability in an [Apache Jena](https://jena.apache.org/) proof of concept for validating a knowledge base.
-I am not a strong Java developer, and I do not yet know whether this is the right architecture; the immediate question is whether the approach produces useful results.
-
-For instance, I could require every claim to cite a source, remove one citation from a known example and check that the validator identifies exactly that claim.
-If the prototype proves useful, its architecture, maintainability, and my ability to own it still need review.
-
 ### Make the implementation architecture reviewable
 
 Pick an action in an application you know and follow it from the browser to the code that decides whether to accept it.

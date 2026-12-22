@@ -176,10 +176,7 @@ Which parts of the tracker could break if you change the rule for completing a t
 Each agent could search the files and trace calls back from the function that enforces the rule.
 A _code graph_ records relationships such as “this handler calls that function” so several agents can reuse the work.
 
-[CodeGraph](https://github.com/colbymchenry/codegraph) builds a local SQLite index and watches the checkout for edits.
-[SpannerCG](https://github.com/cloudspannerecosystem/spannercg), derived from CodeGraph, lets a team publish a graph to Google Cloud Spanner and query it even without a local checkout.
-
-Suppose the published graph shows one caller, the handler for the **Complete** button.
+Suppose your team publishes a graph of the main branch showing one caller, the handler for the **Complete** button.
 Your branch adds a bulk action that calls the same function.
 Two agents consult the published graph and agree that only the button needs testing.
 What would you ask the reviewer to check before accepting that conclusion?
@@ -188,7 +185,7 @@ What would you ask the reviewer to check before accepting that conclusion?
 
 Pick a transition rule and trace its callers yourself.
 In two fresh sessions, give the same model the same revision and ask which actions depend on the rule and where each calls it.
-Allow ordinary file searches in both sessions and give only one access to a local CodeGraph index.
+Allow ordinary file searches in both sessions and give only one access to a local [CodeGraph](https://github.com/colbymchenry/codegraph) index.
 Check the tool logs to see what each agent actually used.
 
 Verify each claimed call against the source and look for callers either agent missed.
@@ -197,11 +194,6 @@ How many times would you expect to reuse the index before the next change?
 :::
 
 Once agents work in separate checkouts, [scaling code intelligence](/chapters/scaling/#scaling-code-intelligence) raises another question: which revision can they safely share?
-
-### Field note — Which model should I use?
-
-I tend to use the strongest model available to me because it fits my budget.
-If I were working with a smaller budget, I’d pay considerably more attention to model selection.
 
 ### What would you spend another model request on?
 
@@ -329,22 +321,19 @@ Could the queue shrink with no increase in acceptances?
 
 ### What documented web-development cases show
 
-The company-authored accounts below show different ways to organize agentic web development.
-Read each account as a snapshot of its stated tasks and configuration, not a current estimate of agent productivity.
+Stripe describes how it runs agents in parallel and how it tests the payment flows agents build.
 Which question in :ref[table:documented-agentic-development-cases] would you ask about your own team’s workflow?
 
-| Documented case                                                                                                                        | Practice in the web-development workflow                                          | Reported evidence and important limit                                                  | Transfer question                                                        |
-| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [GitHub assigns Copilot work in github.com](https://github.blog/ai-and-ml/github-copilot/how-copilot-helps-build-the-github-platform/) | Issues become proposed changes to UI, APIs, migrations, and production code       | One month of task examples; no counts, review time, or defect rate                     | Which decisions may an agent execute, and who accepts the result?        |
-| [Vercel teaches agents product design](https://vercel.com/blog/teaching-agents-product-design-at-vercel)                               | Repository skills, linters, and review carry UI and interaction decisions forward | June 2026 workflow account; no general product-quality effect established              | How does a web project make product judgment available and maintainable? |
-| [Stripe runs parallel Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)                              | Unattended agents produce pull requests in isolated development environments      | February 2026 workflow account; activity counts lack an attempt or quality denominator | What infrastructure makes parallel work bounded and reviewable?          |
-| [Stripe evaluates web integrations](https://stripe.com/blog/can-ai-agents-build-real-stripe-integrations)                              | Agents build payment flows using test API keys                                    | Graders check the UI and the Stripe objects created during a run                       | What should you verify after the checkout page reports success?          |
+| Documented case                                                                                           | Practice in the web-development workflow                                     | Reported evidence and important limit                                                  | Transfer question                                               |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [Stripe runs parallel Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) | Unattended agents produce pull requests in isolated development environments | February 2026 workflow account; activity counts lack an attempt or quality denominator | What infrastructure makes parallel work bounded and reviewable? |
+| [Stripe evaluates web integrations](https://stripe.com/blog/can-ai-agents-build-real-stripe-integrations) | Agents build payment flows using test API keys                               | Graders check the UI and the Stripe objects created during a run                       | What should you verify after the checkout page reports success? |
 
-::caption[The book’s interpretation of the GitHub, Vercel and Stripe accounts linked in the first column.]
+::caption[Questions for your team based on Stripe’s accounts of parallel development and payment testing.]
 ::label[table:documented-agentic-development-cases]
 
-Observe whether project guidance was loaded before judging whether it was followed.
-Vercel's separate [Next.js evaluation](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) illustrates this retrieval check; its result applies to the tested setup.
+[Vercel uses repository skills](https://vercel.com/blog/teaching-agents-product-design-at-vercel) to share design decisions with agents.
+Before judging whether an agent followed your guidance, check whether it loaded the instructions, as Vercel did in its [Next.js evaluation](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals).
 
 When examining your own workflow, connect each delegated task to its acceptance check and integration owner.
 The comparison with a single agent must include failed attempts and human review, which the published activity counts do not always expose.

@@ -189,19 +189,6 @@ If most variation occurs between server restarts, another thousand searches agai
 Restart the server between trials.
 If the plausible savings still span both sides of your decision threshold, decide whether a more precise estimate is worth the cost of more runs.
 
-### Field note — When I would reconsider the architecture
-
-I don’t have a fixed threshold for accepting a performance improvement.
-In my experience, a good architecture can solve a lot of performance problems out of the box.
-A poor one can make you jump through hoops.
-
-That’s one reason I like [hypermedia-driven applications](/chapters/architecture/#web-architecture-lens) for many kinds of web development.
-The server can return HTML with the results and the actions available to the reader :citep[gross2022hda].
-If the browser can display that directly, how much code do I still need to ship to build the same view on the client?
-
-I’d want to try the search over a slow connection, too.
-Filtering a list that’s already in the browser can save a round trip on every change.
-
 ### Observe the agentic workflow too
 
 Suppose an agent can usually fix a search bug on its second or third attempt.
@@ -295,10 +282,8 @@ Which measurement would you use to estimate the bill, and which to decide whethe
 ### What did nearly 2,500 merges deliver?
 
 GitHits co-founder Juha Litola reports merging nearly 2,500 agent-written pull requests from his account in the GitHits organization in October 2026 :citep[litola2026githits].
-About one in five contributed to a single effort to speed up indexing when a repository changes.
-Most of that work landed behind feature flags.
+Most of the work to speed up incremental indexing landed behind feature flags.
 The production rollout began on November 12, and Litola reported 30–46% faster incremental indexing in the first runs.
-In a random sample of 500 October pull requests, Litola judged that about one in nine made a change users could clearly notice.
 
 Suppose you need to decide whether to assign more agents to the next indexing change.
 Splitting the same work into smaller pull requests could raise the merge count while leaving the rollout date unchanged.
@@ -471,9 +456,6 @@ Its tests execute the transition handler but never check the resulting state or 
 Could the tests meet the target even if a rejected transition added an event?
 
 {{ import "site/includes/coverage-target-explanation.html" }}
-
-In the [Slideotter case study](/case-studies/slideotter/#field-note-slideotter), individual slides could pass layout checks while the deck repeated the same point.
-What would you have to check across slides?
 
 :::details[Optional exercise — Can one assertion catch the faulty variant?]
 

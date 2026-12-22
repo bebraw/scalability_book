@@ -231,28 +231,8 @@ Give a coding agent the three servers and ask it to remove duplication.
 What would you have to tell it to preserve the independence of the three projects?
 Where could you put that information so the next contributor can find it too?
 
-### Field note — It’s a different job now
-
-I no longer write code myself, but I prompt and read a lot.
-What takes time is the constant iteration, especially when I want a high-quality result.
-Although I can produce things faster, I find myself thinking a lot more about what I’m creating.
-
-Consider this book.
-There’s no way I would have added this much functionality to the course without coding agents.
-You can try an experiment as you read, check your understanding with an exercise and send me feedback on a particular passage.
-Each time I revise a chapter, I have to consider what the changes mean for those features too.
-
-In a way, it’s a different job now.
-
-### Field note — Technical debt at machine speed
-
-I worry that technical debt could get completely out of hand if I let agents produce code without sufficient constraints.
-Imagine how quickly an agent could copy the first implementation of a filter across the rest of the application.
-How many copies would I have by the time I discovered the problem with the first one?
-
-That’s one reason I think a course like this is valuable.
-I also think students would benefit from a course devoted to agentic software engineering.
-Deciding what an agent should know before it starts and how to evaluate what it produces takes practice.
+Within one project, suppose the agent copies the feed’s category filter into the summary view.
+If the original filter silently drops uncategorized events, which results will you have to check after the fix?
 
 ### Make ownership and contracts traceable
 
@@ -420,12 +400,8 @@ How much time did you spend verifying it, and how many tokens did the review use
 
 ### Field note — What can one developer afford to build?
 
-I believe software has become cheaper to develop and maintain.
-I can now attempt projects that would previously have been prohibitively expensive for a single developer.
-
-Take the exercise you’re about to try.
-I could have put the question and its answer in the text and left it there.
-Once I could afford to build interactive exercises, I had a different decision to make.
+With coding agents, I could afford to turn some of this book’s questions into interactive exercises.
+Now when I revise a chapter, I have to check whether the exercises still accept the right answers.
 Which questions are worth turning into software?
 
 ### What counts as a saving?
@@ -434,16 +410,12 @@ Suppose you maintain those exercises.
 You find that several accept an answer even when a student leaves the input blank.
 How would you estimate the cost of finding every affected exercise, correcting it and checking that valid answers still work?
 
-Two industry accounts illustrate how differently teams measure maintenance work.
 [Shopify reports](https://shopify.engineering/river-vulnerability-remediation) that its backlog of open dependency security issues fell by about 70% in the first eleven days of its automated workflow.
 Roughly two-thirds of the resolutions came from merging fixes.
 The rest involved confirming that issues were obsolete or already fixed elsewhere.
 Counting patches alone would miss the work of establishing which reports still needed attention.
 
-[Microsoft reports](https://azure.microsoft.com/en-us/solutions/devops/devops-at-microsoft/one-engineering-system) that its Xbox division reduced manual migration effort by 88% using GitHub Copilot app modernization.
-That figure concerns human effort on a migration.
-Shopify measured a change in backlog size.
-Neither tells us the total cost of maintaining the software over the following year.
+What else would you need to know to estimate how much the team saved over the following year?
 
 Even the time to finish a given task can increase.
 In a randomized study, :citet[becker2025productivity] assigned 246 tasks in familiar repositories to conditions where 16 experienced open-source developers could or couldn’t use early-2025 AI tools.

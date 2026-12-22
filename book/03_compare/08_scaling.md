@@ -399,15 +399,6 @@ Treat the replica count as a response hypothesis and measure whether useful capa
 
 ::label[latency-and-geography]
 
-### Field note — Returning to the foundations of the web
-
-My doctoral research made me more aware of the technical constraints of the web and the kinds of architectures that make sense for it.
-In our [work on islands](/chapters/architecture/#field-note-how-i-rediscovered-hypermedia), we explored which parts of a page could be delivered from the network edge :citep[vepsalainen2025islands].
-
-The simple fact is that the web is a hypermedia system.
-I think much of the development community veered away from that foundation.
-The original ideas still have considerable value when we interpret them through a modern lens :citep[vepsalainen2026htmlfirst].
-
 ### Which part of the page needs to travel?
 
 Think of the book’s chapter pages, interactive exercises and feedback forms.
@@ -482,11 +473,6 @@ Distance sets a lower bound on each round trip, and a handler that makes three d
 ## What does scaling cost?
 
 ::label[trade-offs]
-
-### Field note — When infrastructure costs matter
-
-Infrastructure cost isn’t a significant factor in the architectural decisions I make for my personal projects.
-I’d approach the question differently in a commercial environment, particularly one with substantial operating or capital expenditure already committed.
 
 ### What does one successful operation cost?
 

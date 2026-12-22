@@ -138,15 +138,6 @@ Think of an instruction you’ve given an agent several times.
 Which part could the agent now repeat on its own?
 At what point would you want it to bring the decision back to you?
 
-### Field note — From software development to software engineering
-
-Working with agents has changed what I consider the essential skills of a software developer.
-I’d even go as far as saying that in my own work, the traditional job of a software developer has been replaced by that of a software engineer.
-
-What I do these days feels much more like engineering.
-I can leave a great deal of the implementation to an agent.
-I spend more of my time deciding what the software should do, which constraints matter and how I’ll know whether the result is any good.
-
 ## What would I build differently?
 
 What surprised me most while writing this book was how deep the subject of scalability turned out to be, especially once I started exploring it in combination with agentic development.
