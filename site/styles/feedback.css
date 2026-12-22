@@ -180,7 +180,18 @@
 }
 @media (max-width: 48rem) {
   [data-comment-target] {
-    padding-inline-end: 3rem;
+    padding-inline-end: 0;
+  }
+  /* Only the line next to the button needs a gutter. */
+  @media (scripting: enabled) {
+    :root:not([data-comments-preview="public"])
+      [data-comments-root]
+      [data-comment-target]::before {
+      content: "";
+      float: inline-end;
+      inline-size: 2.25rem;
+      block-size: 1.7rem;
+    }
   }
   .paragraph-feedback-actions {
     inset-inline-end: 0;

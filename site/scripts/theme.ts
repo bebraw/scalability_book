@@ -9,6 +9,105 @@ const feedbackAdminLink = document.querySelector<HTMLAnchorElement>(
 );
 const activeTheme = root.dataset.theme || "light";
 
+// Only add a tab stop when a reader actually needs to scroll the content.
+const readingOverflow = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    if (
+      target.scrollWidth > target.clientWidth &&
+      getComputedStyle(target).overflowX === "auto"
+    ) {
+      target.setAttribute("tabindex", "0");
+    } else {
+      target.removeAttribute("tabindex");
+    }
+  }
+});
+for (const block of document.querySelectorAll(
+  ":is(.prose, .optional-exercise) > :is(pre, table):not([tabindex])",
+))
+  readingOverflow.observe(block);
+
+// WebKit can focus overflow regions without scrolling them on arrow keys.
+document.addEventListener("keydown", (event) => {
+  const block = event.target;
+  if (
+    !(block instanceof HTMLElement) ||
+    event.defaultPrevented ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey ||
+    event.shiftKey ||
+    !block.matches(
+      ':is(.prose, .optional-exercise) > :is(pre, table)[tabindex="0"], .book-diagram-canvas[tabindex="0"], .diagram-viewer [role="region"]',
+    )
+  )
+    return;
+  const x =
+    event.key === "ArrowRight" ? 48 : event.key === "ArrowLeft" ? -48 : 0;
+  const y = event.key === "ArrowDown" ? 48 : event.key === "ArrowUp" ? -48 : 0;
+  if (
+    (x && block.scrollWidth > block.clientWidth) ||
+    (y && block.scrollHeight > block.clientHeight)
+  ) {
+    event.preventDefault();
+    block.scrollBy({ left: x, top: y, behavior: "instant" });
+  }
+});
+
+// A control can already be in the viewport but behind the sticky result.
+document.addEventListener("focusin", ({ target }) => {
+  if (!(target instanceof HTMLElement) || !target.matches(":focus-visible"))
+    return;
+  const summary = target
+    .closest("[data-demo-anchor]")
+    ?.querySelector(".demo-summary");
+  if (
+    !summary ||
+    summary.contains(target) ||
+    getComputedStyle(summary).position !== "sticky"
+  )
+    return;
+  const result = summary.getBoundingClientRect();
+  const control = target.getBoundingClientRect();
+  if (control.top < result.bottom + 5 && control.bottom > result.top) {
+    target.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+});
+
+// Keep controls outside the code so selection and copying preserve the example.
+for (const code of document.querySelectorAll<HTMLElement>(
+  ".prose pre > code:is(.language-sh, .language-bash, .language-shell), .guide-main pre > code.language-text",
+)) {
+  const text = code.textContent.replace(/\n$/, "");
+  const url = /^https?:\/\/\S+$/.test(text);
+  if (!text || (code.classList.contains("language-text") && !url)) continue;
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "copy-example";
+  copy.setAttribute("aria-live", "polite");
+  const label = url
+    ? "Copy URL"
+    : text.includes("\n")
+      ? "Copy commands"
+      : "Copy command";
+  copy.textContent = label;
+  let reset: number;
+  copy.addEventListener("click", async () => {
+    window.clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = "Copied";
+    } catch {
+      window.getSelection()?.selectAllChildren(code);
+      copy.textContent = "Selected — copy manually";
+    }
+    reset = window.setTimeout(() => {
+      copy.textContent = label;
+    }, 3000);
+  });
+  code.parentElement!.before(copy);
+}
+
 const readingProgress =
   document.querySelector<HTMLProgressElement>(".reading-progress");
 if (readingProgress) {

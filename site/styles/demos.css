@@ -274,6 +274,7 @@
   min-inline-size: 4.5em;
 }
 .latency-demo-pair {
+  align-items: start;
   display: grid;
   gap: 0.75rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -291,7 +292,7 @@
 }
 .latency-demo-pair label:has(input[type="range"]) {
   align-items: center;
-  grid-template-columns: minmax(0, 1fr) 3rem;
+  grid-template-columns: minmax(0, 1fr) 4rem;
 }
 .latency-demo-pair output {
   font-variant-numeric: tabular-nums;
@@ -931,8 +932,12 @@
   inline-size: 100%;
 }
 .latency-demo-world-map {
-  filter: invert(1) sepia(0.25) saturate(1.9) hue-rotate(115deg);
-  opacity: 0.28;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+:is([data-theme="dark"], [data-theme="contrast"]) .latency-demo-world-map {
+  filter: invert(1);
+  mix-blend-mode: screen;
 }
 .latency-demo-route {
   fill: none;
@@ -950,9 +955,19 @@
   stroke-width: var(--latency-db-route-width, 2);
 }
 .latency-demo-node > * {
-  fill: var(--bg);
+  fill: var(--panel);
   stroke: var(--accent-strong);
   stroke-width: 3;
+}
+.latency-demo-node-app > rect,
+.latency-demo-key .latency-marker-app {
+  fill: var(--accent-strong);
+  background: var(--accent-strong);
+}
+.latency-demo-node-db > path,
+.latency-demo-key .latency-marker-db {
+  stroke: var(--warning);
+  border-color: var(--warning);
 }
 .prose .latency-demo-key {
   display: flex;
@@ -1656,6 +1671,7 @@
   margin-block-start: 1rem;
 }
 .benchmark-demo-controls {
+  align-self: start;
   align-content: start;
   container-type: inline-size;
 }
@@ -1674,6 +1690,13 @@
   color: var(--accent-strong);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+}
+.benchmark-demo-controls label:has(> input[type="range"]) {
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 4rem;
+}
+.benchmark-demo-controls label:has(> input[type="range"]) > span {
+  grid-column: 1 / -1;
 }
 .benchmark-demo-prediction {
   border: 0;
@@ -4993,6 +5016,7 @@
 }
 
 .browser-performance-controls {
+  align-self: start;
   align-content: start;
   display: grid;
   gap: 1.05rem;
@@ -5440,6 +5464,7 @@
 }
 
 .law-demo-grid {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 1.38fr);
 }
@@ -5450,6 +5475,7 @@
 }
 
 .law-demo-controls {
+  align-self: start;
   align-content: start;
   background: color-mix(in srgb, var(--bg) 72%, var(--panel));
   display: grid;
@@ -5478,10 +5504,22 @@
 }
 
 .law-demo-controls output {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  min-inline-size: 6ch;
   color: var(--law-accent);
   font-family: var(--font-mono);
   font-size: var(--demo-font-label);
   font-weight: 800;
+}
+.law-demo-controls
+  :is(
+    [data-lusser-law-output="steps"],
+    [data-usl-output="concurrency"],
+    [data-amdahl-law-output="agents"]
+  ) {
+  min-inline-size: 10ch;
 }
 
 .prose .law-demo-control-note {
@@ -5499,6 +5537,33 @@
   container-type: inline-size;
   display: grid;
   gap: 1rem;
+}
+
+/* Use the space below short controls for the results on wide screens. */
+@container (width >= 60rem) {
+  .law-demo-workspace {
+    container-type: normal;
+    display: contents;
+  }
+  .law-demo-workspace > * {
+    grid-column: 2;
+    margin-inline-start: 1rem;
+  }
+  .law-demo-lusser .law-demo-controls {
+    grid-row: span 2;
+  }
+  .lusser-chart-frame {
+    margin-block-start: 1rem;
+  }
+  .law-demo-workspace
+    > :is(.lusser-outcomes, .law-demo-metrics, .law-demo-reading) {
+    grid-column: 1 / -1;
+    margin: 1rem 0 0;
+  }
+  .prose .law-demo-workspace > .law-demo-reading {
+    --reading-lines: 2;
+    margin-block-start: 1rem;
+  }
 }
 
 .law-demo-equation {
@@ -5704,13 +5769,7 @@
 }
 
 .lusser-chart-frame {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 2.15rem,
-      color-mix(in srgb, var(--border) 35%, transparent) 2.15rem 2.2rem
-    ),
-    color-mix(in srgb, var(--bg) 82%, var(--panel));
+  background: color-mix(in srgb, var(--bg) 82%, var(--panel));
   border: 1px solid var(--border);
   padding: 0.62rem 0.75rem 0.45rem;
 }
@@ -5746,9 +5805,11 @@
   inline-size: 100%;
 }
 
-.lusser-grid line {
-  stroke: color-mix(in srgb, var(--border) 65%, transparent);
+.lusser-grid line,
+.usl-grid line {
+  stroke: color-mix(in srgb, var(--muted) 32%, var(--border));
   stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
 .lusser-target-line {
@@ -5791,13 +5852,25 @@
   stroke-width: 3;
 }
 
-.lusser-axis {
+.lusser-axis,
+.usl-axis {
   color: var(--muted);
   display: flex;
   font-family: var(--font-mono);
-  font-size: var(--demo-font-label);
+  font-size: 0.875rem;
   justify-content: space-between;
-  text-transform: uppercase;
+  gap: 0.4rem;
+}
+:is(.lusser-axis, .usl-axis) span:last-child {
+  text-align: end;
+}
+:is(.lusser-chart-frame, .usl-chart-frame) {
+  container-type: inline-size;
+}
+@container (width < 22rem) {
+  :is(.lusser-axis, .usl-axis) span:nth-child(2) {
+    display: none;
+  }
 }
 
 .lusser-outcomes {
@@ -5978,11 +6051,6 @@
   inline-size: 100%;
 }
 
-.usl-grid line {
-  stroke: color-mix(in srgb, var(--border) 72%, transparent);
-  stroke-width: 1;
-}
-
 .usl-capacity-path {
   fill: none;
   stroke: currentColor;
@@ -6009,20 +6077,27 @@
   stroke-width: 3;
 }
 
-.usl-peak-label {
-  fill: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
+.law-point-label {
+  display: block;
+  color: var(--text);
+  font: 700 0.875rem/1.5 var(--font-ui);
+  width: max-content;
+  margin-block-start: 0.35rem;
+  position: relative;
+  left: var(--point);
+  transform: translateX(calc(-1 * var(--point)));
 }
-
-.usl-axis {
-  color: var(--muted);
-  display: flex;
-  font-family: var(--font-mono);
-  font-size: var(--demo-font-label);
-  justify-content: space-between;
-  text-transform: uppercase;
+.law-point-label::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  margin-inline-end: 0.35rem;
+  border-radius: 50%;
+  background: var(--law-signal);
+}
+.usl-peak-label::before {
+  background: var(--law-alert);
 }
 
 @media (max-width: 54rem) {
@@ -8555,6 +8630,15 @@
 }
 
 /* Common demo shell. Topic-specific diagrams keep their own internal layout. */
+.prose
+  [data-demo-anchor]
+  :is(output, dd, strong, b, .demo-summary, .law-point-label) {
+  font-variant-numeric: tabular-nums;
+}
+.prose [data-demo-anchor] label:has(input[type="range"]) output {
+  text-align: end;
+  white-space: nowrap;
+}
 .prose [data-demo-anchor] {
   --demo-padding: clamp(1rem, 2vw, 1.5rem);
   background:
@@ -8756,6 +8840,36 @@
 @media (width <= 40rem) {
   .prose [data-demo-anchor] {
     box-shadow: none;
+  }
+  /* The summary sticks within its own investigation, past the heading. */
+  @media screen and (min-height: 32rem) {
+    .prose [data-demo-anchor] {
+      overflow: clip;
+    }
+    .prose [data-demo-anchor] > .demo-header {
+      display: contents;
+    }
+    .prose [data-demo-anchor] > .demo-header .demo-summary {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin-block: 0.75rem;
+      padding: 0.5rem 0.65rem;
+      border-block-end: 2px solid var(--accent);
+    }
+    .prose [data-demo-anchor] > .demo-header .demo-summary,
+    .prose
+      [data-demo-anchor]
+      > .demo-header
+      .demo-summary
+      > span:not([aria-hidden="true"]) {
+      font-size: 0.9375rem;
+    }
+    .prose
+      [data-demo-anchor]
+      :is(input, select, button, summary, textarea, [tabindex]) {
+      scroll-margin-block-start: 8rem;
+    }
   }
   .prose
     [data-demo-anchor]

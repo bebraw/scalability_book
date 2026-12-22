@@ -20,14 +20,30 @@ import { graphResources } from "../shared/learning-resources.ts";
 import { concepts } from "../shared/concepts.ts";
 import { conceptRelationships } from "../shared/concept-relationships.ts";
 
-test("published PNGs visibly paint the relationship shafts", async (t) => {
+test("each concept graph poses its own question", () => {
+  const captions = graphResources.map((resource) => resource.caption);
+  for (const caption of captions) assert.match(caption, /\?/);
+  assert.equal(new Set(captions).size, captions.length);
+});
+
+test("published PNGs preserve export scale and visibly paint relationship shafts", async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), "book-concept-visuals-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await writeConceptVisuals(process.cwd(), dir, buildConceptOverview());
 
-  for (const id of ["graph-cache", "graph-complete"]) {
+  for (const id of ["graph-cache", "graph-complete", "little-law"]) {
     const base = path.join(dir, "concepts/visuals", id);
     const svg = await readFile(`${base}.svg`, "utf8");
+    const scale = id === "graph-complete" ? 1 : 3;
+    const metadata = await sharp(`${base}.png`).metadata();
+    const bounds = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)!;
+    assert.equal(metadata.width, Math.round(Number(bounds[1]) * scale));
+    assert.equal(metadata.height, Math.round(Number(bounds[2]) * scale));
+    assert.match(
+      svg,
+      /href="https:\/\/scalableweb\.dev\/[^"]+"><text [^>]+>scalableweb\.dev</,
+    );
+    if (id === "little-law") continue;
     const png = await sharp(`${base}.png`)
       .removeAlpha()
       .greyscale()
@@ -40,7 +56,9 @@ test("published PNGs visibly paint the relationship shafts", async (t) => {
         "</style>",
         `[data-direction="${direction}"] [data-concept-line] { stroke: none !important; }</style>`,
       );
-      const reference = await sharp(Buffer.from(hidden))
+      const reference = await sharp(Buffer.from(hidden), {
+        density: 72 * scale,
+      })
         .removeAlpha()
         .greyscale()
         .raw()

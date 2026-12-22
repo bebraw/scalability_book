@@ -240,6 +240,11 @@ function renderLusserChart(
     )
     .join(" ");
   const selectedReliability = Math.pow(stepReliability, selectedSteps);
+  labelCurvePoint(
+    chart,
+    x(selectedSteps),
+    `${selectedSteps} ${selectedSteps === 1 ? "step" : "steps"} · ${formatLawPercent(selectedReliability)}`,
+  );
   const grid = [0, 0.25, 0.5, 0.75, 1]
     .map(
       (ratio) =>
@@ -528,11 +533,27 @@ function renderUslChart(
 <path class="usl-capacity-path" d="${path}" />
 <line class="usl-selected-guide" x1="${x(selected)}" y1="${top}" x2="${x(selected)}" y2="${top + height}" />
 ${peaks.map((point) => `<circle class="usl-peak-point" cx="${x(point)}" cy="${y(point)}" r="6" />`).join("")}
-<circle class="usl-selected-point" cx="${x(selected)}" cy="${y(selected)}" r="7" />
-<text class="usl-peak-label" x="${Math.min(x(peak) + 10, 560)}" y="${Math.max(y(peak) - 10, 15)}">${hasInteriorPeak ? "peak" : "best shown"} N=${peakLabel}</text>`;
+<circle class="usl-selected-point" cx="${x(selected)}" cy="${y(selected)}" r="7" />`;
+  labelCurvePoint(
+    chart,
+    x(peak),
+    `${hasInteriorPeak ? "Peak" : "Best shown"} N=${peakLabel} · ${maximum.toFixed(2)}×`,
+  );
   chart.setAttribute(
     "aria-label",
     `Relative capacity curve from 1 to ${points.length} workers. Selected concurrency ${selected.concurrency} has ${selected.capacity.toFixed(2)} times capacity. ${hasInteriorPeak ? "Peak is" : "Largest displayed value is"} ${maximum.toFixed(2)} times at ${peakLabel} workers.`,
+  );
+}
+
+// Keep labels at reading size even when the SVG shrinks on a phone.
+function labelCurvePoint(chart: SVGElement, x: number, text: string) {
+  const label =
+    chart.parentElement?.querySelector<HTMLElement>(".law-point-label");
+  if (!label || !(chart instanceof SVGSVGElement)) return;
+  label.textContent = text;
+  label.style.setProperty(
+    "--point",
+    `${(100 * x) / chart.viewBox.baseVal.width}%`,
   );
 }
 

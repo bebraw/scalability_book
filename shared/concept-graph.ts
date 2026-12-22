@@ -165,7 +165,7 @@ const focusCaptionOffset = 62;
 function layoutFocusedNeighborhood(focus: string, neighbors: string[]) {
   const rows = Math.ceil(neighbors.length / 2);
   // Keep every port on the straight bottom edge even as more neighbors are authored.
-  const laneSpacing = Math.min(12, 80 / Math.max(rows, 1));
+  const laneSpacing = Math.min(20, 80 / Math.max(rows, 1));
   const center = 220 + rows * laneSpacing;
   const focusY = 42;
   const points: GraphPoint[] = [{ id: focus, x: center, y: focusY }];
@@ -174,7 +174,7 @@ function layoutFocusedNeighborhood(focus: string, neighbors: string[]) {
     const row = Math.floor(index / 2);
     const left = index % 2 === 0;
     const x = left ? 110 : center * 2 - 110;
-    const y = 166 + row * 116;
+    const y = 176 + row * 128;
     const laneX = center + (left ? -1 : 1) * (rows - row) * laneSpacing;
     const captionY = y - focusCaptionOffset;
     points.push({ id, x, y });

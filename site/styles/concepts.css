@@ -1169,7 +1169,6 @@
 .concept-map-graphic .concept-node-card {
   stroke: currentColor;
 }
-.concept-map-graphic .concept-node-role-mark,
 .concept-map-graphic .concept-node-dot {
   fill: currentColor;
   stroke: none;
@@ -1177,10 +1176,13 @@
 .concept-map-graphic .concept-node-dot {
   display: none;
 }
+.concept-map-graphic .concept-node-title.multiline {
+  font-size: 15px;
+}
 .concept-map-graphic .concept-node-role {
   fill: var(--muted);
-  font-size: 9px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
 }
 .concept-map-graphic
   :is(.is-current, .is-selected, .is-group-member)
@@ -1291,7 +1293,6 @@
 .concept-map-graphic[data-detail="overview"] [data-concept-edge],
 .concept-map-graphic[data-detail="overview"] .concept-edge-label,
 .concept-map-graphic[data-detail="overview"] .concept-node-card,
-.concept-map-graphic[data-detail="overview"] .concept-node-role-mark,
 .concept-map-graphic[data-detail="overview"] .concept-node-title,
 .concept-map-graphic[data-detail="overview"] .concept-node-role {
   display: none;
@@ -1403,7 +1404,6 @@
   .concept-map-graphic[data-detail] [data-concept-edge],
   .concept-map-graphic[data-detail] .concept-node-card,
   .concept-map-graphic[data-detail] .concept-node-title,
-  .concept-map-graphic[data-detail] .concept-node-role-mark,
   .concept-map-graphic[data-detail] .concept-node-role {
     display: inline;
   }

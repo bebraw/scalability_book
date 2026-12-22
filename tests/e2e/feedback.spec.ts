@@ -62,6 +62,37 @@ test.describe("paragraph feedback", () => {
     await expect(toolsButton).toBeFocused();
   });
 
+  test("phone text wraps around the feedback button and uses the space below it", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/chapters/benchmarking/");
+    await waitForFeedback(page);
+    await page.evaluate(() => document.fonts.ready);
+    const paragraph = page.locator(".prose > p[data-comment-target]").first();
+    const button = paragraph.locator("[data-comment-button]");
+    await expect(button).toBeVisible();
+    const lines = await paragraph.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      range.setEndBefore(element.querySelector(".paragraph-feedback-actions")!);
+      const control = element
+        .querySelector("[data-comment-button]")!
+        .getBoundingClientRect();
+      return [...range.getClientRects()].map((rect) => ({
+        beside: rect.top < control.bottom && rect.bottom > control.top,
+        past: rect.right > control.left,
+      }));
+    });
+    expect(lines).toContainEqual({ beside: true, past: false });
+    expect(lines).not.toContainEqual({ beside: true, past: true });
+    expect(lines).toContainEqual({ beside: false, past: true });
+    await page.getByRole("button", { name: "Editorial tools" }).click();
+    await page.locator("[data-comments-view]").selectOption("public");
+    await expect(button).toBeHidden();
+    await expect(paragraph).toHaveCSS("padding-inline-end", "0px");
+  });
+
   test("sends typed feedback inline beneath the selected paragraph", async ({
     page,
   }) => {

@@ -3,14 +3,14 @@ type LatencyPoint = { x: number; y: number };
 const fiberKilometersPerMillisecond = 200;
 const appPoint: LatencyPoint = { x: 390, y: 82 };
 const userPoints: Record<number, LatencyPoint> = {
-  25: { x: 376, y: 85 },
+  25: { x: 360, y: 85 },
   500: { x: 340, y: 78 },
   1500: { x: 292, y: 72 },
   7000: { x: 132, y: 102 },
 };
 const dbPoints: Record<number, LatencyPoint> = {
-  1: { x: 407, y: 91 },
-  25: { x: 421, y: 92 },
+  1: { x: 420, y: 92 },
+  25: { x: 438, y: 94 },
   500: { x: 470, y: 100 },
   1500: { x: 536, y: 125 },
 };
@@ -91,8 +91,7 @@ function initializeLatencyDemo(root: HTMLElement) {
       applicationWork,
     });
 
-    overheadOutput.value = `${overheadMultiplier.toFixed(1)}x`;
-    overheadOutput.textContent = `${overheadMultiplier.toFixed(1)}x`;
+    overheadOutput.value = `${overheadMultiplier.toFixed(1)}×`;
     roundtripsOutput.value = String(databaseRoundtrips);
     roundtripsOutput.textContent = String(databaseRoundtrips);
     dbExecOutput.value = `${databaseExec} ms`;
@@ -119,7 +118,7 @@ function updateLatencyMap(
   distances: Record<LatencyDistanceKey, number>,
 ) {
   const fallbackUserPoint: LatencyPoint = { x: 340, y: 78 };
-  const fallbackDbPoint: LatencyPoint = { x: 407, y: 91 };
+  const fallbackDbPoint = dbPoints[1]!;
   const userPoint = userPoints[distances.userApp] ?? fallbackUserPoint;
   const dbPoint = dbPoints[distances.appDb] ?? fallbackDbPoint;
   const userNode = root.querySelector<SVGGElement>(

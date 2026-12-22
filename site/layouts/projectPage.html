@@ -8,7 +8,7 @@
     &data-chapter-slug="(resolve feedbackKey)"
   >
     <header
-      &visibleIf="(resolve isProjectBrief)"
+      &visibleIf="(resolve showDocumentHeader)"
       class="project-document-header"
     >
       <div>
@@ -43,30 +43,14 @@
     </header>
 
     <p
-      &visibleIf="(resolve isProjectBrief)"
+      &visibleIf="(resolve showDocumentHeader)"
       class="project-document-summary"
       &children="(resolve projectSummary)"
     ></p>
 
     <Raw &html="(resolve movedSections)"></Raw>
 
-    <div class="project-downloads">
-      <a
-        &visibleIf="(resolve isProjectBrief)"
-        class="project-source-link"
-        href="/downloads/project/project-starter.zip"
-        download
-      >
-        <span &children="(resolve starterLabel)"></span>
-        <strong>Download project starter</strong>
-        <b aria-hidden="true">↓</b>
-      </a>
-      <a class="project-source-link" &href="(resolve downloadUrl)" download>
-        <span>Source file</span>
-        <strong>Download Markdown</strong>
-        <b aria-hidden="true">↓</b>
-      </a>
-    </div>
+    <Raw &html="(resolve downloads)"></Raw>
 
     <article class="prose project-prose">
       <Raw &html="(resolve content)"></Raw>

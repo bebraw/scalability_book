@@ -208,7 +208,22 @@ export function createSiteRenderer({
           currentUrl,
         )),
     );
+    const currentSection = (path: string) =>
+      currentUrl === path
+        ? "page"
+        : currentUrl?.startsWith(path)
+          ? "location"
+          : undefined;
     return renderHtmlisp(templates.baseLayout, {
+      contentsCurrent:
+        currentSection("/contents/") ||
+        (/^\/(chapters|parts|appendices)\//.test(currentUrl || "")
+          ? "location"
+          : undefined),
+      projectCurrent: currentSection("/project/"),
+      casesCurrent: currentSection("/case-studies/"),
+      demosCurrent: currentSection("/demos/"),
+      conceptsCurrent: currentSection("/concepts/"),
       hasAssistant,
       authorName: config.author.name,
       authorUrl: config.author.url,
@@ -437,13 +452,16 @@ export function createSiteRenderer({
 }
 
 function insertChapterHistory(content: string, page: BookPage): string {
-  if (!page.createdAt || !page.updatedAt) {
+  if (!page.updatedAt) {
     return content;
   }
 
+  // The reading PDF imports this article without the website stylesheet.
+  const created = page.createdAt
+    ? `<span class="chapter-created"> · Created <time datetime="${escapeAttribute(page.createdAt)}">${escapeHtml(formatGitDate(page.createdAt))}</time></span>`
+    : "";
   const history = `<div class="chapter-history">
-  <span>Updated <time datetime="${escapeAttribute(page.updatedAt)}">${escapeHtml(formatGitDate(page.updatedAt))}</time></span> ·
-  <span>Created <time datetime="${escapeAttribute(page.createdAt)}">${escapeHtml(formatGitDate(page.createdAt))}</time></span>
+  Updated <time datetime="${escapeAttribute(page.updatedAt)}">${escapeHtml(formatGitDate(page.updatedAt))}</time>${created}
 </div>`;
   const headingEnd = content.indexOf("</h1>");
 

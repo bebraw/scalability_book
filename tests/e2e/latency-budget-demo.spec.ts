@@ -74,6 +74,15 @@ test.describe("latency budget demo", () => {
     const labels = demo
       .getByRole("list", { name: "Map markers" })
       .getByRole("listitem");
+    const markers = await demo
+      .locator("[data-latency-demo-node]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect()),
+      );
+    expect(markers).toHaveLength(3);
+    for (let i = 1; i < markers.length; i++) {
+      expect(markers[i]!.left - markers[i - 1]!.right).toBeGreaterThan(4);
+    }
     await expect(labels).toHaveText(["User", "App", "DB"]);
     const key = await labels.evaluateAll((items) =>
       items.map((item) => {

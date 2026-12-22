@@ -145,6 +145,7 @@ const templates = await loadTemplates({
   caseStudyPage: "layouts/caseStudyPage.html",
   paginationLink: "components/PaginationLink.html",
   projectPage: "layouts/projectPage.html",
+  projectDownloads: "components/ProjectDownloads.html",
   siteIndex: "layouts/siteIndex.html",
   search: "layouts/search.html",
   readerSearch: "components/ReaderSearch.html",
@@ -1305,12 +1306,23 @@ function renderProjectPage({
   archivedEdition,
 }) {
   const isProjectBrief = specification.phase !== "deadlines";
-  return renderHtmlisp(templates.projectPage, {
-    content,
-    currentBrief: !archivedEdition,
+  const introduction =
+    !archivedEdition && specification.phase === "introduction";
+  const downloads = renderHtmlisp(templates.projectDownloads, {
     isProjectBrief,
-    feedbackKey: feedbackPageKey(specification.url),
     downloadUrl: specification.downloadUrl,
+    starterLabel: archivedEdition
+      ? "Reporting templates"
+      : "Required reporting structure",
+  });
+  return renderHtmlisp(templates.projectPage, {
+    content: introduction
+      ? content.replace("</p>", `</p>${downloads}`)
+      : content,
+    downloads: introduction ? "" : downloads,
+    currentBrief: !archivedEdition,
+    showDocumentHeader: isProjectBrief && !introduction,
+    feedbackKey: feedbackPageKey(specification.url),
     movedSections: archivedEdition
       ? ""
       : renderMovedProjectSections(specification.phase),
@@ -1330,9 +1342,6 @@ function renderProjectPage({
     projectSequence: specification.sequence,
     projectSummary: specification.summary,
     projectTitle: specification.label,
-    starterLabel: archivedEdition
-      ? "Reporting templates"
-      : "Required reporting structure",
     previousLink: renderProjectPaginationLink(previous, "Previous brief"),
   });
 }

@@ -1,4 +1,95 @@
 /* Book prose and chapter navigation */
+.expand-diagram,
+.diagram-viewer button {
+  background: var(--panel);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font: 600 0.9rem var(--font-ui);
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.expand-diagram {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  margin: 0.6rem 0 0 auto;
+}
+.expand-diagram:is(:hover, :focus-visible) {
+  border-color: var(--accent-strong);
+  background: var(--bg);
+}
+.diagram-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 96vw;
+  height: 94dvh;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.65rem;
+  font: 500 0.95rem var(--font-ui);
+  gap: 0.65rem;
+}
+.diagram-viewer::backdrop {
+  background: #000a;
+}
+.diagram-viewer :is(form, footer) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.diagram-viewer button:last-child {
+  margin-left: auto;
+}
+.diagram-viewer button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+:is(
+  .expand-diagram,
+  .copy-example,
+  .diagram-viewer :is(button, a, [tabindex]),
+  .prose :is(pre, table)[tabindex]
+):focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+.diagram-viewer > div {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none;
+}
+.diagram-viewer .zoomed {
+  cursor: grab;
+}
+.diagram-viewer .zoomed:active {
+  cursor: grabbing;
+}
+.diagram-viewer output {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.diagram-viewer .book-diagram {
+  display: block;
+  flex: none;
+  margin: auto;
+  min-width: 0;
+  max-width: none;
+}
+.diagram-viewer a {
+  padding: 0.65rem;
+}
+@media print {
+  .expand-diagram,
+  .diagram-viewer[open] {
+    display: none;
+  }
+}
 .prose {
   padding: clamp(1rem, 3vw, 3.5rem) clamp(0.25rem, 2vw, 1.5rem);
 }
@@ -88,8 +179,8 @@
   margin: -1.45rem 0 1.4rem;
   padding-block: 0.35rem;
 }
-.chapter-history span {
-  white-space: nowrap;
+.chapter-created {
+  display: none;
 }
 .prose img {
   max-width: 100%;
@@ -106,6 +197,29 @@
   color: var(--code-text);
   overflow: auto;
   padding: 1rem;
+}
+.copy-example {
+  display: block;
+  margin: 1rem 0 0 auto;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 0.35rem 0.35rem 0 0;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font: 600 0.82rem/1.4 var(--font-ui);
+  cursor: pointer;
+}
+.copy-example:hover {
+  text-decoration: underline;
+}
+.copy-example + pre {
+  margin-top: 0;
+  border-start-end-radius: 0;
+}
+@media print {
+  .copy-example {
+    display: none;
+  }
 }
 .prose code {
   font-family: var(--font-mono);

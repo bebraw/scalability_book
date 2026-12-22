@@ -13,6 +13,9 @@ import {
 import { ConceptViewport, type ViewportState } from "./concept-viewport.ts";
 import { ConceptSemanticZoom } from "./concept-semantic-zoom.ts";
 import { bindTopicConnections } from "./concept-topic-connections.ts";
+import { enableDiagramViewer } from "./diagram-viewer.ts";
+
+enableDiagramViewer();
 
 (() => {
   const agentUrl = document.querySelector<HTMLInputElement>(

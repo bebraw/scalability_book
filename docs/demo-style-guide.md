@@ -39,6 +39,11 @@ Demos embedded in chapters use the shared grid surface and border.
 - Use square frames for panels and controls; rounded diagram nodes, status dots, and badges may communicate their own meaning.
 - Stack the shared header at narrow widths, and contain wide diagrams or logs inside their own scroll regions.
 - Inspect SVG text at its rendered size because its coordinate system can scale text independently of CSS labels.
+- Keep curve labels in the chart frame at reading size and align them with the relevant point.
+  Use tabular digits, align slider outputs to the right and reserve enough space for the longest value and unit.
+  Let short control panels end after their controls.
+- On phones up to 40rem wide and at least 32rem tall, the result stays at the top while its demo scrolls.
+  Keep the heading and result as siblings in `.demo-header` and avoid scroll containers between the result and the page.
 - On a phone, check how far readers must scroll between the first action, the evidence they need and the result.
   Keep each choice and its feedback within reach.
   Put supporting records, reference diagrams and custom settings behind descriptive disclosures when the opening task can stand on its own.
@@ -56,12 +61,13 @@ An illustrative score does not establish a measured performance improvement or a
 
 ## Learning value and local practice
 
-The shared catalog owns 16 demos grouped into reading investigations and optional depth.
+The shared catalog owns 17 demos grouped into reading investigations and optional depth.
 Give an investigation a concrete prediction or decision, inspectable consequences and a question that transfers to a changed case.
 Use an explicit mechanism or stated formal model; keep capacity, productivity and risk claims tied to observed evidence.
 The project direction, friction, fleet delegation and scaling prompts are now editable chapter templates rather than form-driven widgets.
 Boundary traces, API exchanges, activation steps, the Goodhart case and changed-assumption incident are static evidence activities.
-The Reality chapter pairs its written retry scenario with a step-through figure. It contrasts a lost request with a lost response after commit, pauses before retry, and tracks durable events separately from the cached feed.
+The Reality chapter pairs its written retry scenario with a step-through figure.
+It contrasts a lost request with a lost response after commit, pauses before retry, and tracks durable events separately from the cached feed.
 The Little’s Law exercise includes timestamped arrivals/completions and competing observation boundaries; numerical equality alone is not a measurement validation.
 Model evaluation uses the learner’s actual preserved attempts, a frozen rubric and attributed observations; missing elapsed time or cost stays unknown.
 
@@ -70,6 +76,8 @@ The saturation model separates offered, admitted and completed rates, queue grow
 Readers can add capacity and compare the outcome before opening the individual stage settings.
 The latency map uses neutral distances and direct hypothetical service timings; batching assumes unchanged results and query execution with at most two dependency rounds.
 Its marker key stays readable as the map scales, and the header compares sequential and batched totals.
+Marker positions are schematic so that nearby endpoints remain distinct.
+The selected distances determine the calculations.
 The web architecture lens uses one architecture selector to show the same tracker action as a document navigation, an HTML fragment swap or a client render from JSON.
 Its sequence diagram reads from top to bottom: arrows cross between browser and server, while local work stays on its owner's side.
 The cache lab pairs the next request with its decision, and the ACID lab shows the inputs that apply to the selected disturbance.

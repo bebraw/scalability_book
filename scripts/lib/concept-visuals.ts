@@ -80,10 +80,10 @@ export function frameVisual(
   if (!bounds) throw new Error(`Missing SVG bounds: ${resource.id}`);
   const width = Number(bounds[1]) + 48;
   const title = wrap(resource.title, Math.floor((width - 48) / 14));
-  const caption = wrap(resource.caption, Math.floor((width - 48) / 7.4));
+  const caption = wrap(resource.caption, Math.floor((width - 48) / 8.8));
   const top = 40 + title.length * 28;
   const bottom = top + Number(bounds[2]);
-  const height = bottom + 36 + caption.length * 20;
+  const height = bottom + 62 + caption.length * 22;
   const originalClass = svg.match(/class="([^"]*)"/)?.[1] || "";
   const body = svg
     .replace(/^<svg\b[^>]*>/, "")
@@ -103,7 +103,8 @@ a { text-decoration: none; }
 <rect width="${width}" height="${height}" fill="#f8f6f0"/>
 ${title.map((line, index) => `<text x="24" y="${34 + index * 28}" fill="#134e4a" font-family="sans-serif" font-size="23" font-weight="700">${escapeHtml(line)}</text>`).join("\n")}
 <g transform="translate(24 ${top})" class="${graph ? "concept-map-graphic" : originalClass}">${body}</g>
-${caption.map((line, index) => `<text x="24" y="${bottom + 22 + index * 20}" fill="#53635d" font-family="sans-serif" font-size="13">${escapeHtml(line)}</text>`).join("\n")}
+${caption.map((line, index) => `<text x="24" y="${bottom + 24 + index * 22}" fill="#343f3b" font-family="sans-serif" font-size="16">${escapeHtml(line)}</text>`).join("\n")}
+<a href="https://scalableweb.dev${escapeHtml(resource.url)}"><text x="24" y="${height - 20}" fill="#53635d" font-family="sans-serif" font-size="13">scalableweb.dev</text></a>
 </svg>`;
 }
 
@@ -163,8 +164,11 @@ export async function writeConceptVisuals(
     await writeFile(path.join(output, `${resource.id}.svg`), framed);
     const target = path.join(output, `${resource.id}.png`);
     const cache = await pngCache;
-    if (cache) await writeFile(target, (await cache.render(framed)).png);
-    else await sharp(Buffer.from(framed)).png().toFile(target);
+    // Rasterize directly from vectors. The full map already exceeds 14 MP.
+    const density = resource.id === "graph-complete" ? 72 : 216;
+    if (cache)
+      await writeFile(target, (await cache.render(framed, {}, density)).png);
+    else await sharp(Buffer.from(framed), { density }).png().toFile(target);
   }
   // Share one queue so only four rasterizations hold image buffers at a time.
   const pending = [...graphResources, ...bookGraphicResources].values();

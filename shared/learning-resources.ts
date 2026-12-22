@@ -1,6 +1,4 @@
 import { concepts } from "./concepts.ts";
-import { conceptRelationships } from "./concept-relationships.ts";
-import { neighborhood } from "./concept-graph.ts";
 import { demoCatalog } from "./demo-catalog.ts";
 
 export type LearningResource = {
@@ -35,6 +33,99 @@ const imagePaths = (id: string, alt: string) => ({
 const graphAssumptions =
   "Authored teaching connections, not an exhaustive model. Read directed edges as source → label → target; direction alone does not establish causation or a prerequisite. Consult each connection's explanation in the graph data.";
 
+const graphQuestions: Record<string, string> = {
+  "measurement-boundary":
+    "Which delays would a database timer miss when measuring what a user experiences?",
+  throughput:
+    "How can the queue keep growing while completions per second stay flat?",
+  latency:
+    "Which part of a slow request is spent waiting in a queue? Where would you start and stop the timer?",
+  queue:
+    "If arrivals outpace completions, how could backpressure change where work waits?",
+  saturation:
+    "What happens to the queue when clients retry requests against an already saturated service?",
+  "little-law":
+    "A stable service completes 20 requests per second. If each spends 0.5 seconds inside the same boundary on average, how many are in flight on average?",
+  "amdahl-law":
+    "If every change needs the same reviewer, how much faster can a larger agent fleet finish a fixed batch?",
+  "development-friction":
+    "Which step in a small change takes longest to repeat? How could a change probe reveal why?",
+  "commitment-point":
+    "At what point does undoing a decision start to require changes by other people?",
+  scalability:
+    "As pressure grows, which goal must the system still meet? How would you benchmark it?",
+  pressure:
+    "Which resource would a cache relieve, and where might the pressure move?",
+  "trade-off":
+    "What does a cache save on each read, and what does it cost to keep the data fresh?",
+  benchmark:
+    "Which workload and measurement boundary would let another team check your latency claim?",
+  observability:
+    "Which observations would tell you where a request spent its time?",
+  "goodhart-law":
+    "If a team rewards completed tasks per day, what could improve the count while making the product worse?",
+  eval: "Which acceptance criterion could you turn into a repeatable check of an agent’s work?",
+  "change-probe":
+    "What small requirement change would expose the cost of reversing an earlier decision?",
+  agent:
+    "Which actions may the agent take on its own, and how does its harness enforce that limit?",
+  "agent-harness":
+    "When an agent calls a tool, which part of the harness decides whether the call can run?",
+  harness:
+    "Which checks should the harness run after each edit to give the agent useful feedback?",
+  "acceptance-criteria":
+    "What evidence would let two reviewers agree that a task is complete?",
+  authority:
+    "Who can approve a change to the contract, and where would you record that decision?",
+  "feedback-loop":
+    "What observation would tell an agent to change its approach before trying again?",
+  "decision-log":
+    "Which trade-off did the team accept, and what evidence would make it revisit the decision?",
+  "decision-reversibility":
+    "Which contract change would be hardest to undo after clients adopt it?",
+  "technical-debt":
+    "Which shortcut would make the next change harder? How could a change probe test that prediction?",
+  "reproducible-environment":
+    "What would another team need to recreate before comparing benchmark results?",
+  "agent-fleet":
+    "Which tasks can agents run in parallel, and how much review work will arrive together?",
+  "task-graph":
+    "Which tasks can start as soon as the team agrees on an interface?",
+  "review-budget":
+    "If agents submit changes faster than reviewers can check them, where will work accumulate?",
+  contract:
+    "Which guarantee must both sides preserve if a client sends the same request twice?",
+  rendering:
+    "How could rendering cached data change both time to first display and what the user sees?",
+  "state-authority":
+    "If the cache and database disagree, which value should the application trust?",
+  transaction:
+    "Which writes must succeed or fail together to preserve the invariant?",
+  invariant:
+    "What must remain true after every committed transaction, even when two requests race?",
+  cache:
+    "When the authoritative value changes, how long may readers still see the old one?",
+  idempotency:
+    "If a reply is lost after a write commits, what keeps a retry from applying the change twice?",
+  retry: "When could retrying a failed request delay recovery for everyone?",
+  backpressure:
+    "When a queue fills, which work should wait and which requests should be rejected?",
+  recovery:
+    "What would you measure to confirm that the service has caught up after a partition?",
+  partition:
+    "If two replicas lose contact, which reads or writes can still meet the consistency guarantee?",
+  consistency:
+    "After a write succeeds, what may the next reader see through a cache?",
+  "durable-workflow":
+    "After a crash, how can the workflow resume without repeating an external effect?",
+  contention:
+    "Why might adding workers stop increasing throughput when they all need the same lock?",
+  "lusser-law":
+    "If every step must succeed, when can you multiply the steps’ success probabilities?",
+  reliability:
+    "Which failures count against the reliability target, and over what observation window?",
+};
+
 export const graphResources: LearningResource[] = [
   {
     id: "graph-complete",
@@ -43,7 +134,7 @@ export const graphResources: LearningResource[] = [
     conceptIds: concepts.map(({ id }) => id),
     url: "/concepts/?view=all",
     caption:
-      "All concepts and authored connections in the book, with relationship labels and directional arrows.",
+      "Trace a path from pressure to a benchmark. Which connections suggest a claim you could test?",
     assumptions: graphAssumptions,
     images: imagePaths(
       "graph-complete",
@@ -58,7 +149,7 @@ export const graphResources: LearningResource[] = [
       // Membership refers to the focal idea; neighboring IDs are in the graph data.
       conceptIds: [concept.id],
       url: `/concepts/?topic=${concept.id}`,
-      caption: `${concept.title} and its ${neighborhood(concept.id, conceptRelationships).size - 1} neighboring concepts. Read from the source through the label to the arrowhead. Plain lines mark comparisons or associations.`,
+      caption: graphQuestions[concept.id]!,
       assumptions: graphAssumptions,
       images: imagePaths(
         `graph-${concept.id}`,

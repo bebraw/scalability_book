@@ -2,6 +2,103 @@ import { selectBookTheme } from "./site-settings.helpers.ts";
 import { expect, test } from "@playwright/test";
 
 test.describe("book reading layout", () => {
+  test("skip navigation includes the homepage introduction and first action", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.getByRole("banner")).toHaveCount(1);
+    await expect(
+      page.getByRole("main").getByRole("heading", { level: 1 }),
+    ).toBeVisible();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("link", { name: "Start reading" }),
+    ).toBeFocused();
+  });
+
+  test("wide commands and tables scroll by keyboard only when needed", async ({
+    page,
+  }) => {
+    for (const [route, selector] of [
+      ["/agents/", "pre:has(code.language-bash)"],
+      ["/project/", ".project-prose > table"],
+    ] as const) {
+      await page.setViewportSize({ width: 320, height: 780 });
+      await page.goto(route);
+      const block = page.locator(selector).first();
+      await expect(block).toHaveAttribute("tabindex", "0");
+      await block.focus();
+      await page.keyboard.press("ArrowRight");
+      await expect
+        .poll(() => block.evaluate((el) => el.scrollLeft))
+        .toBeGreaterThan(0);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await expect(block).not.toHaveAttribute("tabindex", "0");
+    }
+  });
+
+  test("marks the current page or parent section in the primary navigation", async ({
+    page,
+  }) => {
+    const active = page
+      .getByRole("navigation", { name: "Primary" })
+      .locator("[aria-current]");
+    for (const [path, title, state] of [
+      ["/contents/", "Contents", "page"],
+      ["/chapters/benchmarking/", "Contents", "location"],
+      ["/case-studies/kirjolab/", "Cases", "location"],
+      ["/project/grading/", "Project", "location"],
+      ["/demos/", "Demos", "page"],
+      ["/concepts/", "Concepts", "page"],
+    ] as const) {
+      await page.goto(path);
+      await expect(active).toHaveText(title);
+      await expect(active).toHaveAttribute("aria-current", state);
+    }
+    await page.goto("/");
+    await expect(active).toHaveCount(0);
+  });
+
+  test("copies the setup endpoint and both commands as plain text", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/agents/");
+    const main = page.getByRole("main");
+    const endpoint = "https://scalableweb.dev/mcp";
+    await main.getByRole("button", { name: "Copy URL" }).click();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(endpoint);
+    await main.getByRole("button", { name: "Copy commands" }).click();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(`codex mcp add scalableweb --url ${endpoint}\ncodex mcp list`);
+  });
+
+  test("selects the setup command when clipboard access is blocked", async ({
+    page,
+  }) => {
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, "clipboard", { value: undefined }),
+    );
+    await page.goto("/notebook/setup/");
+    const block = page.locator("pre:has(code.language-sh)").first();
+    await page
+      .getByRole("button", { name: /Copy command/ })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("button", { name: /copy manually/ }),
+    ).toBeVisible();
+    expect(await page.evaluate(() => getSelection()?.toString().trim())).toBe(
+      (await block.innerText()).trim(),
+    );
+  });
+
   test("starts with the book introduction", async ({ page }) => {
     await page.goto("/");
     await expect(
@@ -58,7 +155,7 @@ test.describe("book reading layout", () => {
     }
   });
 
-  test("shows Git creation and update dates below the chapter title", async ({
+  test("shows only the Git update date below the chapter title", async ({
     page,
   }) => {
     await page.goto("/chapters/scalable-development/");
@@ -66,29 +163,13 @@ test.describe("book reading layout", () => {
     const heading = page.locator(".prose > h1");
     const history = page.locator(".prose > .chapter-history");
 
-    await expect(history).toHaveText(
-      /^Updated \w+ \d+, \d{4}\s*·\s*Created \w+ \d+, \d{4}$/,
-      { useInnerText: true },
-    );
-    const dates = history.locator("time");
-    await expect(dates).toHaveCount(2);
-    for (const width of [1280, 390, 320]) {
-      await page.setViewportSize({ width, height: 900 });
-      await expect(dates.first()).toBeVisible();
-      await expect(dates.last()).toBeVisible();
-      const [updated, created] = await dates.evaluateAll((items) =>
-        items.map((item) => item.getBoundingClientRect().top),
-      );
-      expect(updated).toBe(created);
-    }
-    await expect(dates.first()).toHaveAttribute(
-      "datetime",
-      /^\d{4}-\d{2}-\d{2}T/,
-    );
-    await expect(dates.last()).toHaveAttribute(
-      "datetime",
-      /^\d{4}-\d{2}-\d{2}T/,
-    );
+    await expect(history).toHaveText(/^Updated \w+ \d+, \d{4}$/, {
+      useInnerText: true,
+    });
+    const dates = history.locator("time:visible");
+    await expect(dates).toHaveCount(1);
+    await expect(dates).toBeVisible();
+    await expect(dates).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}T/);
     await expect(heading.locator("xpath=following-sibling::*[1]")).toHaveClass(
       "chapter-history",
     );
@@ -338,9 +419,10 @@ test.describe("book reading layout", () => {
     expect(themePalettes.size).toBe(5);
   });
 
-  test("keeps chapter cards in each contents-page row the same height", async ({
+  test("fits the first three chapter links above the fold on a phone", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/contents/");
 
     const firstPartCards = page
@@ -349,13 +431,13 @@ test.describe("book reading layout", () => {
       .locator(".chapter-grid > li > a, .chapter-grid > li > .chapter-card");
     await expect(firstPartCards).toHaveCount(3);
 
-    const heights = await firstPartCards.evaluateAll((cards) =>
-      cards.map((card) => card.getBoundingClientRect().height),
-    );
-    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
+    for (const link of await firstPartCards.all()) {
+      await expect(link).toBeInViewport({ ratio: 1 });
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
   });
 
-  test("lists appendices A through D in reading order across three columns", async ({
+  test("lists appendices A through D in reading order in one column", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
@@ -386,7 +468,7 @@ test.describe("book reading layout", () => {
       return [...rows.values()];
     });
 
-    expect(rowCounts).toEqual([3, 1]);
+    expect(rowCounts).toEqual([1, 1, 1, 1]);
   });
 
   test("renders scientific citations and the chapter bibliography", async ({

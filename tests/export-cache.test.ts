@@ -117,6 +117,9 @@ test("PNG reuse tracks the complete SVG, renderer settings and font revision", a
     first.png,
   );
   assert.equal((await warm.render(svg, { compressionLevel: 9 })).reused, false);
+  const dense = await warm.render(svg, {}, 216);
+  assert.equal(dense.reused, false);
+  assert.equal(dense.png.readUInt32BE(16), 12);
   assert.equal((await (await open("2")).render(svg)).reused, false);
   new Uint8Array(bundle!)[0] ^= 1;
   assert.equal((await (await open()).render(svg)).reused, false);

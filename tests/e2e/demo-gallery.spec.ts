@@ -194,10 +194,12 @@ test.describe("demo showcase", () => {
       elements.flatMap((element) => {
         const header = element.querySelector(".demo-header")!;
         const defects: string[] = [];
-        if (
-          getComputedStyle(header).gridTemplateColumns.split(" ").length !== 1
-        )
-          defects.push(element.id + ": header columns");
+        const title = header.querySelector("h3")!.getBoundingClientRect();
+        const result = header
+          .querySelector(".demo-summary")!
+          .getBoundingClientRect();
+        if (result.top < title.bottom || Math.abs(result.left - title.left) > 1)
+          defects.push(element.id + ": result should stack below the heading");
         if (element.scrollWidth > element.clientWidth + 1)
           defects.push(element.id + ": overflow");
         for (const control of element.querySelectorAll<HTMLElement>(
@@ -342,17 +344,16 @@ test.describe("demo showcase", () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     for (const lab of alignedLabShells) {
-      await expect(gallery.locator(lab.root).locator(lab.header)).toHaveCSS(
-        "grid-template-columns",
-        /.+/,
+      const demo = gallery.locator(lab.root);
+      await demo.evaluate((element) =>
+        window.scrollBy({
+          top: element.getBoundingClientRect().top + 320,
+          behavior: "instant",
+        }),
       );
-      const headerColumns = await gallery
-        .locator(lab.root)
-        .locator(lab.header)
-        .evaluate((element) =>
-          getComputedStyle(element).gridTemplateColumns.split(" "),
-        );
-      expect(headerColumns).toHaveLength(1);
+      const result = demo.locator(lab.summary);
+      await expect(result).toBeInViewport({ ratio: 1 });
+      expect((await result.boundingBox())!.y).toBeLessThan(2);
     }
     const pageOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,

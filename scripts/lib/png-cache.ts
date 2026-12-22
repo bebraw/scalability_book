@@ -16,13 +16,15 @@ export async function openPngCache(
     env.BUILD_FONT_REVISION ?? "1",
   ]);
   return {
-    async render(svg: string, options: sharp.PngOptions = {}) {
+    async render(svg: string, options: sharp.PngOptions = {}, density = 72) {
       let reused = true;
       const encoded = await cache.computeAsync(
-        [renderer, JSON.stringify(options), svg],
+        [renderer, JSON.stringify(options), String(density), svg],
         async () => {
           reused = false;
-          const png = await sharp(Buffer.from(svg)).png(options).toBuffer();
+          const png = await sharp(Buffer.from(svg), { density })
+            .png(options)
+            .toBuffer();
           return png.toString("base64");
         },
       );

@@ -20,6 +20,8 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1200 },
+    deviceScaleFactor: 2,
+    colorScheme: "light",
     reducedMotion: "reduce",
   });
   await page.goto(new URL("/demos/", baseUrl).href);
@@ -41,6 +43,7 @@ try {
     await element.screenshot({
       path: path.join(output, `${id}.png`),
       animations: "disabled",
+      scale: "device",
     });
     console.log(`Captured ${id}`);
   }

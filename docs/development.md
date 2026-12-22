@@ -140,6 +140,15 @@ HTMLisp templates live under [site/](../site/): page-level templates are in `sit
 
 Put static book-diagram styles in [figures.css](../site/styles/figures.css).
 The website, reading PDF, and standalone figure downloads all use this stylesheet.
+On the website, the **Expand diagram** icon opens a copy of the inline SVG that follows the current book theme.
+The standalone SVG and PNG downloads retain their fixed light palette.
+Use **+**, **−** and **0** for zoom and fit, the arrow keys to scroll the focused image region and **Escape** to close.
+Drag to pan and pinch or use Ctrl/⌘ + scroll to zoom around a point.
+The zoom percentage is relative to the fitted diagram.
+The [visual exporter](../scripts/lib/concept-visuals.ts) adds a caption and source link to each diagram.
+Add a question in [learning resources](../shared/learning-resources.ts) for each focused graph.
+PNG exports render at three times the SVG dimensions except for the already large complete graph, which stays at native scale.
+Demo screenshots use a separate pipeline.
 Use theme colors and keep labels inside the SVG view box.
 The reading export checks the scaled text in each static diagram at the printable width against an 8pt minimum, matching the PDF table text.
 If labels are too small, reflow the diagram before increasing its print width.
@@ -157,8 +166,9 @@ Use the project artifact to close the practical work with evidence from the chap
 Introduce new scenarios earlier.
 The website inserts the collapsed **Follow an idea** concept list between the opening and the first section; write the opening in the chapter source so it also reads naturally in the PDF.
 
-Chapter pages show their creation and latest-update dates from Git author history.
-The website and reading PDF show both dates together below the title, with the update first and abbreviated month names.
+Chapter dates come from Git author history.
+The website shows the last update below the title.
+The reading PDF also shows the creation date.
 The build follows file renames and omits the dates when Git history is unavailable.
 If a deployment checkout is shallow, the build fetches the full commit history before calculating dates.
 In disposable Workers Builds checkouts, Git defers historical file contents of 128 KiB or more until needed, for example to follow a rename.
@@ -442,6 +452,8 @@ Run `npx playwright test tests/e2e/setup-guide-navigation.spec.ts` to follow the
 
 The header uses the book’s favicon as its home link, with the full book title as the image’s accessible name and the link’s tooltip.
 **Contents** opens the full chapter list at `/contents/`.
+Primary links underline the current page or enclosing section.
+Chapters, parts and appendices belong to **Contents**.
 At 48rem and below, the smaller logo and primary navigation share a row when there is room.
 The next row contains **Study tools** on learning pages and **Account & settings** across the site, followed by any available editorial actions.
 **Study tools** opens a popover with the in-book teaching assistant and a link to the external agent guide at `/agents/`.
@@ -454,6 +466,20 @@ The header shows **Feedback overview** (**Feedback** on phones) or **Edit page**
 **Editorial tools** (**Tools** on phones) groups multiple actions and the feedback view controls.
 The header reserves its space from first paint; readers with no editorial actions do not see the button.
 The [theme browser suite](../tests/e2e/theme-initialization.spec.ts) checks the single-row chapter header at 1104 pixels, the 390-pixel homepage height budget, keyboard access and theme selection.
+
+### Reading and setup
+
+The homepage’s main landmark includes its introduction and first reading action so the skip link reaches both.
+Overflowing prose code blocks and tables join the tab order while they need horizontal scrolling.
+Use arrow keys to scroll a focused block or diagram.
+The viewer keeps focus on its zoom buttons at either limit.
+The contents page lists chapters and appendices in reading order, one link per row.
+On phones, reserve space for feedback beside the first line of a paragraph and let later lines use the full width.
+The current project introduction leads with its title and course links, followed by the starter and Markdown downloads.
+Other briefs and archived editions retain their specification headers.
+Shell blocks in prose and standalone URL blocks in setup guides offer a copy button.
+Copying preserves internal newlines and excludes the final newline added by the Markdown renderer.
+If clipboard access fails, the browser selects the example for manual copying.
 
 ### Site footer
 
@@ -862,7 +888,7 @@ The study and slide keys also cover `scripts/lib/study-build.ts`.
 - `markdown/`: hashes the renderer, text helpers, cache code and lockfile.
   Within the snapshot each render depends on source, numbering, bibliography and resolved imports (including exercises).
   The site always applies current navigation, diagrams and concept links and rebuilds search.
-- `cards/` and `figures/`: cache Open Graph and diagram PNGs separately by rendered SVG, Sharp versions, PNG options and `BUILD_FONT_REVISION` (default `1`).
+- `cards/` and `figures/`: cache Open Graph and diagram PNGs separately by rendered SVG, rasterization density, Sharp versions, PNG options and `BUILD_FONT_REVISION` (default `1`).
   Changes to the npm lockfile or the corresponding rendering and cache modules invalidate the snapshot.
   Change that build variable when the build environment's fonts change.
 

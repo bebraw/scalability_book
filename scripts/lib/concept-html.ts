@@ -120,7 +120,7 @@ function renderConceptCard(concept: Concept): string {
   <p class="concept-card-group">${concept.group}</p><h2 id="concept-${concept.id}-title" tabindex="-1">${escapeHtml(concept.title)}</h2>
   <dl class="concept-passages">${sections.map(([label, text], index) => `<div><dt>${label}</dt><dd>${escapeHtml(text)}</dd></div>${index === 0 ? usage : ""}`).join("")}</dl>
   <details class="concept-neighborhood"><summary>Explore this topic's connections</summary>${renderConceptGraph(`topic-${concept.id}`, [...neighborhood(concept.id, conceptRelationships)], concept.id)}</details>
-  <details class="concept-learning-resources"><summary>Diagrams and experiments (${resources.length})</summary><ul>${resources.map((resource) => `<li><a href="${escapeAttribute(resource.url)}">${escapeHtml(resource.title)}</a><p>${escapeHtml(resource.caption)}</p><p><a href="${resource.images.png}">${resource.kind === "demo" ? "Static preview" : "Image (PNG)"}</a>${resource.images.svg ? ` · <a href="${resource.images.svg}">Vector image (SVG)</a>` : ""}</p>${resource.experiment ? `<p><strong>Predict first.</strong> ${escapeHtml(resource.experiment.predict)}</p>` : ""}</li>`).join("")}</ul></details>
+  <details class="concept-learning-resources"><summary>Diagrams and experiments (${resources.length})</summary><ul>${resources.map((resource) => `<li><a href="${escapeAttribute(resource.url)}">${escapeHtml(resource.title)}</a><p>${escapeHtml(resource.caption)}</p><p>${resource.images.svg ? `<a href="${resource.images.svg}">Vector image (SVG)</a> · ` : ""}<a href="${resource.images.png}">${resource.kind === "demo" ? "Static preview" : "Image (PNG)"}</a></p>${resource.experiment ? `<p><strong>Predict first.</strong> ${escapeHtml(resource.experiment.predict)}</p>` : ""}</li>`).join("")}</ul></details>
   <h3>Follow the idea</h3>
   ${activities.length ? `<details class="concept-learning-resources"><summary>Explore through a course task (${activities.length})</summary><ul>${activities.map((activity) => `<li><a href="${explorationUrl(activity.id)}">${escapeHtml(activity.title)}</a><p>${escapeHtml(activity.summary)}</p></li>`).join("")}</ul></details>` : ""}
   <ul class="concept-contexts">${concept.contexts.map((context) => `<li><a href="${escapeAttribute(context.href)}">${escapeHtml(context.label)}</a><p>${escapeHtml(context.description)}</p></li>`).join("")}</ul>
@@ -277,7 +277,10 @@ export function renderConceptGraph(
         relation.direction === "directed"
           ? `${byId.get(relation.source)!.title} ${relation.label} ${byId.get(relation.target)!.title}`
           : `${byId.get(relation.source)!.title} — ${byId.get(relation.target)!.title}: ${relation.label}`;
-      return `<g class="${byId.get(relation.source)!.group !== byId.get(relation.target)!.group ? "is-cross-group" : "is-within-group"}" data-concept-edge="${relation.source} ${relation.target}" data-direction="${relation.direction}"${complete ? ` data-route='${JSON.stringify(overview.routes.find((edge) => edge.source === relation.source && edge.target === relation.target)!.points)}'` : ""}><title>${escapeHtml(`${proposition}. ${relation.explanation}`)}</title><path data-concept-line d="${line.path}"/>${relation.direction === "directed" ? `<path data-concept-arrow d="M -8 -4 L 0 0 L -8 4 Z" transform="translate(${line.x2} ${line.y2}) rotate(${line.angle})" aria-hidden="true"/>` : ""}</g>`;
+      const arrow = complete
+        ? "M -8 -4 L 0 0 L -8 4 Z"
+        : "M -12 -6 L 0 0 L -12 6 Z";
+      return `<g class="${byId.get(relation.source)!.group !== byId.get(relation.target)!.group ? "is-cross-group" : "is-within-group"}" data-concept-edge="${relation.source} ${relation.target}" data-direction="${relation.direction}"${complete ? ` data-route='${JSON.stringify(overview.routes.find((edge) => edge.source === relation.source && edge.target === relation.target)!.points)}'` : ""}><title>${escapeHtml(`${proposition}. ${relation.explanation}`)}</title><path data-concept-line d="${line.path}"/>${relation.direction === "directed" ? `<path data-concept-arrow d="${arrow}" transform="translate(${line.x2} ${line.y2}) rotate(${line.angle})" aria-hidden="true"/>` : ""}</g>`;
     })
     .join("");
   const captions = layoutEdgeLabels(
@@ -309,7 +312,14 @@ export function renderConceptGraph(
         if (current && candidate.length > 17) lines.push(word);
         else lines[lines.length - 1] = candidate;
       }
-      return `<a href="/concepts/#${concept.id}" class="concept-role-${role}${concept.id === focus ? " is-current" : ""}" data-concept-role="${role}" data-concept-node="${concept.id}" data-title="${escapeAttribute(concept.title)}" data-group="${concept.group}" data-search="${escapeAttribute(`${concept.title} ${concept.definition} ${concept.usage?.note ?? ""}`.toLowerCase())}" data-x="${point.x}" data-y="${point.y}" aria-label="Explore ${escapeAttribute(concept.title)}"><title>${escapeHtml(concept.title)} · ${conceptRoles[role].label}</title><g transform="translate(${point.x} ${point.y})"><rect class="concept-node-card" x="-95" y="-30" width="190" height="60" rx="12"/><rect class="concept-node-role-mark" x="-93" y="-20" width="4" height="40" rx="2"/><circle class="concept-node-dot" r="10"/><text class="concept-node-title" text-anchor="middle" dominant-baseline="middle">${lines.map((line, index) => `<tspan x="0" y="${-1.5 + (index - (lines.length - 1) / 2) * 15}">${escapeHtml(line)}</tspan>`).join("")}</text><text class="concept-node-role" text-anchor="middle" y="25">${conceptRoles[role].short}</text></g></a>`;
+      const multiline = lines.length > 1;
+      const title = lines
+        .map(
+          (line, index) =>
+            `<tspan x="0" y="${multiline ? -6 + index * 16 : -1}">${escapeHtml(line)}</tspan>`,
+        )
+        .join("");
+      return `<a href="/concepts/#${concept.id}" class="concept-role-${role}${concept.id === focus ? " is-current" : ""}" data-concept-role="${role}" data-concept-node="${concept.id}" data-title="${escapeAttribute(concept.title)}" data-group="${concept.group}" data-search="${escapeAttribute(`${concept.title} ${concept.definition} ${concept.usage?.note ?? ""}`.toLowerCase())}" data-x="${point.x}" data-y="${point.y}" aria-label="Explore ${escapeAttribute(concept.title)}"><title>${escapeHtml(concept.title)} · ${conceptRoles[role].label}</title><g transform="translate(${point.x} ${point.y})"><rect class="concept-node-card" x="-95" y="-30" width="190" height="60" rx="12"/><circle class="concept-node-dot" r="10"/><text class="concept-node-title${multiline ? " multiline" : ""}" text-anchor="middle">${title}</text><text class="concept-node-role" text-anchor="middle" y="${multiline ? 24 : 18}">${conceptRoles[role].short}</text></g></a>`;
     })
     .join("");
   return `<div class="concept-map${complete ? " concept-map-complete" : " has-connection-labels"}" data-concept-map data-focus="${focus}" data-complete="${complete}">

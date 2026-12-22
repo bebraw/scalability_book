@@ -60,7 +60,7 @@
   font-family: var(--font-ui);
 }
 
-body:has(> .hero),
+body:has(> main > .hero),
 :is(h1, h2, h3, h4, h5, h6),
 .project-document-header > div > strong {
   --font-serif: "Literata Headings", Georgia, Cambria, "Times New Roman", serif;
@@ -163,7 +163,7 @@ body:has(> .hero),
   --accent-strong: #214f68;
   --code-bg: #17242b;
   --success: #2f6f55;
-  --warning: #9f641c;
+  --warning: #945813;
   --danger: #9f2f3f;
   --code-text: #e9f8ff;
   --syntax-comment: #a9bac2;

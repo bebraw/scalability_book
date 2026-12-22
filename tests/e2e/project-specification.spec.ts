@@ -694,6 +694,20 @@ test.describe("project specification", () => {
 
     await page.getByRole("link", { name: "Project", exact: true }).click();
 
+    await page.setViewportSize({ width: 390, height: 844 });
+    const title = page.getByRole("heading", {
+      name: "Course Project Introduction",
+    });
+    expect((await title.boundingBox())!.y).toBeLessThan(250);
+    await expect(
+      page
+        .getByRole("main")
+        .getByRole("link", { name: "Deliverables and deadlines", exact: true })
+        .first(),
+    ).toBeInViewport();
+    await expect(
+      page.getByRole("link", { name: /Download project starter/ }),
+    ).toBeInViewport();
     await expect(
       page.getByRole("heading", { name: "Course Project Introduction" }),
     ).toBeVisible();

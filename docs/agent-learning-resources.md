@@ -136,6 +136,7 @@ These instructions guide the student's external agent; the site does not run or 
 Graphics are generated under `/concepts/visuals/` as standalone SVG and PNG files during the site build.
 They use the existing diagram and graph renderers, with the light theme embedded so the image does not depend on host-page CSS or JavaScript.
 The PNG alternative supports agents and clients that cannot display SVG.
+Focused concept graphs and book diagrams render at 3× resolution; the complete graph keeps its native scale.
 When changing graph styles, inspect a generated PNG at chat width.
 Sharp rasterizes the standalone SVG during the build, and a stroke selector that works in the browser can leave only the arrowheads visible in the PNG.
 The agent guide describes how to return an image, cite its context, and prompt a prediction before operating a demo.
@@ -148,6 +149,7 @@ To refresh them after changing a demo:
 3. Review the changed images, update the relevant resource metadata, then rebuild and validate.
 
 The capture command uses the project's Playwright Chromium installation, a fresh browser context, reduced motion, and the light theme.
+It captures at 2× pixel density with a 1440 × 1200 CSS pixel viewport so the desktop layout stays consistent.
 Normal site builds copy the committed previews and do not require a browser.
 Opening a demo URL with an HTTP client retrieves its page but does not run the JavaScript.
 Browser-equipped agents can operate the real demo; other agents should return the link and ask the learner to report observations.
