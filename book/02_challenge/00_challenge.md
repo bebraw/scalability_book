@@ -46,18 +46,17 @@ Revisit it as the project, the models and your judgment change.
 
 In the [Challenge project](/project/challenge/), build a second tracker from scratch with one agent using an approved small model.
 Carry forward [written lessons and specifications](/project/procedures/#start-each-implementation-fresh) from your first build (A).
-Your project compares your own A and B.
-You can also explore another team’s design in class.
+The project comparison uses your own A and B.
 
-**Explore in Lecture 6: what can you learn from an unfamiliar design?**
+**Optional exploration in Lecture 6 — An unfamiliar design**
 After the Establish review closes, you can [benchmark one operation](/project/challenge/#benchmark-an-unfamiliar-implementation) on your frozen A and the frozen A you reviewed.
-This optional exercise has no hand-in.
+There’s no hand-in.
 Use the same data, workload and time window.
 In a separate checkout and agent session, ask the agent to explain a result you observed in the unfamiliar build.
 Check its explanation against the code, a log or another run.
 What did you learn that you could test in B?
 
-**Your A and your B: what changed the second time?**
+**Compare your own builds**
 Repeat your own A baseline and [primary pressure](/project/challenge/#apply-runtime-pressure) on B.
 If you varied feed history on A, vary it again here, even if you benchmarked a peer’s summary endpoint.
 Have each teammate predict the outcome of a correctness or recovery check before testing the assumption behind it.

@@ -75,10 +75,10 @@ From my perspective, the conversation can look much the same either way.
 
 ### Who coordinates the work?
 
-Who gave the reviewer its task, and who decided what it could see?
-The part of the system that assigns tasks, grants permissions and tracks progress is the _control plane_.
+In the two-session example, you assigned the review and decided what the reviewer could see.
+Assigning tasks, granting permissions and tracking progress are the responsibilities of the _control plane_.
 Workers use tools to carry out the assignments.
-In the two-session example you did the coordinating yourself.
+
 In the label experiment a model decided what to tell the workers, while the software running the agents counted requests against a shared allowance.
 How could you tell how many workers contributed if you saw only the final reply?
 
@@ -102,9 +102,9 @@ The _agent harness_ is the software that manages a session, runs permitted tools
 Before adding your own coordination controls, check what the harness already provides.
 As in [Agent harnesses and workspaces](/chapters/scalable-development/#agent-harnesses-and-workspaces), find out where each agent’s tools run and which process keeps its session alive.
 
-Which parts of the workspace and execution environment are isolated?
-How do agents exchange messages, return results and share task state?
-Check which permissions they inherit and how to cancel or recover a run.
+Trace one assignment from the coordinator to a worker and back.
+Check which permissions the worker inherits and which parts of its workspace and execution environment are isolated.
+Follow the messages, shared task state and returned result, then find out how to cancel or recover the run.
 Labels such as "subagent" or "team" do not establish which controls are available.
 [Claude Code's delegation guide](https://code.claude.com/docs/en/agent-teams#compare-with-subagents) documents one arrangement; verify the capabilities and limits of the configuration you actually run.
 
@@ -636,9 +636,8 @@ How would that change the question you’re studying?
 
 ::label[measure-accepted-throughput]
 
-Think back to a change you made with one agent.
-Where did you expect a second agent to help?
-What would you have to measure to tell whether it did?
+Think back to a change you made with one agent and identify the step where you expected a second agent to help.
+What would you measure to tell whether it did?
 
 Start with what each workflow delivered and which checks it passed.
 In the task manager, when did someone first verify that the application rejected the action **without recording an event**?
@@ -717,7 +716,8 @@ A second debugging finding and a formal workflow model are optional ways to inve
 
 Dividing work can shorten the wait for independent tasks or give a reviewer a fresh look at a decision.
 Both benefits depend on what the agents share and what each can check independently.
-In the label experiment, the fastest implementation passed every supplied check and still broke the mobile layout.
+In the label experiment, the single agent finished 58 seconds sooner and passed every supplied check, but its page overflowed a phone screen.
+We never timed the repair, so we can’t tell which approach would have delivered a usable mobile version sooner.
 
 Start with the smallest arrangement that can do the work.
 Give each additional agent a purpose you can check, whether that’s exploring an alternative, implementing an independent part or challenging a shared assumption.

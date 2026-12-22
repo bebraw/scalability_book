@@ -29,8 +29,8 @@ The event store is [authoritative](/concepts/#state-authority) for whether `E42`
 The workflow history tells you what the worker recorded.
 Only the subscriber’s service can confirm what reached its inbox.
 
-How long should the worker keep trying when it can’t confirm delivery?
-Bound total retry time and resource cost, classify permanent errors, and expose terminal states.
+When the worker can’t confirm delivery, limit how long it retries and how much it can spend.
+Identify permanent errors and make the final outcome visible to the operator.
 Cancellation is a request to stop: it may not preempt an in-flight external effect and does not by itself undo one that already completed.
 
 Someone has to maintain the coordination records in either design.
@@ -50,8 +50,7 @@ It demonstrates how one bounded retry contract behaves; it does not establish th
 
 Reuse your receiver from the [worker restart exercise](/chapters/architecture/#check-what-survives-a-worker-restart), or follow `persisted-retry/README.md` in the [course workspace](/downloads/labs/course-workspace.zip) to implement the missing receiver operation.
 Suppose the worker stops after the receiver commits but before the worker records completion.
-How many effects do you expect after a retry with the original key?
-What if the worker generates a new key?
+Predict how many effects the receiver records if the worker retries with the original key, then make a second prediction for a retry with a new key.
 Compare your predictions with the two sets of SQLite records from the process tests.
 Why can a receiver that passed every atomicity check still record two effects?
 :::

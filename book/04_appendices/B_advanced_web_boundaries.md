@@ -1,7 +1,8 @@
 # State, contracts and failure boundaries
 
-Where would you look if a retry recorded the same action twice, a button appeared before it worked, or a cache returned the wrong page?
-Start with [state and retries](#state-and-retries), [interface delivery](#interface-delivery) or [HTTP contracts](#http-contracts), depending on what went wrong.
+If a retry records the same action twice, start with [state and retries](#state-and-retries).
+For a button that appears before it works, see [interface delivery](#interface-delivery).
+For a cache that returns the wrong page, check the [HTTP contracts](#http-contracts).
 
 ## State and retries
 

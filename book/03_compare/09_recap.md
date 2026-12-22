@@ -46,7 +46,7 @@ If the result surprises you, you’ve learned something about the limits of your
 ### The development loop: preserve the ability to change
 
 You learn a great deal about an [architecture](/chapters/architecture/) when you try to change a decision it embodies.
-How easily can you find where the decision took effect?
+Trace where that decision took effect.
 How much of the system do you have to understand, and whose help do you need to change it safely?
 
 The effort of answering those questions is part of the [friction of development](/chapters/friction/).
@@ -76,22 +76,17 @@ How much useful work did the system accomplish, what did it consume in total and
 
 ::label[turn-comparison-into-a-decision]
 
-You can start each build with an empty repository.
-You still bring what you learned from the previous build.
-What did you already know to check the second time you faced a similar decision?
+You can start each build with an empty repository and still know where to look for yesterday’s bug.
 
-Suppose you finished the second build sooner.
-That **observation** describes what you recorded under the conditions of the two builds.
-Attributing the gain to experience is an **inference** about what the observation means.
-Writing down what you learned for the next team is one **proposal** for what to do next.
-You can have good reasons to try a proposal while several explanations remain plausible.
-Which observation would help you distinguish between them?
+Suppose your second build passed the same checks in half the time.
+That’s an **observation** you can report along with the conditions of each build.
+Attributing the gain to experience is an **inference**.
+A different model or a simpler design could also explain it.
+You can still make a **proposal**: give the next team your debugging notes and see whether they find the bug sooner.
 
 ::label[exercise-judgment-evidence]
 
-Think of a decision you made during a project.
-Which observations supported it?
-What assumptions did you make when interpreting them?
+Choose a decision from your project and separate the observations that supported it from the assumptions you made in interpreting them.
 What evidence would convince you to make a different decision today?
 
 % Web edition only
@@ -133,8 +128,7 @@ Once you know what to check, you can often give an agent the means to do it, set
 Discovering what’s missing from those checks can take a deeper understanding of the people who will use the software.
 
 Think of an instruction you’ve given an agent several times.
-Which part could the agent now repeat on its own?
-At what point would you want it to bring the decision back to you?
+Where would you draw the line between what it can repeat on its own and what it should bring back to you for a decision?
 
 ## What would I build differently?
 

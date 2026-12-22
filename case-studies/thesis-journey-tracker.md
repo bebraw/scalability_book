@@ -32,7 +32,7 @@ Three days later it [hardened import for production rollout](https://github.com/
 The risk with a full replacement import was losing recent advising records.
 Imagine restoring last week’s export before a meeting: the dashboard might open normally with yesterday’s agreed next steps missing.
 
-An adviser needed to find a thesis, see its phase, and pick up where the last conversation ended.
+An advisor needed to find a thesis, see its phase, and pick up where the last conversation ended.
 Course registration and grading belonged elsewhere.
 One Cloudflare Worker served the HTML, D1 held the advising records, and small browser scripts handled interactions.
 To change the way a meeting appeared on screen, a contributor could follow the request from the Worker entry point to the feature's route, store, and view. [July README](https://github.com/bebraw/thesis-journey-tracker/blob/f10a26716cb4e005d37e8885df8fb808806566ba/README.md) · [July project structure](https://github.com/bebraw/thesis-journey-tracker/blob/f10a26716cb4e005d37e8885df8fb808806566ba/docs/project-structure.md)
@@ -45,7 +45,7 @@ Try correcting yesterday’s note after the schedule has advanced a week.
 The meeting date still precedes the next booking, so the correction should leave that booking alone.
 
 Keeping track of the next booking no longer required Google Calendar or iCal integration.
-An adviser could still answer “When do we meet again?” while the tracker had fewer credentials and external services to maintain. [Change removing the integration](https://github.com/bebraw/thesis-journey-tracker/commit/3cd58de1a8b59c1af11e290c930846a929ce94a2) · [November workflow](https://github.com/bebraw/thesis-journey-tracker/blob/3255e95a0c18095cd67f1850f5db631dd4ad0806/README.md#what-you-can-do-with-it)
+An advisor could still answer “When do we meet again?” while the tracker had fewer credentials and external services to maintain. [Change removing the integration](https://github.com/bebraw/thesis-journey-tracker/commit/3cd58de1a8b59c1af11e290c930846a929ce94a2) · [November workflow](https://github.com/bebraw/thesis-journey-tracker/blob/3255e95a0c18095cd67f1850f5db631dd4ad0806/README.md#what-you-can-do-with-it)
 
 ## Who can see a meeting note?
 

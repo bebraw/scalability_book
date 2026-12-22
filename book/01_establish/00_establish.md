@@ -27,14 +27,11 @@ That [written lesson can travel to the next build](/project/procedures/#start-ea
 
 ## Choose an implementation direction
 
-What would you like to learn by building the tracker three times?
-Your choice of stack affects which comparisons you can make.
-If you’re unsure where to start, you can use the starter’s Node stack for all three builds and earn full credit.
-Keeping the stack steady makes it easier to interpret differences between agent workflows.
+Keeping the same stack for all three builds makes it easier to interpret differences between agent workflows.
+You can use the starter’s Node stack throughout and earn full credit.
 You can also [change stacks between builds](/project/contract/#where-your-design-can-differ) to investigate a question of your own.
 
-Before settling on a familiar stack, consider one you would rarely choose.
-What could it teach you about the same [shared behavior](/project/contract/)?
+What could an unfamiliar stack teach you about the same [shared behavior](/project/contract/)?
 
 - **Elixir, Phoenix LiveView and PostgreSQL.** How much browser code would we have to write ourselves to keep two people’s views in sync?
   Change an item in one browser and watch what updates in the other.

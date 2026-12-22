@@ -159,7 +159,7 @@ Keep that run as a separate observation and repeat the missing trial under the a
 Even with the right setting, clients may slow down while waiting for replies.
 Check the request timestamps to see how much traffic they actually sent.
 
-What if the script counted empty responses as successful searches even when you expected a match?
+Suppose the script counted empty responses as successful searches even when you expected a match.
 Which records would let you correct the count without sending another request?
 
 ### How much of a difference would matter?
@@ -258,10 +258,8 @@ If you also run the case with the `09:15` comment, report it separately.
 Start both replay clocks at handoff and compare time to diagnosis.
 Giving the clue up front skips the original fifteen minutes of investigation, so keep that interval in any account of the reader’s wait.
 
-How much of that saving would reach the reader?
-Suppose work on a fix starts at `09:00`, the team commits the patch at `09:20`, and it reaches production at `15:00`.
-Writing the patch took 20 minutes.
-Another 5 hours and 40 minutes passed between commit and deployment.
+Suppose work on a fix starts at `09:00` and the team commits the patch at `09:20`.
+The patch takes 20 minutes to write and another 5 hours and 40 minutes to reach production.
 If the team always deploys at `15:00`, would finishing the patch ten minutes earlier get the fix to users sooner?
 
 :::details[Practical guide — Check the token count]
@@ -439,8 +437,7 @@ A team lead wants to use the team's issue tracker to rank each person's contribu
 In a fictional week, Ari marked three items finished and Kim marked one.
 Kim also reviewed all three of Ari's items and helped unblock them.
 Those reviews took place outside the tracker.
-What exactly would the ranking measure?
-What would you ask the lead before agreeing to build it?
+Given what the ranking would miss about Kim’s contribution, what would you ask the lead before agreeing to build it?
 
 Suppose the lead explains, “I need to know where to offer help this afternoon.”
 Using the tracker’s item states and event timestamps, suggest a measure for that decision and one question the lead would still need to ask a person.
@@ -634,8 +631,7 @@ Count it as a wrong result, even if it beats the deadline.
 
 You can try several tools from :ref[table:benchmark-areas] or bring others that fit your implementation.
 
-When a reader selects “Completions,” where does your tracker do the filtering?
-Open the browser’s network panel and try it.
+Open the browser’s network panel and select “Completions” in your tracker.
 Does the browser request a new page, fetch a fragment or filter events it already has?
 
 What can each tool tell you about that same click?
@@ -649,8 +645,8 @@ What can each tool tell you about that same click?
   Check the effect on writes too.
 
 Suppose the query takes 8 ms and the browser takes 300 ms from click to correct display.
-Before attributing the other 292 ms to rendering, what would you need to know about the work between the click and the query?
-Can you tie both timings to the same request?
+First check that both timings belong to the same request.
+What else could account for some of the remaining 292 ms besides rendering?
 
 ### Make the useful checks easy to repeat
 

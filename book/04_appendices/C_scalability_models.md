@@ -53,11 +53,9 @@ The successive one-second occupancy intervals contain `1, 2, 2, 2, 1, 0` events:
 Thus `L = 8/6` events, `λ = 4/6` events/s and mean `W = 2` seconds agree.
 This exact accounting for an empty-to-empty cohort does not establish that a running service has reached a stable long-run regime.
 
-Now shorten the window to 0 inclusive through 3 exclusive.
+Shorten the window to include time 0 and exclude time 3.
 B finishes at exactly 3. Does its completion count?
-How many seconds between 1 and 3 contribute to occupancy?
-Now account for C separately.
-How much of its stay from 2 to 4 falls inside the window?
+Before checking your answer, calculate how much time B and C each spend inside the shorter window.
 
 The occupancy area is five event-seconds, while the only completion strictly inside the window is A.
 Multiplying the arrival rate by A's two-second residence time does not recover `5/3` events.
@@ -207,6 +205,5 @@ The parameters should ultimately be fitted from measured throughput at several c
 ## Treat the model as a challenge to the design
 
 Suppose you reduce the connection pool and queries finish sooner inside the database.
-Did the application get faster, or did the wait move outside the database?
 Compare the time spent waiting for a connection with the time spent running the query, then check the full request from the client’s point of view.
-Which of those observations could change your decision about the pool size?
+Did the smaller pool shorten the reader’s wait or move some of it outside the database?

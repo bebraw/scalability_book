@@ -7,9 +7,8 @@ The activity feed still opens in a fraction of a second.
 Adding a task state now takes three weeks.
 
 Has the tracker scaled well?
-Can it keep serving its users as it grows?
-Can the people who develop it still understand and change it?
-We’ll use the feed and the new task state to turn both questions into claims we can test.
+The answer depends on whether you’re waiting to read the feed or trying to change how the tracker works.
+We’ll use the feed and the new task state to make a testable claim about each kind of work.
 
 ## Begin with the goal that must continue to hold
 
@@ -128,8 +127,8 @@ Three finished patches can still leave the team a long way from releasing `block
 Someone has to check that the patches work together and resolve any disagreements about the rule.
 In a study of distributed software development by human teams, :citet[herbsleb2003speed] found that work spanning sites tended to involve more people and that the number involved was strongly associated with time to completion.
 
-What coordination work remains if three agents produce the patches in parallel?
-The person reviewing the interface has to remember what the service allows, what the older client can send and what the report counts.
+Even if three agents produce the patches in parallel, someone still has to review how they fit together.
+To review the interface, you have to remember what the service allows, what the older client can send and what the report counts.
 Keeping those decisions in mind while switching between patches adds to the reviewer’s **cognitive load**.
 We can investigate that human limit without assuming that agents experience the same strain.
 For example, ask a reviewer to trace a forbidden transition across the patches.
@@ -267,8 +266,7 @@ Sort the times from shortest to longest.
 For 100 requests, the 95th time is the **95th percentile**, or **p95**.
 It gives us a way to talk about the slower end of the distribution, the [latency tail](/concepts/#latency).
 
-How close does the feed come to the 150 ms goal?
-In these two illustrative runs, all responses are correct and complete, and the request type and deployment stay the same.
+In both illustrative runs, the request type and deployment stay the same and all responses are correct and complete.
 
 - Four readers, 1,000 events: p95 is **80 ms**.
 - Eight readers, 10,000 events: p95 is **180 ms**.
@@ -417,8 +415,7 @@ See the [Establish brief](/project/establish/#analyze-initial-scalability) and [
 ## Summary
 
 To judge whether a system scales, name the goal it must keep meeting, the pressure you expect to grow and the resources available.
-State the range you’ve tested.
-What would count as failure anywhere in that range?
+State the range you’ve tested and what would count as failure anywhere in that range.
 
 Demand and data give us ways to investigate the running application.
 Contributors and change give us ways to investigate development.

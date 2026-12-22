@@ -10,8 +10,9 @@ We’ll also ask how those decisions affect the people and agents that use and d
 
 ## What kind of application are you building?
 
-Would you choose the same architecture for a personal blog and a collaborative drawing tool?
-It helps to have a concrete example in mind when someone recommends a particular way to build a web application.
+A blog post can look the same to every reader for months.
+In a collaborative drawing tool, each stroke may need to reach everyone drawing on the canvas within a fraction of a second.
+When someone recommends a web architecture, ask which kind of application they have in mind.
 :citet[miller2019holotypes] borrowed the term **holotype** from biology for an example that represents a group of applications with similar features and constraints.
 
 :citet[carniato2022patterns] condensed Miller’s examples into five categories.
@@ -257,8 +258,7 @@ But why should I have to teach the browser the tracker’s workflow just to show
 ### How far can you take server-driven updates?
 
 Suppose the feed changes dozens of times a second.
-Would a stream of HTML fragments cost more to deliver than a stream of JSON records?
-What would you measure after enabling compression?
+With compression enabled, what would you measure to compare the cost of streaming those updates as HTML fragments or JSON records?
 
 In a master’s thesis I advised, :citet[ait2026hypermedia] compared Datastar, Hotwire and htmx implementations with an SPA in a high-frequency streaming experiment.
 Under low to moderate load the implementations performed similarly, and the compressed HTML payloads were close in size to the compressed JSON.
@@ -279,8 +279,8 @@ The choice for the first page is independent of how later updates arrive.
 For a live task list, the server can build HTML when Maya requests it (**server-side rendering**, SSR), or the browser can fetch data and build the view itself (**client-side rendering**, CSR).
 A single-page application can also start with server-rendered HTML and attach its behavior in the browser, a process called **hydration** :citep[reactHydrateRoot].
 
-For a help page explaining how to start a task, why repeat the same rendering work for every reader?
-You could generate the HTML when publishing the site (**static site generation**, SSG).
+Every reader can use the same instructions for starting a task.
+You could generate the help page’s HTML once when publishing the site (**static site generation**, SSG).
 If the instructions change often, you could regenerate individual pages after publication (**incremental static regeneration**, ISR).
 How long could readers safely use the previous instructions?
 
@@ -458,9 +458,11 @@ Open `http-cache/README.md` in the [course workspace](/downloads/labs/course-wor
 It supplies a local origin and browser page, leaving one conditional-response function to implement with your model.
 Predict body versions and origin-request counts, then inspect actual browser reuse and network 200/304 records.
 Suppose the browser shows the same body twice.
-Did it reuse a fresh copy without contacting the origin, or did it first ask the origin whether the copy was still valid?
-What would the origin log show for the second read in each case?
-It focuses on private browser caching; shared caches and CDN behavior remain separate investigations.
+What would you expect in the origin log on the second read if the browser reused a fresh copy?
+Compare that prediction with the log you’d expect if the browser first asked whether the copy was still valid.
+
+The lab focuses on private browser caching.
+Shared caches and CDNs need separate checks.
 Use your practice time to update the specification and one decision record in the lab project.
 You can keep both there for your own reference.
 :::
@@ -635,8 +637,8 @@ The Lecture 4 note in the [course diary starter](/diary/) lets you try the [book
 ## Summary
 
 Decide where work can happen, who has authority to accept a change and how soon others must see it.
-You can prepare a task form in advance.
-The service accepting a claim still has to establish whether the task is available when it commits the change.
+You can prepare Maya’s instructions and the **Start** button in advance.
+Another teammate could claim the task while Maya reads, so the service must check availability when it commits her change.
 
 Use application holotypes, or representative kinds of applications, to identify what each part of a site needs.
 Trace a write and the read that follows it before moving work between the browser, edge and server.

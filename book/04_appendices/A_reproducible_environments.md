@@ -1,8 +1,9 @@
 # Reproducible experiments
 
-Use this appendix when setup failures, hidden host state, inconsistent resource limits, or environmental drift make a project difficult to run or evaluate.
-The [Friction chapter](/chapters/friction/) keeps the essential project rule—declare the supported environment and test it from a fresh checkout—while this appendix develops the distinctions and setup procedure in depth.
-The [browser measurement procedures](#reproduce-browser-measurements) support the measurement principles introduced in the [Benchmarking chapter](/chapters/benchmarking/).
+Your checks pass locally, but a teammate can’t run them from a fresh checkout.
+Follow the advice in the [Friction chapter](/chapters/friction/): declare the environment your project supports and test it from a fresh checkout.
+
+Once both of you can run the application, use the [browser measurement procedures](#reproduce-browser-measurements) to repeat a comparison from the [Benchmarking chapter](/chapters/benchmarking/).
 Use the [energy comparison](#measure-the-energy-cost-of-a-change) to weigh the cost of developing an optimization against the savings each time someone uses it.
 
 ## Treat the environment as a versioned input
@@ -11,9 +12,8 @@ A dependency lockfile does not describe the whole development environment.
 Your workstation may already have the right runtime, package manager, system packages, browser and command-line tools.
 It may also have test hooks installed and local services running before the first check starts.
 
-If a teammate, CI worker or agent sandbox cannot run the same checks, compare the two environments.
-Which versions does the project require?
-How does it start each service and check that it’s ready?
+On the machine where the checks fail, compare the installed versions with the project’s requirements.
+Trace how each service starts and signals that it’s ready.
 Check assumptions about the operating system, processor architecture and available resources, then look for external dependencies that may be temporarily unavailable.
 
 Resource limits can even change how an agent solves a task.

@@ -106,15 +106,13 @@ By the third build, you know things about the application that you had to discov
 If a change comes more easily this time, experience is one possible explanation.
 Your design, model, or tools may also have changed.
 If C took half as long as A to pass the same checks, you can report that difference.
-Which of those changes caused it?
-Three successive builds alone can’t tell you.
+Three successive builds alone can’t tell you how much each change contributed.
 
-Would you make the same design decisions if you started again?
 In Establish and Challenge, you [review another team’s application](/project/procedures/#review-another-team-s-application).
 Choose a decision you recorded and see how the other team solved the same problem.
 What did their approach make easier, and what did it cost?
-In Compare, a teaching assistant inspects your submitted code.
 
+In Compare, a teaching assistant inspects your submitted code.
 Optional demos and exercises are for practice.
 For Aalto CS-E4770, see the [hand-in guide](/project/deadlines/#what-goes-in-each-hand-in) for team and individual submissions.
 ::label[what-do-i-hand-in]

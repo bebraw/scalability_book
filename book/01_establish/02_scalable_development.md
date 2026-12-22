@@ -4,7 +4,6 @@ You ask a coding agent to let readers download a calendar of events.
 Ten minutes later, it tells you the work is complete.
 You try the new button, a file appears and all the tests pass.
 
-What does _complete_ mean?
 What would you want to see before telling readers they can rely on the download?
 
 We’ll follow that file from the first request to the application that opens it.
@@ -82,8 +81,7 @@ Here’s one possible exchange behind the message “complete”:
    The harness returns a passing result.
    The model reports success.
 
-Did any of those steps open the file in the spreadsheet the door staff use?
-What would you need to know about the test to answer that?
+How could you tell whether the passing test opened the file in the spreadsheet the door staff use?
 
 The tools shape what the model can find out.
 For example, a test runner might return only an exit status or show the expected and actual contents of a failing row.
@@ -346,10 +344,9 @@ A separate checkout keeps edits apart, while the runtime's permissions determine
 I've found [OpenChamber](https://openchamber.dev/) useful for building projects with coding agents.
 You can keep a project plan across sessions, give an agent its own checkout to try an idea, and preview the running application before deciding which changes to keep.
 
-Try tracing a test run in your own setup.
-Which process launched it?
-If you close the window, what keeps running?
-When you return, where can you find the exit status and the revision that was tested?
+Trace a test run in your own setup.
+Identify the process that launched it and predict what will keep running if you close the window.
+When you return, see whether you can recover the exit status and the revision that was tested.
 
 :::details[Practical guide — Compare workspaces and terminal harnesses]
 
@@ -401,9 +398,8 @@ The three layers in :ref[table:agentic-development-control-layers] are this book
 ::caption[Three related control layers in agentic development.]
 ::label[table:agentic-development-control-layers]
 
-Try the harness from a fresh checkout.
-Can a teammate find the exporter, run its checks, and make a small change using the instructions in the repository?
-Where did they need to ask you for something the repository could have told them?
+Give a teammate a fresh checkout and ask them to find the exporter, run its checks and make a small change using the repository’s instructions.
+Where did they need your help?
 The [Friction chapter](/chapters/friction/) develops fresh-checkout validation and the choice between focused and broader checks.
 
 Imagine the next calendar change starts in a fresh session.
@@ -721,8 +717,8 @@ For a complete example, open `docs/establish-example.md` in the [project starter
 An agent can implement the agreed behavior and still leave a user unable to finish the job.
 Verification asks whether the result meets the specification.
 Validation asks whether it serves the intended purpose.
-For the calendar export, one question called for an independent file reader and the other for someone who would use the list at the door.
-What evidence would you need before accepting the change?
+An independent file reader can verify that the calendar export preserves every event title.
+To validate the export, ask the door staff to use it to direct a visitor to the right room when two sessions share a title but start at different times.
 
 Choose what to delegate according to what you want to learn or deliver.
 Use the agent harness to limit what can happen in a session and the project harness to carry decisions and checks into the next one.

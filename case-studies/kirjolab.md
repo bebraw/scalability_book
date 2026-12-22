@@ -2,7 +2,7 @@
 
 [Kirjolab](https://github.com/bebraw/kirjolab) is a collaborative workspace for scientific writing.
 It connects portable Markdown manuscripts with references, PDF annotations, evidence, and reviewable local-model suggestions.
-I developed the project rapidly with Codex during July 2026.
+I built the prototype with Codex in July 2026.
 
 With GPT-5.6, I revisited an idea combining features of [Zotero](https://www.zotero.org/), [Parsifal](https://parsif.al/), and [Overleaf](https://www.overleaf.com/) and reached a working prototype within days.
 A researcher could find a paper in the library, mark the passage supporting a claim and revise the sentence in the manuscript without moving between three tools.
@@ -92,4 +92,4 @@ If a single author must register an edition and approve its claim in one indivis
 If a librarian can add the edition while several authors independently reconsider their claims, I’d separate them.
 
 The repositories let us trace where such a change would go.
-Measuring what the new boundaries save would take evidence from the maintainers who use them.
+To find out whether the new boundaries made the code easier to find, we’d need evidence from maintainers working on comparable changes before and after the move.

@@ -13,9 +13,8 @@ Which part would you insist on repeating before the change goes live?
 
 ::label[find-where-the-filter-change-stalls]
 
-The team’s usual sample data gives every event a category.
-The agent ran the tests and they all passed.
-What example would have exposed the mistake?
+The tests the agent ran all passed.
+Every event in the team’s usual sample data had a category, so those examples couldn’t expose the problem with older events.
 
 The reviewer saves two events as a _test fixture_, a known starting point for the check.
 One predates categories.
@@ -220,8 +219,7 @@ Each serves the `index.html` beside it and invites the team to replace the stub 
    How would you check that the first still provides an independent baseline?
    Would you share the code, keep the copies or change only how you test them?
 
-Which future changes would make these copies expensive to maintain?
-Which would make a shared implementation expensive to maintain?
+Name a future change that would be costly to repeat across all three projects and another that would be harder if they shared one implementation.
 
 ## How do agents change development friction?
 
@@ -437,10 +435,9 @@ Finishing sooner and spending less effort are different outcomes.
 If two people review a change together for ten minutes, ten minutes pass and the team spends twenty person-minutes.
 If the change then waits an hour for a test machine, that hour delays the release even if nobody works on it.
 
-What if the team automates part of its setup?
 Suppose the same review takes 18 person-minutes with manual setup and 12 with a script.
 Writing the script took another eight person-minutes.
-Was it worth doing?
+How many reviews would it take to recover the time spent writing the script?
 
 The first run cost 20 person-minutes, two more than before.
 If the saving holds and the script needs no maintenance, two runs cost 32 person-minutes instead of 36.

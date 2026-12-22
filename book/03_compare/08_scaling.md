@@ -150,9 +150,7 @@ These dynamics explain why a locally sensible mechanism can worsen a system-wide
 
 ### Saturation boundary lab
 
-How much of the work offered to the system reaches the last stage?
-The saturation model tracks offered, admitted and completed rates across four stages, each with a capacity you specify.
-Follow an event through the stages in order.
+Set a capacity for each of the four stages and follow the rates at which work is offered, admitted and completed.
 The database can send the processors only as many events per second as it completes.
 Increase demand until a boundary becomes binding, expand that limit, and observe which constraint becomes visible next.
 Then enable [backpressure](/concepts/#backpressure) and distinguish the excess that queues from the excess explicitly rejected.
@@ -563,9 +561,9 @@ These are historical observations across changing revisions.
 Queueing, cache contents, the book itself and the checks on the deployment path could all change between runs.
 The comparison excludes failures and can’t tell us how much time any one change saved.
 
-How long did a typical deployment spend waiting and initializing?
-Subtracting the two medians in a column won’t generally give us the median of those individual waits.
-Which timestamps would you pair to calculate that?
+To find the median time spent waiting and initializing, calculate that interval for each deployment first.
+Subtracting the two medians in a column can give a different result.
+Which timestamps would you pair for each deployment?
 
 To isolate the effect of image reuse, ask an agent to run the same revision with an empty image cache and again with a populated one, keeping other inputs fixed.
 Compare the generated images as well as elapsed time.
@@ -628,8 +626,9 @@ Link those results from the third implementation’s evidence index for the [fin
 
 ## Summary
 
-Two requests can take equally long for different reasons.
-Separate time spent waiting from time spent doing work, then find out what occupied the resource others needed.
+Of the 400 ms each feed request took, A spent 300 ms waiting for a connection and B spent 300 ms running the query.
+For A, find out what kept the connections busy.
+For B, inspect the query plan.
 Shortening a query can also shorten the wait for a connection if that query was keeping connections busy.
 
 Use a model to check how much of the delay your proposed change could remove.

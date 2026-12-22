@@ -20,7 +20,6 @@ Your team decides whether to accept the result.
 
 ## Compare applications and development systems
 
-What did working with a fleet change for your team?
 Answer the four questions in the [Compare brief](/project/compare/#what-to-do-and-submit) using the corresponding sections of the starter’s evidence index.
 Link to earlier results where you already have them.
 

@@ -104,7 +104,8 @@ How would you help a reader preserve a draft while you restore feedback?
 
 Which assumptions in these four incidents does your own application rely on?
 Each organization published its own account of what happened and how it recovered.
-Treat each reported number as evidence about that system and keep the distinction between an incident report, a controlled experiment and an independent audit in mind.
+Treat each reported number as evidence about that system.
+These first-hand accounts lack the controls of an experiment and the independence of an outside audit.
 
 :::::::details[Optional exercise — Investigate an incident before reading its outcome]
 
@@ -192,8 +193,7 @@ Name a competing explanation that doesn’t require every location to have faile
 :::::details[Reveal the scope]
 
 Fastly reports that 85% of its network returned errors.
-If you could compare an affected location with an unaffected one, which deployment or configuration records would help narrow the search?
-What difference would you look for?
+What difference in deployment or configuration records would help explain why one location failed while another kept working?
 
 ::::details[Reveal what the responders found]
 
@@ -485,8 +485,7 @@ A dashboard counting every event would overstate attendance by ten for those che
 One counting distinct check-in IDs would show four.
 Compare the IDs behind the dashboard total with the expected check-ins before declaring recovery complete.
 
-Now look at `09:14`.
-Even if the count is right, how long are people at the door waiting for their check-ins to appear?
+At `09:14`, a correct count could still leave people waiting at the door.
 For one check-in ID, compare the time of the tap, enqueue, commit and first appearance on the dashboard.
 Which interval kept that person waiting?
 
@@ -629,7 +628,6 @@ Which choices would you still have if the normal deployment tool depended on the
 
 Before declaring [recovery](/concepts/#recovery) complete, check replica lag, cache freshness, queued work and outstanding reconciliation.
 Suppose the notification queue shows zero messages waiting.
-Has everyone received their notification?
 [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html), for example, reports separate estimates for messages available to workers and messages already in flight.
 A worker may have picked up the last message and still be waiting for the delivery service to respond.
 What evidence would distinguish a notification the service accepted from one the recipient received?
