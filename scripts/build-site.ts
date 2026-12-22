@@ -884,7 +884,7 @@ await writePage(
   renderer.renderLayout({
     title: `Case studies - ${config.title}`,
     description:
-      "Evidence-rich project histories about application and development-system scalability.",
+      "How Thesis Journey Tracker narrowed its scope and why Kirjolab’s editor became hard to change.",
     currentUrl: "/case-studies/",
     stylesheets: ["/styles/case-studies.css"],
     scripts: ["/comments.js", ...developmentScripts],
@@ -1142,7 +1142,7 @@ ${cards}
       return `<div><strong>${category.title}</strong><ul>${links}</ul></div>`;
     })
     .join("\n");
-  return `<p class="demo-gallery-lede">Change one input and inspect the result. Where a demo has a Practice tab, your answers carry over to the chapter.</p>
+  return `<p class="demo-gallery-lede">Answers in a demo’s Practice tab carry over to the chapter.</p>
 <div class="demo-gallery-jumps">
 <details class="demo-gallery-index"><summary>Find a demo (${demoScriptIncludes.length})</summary>
 <nav aria-label="Find a demo">${demoIndex}</nav></details>
@@ -1153,9 +1153,9 @@ ${cards}
 ${sections}
 <section class="demo-gallery-practice" id="more-practice" aria-labelledby="more-practice-title">
 <header class="demo-gallery-practice-header">
-<p class="demo-gallery-practice-kicker">Apply the ideas · ${standaloneEntries.length} exercises</p>
+<p class="demo-gallery-practice-kicker">${standaloneEntries.length} exercises</p>
 <h2 id="more-practice-title">More practice</h2>
-<p>Connect the calculations, choose a fair comparison, and separate observations from explanations. Check your answers here or continue in the chapter.</p>
+<p>Check your answers here or continue in the chapter.</p>
 </header>
 <nav class="demo-gallery-practice-index" aria-label="More practice exercises">
 ${practiceIndex}
@@ -1484,11 +1484,8 @@ function renderCaseStudyIndex(caseStudyEntries) {
   const caseStudyCards = caseStudyEntries
     .map(
       (caseStudy) => `<li>
-  <a href="${escapeAttribute(caseStudy.url)}">
-    <span>Case study</span>
-    <strong>${escapeHtml(caseStudy.title)}</strong>
-    <small>${escapeHtml(caseStudy.summary)}</small>
-  </a>
+  <a href="${escapeAttribute(caseStudy.url)}">${escapeHtml(caseStudy.title)}</a>
+  ${renderMarkdown(caseStudy.summary, { number: "" }).content}
 </li>`,
     )
     .join("\n");
@@ -1496,10 +1493,6 @@ function renderCaseStudyIndex(caseStudyEntries) {
   return renderHtmlisp(templates.caseStudyIndex, {
     caseStudyCards,
     feedbackKey: feedbackPageKey("/case-studies/"),
-    introduction: renderMarkdown(
-      "Longer project histories that support the book without interrupting its main argument.",
-      { number: "" },
-    ).content,
   });
 }
 

@@ -9,7 +9,7 @@ const conceptTitles = new Map(concepts.map(({ id, title }) => [id, title]));
 export function renderExplorationIndex(siteUrl: string): string {
   const activities = exportExplorations(siteUrl);
   return `<main class="exploration-page" id="content">
-  <header class="exploration-header"><p class="eyebrow">Start from your course task</p><h1>Choose a question to explore</h1><p>The chapters follow an argument. These optional activities help you investigate a decision in your own work, with your agent or on your own.</p></header>
+  <header class="exploration-header"><h1>Choose a question to explore</h1><p>These activities are optional. Try them on your own or with your agent.</p></header>
   ${["Establish", "Challenge", "Compare"]
     .map(
       (phase) =>

@@ -71,7 +71,6 @@ export function renderConceptIndex(url = ""): string {
   if (items.some((item) => !item)) throw new Error(`Unknown concept in ${url}`);
   return `<nav class="concept-index" aria-label="Concepts in this reading">
   <details><summary class="concept-index-label">Follow an idea · ${items.length} ${items.length === 1 ? "concept" : "concepts"}</summary>
-  <p>Revisit a definition, compare examples, or check a common mistake.</p>
   <ul>${items.map((concept) => `<li>${conceptLink(concept)}</li>`).join("")}</ul>
   ${page?.prompt ? `<p class="concept-connection-prompt"><strong>Try a connection.</strong> ${escapeHtml(page.prompt)}</p>` : ""}
   <details class="concept-map-disclosure"><summary>Explore concept connections</summary>${renderConceptGraph(

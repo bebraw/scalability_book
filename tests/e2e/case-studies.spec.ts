@@ -80,7 +80,7 @@ test.describe("case studies", () => {
     ).toHaveAttribute("href", "/case-studies/kirjolab/");
     await expect(page.locator(".case-study-grid a")).toHaveCount(2);
     const cardHeights = await page
-      .locator(".case-study-grid a")
+      .locator(".case-study-grid > li")
       .evaluateAll((cards) =>
         cards.map((card) => card.getBoundingClientRect().height),
       );

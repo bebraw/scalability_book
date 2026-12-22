@@ -5,10 +5,6 @@
   padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3rem);
 }
 
-.case-study-index header {
-  max-width: 48rem;
-}
-
 .case-study-index h1 {
   font-family: var(--font-serif);
   font-size: clamp(3rem, 7vw, 6.5rem);
@@ -18,20 +14,13 @@
   margin: 0 0 1.25rem;
 }
 
-.case-study-index header > [data-comment-target] {
-  color: var(--muted);
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.55;
-}
-
 .case-study-grid {
   display: grid;
   gap: 1rem;
   grid-auto-rows: 1fr;
   grid-template-columns: minmax(0, 1fr);
   list-style: none;
-  margin: clamp(2.5rem, 6vw, 5rem) 0 0;
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
   padding: 0;
 }
 
@@ -42,47 +31,34 @@
 }
 
 .case-study-grid > li {
-  display: flex;
-}
-
-.case-study-grid a {
   background: var(--panel);
   border: 1px solid var(--border);
   border-top: 0.35rem solid var(--accent);
   border-radius: 0.35rem;
-  color: var(--text);
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 15rem;
   padding: clamp(1.25rem, 3vw, 2rem);
-  text-decoration: none;
 }
 
-.case-study-grid a:hover {
+.case-study-grid > li:has(a:hover, a:focus-visible) {
   border-top-color: var(--accent-strong);
   box-shadow: var(--shadow);
 }
 
-.case-study-grid span {
-  color: var(--muted);
-  font: 750 0.72rem/1.2 var(--font-ui);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.case-study-grid strong {
+.case-study-grid a {
+  color: var(--text);
+  display: block;
   font-family: var(--font-serif);
   font-size: clamp(1.55rem, 3vw, 2.2rem);
   font-weight: 550;
   line-height: 1.15;
-  margin: 1rem 0;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
-.case-study-grid small {
+.case-study-grid p {
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.55;
+  margin: 1rem 0 0;
 }
 
 .case-study-main {
