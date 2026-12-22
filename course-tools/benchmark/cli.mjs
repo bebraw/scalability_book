@@ -3,12 +3,14 @@ import { pathToFileURL } from "node:url";
 import { mkdir, writeFile, rename } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { dirname } from "node:path";
-import { runBaseline } from "./runner.mjs";
+import { runBaseline, runProfile } from "./runner.mjs";
 
 const args = process.argv.slice(2);
+const diagnostic = args[0] === "--diagnostic";
+if (diagnostic) args.shift();
 if (!args[0] || args.includes("--help")) {
   console.log(
-    "Usage: node cli.mjs <adapter.mjs> <report.json> [seed]\nRuns the fixed baseline; the adapter owns application setup and response validation.",
+    "Usage: node cli.mjs [--diagnostic] <adapter.mjs> <report.json> [seed]\nBoth modes reset the adapter's test store. Diagnostic runs 20 operations only.",
   );
   process.exit(args.includes("--help") ? 0 : 1);
 }
@@ -22,11 +24,12 @@ await writeFile(
   output,
   JSON.stringify({
     complete: false,
+    diagnostic,
     status: "Adapter initialization pending",
   }) + "\n",
   { flag: "wx" },
 );
-let lastReport = { complete: false, runs: [], summaries: [] };
+let lastReport = { complete: false, diagnostic, runs: [], summaries: [] };
 const onUpdate = async (report) => {
   lastReport = report;
   const temporary = output + "." + randomUUID() + ".tmp";
@@ -38,15 +41,49 @@ const onUpdate = async (report) => {
 try {
   const adapterModule = await import(pathToFileURL(resolve(args[0])).href);
   const adapter = await adapterModule.createAdapter();
-  const report = await runBaseline(adapter, {
-    seed: args[2] ?? "course-2026",
-    onUpdate,
-  });
+  const seed = args[2] ?? "course-2026";
+  let report;
+  if (diagnostic) {
+    console.log(
+      "Diagnostic only: 20 operations on a reset fixture. Excluded from baseline evidence.",
+    );
+    const run = await runProfile(
+      adapter,
+      {
+        name: "diagnostic",
+        operations: 20,
+        concurrency: 1,
+        measured: false,
+      },
+      { seed },
+    );
+    report = {
+      ...lastReport,
+      metadata: adapter.metadata,
+      runs: [run],
+      complete: true,
+    };
+    await onUpdate(report);
+    if (!run.safeToReset)
+      console.error("Outstanding work: isolate it before another reset.");
+    if (
+      !run.safeToReset ||
+      !run.verification.ok ||
+      !run.resource.available ||
+      run.counts.valid !== run.counts.scheduled
+    )
+      process.exitCode = 2;
+  } else {
+    report = await runBaseline(adapter, { seed, onUpdate });
+  }
   console.log(
     `Saved ${report.runs.length} runs to ${args[1]}; complete=${report.complete}.`,
   );
   if (report.failure) console.error(report.failure);
   for (const run of report.runs) {
+    console.log(
+      `${run.runKey}: ${run.counts.valid}/${run.counts.scheduled} valid, ${run.counts.timedOut} timed out, ${run.counts.errors} errors; checks ${run.verification.ok ? "passed" : "failed"}`,
+    );
     const issues = [];
     if (run.counts.valid !== run.counts.scheduled)
       issues.push(

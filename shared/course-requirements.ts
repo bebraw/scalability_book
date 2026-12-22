@@ -9,7 +9,7 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v15";
+export const requirementVersion = "2026-12-v16";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -585,10 +585,10 @@ const projectEvidenceEdition = {
   ...earlierEditions["2026-12-v13"],
   rubric: rubricVersion,
 } as const;
-export const requirementEditions = {
+const archivedEditions = {
   ...earlierEditions,
   "2026-12-v14": projectEvidenceEdition,
-  [requirementVersion]: {
+  "2026-12-v15": {
     ...projectEvidenceEdition,
     common: projectEvidenceEdition.common
       .filter((item) => item.id !== "shared-session")
@@ -624,6 +624,47 @@ export const requirementEditions = {
             }
           : item,
       ),
+    },
+  },
+} as const;
+const previous = archivedEditions["2026-12-v15"];
+const challengeFriction = previous.common.filter(
+  (item) => item.id === "friction",
+);
+const updatedDetails: Record<string, string> = {
+  configuration:
+    "Link the course setup, confirm actual models and routes, and note deviations, fallbacks and relevant unknowns.",
+  pressure:
+    "Link your repeatable change to the workload, predictions, results and limits. Keep failed runs and label projections.",
+  "a-claims":
+    "Predict a runtime limit and a contributor difficulty. What would reveal each, and what would a response cost?",
+  "b-little-law":
+    "Use one boundary in A, B or the supplied example. Compare L and λW over the same window and check whether flow was balanced.",
+  "b-comparison":
+    "Link one A–B difference, a possible cause, an alternative and what you checked against code, a trace or another run. Explain what remains uncertain.",
+  "c-decision":
+    "Use one table to compare A, B and C. Explain your choice, a rejected alternative, operating responsibilities and what would change your mind.",
+};
+function simplifyEvidence(item: RequirementEntry): RequirementEntry {
+  const detail = updatedDetails[item.id];
+  return detail ? { ...item, detail } : item;
+}
+export const requirementEditions = {
+  ...archivedEditions,
+  [requirementVersion]: {
+    ...previous,
+    common: previous.common
+      .filter((item) => item.id !== "friction")
+      .map(simplifyEvidence),
+    phases: {
+      establish: previous.phases.establish.map(simplifyEvidence),
+      challenge: [
+        ...challengeFriction,
+        ...previous.phases.challenge.filter(
+          (item) => item.id !== "b-peer-benchmark",
+        ),
+      ].map(simplifyEvidence),
+      compare: previous.phases.compare.map(simplifyEvidence),
     },
   },
 } as const;

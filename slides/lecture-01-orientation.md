@@ -125,7 +125,8 @@ Deploy it and measure again.
 
 Return to the opening question: which tracker would you choose, under what pressure, and what evidence would change your mind?
 Establish introduces dimensions of scalability (LO1) and starts the practical work of building and deploying (LO6).
-In Challenge, teams benchmark their frozen Establish build against the one they reviewed.
+In Challenge, teams compare their own A and B.
+They can also explore a peer’s build in Lecture 6.
 Trace the same request through both implementations (LO5) and check a possible design explanation against the code and measurements (LO3).
 In Compare, students use a law such as Little’s Law (LO4) to inform an architectural response (LO2), then check the result after deployment (LO6).
 These outcomes recur across the phases.

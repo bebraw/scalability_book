@@ -94,8 +94,8 @@ Keep the class browsing index focused on technical submissions.
 Give teaching staff access to the private records needed for assessment and each student access to their own results.
 Publish the live and remote participation paths and the completion and correction arrangements for [mandatory individual work](grading.md#mandatory-individual-work).
 Record approved changes to an individual requirement alongside any points adjustment.
-For the [Challenge peer benchmark](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation), identify the frozen Establish build each team may inspect after the review closes and the approved coding-agent setup for reading that source.
-Have a runnable substitute ready for a team facing an access or setup problem.
+For the [optional Lecture 6 exercise](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation), specify which frozen builds and read-only agent setup are approved after the review closes.
+Teams without access can use their own builds.
 For an approved solo route, publish the phase workload/schedule, instructor discussion arrangements, independent human reviewer and outgoing review arrangements before work begins.
 Announce whether the student will review another group or a frozen reference, along with the access and timing rules.
 Use a frozen reference for Compare.

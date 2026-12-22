@@ -14,8 +14,8 @@ If a section or artifact was produced differently, name it here or add a note be
 
 - Group or approved solo identifier, phase B, full submitted commit, and frozen archive: _fill in at submission_.
 - Assigned requirement edition and exact published environment configuration: _link the retained versions; record deviations_.
-- Actual language, framework, storage, deployment approach, hardware or hosting, runtime and agent-tool versions: _record or reference unchanged published fields_.
-- Actual model identities, inference routes, context and tool limits, imported instructions/capabilities, routing and fallback: _confirm what ran; mark unavailable fields_.
+- Actual setup: _confirm the model and route, list fallbacks and relevant unknowns.
+  Reference unchanged course defaults and your README._
 - Starter source/revision and retained manifest or original ZIP: _record before changes; retain dirty flags and file hashes for draft exports_.
 - Material starter adaptations and inherited assumptions: _briefly explain; link consequential decisions_.
 - Reproducible setup, demonstration-data reset, and validation: [phase README](../README.md), updated with actual commands.
@@ -48,9 +48,7 @@ Keep a curated account; an unredacted transcript is not the submission.
 - Repeated shared baseline workload: _adapter, synthetic fixture/reset, measurement boundary, profiles, repetitions, correctness checks, and results_.
 - Resource-efficiency proxy: _signal, procedure, units, and limits; do not relabel a resource proxy as energy or carbon_.
 - Operational evidence: _local run or deployment, environment, known defects, and incomplete requirements_.
-- Primary-pressure record: _link the declared pressure, procedure, observations, interpretation, and limits; extend it under the current phase brief_.
 
-Use the [common workload and pressure record](/project/procedures/#measure-the-application) rather than inventing a different baseline.
 Preserve failed checks and incomplete outcomes.
 
 ## Engineering explanation
@@ -71,14 +69,12 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 
 - A's frozen submission and evidence: _link the existing record_.
 - B's architecture hypothesis and relevant earlier decisions retained, revised, or rejected: _link rationale and fresh B evidence_.
-- Repeated A primary pressure: _same workload/procedure where practical; explain differences_.
+- [Repeat A’s pressure](/project/procedures/#explain-your-pressure-test): _link results, explain any differences in conditions and compare with your prediction._
 - One bounded correctness or recovery case: _prediction, challenged assumption, actual check and acceptance decision_.
-- Little's Law check: _boundary and consistent observation window; average work in progress L, completion rate λ, time W; whether L ≈ λW is coherent and arrivals/completions sufficiently balanced_.
+- Little’s Law: _use A, B or the [supplied example](/project/challenge/#apply-runtime-pressure).
+  Compare L with λW for the same work and window.
+  Was flow balanced?_
 - Justified response to a failed assumption or approaching limit: _pattern and its new correctness/failure/operational/recovery obligation; label an unimplemented response as proposed_.
-- [Peer benchmark](/project/challenge/#benchmark-an-unfamiliar-implementation): _Give both frozen A revisions, the operation, matched data and load, measurement boundary, and any limits on comparison.
-  What did you measure on each?
-  Where did the approved agent trace the operation, how did you check its explanation, and what will you take into B?
-  Link the results and relevant code or trace here._
-- One consequential difference between our A and B: _what changed, why it mattered, evidence from both builds, one other plausible explanation, and the limit of our conclusion_.
+- One A–B difference: _what mattered, evidence from both builds, one explanation you checked against code, a trace or a rerun, an alternative and what remains uncertain._
 
 Freeze source and initial evidence at the implementation deadline; add the review report and response in the later evidence stage without replacing that frozen record.

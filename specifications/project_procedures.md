@@ -59,7 +59,9 @@ A document, issue or executable scenario is fine.
 Link a readable snapshot so a reviewer can see what you intended, what works and where they differ.
 
 Start a decision log with the stack choice.
-For consequential decisions, record who owns the choice, alternatives, reasons, assumptions and consequences, how reversible it is and what evidence would prompt a review.
+For a decision that affects later work, a few sentences can be enough.
+What did you choose over the alternative, why, and what cost did you accept?
+What would make you reconsider?
 Revisit decisions in later phases, keeping the earlier reasoning and linking the status and evidence for each revision.
 
 **Example decision.** “Mia chose one database transaction for the item and event.
@@ -125,6 +127,8 @@ You write the **adapter** that calls your application and checks what it saved.
    Adapt `example-create.mjs` to a disposable instance.
    Check that the item and its creation event both exist.
 2. **Connect the other operations.** Follow the README to reset and load the test data, check responses and stored results, and measure one application resource.
+   Try the 20-operation diagnostic on disposable data before the full run.
+   The ZIP includes a working in-memory example for practice.
 3. **Run the baseline.** Use the README command with a new report filename.
    Expect one warm-up and six measured repetitions.
    Check for failures before interpreting timings.
@@ -156,19 +160,21 @@ Teams can choose different pressures and earn full credit with this investigatio
 Identify optional extensions, conditions and limits in your final comparison.
 For automated use or data exposure, distinguish cooperating, authorized and abusive consumers, identify intentionally public or retained information and account for false positives and accessibility costs.
 
-### Pressure-record template
+### Explain your pressure test
 
-Keep one entry in your evidence index per pressure or bounded claim.
-Add observations by revision as you go.
-For Establish's contributor or change claim, use a change scenario and explain any inapplicable runtime or recovery steps.
+::label[pressure-record-template]
 
-| Record                 | What to capture                                                                                                                  |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Goal and conditions    | State what should hold as demand or change grows, the range studied, the boundary, fixed constraints and one excluded dimension. |
-| Procedure              | How can another team repeat your change to the baseline or your contributor scenario?                                            |
-| First limit and signal | Which resource, quota or dependency reaches a limit first, and what would reveal it?                                             |
-| Response and recovery  | What would you change, what cost or failure would it introduce, and how could you recover?                                       |
-| Evidence               | Identify the revision, observations and projections, and link the repetitions and their measurement conditions.                  |
+Keep the explanation with your measurements.
+Use these questions to guide it in any format:
+
+- What did you change and what stayed fixed?
+  Could another team repeat it?
+- Which limit did you expect to reach first?
+  What did you observe, and what remains uncertain?
+- What would you try next?
+  What might it cost or break?
+
+Link the results for each revision and distinguish predictions from measurements.
 
 **Example plan for A.** “Can we keep feed reads under 200 ms at p95 as history grows?
 Repeat the same four-worker feed test with 1,000 and 10,000 events on one machine.
@@ -240,11 +246,10 @@ Before writing or submitting an external issue or pull request, check the projec
 
 Use **Setup and provenance** in the index.
 
-Identify the commit, stack, storage and deployment.
-Link the exact course configuration and confirm which models, roles, routes and environment actually ran.
-Record changes and fallbacks.
-Reference unchanged details for agent tools and versions, imported instructions or capabilities, orchestration, hardware, resources and data paths.
-Include exposed model and serving settings that matter to your claim, and identify details you could not observe.
+Link your setup instructions and the published configuration for your run.
+Confirm the models, roles and routes you used.
+If the rest matched the published setup, say so once.
+Record deviations, fallbacks and anything you could not verify that affects your comparison.
 
 ### Effort and execution
 
@@ -268,8 +273,8 @@ Describe a resource proxy in its own units, such as CPU time or peak memory.
 ### Engineering explanation
 
 Link the [architecture note and diagram](#explain-your-architecture), specification and decision log for this revision.
-Keep the pressure record with your measurements.
-Identify one place where development slowed, the observation that revealed it, what you tried and the result, or a justified next step.
+In Challenge, identify one place where development slowed, the observation that revealed it, what you tried and the result, or a justified next step.
+In A and C, mention difficulties where they help explain your results.
 A test failure or a review finding can supply that evidence.
 Distinguish your observations from your explanation and keep unsuccessful changes visible.
 

@@ -41,26 +41,27 @@ Have each member predict the outcome before using the agent, then record the che
 
 ::label[team-focus-in-this-phase]
 
-Use the same run for [Little's Law](/concepts/#little-law) if it captured the measurements below, or use another run from A or B.
-Choose one queue, pool or request path.
+Propose one response to a limit or failed assumption and name the new correctness, operational or recovery obligation it would introduce.
+
+**Check [Little’s Law](/concepts/#little-law) once.** Use a queue, pool or request path from A or B, or use the example below if you lack suitable measurements.
 For the same work and observation window, report average work in progress (`L`), completion rate (`λ`) and average time in the system (`W`).
 Check whether `L ≈ λW`, whether arrivals and completions were sufficiently balanced, and what you can infer about that boundary.
-Propose one response to a limit or failed assumption and name the new correctness, operational or recovery obligation it would introduce.
+
+**Supplied example.** A synthetic queue starts and ends empty.
+Over 60 seconds, 300 jobs enter and all 300 leave the queue to start service.
+The time average is 4 jobs waiting.
+The mean wait before service is 800 ms.
+Use the queue alone as your boundary.
+What is the rate per second?
+Do the averages agree?
+Could the queue still have grown briefly?
+Label this as a worked example in your evidence.
 
 ### Benchmark an unfamiliar implementation
 
-Use your **Chapter 6 team activity** for this comparison.
-After the Establish review closes, compare **your frozen A with the frozen A you reviewed**.
-If that build is unavailable or blocked, ask staff for a runnable unfamiliar reference.
-
-1. Benchmark one shared operation on both A revisions with matched data, workload and measurement window.
-   Report latency or throughput alongside completions and errors or timeouts.
-   Identify environment differences.
-2. In a separate checkout and agent session, follow the course tool policy for peer source.
-   Have the approved Challenge agent trace the unfamiliar code and suggest an explanation.
-   Check its claim yourself against code, a log or another run.
-3. Link one team entry with both revisions, the result, the evidence you checked, remaining uncertainty and a written lesson to test in B.
-   Each student can cite this lecture activity in their diary.
+**Explore in Lecture 6.** If the A you reviewed is available after the review closes, [compare one operation on both A builds](/chapters/reality/#activity-and-project-evidence).
+You can skip this exercise.
+It has no hand-in and does not affect your score.
 
 ### Compare the two single-agent workflows
 
@@ -68,6 +69,8 @@ Compare **your own A and B**.
 Choose one difference that affected the product or the effort needed to build, check or change it.
 Show evidence from both revisions, explain what might account for the difference, give one plausible alternative and state what the comparison leaves uncertain.
 Consider the team’s experience with A and any differences in stack, environment or scope when weighing those explanations.
+Check one explanation against code, a trace or a focused rerun.
+What did that check change or confirm?
 
 Where did development slow down?
 Show what you tried and the result, or justify your next step.
@@ -75,7 +78,7 @@ The same incident can explain your A–B difference.
 
 ## Before you submit
 
-Link B’s checks, architecture note, pressure test, Little’s Law calculation, Chapter 6 entry and A–B comparison in one evidence index.
+Link B’s checks, architecture note, pressure test, Little’s Law calculation and A–B comparison in one evidence index.
 Add both peer reviews and your response when available.
 
 [Submission stages](00_introduction.md#submit-each-phase-in-stages) · [Challenge scoring](grading.md#challenge-specific-criteria-10-points)

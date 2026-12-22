@@ -136,7 +136,7 @@ chapter: Challenge
 next: l06-slide-06
 ```
 
-Open your frozen Establish build and the frozen A your team reviewed.
+**Explore in class.** If both builds are available, open your frozen A and the A you reviewed.
 Try one operation on both, such as reading a workspace summary.
 
 - **Measure.** Match the data, load and measurement boundary.
@@ -146,7 +146,8 @@ Try one operation on both, such as reading a workspace summary.
 - **Apply.** What did you learn from a difference or similarity?
   What will you check in B?
 
-Keep one short entry in B’s evidence index. [Peer benchmark activity](https://scalableweb.dev/chapters/reality/#activity-and-project-evidence)
+No hand-in.
+You can also use your own A and B. [Peer benchmark activity](https://scalableweb.dev/chapters/reality/#activity-and-project-evidence)
 
 <!-- speaker-notes -->
 
@@ -164,7 +165,7 @@ next: l06-slide-07
 Suppose a queue averaged **120 waiting jobs** and **8 jobs started service per second**.
 If arrivals and starts balanced over that window, the implied average wait is **120 ÷ 8 = 15 seconds**.
 
-In A **or** B, choose one boundary.
+Choose a boundary in A or B, or use the [supplied example](https://scalableweb.dev/project/challenge/#apply-runtime-pressure).
 For the same window, record average work in progress (_L_), average completion rate (_λ_) and average time observed inside (_W_).
 
 Were arrivals and completions balanced?

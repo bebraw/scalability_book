@@ -45,9 +45,10 @@ Revise those controls as the projects, models, and your judgment change.
 
 In the [Challenge project](/project/challenge/), build a second tracker from scratch with one agent using an approved small model.
 Carry forward [written lessons and specifications](/project/procedures/#start-each-implementation-fresh) from your first build (A).
-The two comparisons in this phase answer different questions.
+Your project compares your own A and B.
+You can also explore another team’s design in class.
 
-**Your A and another team’s A: what can you learn from an unfamiliar design?**
+**Explore in Lecture 6: what can you learn from an unfamiliar design?**
 After the Establish review closes, [benchmark one operation](/project/challenge/#benchmark-an-unfamiliar-implementation) on your frozen A and the frozen A you reviewed.
 Use the same data, workload and time window.
 In a separate checkout and agent session, ask the agent to explain a result you observed in the unfamiliar build.

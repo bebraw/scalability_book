@@ -27,6 +27,11 @@ If B takes half as long as A, how much of that difference might come from solvin
 4. Start a private text diary outside the repository.
    The [learning diary guide](learning_diary.md) has a worked example and submission instructions.
 
+Use the [weekly guide](/project/deadlines/#week-by-week) to decide what to work on next.
+The common contract and phase briefs describe the **required** work.
+**Explore** marks a practice activity you can discuss in class. **Optional** marks an extension you can try on your own.
+Neither needs a separate submission or earns extra project points.
+
 ## Working with your group
 
 ::label[shared-work-and-individual-assessment]

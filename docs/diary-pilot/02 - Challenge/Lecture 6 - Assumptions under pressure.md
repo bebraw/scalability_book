@@ -2,14 +2,13 @@
 
 [Challenge overview](Challenge%20Overview.md)
 
-Your team benchmarks one operation on its own frozen A and another team's A, checks an agent's explanation and records the result in B’s project evidence.
-You can link to the team entry here. [Peer benchmark activity](/chapters/reality/#activity-and-project-evidence)
+Choose a result from your own A and B or the [optional peer benchmark](/chapters/reality/#activity-and-project-evidence).
 
-What did you expect the unfamiliar tracker to do?
+What did you expect the tracker to do?
 Which measurement or line of code changed or supported your view?
 What would you check in B?
 
-**What I learned from the other tracker.** I expected [result].
+**What I learned.** I expected [result].
 When we tried [operation], I noticed [observation].
 I would now check [assumption in B] because [reason].
 

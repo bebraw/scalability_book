@@ -9,6 +9,38 @@ import { fileURLToPath } from "node:url";
 const run = promisify(execFile);
 const cli = fileURLToPath(new URL("../cli.mjs", import.meta.url));
 
+test("the practice command covers all operations without producing a measured baseline", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "course-runner-cli-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const output = join(directory, "practice.json");
+  const adapter = fileURLToPath(
+    new URL("../example-adapter.mjs", import.meta.url),
+  );
+  const { stdout } = await run(process.execPath, [
+    cli,
+    "--diagnostic",
+    adapter,
+    output,
+  ]);
+  assert.match(stdout, /Diagnostic only/);
+  assert.match(stdout, /20\/20 valid/);
+  const report = JSON.parse(await readFile(output, "utf8"));
+  assert.equal(report.diagnostic, true);
+  assert.deepEqual(report.summaries, []);
+  assert.equal(report.runs.length, 1);
+  const [trial] = report.runs;
+  assert.equal(trial.measured, false);
+  assert.equal(trial.counts.expectedRejections, 2);
+  assert.deepEqual([...new Set(trial.operations.map((op) => op.kind))].sort(), [
+    "create",
+    "feed",
+    "finish",
+    "reject",
+    "start",
+    "summary",
+  ]);
+});
+
 test("CLI distinguishes a finished run with failed checks from a successful baseline", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "course-runner-cli-"));
   t.after(() => rm(directory, { recursive: true, force: true }));

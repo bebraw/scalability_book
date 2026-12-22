@@ -27,17 +27,17 @@ Reuse the common rows in B and C.
 | Development workflow |      2 | Traceable work and resources (1), human verification and acceptance (1)               |
 | **Common subtotal**  | **20** |                                                                                       |
 
-| Phase | Criterion                       | Max | Look for                                                                                                    |
-| ----- | ------------------------------- | --: | ----------------------------------------------------------------------------------------------------------- |
-| A     | Controlled development baseline |   2 | Single-agent conditions, starter and manual changes                                                         |
-| A     | Baseline and predictions        |   5 | Repeatable pressure, two predictions and two responses with costs                                           |
-| A     | Ownership and reflection        |   3 | Workflow promise and check, model behavior, other influences                                                |
-| B     | Comparable build                |   2 | Fresh single-agent build, matched checks and conditions                                                     |
-| B     | Architecture under pressure     |   5 | Prediction, repeated pressure, correctness or recovery, Little’s Law, development bottleneck                |
-| B     | A–B comparison                  |   3 | Evidence from both builds, competing explanations, lesson from the unfamiliar build                         |
-| C     | Fleet and integration           |   3 | Handoff, checked correction and acceptance, comparison with B                                               |
-| C     | Scaling and deployment          |   4 | Model prediction, matched experiment, new failure or recovery check, deployed rerun                         |
-| C     | Final decision                  |   3 | Evidence matrix, justified choice and rejected alternative, operational responsibility and decision trigger |
+| Phase | Criterion                       | Max | Look for                                                                                                       |
+| ----- | ------------------------------- | --: | -------------------------------------------------------------------------------------------------------------- |
+| A     | Controlled development baseline |   2 | Single-agent conditions, starter and manual changes                                                            |
+| A     | Baseline and predictions        |   5 | Repeatable pressure, two predictions and two responses with costs                                              |
+| A     | Ownership and reflection        |   3 | Workflow promise and check, model behavior, other influences                                                   |
+| B     | Comparable build                |   2 | Fresh single-agent build, matched checks and conditions                                                        |
+| B     | Architecture under pressure     |   5 | Prediction, repeated pressure, correctness or recovery, Little’s Law, development bottleneck                   |
+| B     | A–B comparison                  |   3 | Evidence from both builds, competing explanations and one explanation checked against code, a trace or a rerun |
+| C     | Fleet and integration           |   3 | Handoff, checked correction and acceptance, comparison with B                                                  |
+| C     | Scaling and deployment          |   4 | Model prediction, matched experiment, new failure or recovery check, deployed rerun                            |
+| C     | Final decision                  |   3 | Evidence matrix, justified choice and rejected alternative, operational responsibility and decision trigger    |
 
 Give each team one specific observation and one useful next check.
 For example: “Your cache cut database reads, but the measured p95 stayed flat.

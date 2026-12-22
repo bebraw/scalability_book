@@ -36,7 +36,8 @@ Keep setup and architecture notes current.
 The course requires a decision log starting with the team’s stack choice.
 Even on a small task, surface any choice that changes what later work can rely on, explain a credible alternative, and let the student decide.
 Use the existing ADR when it covers the choice. [First-session ADR guidance](docs/adrs/README.md#does-this-task-need-an-adr)
-Record consequential choices with their assumptions, evidence, reversibility and a revisit condition.
+For consequential choices, record the reason, alternative, cost and what would trigger review.
+Link evidence as it becomes available.
 Routine implementation details can stay in the commit.
 Scope implementation claims to a phase and revision; validation in A establishes nothing about B or C.
 Preserve failures, manual corrections, unknown measurements, and known gaps in the existing evidence index.

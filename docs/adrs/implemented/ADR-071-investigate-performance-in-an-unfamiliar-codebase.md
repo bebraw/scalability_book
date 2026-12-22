@@ -2,6 +2,8 @@
 
 **Status:** Implemented
 
+Required hand-in: **Superseded by [ADR-090](ADR-090-assess-the-teams-own-comparison.md)** from `2026-12-v16`.
+
 **Date:** 2026-12-01
 
 ## Context and decision

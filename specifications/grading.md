@@ -164,7 +164,7 @@ Optional activities carry no separate points.
 2. Repeat A’s primary pressure on B and explain how the result supports or challenges that prediction.
 3. Test a correctness or recovery case.
    Explain what held or broke and what a proposed response would need to protect.
-4. Check Little’s Law for one boundary in A or B.
+4. Check Little’s Law for one boundary in A, B or the [supplied queue example](02_challenge.md#apply-runtime-pressure).
    Use the same work and time window for all three quantities and explain whether the flow was stable enough to interpret the result.
 5. Show one development bottleneck, what you tried and the result, or justify a specific next step from the evidence.
 
@@ -172,7 +172,7 @@ Optional activities carry no separate points.
 
 1. Use evidence from your own A and B to show a difference that mattered to users or developers.
 2. Explain a likely cause, a plausible alternative and what remains uncertain.
-3. Use your [unfamiliar-build benchmark](02_challenge.md#benchmark-an-unfamiliar-implementation) to show how you checked the agent’s explanation and what lesson you took back to B.
+3. Check one explanation of the A–B difference against code, a trace or another run and explain what the check confirmed or changed.
 
 In Establish and Challenge, link both reviews and your response.
 They can support the points above, for example by revealing a change risk.
@@ -196,7 +196,7 @@ They can support the points above, for example by revealing a change risk.
 
 #### Final decision · 3 points
 
-1. Compare A, B and C under the same primary pressure in your evidence matrix.
+1. Compare A, B and C under the same primary pressure in one table.
    Separate observations, inferences and proposals.
 2. Choose an architecture and workflow for your constraints.
    Use evidence to explain why you rejected an alternative.
@@ -257,18 +257,14 @@ A missing report from a teammate does not block your grade.
 
 ### What grade would you propose?
 
-In about one page, propose a grade from **1 to 5** for your own learning and contribution.
-Use the course learning outcomes and examples from A, B and C.
-You may reuse your diary and link existing work.
+Propose a grade from **1 to 5** for your learning and contribution.
+A few sentences with links to your diary or project work can be enough.
 
-- What did scalability mean to you at the start?
+- What did you learn about scalability?
   Which result changed your thinking?
-- Which commitments did you keep or miss?
-  Point to a decision you influenced and the evidence of your contribution.
-- When did you accept, challenge or reject an agent’s suggestion?
-  How did you check it, and what would you do differently now?
-- How did your role, the division of work or a disagreement affect the result?
-  What would you carry into your next project?
+- What did you contribute?
+  Point to a decision or check you influenced.
+- What would you do differently next time?
 
 ### How do I assess each person?
 

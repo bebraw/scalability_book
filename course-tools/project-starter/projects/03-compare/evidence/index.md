@@ -16,8 +16,8 @@ If a section or artifact was produced differently, name it here or add a note be
 
 - Group or approved solo identifier, phase C, full submitted commit, and frozen archive: _fill in at submission_.
 - Assigned requirement edition and exact published environment configuration: _link the retained versions; record deviations_.
-- Actual language, framework, storage, deployment approach, hardware or hosting, runtime and agent-tool versions: _record or reference unchanged published fields_.
-- Actual model identities, inference routes, context and tool limits, imported instructions/capabilities, routing and fallback: _confirm what ran; mark unavailable fields_.
+- Actual setup: _confirm models, roles and routes, list fallbacks and relevant unknowns.
+  Reference unchanged course defaults and your README._
 - Starter source/revision and retained manifest or original ZIP: _record before changes; retain dirty flags and file hashes for draft exports_.
 - Material starter adaptations and inherited assumptions: _briefly explain; link consequential decisions_.
 - Reproducible setup, demonstration-data reset, and validation: [phase README](../README.md), updated with actual commands.
@@ -50,16 +50,13 @@ Keep a curated account; an unredacted transcript is not the submission.
 - Repeated shared baseline workload: _adapter, synthetic fixture/reset, measurement boundary, profiles, repetitions, correctness checks, and results_.
 - Resource-efficiency proxy: _signal, procedure, units, and limits; do not relabel a resource proxy as energy or carbon_.
 - Operational evidence: _local run or deployment, environment, known defects, and incomplete requirements_.
-- Primary-pressure record: _link the declared pressure, procedure, observations, interpretation, and limits; extend it under the current phase brief_.
 
-Use the [common workload and pressure record](/project/procedures/#measure-the-application) rather than inventing a different baseline.
 Preserve failed checks and incomplete outcomes.
 
 ### Engineering explanation
 
 - Current architecture and core-event data flow: [architecture.md](../architecture.md).
 - Frozen [specification](../../../specifications/application.md) and [ADRs](../../../docs/adrs/README.md): _check these links in the extracted ZIP or replace them with links to the exact revisions._
-- One evidenced development bottleneck: _phase/revision, observation, response and rationale, check result or justified next step_.
 - Reflection: _separate observation from possible explanation and unsupported inference_.
 
 Keep private diaries, self/peer assessment, and individual portfolios outside this technical index.
@@ -81,7 +78,10 @@ Trace import, a live matched pair and a model-assignment comparison are also ext
 
 ## Scaling and deployment experiment
 
-- A–B–C primary-pressure comparison: _same procedure where practical, results, differences, and limits_.
+You can finish this section after the Lecture 9 freeze.
+Use a separate branch or copy of A, B or C and link the original and changed commits.
+Keep frozen C intact.
+
 - Application-level formal model: _design decision, variables, assumptions, calculation or reasoning, and where the measurements support or limit the model_.
 - Selected A, B, or C revision and justified scaling response: _preserved baseline, proposed effect, implemented change, and new failure/recovery obligation_.
 - Before/after checks: _same fixture, workload, correctness and measurement procedure; all repetitions, latency, throughput, errors, correctness, resource proxy, and failure/recovery result_.
@@ -94,8 +94,8 @@ If your selected claim concerns sustained demand, queue growth, or admission con
 ## Final decision
 
 - Frozen A and B submission/evidence references: _link the existing records rather than re-uploading their archives_.
-- A–B–C evidence matrix: _accepted behavior, architecture, pressure/measurement/recovery, friction, human–agent workflow, and resources; mark missing observations_.
-- Target architecture and scaling trade-offs: _distinguish implemented results from proposals_.
+- One comparison table: _compare A, B and C under the same pressure, link results and show the trade-offs behind your choice.
+  Mark gaps and differences in conditions._
 - Conditional engineering argument: _what stayed stable and differed, the results that informed your choice, other explanations, comparison limits, rejected alternatives, who would operate and correct the system, and when to revisit the decision_.
 - **Live Compare session for Aalto, spring 2027.** _On Monday 22 March, 10\:15–12\:00 Helsinki time, use this index to discuss your team’s decision with the TAs on Zoom._
 

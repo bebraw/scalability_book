@@ -83,7 +83,7 @@ Beyond the baseline, two claims are enough for A.
 2. **Contributors or change.** Use a change scenario or peer review to explain where a contributor may struggle.
    For example, where would a teammate need help to add a state transition?
 
-For each claim, use the [pressure record](project_procedures.md#pressure-record-template) to show its scope, the first likely limit and signal, a possible response and its cost, and the evidence.
+For each prediction, explain what would reveal the difficulty and what a possible response would cost. [Questions to guide your test](project_procedures.md#explain-your-pressure-test)
 
 ### Explain what the team accepted
 

@@ -26,7 +26,8 @@
    In the backup example, new check-ins resume within ten minutes but the restored data misses the one-minute recovery point target.
    Check the running version in the optional remediation exercise.
 8. Keep fault injection optional, isolated and separate from load measurements.
-   Preserve the required pressure record, Little’s Law check and peer benchmark on the two frozen A builds.
+   Use the supplied queue if needed for Little’s Law.
+   Offer the peer benchmark as practice without a hand-in.
 9. Return to the second outage.
    Ask what check would fail on the original code and protect the next change.
 

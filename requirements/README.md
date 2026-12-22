@@ -68,6 +68,9 @@ One confidential final assessment replaces the three scored assessments; the ord
 Edition `2026-12-v15` combines the representative task and open-ended engineering session in one checklist entry.
 The architecture note and diagram replace the separate ownership card across all three builds.
 It retains the v14 point allocations and measurement protocol.
+Edition `2026-12-v16` makes the Lecture 6 peer benchmark exploratory and assesses a checked explanation of the team’s own A–B difference instead.
+It allows a supplied Little’s Law example, limits the development bottleneck entry to B and distinguishes the C source freeze from the final experiment and deployment evidence.
+Point allocations and passing rules are unchanged.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

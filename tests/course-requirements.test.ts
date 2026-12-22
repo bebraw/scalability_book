@@ -147,6 +147,7 @@ test("run checklists link every entry to its pinned owner and reject unsupported
       "2026-12-v12",
       "2026-12-v13",
       "2026-12-v14",
+      "2026-12-v15",
       requirementVersion,
     ],
   );
@@ -185,7 +186,26 @@ test("run checklists link every entry to its pinned owner and reject unsupported
     { requirements: requirementVersion },
     "challenge",
   );
-  assert.ok(current.some((item) => item.id === "b-peer-benchmark"));
+  assert.ok(
+    checklistEntries({ requirements: "2026-12-v15" }, "challenge").some(
+      (item) => item.id === "b-peer-benchmark",
+    ),
+  );
+  assert.ok(!current.some((item) => item.id === "b-peer-benchmark"));
+  for (const phase of phases) {
+    const entries = checklistEntries(
+      { requirements: requirementVersion },
+      phase,
+    );
+    assert.equal(
+      entries.filter((item) => item.id === "friction").length,
+      phase === "challenge" ? 1 : 0,
+    );
+    assert.equal(
+      entries.some((item) => item.id === "audit-response"),
+      phase !== "compare",
+    );
+  }
   assert.ok(!current.some((item) => item.id === "b-case"));
   assert.equal(
     requirementsFor({ rubric: "2026-10-solo-equivalence-v2" }).version,

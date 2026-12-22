@@ -27,7 +27,7 @@ The specification describes current intent, the log preserves rationale, and eac
 
 ## How to write the record
 
-Use the [Simplified Technical English style from vibe-template](https://github.com/bebraw/vibe-template/blob/07c8ec8d7a14f6b6a37be68e17c49b03147c8c19/docs/adrs/implemented/ADR-084-use-ste-for-adr-prose.yaml).
+The three sentences in the example above are enough to start.
 Start with the problem, your choice, and the reason for it.
 Give each sentence one main idea.
 Name the actor when it matters: “We chose SQLite” records a team decision. “The server listed the workspace after a restart” records an observation.
@@ -39,10 +39,10 @@ For example, “after an ordinary restart” and “after a crash” describe di
 
 ## Lifecycle
 
-1. **Proposed:** State the problem, alternatives, tentative choice, assumptions, owner, and what evidence would change it.
+1. **Proposed:** Explain the choice, alternative and what would change your mind.
 2. **Accepted:** Record the choice the group or solo author has adopted and why.
    Acceptance does not prove implementation or validation, and does not add an instructor-approval step where the course does not require one.
-3. **Implementation evidence:** Update the phase table with the actual revision, checks, results, and remaining gaps.
+3. **Implementation evidence:** Add a line for the phase with a link to the revision and checks.
    A choice can be implemented in A while not yet implemented in B or C.
 4. **Superseded:** Retain the old record, name and link its replacement, and explain what changed.
    Never silently rewrite the earlier rationale or reuse its identifier.

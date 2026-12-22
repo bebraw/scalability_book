@@ -631,8 +631,8 @@ Keep its results separate from the load benchmark.
 
 ### Activity and project evidence
 
-**Required for the course: a pressure record and a peer benchmark.**
-Include both in your Challenge evidence index or link to them there.
+**Required for Challenge: compare your own A and B.**
+Check one explanation of the difference against code, a trace or a focused rerun.
 ::label[challenge-assumptions-without-changing-the-common-core]
 
 **What changed between your two builds?**
@@ -643,14 +643,15 @@ Test one assumption about B with a correctness or recovery check.
 You can use your engineering session for this.
 
 For one queue, pool or request path in A or B, measure average work in progress (`L`), completion rate (`λ`) and average time in the system (`W`) for the same work and time window.
+If you lack these measurements, use the [supplied queue example](/project/challenge/#apply-runtime-pressure).
 Check whether `L ≈ λW`.
 Were arrivals and completions balanced enough for the comparison?
-In your pressure record, propose one response to a limit you found and explain what you would now have to monitor or recover.
+For your own application, propose one response to a limit you found and explain what you would now have to monitor or recover.
 
-**How does another team’s tracker behave under the same workload as yours?**
+**Explore in Lecture 6.** How does another team’s tracker behave under the same workload as yours?
 After the Establish review closes, revisit your frozen A and the frozen A you reviewed.
 Use separate checkouts and keep both codebases out of your fresh B implementation.
-If the assigned build is unavailable or cannot run, record the blocker and ask staff for another frozen build or a runnable reference.
+If the other build is unavailable, try the comparison on your own A and B or skip this exercise.
 
 1. Pick one operation, such as reading a workspace summary.
    Run it on both builds with the same fixture, request count, concurrency and measurement boundary.
@@ -665,10 +666,9 @@ If the assigned build is unavailable or cannot run, record the blocker and ask s
    Even a confirmed scan leaves open how much of the measured delay it explains.
    Similar timings also deserve explanation.
    What can the measurement distinguish, and what remains uncertain?
-3. Write one short team entry in B’s evidence index, or link it there.
-   Include the index in the team’s [final Challenge evidence](/project/deadlines/#what-goes-in-each-hand-in).
-   Include the benchmark conditions and results, the explanation you checked, and one question or decision this raises for B.
-   For your individual lecture reflection, you can cite the team entry in your private diary and explain which observation changed or supported your own judgment. [Challenge brief](/project/challenge/#benchmark-an-unfamiliar-implementation)
+3. Discuss what you would check in B.
+   You can use an observation in your diary.
+   The [peer exercise](/project/challenge/#benchmark-an-unfamiliar-implementation) has no team hand-in.
 
 ## Summary
 

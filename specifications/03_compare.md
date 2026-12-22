@@ -5,6 +5,8 @@
 **Given what happened across your three builds, which architecture and development workflow would you choose?**
 Build a fresh version of your [Work Activity Tracker](00_common_project.md) with an agent fleet.
 **Before Lecture 9**, submit C’s frozen source, setup instructions, runnable checks and initial evidence so a TA can inspect your code.
+**For Lecture 10**, present your recommendation and submit the final comparison, scaling experiment and deployment results by the evidence deadline.
+You can finish the experiment and deployment in the week between these lectures.
 Your team does not review another team’s build or submit a review response in Compare.
 
 ## What to do and submit
@@ -64,10 +66,13 @@ You can earn full credit without this activity.
 ::label[analyze-the-three-applications]
 
 Repeat the primary pressure on C and compare A, B and C under the same conditions.
-Apply one scalability law or formal model to an application design decision.
+Use one scalability law or model to predict the effect of your change.
+You can reuse Little’s Law with measurements from your own application.
 Show your variables, assumptions and calculation or reasoning, and where the measurements support or limit the model.
 
 Choose A, B or C and preserve its accepted revision and baseline.
+Run the experiment in a separate copy or branch of that revision.
+Record the original and changed commits so the TA can still inspect frozen C.
 Implement one small response to a limit you can exercise.
 Repeat the common walkthrough and the selected pressure with the same fixture, workload and checks.
 Report every repetition and compare latency, throughput, errors, correctness and resource use before and after.
@@ -91,7 +96,8 @@ Record the configuration, operational steps, differences from the local run, the
 
 ::label[final-comparison]
 
-Compare A, B and C in the [evidence matrix](/chapters/recap/#build-the-evidence-matrix), linking results and identifying gaps.
+Compare A, B and C in one table of your own design, linking results and identifying gaps.
+The [evidence matrix](/chapters/recap/#build-the-evidence-matrix) is one example.
 Show the scaling trade-offs for your target architecture in the table.
 In one decision narrative, state your constraints, choose an architecture and workflow, and explain why you rejected an alternative.
 Distinguish observations, inferences and proposals.
@@ -101,7 +107,7 @@ Identify who would operate and correct the system and the next signal or measure
 
 Check that a reviewer can run C, follow one fleet correction, compare B and C, reproduce your scaling experiment and find the deployed results and final decision.
 **For Lecture 10**, use the discussion in Lecture 9 to refine your recommendation.
-Submit your final evidence against the frozen revision.
+Link the frozen C revision and the separate experiment and deployment revisions in the same index.
 Each student submits a private portfolio and the [final self- and peer-assessment](grading.md#final-self-and-peer-assessment) covering all three builds.
 A second debugging finding and a formal model of the development workflow are optional.
 

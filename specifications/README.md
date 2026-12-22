@@ -16,10 +16,9 @@ The [learning diary guide](learning_diary.md) explains how to write an entry, ea
 Begin with the project introduction, then use the current phase brief alongside the common specification.
 Each phase opens with a question and identifies the work to link from its evidence index.
 Use the [project procedures](project_procedures.md) for shared sessions, setup, measurement, reuse, submission and independent review.
-Link the [pressure record](project_procedures.md#pressure-record-template) from each phase evidence index.
+Keep the [pressure test explanation](project_procedures.md#explain-your-pressure-test) with each phase’s measurements.
 Include [peer reviews](project_procedures.md#review-another-team-s-application) in Establish and Challenge.
-In Compare, a TA inspects the submitted source.
-In Compare, teams analyze their own fleet run.
+In Compare, a TA inspects frozen C while teams analyze their own fleet run and finish the experiment and deployment.
 The supplied matched traces are optional.
 Teams choosing to run their own comparisons or import a trace can use the [optional experiments](project_procedures.md#optional-compare-experiments).
 Each team rotates responsibilities in its [engineering sessions](project_procedures.md#shared-engineering-sessions).
@@ -32,11 +31,11 @@ The project or activity checkpoint in each main chapter supports the existing ev
 The common bundle and the current phase specification are the authoritative submission contract.
 One clearly structured evidence document may satisfy several checkpoints when its headings make the required evidence easy to locate.
 
-| Phase     | Chapter checkpoints                                                                                                                                         | Where they are submitted                                                                                                                       |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Establish | Two bounded scalability claims; project harness and representative AI-use record; measurement and observation baseline                                      | Common bundle plus the large-model workflow reflection                                                                                         |
-| Challenge | Architecture hypothesis; both reviews and one evidenced friction finding; primary pressure, bounded correctness or recovery case and Little's Law check     | Common bundle plus one evidenced A–B difference and the [benchmark of an unfamiliar A](02_challenge.md#benchmark-an-unfamiliar-implementation) |
-| Compare   | Fleet handoff, checked correction, measured B–C comparison; three-way scaling comparison, application model, tested response, deployment and final decision | Common bundle plus the Compare fleet evidence and final A-B-C package                                                                          |
+| Phase     | Chapter checkpoints                                                                                                                                         | Where they are submitted                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Establish | Two bounded scalability claims; project harness and representative AI-use record; measurement and observation baseline                                      | Common bundle plus the large-model workflow reflection                |
+| Challenge | Architecture hypothesis; both reviews and one evidenced friction finding; primary pressure, bounded correctness or recovery case and Little's Law check     | Common bundle plus one A–B difference with a checked explanation      |
+| Compare   | Fleet handoff, checked correction, measured B–C comparison; three-way scaling comparison, application model, tested response, deployment and final decision | Common bundle plus the Compare fleet evidence and final A-B-C package |
 
 Trace import, a student-run matched pair and additional pressure scenarios are optional; the required path supports full credit.
 

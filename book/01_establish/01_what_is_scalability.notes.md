@@ -24,7 +24,7 @@
    Test a response on the feed and in review, then use the scalability-contract exercise.
 8. Contrast postponing a feed optimization with preparing readers before changing stored records.
    Use the prototype field note to distinguish validation from verification.
-9. Produce one runtime and one development prediction using the [pressure record](/project/procedures/#pressure-record-template).
+9. Produce one runtime and one development prediction using the [pressure questions](/project/procedures/#explain-your-pressure-test).
 
 ## Scope and consistency notes
 

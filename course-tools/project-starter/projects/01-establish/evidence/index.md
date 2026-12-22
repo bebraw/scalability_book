@@ -14,8 +14,8 @@ If a section or artifact was produced differently, name it here or add a note be
 
 - Group or approved solo identifier, phase A, full submitted commit, and frozen archive: _fill in at submission_.
 - Assigned requirement edition and exact published environment configuration: _link the retained versions; record deviations_.
-- Actual language, framework, storage, deployment approach, hardware or hosting, runtime and agent-tool versions: _record or reference unchanged published fields_.
-- Actual model identities, inference routes, context and tool limits, imported instructions/capabilities, routing and fallback: _confirm what ran; mark unavailable fields_.
+- Actual setup: _confirm the model and route, list fallbacks and relevant unknowns.
+  Reference unchanged course defaults and your README._
 - Starter source/revision and retained manifest or original ZIP: _record before changes; retain dirty flags and file hashes for draft exports_.
 - Material starter adaptations and inherited assumptions: _briefly explain; link consequential decisions_.
 - Reproducible setup, demonstration-data reset, and validation: [phase README](../README.md), updated with actual commands.
@@ -49,16 +49,14 @@ Keep a curated account; an unredacted transcript is not the submission.
 - Repeated shared baseline workload: _adapter, synthetic fixture/reset, measurement boundary, profiles, repetitions, correctness checks, and results_.
 - Resource-efficiency proxy: _signal, procedure, units, and limits; do not relabel a resource proxy as energy or carbon_.
 - Operational evidence: _local run or deployment, environment, known defects, and incomplete requirements_.
-- [Runtime pressure](/project/procedures/#pressure-record-template): _prediction, boundary, range, excluded variable, repeatable workload change, first limit and signal, checks and repetitions, results or projections, response, cost and recovery_.
+- [Runtime pressure](/project/procedures/#explain-your-pressure-test): _what changed, what stayed fixed, first likely limit and signal, results or projections, possible response and cost._
 
-Use the [common workload and pressure record](/project/procedures/#measure-the-application) rather than inventing a different baseline.
 Preserve failed checks and incomplete outcomes.
 
 ## Engineering explanation
 
 - Current architecture and core-event data flow: [architecture.md](../architecture.md).
 - Frozen [specification](../../../specifications/application.md) and [ADRs](../../../docs/adrs/README.md): _check these links in the extracted ZIP or replace them with links to the exact revisions._
-- One evidenced development bottleneck: _phase/revision, observation, response and rationale, check result or justified next step_.
 - Reflection: _separate observation from possible explanation and unsupported inference_.
 
 ## Peer reviews
@@ -72,9 +70,7 @@ Keep private diaries, self/peer assessment, and individual portfolios outside th
 
 - First closed product loop and deliberately deferred optional scope: _describe and link accepted behavior_.
 - Stack hypothesis and evolving decisions: [ADR-001](../../../docs/adrs/ADR-001-stack.md), with the actual choice, learning question, risks, and revisit condition.
-- Second claim, about contributors or change: _use the same pressure fields as the runtime claim above.
-  Describe the change scenario, evidence and limits.
-  Explain any inapplicable steps._
+- Contributor prediction: _where could a teammate get stuck, how would you know, and what would an improvement cost?_
 - Large-model workflow reflection: _what worked, what needed smaller tasks/context/correction or manual work, which limits belonged to model/harness/project, and supporting evidence_.
 
 Freeze source and initial evidence at the implementation deadline; add the review report and response in the later evidence stage without replacing that frozen record.

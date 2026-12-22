@@ -15,10 +15,33 @@ All times are **Helsinki time**.
 | You · Private portfolio | Mon 8 Feb, 23\:59                                      | Mon 8 Mar, 23\:59                                      | Wed 24 Mar, 23\:59                                 |
 | Live · Zoom             | [Mon 1 Feb, 10\:15–12\:00](/slides/lecture-4/)         | [Mon 1 Mar, 10\:15–12\:00](/slides/lecture-7/)         | [Mon 22 Mar, 10\:15–12\:00](/slides/lecture-10/)   |
 
-**Compare:** Submit frozen code by 09\:00 on 15 March for a TA to inspect.
+**Compare:** Submit working C, setup instructions, runnable checks and initial evidence by 09\:00 on 15 March for a TA to inspect.
 There is no cross-team review or response to submit.
-Team evidence is due on 22 March.
+You can finish the scaling experiment and deployment after the freeze in a separate copy of the selected build.
+Present your decision on 22 March and submit the comparison, experiment and deployment results that evening.
 You have until 24 March to submit your portfolio, including a Lecture 10 diary reflection if you choose to write one.
+
+## Week by week
+
+Use this as a suggested pace.
+The table above lists the deadlines.
+Bring work you already have to the discussions.
+
+| Lecture                            | What to work on                                                                     | What to discuss                            |
+| ---------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------ |
+| [1 · 11 Jan](/slides/lecture-1/)   | Join a team and [start A](01_establish.md#your-first-session-with-a-coding-agent).  | What should survive a restart?             |
+| [2 · 18 Jan](/slides/lecture-2/)   | Trace one change from the screen to stored data.                                    | How did you check the agent’s work?        |
+| [3 · 25 Jan](/slides/lecture-3/)   | [Measure A](project_procedures.md#measure-the-application) and choose one pressure. | What might reach a limit first?            |
+| [4 · 1 Feb](/slides/lecture-4/)    | Present A, review another build and [start B](02_challenge.md).                     | What will you try differently?             |
+| [5 · 8 Feb](/slides/lecture-5/)    | Finish A’s evidence and try a change in B.                                          | Where did development slow down?           |
+| [6 · 15 Feb](/slides/lecture-6/)   | Repeat A’s pressure on B and check one assumption.                                  | What else could explain the result?        |
+| [7 · 1 Mar](/slides/lecture-7/)    | Present B, review another build and [plan C’s fleet](03_compare.md#fleet-plan).     | How will you check the handoff?            |
+| [8 · 8 Mar](/slides/lecture-8/)    | Finish B’s evidence, check C and choose an improvement.                             | What do you expect it to change?           |
+| [9 · 15 Mar](/slides/lecture-9/)   | Freeze C, discuss the results and finish the experiment and deployment.             | What could make your recommendation wrong? |
+| [10 · 22 Mar](/slides/lecture-10/) | Present your decision and finish the team evidence.                                 | Which build would you maintain?            |
+
+There is no lecture on 22 February (exam week).
+For your private portfolio, use Lectures 1–3 for A, 4–6 for B and 7–10 for C. [Diary guide](learning_diary.md#how-do-i-submit-my-entries)
 
 ## What goes in each hand-in?
 

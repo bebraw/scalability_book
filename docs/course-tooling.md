@@ -21,6 +21,9 @@ No real student records belong in either test path.
 
 See the [runner README](../course-tools/benchmark/README.md) for the method contract and measured boundaries.
 Reports identify the workload with `protocolVersion`.
+`--diagnostic` runs one unmeasured 20-operation profile on the standard fixture.
+Its report has `diagnostic: true` and no baseline summaries or protocol version.
+The [example adapter](../course-tools/benchmark/example-adapter.mjs) uses volatile synthetic data for practice only.
 The CLI prints per-run diagnostics and rounded profile medians.
 Use the saved JSON for all repetitions, exact values and failed attempts.
 The adapter can record the team's assigned course edition in `metadata.requirementVersion`.

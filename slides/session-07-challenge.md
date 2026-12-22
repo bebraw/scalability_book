@@ -83,7 +83,7 @@ Hand over the revision and the expected state and event history.
 **Second run.** Exercise the transition through the running tracker.
 If the event is missing, correct the revision, rerun the check and have a teammate decide whether to accept it.
 
-How did time and review effort compare with B? [Compare brief](https://scalableweb.dev/project/compare/)
+**15 March:** Freeze C for inspection. **22 March:** Present your decision and submit the comparison, experiment and deployment results. [Compare brief](https://scalableweb.dev/project/compare/)
 
 <!-- speaker-notes -->
 

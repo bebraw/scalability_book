@@ -146,7 +146,7 @@ Saturation can create reinforcing [feedback loops](/concepts/#feedback-loop): ov
 If all workers block waiting for database connections, CPU use can stay low while the queue grows.
 A CPU-based autoscaler may leave the worker count unchanged.
 A resource leak may separate the causal change from the eventual failure by hours or months.
-These dynamics explain why a locally sensible mechanism can worsen a system-wide incident and why the existing pressure record should identify both the first limit and what happens after it is reached :citep[hochstein2026saturation].
+These dynamics explain why a locally sensible mechanism can worsen a system-wide incident and why a pressure test should identify both the first limit and what happens after it is reached :citep[hochstein2026saturation].
 
 ### Saturation boundary lab
 

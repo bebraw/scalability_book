@@ -58,7 +58,19 @@ test.describe("project specification", () => {
       .getByRole("link", { name: "Deliverables and deadlines" })
       .click();
     await expect(page).toHaveURL(deadlines);
-    const timetable = page.getByRole("table");
+    const timetable = page
+      .getByRole("table")
+      .filter({ hasText: "Team · Frozen source" });
+    const guide = page
+      .getByRole("table")
+      .filter({ hasText: "What to discuss" });
+    await expect(guide.getByRole("row")).toHaveCount(11);
+    await expect(
+      guide.getByRole("row").filter({ hasText: "15 Mar" }),
+    ).toContainText("Freeze C");
+    await expect(
+      guide.getByRole("row").filter({ hasText: "22 Mar" }),
+    ).toContainText("Present your decision");
     const rows = timetable.getByRole("row");
     await expect(rows.nth(1).getByRole("cell").nth(1)).toHaveText(
       "Mon 1 Feb, 09:00",
@@ -133,7 +145,11 @@ test.describe("project specification", () => {
     );
     await expect(status).toContainText("Live now: Compare");
     await page.getByRole("button", { name: "Timeline", exact: true }).click();
-    await expect(page.locator("article table")).toBeHidden();
+    const tables = page.locator("article table");
+    await expect(
+      tables.filter({ hasText: "Team · Frozen source" }),
+    ).toBeHidden();
+    await expect(tables.filter({ hasText: "What to discuss" })).toBeVisible();
     const current = page.locator(".schedule-item.schedule-next");
     await expect(current).toContainText("Present C");
     await page.clock.fastForward(11000);

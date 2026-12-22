@@ -9,6 +9,34 @@ No dependency installation is needed.
 Run `npm test` here to check the runner with synthetic adapters.
 To measure your application, [try one write](#try-one-create-operation), [implement the adapter](#adapter-contract), then [run the baseline](#run-the-baseline).
 
+## Try the runner first
+
+From `benchmark/`, run:
+
+```sh
+node cli.mjs --diagnostic example-adapter.mjs practice.json
+```
+
+Expect 20 valid results, including two checked rejections.
+The [example adapter](example-adapter.mjs) uses a tiny in-memory tracker to show all six methods.
+Its summary counts items and its resource measurement covers only the serialized events.
+Its results cannot count toward your project.
+
+Try the same command with your adapter and a new filename before a full run.
+**Both commands reset the fixture.
+Use a disposable store.** A diagnostic exercises all operation types with one worker.
+It cannot establish baseline performance or concurrency safety.
+
+### If you get stuck
+
+- **File already exists:** keep the earlier attempt and choose a new report path.
+- **Wrong item or missing workspace:** check the mapping from fixture keys to application IDs after each reset.
+- **Fewer than 20 valid results:** find the first unexpected status in `runs[0].observations`.
+  Check the operation with the same ID in `operations`.
+- **All operations valid but verification failed:** inspect `verification.checks` and compare the stored events with the accepted writes.
+- **Outstanding work:** stop or isolate it before resetting.
+  A missing reply does not tell you whether the write committed.
+
 ## Try one create operation
 
 Use a disposable workspace in a local test instance.

@@ -262,14 +262,15 @@ Ask what observation would show that the next reviewer could make progress soone
 
 **Monday 15 February 2027**
 
-Have teams reopen the frozen Establish build they reviewed and their own frozen A.
+Offer an optional comparison of the frozen Establish build teams reviewed and their own frozen A.
 In this separate activity, benchmark one common operation on both.
 Ask teams to use an approved agent to trace the request in the unfamiliar code, then show how they checked the explanation.
-If a team lacks a runnable peer build, arrange another frozen submission or a staff reference.
+If a team lacks a runnable peer build, use their own A and B or skip this activity.
 
 Ask which observation supports the team's explanation and what they would check in B.
-Teams keep the result and its limits in one short Challenge evidence entry.
-Students can cite that entry in their private reflections. [Challenge activity](https://scalableweb.dev/project/challenge/#benchmark-an-unfamiliar-implementation)
+There is no hand-in for this exercise.
+Students may discuss it in their diary.
+Use the [supplied queue](https://scalableweb.dev/project/challenge/#apply-runtime-pressure) for Little’s Law if application measurements are missing.
 
 Possible elements:
 

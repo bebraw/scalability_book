@@ -165,10 +165,13 @@ test("student indexes incomplete evidence, appends technical files and links ear
       await form.getByText(/Challenge requirements ·/).click();
       await expect(
         form.getByLabel(
-          "Benchmark an unfamiliar implementation evidence location or missing-work note",
+          "One consequential A–B difference evidence location or missing-work note",
           { exact: true },
         ),
       ).toBeVisible();
+      await expect(form).not.toContainText(
+        "Benchmark an unfamiliar implementation",
+      );
       await form.getByText(/Challenge requirements ·/).click();
     }
     if (phase === "compare") {

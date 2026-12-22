@@ -1423,7 +1423,7 @@ function renderMovedProjectSections(phase) {
         "Investigate one pressure across builds",
         "7-2-progressive-pressure-analysis",
       ],
-      ["Pressure-record template", "pressure-record-template"],
+      ["Explain your pressure test", "pressure-record-template"],
       [
         "Arrival-controlled overload and recovery",
         "7-3-arrival-controlled-overload-and-recovery",

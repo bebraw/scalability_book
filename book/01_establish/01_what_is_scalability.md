@@ -400,7 +400,7 @@ For implementation A, make two predictions:
 2. **Contributors or change.** Where might a teammate need help to make a change safely?
    Walk through the change or use a peer review to check your prediction.
 
-Use the [pressure record](/project/procedures/#pressure-record-template) for each.
+Use the [pressure questions](/project/procedures/#explain-your-pressure-test) to guide your predictions.
 State the goal, what changes and what stays fixed.
 Name the suspected limit, its first signal, a possible response and its cost.
 Show the evidence you have, label projections and say what would make you revise your prediction.
