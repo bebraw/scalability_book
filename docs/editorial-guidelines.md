@@ -14,6 +14,7 @@ For a chapter revision, start with the [reverse outline](#reverse-outline-a-chap
 - **Counterexamples:** Under what conditions would the claim fail?
   Would the evidence reveal the failure?
 - **Transfer:** Could a reader use the principle in an unfamiliar application without copying the example?
+- **Skeptical reader:** [Test the recommendation](#read-as-a-skeptic) from the perspective of someone who understands it and disagrees.
 - **Prose:** [Review a section](#review-a-section) for information flow, rhythm and voice once the reasoning holds together.
 
 ## Check prerequisites and cognitive load
@@ -23,6 +24,63 @@ Bring the relevant constraint or earlier result back beside the decision.
 Introduce notation with its first use, including units and what each quantity counts.
 When several ideas are new, work through one change with the other conditions fixed before combining them.
 Give readers a chance to use the first idea before adding another complication.
+
+Read once from outside the author's professional background.
+Explain unfamiliar practices through the work people do, expand acronyms at first meaningful use and replace opaque idioms with direct language.
+Check that readers can follow the decision without knowing a particular tool or workplace convention.
+
+## Anticipate misconceptions and contrast related ideas
+
+Identify a plausible wrong conclusion and the observation that makes it tempting.
+Show what would expose the mistake without attributing it to the reader.
+For example, doubling throughput looks promising until you count how many replies missed the deadline.
+
+Teach related terms through a shared case where the distinction changes the decision.
+A file can match the agreed format and still leave staff unable to tell two sessions apart.
+Show which question verification answers, which needs validation and who could judge the result.
+
+## Calibrate claims and requirements
+
+Match the verb to the source of the claim:
+
+- **Must** states a requirement or necessity.
+  Name the contract, invariant or condition that makes it necessary.
+- **Should** usually recommends a course of action.
+  Give the reason and the circumstances in which it applies.
+- **Can** describes capability or possibility. **May** can mean permission or possibility; name who grants permission when ambiguity matters.
+- **Will** predicts a result.
+  State the assumptions or evidence that justify that confidence.
+
+Distinguish a technical constraint from a course requirement, an engineering recommendation, a personal preference and a choice made for an example.
+Link course obligations to the current brief and preserve its scope.
+Challenge “always” and “never” with a boundary case.
+Try removing “obviously”, “clearly”, “simply” and “just”; explain any step they conceal.
+
+## Read as a skeptic
+
+Give each credible alternative a situation in which a reasonable team would choose it.
+Compare them under the same workload, goal and time horizon, including the cost to build, operate and reverse each choice.
+Include keeping the current design when that could meet the goal.
+Phrase questions so a reader can defend a different decision with evidence.
+
+Read the passage as someone who understands the argument and remains unconvinced:
+
+1. Why should I believe this?
+2. Under what conditions would the conclusion fail?
+3. Why choose this option over the alternatives?
+4. Who requires this, or whose preference is it?
+5. How could I check it independently?
+
+Identify the evidence that would change the recommendation.
+Use these questions to diagnose gaps; include only the reasoning the reader needs.
+
+## Close the exercise
+
+Make the skill and the expected attempt concrete: a prediction, a trace, a comparison or a decision with reasons.
+After the attempt, give readers a way to evaluate their work and a next check if the outcome surprises them.
+For an open decision, say what a defensible answer accounts for and allow different conclusions.
+Check the prompt, any supplied feedback and the surrounding text together.
+Keep optional practice distinct from work the course asks students to submit.
 
 ## Test premises and causal claims
 
