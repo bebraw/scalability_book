@@ -22,7 +22,9 @@ Later builds reuse the cached toolchain.
 Only the generated public bundle is copied into the site output; the Studio server and source decks are never hosted.
 
 Update the pin deliberately when Studio changes, then rebuild and review the complete bundle.
-For a separate consumer, run `npm pack ./.local/study-exporter/<revision>-study --pack-destination .local` with the actual revision substituted, then follow the [standalone package instructions](https://github.com/bebraw/lecture-studio/blob/9a6947663e3c0e6ea2fd3acc9d63e0333e451e1b/docs/self-study-handover.md#standalone-exporter).
+The exporter sets `"private": true` to prevent npm publication.
+You can still use `npm pack` for a local installation.
+See the [standalone package instructions](https://github.com/bebraw/lecture-studio/blob/da8d690ba8e980589526dfae60e0870a98698eea/docs/self-study-handover.md#standalone-exporter).
 
 ## Editing and publication
 
@@ -54,7 +56,7 @@ The exporter retains its iframe sandbox and restrictive demo CSP.
 The site uses the generated bundle directly, without HTML normalization or CSS fallback patches.
 No audience service, authentication, or Studio server is required to use the pilot.
 
-Canonical exporter contract: [Lecture Studio self-study handover](https://github.com/bebraw/lecture-studio/blob/9a6947663e3c0e6ea2fd3acc9d63e0333e451e1b/docs/self-study-handover.md).
+Canonical exporter contract: [Lecture Studio self-study handover](https://github.com/bebraw/lecture-studio/blob/da8d690ba8e980589526dfae60e0870a98698eea/docs/self-study-handover.md).
 
 ## Module map
 
