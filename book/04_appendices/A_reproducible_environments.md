@@ -118,8 +118,10 @@ Which strategy do you predict will finish the whole list sooner?
 Which will keep the main thread busy for a shorter stretch at a time?
 Keep the event count at 1,000.
 Choose **Run five trials** and record two readings before switching strategies and repeating.
-**Median total** is the middle of the five elapsed times, including waits.
-For **Longest JS slice (median)**, the workbench takes the longest measured stretch of row-building JavaScript in each trial and reports the middle of those five times.
+
+- **Median total** is the middle of the five elapsed times, including waits.
+- **Longest JS slice (median)** starts with the longest measured stretch of row-building JavaScript in each trial.
+  Sort those five durations and take the middle one.
 
 {{ import "site/includes/browser-performance-workbench.html" }}
 

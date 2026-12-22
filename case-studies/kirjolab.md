@@ -70,10 +70,12 @@ Looking back at the July prototype, I would give reusable research material an o
 A writer and a presenter might use the same paper while making different claims about it.
 In that design, an evidence link would identify the exact document and annotation revision the author reviewed.
 A later edition could sit alongside it, and the author could decide whether to update the claim.
-The figure shows that proposal.
+In the proposed design below, follow the same paper into a manuscript and a slide deck.
+Which decisions can the two authors make independently when a new edition arrives?
 
 {{ import "site/includes/shared-knowledge-boundary-figure.html" }}
 
+How much of that proposal reached the software?
 On 24 August Kirjolab introduced a separately deployable Research Corpus service for source identity, original files, provenance, and extraction results.
 Manuscripts, claims, and review decisions stayed with Kirjolab.
 By the November snapshot, an upload through the new service and one through the existing library route called the same PDF intake operation.

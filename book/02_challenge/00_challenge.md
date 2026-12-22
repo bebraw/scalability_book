@@ -39,8 +39,10 @@ Revisit it as the project, the models and your judgment change.
 
 > **Sustainability angle**
 >
-> Inefficient design can become sustainability debt.
-> Unbounded logs, poor retention policies, N+1 queries, heavy dependencies, and wasteful background jobs may not break the system immediately, but they compound infrastructure cost and resource use over time.
+> A feed can meet its timing goal while wasting resources on every page.
+> Suppose one query fetches 20 events and the tracker then sends a separate query for the author of each event.
+> For `N` events that’s `N + 1` queries, or 21 for this page.
+> If the team fetches the authors together, compare the database work per page and the total work over a day as readership grows.
 
 ## Implementation B — Work Activity Tracker
 

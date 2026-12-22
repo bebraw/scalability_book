@@ -88,8 +88,8 @@ Put almost all of them in one workspace and its readers may face a very differen
 So far we’ve kept the computers fixed.
 Now suppose we can rent more identical application servers while sharing the same database.
 Define **capacity** as the highest sustained request rate at which the feed meets our timing and correctness goals.
-Keep the mix of requests and the history fixed.
-In :ref[table:feed-capacity], how much capacity does each doubling buy?
+Keep the mix of requests and the history fixed, and spread the requests evenly across the servers.
+In :ref[table:feed-capacity], compare the extra requests per second with the number of servers added at each doubling.
 
 | Application servers | Capacity (requests per second) | Capacity per server |
 | ------------------- | ------------------------------ | ------------------- |
@@ -105,9 +105,14 @@ Going from four to eight servers doubles the application server bill and buys an
 If we need 3,000 next week, those servers might be worth renting.
 If we need 5,000, none of these configurations has demonstrated it can do the job.
 
-Each doubling buys a smaller increase in capacity per added server.
-All eight servers still depend on one database, so one possibility is that requests spend more time waiting there.
-What evidence would convince you that the database still has room to spare?
+The second server adds 800 requests per second.
+The last four add only 100 each on average.
+Why does each additional server buy us less?
+
+All eight servers depend on one database.
+As traffic rises, requests might spend more time waiting for the database to run their queries.
+They might also queue on a shared network link carrying the responses.
+What would you measure to tell where the requests spend the extra time?
 
 ## Scaling development
 
@@ -317,7 +322,7 @@ Use the following chain to keep track of an investigation:
 `pressure → binding limit → response → trade-off → evidence`
 
 You can start with evidence anywhere along it.
-Treat the proposed limit as a hypothesis and ask what else could explain what you saw.
+As you follow the chain, look for a result that would make you reconsider the proposed limit.
 
 {{ import "site/includes/pressure-evidence-figure.html" }}
 

@@ -28,7 +28,9 @@ How would you recognize that point in your own work?
 
 We learn about a system by acting on it and observing what happens.
 The diagram follows that feedback through the running application, the team developing it and the coding agents the team works with.
-Each loop gives us a different way to judge progress.
+Follow one proposed cache change through the three loops.
+An agent might pass the tests, the team might accept the patch and readers might still see yesterday’s events.
+Which observation would tell each participant to try something different?
 
 {{ import "site/includes/three-connected-loops-figure.html" }}
 

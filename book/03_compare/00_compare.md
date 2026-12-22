@@ -30,7 +30,8 @@ Link to earlier results where you already have them.
 2. **Fleet evidence.** What did delegation change?
    Follow one correction from the handoff through a failed check or mistaken assumption to the rerun and human acceptance.
    Compare time, human effort and model use with B.
-   The model may have changed between B and C as well.
+   If C took less time, check whether the model changed too.
+   A faster model could shorten the wait even if the workers did everything in sequence.
    Optionally, examine the [supplied traces](/project/compare/#supplied-matched-single-agent-fleet-analysis) to see what happened when the task and model stayed the same.
 3. **Scaling and deployment experiment.** Did your response work?
    Compare all three builds under the same pressure, then choose one for the [experiment](/project/compare/#did-your-scaling-response-work).

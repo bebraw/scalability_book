@@ -470,16 +470,22 @@ Would a newspaper publishing a correction need the same guarantees?
 
 ### Latency budget lab
 
-The demonstration below treats latency as a budget.
-Some of the budget is bounded by physics: a signal cannot cross distance instantly, and real networks add routing and protocol overhead.
-Some of the budget is architectural: every sequential database round trip adds another wait.
-Choose distances independently of the server and database execution times; each timing is a stated hypothetical input unless you supply a sourced observation.
-Distance alone does not determine a primary/replica design or a hardware class.
+Suppose the reservation handler makes three calls to a remote database, waiting for each reply before sending the next request.
+Set **Sequential database round trips** to three and keep the network overhead multiplier at 1.4.
+Leave execution times and the distance from the user to the application fixed.
+Move the database from 1 km to 1,500 km away and compare the sequential time with the time for two database trips.
+The lab uses hypothetical inputs unless you supply a sourced measurement.
 
 {{ import "site/includes/latency-budget-demo.html" }}
 
-Real latency also depends on providers, routing, congestion, TLS, database load, and query plans.
-Distance sets a lower bound on each round trip, and a handler that makes three database calls in sequence pays that cost three times.
+At 1,500 km, a round trip covers 3,000 km.
+The model assumes light travels 200 km per millisecond in fiber, giving `3,000 / 200 × 1.4 = 21 ms` per trip with overhead.
+Three trips cost 63 ms in transit and two cost 42 ms.
+Saving those 21 ms assumes you can combine calls without adding work or changing the reservation decision.
+If the third query needs the result of the second, which calls could you still combine?
+
+Distance sets a lower bound on travel time.
+Actual latency also depends on routing, congestion, TLS, database load and query plans.
 
 ## What does scaling cost?
 

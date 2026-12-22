@@ -404,15 +404,20 @@ A large mismatch is a reason to inspect the measurement setup or system stabilit
 ### Follow the queue into development
 
 A [queue](/concepts/#queue) can contain events waiting for processing or changes waiting for review.
-Before calculating, name the work and [measurement boundary](/concepts/#measurement-boundary) in each case: generating a change and accepting it are different completion events.
+For a change, set the [measurement boundary](/concepts/#measurement-boundary) at submission and acceptance.
+The time inside that boundary includes the wait for a reviewer and any corrections before acceptance.
+For a stable workflow in which every submission is eventually accepted, multiply the average submissions per hour by the average hours to acceptance.
+The hours cancel, leaving `λW` in units of unfinished changes.
 % Web edition only
 Try the question without opening the references, then use their assumptions to explain what carries across the two examples.
 
 {{ import "exercise:measurement-transfer" }}
 
-Explain one difference between the event pipeline and human review that could make a capacity prediction unreliable.
+Now suppose a patch comes back for a second review.
+The team still has one unfinished change, but the reviewer has seen it twice.
+If you wanted to predict the reviewer’s workload, which arrivals and departures would you count?
 % Web edition only
-The numerical check establishes the stated relationship; your explanation should also identify its limits.
+Explain what could make a capacity prediction based on the earlier acceptance rate unreliable.
 
 ### Measurements can lead you astray
 

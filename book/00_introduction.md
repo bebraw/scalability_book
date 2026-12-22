@@ -92,6 +92,7 @@ In the [course project](/project/) I run at Aalto University, you build the same
 What users must be able to do through the browser stays much the same.
 You choose how to represent their work, where to store it, and how to serve it.
 Each phase starts with a fresh implementation.
+As you follow the three builds, notice what the team can carry forward even when it leaves the code behind.
 
 1. **Establish.** Build A with one agent using a larger model.
    Record how the application behaves and what it took to build.
@@ -102,7 +103,7 @@ Each phase starts with a fresh implementation.
 
 {{ import "site/includes/course-progression-figure.html" }}
 
-By the third build, you know things about the application that you had to discover during the first.
+If you lost a workspace after restarting the first build, you already know to test that case in the next two.
 If a change comes more easily this time, experience is one possible explanation.
 Your design, model, or tools may also have changed.
 If C took half as long as A to pass the same checks, you can report that difference.

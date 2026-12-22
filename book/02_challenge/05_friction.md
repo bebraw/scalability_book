@@ -441,9 +441,14 @@ How many reviews would it take to recover the time spent writing the script?
 
 The first run cost 20 person-minutes, two more than before.
 If the saving holds and the script needs no maintenance, two runs cost 32 person-minutes instead of 36.
-Time setup separately.
-Have two fresh reviewers try comparable tasks, one starting with the script and the other with manual setup.
+
+The second review might also go faster because the reviewer knows the setup by then.
+Give two new reviewers the same pair of tasks in the same order.
+Have one start with the script and the other with manual setup, then swap methods for the second task.
+Start each task from a fresh checkout and time setup separately.
 Does the saving follow the script or the second attempt?
+If both reviewers get faster on the second task, it may simply be easier.
+Try reversing the task order with another pair of reviewers.
 
 ## Investigate friction in your own project
 

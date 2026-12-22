@@ -90,6 +90,7 @@ A derived summary may catch up later if its freshness policy allows it.
 
 The browser sends `POST start(K)`, where `K` identifies this start-work operation.
 The API authorizes and validates the request, then asks the persistent store to commit the state change, activity event, and result for `K` together.
+Follow `K` through the diagram and find the point where the store knows the outcome but Maya’s browser still doesn’t.
 
 {{ import "site/includes/commit-boundary-figure.html" }}
 
@@ -309,6 +310,10 @@ Would you start downloading the editor when the chapter opens or wait until some
 Who waits in each case?
 
 {{ import "site/includes/editor-loading.html" }}
+
+Starting the download early spends bandwidth even for the student who leaves after reading the definition.
+It can save the writer a wait if the editor is ready by the time they select **Annotate**.
+On a slow connection, check whether the early download competes with anything needed to read the definition.
 
 [Alex Russell recommends testing essential tasks under conditions that might otherwise exclude some users](https://infrequently.org/2026/12/contemporary-web-architecture-guidance/).
 For an existing site, [he suggests looking at which devices and browsers people use and how long they stay](https://infrequently.org/2026/12/contemporary-web-architecture-repair-playbook/).

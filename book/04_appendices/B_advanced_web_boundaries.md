@@ -96,9 +96,15 @@ If several replicas can accept the write, examine [what happens when they lose c
 
 The tracker marks an item finished but fails before it can record the completion event.
 With separate writes, the item says “Finished” and the completion is missing from its history.
-Switch to one transaction and compare the two records.
-For concurrent requests, inspect the displayed stale-check program before comparing its read-committed and serializable histories; compare the conditional-write alternative separately.
-For restart, keep the transaction fixed and change only whether acknowledgment precedes or follows the durable commit.
+Switch to one transaction and compare the two records after the same failure.
+
+Now change one condition at a time:
+
+- **Concurrent requests.** Two handlers check the same old state before writing.
+  Keep the displayed program fixed and compare the histories under read committed and serializable isolation.
+  Then try the alternative that checks the state as part of the write.
+- **Restart.** Keep the transaction fixed and change only whether the server acknowledges success before or after the durable commit.
+  Compare the confirmation Alice sees with the records that survive the restart.
 
 {{ import "site/includes/acid-transaction-lab.html" }}
 

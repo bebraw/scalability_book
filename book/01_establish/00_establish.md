@@ -52,6 +52,8 @@ If the second list needs a hook after all, would you still choose LiveView?
 
 ## What makes the first build a useful baseline?
 
+Suppose the feed opens faster on the second build, but you tested it with half as much history.
+You’d need a run with the original history to tell whether the gain holds at that size.
 Keep the revision, data, workload and checks with your [baseline results](/project/procedures/#measure-the-application) so another team can repeat the run.
 Then [investigate two limits](/project/establish/#investigate-two-limits):
 

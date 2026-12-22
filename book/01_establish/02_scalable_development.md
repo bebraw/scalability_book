@@ -160,6 +160,9 @@ Which two values should it return?
 Splitting at each comma gives four values: `"Build"`, `" measure"`, `" learn"` and `"Main hall"`.
 The reader needs the entire title, `Build, measure, learn`, followed by `Main hall`.
 
+Follow the broken row through the loop below.
+What should the agent learn from the failed check before it tries another edit?
+
 {{ import "site/includes/coding-loop-figure.html" }}
 
 **Constrain.** Agree on [acceptance criteria](/concepts/#acceptance-criteria).
@@ -341,8 +344,8 @@ A workspace is where you start a session, inspect a change and answer the agent'
 The harness runs the model's tools.
 A separate checkout keeps edits apart, while the runtime's permissions determine which files and services the agent can access.
 
-I've found [OpenChamber](https://openchamber.dev/) useful for building projects with coding agents.
-You can keep a project plan across sessions, give an agent its own checkout to try an idea, and preview the running application before deciding which changes to keep.
+When you return to a project, can you recover the plan, try an idea in a separate checkout and preview the result before deciding what to keep?
+I’ve found [OpenChamber](https://openchamber.dev/) useful for that workflow.
 
 Trace a test run in your own setup.
 Identify the process that launched it and predict what will keep running if you close the window.
@@ -352,7 +355,8 @@ When you return, see whether you can recover the exit status and the revision th
 
 Choose a workflow in :ref[table:coding-agent-workspaces] and follow it across the tools involved.
 Both tables use the product pages and documentation linked in each row.
-The workflows are examples of how you could use those capabilities.
+Try the workflow with the version and permissions you actually have.
+Record which tool performed each step so you can check the same capability if you switch tools.
 
 | Workspace                                                                | Example workflow                                                                                         |
 | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
@@ -442,7 +446,9 @@ For example, I can add [mutation testing](https://github.com/bebraw/vibe-templat
 
 Two agent runs may interpret a task differently while obeying the same state transitions, permissions, and acceptance rules.
 David Khourshid's [Beyond the Prompt talk](https://www.youtube.com/watch?v=uMvTAF280so) proposes letting an LLM choose among the events a deterministic state machine currently permits.
-The demonstration applies that pattern to delivering a code change.
+For a code change, the model can propose a release while a separate rule decides whether the patch may ship.
+Try **Propose RELEASE** while the patch is still in planning.
+Watch which events become available as you move through testing and review.
 
 {{ import "site/includes/statechart-boundary-demo.html" }}
 

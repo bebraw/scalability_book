@@ -76,7 +76,8 @@ I could wait for the full Lighthouse report if I’d already checked that the fo
 
 ## Recovery is a first-class feature
 
-The backup job writes a JSON export to R2 when the data changes.
+Restoring a meeting note requires recovering both its contents and who may read it.
+When the data changes, the tracker’s backup job writes a JSON export to R2, the object store used for backups.
 The [25 November backup format](https://github.com/bebraw/thesis-journey-tracker/blob/4e0fdcd871e1242efa9687b1dd8f15b077b025bb/docs/backups.md) includes thesis assignments but leaves accounts out.
 When restoring into another installation, an administrator must match the people in the backup to local accounts.
 
@@ -89,7 +90,9 @@ For a [recovery](/concepts/#recovery) rehearsal, save a synthetic note for Monda
 Record both dates outside the backup.
 Restore into an empty instance and compare both records with those dates.
 A consistent pair from the previous week would fail.
-Then sign in as the assigned advisor and open the note.
+
+Now test the account mapping.
+Sign in as the assigned advisor and open the note.
 Can an advisor assigned only to another thesis open it too?
 
 ## What Thesis Journey Tracker teaches

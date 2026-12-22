@@ -246,9 +246,14 @@ Record both quantities alongside the [review queue](/concepts/#queue) and [revie
 The [work-in-progress trial](/explore/human-work-in-progress/) shows how to vary the number of unfinished changes while keeping the worker limit fixed.
 ::label[optional-exercise-vary-human-work-in-progress]
 
-Suppose each agent submits two changes an hour and one owner can review six changes an hour.
-With four agents working steadily, how many changes are still waiting after three hours if the queue starts empty and every change passes its first review?
-What happens if some need a second review?
+Suppose each agent submits two changes an hour and one owner can complete six reviews an hour.
+Start with an empty queue, assume steady rates and let every change pass its first review.
+With four agents, how many changes still need review after three hours?
+
+Now suppose half the changes pass on the first review and the rest pass on the second.
+Each review takes the same time and there’s always work ready to review.
+At six reviews an hour, how many distinct changes can the owner accept per hour on average?
+
 Even at three agents, a burst of submissions can leave the owner catching up.
 
 How long does a change wait for someone to look at it?
@@ -279,7 +284,7 @@ Even when the agents handle the coordination themselves, they can produce a lot 
 
 [Amdahl's Law](/concepts/#amdahl-law) gives a simple upper bound on speedup when only part of the work can run in parallel :citep[amdahl1967validity].
 Let `p` be the fraction of the original elapsed time spent on work that `N` equally fast agents can divide evenly.
-For the same task with no coordination overhead, the idealized speedup is:
+For the same task with no coordination overhead, the idealized speedup `S(N)` is the time with one agent divided by the time with `N` agents:
 
 `S(N) = 1 / ((1 - p) + p / N)`
 
@@ -290,8 +295,8 @@ If one agent discovers a shortcut that eliminates work for the others, the origi
 
 Suppose one agent takes 80 minutes to implement a feature and a reviewer needs another 20 minutes to accept it.
 If two agents split implementation perfectly, the feature takes `80 / 2 + 20 = 60` minutes.
-How much of that hour could you save by adding agents?
-Which part of the wait would remain?
+Keep the parallel share at `80 / 100`, or 80%, and increase the agent count.
+How much of that hour would you still need even with unlimited agents?
 
 {{ import "site/includes/amdahl-law-demo.html" }}
 

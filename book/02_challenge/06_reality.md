@@ -310,13 +310,15 @@ What could the tracker safely show while it can’t verify permission to read a 
 
 ### Trace one failure across the web boundary
 
-The [Architecture chapter](/chapters/architecture/) separated consumer, representation, execution, and authority.
-A production failure becomes understandable when the same roles are traced over time rather than inspected as a static diagram.
+Suppose one click should create one event.
+The browser times out and retries once.
+Follow the request from browser to store using the roles from the [Architecture chapter](/chapters/architecture/).
+Compare losing the first request with losing its reply.
+At what point do the records in the store begin to differ?
 
 {{ import "site/includes/event-retry-figure.html" }}
 
-Suppose one click should create one event.
-What happens if the reply gets lost?
+First trace the case where the reply gets lost:
 
 1. A browser sends `POST /events` with command ID `C7` and request ID `R1`.
 2. The origin validates the request and commits the event with both IDs to the [authoritative store](/concepts/#state-authority).

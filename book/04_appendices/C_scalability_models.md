@@ -128,10 +128,17 @@ Missing adjudication leaves unknown outcomes, which must remain visible and limi
 
 Suppose we evaluate both steps on every input, even after a failure.
 Each is correct on 90 of 100 runs, but the same ten runs fail both steps because they share a faulty input.
-Their marginal reliabilities are both 0.9, yet both succeed on 90 runs, not the 81 predicted by multiplying the marginals.
-The general relationship is `P(S₁ and S₂) = P(S₁) × P(S₂ | S₁)`; here the second factor is 1, not 0.9.
+Multiplying the two success rates predicts 81 joint successes.
+Counting the runs gives 90.
+
+Let `S₁` and `S₂` mean that the first and second steps succeed, respectively.
+The probability that both succeed is `P(S₁ and S₂) = P(S₁) × P(S₂ | S₁)`.
+The second factor asks how often step two succeeds **among the runs where step one succeeded**.
+Here it succeeds on all 90 of those runs, so that factor is 1.
+
 If instead the two ten-run failure sets are disjoint, both steps succeed on 80 runs, below the independent prediction of 81.
-Other dependence structures give different results, so the product of marginal rates is not a safe upper or lower bound without further assumptions.
+The same two success rates can therefore give us an estimate that’s too high or too low, depending on which runs fail together.
+
 If the workflow stops at the first failure, you observe step two only on the 90 successes of step one.
 You can measure its conditional rate there.
 To estimate its rate over all 100 inputs, you’d also need its outcomes on the ten skipped cases.
@@ -163,7 +170,7 @@ Use `∏ r_i` for differing step reliabilities only when the independence assump
 ## Contention curve lab
 
 Amdahl's Law models a fixed sequential share but does not describe the way shared resources and coordination can become more expensive as concurrency grows.
-The Universal Scalability Law models relative capacity as:
+For `N` workers, the Universal Scalability Law models capacity relative to one worker as `C(N)`:
 
 `C(N) = N / (1 + α(N - 1) + βN(N - 1))`
 

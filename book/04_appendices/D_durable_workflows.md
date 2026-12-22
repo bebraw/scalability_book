@@ -43,8 +43,10 @@ Compare what appears in the subscriber's inbox when the receiver ignores the key
 
 {{ import "site/includes/durable-retry-demo.html" }}
 
-The simulation holds the failure point constant.
-It demonstrates how one bounded retry contract behaves; it does not establish that every receiver, workflow engine, or external operation exposes the same enforcement boundary.
+The crash happens at the same point in each run.
+What changes is whether the receiver can recognize the second request as a repeat of the first.
+If the worker supplies a fresh key, even a receiver that checks every key can add a second inbox entry.
+Before relying on another service to catch retries, check which key it uses and how long it keeps the result.
 
 :::details[Optional exercise — Compare retry keys after a worker restarts]
 
