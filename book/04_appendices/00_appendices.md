@@ -2,7 +2,9 @@
 
 The main chapters give you the shortest path through the book.
 Open an appendix when its question matches the decision in front of you.
-If a check-in feels slow at the door, start with A to time the tap through confirmation.
+
+Suppose visitors at the door are waiting for the check-in screen to respond.
+Start with Appendix A to measure the time from a tap to confirmation.
 If the browser spends most of that time waiting for the server, [inspect the request trace in Chapter 6](/chapters/reality/#simulated-opentelemetry-trace-lab).
 
 - [**A · Reproducible experiments**](/appendices/reproducible-environments/) — Can a teammate reproduce your setup and browser measurements from a fresh checkout?

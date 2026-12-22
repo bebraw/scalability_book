@@ -83,10 +83,10 @@ A database transaction groups operations into one unit with four commonly named 
 The exact guarantee depends on the selected isolation level rather than on the mere presence of a transaction.
 **Durability** means a successful commit survives the failures covered by the storage system's contract.
 
-The work-item lifecycle contains a useful transaction boundary.
-A successful transition changes the current state and records the corresponding activity event.
+When Alice starts a work item, the tracker has two writes to commit together: the new state and the corresponding activity event.
 If either write escapes alone, the activity feed and work item disagree.
-Two decisions made from the same old state can produce two starts, visible in the history.
+
+Even if the writes stay together, two decisions made from the same old state can produce two starts, visible in the history.
 An early success reply risks a different failure: a crash can erase both writes.
 The records agree, yet Alice can show a confirmation for work that disappeared.
 If several replicas can accept the write, examine [what happens when they lose contact](#partitions-and-replicated-state).
@@ -176,7 +176,11 @@ Changing the computation can instead produce a new view from that history.
 Suppose a workspace dashboard currently counts all activity and now needs separate counts for started and completed work.
 An illustrative retained fixture contains `E1: work_started`, `E2: work_completed`, and `E3: work_started`, all for workspace `W1` in that order.
 Replaying those records through the new aggregation gives two starts and one completion.
-The rebuild writes a separate summary and records its last processed position; the application can keep serving the old summary until the new one catches up to an agreed position and is verified.
+
+How can the dashboard keep serving readers during the rebuild?
+Write a separate summary and record its last processed position.
+Keep serving the old summary until the new one catches up to an agreed position and passes verification.
+
 Suppose `E4` arrives during verification.
 If the new summary is verified through `E3`, switch readers to that version and have its worker resume strictly after its saved `E3` checkpoint.
 Commit the effect of `E4` and the new checkpoint together.
@@ -250,8 +254,8 @@ Choose an exchange that fits your clients, [test the state and event they should
 
 ### Choose an application interaction style
 
-An interface distributes knowledge between consumers and providers: which addresses or operations exist, how data is represented, what errors mean, and how either side can change independently.
-The interaction styles in :ref[table:api-interaction-styles] can expose the same behavior while placing coupling in different locations.
+What does a client have to know in advance about the server’s addresses, operations, data formats and errors?
+The interaction styles in :ref[table:api-interaction-styles] can expose the same behavior, yet a change of address may require a client update in one style and leave another client working as before.
 
 | Style                  | What the consumer knows in advance                         | Where change pressure concentrates                         | Typical operational concern                         |
 | ---------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------- |

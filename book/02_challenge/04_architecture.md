@@ -131,9 +131,10 @@ Which choice in :ref[table:web-placement-choices] could shorten that wait while 
 ::caption[The book’s comparison of placement choices, the pressures they address and the work they retain.]
 ::label[table:web-placement-choices]
 
-These choices can coexist in one application.
+One application can combine several of these deployment choices.
 The [NIST definition of cloud computing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf) describes how you can draw on a shared pool of resources and release them as demand changes.
-Which resource needs to grow?
+
+Which resource needs to grow when more people start tasks at once?
 If the database is already committing writes as fast as it can, adding application servers may just leave more requests waiting for a commit.
 
 A session, upload, or job kept only on one replaceable instance can disappear or become unreachable from the next request.
@@ -154,8 +155,9 @@ That uniform interface lets us put a cache in the request path :citep[fielding20
 For a feed that may be five seconds old and is safe to store privately, `Cache-Control: private, max-age=5` lets the browser reuse a matching fresh response.
 That can save a round trip and a query at the origin.
 
-HTTP gives each request understandable semantics independently of its connection.
-Application identity, continuity, and durable state still need explicit owners; the [data section](#stateless-requests-still-depend-on-state) develops those obligations.
+An HTTP request has the same meaning even if Lee’s browser opens a new connection.
+How does the tracker recognize Lee and recover the state of the session?
+The [data section](#stateless-requests-still-depend-on-state) examines where identity, session state and durable records live.
 
 Moving the feed to another server can leave its HTTP contract intact.
 Renaming a field in the response can break every client that reads it, even if the deployment stays the same.
@@ -337,8 +339,10 @@ Where can we enforce that rule?
 Even if both have permission, the [authoritative state](/concepts/#state-authority) must settle which attempt succeeded.
 Each browser could disable its own button and still let both requests through.
 
-For the event tracker, raw events, current work-item state, and derived summaries have different roles.
-Raw events may support replay or audit, current state must preserve workflow [invariants](/concepts/#invariant), and summaries can often be rebuilt or temporarily stale.
+Which record should you trust when two views of a task disagree?
+The current state must preserve workflow [invariants](/concepts/#invariant).
+Raw events may support replay or audit, while derived summaries can often be rebuilt or temporarily stale.
+
 If the latest event says “started” and the item says “complete”, check the transition contract, retention policy and commit records before repairing either.
 The tracker requires a matching event for each accepted transition.
 Reconstructing every item field from history would require a further promise.
@@ -480,10 +484,12 @@ The second case violates the promise even though Lee saw the update early.
 Seeing four once tells us when the change first became visible to Lee in our sample.
 It tells us little about the next read.
 
-Two related session guarantees help us ask more precise questions :citep[terry1994session].
+What should Maya and Lee each see on their next visit to the feed?
+Two session guarantees address different parts of that question :citep[terry1994session].
 **Read your writes** would let Maya see the effect of her own successful start on subsequent reads in her session.
 **Monotonic reads** would keep Lee’s session from going back to a version older than one it had already observed.
 Neither sets a five-second deadline for a new reader.
+
 If someone finishes a task, the count can legitimately fall to three again.
 Compare versions or event IDs as well as counts.
 

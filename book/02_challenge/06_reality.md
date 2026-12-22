@@ -42,9 +42,8 @@ Today I’d ask a coding agent to examine the source locally, run the applicatio
 I think current models could solve this problem.
 I’d want to see how the agent established which other parts of the site were affected.
 
-One thing I was missing at the time was a good set of load tests.
-Looking back, I think we should have developed them during the investigation.
 The second outage told us exactly what our first check had missed.
+Looking back, I wish we’d turned that discovery into a set of load tests during the investigation.
 
 ### Would the quota last until the next reset?
 
@@ -103,10 +102,9 @@ How would you help a reader preserve a draft while you restore feedback?
 
 ::label[what-documented-web-incidents-reveal]
 
-The four accounts below were published by the organizations that experienced the incidents.
-They provide concrete timelines, observations, and recovery choices, but they are not controlled experiments or independent audits.
-Treat each reported number as evidence about that system.
-Which assumption in the incident does your own application rely on?
+Which assumptions in these four incidents does your own application rely on?
+Each organization published its own account of what happened and how it recovered.
+Treat each reported number as evidence about that system and keep the distinction between an incident report, a controlled experiment and an independent audit in mind.
 
 :::::::details[Optional exercise — Investigate an incident before reading its outcome]
 
@@ -395,19 +393,21 @@ If several incidents need one responder, which recovery action has to wait?
 
 ::label[connect-failed-assumptions-to-response-patterns]
 
-For a duplicate event, comparing the command identity and the committed effects can show where a retry went wrong.
-For a delay, first ask whether the amount of waiting is consistent with the work you see in the system.
+When events take longer than expected, does the reported delay agree with the amount of work in the system?
 For a stable [queue](/concepts/#queue) or processing stage, [Little’s Law](/chapters/benchmarking/#check-measurements-against-a-model) relates three long-run averages: `L = λW`.
 Count the same work throughout: `L` is the number of items waiting or active, `λ` is the rate at which they arrive and `W` is the time each spends in the stage.
 In a stable stage where every arrival eventually leaves, the long-run departure rate equals the arrival rate.
+
 If a stable event-processing stage contains an average of 120 waiting or active events and completes an average of 8 events per second, the implied average time in the stage is `W = L / λ = 120 / 8 = 15 seconds`.
 If a dashboard reports that the same events finished in two seconds on average, check where its timer starts.
 It may omit time spent waiting.
-Record how much work was unfinished at the start and end of the window.
+If the dashboard starts timing when a worker picks up an event, which earlier timestamp would let you check whether the other thirteen seconds went into waiting?
+
+The observation window can also explain a mismatch.
 Even in a stable system, a short window can count a request’s arrival and miss its completion.
+Record how much work was unfinished at the start and end of the window.
 If arrivals outnumber completions, check whether the backlog keeps growing under sustained demand before concluding that the stage is overloaded.
 
-If the dashboard starts timing when a worker picks up an event, which earlier timestamp would let you check whether the other thirteen seconds went into waiting?
 The [scaling response guide](/chapters/scaling/#what-can-you-do-about-a-bottleneck) connects the pressure you identify to the operating obligations of each response.
 
 ### Simulated OpenTelemetry trace lab

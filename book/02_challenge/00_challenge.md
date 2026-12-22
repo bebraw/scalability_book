@@ -20,8 +20,8 @@ Suppose the first version of the feed let readers sort a short list in the brows
 When the server began returning one page at a time, it took over sorting the full history.
 The browser still sorts each page by the old rule.
 
-Sorting in the browser made sense when it had the whole list.
-Now the team has to release a matching browser change whenever the server changes the order, or an older browser can undo the new sort.
+That extra sort now ties the two releases together.
+Whenever the server changes the order, the team has to update the browser code too, or an older client can undo the new sort.
 If you removed the browser sort, which views would you check before releasing the change?
 
 ### Field note — Codify the development system
@@ -33,8 +33,9 @@ In [Kirjolab](/case-studies/kirjolab/), editor actions became hard to trace thro
 I added cognitive-complexity analysis to the template.
 Run it while the agent is editing and you can question a new tangle of branches before the next feature depends on it.
 
-Build your own equivalent by turning repeated mistakes and useful practices into reviewable guidance and commands.
-Revise those controls as the projects, models, and your judgment change.
+Which mistake have you had to correct more than once in your tracker?
+Turn what you learned into guidance a teammate can review or a check they can run.
+Revisit it as the project, the models and your judgment change.
 
 > **Sustainability angle**
 >

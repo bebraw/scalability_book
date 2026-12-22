@@ -47,10 +47,10 @@ Follow the change from the form to the running service.
 6. **Cache:** include the filter in the cache identity and invalidate or tolerate previously derived representations.
 7. **Deployment:** run compatible versions together, observe the new path, and preserve a safe way to stop or reverse the change.
 
-Several stages can live in one module and deploy together.
-They still need different checks.
+Even when the query and the cache live in one module and deploy together, they need different checks.
 If a filtered view shows the wrong events, the query might have selected the wrong rows, or the cache might have served the result of a different filter.
-Trace the failing request’s filter, cache key and hit or miss.
+
+To distinguish those causes, trace the failing request’s filter, cache key and hit or miss.
 On a hit, compare the filter recorded when the entry was filled with the one requested now.
 On a miss, compare the query’s event IDs with the response and screen.
 
@@ -93,9 +93,9 @@ The fixture could shorten the wait too, but would it tell you whether the upgrad
 
 ### What documented web-development cases reveal
 
-The accounts below were published by the organizations that performed the work.
-They are useful evidence about particular systems, not controlled comparisons or transferable performance promises.
 Which team in :ref[table:documented-web-friction-cases] faced a delay you recognize from your own work?
+Each organization describes its own experience.
+These accounts can suggest what to investigate in your project, but they lack the controls you’d need to predict the same gains.
 
 | Team and problem                                                                                                                            | What the team reported                                                                                                  | What would you check?                                |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
@@ -125,8 +125,8 @@ The browser rejects it.
 You can use what you learn from working software to improve its design.
 Until you do, the extra effort of working around its limitations is the _interest_ on your **[technical debt](/concepts/#technical-debt)**.
 
-Here, repayment might mean generating both lists from one definition.
-Interest includes the time spent finding the disagreement, fixing the second list and checking for other copies each time the categories change.
+Each time the categories change, the team pays interest in time spent finding disagreements, fixing the second list and checking for other copies.
+Repaying the debt might mean generating both lists from one definition.
 The team can take on that debt deliberately, or discover it much later when a customer reports a rejected value.
 
 In a longitudinal study involving 43 developers, :citet[besker2019debt] found that participants attributed an average of 23% of their working time to waste caused by technical debt.
@@ -351,7 +351,7 @@ An HTTP contract check, a migration test, and a browser check answer those quest
 Checking the deployed service tells you what the cache actually serves during rollout.
 Put the quickest informative check early enough to guide the edit, and identify the checks you need before accepting the change.
 
-Agent review can keep producing candidate findings after the useful ones are exhausted.
+How do you know when to stop asking an agent for another review?
 Count the findings you can independently confirm and the time you spend checking them.
 Decide whether another review is worth that time given the remaining risk.
 

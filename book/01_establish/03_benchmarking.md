@@ -153,9 +153,11 @@ Keep all three values visible: what happened during the 190 ms run is still wort
 
 Now suppose the generator’s startup log for the 190 ms run says `target_rate=50/s` when the plan specified 100/s.
 That’s a configuration error.
-Clients slowing down while waiting for replies would tell a different story.
 Changing the label can’t tell you how the service would have behaved at peak load.
 Keep that run as a separate observation and repeat the missing trial under the agreed conditions.
+
+Even with the right setting, clients may slow down while waiting for replies.
+Check the request timestamps to see how much traffic they actually sent.
 
 What if the script counted empty responses as successful searches even when you expected a match?
 Which records would let you correct the count without sending another request?
@@ -193,8 +195,10 @@ If the plausible savings still span both sides of your decision threshold, decid
 
 Suppose an agent can usually fix a search bug on its second or third attempt.
 Would you let it keep trying after the first failure?
-Its [agent harness](/chapters/scalable-development/#agent-harnesses-and-workspaces) is the software that manages the session, runs permitted tools and returns their results to the model.
+
+Its [agent harness](/chapters/scalable-development/#agent-harnesses-and-workspaces) manages the session, runs permitted tools and returns their results to the model.
 Changing the harness can change what the agent learns from a failure even when you keep the model fixed.
+
 The book’s comparison in :ref[table:application-agent-workflow-evidence] shows how the questions we asked about a running application carry over to the work of changing it.
 
 | Evidence role         | Web application                                         | Agentic development workflow                               |
@@ -383,7 +387,7 @@ Compare synthetic evidence with field telemetry where available, and revise the 
 
 ### Check measurements against a model
 
-Measurements become more useful when they can be checked against a model.
+You can check whether the number of events in a system agrees with their arrival rate and the time they spend there.
 [Little's Law](/concepts/#little-law) states that, for a stable system over a suitable observation period, average work in progress (`L`) equals the average arrival rate (`λ`) multiplied by average time in the system (`W`) :citep[little1961proof]:
 
 `L = λW`
@@ -543,8 +547,7 @@ In this application, a valid entry must appear by the time the browser reports s
 A rejected entry must stay out of the list.
 If the checks still fail at the attempt limit, pass the evidence to a person.
 
-The agent's actions need to be observable too.
-If the third attempt passes, which new observation changed the agent's approach?
+If the agent’s third attempt passes, what did it learn from the first two?
 Connecting each patch to the checks it ran and their results helps a reviewer distinguish a correction from a lucky rerun.
 
 ### Field note — What I’d let an agent see

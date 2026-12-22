@@ -27,7 +27,8 @@ That [written lesson can travel to the next build](/project/procedures/#start-ea
 
 ## Choose an implementation direction
 
-Which part of your tracker would you like to understand better?
+What would you like to learn by building the tracker three times?
+Your choice of stack affects which comparisons you can make.
 If you’re unsure where to start, you can use the starter’s Node stack for all three builds and earn full credit.
 Keeping the stack steady makes it easier to interpret differences between agent workflows.
 You can also [change stacks between builds](/project/contract/#where-your-design-can-differ) to investigate a question of your own.

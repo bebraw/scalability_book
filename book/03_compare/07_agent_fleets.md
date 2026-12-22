@@ -60,9 +60,9 @@ Suppose a task tracker keeps a history of status changes and requires work to st
 Ask one agent to implement the rule.
 In a fresh session, give a second agent the revision and the same rule.
 Withhold the implementer’s reasoning and verdict so the reviewer interprets the rule independently.
-Ask it to try finishing an item that has yet to start.
+Ask the reviewer to try finishing an item that has yet to start.
 
-Suppose the screen reports an error, but the history still gains an event.
+Imagine the reviewer sees an error on screen, yet the history gains an event.
 The second agent can hand the first a failing check that exposes the defect.
 After the repair, a team member repeats the rejected transition, checks that the item and history are unchanged, and tries a valid transition before accepting the revision.
 Where did the second agent help even though the two never ran at the same time?
@@ -75,7 +75,8 @@ From my perspective, the conversation can look much the same either way.
 
 ### Who coordinates the work?
 
-Think of the part of the system that assigns tasks, grants permissions and tracks progress as the _control plane_.
+Who gave the reviewer its task, and who decided what it could see?
+The part of the system that assigns tasks, grants permissions and tracks progress is the _control plane_.
 Workers use tools to carry out the assignments.
 In the two-session example you did the coordinating yourself.
 In the label experiment a model decided what to tell the workers, while the software running the agents counted requests against a shared allowance.
@@ -98,9 +99,12 @@ Which arrangements in :ref[table:fleet-coordination-options] could you combine t
 ::label[table:fleet-coordination-options]
 
 The _agent harness_ is the software that manages a session, runs permitted tools and returns results to the model.
-Inspect its coordination controls before adding your own.
-When evaluating a workspace, find out where each agent's tools run and which process keeps its session alive. [Agent harnesses and workspaces](/chapters/scalable-development/#agent-harnesses-and-workspaces)
-Check separate execution contexts and workspace isolation, result return and inter-agent messaging, shared task state, permission inheritance, cancellation, and recovery.
+Before adding your own coordination controls, check what the harness already provides.
+As in [Agent harnesses and workspaces](/chapters/scalable-development/#agent-harnesses-and-workspaces), find out where each agent’s tools run and which process keeps its session alive.
+
+Which parts of the workspace and execution environment are isolated?
+How do agents exchange messages, return results and share task state?
+Check which permissions they inherit and how to cancel or recover a run.
 Labels such as "subagent" or "team" do not establish which controls are available.
 [Claude Code's delegation guide](https://code.claude.com/docs/en/agent-teams#compare-with-subagents) documents one arrangement; verify the capabilities and limits of the configuration you actually run.
 
@@ -231,7 +235,7 @@ Count messages and waiting time before inferring a cost from the number of possi
 For one integration owner, count **human work in progress** as started changes still awaiting that person's acceptance, including changes waiting for review or correction.
 Define what counts as one change before comparing these quantities: interface and data tasks can contribute to the same accepted feature.
 
-Two agents implementing the interface and data path for a CSV export can serve one unfinished change.
+Two agents can work on a single unfinished change: one builds the interface for a CSV export while the other implements the data path.
 If the same two agents move on to a feed filter and a lifecycle change while the export waits for review, the owner now supervises three unfinished changes.
 The worker count stayed at two, while human work in progress increased.
 Neither count alone establishes accepted throughput, attention cost, or quality.
@@ -382,9 +386,10 @@ If you choose parallel implementation, agree on the transition rules, event fiel
 ::caption[The book’s example of dividing the tracker work between four roles.]
 ::label[table:web-fleet-tasks]
 
-Role names are illustrative.
-Before assigning a task, specify its objective, allowed files and tools, expected output, validation commands, non-goals, owner, and stopping condition.
+Whatever names you give these roles, each agent needs a clear assignment.
+Specify its objective, allowed files and tools, expected output, validation commands, non-goals, owner, and stopping condition.
 If two roles must edit the same shared contract, resolve that decision before they branch or reduce the fleet.
+
 Separate Git worktrees are a useful starting point for concurrent writers.
 Each gets its own working files, so an unfinished edit in one directory won’t change what the other agent builds.
 What else do the two runs share?
@@ -552,10 +557,11 @@ We know it was sent and counted against the budget.
 We don’t know how many tokens it produced.
 What else would you need to establish before letting a replacement repeat the worker’s last action?
 
-Assigning one worker to a task can prevent two workers from doing it.
-It can also leave everyone waiting for the one worker who cannot respond.
+Giving one worker sole responsibility for a task can prevent duplicate work.
+What happens if that worker stops responding?
 In [Anthropic’s simulation of eight assistants](https://www.anthropic.com/research/multi-agent-governance), assigning an owner helped teams using Sonnet 5.5 complete requests exactly once.
 When the assigned assistant was offline, most requests were still unfinished after four turns.
+
 Suppose instead that a claim expires after five minutes and another worker can take over.
 What does expiry tell the replacement about how far the first assistant got?
 

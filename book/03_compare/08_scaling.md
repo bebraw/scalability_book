@@ -150,8 +150,10 @@ These dynamics explain why a locally sensible mechanism can worsen a system-wide
 
 ### Saturation boundary lab
 
-The saturation model follows offered, admitted and completed rates through four declared stage limits.
-Follow one event through the stages in order: the database can send the processors only as many events per second as it completes.
+How much of the work offered to the system reaches the last stage?
+The saturation model tracks offered, admitted and completed rates across four stages, each with a capacity you specify.
+Follow an event through the stages in order.
+The database can send the processors only as many events per second as it completes.
 Increase demand until a boundary becomes binding, expand that limit, and observe which constraint becomes visible next.
 Then enable [backpressure](/concepts/#backpressure) and distinguish the excess that queues from the excess explicitly rejected.
 Name a real observation that could confirm the limiting stage; the model's entered capacities do not establish it.
@@ -166,8 +168,8 @@ Outside the model, if ten of every hundred requests retry once, 100 original req
 
 ### Use a formal model before choosing a technique
 
-Formal models help challenge an intuition about the limit.
-For example, a request waiting 300 ms and running for 5 ms counts toward the number in the system for all 305 ms.
+How long does a request count as work in progress?
+A request waiting 300 ms and running for 5 ms counts toward the number in the system for all 305 ms.
 It counts toward the waiting queue for only 300 ms.
 Start with the question in :ref[table:scalability-model-questions] that best matches what you want to explain.
 
@@ -251,7 +253,8 @@ Which panels could appear independently, and which must agree on the same versio
 
 ### Can the database stop after 20 rows?
 
-Return to request B.
+Request B spent 300 ms running the feed query.
+Could an index help the database find the newest events with less work?
 The following experiment uses a fresh SQLite database with ten workspaces and 10,000 synthetic events.
 It gives groups of events the same timestamp so the query has to break ties.
 Before running it, predict the newest ID in workspace 3 and the next three IDs.
@@ -528,8 +531,7 @@ Take the website you’re reading.
 At one point I could wait over four minutes for a production build to finish.
 After a series of changes, I was typically waiting about a minute.
 
-One discovery stands out.
-We were generating the entire site twice during deployment.
+We discovered that we were generating the entire site twice during deployment.
 Before asking how to make the build faster, we could ask why we were doing it again.
 
 ### Where did the time go?
@@ -560,7 +562,9 @@ Which of these measurements would you use to decide whether another optimization
 These are historical observations across changing revisions.
 Queueing, cache contents, the book itself and the checks on the deployment path could all change between runs.
 The comparison excludes failures and can’t tell us how much time any one change saved.
-Subtracting the two medians in a column wouldn’t give us the median time spent waiting and initializing either.
+
+How long did a typical deployment spend waiting and initializing?
+Subtracting the two medians in a column won’t generally give us the median of those individual waits.
 Which timestamps would you pair to calculate that?
 
 To isolate the effect of image reuse, ask an agent to run the same revision with an empty image cache and again with a populated one, keeping other inputs fixed.

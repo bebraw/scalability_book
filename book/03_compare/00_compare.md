@@ -13,15 +13,16 @@ What if traffic stayed flat and the rule changed every month?
 
 ## Implementation C — Work Activity Tracker
 
-In the course project, you’ve already built the tracker twice with a single agent (A and B).
+In the course project, you used one agent at a time for the first two builds of the tracker (A and B).
 For the third build (C), use an [agent fleet](/concepts/#agent-fleet).
 One agent can implement a behavior and a second can check it independently.
 Your team decides whether to accept the result.
 
 ## Compare applications and development systems
 
-The [Compare brief](/project/compare/#what-to-do-and-submit) asks four questions.
-Use the four sections of the starter’s evidence index to answer them, linking to earlier results where you already have them.
+What did working with a fleet change for your team?
+Answer the four questions in the [Compare brief](/project/compare/#what-to-do-and-submit) using the corresponding sections of the starter’s evidence index.
+Link to earlier results where you already have them.
 
 1. **Implementation.** What did the fleet build?
    Start fresh and check C against the shared specification.

@@ -2,7 +2,6 @@
 
 If you could start again with everything you know now, what would you keep?
 
-It’s a question worth asking about both the software you’ve built and the way you built it.
 You may be happy with what the application does and reluctant to go through the same development process again.
 You may also have enjoyed building something you’d hesitate to take responsibility for over the next five years.
 
@@ -70,7 +69,6 @@ An architectural decision changes what the application can handle.
 It also changes what the team must monitor, what an agent needs to know before making an edit and what it takes to [recover from failure](/chapters/reality/).
 Those obligations can outlast the pressure that prompted the decision.
 
-This is also why it helps to look at resource use over time.
 An operation can become less expensive while the total cost of running the application grows.
 How much useful work did the system accomplish, what did it consume in total and who took on the additional work of maintaining it?
 
@@ -78,14 +76,14 @@ How much useful work did the system accomplish, what did it consume in total and
 
 ::label[turn-comparison-into-a-decision]
 
-One difficulty in comparing ways of developing software is that the people doing the work learn as they go.
-The code can start fresh each time, but the people don’t.
+You can start each build with an empty repository.
+You still bring what you learned from the previous build.
 What did you already know to check the second time you faced a similar decision?
 
-It helps to separate three parts of an argument.
-An **observation** describes what you recorded and under what conditions.
-An **inference** explains what you think the observation means.
-A **proposal** says what you would do next.
+Suppose you finished the second build sooner.
+That **observation** describes what you recorded under the conditions of the two builds.
+Attributing the gain to experience is an **inference** about what the observation means.
+Writing down what you learned for the next team is one **proposal** for what to do next.
 You can have good reasons to try a proposal while several explanations remain plausible.
 Which observation would help you distinguish between them?
 

@@ -28,7 +28,8 @@ The repository began with a README.
 The next commit, [“First pass by codex-5.3”](https://github.com/bebraw/thesis-journey-tracker/commit/246884b5e84f99f09c63800b76d1ca6942548b29), added a Worker, a database migration, and the package and deployment configuration.
 That same day, the project moved to TypeScript, extracted database and view code, and added browser tests.
 Three days later it [hardened import for production rollout](https://github.com/bebraw/thesis-journey-tracker/commit/f69e019a36ce5cdc832bba02925ba9b1de548358).
-A full replacement import could overwrite advising records.
+
+The risk with a full replacement import was losing recent advising records.
 Imagine restoring last week’s export before a meeting: the dashboard might open normally with yesterday’s agreed next steps missing.
 
 An adviser needed to find a thesis, see its phase, and pick up where the last conversation ended.
@@ -42,7 +43,8 @@ The [October usability review](https://github.com/bebraw/thesis-journey-tracker/
 In the November [note creation path](https://github.com/bebraw/thesis-journey-tracker/blob/3255e95a0c18095cd67f1850f5db631dd4ad0806/src/students/meeting-notes.ts), automatic recurrence advances when the meeting being recorded reaches or passes the next booked time.
 Try correcting yesterday’s note after the schedule has advanced a week.
 The meeting date still precedes the next booking, so the correction should leave that booking alone.
-The project had removed its Google Calendar and iCal integration.
+
+Keeping track of the next booking no longer required Google Calendar or iCal integration.
 An adviser could still answer “When do we meet again?” while the tracker had fewer credentials and external services to maintain. [Change removing the integration](https://github.com/bebraw/thesis-journey-tracker/commit/3cd58de1a8b59c1af11e290c930846a929ce94a2) · [November workflow](https://github.com/bebraw/thesis-journey-tracker/blob/3255e95a0c18095cd67f1850f5db631dd4ad0806/README.md#what-you-can-do-with-it)
 
 ## Who can see a meeting note?
@@ -65,9 +67,10 @@ On 10 August the project restored automatic promotion for the production branch.
 Under the November guide, a successful Cloudflare build from `main` deploys the version to production.
 GitHub Actions runs independently and can still be checking the commit when deployment finishes. [August policy change](https://github.com/bebraw/thesis-journey-tracker/commit/0429f0ba77dbbc73af83b90ab6b9bd1e71510605) · [November deployment guide](https://github.com/bebraw/thesis-journey-tracker/blob/3255e95a0c18095cd67f1850f5db631dd4ad0806/docs/deployment.md#continuous-integration)
 
-This changes who holds [production authority](/concepts/#authority).
+The timing of deployment changes who holds [production authority](/concepts/#authority).
 In July a person could inspect the CI result before promoting a version.
 Under the later policy, permission to push to `main` can put a change in front of users.
+
 For a change to note storage, I’d run the D1 integration tests before pushing.
 I could wait for the full Lighthouse report if I’d already checked that the form was usable.
 

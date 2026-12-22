@@ -7,7 +7,9 @@ Should it send it again?
 
 ## Durable execution preserves coordination progress
 
-A queue can preserve a pending work item, but an asynchronous multi-step operation that must survive process failure also needs durable coordination state.
+A queue can tell the restarted worker that the notification is still pending.
+To resume a sequence of steps after a crash, the worker also needs a durable record of how far it got.
+
 An explicit application state machine can store each transition and its current state in a database.
 A replay-based workflow engine instead persists scheduling decisions and task results, then reconstructs logical control state by replaying deterministic orchestration code against that history.
 In the replay-based design, calls to databases, APIs, models, and tools sit behind external-work boundaries; replay reuses results that reached workflow history rather than issuing those calls again :citep[burckhardt2021durablefunctions].
@@ -26,13 +28,17 @@ Identify what an operator could compensate or repair if that happens.
 The event store is [authoritative](/concepts/#state-authority) for whether `E42` happened.
 The workflow history tells you what the worker recorded.
 Only the subscriber’s service can confirm what reached its inbox.
+
+How long should the worker keep trying when it can’t confirm delivery?
 Bound total retry time and resource cost, classify permanent errors, and expose terminal states.
 Cancellation is a request to stop: it may not preempt an in-flight external effect and does not by itself undo one that already completed.
-Every approach adds durable state and operational ownership; replay-based engines also require replay-compatible code evolution and management of history growth and retention.
+
+Someone has to maintain the coordination records in either design.
+With a replay-based engine, the team also has to keep new code compatible with recorded histories and decide how much history to retain.
 
 ## Durable effect retry lab
 
-The same webhook reaches a subscriber twice because the worker crashes before recording the first delivery.
+Suppose the worker crashes before recording the first delivery and sends the webhook for `E42` again.
 Compare what appears in the subscriber's inbox when the receiver ignores the key, recognizes it, or sees a new one.
 
 {{ import "site/includes/durable-retry-demo.html" }}

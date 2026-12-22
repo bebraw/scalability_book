@@ -8,10 +8,15 @@ Use the [energy comparison](#measure-the-energy-cost-of-a-change) to weigh the c
 ## Treat the environment as a versioned input
 
 A dependency lockfile does not describe the whole development environment.
-Runtime and package-manager versions, system packages, local services, process startup and readiness, test hooks, browser or command-line tools, and supported operating-system, architecture, and resource assumptions can remain hidden on one workstation.
-When another contributor, CI worker, or agent sandbox receives the same repository but cannot run its checks, the failure may reveal an implicit input, an incorrect support boundary, or an external or transient dependency.
+Your workstation may already have the right runtime, package manager, system packages, browser and command-line tools.
+It may also have test hooks installed and local services running before the first check starts.
 
-For an agent, this state is part of the task rather than neutral background.
+If a teammate, CI worker or agent sandbox cannot run the same checks, compare the two environments.
+Which versions does the project require?
+How does it start each service and check that it’s ready?
+Check assumptions about the operating system, processor architecture and available resources, then look for external dependencies that may be temporarily unavailable.
+
+Resource limits can even change how an agent solves a task.
 In an internal Anthropic experiment that held the Claude model, agent harness, and Terminal-Bench 2.0 task set constant, reported infrastructure-error rates fell from 5.8% under strict enforcement to 0.5% with uncapped resources across six configurations; above roughly three times the benchmark specification, additional headroom was also associated with solution strategies that could not succeed under tighter limits :citep[segato2026infrastructure].
 For example, an agent might load an entire archive into memory where a teammate’s machine would need to process it in batches.
 Record memory and CPU limits, how they’re enforced and any time limit.
@@ -70,9 +75,9 @@ For the delay between selecting a filter and seeing the right rows, decide which
 
 ### Read two durations from one operation
 
-Consider an invented observation of creating a work item in a seeded workspace, with no other clients active.
-The checkpoints in :ref[table:operation-timer-boundaries] use the same browser clock.
-These are illustrative values, not measured results or project targets.
+How long does it take to create a work item in a seeded workspace with no other clients active?
+The illustrative checkpoints in :ref[table:operation-timer-boundaries] use the same browser clock.
+The invented times show how the choice of stopping point affects the answer. They set no project targets.
 
 | Checkpoint                                                        | Time since activation |
 | ----------------------------------------------------------------- | --------------------: |
@@ -92,8 +97,8 @@ To explain what occupied either interval, you would need more detailed timing.
 At 160 ms the nodes existed.
 An overlay might still hide the item or block a click.
 Check visibility and try the next action to measure that wait.
-Persistence and uniqueness would need separate checks.
 To see how much that wait varies under these conditions, repeat the workload, retain failed checks, and report the distribution of durations.
+Persistence and uniqueness need separate checks.
 
 ### Browser performance workbench
 

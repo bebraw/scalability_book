@@ -22,15 +22,16 @@ Timing the confirmation tells you how long you waited to save the change.
 Your teammate cares about the time until the event appears on screen.
 The tracker could meet the first goal on every attempt and miss the second just as often.
 
-The difficulty with saying a system “scales” has a long history.
+Even if we agree on whose wait to measure, we can still mean different things when we say the tracker “scales”.
 Writing about multiprocessor computers, :citet[hill1990scalability] challenged researchers to say precisely what they meant by the term.
 Consider two meanings that :citet[bondi2000scalability] distinguishes.
 **Load scalability** concerns how well a system performs as traffic increases.
 **Structural scalability** concerns how far it can expand in a chosen direction without major changes to its architecture.
 A tracker might handle ten times the traffic today, yet need a redesign to accommodate the next customer because it assumes everyone belongs to one workspace.
 
-One way to decide what matters is to start with the goals of the people involved.
-:citet[duboc2009scalability] develops this approach by relating what can vary in a system’s environment or design to the qualities people care about.
+Which kind of growth matters to the people using the tracker?
+For the next customer, support for a second workspace might matter more than the ability to handle extra traffic.
+:citet[duboc2009scalability] relates what can vary in a system’s environment or design to the qualities people care about.
 
 In this book, **[scalability](/concepts/#scalability)** means a system’s ability to keep meeting a stated goal as a particular [pressure](/concepts/#pressure) grows or changes.
 We’ll apply that definition both to the running application and to the way people develop it.
@@ -53,8 +54,9 @@ Counting users alone tells us little about **demand**.
 
 Follow one reader through the rush.
 The browser sends an HTTP request, the application checks workspace access, the database finds the events and the browser draws the list.
-If the feed reads a separate copy of recent activity, the team also has to keep that copy up to date.
+
 A fast response can show yesterday’s news.
+If the feed reads a separate copy of recent activity, that copy can fall behind as people complete tasks.
 To investigate your teammate’s ten-second wait, first check whether the response already contained the completion.
 If it did, you have a reason to look at the browser.
 If it didn’t, check when the event became available to the feed.
@@ -63,6 +65,7 @@ An average can hide the experience of the few readers who wait longest.
 Suppose the page needs results from several services before it can display anything.
 Any one slow reply can delay the whole page.
 At large scale, occasional delays in individual components can come to dominate the experience of a service :cite[dean2013tail].
+How often do readers wait a full second even when the average stays well below it?
 
 ### Data changes paths as well as volume
 
@@ -77,7 +80,7 @@ You can tell the implementations apart by inspecting the response, but a small r
 Did the database read 20 entries in order or sort thousands of rows to find them?
 Its query plan can help you find out.
 
-Even the total amount of **data** can be misleading.
+How the tracker’s **data** is distributed across workspaces also affects how many events a query might have to examine.
 Ten thousand events spread evenly over a hundred workspaces give each workspace a hundred events.
 Put almost all of them in one workspace and its readers may face a very different wait.
 
@@ -102,7 +105,9 @@ In :ref[table:feed-capacity], how much capacity does each doubling buy?
 Going from four to eight servers doubles the application server bill and buys another 400 requests per second.
 If we need 3,000 next week, those servers might be worth renting.
 If we need 5,000, none of these configurations has demonstrated it can do the job.
-The figures give us a reason to investigate the shared database.
+
+Each doubling buys a smaller increase in capacity per added server.
+All eight servers still depend on one database, so one possibility is that requests spend more time waiting there.
 What evidence would convince you that the database still has room to spare?
 
 ## Scaling development
@@ -119,12 +124,11 @@ One developer changes the interface, another changes the service and a third upd
 The interface hides the Finish button, but an older client can still send the request.
 Who checks that the service refuses it and that no completion appears in the feed?
 
-Once the team has agreed on the rule, the useful outcome is a change it can accept and release.
-Three finished patches can leave that outcome a long way off.
-In a study of distributed software development, :citet[herbsleb2003speed] found that work spanning sites tended to involve more people and that the number involved was strongly associated with time to completion.
-The study concerned human teams.
+Three finished patches can still leave the team a long way from releasing `blocked`.
+Someone has to check that the patches work together and resolve any disagreements about the rule.
+In a study of distributed software development by human teams, :citet[herbsleb2003speed] found that work spanning sites tended to involve more people and that the number involved was strongly associated with time to completion.
 
-Suppose three agents produce those patches in parallel.
+What coordination work remains if three agents produce the patches in parallel?
 The person reviewing the interface has to remember what the service allows, what the older client can send and what the report counts.
 Keeping those decisions in mind while switching between patches adds to the reviewer’s **cognitive load**.
 We can investigate that human limit without assuming that agents experience the same strain.
@@ -138,6 +142,7 @@ Here’s a prediction we could check:
 
 For each change, record when work starts, when it’s ready for review, when review begins and when it ships.
 Try the forbidden transition through the older client and inspect the history.
+
 If the changes miss the deadline but review starts promptly, look at the time spent resolving disagreements or reworking code.
 A harder set of changes could also explain a longer wait.
 One walkthrough can expose a missed rule; it takes observations across comparable changes to support a claim about typical delivery time.
@@ -166,26 +171,26 @@ A passage can explain an idea well and still leave me wondering: do my students 
 I think of this as **speed blindness**.
 I get so used to the pace of the work that I stop asking whether it still serves the goal.
 
-I suspect tiredness plays a part, too.
 When I’m tired, I’m more willing to accept what I’d call slop: work I’d send back for another pass if I were fresh.
-That makes it easy to fool myself about how much I can review.
 If I lower my standards, I can get through more pages in an hour.
+That makes it easy to overestimate how much I can review.
 
 For me, one of the hardest parts of writing with agents is curating the book.
 Even on a good day, when I can spot a weak explanation, I still have to decide which good ones to leave out.
 
 ### Change makes old commitments visible
 
-Give the job back to a single developer.
-The tracker now has a mobile client, a weekly report and a customer’s export script.
-All three assume that every task is in one of the original three states.
-The developer can add `blocked` in an afternoon.
+Suppose one developer can add the `blocked` state to the tracker in an afternoon.
+What would it take to release that change safely?
+The mobile client, the weekly report and a customer’s export script all assume that every task is in one of the original three states.
 Getting the customer to update the script might take weeks.
 
+Which decisions about task states do clients need to make for themselves?
 One way to limit the reach of a change is to put a decision likely to change behind a module interface :cite[parnas1972criteria].
-For example, the service can tell clients which actions are available for a task and enforce the same rule when an action arrives.
-That saves each client from reconstructing the transition rules.
-The report still needs a decision about what counts as active.
+For example, the service can tell the mobile client which actions are available for a task and enforce the same rule when an action arrives.
+The client can then offer those actions without reconstructing the transition rules.
+
+The export script still has to handle an unfamiliar state, and the report still needs a decision about what counts as active.
 Which parts of the next change could the team now make independently?
 
 ## Four pressures on a web application
@@ -222,10 +227,10 @@ Adding a server might shorten the wait for a response.
 It could also let two requests check the old state before either saves a change.
 What protects the rule when the requests reach different servers?
 
-It helps to separate three things.
 The simultaneous requests are the **pressure**.
 Adding servers is a possible **response**.
 The budget and the requirement to keep using the existing database are **constraints**.
+
 A **binding limit** is what actually prevents us from meeting the goal under those conditions.
 If the database already spends most of its time making competing writes wait for one another, extra application servers may just send more work into that queue.
 
@@ -262,8 +267,8 @@ Sort the times from shortest to longest.
 For 100 requests, the 95th time is the **95th percentile**, or **p95**.
 It gives us a way to talk about the slower end of the distribution, the [latency tail](/concepts/#latency).
 
-Here are two illustrative runs.
-All responses are correct and complete, and the request type and deployment stay the same.
+How close does the feed come to the 150 ms goal?
+In these two illustrative runs, all responses are correct and complete, and the request type and deployment stay the same.
 
 - Four readers, 1,000 events: p95 is **80 ms**.
 - Eight readers, 10,000 events: p95 is **180 ms**.
@@ -285,9 +290,9 @@ Either way, we still need to locate the slow operation, check whether the result
 ### Worked claim — A growing activity feed
 
 Let’s turn the comparison with four readers into a test someone else can repeat.
-This time we’ll set a **200 ms** target and say what happens if a request fails.
-These numbers illustrate a claim you could test on your own machine.
+For this example on your own machine, we’ll use a new target of **200 ms**.
 The course project has its own workload.
+To repeat the test, another team needs to know how to send requests, when to stop and how to count failures.
 
 > With one application process and one database on the same machine, increase retained history from 1,000 to 10,000 events.
 > At each size, four clients repeatedly request the latest 20 events for five minutes, each waiting for its previous response before requesting again.
@@ -368,13 +373,12 @@ The same team might reasonably postpone a faster feed and invest in compatibilit
 
 ### Field note — What I keep from a prototype
 
-Each project teaches me something about scalability.
-Sometimes I find a better way to solve a recurring problem and turn it into a building block I can reuse.
+When I solve a recurring problem in one project, I like to carry the solution into the next.
 I’ve moved many of my technical decisions into [Vibe Template](https://github.com/bebraw/vibe-template).
 I use Cloudflare because it has the features I need and more than enough capacity for my purposes.
 That leaves me free to concentrate on the parts of the application people see and use.
 
-What I most want to take away from a prototype is a clear idea of what works and what doesn’t.
+From a prototype, what I most want to keep is a clear idea of what worked and what didn’t.
 Ideally, I can turn what I’ve learned into a specification.
 An agent can help me rebuild an interface from what it sees on screen or by inspecting the source.
 If I want to carry forward the reasons I discarded the other variants, I need to record those too.

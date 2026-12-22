@@ -29,7 +29,7 @@ A prepared [project harness](/concepts/#harness) gave me strict TypeScript, brow
 When I moved code out of the editor coordinator, I could run the same browser journeys against the new arrangement.
 Those checks gave me a way to find behavior I had broken during the move.
 
-The product rules were clear early on.
+I knew early on which promises the editor had to keep through those changes.
 Manuscripts had to stay portable, a writer had to be able to trace a claim to its evidence, and only the researcher could accept a model's suggestion.
 I kept those rules in the [architectural vision](https://github.com/bebraw/kirjolab/blob/02141653d503dbf78b0acaf2c4bae67ddd8752b6/VISION.md) and recorded changes in [architecture decision records](/concepts/#decision-log).
 The [Build Week account](https://github.com/bebraw/kirjolab/blob/02141653d503dbf78b0acaf2c4bae67ddd8752b6/docs/build-week-2026-submission.md) traces the decisions behind the prototype.
@@ -51,11 +51,12 @@ The template gave me a way to test each addition, but passing those tests told m
 ## Refactoring was the revision phase
 
 From 25 to 28 July, work shifted toward extracting workflows from the client coordinator, separating PDF analysis from the browser and Worker code that called it, and narrowing the reference-library contracts.
+
 On 30 July the client and domain files moved into directories named for the capabilities they served.
 A contributor could now start in the directory for a feature.
 The application still ran as before. [ADR-198 on source organization](https://github.com/bebraw/kirjolab/blob/02141653d503dbf78b0acaf2c4bae67ddd8752b6/docs/adrs/implemented/ADR-198-organize-source-by-capability.md)
 
-I’d start from a template again.
+Even though I had to rethink where the code belonged, I’d start from a template again.
 What I particularly like about [Vibe Template’s update packs](https://github.com/bebraw/vibe-template/blob/4428c4351b98769c4ba839d55bc32672ffe02c8b/README.md#template-update-packs) is that I can pull improvements into projects I’ve already started.
 Each pack gives me a focused patch and a short migration guide.
 

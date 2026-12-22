@@ -11,8 +11,9 @@ You may find yourself waiting for a long time just to read a few lines of text.
 How much of that data did you need?
 And how much does it cost the service to send it a million times?
 
-There’s another side to scalability that we seldom see as users.
-As an application grows, how easy is it for the people developing it to understand and change it?
+Now imagine you’re the developer asked to make that page usable on the train.
+As the application grows, how easy is it to understand and change the way it delivers those few lines of text?
+
 In the past few years, we’ve begun to delegate more programming tasks to [coding agents](/concepts/#agent).
 Even when that lets us build an application faster, we still have to understand what we’ve built well enough to maintain it.
 
@@ -46,8 +47,7 @@ Its “Usage in this book” notes explain where a term has a particular meaning
 Writing this book and building its interactive demonstrations gave me a chance to try the human–agent workflow it describes.
 I worked with GPT-5.5 and GPT-5.6 early on and used GPT-6.3 Astra extensively during revision.
 
-What I had to watch most closely was the spine of the book.
-I like to decide how the argument unfolds and how one passage leads into the next.
+During revision, I paid particular attention to how the argument unfolds from one passage to the next.
 An agent’s suggestion could read well on its own and still interrupt that flow.
 
 ### Field note — Letting readers try the argument

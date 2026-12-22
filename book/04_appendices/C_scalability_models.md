@@ -10,8 +10,7 @@ If doubling the workers should double throughput, which work must be independent
 
 ## Choose a model
 
-Use the question to select a model, then check that its assumptions fit the observation.
-:ref[table:scalability-laws] collects the relationships introduced across the main chapters and this appendix.
+Find the question closest to yours in :ref[table:scalability-laws], then check whether the model’s assumptions fit what you observed.
 
 | Law                                                              | Exact relationship                                                                                                                | Main assumptions                                                                                 | Useful when                                                                                         | Cannot establish                                                            |
 | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -59,6 +58,7 @@ B finishes at exactly 3. Does its completion count?
 How many seconds between 1 and 3 contribute to occupancy?
 Now account for C separately.
 How much of its stay from 2 to 4 falls inside the window?
+
 The occupancy area is five event-seconds, while the only completion strictly inside the window is A.
 Multiplying the arrival rate by A's two-second residence time does not recover `5/3` events.
 Explain the incomplete population before interpreting that mismatch as overload.
@@ -120,7 +120,9 @@ Keep the model above conditional on producing an output, or add a branch for mis
 
 This decomposition assumes initially correct results remain correct and that an initial error reaches correctness only through the modeled detection-and-repair path.
 If review can damage a correct result or a later stage can repair an undetected error, record those transitions and revise the model.
-With no initial errors, `D` is unestimated; with no detected errors, `K` is unestimated.
+
+Even when the model fits the workflow, a run may leave some rates unknown.
+With no initial errors, you cannot estimate `D`; with no detected errors, you cannot estimate `K`.
 Do not replace a zero-denominator rate with 100% or multiply an undefined estimate: report the observed terminal counts directly.
 Missing adjudication leaves unknown outcomes, which must remain visible and limit any reliability estimate.
 
@@ -152,8 +154,11 @@ The lab compares the unrounded probability with the 95% target and recommends th
 The model assumes identical independent steps, treats every step as necessary, and assigns the first terminal outcome to the whole run.
 If step two silently corrupts the result and step three stops safely, the lab counts an undetected error.
 It assumes the first error has already escaped and later steps cannot contain it.
-Real agent workflows can share model blind spots, context, tools, and upstream state; steps can have different reliabilities; and later validation can sometimes repair earlier failures.
-Use the curve as a design probe, not a reliability forecast.
+
+In a real workflow, several steps may share a model’s blind spots, context, tools or upstream state.
+Their reliabilities can differ, and later validation can sometimes repair earlier failures.
+Use the curve to explore how these assumptions affect your design before trying to forecast reliability.
+
 Estimate `C`, `D`, and `K` from all eligible attempts using the denominators above.
 Use `∏ r_i` for differing step reliabilities only when the independence assumption is defensible; replacing them with one average does not resolve dependence.
 

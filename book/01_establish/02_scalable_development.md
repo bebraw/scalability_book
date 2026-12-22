@@ -82,8 +82,7 @@ Here’s one possible exchange behind the message “complete”:
    The harness returns a passing result.
    The model reports success.
 
-Look back over those steps.
-Did anything open the file in the spreadsheet the door staff use?
+Did any of those steps open the file in the spreadsheet the door staff use?
 What would you need to know about the test to answer that?
 
 The tools shape what the model can find out.
@@ -219,9 +218,7 @@ In software testing this is the **test oracle problem** :citep[barr2015oracle].
 If an agent writes the exporter and builds the expected row with the same serializer, a mistake in that function can appear on both sides of the comparison.
 The original event title gives us an independent expectation.
 
-Ask two questions about the test itself.
-Where did the expected result come from?
-Which wrong implementation would it reject?
+Once you know where the expected result came from, ask which wrong implementation the test would reject.
 Suppose the CSV export must include every event that matches a filter.
 If the test has just one matching event, an implementation that stops after the first match could still pass.
 ::label[engineer-the-verification-loop]
@@ -414,7 +411,7 @@ The agent can read “preserve titles exactly” in the specification, find `Bui
 It can do all three without access to the conversation that uncovered the bug.
 That’s a lesson the project can now reuse.
 
-What would you leave out?
+How many places should record the agreed export format?
 If three instruction files each list the export columns, adding a time column gives the team three places to update and a chance to leave conflicting instructions behind.
 Choose one place for the decision and point to it from the others.
 
@@ -456,9 +453,10 @@ The demonstration applies that pattern to delivering a code change.
 {{ import "exercise:development-gates" }}
 
 Tests and human review can proceed independently, and either can send a patch back for changes.
-The chart decides whether to accept a supplied event.
-The test runner and reviewer supply the evidence.
-Deterministic controls can encode a wrong or incomplete rule.
+The test runner and reviewer supply the evidence as events.
+The chart decides whether to accept each event.
+Even when the chart applies its rules consistently, a rule can be wrong or incomplete.
+
 The [Architecture chapter](/chapters/architecture/) develops the related controls around data representation and durable state changes.
 
 When you see a green check, ask what finished and which job or revision the result belongs to.
@@ -515,6 +513,7 @@ One reviewer can finish four an hour.
 Starting with an empty queue, how many changes will still need review after three hours?
 
 At those steady rates, 18 changes arrive and 12 finish review, leaving six.
+
 Start again with an empty queue, double the arrival rate and keep the same [review capacity](/concepts/#review-budget).
 Now 36 arrive in three hours and 24 remain.
 These illustrative counts assume comparable changes, a steady supply of work and no repeat reviews.
@@ -652,8 +651,7 @@ We could try to prove that for every title and location our format allows, encod
 Even with that proof in hand, we’d still have to check whether the spreadsheet follows the parsing rules we assumed.
 And the proof would tell us nothing about whether the door staff need the session times.
 
-In a way, I feel like this is where software engineering really begins for me.
-Questions I used to spend less time on now take up much of my working day.
+For me, software engineering begins with questions that used to take up much less of my working day.
 Whose problem am I solving?
 What should the software guarantee?
 How will I know if I got it wrong?
