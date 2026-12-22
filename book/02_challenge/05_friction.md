@@ -1,6 +1,7 @@
 # Why are simple changes sometimes so hard?
 
-Suppose a coding agent takes five minutes to add a category filter to the tracker’s activity page.
+Suppose you maintain a task tracker that records each change to a task as an event.
+A coding agent takes five minutes to add a category filter to the tracker’s activity page.
 From a fresh checkout, a reviewer spends twelve minutes recreating an event recorded before categories existed.
 The query takes a few seconds to run.
 Even with the filter off, the old event has disappeared.
@@ -202,7 +203,8 @@ When evidence changes the choice, record the new rationale and link the earlier 
 
 ### Would you share these three servers?
 
-The original course starter shipped three byte-for-byte identical copies of `server.mjs`, one for each project.
+In the [course project](/project/), teams build the same application three times, using a large-model agent (A), a smaller-model agent (B) and a group of agents (C).
+The original course starter shipped three byte-for-byte identical copies of `server.mjs`, one for each build.
 Each serves the `index.html` beside it and invites the team to replace the stub with its chosen stack. [Read one copy](https://github.com/bebraw/scalability_book/blob/714cf8625709991a2a58bdd5e67b92b8a623a01b/course-tools/project-starter/projects/01-establish/server.mjs)
 
 1. A teammate proposes extracting a shared server so a fix reaches all three projects.
@@ -317,6 +319,11 @@ What would persuade you to leave the code alone?
 ## How much verification is enough?
 
 ::label[reduce-friction-without-hiding-the-boundary]
+
+Verification asks whether the software meets its specification.
+A check that the filter returns every matching event helps answer that question.
+Validation asks whether the filter lets people find what they need.
+Which question would another automated test help you answer, and when would you want to watch someone use the filter?
 
 ### Field note — When verification becomes the bottleneck
 
@@ -476,7 +483,8 @@ Does the saving follow the script or the second attempt?
 
 ::label[project-artifact]
 
-In your phase evidence index, identify one place where work slowed down.
+Identify one place where work slowed down.
+For the [course project](/project/challenge/), record it in your phase evidence index.
 Point to a failed command, a [peer review](/project/procedures/#review-another-team-s-application) comment or another record that shows what happened.
 ::label[record-one-evidenced-bottleneck]
 
@@ -493,10 +501,10 @@ To find out whether revised instructions helped, check whether someone can now r
 
 ## Summary
 
-The five-minute filter passed every test the agent ran.
-The reviewer’s twelve minutes of preparation exposed a gap in the examples those tests used.
-Keep the compatibility check, save the two events and time the next review from a fresh checkout.
-If you change the migration itself, rehearse the upgrade too.
+To understand why a small change takes so long, separate the effort of making it from the time spent preparing, waiting and correcting mistakes.
+Some of that effort protects users.
+The reviewer who recreated an old event caught a compatibility problem.
+Saving the test data makes that protection cheaper to repeat.
 
 When a shortcut saves time today, ask which future change might make you pay interest.
 When an agent makes a new feature affordable, ask who will maintain it.

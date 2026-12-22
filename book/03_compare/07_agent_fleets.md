@@ -51,12 +51,12 @@ Each agent runs in its own context and can call tools independently.
 A person can pass work between the agents.
 Larger fleets may use software to assign tasks, route results and control shared state.
 Several roles in one prompt still share a single execution context.
-The broader term _multi-agent system_ also covers agents with different goals and agents that do not use LLMs.
+The broader term _multi-agent system_ also covers agents with different goals and agents that do not use large language models (LLMs).
 Agents running inside a delivered application have their own users, data, and operational obligations.
 
 ### Two agents, one change
 
-Suppose the tracker requires work to start before anyone can mark it complete.
+Suppose a task tracker keeps a history of status changes and requires work to start before anyone can mark it complete.
 Ask one agent to implement the rule.
 In a fresh session, give a second agent the revision and the same rule.
 Withhold the implementer’s reasoning and verdict so the reviewer interprets the rule independently.
@@ -97,7 +97,8 @@ Which arrangements in :ref[table:fleet-coordination-options] could you combine t
 ::caption[The book’s examples of coordination choices for a development fleet.]
 ::label[table:fleet-coordination-options]
 
-Inspect the coordination controls supplied by the chosen harness before adding custom orchestration.
+The _agent harness_ is the software that manages a session, runs permitted tools and returns results to the model.
+Inspect its coordination controls before adding your own.
 When evaluating a workspace, find out where each agent's tools run and which process keeps its session alive. [Agent harnesses and workspaces](/chapters/scalable-development/#agent-harnesses-and-workspaces)
 Check separate execution contexts and workspace isolation, result return and inter-agent messaging, shared task state, permission inheritance, cancellation, and recovery.
 Labels such as "subagent" or "team" do not establish which controls are available.
@@ -108,7 +109,8 @@ Labels such as "subagent" or "team" do not establish which controls are availabl
 Some handoffs have to happen in order.
 A read-only scout can follow a request through the relevant routes, components, and tests, then hand the implementer a short account of what it found.
 The implementer can use those findings to make its assigned change without rereading the whole search.
-A reviewer who follows the implementer can inspect the actual diff and its validation results.
+A reviewer who follows the implementer can inspect the actual diff and check the result against the specification (verification).
+Trying the revised application with the people who will use it helps establish whether it meets their needs (validation).
 
 Once the agents agree on what the API will return, the interface and data work can proceed in parallel.
 
@@ -690,13 +692,14 @@ A second debugging finding and a formal workflow model are optional ways to inve
 
 ## Summary
 
-The single agent reached integration sooner.
-The fleet’s version fit the phone.
-Both passed the supplied checks, and neither run told us how much human attention the change needed.
+Dividing work can shorten the wait for independent tasks or give a reviewer a fresh look at a decision.
+Both benefits depend on what the agents share and what each can check independently.
+In the label experiment, the fastest implementation passed every supplied check and still broke the mobile layout.
 
 Start with the smallest arrangement that can do the work.
 Give each additional agent a purpose you can check, whether that’s exploring an alternative, implementing an independent part or challenging a shared assumption.
-Follow the result through integration, correction and human acceptance.
+Compare the fleet with one agent on the same task.
+Count all attempts and the time people spend steering, integrating, correcting and accepting the work.
 Which contribution would you pay for again?
 
 ## References

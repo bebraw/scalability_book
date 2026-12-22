@@ -1,6 +1,6 @@
 # Which bottleneck should you tackle first?
 
-Two readers open the activity feed.
+Two teammates open a task tracker’s activity feed to see the latest changes in their workspace.
 Both wait 400 milliseconds.
 A coding agent suggests adding an index to the database.
 What would you want to see before asking it to go ahead?
@@ -9,8 +9,8 @@ What would you want to see before asking it to go ahead?
 
 ::label[where-did-the-feed-request-spend-its-400-ms]
 
-The [feed in Chapter 1](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed) had a target.
-Every response had to contain the right events in the right order, and at least 95% of requests had to pass validation within 200 ms.
+The team has set a [target for the feed](/chapters/what-is-scalability/#worked-claim-a-growing-activity-feed).
+Every request must return the latest 20 events in the right order within one second, and at least 95% must pass the browser’s checks within 200 ms.
 Both requests missed the 200 ms target.
 Two observations alone can’t tell us whether the run passed.
 How much of the delay could an index remove?
@@ -127,7 +127,8 @@ For GitHub, how would you separate the effects of caching and prefetching when b
 
 ### Name the saturation boundary
 
-Which resource reaches [saturation](/concepts/#saturation) first as you increase the workload?
+A resource reaches [saturation](/concepts/#saturation) when it can’t absorb more work while meeting the goal.
+Which resource reaches that point first as you increase the workload?
 If requests are waiting for database connections, adding more application servers could send still more requests to the same database.
 :ref[table:saturation-limit-categories] groups common limits by the evidence that reveals their approach.
 
@@ -170,17 +171,36 @@ For example, a request waiting 300 ms and running for 5 ms counts toward the num
 It counts toward the waiting queue for only 300 ms.
 Start with the question in :ref[table:scalability-model-questions] that best matches what you want to explain.
 
-| Question                                                       | Model and worked treatment                                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Do average occupancy, throughput and time in the system agree? | [Little's Law](/chapters/benchmarking/#check-measurements-against-a-model)                   |
-| How much speedup can the parallel part provide?                | [Amdahl's Law](/chapters/agent-fleets/#amdahl-s-law-and-the-sequential-bottleneck)           |
-| How do failures across critical steps combine?                 | [Series reliability](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) |
-| Can coordination make added concurrency slower?                | [Universal Scalability Law](/appendices/scalability-models/#contention-curve-lab)            |
+| Question                                                       | Model                                                                                        | Relationship                            |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Do average occupancy, throughput and time in the system agree? | [Little's Law](/chapters/benchmarking/#check-measurements-against-a-model)                   | `L = λW`                                |
+| How much speedup can the parallel part provide?                | [Amdahl's Law](/chapters/agent-fleets/#amdahl-s-law-and-the-sequential-bottleneck)           | `S(N) = 1 / ((1 − p) + p/N)`            |
+| How do failures across critical steps combine?                 | [Series reliability](/appendices/scalability-models/#lusser-s-law-and-the-reliability-chain) | `R = R₁ × … × Rₙ`                       |
+| Can coordination make added concurrency slower?                | [Universal Scalability Law](/appendices/scalability-models/#contention-curve-lab)            | `C(N) = N / (1 + α(N − 1) + βN(N − 1))` |
 
 ::caption[The book’s guide to the models developed in Chapters 3 and 7 and Appendix C.]
 ::label[table:scalability-model-questions]
 
-[Appendix C](/appendices/scalability-models/#choose-a-model) collects the equations, assumptions, and limits.
+**Little’s Law** relates long-run averages for a stable system.
+Multiply the average arrival rate `λ` by the average time `W` an item spends waiting and being processed to get the average number of items in the system `L`.
+Count the same items across the same boundary.
+If every arrival eventually completes and the backlog stays stable, you can use the long-run completion rate for `λ`.
+If the backlog keeps growing, the two rates can differ.
+
+**Amdahl’s Law** bounds the speedup `S(N)` for a fixed task.
+The fraction `p` of the original time can be divided evenly among `N` equally fast workers.
+The remaining fraction `1 − p` stays fixed.
+The bound assumes no extra coordination time.
+
+**Series reliability** gives the probability `R` that every required step succeeds.
+Multiply the individual success probabilities `R₁` through `Rₙ` only when the outcomes are independent.
+Which steps depend on the same service?
+
+In the **Universal Scalability Law**, `C(N)` is throughput with `N` concurrent workers divided by throughput with one worker.
+The parameters `α` and `β` model contention and coordination costs respectively.
+Fit them to measurements from one workload and configuration.
+The curve alone can’t identify the cause of a slowdown.
+[Appendix C](/appendices/scalability-models/#choose-a-model) develops these models and their limits.
 
 % Web edition only
 Before opening the concept references, choose between [Little's Law](/concepts/#little-law) and [Amdahl's Law](/concepts/#amdahl-law) for each question below.
@@ -193,7 +213,6 @@ Connect the answer to [throughput](/concepts/#throughput), [latency](/concepts/#
 
 Amdahl's fixed sequential share omits [coordination costs](/concepts/#contention) that grow with concurrency.
 The [contention curve in Appendix C](/appendices/scalability-models/#contention-curve-lab) uses the Universal Scalability Law :citep[gunther2008scalability] to make that difference visible and examines a production case of limiting admitted work.
-Fit its parameters to representative throughput measurements before using it for a capacity claim.
 ::label[contention-beyond-amdahl-s-bound]
 
 ### Would caching the feed help?
@@ -206,7 +225,8 @@ What would that mean for the slowest requests?
 Suppose 100 requests each took 400 ms before the change.
 Now 90 hit the cache and take 100 ms each.
 The other 10 miss and still take 400 ms each.
-Even ignoring lookup costs, the median falls to 100 ms while the 95th percentile stays at 400 ms.
+Sort the 100 times from shortest to longest.
+Even ignoring lookup costs, the median falls to 100 ms while the 95th time, the 95th percentile (p95), stays at 400 ms.
 Only 90% finished within 200 ms, short of the feed’s 95% target.
 How many of the ten misses would have to meet the deadline too?
 Even if all 100 met it, we’d still have to check the event IDs and order.
@@ -292,7 +312,7 @@ How would you rebuild the count and check it against the history after a worker 
 **Replication** keeps copies of the same data.
 A read replica could serve dashboard queries while the primary handles writes.
 If replication falls behind, a reader can start a task and then see it listed as waiting.
-Revisit [Chapter 4’s freshness experiment](/chapters/architecture/#how-fresh-is-the-activity-summary) before choosing which reads can go to a replica.
+Before choosing which reads can go to a replica, [measure how long it takes a confirmed change to appear](/chapters/architecture/#how-fresh-is-the-activity-summary) to the person who made it and to a teammate.
 
 **Partitioning** divides the data.
 Using the workspace ID as the partition key keeps a workspace’s feed together.
@@ -577,7 +597,9 @@ Can the database sustain those reads, and do readers get the right events?
 
 ### Project artifact
 
-For the course project, repeat your primary pressure on C and compare A, B and C under the same conditions.
+In the [course project](/project/compare/), you build the same Work Activity Tracker with one large-model agent (A), one smaller-model agent (B) and a fleet of cooperating agents (C).
+Repeat your primary pressure on C, using the same change in demand or data volume that you tested on A and B.
+Compare all three under the same conditions.
 If the fleet built more components, what evidence shows whether those components helped?
 Use one formal model to guide an application decision and compare its prediction or bound with your measurements.
 Choose one implementation and preserve its accepted revision and baseline before making a small change.
@@ -591,15 +613,14 @@ Link those results from the third implementation’s evidence index for the [fin
 
 ## Summary
 
-Request A spent 300 ms waiting for a connection.
-Find out who held it and why.
-Request B spent 300 ms running the query.
-Inspect the plan and test whether an index reduces that work.
-If the same query occupied the connections A needed, one change could help both readers.
+Two requests can take equally long for different reasons.
+Separate time spent waiting from time spent doing work, then find out what occupied the resource others needed.
+Shortening a query can also shorten the wait for a connection if that query was keeping connections busy.
 
 Use a model to check how much of the delay your proposed change could remove.
 Even a large saving on one request can leave the slowest requests untouched.
 As one limit eases, another can become visible.
+Before adding capacity, ask which work you could eliminate, reduce, reuse or defer.
 
 Repeat the workload and check correctness, delays, errors and resource use.
 Exercise a failure the change could introduce.

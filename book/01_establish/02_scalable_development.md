@@ -20,8 +20,7 @@ Would you build the same download for both?
 
 If you’re still working out what readers need, you could ask an agent to make two small examples using the same events.
 Give each reader a sample and watch what they try to do with it.
-You might throw away both implementations and keep a much better specification.
-That’s the kind of [prototype work we saw in Chapter 1](/chapters/what-is-scalability/#field-note-what-i-keep-from-a-prototype).
+You might throw away both [prototypes](/chapters/what-is-scalability/#field-note-what-i-keep-from-a-prototype) and keep a much better specification.
 
 Now suppose the door staff have shown you the spreadsheet they use.
 They want a comma-separated values (CSV) file with two columns, `title` and `location`, for the events they selected.
@@ -195,7 +194,7 @@ Leave the expected values and the command for the next contributor who changes t
 ## How do we know the export works?
 
 The loop calls the whole evaluation step _validate_.
-Inside that step, we can separate two questions you met in Chapter 1.
+Before accepting the result, ask two questions.
 
 **Verification:** Does the file match the specification?
 Select two permitted events and leave a third unselected.
@@ -448,7 +447,10 @@ Consider the scheduler in Temper's Crucible application.
 When its check returns success, the runtime sends `CheckComplete` and the scheduler moves from `Checking` back to `Idle`.
 The code can log a failed request to trigger one job, continue with the others and still return success.
 To tell whether a particular job ran, check the job's execution record.
-In the tracker, what record would let you check that changing an item's state also recorded its activity event? [Scheduler transitions](https://github.com/nerdsane/temper/blob/d7927e6f4586b4968502836442af58aef86454c9/reference-apps/crucible/specs/crucible_scheduler.ioa.toml) · [Code that triggers the jobs](https://github.com/nerdsane/temper/blob/d7927e6f4586b4968502836442af58aef86454c9/reference-apps/crucible/wasm/crucible_scheduler_check/src/lib.rs)
+[Scheduler transitions](https://github.com/nerdsane/temper/blob/d7927e6f4586b4968502836442af58aef86454c9/reference-apps/crucible/specs/crucible_scheduler.ioa.toml) · [Code that triggers the jobs](https://github.com/nerdsane/temper/blob/d7927e6f4586b4968502836442af58aef86454c9/reference-apps/crucible/wasm/crucible_scheduler_check/src/lib.rs)
+
+Suppose a task tracker promises to record every change of status in the task’s history.
+After a successful update, where would you look for evidence that the history changed too?
 ::label[temper-scheduler]
 
 :::details[Optional exercise — Can the revised patch ship?]
@@ -645,7 +647,8 @@ If the result surprises you, see if you can explain what you missed.
 
 ## Project artifact
 
-For the first course implementation (A), the [guided project launcher](/notebook/setup/#start-a-course-coding-project) sets up and checks Codex in your chosen directory.
+In the first [course project](/project/establish/) (A), you build a Work Activity Tracker with one coding agent using a large model.
+The [guided project launcher](/notebook/setup/#start-a-course-coding-project) sets up and checks Codex in your chosen directory.
 Follow the [model and agent rules for your phase](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md) and record your configuration.
 The [project harness requirements](/project/procedures/#set-up-a-reproducible-build) describe what another team should find in your repository.
 
@@ -656,11 +659,11 @@ Link the log from A’s evidence index for the [team hand-in](/project/deadlines
 
 ## Summary
 
-What did “complete” mean for the calendar?
-The agent had changed the serializer and passed a check for one simple title.
-A title with commas exposed a mistake in the implementation.
-Two sessions with the same title exposed a question about the specification.
-Each needed a different response.
+An agent can implement the agreed behavior and still leave a user unable to finish the job.
+Verification asks whether the result meets the specification.
+Validation asks whether it serves the intended purpose.
+For the calendar export, one question called for an independent file reader and the other for someone who would use the list at the door.
+What evidence would you need before accepting the change?
 
 Choose what to delegate according to what you want to learn or deliver.
 Use the agent harness to limit what can happen in a session and the project harness to carry decisions and checks into the next one.

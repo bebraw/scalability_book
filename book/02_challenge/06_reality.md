@@ -269,8 +269,10 @@ What would you need to establish before describing the customer’s configuratio
 Incorrect handling of explicitly signaled errors featured in 92% of that catastrophic subset.
 The percentage describes error handling in those 48 selected reports.
 The authors examined separately which failures tests could have prevented.
-In your tracker’s pressure run, trace one dependency error from the handler through any retry to stored state and the screen.
-If a growing feed produced no errors, you can try the [optional local experiment](#challenge-your-production-assumptions) later in this chapter.
+
+Consider a task tracker that shows a feed of recent changes.
+If you’ve tested one under load, trace a dependency error from the handler through any retry to stored state and the screen.
+If you have no failure to investigate, you can try the [optional local experiment](#challenge-your-production-assumptions) later in this chapter.
 Checking that an error was detected establishes less than checking how the application recovered from it.
 
 ## How does failure spread?
@@ -395,7 +397,9 @@ If several incidents need one responder, which recovery action has to wait?
 
 For a duplicate event, comparing the command identity and the committed effects can show where a retry went wrong.
 For a delay, first ask whether the amount of waiting is consistent with the work you see in the system.
-Use Little's Law from the [Benchmarking chapter](/chapters/benchmarking/#check-measurements-against-a-model) to check one [queue](/concepts/#queue) or one stage of in-flight work.
+For a stable [queue](/concepts/#queue) or processing stage, [Little’s Law](/chapters/benchmarking/#check-measurements-against-a-model) relates three long-run averages: `L = λW`.
+Count the same work throughout: `L` is the number of items waiting or active, `λ` is the rate at which they arrive and `W` is the time each spends in the stage.
+In a stable stage where every arrival eventually leaves, the long-run departure rate equals the arrival rate.
 If a stable event-processing stage contains an average of 120 waiting or active events and completes an average of 8 events per second, the implied average time in the stage is `W = L / λ = 120 / 8 = 15 seconds`.
 If a dashboard reports that the same events finished in two seconds on average, check where its timer starts.
 It may omit time spent waiting.
@@ -404,12 +408,13 @@ Even in a stable system, a short window can count a request’s arrival and miss
 If arrivals outnumber completions, check whether the backlog keeps growing under sustained demand before concluding that the stage is overloaded.
 
 If the dashboard starts timing when a worker picks up an event, which earlier timestamp would let you check whether the other thirteen seconds went into waiting?
-[Chapter 8's response guide](/chapters/scaling/#start-with-the-pressure) connects the pressure you identify to the operating obligations of each response.
+The [scaling response guide](/chapters/scaling/#what-can-you-do-about-a-bottleneck) connects the pressure you identify to the operating obligations of each response.
 
 ### Investigate an incident evidence packet
 
 The illustrative incident in :ref[table:incident-evidence-packet] concerns a conference check-in service with an authoritative event store and derived dashboard.
 The values are invented observations for reasoning practice, not measured deployment capacity or predicted effects of a scaling technique.
+A 95th percentile (p95) pool wait of 180 ms means that at least 95% of the recorded waits for a database connection lasted 180 ms or less.
 Read each record as evidence with a boundary; do not assume it establishes the cause on its own.
 
 | Time    | Record                                                                                                  | Boundary and unresolved question                                                                    |
@@ -476,7 +481,7 @@ As the [traces in Appendix E](/appendices/observability/) show, a successful req
 ::label[use-runtime-evidence-during-repair]
 
 Check the repair against the user’s original goal.
-As [Chapter 3’s repair studies](/chapters/benchmarking/#does-runtime-evidence-improve-repairs) illustrate, a passing check can miss a defect outside its scope.
+As [studies of agent-assisted repairs](/chapters/benchmarking/#does-runtime-evidence-improve-repairs) illustrate, a passing check can miss a defect outside its scope.
 For a [missing edit](/explore/telemetry-guided-repair/), reload the page and check that the edit survives.
 ::label[compare-evidence-for-an-agent-repair]
 
@@ -512,7 +517,8 @@ Could you test the proposal on one page first?
 Separate permission to investigate from permission to prepare a repair and permission to deploy it.
 For each action, specify the target, who can authorize it, what would make you stop and how to undo it.
 Record what ran and check its effect independently.
-Returning to [Chapter 5’s commitment point](/chapters/friction/#find-the-commitment-point), could rolling back a deployment undo a change to the attendance records?
+A change reaches its [commitment point](/chapters/friction/#find-the-commitment-point) when reverting the code alone can no longer preserve what users rely on.
+If a faulty release wrote duplicate attendance records, what would still need repair after a rollback?
 
 ## When has the system recovered?
 
@@ -541,7 +547,7 @@ How much effort would you put into building a second way to use a collaborative 
 Even an editor that requires JavaScript can keep a local draft when synchronization fails.
 What should the editor display if the draft is safe on this device but your collaborators can’t see it yet?
 
-Revisit [Chapter 4’s application holotypes](/chapters/architecture/#what-kind-of-application-are-you-building).
+Compare a few [application holotypes](/chapters/architecture/#what-kind-of-application-are-you-building), representative kinds of applications with different needs.
 A portfolio might remain fully readable from static files.
 A newspaper might show the last published edition with its timestamp.
 A storefront could keep the catalog open while pausing checkout, and a social network could pause posting while serving a feed if it can still enforce access rules.
@@ -630,7 +636,8 @@ Include both in your Challenge evidence index or link to them there.
 ::label[challenge-assumptions-without-changing-the-common-core]
 
 **What changed between your two builds?**
-In the [Challenge project](/project/challenge/#apply-runtime-pressure), repeat the primary pressure from your first tracker (A) on your second (B).
+In the [Challenge project](/project/challenge/#apply-runtime-pressure), you build a second Work Activity Tracker with a smaller-model agent (B) after using a large-model agent for the first (A).
+Repeat your primary pressure on B, using the same change in demand or data volume that you tested on A.
 Keep the workload and procedure the same where practical and explain any differences.
 Test one assumption about B with a correctness or recovery check.
 You can use your engineering session for this.
@@ -665,9 +672,9 @@ If the assigned build is unavailable or cannot run, record the blocker and ask s
 
 ## Summary
 
-The site went down twice because the first repair covered one section while another kept consuming the same quota.
-After a reset, even the faulty pages could work for a while.
-Counting outgoing calls across both sections would have helped distinguish a lasting repair from temporary relief.
+Restoring service gives you a chance to check whether the cause of the failure persists.
+A quota reset can bring a site back online even while it continues to make too many calls.
+Measure the rate of consumption across everyone sharing the quota before declaring the repair complete.
 
 A timeout leaves the outcome uncertain.
 The request may have been lost, or the reply may have gone missing after the change was saved.

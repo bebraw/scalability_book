@@ -1,6 +1,7 @@
 # Where should work happen and state live?
 
-Maya opens the instructions for starting a task, reads them and clicks **Start** in the tracker.
+Maya and her teammates use a shared task tracker to see who’s working on what.
+Maya opens the instructions for starting a task, reads them and clicks **Start**.
 You could prepare the instructions months in advance.
 How far in advance could you prepare the answer to her click?
 
@@ -264,7 +265,7 @@ Client-side rendering costs also varied among the hypermedia implementations.
 In the one-way broadcast stress test, both Datastar and the SPA passed the 2,000-client step.
 At 3,000 clients, both failed the connection-error criterion.
 The SPA kept more connections open, but the interval between messages had already started to exceed the study’s 500 ms threshold.
-Think back to [Chapter 3’s dashboard](/chapters/benchmarking/#which-requests-counted).
+As with a [dashboard that counts only completed requests](/chapters/benchmarking/#which-requests-counted), the choice of metric affects what you can conclude.
 If your readers need timely updates, what would you miss by counting open connections alone?
 
 ### Who builds the first page?
@@ -543,7 +544,7 @@ Ask Maya whether the outcome matches what she expected.
 
 The paper demonstrates the approach through interaction patterns and a Petclinic case study.
 Whether these primitives help coding agents make fewer mistakes is a further question.
-You could compare the same change with string-based and typed bindings, then use [Chapter 3’s evaluation approach](/chapters/benchmarking/#observe-the-agentic-workflow-too) to count accepted changes, retries and review effort.
+You could compare the same change with string-based and typed bindings, then [evaluate the agent’s work](/chapters/benchmarking/#observe-the-agentic-workflow-too) by counting accepted changes and retries and measuring review effort.
 
 ## How do architectural decisions evolve?
 
@@ -625,8 +626,8 @@ What would you measure before choosing between a shorter lifetime, explicit inva
 
 ### Project artifact
 
-Think back to the class discussion of your first tracker (A).
-Which architectural decision would you revisit in your second build (B)?
+In the [course project](/project/challenge/), you build the same Work Activity Tracker first with a large-model agent (A) and then from scratch with a smaller-model agent (B).
+Which architectural decision from the class discussion of A would you revisit in B?
 If an agent suggested it, which alternative did your team consider and why did you accept its suggestion?
 Use the [ownership card](/project/procedures/#ownership-card) to connect the decision to the code, the state it changes and the promise it makes to callers.
 Predict what will happen under pressure and [check the prediction](/project/challenge/#apply-runtime-pressure).
@@ -636,12 +637,11 @@ The Lecture 4 note in the [course diary starter](/diary/) lets you try the [book
 
 ## Summary
 
-You can publish the instructions in advance.
-You can even prepare the **Start** form before Maya opens the tracker.
-Whether she can still claim the task depends on what happens between opening the page and committing the change.
-What Lee sees next depends on which copy answers his request.
+Decide where work can happen, who has authority to accept a change and how soon others must see it.
+You can prepare a task form in advance.
+The service accepting a claim still has to establish whether the task is available when it commits the change.
 
-Use holotypes to identify what each part of an application needs.
+Use application holotypes, or representative kinds of applications, to identify what each part of a site needs.
 Trace a write and the read that follows it before moving work between the browser, edge and server.
 Check the result under the pressure that motivated the move.
 

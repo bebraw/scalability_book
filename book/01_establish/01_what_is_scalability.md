@@ -390,10 +390,11 @@ Before putting the tracker into production, I’d also want to know what happens
 
 ## Project artifact
 
-You’ll build the tracker three times.
+In the [course project](/project/), you’ll build the same Work Activity Tracker three times from scratch.
+You’ll work with one coding agent using a large model (A), one using a smaller model (B) and a group of cooperating agents (C).
 As you move from one implementation to the next, ask what you’ve learned about the behavior worth keeping and which technical decisions you’d like to reconsider.
 
-For the first version of the course project’s Work Activity Tracker (implementation A), make two predictions:
+For implementation A, make two predictions:
 
 1. **Demand or data.** What will become difficult first under a workload change you can repeat in B and C?
 2. **Contributors or change.** Where might a teammate need help to make a change safely?
@@ -411,16 +412,15 @@ See the [Establish brief](/project/establish/#analyze-initial-scalability) and [
 
 ## Summary
 
-Has the tracker scaled well?
-Its feed still opens quickly, but we’d need to check whether readers see the right events and what it costs to serve them.
-The three-week wait for a new state gives us a different question.
-How much of that time went into changing the code, waiting for review or helping customers update their clients?
+To judge whether a system scales, name the goal it must keep meeting, the pressure you expect to grow and the resources available.
+State the range you’ve tested.
+What would count as failure anywhere in that range?
 
 Demand and data give us ways to investigate the running application.
 Contributors and change give us ways to investigate development.
-A decision can affect both, as we saw when storing a separate feed gave the next developer another copy to keep correct.
+A fast activity feed tells us little about why adding a task state took three weeks.
+Trace the work through implementation, review and adoption to find out where that time went.
 
-Start with someone’s goal, vary a pressure over a stated range and look for evidence that could change your mind.
 The [next chapter](/chapters/scalable-development/) asks how to check work when an agent can produce changes faster than you can review them.
 [Benchmarking](/chapters/benchmarking/) takes up the corresponding problem for the application: how do you know your measurement tests what you promised?
 

@@ -206,6 +206,8 @@ Filtering a list that’s already in the browser can save a round trip on every 
 
 Suppose an agent can usually fix a search bug on its second or third attempt.
 Would you let it keep trying after the first failure?
+Its [agent harness](/chapters/scalable-development/#agent-harnesses-and-workspaces) is the software that manages the session, runs permitted tools and returns their results to the model.
+Changing the harness can change what the agent learns from a failure even when you keep the model fixed.
 The book’s comparison in :ref[table:application-agent-workflow-evidence] shows how the questions we asked about a running application carry over to the work of changing it.
 
 | Evidence role         | Web application                                         | Agentic development workflow                               |
@@ -219,8 +221,8 @@ The book’s comparison in :ref[table:application-agent-workflow-evidence] shows
 ::caption[Parallel evidence roles in a running web application and its agentic development workflow.]
 ::label[table:application-agent-workflow-evidence]
 
-Consider [Chapter 2’s calendar export](/chapters/scalable-development/).
-Preserving a title containing a comma is the **task**.
+Suppose a [calendar export](/chapters/scalable-development/) uses commas to separate columns and splits an event title containing a comma across two columns.
+Preserving the full title in one column is the **task**.
 One session starting from the broken revision is a **trial**.
 The third patch passes the agreed checks and the reviewer accepts it.
 That’s one **outcome**.
@@ -515,7 +517,7 @@ When something catches my attention, I ask an agent to investigate the cause.
 A longer history helps here.
 Has the operation been getting slower for weeks, or did the time jump after yesterday’s deployment?
 
-In [Chapter 2](/chapters/scalable-development/#field-note-i-no-longer-write-code) I estimated that the build of this book had become a couple of times faster.
+I [estimated](/chapters/scalable-development/#field-note-i-no-longer-write-code) that the build of this book had become a couple of times faster.
 What I notice as an author is how soon I can see the result of an edit.
 A clean build and a local rebuild can do quite different amounts of work.
 For example, [a local rebuild can reuse preview images](/appendices/observability/#field-note-how-much-of-the-build-could-we-skip) for pages I haven’t changed.
@@ -619,7 +621,8 @@ If you want to compare two workflows, capture the attempts and corrections as th
 
 The [course project](/project/) asks teams to build the same application three times.
 People create work items, change their status and read a feed of those changes.
-The first implementation, A, gives the team a baseline for comparing the later two, B and C.
+The first implementation uses one agent with a large model (A).
+It gives the team a baseline for comparison with one agent using a smaller model (B) and a group of cooperating agents (C).
 
 ### What should a feed read return?
 
@@ -704,9 +707,9 @@ Link the measurements and the conditions you tested from A’s evidence index fo
 
 ## Summary
 
-Would you keep the update that brought the dashboard’s p95 down from 240 ms to 40 ms?
-If the goal was to get more correct replies to customers in under 120 ms, the update failed to earn its place.
-Eighteen of twenty requests met the goal in each run, and two late replies became timeouts.
+A benchmark can support a decision only if it counts the outcomes that matter to that decision.
+A dashboard can report a faster 95th percentile for completed requests simply because the slowest requests timed out.
+Count all attempts when asking what share of users’ requests succeeded on time.
 
 Start with the decision and the smallest improvement that would justify a change.
 Choose a workload that reflects how people use the system.
