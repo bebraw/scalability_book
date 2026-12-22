@@ -34,6 +34,7 @@ const sourceFiles = [
   ".agents/skills/review-change/SKILL.md",
   "specifications/README.md",
   "specifications/application.md",
+  "docs/establish-example.md",
   "docs/adrs/README.md",
   "docs/adrs/template.md",
   "docs/adrs/ADR-001-stack.md",

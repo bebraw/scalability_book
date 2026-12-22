@@ -48,6 +48,9 @@ Teams can use one [tasks.md](../course-tools/project-starter/tasks.md) across th
 The ZIP includes four optional [project skills](../course-tools/project-starter/README.md#use-a-project-skill) for task briefs, decisions, behavior checks, and read-only review.
 Each skill works as plain instructions when the assigned harness cannot discover it.
 The phase evidence index links its representative task to the observed result.
+The [fictional Establish index](../course-tools/project-starter/docs/establish-example.md) shows how one session can cover the task, correction and acceptance decision.
+Use [the two Chapter 2 entries](../book/01_establish/02_scalable_development.md#what-makes-a-good-evidence-entry) to discuss what makes the evidence convincing.
+The rubric is unchanged.
 Each phase comes with the same dependency-free Node HTTP stub and smoke checks.
 Teams may replace these with the application stack and checks they choose in Establish.
 
@@ -167,7 +170,9 @@ Do not publish that private preparation tree to distribute access instructions.
 Before an instructor-supported repeat, retain a fresh configuration snapshot and confirm department access, allocation/cost basis, data policy and support contact in the course environment sheet.
 Use the documented single-agent file-copy preflight; for a fleet, require both workers' matching outputs and coordinator verification, closure and aggregate request accounting.
 Keep actual initial failure and final result, including incomplete responses, missing usage and service errors.
-On service or tool failure, preserve partial work and use local/manual practice until the instructor agrees a replacement; do not silently change models or incur personal spending.
+For a matched experiment, preserve partial work on failure and resume under matching conditions.
+For ordinary spring project work, follow the [outage policy](../specifications/course_environment.md#spring-2027-if-the-department-model-goes-offline).
+A run with a changed model or route cannot stand in for a matched pair.
 
 This configuration has evidence for one bounded label task and tool routing, not for all four public exercises, the complete course projects or the hosted model in the learning companion.
 The course's large/small phase assignments remain run-specific under [the environment publication rule](../specifications/course_environment.md#publication-rule).

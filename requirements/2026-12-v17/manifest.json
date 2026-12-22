@@ -1,0 +1,52 @@
+{
+  "version": "2026-12-v17",
+  "rubric": "2026-12-project-evidence-v6",
+  "checklistSha256": "3881fcd1f1defedb418c0f626e433839143e08ec339ca177efdf1bc242f379ce",
+  "documents": [
+    {
+      "document": "introduction",
+      "file": "specifications/00_introduction.md",
+      "sha256": "4e966c1fe9fe40d26be26230941fa3f652f0ee362b64b1ba7712253ba9e50fd5"
+    },
+    {
+      "document": "common",
+      "file": "specifications/00_common_project.md",
+      "sha256": "1a6943437da17c198def93836631f6a94d797fce83287d229267d904f8099af8"
+    },
+    {
+      "document": "establish",
+      "file": "specifications/01_establish.md",
+      "sha256": "20f1c48989811087672ea0d806fe4a69ee1dff28b377ab1cc3a7f76f9b06d124"
+    },
+    {
+      "document": "challenge",
+      "file": "specifications/02_challenge.md",
+      "sha256": "67b5e94cf4d3c02841a782f391ac3e737492ab5430cd11fd67f23ce8bfe56c2a"
+    },
+    {
+      "document": "compare",
+      "file": "specifications/03_compare.md",
+      "sha256": "791c7ad6c3338462e8c839dd93036d04acaa5383026d88399204e713875aa490"
+    },
+    {
+      "document": "grading",
+      "file": "specifications/grading.md",
+      "sha256": "fcb46c9851c406c28e8f2d9915101bbb6fc2847fda5a38f19c90adbb7e915f7d"
+    },
+    {
+      "document": "procedures",
+      "file": "specifications/project_procedures.md",
+      "sha256": "f452246fffa528f5d57b0c938f2ac738367f0f660ac44718f5e968a7206a0c36"
+    },
+    {
+      "document": "solo",
+      "file": "specifications/solo.md",
+      "sha256": "9a8c89e0c8679b084e7b57822583ff2e43df52cdfe7706cf6f07dae8bb92a007"
+    },
+    {
+      "document": "learning-diary",
+      "file": "specifications/learning_diary.md",
+      "sha256": "a07c179d4f180521698317f49806c642c7819063a750eac994c4eca7b1d1646a"
+    }
+  ]
+}

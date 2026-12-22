@@ -13,6 +13,8 @@ They can finish the evidence index and prepare their presentation without waitin
 Keeping a third exchange would give teams another independent perspective but would take time from the final comparison in the week between Lectures 9 and 10.
 Removing the code submission would prevent staff from checking the exact revision.
 Class access opens at the final evidence deadline.
+From `2026-12-v17`, teams submit frozen C and final evidence together on the day of Lecture 10.
+With no peer review waiting on C, teams can use the Lecture 9 discussion to improve their work before the freeze.
 Private teammate assessment continues, and approved solo students use a supplied reference for their independent assessment.
 
 ## Implementation and verification

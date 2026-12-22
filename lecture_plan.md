@@ -33,14 +33,17 @@ Teams present Establish, Challenge and Compare in four parallel breakout rooms, 
 Use the presentations to start the next build in Lectures 4 and 7 and to recap the course in Lecture 10.
 In Lecture 9, teams discuss decisions across the three builds and revisit the opening word cloud.
 For the Zoom sessions, use the teams’ own evidence and the [breakout timetable](#project-presentations).
-The architecture and fleet chapters are advance reading.
+Point students to the [weekly reading guide](specifications/spring_2027_deadlines.md#weekly-reading-guide).
+Recommend 45–60 minutes for the selected sections and one activity per lecture.
+Ask students to read the architecture and fleet selections before Lectures 4 and 7 respectively.
+They can do the opening reading after Lecture 1.
 The remaining lectures develop the ideas and practices that the teams need for the current project phase.
 The course-plan table describes the associated reading and project work as well as class activity; its evidence is not all produced during the lecture itself.
 
 Before each phase begins, complete the [course environment sheet](specifications/course_environment.md) and confirm supported access, budget, and fallback arrangements.
 Establish uses a large-model single agent, Challenge a small-model single agent, and Compare a declared fleet that may use small models, large models, or a mixture.
 Both single-agent models may be department-hosted; frame size and hosting separately, and keep supplied matched small-model trace analysis and any optional live probe distinct from an optional model-assignment comparison.
-Implementation A is submitted before Lecture 4, B before Lecture 7, and C before Lecture 9.
+Implementation A is submitted before Lecture 4, B before Lecture 7, and C with final evidence by 23:59 on the day of Lecture 10.
 Schedule peer reviews after the Establish and Challenge source freezes.
 A TA inspects the frozen Compare code.
 Teams use the Lecture 9 discussion to prepare for 22 March.
@@ -329,7 +332,8 @@ Negative or unresolved interventions are worth discussing when the baseline, cha
 
 **Monday 15 March 2027**
 
-Confirm that the TA can inspect frozen C.
+Invite teams to bring a result or unresolved question from C.
+There is no hand-in today.
 Teams can finish the scaling experiment and deployment on a separate copy or branch of A, B or C for Lecture 10.
 Ask teams to pair up and compare one decision each would make if it had to maintain the tracker next term.
 Each team can use a result, trace or review finding it already has.

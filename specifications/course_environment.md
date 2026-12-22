@@ -8,6 +8,39 @@ Large and small are relative course assignments; publish the model identities an
 Both models may be hosted by the department, and both may be foundation models.
 Hosting, serving configuration, context, and orchestration are recorded separately from model size.
 
+## Spring 2027: if the department model goes offline
+
+Start with the model assigned in MyCourses.
+If the departmental service goes offline during project work, you may manually switch to a model you already have access to, including one you run locally.
+This is an approved fallback for the outage.
+You don’t need individual permission or a new subscription.
+Keep automatic provider switching off and return to the assigned route once it’s available.
+
+1. **Choose the closest available match.** Aim for similar size and coding capability: large for A, small for B, and the planned model for each role in C.
+   If the closest available model differs or its size is undisclosed, say so.
+   You can still use it.
+   Keep one agent at a time across the team in A and B, and preserve C’s declared handoffs and checks.
+2. **Check the route before sending work.** Keep the same tool permissions, budget and data restrictions.
+   Use only services permitted by Aalto for the material involved.
+   Personal access alone does not grant permission to upload student work. [Aalto AI services](https://www.aalto.fi/en/services/ai-services)
+   Keep credentials, private records and other teams’ submissions out of the fallback session.
+3. **Record the switch once** under **Setup and provenance** in the existing evidence index.
+   Give the outage period, assigned and actual model, version if known, local or hosted route, affected tasks or fleet roles, and why you chose that match.
+   Link the usual usage and cost record, including failed attempts.
+   Mark unknowns and explain how the switch limits your comparison.
+
+**Example (fictional):** “B, 8 February, 14:10–14:45 Helsinki time.
+The department gateway stopped responding for Small-A.
+We used Local-B v2 on a team laptop for the feed filter, then returned to Small-A.
+Both support the same coding tools.
+Local-B’s size is unknown.
+See session 4 for time and tokens, including the failed request.
+We can’t attribute the shorter wait to the model alone because the hardware changed too.”
+
+**No alternative access?** Continue by hand where possible and record that work as usual.
+If required agent work or a deadline is at risk, contact staff privately in MyCourses for a course-provided route or an extension.
+Nobody needs to buy access, share an account or supply their own hardware.
+
 ## November 2026 pilot: model assignments and setup
 
 **Model assignments confirmed 16 November 2026.**
@@ -89,7 +122,7 @@ State the actual submission route separately from note-taking tools and the assi
 | Assessment     | Published rubric version, feedback timing, group and individual score breakdowns, lectures with diary entries, project minimum, total and passing-status calculation, and correction history. |
 
 Set up cross-team reviews for Establish and Challenge only.
-In Compare, give the TA access to the frozen code and open class browsing at the final evidence deadline.
+In Compare, collect frozen code and final evidence in one team assignment, give the TA access and open class browsing at the deadline.
 Keep the class browsing index focused on technical submissions.
 Give teaching staff access to the private records needed for assessment and each student access to their own results.
 Publish the live and remote participation paths and the completion and correction arrangements for [mandatory individual work](grading.md#mandatory-individual-work).

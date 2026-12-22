@@ -18,7 +18,7 @@ Each phase opens with a question and identifies the work to link from its eviden
 Use the [project procedures](project_procedures.md) for shared sessions, setup, measurement, reuse, submission and independent review.
 Keep the [pressure test explanation](project_procedures.md#explain-your-pressure-test) with each phase’s measurements.
 Include [peer reviews](project_procedures.md#review-another-team-s-application) in Establish and Challenge.
-In Compare, a TA inspects frozen C while teams analyze their own fleet run and finish the experiment and deployment.
+In Compare, teams submit frozen C and final evidence together for TA inspection.
 The supplied matched traces are optional.
 Teams choosing to run their own comparisons or import a trace can use the [optional experiments](project_procedures.md#optional-compare-experiments).
 Each team rotates responsibilities in its [engineering sessions](project_procedures.md#shared-engineering-sessions).

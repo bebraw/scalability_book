@@ -55,7 +55,8 @@ Everyone must be able to explain and change the code they accept from an agent.
 
 One teammate submits the **frozen source** and **final evidence** with everyone’s approval.
 In Establish and Challenge, also submit a **peer review** of another team’s build.
-In Compare, a TA examines your submitted code.
+In Compare, submit the source and final evidence together in one hand-in.
+A TA examines your submitted code.
 Keep one [evidence index](project_procedures.md#submit-one-evidence-bundle-per-phase) per phase.
 Link a result once, even when it answers several questions.
 

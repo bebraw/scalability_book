@@ -199,8 +199,8 @@ Use the same procedure across implementations. [Worked example in Chapter 3](/ch
 1. **At source freeze:** identify your group, phase and frozen revision in the index. Keep the starter headings.
    Link your results in any readable format and mark gaps.
    Freeze the [source archive](#package-the-source), setup and initial evidence.
-   For Compare, submit C for TA inspection and link A and B.
-2. **By the final evidence deadline:** add later results.
+   In Compare, submit C for TA inspection together with the final evidence in step 2. Link A and B.
+2. **By the final evidence deadline:** complete the index with your results.
    For Establish and Challenge, link the review you gave, the one you received and your response.
 3. **Individually:** submit your private portfolio separately. [Submission stages](00_introduction.md#submit-each-phase-in-stages)
 

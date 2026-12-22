@@ -4,9 +4,11 @@
 
 **Given what happened across your three builds, which architecture and development workflow would you choose?**
 Build a fresh version of your [Work Activity Tracker](00_common_project.md) with an agent fleet.
-**Before Lecture 9**, submit C’s frozen source, setup instructions, runnable checks and initial evidence so a TA can inspect your code.
-**For Lecture 10**, present your recommendation and submit the final comparison, scaling experiment and deployment results by the evidence deadline.
-You can finish the experiment and deployment in the week between these lectures.
+**Lecture 9** is a work-in-progress discussion.
+Bring a result or an open question.
+Nothing is due.
+**Lecture 10:** Present your recommendation, then submit C’s frozen source, setup instructions, runnable checks and final evidence together for TA inspection.
+For spring 2027, the [team deadline](/project/deadlines/) is **22 March at 23\:59 Helsinki time**.
 Your team does not review another team’s build or submit a review response in Compare.
 
 ## What to do and submit
@@ -19,6 +21,7 @@ Link the frozen A and B records so reviewers can follow the comparison.
 ::label[what-counts-as-a-fleet]
 
 Start C afresh in the starter’s `projects/03-compare/` directory under the [transfer policy](project_procedures.md#start-each-implementation-fresh).
+If you [change stacks](00_common_project.md#where-your-design-can-differ), record what you hope to learn and account for the switch when comparing B and C.
 Start with two independent agent runs in sequence.
 For example, the first agent implements a transition and hands the revision and expected behavior to the second.
 The second agent checks it through the running application and reports what it observed.
@@ -88,7 +91,11 @@ Predict the effect of the change and a failure it could introduce, then have ano
 
 ### Validate one realistic deployment
 
-Deploy the selected post-experiment revision outside your development process in an instructor-approved environment.
+Your team chooses the host.
+You don’t need instructor approval or a paid plan.
+The department does not provide hosting.
+Choose a service that supports your storage needs and permits the shared workload.
+Deploy the selected post-experiment revision outside your development process using synthetic data.
 Rerun the [shared baseline](project_procedures.md#shared-baseline-workload).
 Record the configuration, operational steps, differences from the local run, the first observed limit and what remains uncertain.
 
@@ -103,7 +110,7 @@ In one decision narrative, state your constraints, choose an architecture and wo
 Distinguish observations, inferences and proposals.
 Identify who would operate and correct the system and the next signal or measurement that would change your choice.
 
-## After the source freeze
+## Before you submit
 
 Check that a reviewer can run C, follow one fleet correction, compare B and C, reproduce your scaling experiment and find the deployed results and final decision.
 **For Lecture 10**, use the discussion in Lecture 9 to refine your recommendation.

@@ -22,6 +22,9 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 
 ## Before the first lecture
 
+Work through the [MyCourses setup checklist](spring-2027-mycourses.md) in order.
+Rehearse Establish before copying the activities.
+
 - **Fri 11 Dec 2026.** Agree who handles group formation, technical support and grading.
   Schedule all four TAs for the Zoom sessions on 1 February, 1 March and 22 March.
   Prepare the Establish group assignment and private portfolio assignment. [Spring 2027 MyCourses workspace](https://mycourses.aalto.fi/course/view.php?id=50783)
@@ -42,6 +45,9 @@ This keeps assessed copies in Aalto's own course workspace. [Submission decision
 - **Fri 8 Jan 2027.** Publish the teaching calendar, submission links and remote participation arrangements.
   Identify Lectures 4 and 7 as online and post the Zoom joining details in MyCourses.
   Test the approved Establish model, access, cost policy and fallback.
+  Link the [weekly reading guide](https://scalableweb.dev/project/deadlines/#weekly-reading-guide) from MyCourses.
+  Allow about 45–60 minutes per lecture for reading and practice.
+  No time log or extra hand-in is needed.
   Starting from the student view of MyCourses, find the first reading, optional practice, required project evidence and next deadline.
   Walk through the first lecture using those links. [Course environment sheet](../specifications/course_environment.md) · [First-lecture preparation](course-system.md#prepare-the-first-lecture)
 
@@ -76,8 +82,8 @@ Each team chooses its primary language and framework family in Establish and nor
 Teams start each implementation from fresh source.
 A team can earn full credit with the same stack throughout. [Technical freedom](../specifications/00_common_project.md#where-your-design-can-differ) · [Fresh-build rules](../specifications/project_procedures.md#start-each-implementation-fresh)
 
-A team with a specific learning question can propose a stack change to the instructor before starting the affected build.
-If approved, record the question in the existing decision log and keep the acceptance scenarios and shared workload comparable.
+Teams can change stacks between builds without instructor approval.
+Ask them to record their learning question in the existing decision log and keep the acceptance scenarios and shared workload the same.
 For example, if B takes longer to build after a framework switch, both learning the framework and working with the smaller model could explain the extra time.
 Discuss those possibilities in the final comparison. [Challenge starting conditions](../specifications/02_challenge.md#starting-conditions)
 
@@ -94,8 +100,8 @@ Discuss those possibilities in the final comparison. [Challenge starting conditi
 | 22 Feb · Assessment week | No lecture.                                                                                                  | Teams can submit B early if they wish.                                                                                      |
 | 1 Mar · 7                | On **Zoom**, teams present an A–B difference and reflect with the TAs, then the lecturer introduces Compare. | Teams begin fresh build C with the approved fleet and carry out their assigned review of B.                                 |
 | 8 Mar · 8                | Discuss a team's scaling experiment and agree what to measure next.                                          | Teams test an intervention, deploy the selected revision and rerun the workload.                                            |
-| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                | Teams freeze C by 09:00 and can finish the experiment and deployment on a separate revision that week.                      |
-| 22 Mar · 10              | Teams present Compare on Zoom and reflect with the TAs before the lecturer recaps the course.                | Teams submit final technical evidence by 23:59 on 22 March and students submit private portfolios by 23:59 on 24 March.     |
+| 15 Mar · 9               | Compare decisions in small groups and discuss two contrasting cases together.                                | Teams discuss work in progress and choose a final check without submitting anything.                                        |
+| 22 Mar · 10              | Teams present Compare on Zoom and reflect with the TAs before the lecturer recaps the course.                | Frozen C and final evidence are due together by 23:59 on 22 March and private portfolios by 23:59 on 24 March.              |
 
 Keep the assessment week free of course deadlines.
 
@@ -118,9 +124,9 @@ In week one, help teams run the [first Establish session](../specifications/01_e
 In Compare, use two independent agent runs in sequence and help teams check the handoff.
 For the Zoom presentations, teams can share their running application or a result from their existing evidence index.
 
-Compare has the largest project allocation at **39 hours per student**, with two weeks from the start of build C on **1 March** to its source freeze on **15 March**.
+Compare has the largest project allocation at **39 hours per student**, with three weeks from the start of build C on **1 March** to the combined hand-in on **22 March**.
 Rehearse the fleet handoff before the **1 March** briefing.
-By **19 February**, prepare the matched traces and test one simple deployment route for teams to use in March.
+By **19 February**, prepare the matched traces and check the free-tier examples in the [hosting guide](hosting-the-tracker.md).
 Check that students can use a compact run log to explain a fleet failure and can analyze the supplied traces with the published instructions. [Course workload](../course_plan.md#workload) · [Compare brief](../specifications/03_compare.md#what-to-do-and-submit)
 
 During Lecture 9, ask “What is scalability to you?” a second time and collect the new word cloud before revealing January's.
@@ -136,7 +142,9 @@ Aalto's sixth learning outcome calls for practical experience designing, buildin
 The fifth asks students to evaluate scalability.
 One deployment can serve both outcomes when students use it to test whether a conclusion from their development environment still holds. [Aalto course learning outcomes](https://www.aalto.fi/en/open-university-course-list/designing-and-building-scalable-web-applications-d)
 
-**First-run proposal.** Give teams one supported route, such as a course-provided VM on which they can start their application as a service.
+Teams choose their own host without instructor approval.
+The department provides no hosting.
+A free service such as Render with a suitable database is sufficient if it supports the application and permits the shared workload.
 Each team chooses A, B or C, deploys the revision from its scaling experiment, reruns the shared baseline workload and explains one observed difference or limit.
 Use the existing evidence index for the steps and results.
 Local run evidence is sufficient for the operational requirement in Establish and Challenge.
@@ -162,9 +170,11 @@ Teams choose a decision from their own ADRs to investigate.
 Once the review window closes, staff open the technical work for class browsing.
 The team links its response and final evidence to the frozen submission in MyCourses.
 
-For Compare, keep the 15 March source assignment in MyCourses and give the assigned TA access to the frozen revision, setup, checks and initial evidence.
+For Compare, create one MyCourses group assignment due **22 March at 23:59 Helsinki time**.
+Leave 15 March free of deadlines.
+Give the assigned TA access to the frozen revision, setup, checks and completed evidence index. Count a late submission once.
 Do not create a peer-review assignment, response requirement or late deduction for a review.
-Teams link final evidence to the frozen revision by 22 March.
+Teams link the baseline, experiment and deployment revisions in their index.
 Open class browsing after that deadline.
 
 Each student submits diary selections, participation evidence and an authorship note privately each phase. [Submission stages and class access](../specifications/00_introduction.md#submit-each-phase-in-stages)

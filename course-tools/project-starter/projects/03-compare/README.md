@@ -50,5 +50,6 @@ Maintain [architecture.md](architecture.md) as the explanation of this implement
 The [optional course benchmark runner](/downloads/project/benchmark-runner.zip) supplies generic scheduling; you still implement the adapter that exercises your real application and persistence path.
 
 At phase freeze, identify the full submitted commit and retain readable snapshots of the shared specification and relevant decision history with your evidence.
-Submit the frozen code for TA inspection, then add final evidence without rewriting the original source or results.
+Submit frozen C and final evidence together for TA inspection.
+Keep the baseline and experiment revisions identifiable.
 Keep private individual work outside this technical bundle.

@@ -36,6 +36,7 @@ function disclosures(root: HTMLElement) {
 
 type EventDate = {
   cell: HTMLTableCellElement;
+  combinedCell?: HTMLTableCellElement;
   label: string;
   day: string;
   start: string;
@@ -59,10 +60,22 @@ function readDates(table: HTMLTableElement, year: string) {
       const number = months.indexOf(month!) + 1;
       if (!number) return;
       const prefix = `${year}-${String(number).padStart(2, "0")}-${date!.padStart(2, "0")}T`;
+      const label = row.cells[0]!.textContent.trim();
+      // Only source and evidence form a single hand-in when due together.
+      const source = events.find(
+        (event) =>
+          event.label === "Team · Frozen source" &&
+          event.start === prefix + start,
+      );
+      if (source && label === "Team · Final evidence") {
+        source.label = "Team · Frozen source and final evidence";
+        source.combinedCell = cell;
+        continue;
+      }
       events.push({
         cell,
         day: day!,
-        label: row.cells[0]!.textContent.trim(),
+        label,
         start: prefix + start,
         end: prefix + (end ?? start),
         time: end ? `${start}–${end}` : start!,
@@ -150,6 +163,11 @@ function schedule(table: HTMLTableElement, year: string) {
       weekday.className = "schedule-full";
       weekday.textContent = event.day.slice(0, 4);
       target.replaceChildren(weekday, event.day.slice(4) + ", ", event.time);
+      event.combinedCell?.replaceChildren(
+        weekday.cloneNode(true),
+        event.day.slice(4) + ", ",
+        event.time,
+      );
       item.append(time, text);
       day.append(item);
       return { ...event, header, item, phase: heading.textContent };
@@ -173,7 +191,8 @@ function schedule(table: HTMLTableElement, year: string) {
     const first = pending.sort((a, b) => a.start.localeCompare(b.start))[0];
     const next = pending.filter((event) => event.start === first?.start);
     for (const event of entries) {
-      for (const el of [event.item, event.cell]) {
+      for (const el of [event.item, event.cell, event.combinedCell]) {
+        if (!el) continue;
         el.classList.toggle("schedule-past", !pending.includes(event));
         el.classList.toggle("schedule-next", next.includes(event));
       }

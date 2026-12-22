@@ -19,7 +19,8 @@ Students identify exceptions beside a particular section or artifact when its au
 This lets a grader distinguish who drafted a claim from who checked it against evidence. [Authorship convention and examples](../../../specifications/project_procedures.md#authorship)
 
 Teams can replace the Node stub, dependencies and tests when choosing their stack in Establish.
-The existing rules for comparing fresh builds apply to later stack changes. [Common project contract](../../../specifications/00_common_project.md#where-your-design-can-differ)
+From `2026-12-v18`, teams can change stacks between builds without instructor approval.
+The existing decision log captures their learning question, and the comparison explains which differences the switch might account for. [Common project contract](../../../specifications/00_common_project.md#where-your-design-can-differ)
 
 ## Alternatives and consequences
 

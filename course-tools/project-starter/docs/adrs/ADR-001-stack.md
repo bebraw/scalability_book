@@ -12,4 +12,5 @@ What result would make us reconsider?_
 Link the evidence as you go, including how the agent handled the stack.
 In B and C, append what you kept or changed and why.
 Preserve the earlier reasoning.
-Get instructor approval before changing the stack between phases and explain how a change affects your comparison.
+You can switch stacks without instructor approval.
+If you switch, record what you hope to learn here and explain how the change affects your comparison.

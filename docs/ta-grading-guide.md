@@ -1,6 +1,9 @@
 # TA grading guide · Spring 2027
 
 Use the [course rubric](../specifications/grading.md) and [late policy](../specifications/spring_2027_deadlines.md#late-submissions) for decisions.
+Treat a documented [spring outage fallback](../specifications/course_environment.md#spring-2027-if-the-department-model-goes-offline) as an approved route, even when the closest available model differs in size or capability.
+Check the affected work, phase rules and limits on the comparison in the existing evidence.
+No separate approval or report is needed.
 This is a blank setup template.
 Keep student work, scores and feedback in MyCourses.
 
@@ -104,7 +107,9 @@ A formula can treat a blank as zero.
 
 For each late hand-in, use the effective deadline including approved extensions.
 Deduct two points per started 24 hours.
-Combine the team deductions (source, final evidence and, in A and B only, peer review) and the student’s portfolio deduction, capped at six per phase.
+In A and B, count source, peer review and final evidence separately.
+In C, count the combined source and final evidence once.
+Combine the team deductions and the student’s portfolio deduction, capped at six per phase. [MyCourses setup checklist](spring-2027-mycourses.md)
 Apply the project minimum to the raw mark.
 
 ### Calculation templates for the standard 120-point route
@@ -146,6 +151,7 @@ Check the student view for privacy and confirm the group mark reaches every inte
 | 100 points, six entries                                                                                      | Fail; diary minimum                                                 |
 | 90 points, nine entries, B scored 9                                                                          | Fail; project minimum                                               |
 | A scored 10, its team review was 26 hours late and the student’s portfolio was three hours late              | A still meets its minimum; deduct six course points for that phase. |
+| C source and final evidence submitted together one hour late, portfolio on time                              | Deduct two points per teammate for one late hand-in.                |
 | All minima met, 107 then 108 points                                                                          | Provisional grades 4 then 5; review both before release             |
 | Mark missing, extension unresolved or individual minimum or denominator adjusted                             | Hold for instructor review.                                         |
 

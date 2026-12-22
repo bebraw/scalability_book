@@ -654,8 +654,50 @@ The [project harness requirements](/project/procedures/#set-up-a-reproducible-bu
 
 In [shared engineering sessions](/project/procedures/#shared-engineering-sessions), predict behavior and rotate responsibilities.
 For your [first agent-assisted change](/project/establish/#establish-the-evidence-baseline), which check convinced you to accept the change or ask for a correction?
-Record the check and your decision in the AI-use log.
-Link the log from A’s evidence index for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+Use **Effort and representative task** in A’s evidence index for both the session and the agent-assisted change.
+If you already recorded the work elsewhere, link it there once for the [team hand-in](/project/deadlines/#what-goes-in-each-hand-in).
+
+### What makes a good evidence entry?
+
+Imagine that starting a work item should also add one event to its history.
+What would convince you that the two changes belong together?
+
+These fictional entries describe the same session.
+Both point to the same brief, starting revision, model settings, usage and test output in the team’s index.
+
+**Good**
+
+> Jo and Mia expected both writes to roll back.
+> Lee thought the item might stay active.
+> Jo asked the agent to implement Start.
+> Lee noticed its test covered only a successful start.
+> Mia forced the event insert to fail.
+> The item was active with no start event.
+> Jo put both writes in one transaction.
+> Mia repeated the check and found the item still initial, with no start event.
+> We accepted the fix for this failure.
+
+**Excellent**
+
+> Jo and Mia expected rollback.
+> Lee spotted two commits in the agent’s Start handler and predicted the first would survive an event failure.
+> Mia forced that failure on item 17. A fresh read showed **active, zero start events**.
+> Jo moved the commit after both writes.
+> With the same fixture and fault, Mia now read **initial, zero start events**.
+> With the fault off, she read **active, one start event**.
+> We accepted the fix.
+> A handler that rejected every start would have passed the rollback check alone.
+> We haven’t tested two simultaneous starts.
+
+The good entry lets a reviewer follow the failure, correction and decision.
+The excellent entry explains why the first check could have misled the team and how the successful start rules out that explanation.
+It also tells you where the evidence stops.
+What could pass your check while still being wrong?
+
+The [rubric](/project/grading/#development-workflow) rewards a traceable decision.
+Both entries can earn full workflow credit with their supporting records.
+Use the evidence you have, including failed checks.
+For a complete example, open `docs/establish-example.md` in the [project starter](/downloads/project/project-starter.zip).
 
 ## Summary
 

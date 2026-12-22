@@ -4,6 +4,7 @@ Use the guides below for current behavior and operating instructions.
 The [architecture map](../ARCHITECTURE.md) identifies runtime and state owners; [student specifications](../specifications/README.md) own course requirements.
 
 For CS-E4770 in spring 2027, use the [course delivery plan](spring-2027-course-plan.md) for the teaching calendar, staff rehearsals, grading preparation and MyCourses hand-ins.
+Use the [MyCourses setup checklist](spring-2027-mycourses.md) to configure and rehearse the assignments in order.
 
 ## Current guides
 

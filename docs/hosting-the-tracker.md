@@ -1,12 +1,19 @@
 # Hosting the tracker
 
-Before signing up, confirm that your instructor approves the environment and that it supports your tracker’s storage.
+Your team chooses the host.
+A free service is fine, and you don’t need instructor approval for spring 2027.
+The department does not provide hosting.
+Before signing up, check the current plan limits, whether the provider permits your benchmark and how the tracker will keep its data across restarts.
 A local SQLite file needs a persistent volume that survives replacement of the application instance.
 If you already have a suitable host, go straight to the [Compare deployment instructions](/project/compare/#validate-one-realistic-deployment).
 
 ::label[p-if-this-is-your-first-time-putting-a-19ezt8]
 
 ## Choose a host
+
+Start with the storage your tracker already uses.
+The services below are examples.
+If the free tier cannot run your workload, check alternatives or ask your TA for help before spending money.
 
 - **Render and Neon** suit a tracker that runs a web server and already uses PostgreSQL.
   Render runs the application and gives it a URL.

@@ -1,0 +1,164 @@
+# CS-E4770 · Spring 2027 MyCourses setup checklist
+
+Open [CS-E4770 in MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).
+Set up Establish first.
+Rehearse with fictional submissions in a test workspace before copying the activities.
+Use the [student deadlines](../specifications/spring_2027_deadlines.md) and [rubric](../specifications/grading.md) if a copied setting differs.
+All times below are **Helsinki time**.
+Activity names are suggestions.
+
+## 1. Prepare the course page
+
+- [ ] Confirm the syllabus contains the assessment criteria, late rule, extension route and completion policy.
+      The [delivery plan](spring-2027-course-plan.md#before-the-first-lecture) set 21 December as the publication target.
+- [ ] Name the responsible teacher, the TA for each team and the staff contacts for matching, technical problems and private extension requests.
+      Publish the class forum and the remote participation option.
+- [ ] Decide and publish the final cutoff for late work, how staff accept late frozen archives and when corrections can be assessed.
+      The six-point deduction cap does not set a cutoff.
+- [ ] Confirm permission for assigned reviewers and the enrolled class to see technical work, including reports and responses.
+      Explain who sees what and when before collecting it.
+      Where permission is missing, keep the work private and arrange a staff reference or alternative review with course staff. [Aalto Assignment guidance](https://www.aalto.fi/en/services/mycourses-assignment-activity)
+- [ ] Add **Start here**, **01 Establish**, **02 Challenge** and **03 Compare**.
+      In Start here link the [project](https://scalableweb.dev/project/), [weekly reading guide](https://scalableweb.dev/project/deadlines/#weekly-reading-guide), [deadlines](https://scalableweb.dev/project/deadlines/), [grading](https://scalableweb.dev/project/grading/), [starter ZIP](https://scalableweb.dev/downloads/project/project-starter.zip) and [optional diary tools](https://scalableweb.dev/diary/).
+- [ ] By **8 January**, test the [first session](../specifications/01_establish.md#your-first-session-with-a-coding-agent) with student access.
+      Publish the [run configuration](../specifications/course_environment.md#publication-rule), cost policy, fallback and support contact.
+      Repeat before B and C.
+- [ ] Post the [spring outage policy](../specifications/course_environment.md#spring-2027-if-the-department-model-goes-offline) with each model assignment.
+      Identify permitted data and services, a no-cost route for blocked students and who handles extensions.
+      Rehearse a failed request and a documented manual switch with a disposable task.
+
+## 2. Create groups before enabling group submissions
+
+- [ ] In **Participants → Groups → Auto-create groups**, use `Team #`, 20 groups and **No allocation** for 60 students.
+      Add all to a new **Project teams** grouping.
+      Keep Sisu groups intact. [Aalto group instructions](https://www.aalto.fi/en/services/mycourses-groups-and-groupings)
+- [ ] Add **Group choice** with only Project teams, one choice per student and three places per team.
+      Open optional sign-up **5–8 January**.
+      Offer private matching and help people meet on **11 January**.
+- [ ] By **15 January**, place remaining students and publish memberships and TA contacts.
+      Allow corrections through **18 January**.
+      Check each student belongs to exactly one project team.
+      Handle [approved solo arrangements](../specifications/solo.md) separately.
+      Keep the same teams across phases and retain membership at each freeze.
+- [ ] Assign five teams per TA at full enrollment.
+      Schedule one meeting per team per phase.
+      Post Zoom links, four rooms and speaking order for **1 February, 1 March and 22 March, 10:15–12:00**.
+      Allow six minutes to present and four for questions per team.
+
+## 3. Build Establish
+
+Create separate Assignments for team work and individual work.
+Check **Group submission settings** and the grouping before enabling each team activity.
+Aalto warns these settings can become locked. [Assignment settings](https://www.aalto.fi/en/services/mycourses-assignment-activity)
+
+| Suggested activity    | Due         | Who submits  | Grade              |
+| --------------------- | ----------- | ------------ | ------------------ |
+| A · Frozen source     | 1 Feb 09:00 | One teammate | No separate mark   |
+| A · Peer review       | 4 Feb 23:59 | One teammate | No separate mark   |
+| A · Final evidence    | 8 Feb 23:59 | One teammate | A, 30 points       |
+| A · Private portfolio | 8 Feb 23:59 | Each student | L1–L3 individually |
+
+- [ ] **Team Assignments:** select group submission and **Project teams**.
+      Require membership.
+      One teammate submits with the team’s agreement; disable any requirement for every member to click Submit.
+      Check file types, file count and size with the rehearsal ZIP.
+- [ ] **Frozen source:** request the [source ZIP](../specifications/project_procedures.md#package-the-source), full commit, setup, runnable checks and initial evidence index. Set the normal cut-off to the freeze time and use staff-managed exceptions for late submissions.
+      A due date alone can leave files editable.
+      Preserve the submitted copy, timestamp, team, byte size and SHA-256 in approved storage before releasing a copy.
+- [ ] **Peer review:** collect one timestamped [short review](../specifications/project_procedures.md#review-another-teams-application) per team.
+      Reviewers choose one of their own architecture decisions and compare it with the assigned build.
+      A trial change is optional.
+- [ ] **Final evidence:** collect the completed index linking the frozen revision, review given, review received and response.
+      Use **Grade → Points → 30 → Rubric** with the [eight scoring rows](ta-grading-guide.md#team-project--mark-once-per-team) starting at zero.
+      Retain the original archive.
+- [ ] **Private portfolio:** use an individual Assignment with group submission off.
+      Accept text with lecture numbers, selected diary passages, participation evidence and an authorship note.
+      Keep the rest of the diary private.
+      Record points in the lecture items only. [Portfolio instructions](../specifications/learning_diary.md#how-do-i-submit-my-entries)
+- [ ] Put the published portfolio name and direct link in the distributed diary’s **Start here**, **Establish Overview** and **04-Portfolio**.
+      Repeat for B and C.
+      Test the links through Aalto sign-in.
+
+## 4. Arrange access for the technical review
+
+- [ ] Assign one outgoing and one incoming review per team.
+      For 20 teams, Team 1 reviews Team 2 and so on, with Team 20 reviewing Team 1. Keep this assignment list in MyCourses.
+- [ ] Keep Assignment originals private.
+      For a simple staff-mediated exchange, use a restricted MyCourses resource for each reviewing team’s copy and return its submitted report privately to the authors.
+      Verify actual file access from each role.
+      A hidden link alone provides no access control.
+- [ ] Assign a TA to handle missing archives or reports.
+      Supply another frozen build or adjust the reviewer’s deadline.
+      Give authors time to respond to late feedback.
+- [ ] After the review deadline, release the permitted technical index to enrolled students.
+      Include source, setup, checks, evidence and, when available, reviews and responses.
+      Check that reviewers can reopen A for Lecture 6. Keep grades, portfolios and confidential assessments private throughout.
+
+## 5. Set up Grades
+
+Use the [gradebook formulas and rehearsal cases](ta-grading-guide.md#mycourses-gradebook-setup).
+Keep marks hidden until reviewed. [Aalto grading guidance](https://www.aalto.fi/en/services/mycourses-grading)
+
+- [ ] Use **A, B, C** once each out of 30. Create **L1–L10** out of 3: one participation point and two independent writing points.
+      Set **D1–D10** to 1 only when that lecture earns a writing point, otherwise 0. Exclude these flags from points.
+- [ ] Enter **PA, PB, PC** per student: two points per started 24 hours late per hand-in, capped at six per phase.
+      Use approved deadlines.
+      Team lateness affects teammates; a late portfolio affects its author.
+      Subtract each phase deduction once.
+- [ ] Check all three minima: each raw project ≥10/30, seven distinct qualifying lectures, and at least 60/120 after deductions on the standard route.
+      Keep unmarked work and individual adjustments pending.
+      Exclude helper items from totals.
+- [ ] Keep a separate confirmed grade for release.
+      Apply [grade confirmation](ta-grading-guide.md#grade-confirmation) privately, including boundary review.
+      Verify the responsible teacher’s route to Sisu and [record retention](course-system.md#student-records-at-aalto).
+
+## 6. Rehearse before copying
+
+Use three fictional teams and test accounts with student permissions.
+Use short test deadlines.
+Keep personal data and grades out of this checklist.
+
+- [ ] **Birch** submits A.
+      A teammate sees the same submission.
+      After cutoff neither can replace it.
+      Test a late exception without changing the original or opening submissions for everyone.
+- [ ] **Pine** downloads Birch’s exact ZIP.
+      Match its SHA-256, return a report and confirm Birch can read it. **Ash** cannot open either file by direct URL during review.
+- [ ] After release, Ash can browse the permitted technical work.
+      Birch adds a response and final evidence.
+      Verify the original archive still matches.
+      Check an unenrolled visitor cannot access the index.
+- [ ] Starting signed out, follow the diary link, submit a private portfolio and read returned feedback.
+      A teammate and both other teams must be denied access to the portfolio, individual comments and marks.
+- [ ] Give two teammates the same project mark and different lecture marks.
+      Check each breakdown.
+      Test 59 versus 60 points, six versus seven qualifying lectures, and a 9/30 project despite a passing total.
+      Try an extension and a capped deduction.
+- [ ] Time one team assessment and three portfolios including setup and feedback.
+      Confirm four TAs can meet the [feedback targets](spring-2027-course-plan.md#hand-ins-and-staff-feedback-targets).
+      Resolve any access, preservation or scoring failures before opening activities.
+
+## 7. Copy for Challenge and simplify Compare
+
+| Activity          | Challenge           | Compare                      |
+| ----------------- | ------------------- | ---------------------------- |
+| Frozen source     | 1 Mar 09:00         | Included with final evidence |
+| Peer review       | 4 Mar 23:59         | None                         |
+| Final evidence    | 8 Mar 23:59         | 22 Mar 23:59                 |
+| Private portfolio | 8 Mar 23:59 · L4–L6 | 24 Mar 23:59 · L7–L10        |
+
+- [ ] **Challenge:** copy A’s four activities.
+      Replace dates, brief, rubric rows, grade ID, portfolio link and review allocations.
+      Check that restrictions and attachments point to B.
+- [ ] **Compare:** copy only the graded team and private portfolio activities. **15 March is a discussion with no hand-in.** On 22 March collect frozen C, setup, checks and final index together, including A/B references, experiment and deployment.
+      Link the [optional hosting guide](https://scalableweb.dev/appendices/hosting/).
+      Teams choose their own host and may use a free tier.
+      Give the TA access.
+      Release permitted technical work after the deadline.
+      Test a one-hour delay: two points per teammate for the single hand-in.
+- [ ] In the Compare portfolio collect the [confidential final assessment](../specifications/grading.md#final-self--and-peer-assessment) once after Lecture 10, even if the student skips that reflection.
+      It earns no points.
+      A missing assessment leaves only its author’s grade pending until completion.
+- [ ] Check the student calendar, links, submission confirmations and access in every phase.
+      Expect **four, four and two hand-ins** respectively.
+      Publish the [Compare presentation guidance](spring-2027-course-plan.md#compare-presentation-guidance-for-students) and confirm no duplicate grade items or deadlines.

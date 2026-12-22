@@ -28,9 +28,12 @@ Update this guide as each decision is implemented.
 Start the demonstration on the actual course Moodle page.
 Show the contact route for Juho and the TAs and where students can find the links for this run.
 For spring 2027 at Aalto, show students how to join a project group or request help in MyCourses, where one teammate submits the project and where each student submits their private portfolio.
-The run plan gives the proposed advance sign-up and first-week allocation dates. [Spring 2027 course delivery plan](spring-2027-course-plan.md#forming-project-groups) · [MyCourses decision and rehearsal](adrs/accepted/ADR-070-use-mycourses-for-aalto-submissions.md)
+The run plan gives the proposed advance sign-up and first-week allocation dates. [Spring 2027 course delivery plan](spring-2027-course-plan.md#forming-project-groups) · [MyCourses setup and rehearsal](spring-2027-mycourses.md)
 Open the [spring deliverables and deadlines](../specifications/spring_2027_deadlines.md) and show one team hand-in, the private portfolio deadline and where students can find the late-submission rule.
 The Markdown table supplies both the default table and the optional timeline.
+Keep date cells free of annotations.
+When **Team · Frozen source** and **Team · Final evidence** share a deadline in a phase, the timeline combines them into one hand-in.
+A private portfolio always stays separate.
 Keep one phase per column and use `Mon 1 Feb, 09:00` for hand-ins or a linked `Mon 1 Feb, 10:15–12:00` for live sessions.
 The page uses Helsinki time to highlight the next event and mute past dates.
 It shows the shared schedule only; check MyCourses for submissions and individual extensions.
@@ -264,7 +267,7 @@ The public grading page publishes the standard group criteria; staff agree any e
 The [October to December 2026 pilot review pack](solo-pilot-2026/README.md) provides a draft study agreement, dated milestones, independent lecture activities and an instructor preparation checklist for a pre-course solo run.
 Complete its operational choices and retain the agreed arrangement privately before using it with a student.
 
-New runs use requirements `2026-12-v16` and rubric `2026-12-project-evidence-v6`.
+New runs use requirements `2026-12-v19` and rubric `2026-12-project-evidence-v6`.
 Historical runs keep their pinned requirements and rubric; do not rewrite them to enable this route.
 The [solo project guide](../specifications/solo.md) collects the student instructions for all three phases and the [assessment equivalents below](#solo-assessment-equivalents).
 The workspace links approved students to their phase in the pinned guide.
@@ -353,8 +356,10 @@ Staff must manage storage cleanup outside the UI; no destructive removal of orig
 
 ## Run requirements and evidence checklists
 
-New runs use requirement edition `2026-12-v16`.
+New runs use requirement edition `2026-12-v19`.
 Teams use the course project starter for all three builds and may replace its Node application with their chosen stack.
+Teams may change stacks between builds without approval.
+Use their existing decision log and comparison to assess their reasoning.
 To grade a phase, open `projects/<phase>/evidence/index.md` in the submission and follow its links to the work for the frozen revision. [Submission procedure](../specifications/project_procedures.md#submit-one-evidence-bundle-per-phase)
 Accept one record for the engineering session and representative task, or a link to each from the effort entry.
 Use the architecture note and diagram to follow a real change in each phase.
@@ -399,7 +404,11 @@ Accept the supplied queue example for Little’s Law.
 The pressure and correctness or recovery checks still use the team’s application.
 Establish indexes the large-model workflow and baseline claims.
 For Compare, two independent agents may implement and verify in sequence.
-Inspect frozen C before Lecture 9. Accept experiment and deployment results from a separate branch or copy of A, B or C through the final evidence deadline at Lecture 10.
+Use Lecture 9 for work in progress.
+For spring 2027, collect frozen C and final evidence in one MyCourses hand-in by 23:59 Helsinki time on 22 March for TA inspection.
+Accept experiment and deployment results from a separate branch or copy of A, B or C.
+Teams choose their host without instructor approval.
+A free tier can earn full credit.
 Index one checked correction, the measured B–C workflow comparison, an application model, the scaling experiment and deployed rerun, and the final decision.
 A second debugging finding and a formal workflow model are optional.
 Runs pinned to earlier editions keep their original checklist and briefs.

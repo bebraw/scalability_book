@@ -10,7 +10,8 @@ Freeze and submit B before lecture 7, when teams discuss their results.
 
 Build the [common project specification](00_common_project.md) afresh in the starter’s `projects/02-challenge/` directory.
 Carry over written lessons and specifications from A under the [transfer policy](project_procedures.md#start-each-implementation-fresh).
-Keep the primary stack unless the instructor approves a change for a stated learning question.
+We recommend keeping A’s stack.
+If you [switch stacks](00_common_project.md#where-your-design-can-differ), record your learning question in the decision log.
 
 Use the approved small-model route for planning, implementation, testing, explanation and review.
 Run one coding agent at a time across the team.
@@ -90,6 +91,5 @@ Add both peer reviews and your response when available.
 - Choose the approved small model and agent environment before the phase begins.
 - Keep the single-agent boundary operationally clear.
   A tool that silently delegates to several agents may invalidate the intended comparison.
-- Require the same primary stack by default, but allow justified exceptions.
-  Stack experimentation across groups is desirable; uncontrolled stack changes within one group's comparison are harder to interpret.
+- If a team changed stacks, ask which results the switch might explain.
 - Require the published baseline workload and the group's primary-pressure transformation to remain stable so architectural comparisons include measured behavior.

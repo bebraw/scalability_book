@@ -54,6 +54,9 @@ export const requirementDocuments: Record<
   "2026-12-v13": documentsWithDiary,
   "2026-12-v14": documentsWithDiary,
   "2026-12-v15": documentsWithDiary,
+  "2026-12-v16": documentsWithDiary,
+  "2026-12-v17": documentsWithDiary,
+  "2026-12-v18": documentsWithDiary,
   [requirementVersion]: documentsWithDiary,
 };
 export const requirementDigest = (source: string) =>

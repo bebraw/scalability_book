@@ -36,8 +36,16 @@ Choose the terminology, interface, architecture and storage that suit your inter
 Give a reviewer enough context to identify a workspace, follow an item and check that its current state agrees with its history.
 Use the course project starter for all three builds.
 Keep its shared specification, decision log and phase reporting structure when you replace the supplied application code, language or framework. [Setup and reporting](project_procedures.md#set-up-a-reproducible-build)
-Keep the primary language and framework family across builds unless the instructor approves a change for an experimental reason.
-Account for that change in your comparison.
+
+The workload assumes you keep the same language and framework across all three builds.
+You can earn full credit with the supplied Node stack or another stack you choose.
+A more complex stack earns no extra points.
+
+You may change stacks between builds without instructor approval.
+In your existing decision log, explain what you hope to learn from the change.
+Keep the application requirements and shared workload the same.
+When comparing results, explain what the switch might account for.
+For example, if B took longer, how much time did you spend learning the new framework?
 
 ## What to compare in each phase
 

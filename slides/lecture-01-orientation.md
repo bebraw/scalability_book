@@ -206,11 +206,13 @@ Give one contribution and one improvement.
 Submit privately once after Lecture 10 to confirm your grade.
 Within two points of a boundary between passing grades, the instructor reviews the evidence and may choose either adjacent grade.
 
-[Deliverables and deadlines](https://scalableweb.dev/project/deadlines/)
+[Deliverables and deadlines](https://scalableweb.dev/project/deadlines/) · [Weekly reading guide](https://scalableweb.dev/project/deadlines/#weekly-reading-guide)
 
 <!-- speaker-notes -->
 
 Give one example: a teammate reproduced a duplicate completion, linked the failing check and reviewed the fix.
+Show the first reading and activity.
+Suggest 45–60 minutes per lecture at their own pace, with no extra submission.
 Explain how to describe that contribution in the private portfolio, including what happened.
 Students supply evidence and feedback, and the instructor assigns the individual result.
 

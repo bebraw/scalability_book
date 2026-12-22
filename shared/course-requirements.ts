@@ -9,7 +9,7 @@ import {
 } from "./course.ts";
 
 const peerReviewVersion = "2026-12-v9";
-export const requirementVersion = "2026-12-v16";
+export const requirementVersion = "2026-12-v19";
 export type RequirementDocument =
   | "introduction"
   | "common"
@@ -649,22 +649,55 @@ function simplifyEvidence(item: RequirementEntry): RequirementEntry {
   const detail = updatedDetails[item.id];
   return detail ? { ...item, detail } : item;
 }
+const checkedComparison = {
+  ...previous,
+  common: previous.common
+    .filter((item) => item.id !== "friction")
+    .map(simplifyEvidence),
+  phases: {
+    establish: previous.phases.establish.map(simplifyEvidence),
+    challenge: [
+      ...challengeFriction,
+      ...previous.phases.challenge.filter(
+        (item) => item.id !== "b-peer-benchmark",
+      ),
+    ].map(simplifyEvidence),
+    compare: previous.phases.compare.map(simplifyEvidence),
+  },
+} as const;
+const flexibleStack = {
+  ...checkedComparison,
+  phases: {
+    ...checkedComparison.phases,
+    challenge: checkedComparison.phases.challenge.map((item) =>
+      item.id === "b-fresh-model"
+        ? {
+            ...item,
+            detail:
+              "Start cleanly; do not copy A source, implementation tests or configuration. Declare the approved small model and inference route, one-agent boundary and substantial manual work. If you switched stacks, link your learning question and explain how the switch affects the comparison.",
+          }
+        : item,
+    ),
+  },
+} as const;
 export const requirementEditions = {
   ...archivedEditions,
+  "2026-12-v16": checkedComparison,
+  "2026-12-v17": checkedComparison,
+  "2026-12-v18": flexibleStack,
   [requirementVersion]: {
-    ...previous,
-    common: previous.common
-      .filter((item) => item.id !== "friction")
-      .map(simplifyEvidence),
+    ...flexibleStack,
     phases: {
-      establish: previous.phases.establish.map(simplifyEvidence),
-      challenge: [
-        ...challengeFriction,
-        ...previous.phases.challenge.filter(
-          (item) => item.id !== "b-peer-benchmark",
-        ),
-      ].map(simplifyEvidence),
-      compare: previous.phases.compare.map(simplifyEvidence),
+      ...flexibleStack.phases,
+      compare: flexibleStack.phases.compare.map((item) =>
+        item.id === "c-deployment"
+          ? {
+              ...item,
+              detail:
+                "Deploy the selected post-experiment revision outside your development process on a host your team chooses. Rerun the shared baseline and report configuration, operation, local/deployed differences, first constraint and limits.",
+            }
+          : item,
+      ),
     },
   },
 } as const;

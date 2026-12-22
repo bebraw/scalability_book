@@ -3,6 +3,9 @@
 Read the root README, the active phase's README and AGENTS.md, the shared specification, and relevant decisions before changing application code.
 The instructor-assigned requirement edition and course environment govern the work.
 This starter's placeholders do not waive a course requirement or authorize another model, route, tool, or external action.
+During a department outage, only the student may initiate a manual switch under the published course fallback policy.
+Keep agent counts, tool permissions and data restrictions unchanged.
+Record the actual route, model, affected work, usage and comparison limits in the phase index.
 
 ## Active phase and transferable context
 

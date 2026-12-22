@@ -199,11 +199,13 @@ chapter: Compare
   Compare the result with A and B.
 - Show how one formal model informed an application decision and what your measurements support.
 - For the response you tried on A, B or C, show the before-and-after measurements and what happened when you exercised its new failure or recovery case.
-- Deploy the revision you select after the experiment in an instructor-approved, realistic environment outside your development process.
+- Deploy the revision you select after the experiment on a [host your team chooses](https://scalableweb.dev/appendices/hosting/).
+  A free tier is fine.
   Rerun the shared baseline workload and explain what differed from the local run.
 
-**Lecture 9:** Freeze C for inspection before class.
-**Lecture 10:** Present your choice and submit the [comparison, experiment and deployment results](https://scalableweb.dev/project/compare/#final-comparison).
+**Lecture 9:** Bring a result or open question.
+Nothing is due.
+**Lecture 10:** Present your choice and submit frozen C and [final evidence](https://scalableweb.dev/project/compare/#final-comparison) together by 23\:59 Helsinki time.
 
 <!-- speaker-notes -->
 

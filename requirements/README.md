@@ -71,6 +71,13 @@ It retains the v14 point allocations and measurement protocol.
 Edition `2026-12-v16` makes the Lecture 6 peer benchmark exploratory and assesses a checked explanation of the team’s own A–B difference instead.
 It allows a supplied Little’s Law example, limits the development bottleneck entry to B and distinguishes the C source freeze from the final experiment and deployment evidence.
 Point allocations and passing rules are unchanged.
+Edition `2026-12-v17` makes Lecture 9 a work-in-progress discussion and combines frozen C and final evidence in one team hand-in on the day of Lecture 10.
+The evidence checklist and scoring rules carry forward from `2026-12-v16`.
+Edition `2026-12-v18` lets teams change stacks between builds without approval.
+They explain the learning question in the existing decision log and account for the switch in their comparison.
+The application requirements, shared workload and scoring rules stay the same.
+Edition `2026-12-v19` lets teams select their own deployment host without instructor approval.
+The deployed baseline rerun, interpretation and scoring rules stay the same.
 Once a real run begins, its snapshots and checklist are immutable and later changes require a new edition.
 The site builds readable archived briefs and Markdown downloads under `/project/requirements/<edition>/<document>/`.
 Links among the briefs stay within their edition; links to supporting book concepts may follow the current book.

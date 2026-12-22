@@ -79,7 +79,7 @@ Follow a change through integration and human acceptance.
 If you had another week, which decision would you revisit first?
 What evidence would change your mind? [Learning where to look](https://scalableweb.dev/chapters/recap/#learning-where-to-look)
 
-**Team evidence:** 22 March, 23\:59. **Private portfolio:** 24 March, 23\:59 Helsinki time.
+**Frozen C and final evidence together:** 22 March, 23\:59. **Private portfolio:** 24 March, 23\:59 Helsinki time.
 **Recommended diary reflection:** What would you answer differently since Lecture 1, and why?
 
 <!-- speaker-notes -->

@@ -53,7 +53,12 @@ Document your actual setup, run and acceptance checks in that phase’s README.
 
 Get your instructor’s [model and harness assignment](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md).
 If it’s missing, ask before proceeding.
-Don’t substitute a model or pay for access.
+Use the assigned model by default.
+If the departmental service goes offline, the [spring outage policy](https://github.com/bebraw/scalability_book/blob/main/specifications/course_environment.md#spring-2027-if-the-department-model-goes-offline) allows a manual switch to an available model within the course data rules.
+Match size and capability where possible.
+Record when, why, which model and route, affected work, usage and comparison limits under **Setup and provenance**.
+You can continue manually and ask staff for help.
+No purchase is required.
 Use the [companion launcher](https://scalableweb.dev/notebook/setup/#start-a-course-coding-project) or pilot guides ([Establish](https://github.com/bebraw/scalability_book/blob/main/docs/course-environments/aalto-glm-codex-2026-11-16.md), [Challenge and Compare](https://github.com/bebraw/scalability_book/blob/main/docs/course-environments/aalto-qwen-codex-2026-11-16.md)) only if the model, endpoint and setup match your assignment.
 You may use OpenCode or another permitted harness.
 Verify the actual route and tools, and disable unapproved fallback and delegation.
@@ -92,6 +97,9 @@ Work in `projects/01-establish` with the approved single agent.
 5. In [A’s evidence index](projects/01-establish/evidence/index.md), link the briefs and record the actual model, harness, commands, results, corrections, acceptance decision, token counts and remaining limits.
    Update the [architecture note](projects/01-establish/architecture.md) with the actual state owner.
 
+One session can cover the representative task, the team's check and the decision to accept or revise the change.
+See the [worked Establish index](docs/establish-example.md) and [good and excellent entries](/chapters/scalable-development/#what-makes-a-good-evidence-entry).
+
 Next, implement the work-item lifecycle and activity events.
 Create and start an item, then filter for creations.
 Only the creation should remain visible.
@@ -129,8 +137,8 @@ You can also use any Markdown editor and Git.
 Pull changes and open the phase evidence index. In [shared sessions](https://scalableweb.dev/project/procedures/#shared-engineering-sessions), everyone predicts the result before the operator consults the agent.
 The challenger suggests another explanation and the validator runs the check.
 Rotate roles.
-Record responsibilities, prediction, check, result and decision in the decision or AI-use log.
-Link it from the index, commit and push.
+Record responsibilities, prediction, check, result and decision in the index or link an existing log.
+Commit and push.
 
 ## Begin B and C cleanly
 
@@ -177,5 +185,5 @@ Add the [team authorship note](https://scalableweb.dev/project/procedures/#autho
 For A and B, add the review and response at the final evidence stage.
 For C, link the submitted A and B records and tie final results to the frozen submission.
 
-**Aalto, spring 2027:** one teammate submits the group archive and initial evidence.
+**Aalto, spring 2027:** one teammate submits the group archive with initial evidence for A and B and with final evidence for C.
 Each student submits their own portfolio separately in [MyCourses](https://mycourses.aalto.fi/course/view.php?id=50783).

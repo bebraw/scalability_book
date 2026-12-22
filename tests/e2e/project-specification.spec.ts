@@ -67,7 +67,7 @@ test.describe("project specification", () => {
     await expect(guide.getByRole("row")).toHaveCount(11);
     await expect(
       guide.getByRole("row").filter({ hasText: "15 Mar" }),
-    ).toContainText("Freeze C");
+    ).toContainText("Discuss work in progress");
     await expect(
       guide.getByRole("row").filter({ hasText: "22 Mar" }),
     ).toContainText("Present your decision");
@@ -76,7 +76,10 @@ test.describe("project specification", () => {
       "Mon 1 Feb, 09:00",
     );
     await expect(rows.nth(1).getByRole("cell").last()).toHaveText(
-      "Mon 15 Mar, 09:00",
+      "Mon 22 Mar, 23:59",
+    );
+    await expect(page.locator("article")).toContainText(
+      "one team submission by 23:59",
     );
     await expect(rows.nth(2).getByRole("cell").last()).toHaveText("None");
     await expect(page.locator("article")).toContainText("for a TA to inspect");
@@ -153,7 +156,9 @@ test.describe("project specification", () => {
     const current = page.locator(".schedule-item.schedule-next");
     await expect(current).toContainText("Present C");
     await page.clock.fastForward(11000);
-    await expect(current).toContainText("Final evidence");
+    await expect(current).toHaveCount(1);
+    await expect(current).toContainText("Frozen source and final evidence");
+    await expect(page.locator("table .schedule-next")).toHaveCount(2);
     await expect(
       page.locator(".schedule-item.schedule-past").last(),
     ).toContainText("Present C");
@@ -221,9 +226,7 @@ test.describe("project specification", () => {
       "hosting",
     );
     const updatedPassage = page.locator("p[data-comment-target]:has(:target)");
-    await expect(updatedPassage).toContainText(
-      "confirm that your instructor approves the environment",
-    );
+    await expect(updatedPassage).toContainText("Your team chooses the host");
     await expect(updatedPassage).toBeInViewport();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",

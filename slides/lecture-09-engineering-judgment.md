@@ -101,7 +101,7 @@ next: l09-slide-05
 
 **Observation**
 
-What happened on the submitted revision under declared conditions?
+What happened on the revision you tested under declared conditions?
 
 **Inference**
 
@@ -195,8 +195,8 @@ chapter: Compare
 next: l09-slide-09
 ```
 
-C’s source was due before class.
-Your TA will inspect the submitted code.
+Nothing is due today.
+Submit frozen C and final evidence together for TA inspection by **22 March, 23\:59 Helsinki time**.
 Finish the experiment and deployment on a separate copy or branch of A, B or C for Lecture 10.
 
 | Evidence index         | What to link                                                                                                    |
