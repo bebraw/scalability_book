@@ -5,6 +5,64 @@ Read for what a student can follow on a first encounter.
 Preserve the author's voice, the rhythm of a story and the opportunity to discover an answer.
 The [development guide](development.md) covers chapter structure, evidence, citations and publishing conventions.
 
+## Choose a review pass
+
+For a local edit, choose the pass that addresses the reader's difficulty.
+For a chapter revision, start with the [reverse outline](#reverse-outline-a-chapter), then read for one concern at a time.
+
+- **Prerequisites:** Could a first-time reader take the next step with what they already know?
+- **Counterexamples:** Under what conditions would the claim fail?
+  Would the evidence reveal the failure?
+- **Transfer:** Could a reader use the principle in an unfamiliar application without copying the example?
+- **Prose:** [Review a section](#review-a-section) for information flow, rhythm and voice once the reasoning holds together.
+
+## Check prerequisites and cognitive load
+
+At each new task, list what the reader has to remember, look up and decide at once.
+Bring the relevant constraint or earlier result back beside the decision.
+Introduce notation with its first use, including units and what each quantity counts.
+When several ideas are new, work through one change with the other conditions fixed before combining them.
+Give readers a chance to use the first idea before adding another complication.
+
+## Test premises and causal claims
+
+Find the unstated condition that connects a result to a conclusion.
+For example, adding application servers can raise throughput if requests can be divided among them and the shared database has capacity to spare.
+State the conditions that would change the decision.
+
+Distinguish what happened next, what varied together and what the evidence establishes about cause.
+Explain how the proposed cause could produce the observation.
+Name a plausible alternative and a measurement or comparison that would distinguish them.
+Keep causal wording conditional while the explanation remains a hypothesis.
+
+Try a counterexample to the rule a student might take away.
+If a cache makes every read faster, can the feed still miss its goal?
+Show how an old copy can omit the latest event, then refine the rule to include freshness.
+Where finding the counterexample is the exercise, leave that step to the reader.
+
+## Check examples, visuals and transfer
+
+Identify the job of each example: introduce a concept, explain a mechanism, challenge an intuition, demonstrate a method, expose a limit or give independent practice.
+When two examples do the same work, keep the second if it changes what the reader can infer or do.
+
+Before a table, diagram or demo, give readers a reason to look and a relationship to examine.
+Afterwards, explain the inference and its limits without reciting the values.
+Read the passage with the interaction unavailable.
+Keep enough of the setup and observations in the text or caption for a reader to follow the argument on paper.
+
+To test transfer, change the setting and identify which relationships survive.
+Requests and patches can both queue, but a reviewer may return a patch several times.
+Specify whether the new comparison counts distinct changes or review attempts.
+Then give the reader a fresh case where they have to choose what to count.
+
+## Separate durable lessons from tool details
+
+Name the capability, decision or guarantee that matters before describing how one tool implements it.
+Date or version observations likely to change and keep them tied to the source or run that supports them.
+Avoid guessing a date from the current revision.
+Imagine the named product disappears: could readers still identify the capability they need and check a replacement?
+Keep exact commands and settings where they enable reproduction.
+
 ## Follow the reader's attention
 
 The **theme** is the point of departure for a sentence.
