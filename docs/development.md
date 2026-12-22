@@ -281,6 +281,9 @@ Markers inside fenced code blocks are rendered as examples rather than interpret
 
 ## Local Development
 
+The book site uses Gustwind’s bundled `gustwind/htmlisp` renderer.
+Use Node.js 24.15 or later in the 24.x line, or Node.js 26 or newer.
+
 Install dependencies, build the site, and start the local editable server:
 
 ```bash

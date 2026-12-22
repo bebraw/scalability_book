@@ -39,7 +39,7 @@
     "test:review": "python3 -B -m unittest discover -s tests -p review_diff_test.py"
   },
   "engines": {
-    "node": ">=24"
+    "node": "^24.15.0 || >=26.0.0"
   },
   "browserslist": [
     "chrome >= 111",
@@ -57,7 +57,7 @@
     "@ngrok/webernetes": "0.1.5",
     "@tailwindcss/typography": "0.5.19",
     "easymde": "2.20.0",
-    "gustwind": "0.182.0",
+    "gustwind": "1.1.0",
     "hast-util-from-html": "2.0.3",
     "highlight.js": "11.11.1",
     "katex": "0.19.0",
